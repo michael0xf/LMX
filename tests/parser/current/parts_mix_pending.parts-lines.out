@@ -1,0 +1,8 @@
+structure fields=3
+  frame head="a" body=structure fields=0
+  MIX structure fields=1
+    atom "m"
+  structure fields=1
+    frame head="b" body=structure fields=1
+      atom "1"
+PARTS parts 4 need-more 4 readings 1 equal 1 moves 4

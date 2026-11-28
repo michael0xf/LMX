@@ -3815,5 +3815,206 @@
     "exit": 1,
     "authority": "The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 section 4): the body is read before the closing parenthesis, so the first defect met is reported (the rule accepted for slices 1a-1c); the diagnostic is fixed here by that rule before the run",
     "diagnostic": "6@1:10"
+  },
+  {
+    "path": "tests/parser/current/parts_constructs.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out"
+  },
+  {
+    "path": "tests/parser/current/parts_constructs.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/parts_constructs.lmx",
+    "parts": "offsets:1,27,28,54,75,76,103,143,158,195,206",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/parts_tokens.lmx",
+    "parts": "each:bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_tokens.parts-each-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/parts_tokens.lmx",
+    "parts": "each:offsets:15,16,17,29,43,58,72,109,149,292",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_tokens.parts-each-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/parts_marks_multiline.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_marks_multiline.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/parts_marks_multiline.lmx",
+    "parts": "each:offsets:9,13,14,15,24,33",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_marks_multiline.parts-each-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/parts_dotted_prefix.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_dotted_prefix.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/parts_crlf.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_crlf.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/parts_crlf.lmx",
+    "parts": "each:offsets:5,6,20,30,72",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_crlf.parts-each-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/parts_mix_pending.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_mix_pending.parts-lines.out"
+  },
+  {
+    "path": "tests/parser/current/parts_disabled_long.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_disabled_long.parts-lines.out"
+  },
+  {
+    "path": "tests/parser/current/parts_unclosed_paren.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "5@2:12",
+    "stdout_exact": "PARTS parts 6 need-more 3 readings 1 equal 1 moves 4\n"
+  },
+  {
+    "path": "tests/parser/current/parts_unclosed_paren.lmx",
+    "parts": "each:bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "5@2:12",
+    "stdout_exact": "PARTS parts 118 need-more 33 readings 59 equal 59 moves 118\n"
+  },
+  {
+    "path": "tests/parser/current/parts_split_dotted_prefix.lmx",
+    "parts": "each:bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "5@2:1",
+    "stdout_exact": "PARTS parts 64 need-more 14 readings 32 equal 32 moves 64\n"
+  },
+  {
+    "path": "tests/parser/current/parts_split_dotted_prefix.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "5@2:1",
+    "stdout_exact": "PARTS parts 5 need-more 2 readings 1 equal 1 moves 3\n"
+  },
+  {
+    "path": "tests/parser/current/parts_newline_in_string.lmx",
+    "parts": "each:bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "19@2:8",
+    "stdout_exact": "PARTS parts 24 need-more 12 readings 12 equal 12 moves 24\n"
+  },
+  {
+    "path": "tests/parser/current/parts_newline_in_string.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "19@2:8",
+    "stdout_exact": "PARTS parts 2 need-more 2 readings 1 equal 1 moves 2\n"
+  },
+  {
+    "path": "tests/parser/current/parts_unterminated_fence.lmx",
+    "parts": "each:bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "24@2:1",
+    "stdout_exact": "PARTS parts 28 need-more 14 readings 14 equal 14 moves 28\n"
+  },
+  {
+    "path": "tests/parser/current/parts_unterminated_disabled.lmx",
+    "parts": "each:bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "22@2:3",
+    "stdout_exact": "PARTS parts 60 need-more 30 readings 30 equal 30 moves 60\n"
+  },
+  {
+    "path": "tests/parser/current/parts_unterminated_disabled.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "22@2:3",
+    "stdout_exact": "PARTS parts 3 need-more 3 readings 1 equal 1 moves 3\n"
+  },
+  {
+    "path": "tests/parser/current/parts_empty.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_empty.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/parts_empty.lmx",
+    "parts": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_empty.parts-chunk.out"
+  },
+  {
+    "path": "tests/parser/current/parts_disabled_long.lmx",
+    "parts": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_disabled_long.parts-chunk.out"
+  },
+  {
+    "path": "tests/parser/current/parts_unclosed_paren.lmx",
+    "parts": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "5@2:12",
+    "stdout_exact": "PARTS parts 1 need-more 0 readings 1 equal 1 moves 1\n"
+  },
+  {
+    "path": "tests/parser/current/parts_split_dotted_prefix.lmx",
+    "parts": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "5@2:1",
+    "stdout_exact": "PARTS parts 1 need-more 0 readings 1 equal 1 moves 1\n"
+  },
+  {
+    "path": "tests/parser/current/parts_newline_in_string.lmx",
+    "parts": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "diagnostic": "19@2:8",
+    "stdout_exact": "PARTS parts 1 need-more 1 readings 1 equal 1 moves 1\n"
   }
 ]

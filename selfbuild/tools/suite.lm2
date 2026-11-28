@@ -1752,7 +1752,10 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
     char@: actual 0
     char@: expected_diag 0
     char@: diagnostic c.calloc(96U, 1U)
-    char@@: words c.calloc(5U, sizeof(char@))
+    char@@: words c.calloc(7U, sizeof(char@))
+    char@: parts_words 0
+    size_t: parts_count 0U
+    int: parts_bad 0
     int@: detail c.calloc(1U, sizeof(c.int))
     size_t: actual_count 0U
     size_t: diag_count 0U
@@ -1792,7 +1795,20 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
         if: dj_property(json, count, row, "nodes", @ first, @ after) = 1
             words[word_count] := "nodes"
             word_count := word_count + 1
+        # The reading of the file in parts (`p0 FILE parts HOW`, lm_graph_p0_parts_file of the Graph tool): the same
+        # file read whole and cut by cut through the real parser, compared inside the tool whatever the status of
+        # the input; the print is that of the reading in parts.
+        if: dj_property(json, count, row, "parts", @ first, @ after) = 1
+            if: dc_string(json, count, row, "parts", @ parts_words, @ parts_count) != 0
+                parts_bad := 1
+            else:
+                words[word_count] := "parts"
+                words[(word_count + 1)] := parts_words
+                word_count := word_count + 2
+            ---
         ok := (cast: (int) (run_self(graph, words, word_count, dir, stdout_path, stderr_path, 15000U, detail) = 0))
+        if: parts_bad != 0
+            ok := 0
         if: detail[0] != expected_exit
             ok := 0
     ---
@@ -1842,6 +1858,7 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
     c.free(expected_diag)
     c.free(diagnostic)
     c.free(words)
+    c.free(parts_words)
     c.free(detail)
 return: check
 

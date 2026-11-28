@@ -1,0 +1,15 @@
+structure fields=3
+  frame head="int" body=structure fields=2
+    atom "f"
+    atom "0"
+  structure fields=5
+    atom "a"
+    frame head="+" body=structure fields=1
+      atom "3"
+    atom "2"
+    atom "."
+    frame head="f" body=structure fields=1
+      atom "2"
+  frame head="return" body=structure fields=1
+    atom "f"
+PARTS parts 48 need-more 48 readings 1 equal 1 moves 7

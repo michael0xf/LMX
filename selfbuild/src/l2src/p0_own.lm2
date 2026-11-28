@@ -289,3 +289,33 @@ fn: lm_own_arena_absorb (c.LmOwnArena@: target; c.LmOwnArena@: source) int
     source\allocations\count := 0U
     return: 0
 end: lm_own_arena_absorb
+
+# A block of bytes of the arena made larger: the source of a document that arrives in parts (lm_p0_parse_append in
+# p0_parser.lm2). A new block of new_size bytes takes the old_size bytes of the old one; the old block leaves the
+# arena's list and is freed -- the block moves, so nothing may point into it. The new block, or 0 (the arena keeps
+# the old block): when the old block is not one of the arena, or when memory is missing (the fault cell answers as
+# for any allocation).
+fn: lm_own_arena_grow_bytes (c.LmOwnArena@: arena; @: old_block; size_t: old_size; size_t: new_size) char@
+    c.LmOwnPtrStack@: allocations 0
+    char@: block 0
+    size_t: i 0U
+    if: arena = 0 || arena\allocations = 0
+        return: 0
+    allocations := arena\allocations
+    i := 0U
+    while: i < allocations\count
+        if: (cast: (@) allocations\items[i]) = old_block
+            block := (cast: (char@) lm_own_arena_new_zero(arena, new_size))
+            if: block = 0
+                return: 0
+            if: old_size > 0U && old_block != 0
+                c.memcpy(block, (cast: (char@) old_block), old_size)
+            # The last block of the list takes the place of the old one.
+            allocations\count := allocations\count - 1U
+            allocations\items[i] := allocations\items[allocations\count]
+            c.free(old_block)
+            return: block
+        i := i + 1U
+    ---
+    return: 0
+end: lm_own_arena_grow_bytes

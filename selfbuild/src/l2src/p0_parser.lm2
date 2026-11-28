@@ -1140,124 +1140,422 @@ fn: lm_p0_find_layout_line_end (const: (char@: source); size_t: byte_count; size
     return: lm_p0_find_layout_line_end_from(source, byte_count, start, 0, 0U, 0U)
 end: lm_p0_find_layout_line_end
 
+# The scan of a layout line over a record (the slice P0/MIX A2). The record is the state of the scan: the position
+# and what the scan is inside. With a source that arrives in parts the scan stops where a byte the next decision
+# needs has not arrived and goes on from the record (lm_p0_parse_stream_step); with a whole source it runs to the
+# end of the line as it did before the record existed. Every field is set here; the three stacks are written
+# before they are read. The indent and the dots of the line are not read here: the scan reads them itself when it
+# runs, and with a source that is not complete only once the first byte of the line that is no space and no level
+# dot has arrived (lm_p0_layout_scan_run) -- an indent that may still grow is no indent.
+sub: lm_p0_layout_scan_start (const: (char@: source); size_t: byte_count; c.LmP0LayoutScan@: scan; size_t: start; int: has_prefix; size_t: prefix_indent; size_t: prefix_dots)
+    scan\scan_index := start
+    scan\depth := 0U
+    scan\region := c.LM_P0_LAYOUT_REGION_LINE
+    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+    scan\token_prefixed := 0
+    scan\token_stage := 0
+    scan\token_quote := '\0'
+    scan\fence_char := '\0'
+    scan\mark_depth := 0U
+    scan\mark_open := 0U
+    scan\token_start := 0U
+    scan\token_line := 0U
+    scan\fence_count := 0U
+    scan\prefix_done := 0
+    if: has_prefix
+        scan\current_line_indent := prefix_indent
+        scan\current_line_dot_level := prefix_dots
+        scan\prefix_done := 1
+        return
+end: lm_p0_layout_scan_start
+
+# A character or a prefixed quote that is no token (lm_p0_scan_c_quoted_token: a line break before its closing
+# quote, or the end of the bytes): the quote alone. Of a prefixed quote the `L` stays an ordinary byte and the
+# quote is read as a lone quote is: a `"` opens a quoted token from here; a `'` is the quote alone again.
+sub: lm_p0_layout_c_quoted_ends (c.LmP0LayoutScan@: scan)
+    if: ((scan\token_prefixed != 0) && (scan\token_quote = '"'))
+        scan\token := c.LM_P0_LAYOUT_TOKEN_QUOTED
+        scan\token_prefixed := 0
+        scan\scan_index := (scan\token_start + 1U)
+        return
+    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+    scan\token_prefixed := 0
+    scan\scan_index := (scan\token_start + 1U)
+end: lm_p0_layout_c_quoted_ends
+
+# The scan of the layout line, one step per byte from the position of its record. 1: the end of the line is known
+# and stands in scan_index (the index of its line break, or byte_count where the source ends). 3, `need more`: the
+# source is not complete and a byte the next decision needs has not arrived; the record holds the position and
+# what the scan is inside, and nothing is examined again. With a complete source no scan answers 3.
+# The rules are those the scan had before the record existed, in the order they had: a Python string, a character
+# and a prefixed quote are passed whole (lm_p0_scan_c_quoted_token, lm_p0_find_python_string_end), a quoted token
+# runs to its closing quote (a backslash before a byte or a line break, two backticks inside backticks), a line
+# comment runs to its line break, and a brace mark is passed to its closing brace -- the content of the mark
+# protects the same tokens, a comment that also ends at a brace, and a fence block at the start of a line
+# (lm_p0_mark_skip_protected, lm_p0_skip_fence_block_unchecked). On the line a bracket opened is closed before the
+# line ends, and the line ends at a line break where no bracket is open or where the next line is not deeper than
+# the line of the innermost open bracket.
+# With a source that is not complete a decision is taken only when the bytes it reads have arrived: the class of a
+# quote (three bytes), of an `L` before a quote, of a backslash and of a backtick (the next byte), of a run of
+# closing quotes (three bytes or the byte after it), and the indent of a line -- of the next line and of the line
+# the scan starts on (its first byte that is no space and no level dot). A line break that ends the line needs no
+# byte after it: the line is applied at once.
+fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); size_t: byte_count; c.LmP0LayoutScan@: scan) int
+    size_t: i
+    int: incomplete
+    int: going
+    int: closed
+    size_t: run_length
+    size_t: line_break_width
+    size_t: current_end
+    size_t: next_line_start
+    size_t: next_content_offset
+    size_t: next_line_indent
+    size_t: next_line_dot_level
+    size_t: base_indent
+    size_t: base_dot_level
+    int: next_line_starts_with_matching_close
+    char: top_delimiter
+    incomplete := 0
+    if: ((document != 0) && (document\source_incomplete != 0))
+        incomplete := 1
+    ---
+    # The indent and the dots of the line the scan starts on are read once its first byte that is neither has
+    # arrived: the indent is the base of every bracket opened on the line, and one that may still grow would make
+    # the next line look deeper than it is. The bytes of the prefix are read again at each resumption until then.
+    if: (scan\prefix_done = 0)
+        lm_p0_scan_layout_prefix(source, byte_count, scan\scan_index, @ next_content_offset, (cast: (size_t@) (@ scan\current_line_indent)), (cast: (size_t@) (@ scan\current_line_dot_level)))
+        if: ((incomplete != 0) && (next_content_offset >= byte_count))
+            return: 3
+        scan\prefix_done := 1
+    ---
+    going := 1
+    while: going
+        while: (scan\scan_index < byte_count)
+            i := scan\scan_index
+            if: (scan\token = c.LM_P0_LAYOUT_TOKEN_QUOTED)
+                if: ((scan\token_quote = '"') && (source[i] = '\\'))
+                    if: ((incomplete != 0) && ((i + 1U) >= byte_count))
+                        return: 3
+                    if: ((i + 1U) < byte_count)
+                        line_break_width := c.lm_p0_line_break_width_at(source, byte_count, (i + 1U))
+                    else:
+                        line_break_width := 0U
+                    ---
+                    if: (line_break_width > 0U)
+                        i := i + (1U + line_break_width)
+                    else:
+                        if: ((i + 1U) < byte_count)
+                            i := i + 2U
+                        else:
+                            i := i + 1U
+                        ---
+                    scan\scan_index := i
+                    continue
+                ---
+                if: ((scan\token_quote = '`') && (source[i] = '`'))
+                    if: ((incomplete != 0) && ((i + 1U) >= byte_count))
+                        return: 3
+                    if: (((i + 1U) < byte_count) && (source[(i + 1U)] = '`'))
+                        i := i + 2U
+                        scan\scan_index := i
+                        continue
+                    ---
+                ---
+                if: (source[i] = scan\token_quote)
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                ---
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            ---
+            if: (scan\token = c.LM_P0_LAYOUT_TOKEN_PYTHON)
+                if: (source[i] = scan\token_quote)
+                    run_length := 1U
+                    while: (((i + run_length) < byte_count) && (source[(i + run_length)] = scan\token_quote))
+                        run_length := run_length + 1U
+                    ---
+                    if: ((incomplete != 0) && ((run_length < 4U) && ((i + run_length) >= byte_count)))
+                        return: 3
+                    if: (run_length = 3U)
+                        scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                        i := i + 3U
+                    else:
+                        i := i + run_length
+                    ---
+                    scan\scan_index := i
+                    continue
+                ---
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            ---
+            if: (scan\token = c.LM_P0_LAYOUT_TOKEN_C_QUOTED)
+                if: (source[i] = '\\')
+                    if: ((incomplete != 0) && ((i + 1U) >= byte_count))
+                        return: 3
+                    if: ((i + 1U) < byte_count)
+                        line_break_width := c.lm_p0_line_break_width_at(source, byte_count, (i + 1U))
+                        if: (line_break_width > 0U)
+                            i := i + (1U + line_break_width)
+                        else:
+                            i := i + 2U
+                        ---
+                        scan\scan_index := i
+                        continue
+                    ---
+                ---
+                if: (source[i] = scan\token_quote)
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                    i := i + 1U
+                    scan\scan_index := i
+                    continue
+                ---
+                if: c.lm_p0_is_line_break(source[i])
+                    lm_p0_layout_c_quoted_ends(scan)
+                    continue
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            ---
+            if: (scan\token = c.LM_P0_LAYOUT_TOKEN_COMMENT)
+                if: c.lm_p0_is_line_break(source[i])
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                    continue
+                if: ((scan\region = c.LM_P0_LAYOUT_REGION_MARK) && (source[i] = '}'))
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                    continue
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            ---
+            if: (scan\token = c.LM_P0_LAYOUT_TOKEN_FENCE)
+                if: (scan\token_stage = c.LM_P0_FENCE_OPENER)
+                    if: (source[i] = scan\fence_char)
+                        scan\fence_count := (scan\fence_count + 1U)
+                        if: (scan\fence_count > c.LM_P0_MAX_FENCE_LENGTH)
+                            scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                            scan\scan_index := (scan\token_start + 1U)
+                            continue
+                        i := i + 1U
+                        scan\scan_index := i
+                        continue
+                    ---
+                    if: (scan\fence_count < 3U)
+                        scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                        scan\scan_index := (scan\token_start + 1U)
+                        continue
+                    if: c.lm_p0_is_line_break(source[i])
+                        line_break_width := c.lm_p0_line_break_width_at(source, byte_count, i)
+                        scan\token_stage := c.LM_P0_FENCE_SEARCH
+                        scan\token_line := (i + line_break_width)
+                        scan\scan_index := scan\token_line
+                        continue
+                    if: (c.lm_p0_is_horizontal_space(source[i]) = 0)
+                        scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                        scan\scan_index := (scan\token_start + 1U)
+                        continue
+                    i := i + 1U
+                    scan\scan_index := i
+                    continue
+                ---
+                # The closing fence line: one physical line at a time, from the position examined up to.
+                current_end := lm_p0_find_physical_line_end(source, byte_count, i)
+                if: (current_end >= byte_count)
+                    if: (incomplete != 0)
+                        scan\scan_index := byte_count
+                        return: 3
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                    scan\scan_index := byte_count
+                    continue
+                closed := 0
+                if: (scan\fence_char = '=')
+                    closed := lm_p0_match_block_string_fence_line(source, scan\token_line, current_end, scan\fence_count)
+                else:
+                    closed := lm_p0_match_raw_comment_fence_line(source, scan\token_line, current_end, scan\fence_count)
+                ---
+                scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+                scan\scan_index := (current_end + c.lm_p0_line_break_width_at(source, byte_count, current_end))
+                if: closed = 0
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_FENCE
+                    scan\token_line := scan\scan_index
+                ---
+                continue
+            ---
+            # No token: a decision that needs a byte that has not arrived is not taken.
+            if: (((incomplete != 0) && (((source[i] = '"') || (source[i] = '\'')))) && ((i + 2U) >= byte_count))
+                return: 3
+            if: (((incomplete != 0) && (source[i] = 'L')) && ((i + 1U) >= byte_count))
+                return: 3
+            if: (scan\region = c.LM_P0_LAYOUT_REGION_MARK)
+                if: (lm_p0_index_is_line_start(source, i) && ((source[i] = '=') || (source[i] = '*')))
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_FENCE
+                    scan\token_stage := c.LM_P0_FENCE_OPENER
+                    scan\fence_char := source[i]
+                    scan\token_start := i
+                    scan\fence_count := 0U
+                    continue
+                if: c.lm_p0_starts_python_string(source, byte_count, i)
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_PYTHON
+                    scan\token_quote := source[i]
+                    scan\token_start := i
+                    i := i + 3U
+                    scan\scan_index := i
+                    continue
+                if: c.lm_p0_starts_c_prefixed_quote(source, byte_count, i)
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_C_QUOTED
+                    scan\token_prefixed := 1
+                    scan\token_quote := source[(i + 1U)]
+                    scan\token_start := (i + 1U)
+                    i := i + 2U
+                    scan\scan_index := i
+                    continue
+                if: ((source[i] = '\'') && (c.lm_p0_starts_python_string(source, byte_count, i) = 0))
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_C_QUOTED
+                    scan\token_prefixed := 0
+                    scan\token_quote := source[i]
+                    scan\token_start := i
+                    i := i + 1U
+                    scan\scan_index := i
+                    continue
+                if: ((source[i] = '"') || (source[i] = '`'))
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_QUOTED
+                    scan\token_quote := source[i]
+                    i := i + 1U
+                    scan\scan_index := i
+                    continue
+                if: (source[i] = '#')
+                    scan\token := c.LM_P0_LAYOUT_TOKEN_COMMENT
+                    continue
+                if: (source[i] = '{')
+                    scan\mark_depth := (scan\mark_depth + 1U)
+                    i := i + 1U
+                    scan\scan_index := i
+                    continue
+                if: (source[i] = '}')
+                    i := i + 1U
+                    if: (scan\mark_depth > 0U)
+                        scan\mark_depth := (scan\mark_depth - 1U)
+                        if: (scan\mark_depth = 0U)
+                            scan\region := c.LM_P0_LAYOUT_REGION_LINE
+                        ---
+                    scan\scan_index := i
+                    continue
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            ---
+            if: c.lm_p0_starts_python_string(source, byte_count, i)
+                scan\token := c.LM_P0_LAYOUT_TOKEN_PYTHON
+                scan\token_quote := source[i]
+                scan\token_start := i
+                i := i + 3U
+                scan\scan_index := i
+                continue
+            if: c.lm_p0_starts_c_prefixed_quote(source, byte_count, i)
+                scan\token := c.LM_P0_LAYOUT_TOKEN_C_QUOTED
+                scan\token_prefixed := 1
+                scan\token_quote := source[(i + 1U)]
+                scan\token_start := (i + 1U)
+                i := i + 2U
+                scan\scan_index := i
+                continue
+            if: ((source[i] = '\'') && (c.lm_p0_starts_python_string(source, byte_count, i) = 0))
+                scan\token := c.LM_P0_LAYOUT_TOKEN_C_QUOTED
+                scan\token_prefixed := 0
+                scan\token_quote := source[i]
+                scan\token_start := i
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            if: ((source[i] = '"') || (source[i] = '`'))
+                scan\token := c.LM_P0_LAYOUT_TOKEN_QUOTED
+                scan\token_quote := source[i]
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            if: (source[i] = '#')
+                scan\token := c.LM_P0_LAYOUT_TOKEN_COMMENT
+                continue
+            if: (source[i] = '{')
+                scan\region := c.LM_P0_LAYOUT_REGION_MARK
+                scan\mark_depth := 1U
+                scan\mark_open := i
+                i := i + 1U
+                scan\scan_index := i
+                continue
+            if: c.lm_p0_is_line_break(source[i])
+                if: (scan\depth = 0U)
+                    return: 1
+                line_break_width := c.lm_p0_line_break_width_at(source, byte_count, i)
+                next_line_start := (i + line_break_width)
+                lm_p0_scan_layout_prefix(source, byte_count, next_line_start, @ next_content_offset, @ next_line_indent, @ next_line_dot_level)
+                if: ((incomplete != 0) && (next_content_offset >= byte_count))
+                    return: 3
+                next_line_starts_with_matching_close := 0
+                if: ((scan\depth <= c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT) && (next_content_offset < byte_count))
+                    top_delimiter := scan\delimiter_stack[(scan\depth - 1U)]
+                    next_line_starts_with_matching_close := (((top_delimiter = '(') && (source[next_content_offset] = ')')) || ((top_delimiter = '[') && (source[next_content_offset] = ']')))
+                ---
+                if: (scan\depth <= c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT)
+                    base_indent := scan\delimiter_indent_stack[(scan\depth - 1U)]
+                    base_dot_level := scan\delimiter_dot_stack[(scan\depth - 1U)]
+                    if: ((next_line_starts_with_matching_close = 0) && (lm_p0_layout_prefix_is_deeper(next_line_indent, next_line_dot_level, base_indent, base_dot_level) = 0))
+                        return: 1
+                    ---
+                scan\current_line_indent := next_line_indent
+                scan\current_line_dot_level := next_line_dot_level
+                i := next_line_start
+                scan\scan_index := i
+                continue
+            if: ((source[i] = '(') || (source[i] = '['))
+                if: (scan\depth < c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT)
+                    scan\delimiter_indent_stack[scan\depth] := scan\current_line_indent
+                    scan\delimiter_dot_stack[scan\depth] := scan\current_line_dot_level
+                    scan\delimiter_stack[scan\depth] := source[i]
+                ---
+                scan\depth := (scan\depth + 1U)
+            else:
+                if: ((((source[i] = ')') || (source[i] = ']'))) && (scan\depth > 0U))
+                    scan\depth := (scan\depth - 1U)
+                ---
+            i := i + 1U
+            scan\scan_index := i
+        ---
+        # The examined bytes are at their end.
+        if: (incomplete != 0)
+            return: 3
+        if: (scan\token = c.LM_P0_LAYOUT_TOKEN_C_QUOTED)
+            lm_p0_layout_c_quoted_ends(scan)
+        if: ((scan\scan_index >= byte_count) && (scan\region = c.LM_P0_LAYOUT_REGION_MARK))
+            # The mark did not close before the end of the source: the scan goes on from the byte after the
+            # opening brace as it does on a line, as it did before the record existed.
+            scan\region := c.LM_P0_LAYOUT_REGION_LINE
+            scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
+            scan\token_prefixed := 0
+            scan\mark_depth := 0U
+            scan\scan_index := (scan\mark_open + 1U)
+        ---
+        if: (scan\scan_index < byte_count)
+            continue
+        going := 0
+    ---
+    return: 1
+end: lm_p0_layout_scan_run
+
 # The end of the layout line that starts at start. A bracket opened on a line is continued by the lines deeper than
 # that line, so the scan needs the indent and the dots of the line it starts on. They are read at start, unless the
 # caller gives them: the first line of a bracket group's own document is the rest of the line the bracket stands on
 # and starts in the middle of it (has_prefix, lm_p0_parse_group).
+# The scan is lm_p0_layout_scan_run over a record (the slice P0/MIX A2); this is the way of the callers that have no
+# document and read a text that is whole. The stream itself keeps the record in its state (lm_p0_parse_stream_step).
 fn: lm_p0_find_layout_line_end_from (const: (char@: source); size_t: byte_count; size_t: start; int: has_prefix; size_t: prefix_indent; size_t: prefix_dots) size_t
-    size_t: i
-    size_t: depth
-    size_t: current_line_indent
-    size_t: current_line_dot_level
-    size_t: ignored_content_offset
-    c.LmP0LayoutScratch: scratch
-    char: quote
-    i := start
-    depth := 0U
-    quote := '\0'
-    if: has_prefix
-        current_line_indent := prefix_indent
-        current_line_dot_level := prefix_dots
-    else:
-        lm_p0_scan_layout_prefix(source, byte_count, start, @ ignored_content_offset, @ current_line_indent, @ current_line_dot_level)
-    while: (i < byte_count)
-        if: (quote != '\0')
-            if: ((quote = '"') && (source[i] = '\\'))
-                size_t: line_break_width
-                if: ((i + 1U) < byte_count)
-                    line_break_width := c.lm_p0_line_break_width_at(source, byte_count, (i + 1U))
-                else:
-                    line_break_width := 0U
-                ---
-                if: (line_break_width > 0U)
-                    i := i + (1U + line_break_width)
-                else:
-                    if: ((i + 1U) < byte_count)
-                        i := i + 2U
-                    else:
-                        i := i + 1U
-                    ---
-                continue
-            if: ((((quote = '`') && (source[i] = '`')) && ((i + 1U) < byte_count)) && (source[(i + 1U)] = '`'))
-                i := i + 2U
-                continue
-            if: (source[i] = quote)
-                quote := '\0'
-            ---
-            i := i + 1U
-            continue
-        if: c.lm_p0_starts_python_string(source, byte_count, i)
-            i := lm_p0_skip_python_string_unchecked(source, byte_count, i)
-            continue
-        if: (c.lm_p0_scan_c_prefixed_quote_token(source, byte_count, i) > i)
-            i := c.lm_p0_scan_c_prefixed_quote_token(source, byte_count, i)
-            continue
-        if: ((source[i] = '\'') && (c.lm_p0_starts_python_string(source, byte_count, i) = 0))
-            i := c.lm_p0_scan_c_char_token(source, byte_count, i)
-            continue
-        if: ((source[i] = '"') || (source[i] = '`'))
-            char: lm_p0_tmp_9
-            lm_p0_tmp_9 := source[i]
-            i := i + 1U
-            quote := lm_p0_tmp_9
-            continue
-        if: (source[i] = '#')
-            while: ((i < byte_count) && (c.lm_p0_is_line_break(source[i]) = 0))
-                i := i + 1U
-            ---
-            continue
-        if: (source[i] = '{')
-            int: closed
-            size_t: brace_end
-            brace_end := lm_p0_scan_brace_mark_unchecked(source, byte_count, i, @ closed)
-            if: closed
-                i := brace_end
-                continue
-            ---
-        if: c.lm_p0_is_line_break(source[i])
-            size_t: line_break_width
-            size_t: next_line_start
-            size_t: next_content_offset
-            size_t: next_line_indent
-            size_t: next_line_dot_level
-            size_t: base_indent
-            size_t: base_dot_level
-            int: next_line_starts_with_matching_close
-            if: (depth = 0U)
-                break
-            line_break_width := c.lm_p0_line_break_width_at(source, byte_count, i)
-            next_line_start := (i + line_break_width)
-            lm_p0_scan_layout_prefix(source, byte_count, next_line_start, @ next_content_offset, @ next_line_indent, @ next_line_dot_level)
-            next_line_starts_with_matching_close := 0
-            if: ((depth <= c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT) && (next_content_offset < byte_count))
-                char: top_delimiter
-                top_delimiter := scratch\delimiter_stack[(depth - 1U)]
-                next_line_starts_with_matching_close := (((top_delimiter = '(') && (source[next_content_offset] = ')')) || ((top_delimiter = '[') && (source[next_content_offset] = ']')))
-            ---
-            if: (depth <= c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT)
-                base_indent := scratch\delimiter_indent_stack[(depth - 1U)]
-                base_dot_level := scratch\delimiter_dot_stack[(depth - 1U)]
-                if: ((next_line_starts_with_matching_close = 0) && (lm_p0_layout_prefix_is_deeper(next_line_indent, next_line_dot_level, base_indent, base_dot_level) = 0))
-                    break
-                ---
-            current_line_indent := next_line_indent
-            current_line_dot_level := next_line_dot_level
-            i := next_line_start
-            continue
-        if: ((source[i] = '(') || (source[i] = '['))
-            if: (depth < c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT)
-                scratch\delimiter_indent_stack[depth] := current_line_indent
-                scratch\delimiter_dot_stack[depth] := current_line_dot_level
-                scratch\delimiter_stack[depth] := source[i]
-            ---
-            depth := depth + 1U
-        else:
-            if: (((source[i] = ')') || (source[i] = ']')) && (depth > 0U))
-                depth := depth - 1U
-            ---
-        i := i + 1U
-    ---
-    return: i
+    c.LmP0LayoutScan: scan
+    c.LmP0LayoutScan@: record 0
+    record := (cast: (c.LmP0LayoutScan@) (@ scan))
+    lm_p0_layout_scan_start(source, byte_count, record, start, has_prefix, prefix_indent, prefix_dots)
+    lm_p0_layout_scan_run(0, source, byte_count, record)
+    return: record\scan_index
 end: lm_p0_find_layout_line_end_from
 
 # What the content of a mark protects from the count of braces: a fenced block that starts at the start of a line, a
@@ -1485,123 +1783,168 @@ fn: lm_p0_dash_fence_status_after_comment_trim (const: (char@: text); size_t: by
     return: lm_p0_dash_fence_status(trimmed_text, trimmed_length, out_dash_count)
 end: lm_p0_dash_fence_status_after_comment_trim
 
+# The fence block of the stream step over a record (the slice P0/MIX A2): a raw comment block (kind
+# LM_P0_FENCE_RAW_COMMENT) or a block string (kind LM_P0_FENCE_BLOCK_STRING) whose fence line starts at line_start,
+# the first byte of a line. Two stages: the fence line (LM_P0_FENCE_OPENER) and the search for its closing fence
+# line (LM_P0_FENCE_SEARCH), one physical line at a time from the position examined up to. With a source that is
+# not complete the scan stops where the next byte is missing and answers 3; the record holds the stage and the
+# position, and the next call goes on from there.
+# The answers of lm_p0_fence_scan_run: 0 the line is no fence block and nothing is set; 1 the block is read -- of a
+# raw comment block next_offset and next_line are the place after it; of a block string the event holds it and
+# next_offset and next_line are the place after it; 2 the diagnostic is set; 3 need more. With a complete source no
+# scan answers 3, and the answers are those of the two functions this scan replaces.
+sub: lm_p0_fence_scan_start (c.LmP0FenceScan@: scan; int: kind; size_t: line_start; size_t: line)
+    scan\kind := kind
+    scan\stage := c.LM_P0_FENCE_OPENER
+    scan\line_start := line_start
+    scan\line := line
+    scan\fence_count := 0U
+    scan\scan_start := line_start
+    scan\scan_index := line_start
+    scan\scan_line := 0U
+    scan\content_start := 0U
+    scan\content_end := 0U
+end: lm_p0_fence_scan_start
+
+fn: lm_p0_fence_scan_run (c.LmP0Document@: document; const: (char@: source); size_t: byte_count; c.LmP0FenceScan@: scan; size_t@: next_offset; size_t@: next_line; c.LmP0StreamEvent@: event) int
+    int: incomplete
+    char: fence_char
+    char: value
+    size_t: current_end
+    size_t: break_width
+    int: matched
+    incomplete := 0
+    if: (document\source_incomplete != 0)
+        incomplete := 1
+    fence_char := '*'
+    if: (scan\kind = c.LM_P0_FENCE_BLOCK_STRING)
+        fence_char := '='
+    if: (scan\stage = c.LM_P0_FENCE_OPENER)
+        while: (scan\scan_index < byte_count)
+            value := source[scan\scan_index]
+            if: (value = fence_char)
+                scan\fence_count := (scan\fence_count + 1U)
+                if: (scan\fence_count > c.LM_P0_MAX_FENCE_LENGTH)
+                    if: (scan\kind = c.LM_P0_FENCE_RAW_COMMENT)
+                        lm_p0_set_diagnostic(document, 23, scan\line, 1U, "raw comment fence length exceeds 80 characters")
+                    else:
+                        lm_p0_set_diagnostic(document, 23, scan\line, 1U, "block string fence length exceeds 80 characters")
+                    ---
+                    return: 2
+                scan\scan_index := (scan\scan_index + 1U)
+                continue
+            ---
+            if: (scan\fence_count < 3U)
+                return: 0
+            if: c.lm_p0_is_line_break(value)
+                break
+            if: (c.lm_p0_is_horizontal_space(value) = 0)
+                if: (scan\kind = c.LM_P0_FENCE_RAW_COMMENT)
+                    lm_p0_set_diagnostic(document, 27, scan\line, 1U, "raw comment fence line must contain only the star fence and whitespace")
+                else:
+                    lm_p0_set_diagnostic(document, 29, scan\line, 1U, "block string fence line must contain only the equals fence and whitespace")
+                ---
+                return: 2
+            scan\scan_index := (scan\scan_index + 1U)
+        ---
+        if: (scan\scan_index >= byte_count)
+            # The fence line has no line break among the bytes that arrived.
+            if: (incomplete != 0)
+                return: 3
+            if: (scan\fence_count < 3U)
+                return: 0
+        ---
+        # The fence line is read: the search for its closing fence line starts at the next physical line.
+        scan\scan_start := scan\scan_index
+        if: (scan\scan_start < byte_count)
+            scan\scan_start := (scan\scan_start + c.lm_p0_line_break_width_at(source, byte_count, scan\scan_start))
+        scan\scan_index := scan\scan_start
+        scan\scan_line := (scan\line + 1U)
+        scan\content_start := scan\scan_start
+        scan\content_end := scan\scan_start
+        scan\stage := c.LM_P0_FENCE_SEARCH
+    ---
+    while: (scan\scan_start <= byte_count)
+        current_end := lm_p0_find_physical_line_end(source, byte_count, scan\scan_index)
+        if: (current_end >= byte_count)
+            if: (incomplete != 0)
+                scan\scan_index := byte_count
+                return: 3
+            # The last line of a whole source, without a line break.
+            break_width := 0U
+        else:
+            break_width := c.lm_p0_line_break_width_at(source, byte_count, current_end)
+        matched := 0
+        if: (scan\kind = c.LM_P0_FENCE_BLOCK_STRING)
+            matched := lm_p0_match_block_string_fence_line(source, scan\scan_start, current_end, scan\fence_count)
+        else:
+            matched := lm_p0_match_raw_comment_fence_line(source, scan\scan_start, current_end, scan\fence_count)
+        ---
+        if: matched
+            next_offset[0] := (current_end + break_width)
+            if: (break_width > 0U)
+                next_line[0] := (scan\scan_line + 1U)
+            else:
+                next_line[0] := scan\scan_line
+            ---
+            if: (scan\kind = c.LM_P0_FENCE_BLOCK_STRING)
+                c.memset(event, 0, c.sizeof(event[0]))
+                event\kind := c.LM_P0_STREAM_EVENT_BLOCK_STRING
+                event\text := (source + scan\content_start)
+                event\text_length := (scan\content_end - scan\content_start)
+                event\line := scan\line
+                event\column := 1U
+                event\offset := scan\line_start
+            ---
+            return: 1
+        if: (current_end >= byte_count)
+            break
+        scan\content_end := current_end
+        scan\scan_start := (current_end + break_width)
+        scan\scan_index := scan\scan_start
+        scan\scan_line := (scan\scan_line + 1U)
+    ---
+    if: (scan\kind = c.LM_P0_FENCE_RAW_COMMENT)
+        lm_p0_set_diagnostic(document, 24, scan\line, 1U, "unterminated raw comment block")
+    else:
+        lm_p0_set_diagnostic(document, 20, scan\line, 1U, "unterminated block string literal")
+    ---
+    return: 2
+end: lm_p0_fence_scan_run
+
 # Original: parser.lm1:1332 lm_p0_scan_raw_comment_block
+# A raw comment block whose fence line starts at line_start: 1, and next_offset and next_line are the place after
+# it; 0 when the line is no raw comment block, and 0 with the diagnostic set for a fence that is too long (23), a
+# fence line with other text (27) or a block that does not end (24). The scan is lm_p0_fence_scan_run over a
+# record; this is the way of the field loop, which meets the block at the start of a line inside the text of an
+# item -- a layout line whose end is known. The stream reads its own lines through the record in its state
+# (lm_p0_stream_fence_finish).
 fn: lm_p0_scan_raw_comment_block (c.LmP0Document@: document; const: (char@: source); size_t: byte_count; size_t: line_start; size_t: line; size_t@: next_offset; size_t@: next_line) int
-    size_t: line_end
-    size_t: star_count
-    size_t: scan_start
-    size_t: scan_line
+    c.LmP0FenceScan: scan
+    c.LmP0FenceScan@: record 0
     if: ((line_start >= byte_count) || (source[line_start] != '*'))
         return: 0
-    line_end := lm_p0_find_physical_line_end(source, byte_count, line_start)
-    star_count := 0U
-    while: (((line_start + star_count) < line_end) && (source[(line_start + star_count)] = '*'))
-        star_count := star_count + 1U
-    ---
-    if: (star_count < 3U)
-        return: 0
-    if: (star_count > c.LM_P0_MAX_FENCE_LENGTH)
-        lm_p0_set_diagnostic(document, 23, line, 1U, "raw comment fence length exceeds 80 characters")
-        return: 0
-    if: (lm_p0_match_raw_comment_fence_line(source, line_start, line_end, star_count) = 0)
-        lm_p0_set_diagnostic(document, 27, line, 1U, "raw comment fence line must contain only the star fence and whitespace")
-        return: 0
-    scan_start := line_end
-    if: (scan_start < byte_count)
-        scan_start := scan_start + c.lm_p0_line_break_width_at(source, byte_count, scan_start)
-    ---
-    scan_line := (line + 1U)
-    while: (scan_start <= byte_count)
-        size_t: current_end
-        size_t: break_width
-        current_end := lm_p0_find_physical_line_end(source, byte_count, scan_start)
-        if: lm_p0_match_raw_comment_fence_line(source, scan_start, current_end, star_count)
-            if: (current_end < byte_count)
-                break_width := c.lm_p0_line_break_width_at(source, byte_count, current_end)
-            else:
-                break_width := 0U
-            ---
-            next_offset[0] := (current_end + break_width)
-            size_t: lm_p0_tmp_12
-            if: (break_width > 0U)
-                lm_p0_tmp_12 := 1U
-            else:
-                lm_p0_tmp_12 := 0U
-            ---
-            next_line[0] := (scan_line + lm_p0_tmp_12)
-            return: 1
-        if: (current_end = byte_count)
-            break
-        scan_start := (current_end + c.lm_p0_line_break_width_at(source, byte_count, current_end))
-        scan_line := scan_line + 1U
-    ---
-    lm_p0_set_diagnostic(document, 24, line, 1U, "unterminated raw comment block")
+    record := (cast: (c.LmP0FenceScan@) (@ scan))
+    lm_p0_fence_scan_start(record, c.LM_P0_FENCE_RAW_COMMENT, line_start, line)
+    if: (lm_p0_fence_scan_run(document, source, byte_count, record, next_offset, next_line, 0) = 1)
+        return: 1
     return: 0
 end: lm_p0_scan_raw_comment_block
 
 # Original: parser.lm1:1380 lm_p0_scan_block_string_event
+# A block string whose fence line starts at line_start: 1, the event holds it and next_offset and next_line are
+# the place after it; 0 when the line is no block string, and 0 with the diagnostic set for a fence that is too
+# long (23), a fence line with other text (29) or a block that does not end (20). The scan is lm_p0_fence_scan_run
+# over a record (lm_p0_scan_raw_comment_block).
 fn: lm_p0_scan_block_string_event (c.LmP0Document@: document; const: (char@: source); size_t: byte_count; size_t: line_start; size_t: line; c.LmP0StreamEvent@: event; size_t@: next_offset; size_t@: next_line) int
-    size_t: line_end
-    size_t: eq_count
-    size_t: content_start
-    size_t: content_end
-    size_t: scan_start
-    size_t: scan_line
+    c.LmP0FenceScan: scan
+    c.LmP0FenceScan@: record 0
     if: ((line_start >= byte_count) || (source[line_start] != '='))
         return: 0
-    line_end := lm_p0_find_physical_line_end(source, byte_count, line_start)
-    eq_count := 0U
-    while: (((line_start + eq_count) < line_end) && (source[(line_start + eq_count)] = '='))
-        eq_count := eq_count + 1U
-    ---
-    if: (eq_count < 3U)
-        return: 0
-    if: (eq_count > c.LM_P0_MAX_FENCE_LENGTH)
-        lm_p0_set_diagnostic(document, 23, line, 1U, "block string fence length exceeds 80 characters")
-        return: 0
-    if: (lm_p0_match_block_string_fence_line(source, line_start, line_end, eq_count) = 0)
-        lm_p0_set_diagnostic(document, 29, line, 1U, "block string fence line must contain only the equals fence and whitespace")
-        return: 0
-    scan_start := line_end
-    if: (scan_start < byte_count)
-        scan_start := scan_start + c.lm_p0_line_break_width_at(source, byte_count, scan_start)
-    ---
-    content_start := scan_start
-    content_end := content_start
-    scan_line := (line + 1U)
-    while: (scan_start <= byte_count)
-        size_t: current_end
-        size_t: break_width
-        current_end := lm_p0_find_physical_line_end(source, byte_count, scan_start)
-        if: lm_p0_match_block_string_fence_line(source, scan_start, current_end, eq_count)
-            if: (current_end < byte_count)
-                break_width := c.lm_p0_line_break_width_at(source, byte_count, current_end)
-            else:
-                break_width := 0U
-            ---
-            c.memset(event, 0, c.sizeof(event[0]))
-            event\kind := c.LM_P0_STREAM_EVENT_BLOCK_STRING
-            event\text := (source + content_start)
-            event\text_length := (content_end - content_start)
-            event\line := line
-            event\column := 1U
-            event\offset := line_start
-            next_offset[0] := (current_end + break_width)
-            size_t: lm_p0_tmp_13
-            if: (break_width > 0U)
-                lm_p0_tmp_13 := 1U
-            else:
-                lm_p0_tmp_13 := 0U
-            ---
-            next_line[0] := (scan_line + lm_p0_tmp_13)
-            return: 1
-        if: (current_end = byte_count)
-            break
-        content_end := current_end
-        scan_start := (current_end + c.lm_p0_line_break_width_at(source, byte_count, current_end))
-        scan_line := scan_line + 1U
-    ---
-    lm_p0_set_diagnostic(document, 20, line, 1U, "unterminated block string literal")
+    record := (cast: (c.LmP0FenceScan@) (@ scan))
+    lm_p0_fence_scan_start(record, c.LM_P0_FENCE_BLOCK_STRING, line_start, line)
+    if: (lm_p0_fence_scan_run(document, source, byte_count, record, next_offset, next_line, event) = 1)
+        return: 1
     return: 0
 end: lm_p0_scan_block_string_event
 
@@ -5243,11 +5586,16 @@ fn: lm_p0_pending_mix_flush (c.LmP0Document@: document; c.LmP0Stack@: stack; c.L
     i := 0U
     while: (i < pending_mix\count)
         c.LmP0StreamEvent@: event
+        const: (char@: source)
+        source := document\source
         event := lm_p0_stream_event_new()
         if: (event = 0)
             lm_p0_set_diagnostic(document, 1, 0U, 0U, "out of memory while flushing pending MIX event")
             return: 0
         event[0] := pending_mix\events[i]
+        # The queued event keeps the offset of its text in the bytes of the source; the pointer is made here from the
+        # block the source has now: a source that arrives in parts gets a new block when it grows (lm_p0_parse_append).
+        event\text := (source + event\offset)
         event\level := level
         if: (lm_p0_stream_apply_event(document, stack, pending_delimiter, event) = 0)
             lm_p0_stream_event_delete(event)
@@ -5360,35 +5708,85 @@ fn: lm_p0_validate_disabled_item_text (c.LmP0Document@: document; const: (char@:
 end: lm_p0_validate_disabled_item_text
 
 # Original: parser.lm1:3447 lm_p0_disabled_scan_next_event
-fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack@: indent_stack; int@: group_base_set; size_t@: offset; size_t@: line; c.LmP0StreamEvent@: event; int@: has_event) int
+# The next event of a disabled block, from the boundary of an event in its record (the slice P0/MIX A2): offset
+# and line are the place of the event; indent is the clone of the indent stack that lm_p0_stream_indent_level
+# keeps for the lines of the block; event receives the event. 1, and has_event tells whether one was found (0:
+# the bytes of the source are at their end). 0 the diagnostic is set. 3, `need more`: the source is not complete
+# and a byte the event needs has not arrived; the record holds the boundary of the event and what the scan of it
+# is inside -- a layout line or a fence block, read through the two scan records of the stream state, which the
+# stream does not use while it measures a disabled block.
+fn: lm_p0_disabled_scan_next (c.LmP0Document@: document; c.LmP0DisabledScan@: m; int@: has_event) int
     const: (char@: source)
     size_t: byte_count
+    int: answer
+    size_t: next_offset
+    size_t: next_line
+    size_t: line_start
+    size_t: line_end
+    size_t: raw_length
+    size_t: p
+    size_t: level
+    int: dotted_level
+    const: (char@: text)
+    size_t: text_length
+    c.LmP0IndentStack@: indent_stack 0
+    c.LmP0StreamEvent@: event 0
+    c.LmP0LayoutScan@: layout 0
+    c.LmP0FenceScan@: fence 0
     source := document\source
     byte_count := document\source_length
+    indent_stack := (cast: (c.LmP0IndentStack@) m\indent)
+    event := (cast: (c.LmP0StreamEvent@) m\event)
+    layout := (cast: (c.LmP0LayoutScan@) m\layout)
+    fence := (cast: (c.LmP0FenceScan@) m\fence)
     has_event[0] := 0
-    while: (offset[0] <= byte_count)
-        size_t: line_start
-        size_t: line_end
-        size_t: raw_length
-        size_t: p
-        size_t: level
-        int: dotted_level
-        const: (char@: text)
-        size_t: text_length
-        line_start := offset[0]
+    while: (m\offset <= byte_count)
+        line_start := m\offset
         if: (line_start >= byte_count)
+            if: (document\source_incomplete != 0)
+                return: 3
             return: 1
-        if: lm_p0_scan_raw_comment_block(document, source, byte_count, line_start, line[0], offset, line)
-            continue
-        if: (document\diagnostic\code != 0)
-            return: 0
-        if: lm_p0_scan_block_string_event(document, source, byte_count, line_start, line[0], event, offset, line)
-            event\level := (cast: (size_t) -1)
-            has_event[0] := 1
-            return: 1
-        if: (document\diagnostic\code != 0)
-            return: 0
-        line_end := lm_p0_find_layout_line_end(source, byte_count, line_start)
+        if: ((m\subphase = c.LM_P0_DISABLED_SUB_FENCE) || ((source[line_start] = '*') || (source[line_start] = '=')))
+            next_offset := 0U
+            next_line := 0U
+            if: (m\subphase = c.LM_P0_DISABLED_SUB_FENCE)
+                answer := lm_p0_fence_scan_run(document, source, byte_count, fence, @ next_offset, @ next_line, event)
+            else:
+                if: (source[line_start] = '*')
+                    lm_p0_fence_scan_start(fence, c.LM_P0_FENCE_RAW_COMMENT, line_start, m\line)
+                else:
+                    lm_p0_fence_scan_start(fence, c.LM_P0_FENCE_BLOCK_STRING, line_start, m\line)
+                ---
+                answer := lm_p0_fence_scan_run(document, source, byte_count, fence, @ next_offset, @ next_line, event)
+            ---
+            if: (answer = c.LM_P0_STREAM_NEED_MORE)
+                m\subphase := c.LM_P0_DISABLED_SUB_FENCE
+                return: 3
+            m\subphase := c.LM_P0_DISABLED_SUB_BOUNDARY
+            if: (answer = 2)
+                return: 0
+            if: (answer = 1)
+                if: (fence\kind = c.LM_P0_FENCE_RAW_COMMENT)
+                    m\offset := next_offset
+                    m\line := next_line
+                    continue
+                event\level := (cast: (size_t) -1)
+                m\offset := next_offset
+                m\line := next_line
+                has_event[0] := 1
+                return: 1
+            ---
+        ---
+        if: (m\subphase = c.LM_P0_DISABLED_SUB_LAYOUT)
+            answer := lm_p0_layout_scan_run(document, source, byte_count, layout)
+        else:
+            lm_p0_layout_scan_start(source, byte_count, layout, line_start, 0, 0U, 0U)
+            answer := lm_p0_layout_scan_run(document, source, byte_count, layout)
+        if: (answer = c.LM_P0_STREAM_NEED_MORE)
+            m\subphase := c.LM_P0_DISABLED_SUB_LAYOUT
+            return: 3
+        m\subphase := c.LM_P0_DISABLED_SUB_BOUNDARY
+        line_end := layout\scan_index
         raw_length := (line_end - line_start)
         if: ((raw_length > 0U) && (source[((line_start + raw_length) - 1U)] = '\r'))
             raw_length := raw_length - 1U
@@ -5396,16 +5794,16 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
         if: (raw_length = 0U)
             c.memset(event, 0, c.sizeof(event[0]))
             event\kind := c.LM_P0_STREAM_EVENT_BLANK
-            event\line := line[0]
+            event\line := m\line
             event\column := 1U
             event\offset := line_start
-            lm_p0_advance_layout_line(source, byte_count, line_start, line_end, offset, line)
+            lm_p0_advance_layout_line(source, byte_count, line_start, line_end, (cast: (size_t@) (@ m\offset)), (cast: (size_t@) (@ m\line)))
             has_event[0] := 1
             return: 1
         p := line_start
         level := 0U
         dotted_level := 0
-        if: (((((line[0] = 1U) && (raw_length >= 3U)) && ((cast: (c.uchar) source[p]) = 0xEFU)) && ((cast: (c.uchar) source[(p + 1U)]) = 0xBBU)) && ((cast: (c.uchar) source[(p + 2U)]) = 0xBFU))
+        if: (((((m\line = 1U) && (raw_length >= 3U)) && ((cast: (c.uchar) source[p]) = 0xEFU)) && ((cast: (c.uchar) source[(p + 1U)]) = 0xBBU)) && ((cast: (c.uchar) source[(p + 2U)]) = 0xBFU))
             p := p + 3U
         ---
         if: lm_p0_level_dot_at(source, line_start + raw_length, p) != 0
@@ -5417,7 +5815,7 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
                     p := p + 1U
                 ---
             ---
-            if: (lm_p0_stream_dot_level(document, level, line[0], ((cast: (size_t) (p - line_start)) + 1U), @ level) = 0)
+            if: (lm_p0_stream_dot_level(document, level, m\line, ((cast: (size_t) (p - line_start)) + 1U), @ level) = 0)
                 return: 0
             ---
         else:
@@ -5428,7 +5826,7 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
             text_length := ((line_start + raw_length) - p)
             lm_p0_trim_right(@ text, @ text_length)
             mark_skip := 0U
-            if: (lm_p0_skip_leading_brace_marks(document, text, text_length, line[0], ((cast: (size_t) (text - (source + line_start))) + 1U), @ mark_skip) = 0)
+            if: (lm_p0_skip_leading_brace_marks(document, text, text_length, m\line, ((cast: (size_t) (text - (source + line_start))) + 1U), @ mark_skip) = 0)
                 return: 0
             p := p + mark_skip
             text := (source + p)
@@ -5438,15 +5836,15 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
                 if: ((text_length = 0U) && (mark_skip = 0U))
                     c.memset(event, 0, c.sizeof(event[0]))
                     event\kind := c.LM_P0_STREAM_EVENT_BLANK
-                    event\line := line[0]
+                    event\line := m\line
                     event\column := 1U
                     event\offset := line_start
-                    lm_p0_advance_layout_line(source, byte_count, line_start, line_end, offset, line)
+                    lm_p0_advance_layout_line(source, byte_count, line_start, line_end, (cast: (size_t@) (@ m\offset)), (cast: (size_t@) (@ m\line)))
                     has_event[0] := 1
                     return: 1
-                lm_p0_advance_layout_line(source, byte_count, line_start, line_end, offset, line)
+                lm_p0_advance_layout_line(source, byte_count, line_start, line_end, (cast: (size_t@) (@ m\offset)), (cast: (size_t@) (@ m\line)))
                 continue
-            if: (lm_p0_stream_indent_level(document, indent_stack, 0, group_base_set, indent_column, line[0], ((cast: (size_t) (text - (source + line_start))) + 1U), @ level) = 0)
+            if: (lm_p0_stream_indent_level(document, indent_stack, 0, (cast: (int@) (@ m\group_base_set)), indent_column, m\line, ((cast: (size_t) (text - (source + line_start))) + 1U), @ level) = 0)
                 return: 0
             ---
         text := (source + p)
@@ -5454,7 +5852,7 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
         lm_p0_trim_right(@ text, @ text_length)
         size_t: mark_skip
         mark_skip := 0U
-        if: (lm_p0_skip_leading_brace_marks(document, text, text_length, line[0], ((cast: (size_t) (text - (source + line_start))) + 1U), @ mark_skip) = 0)
+        if: (lm_p0_skip_leading_brace_marks(document, text, text_length, m\line, ((cast: (size_t) (text - (source + line_start))) + 1U), @ mark_skip) = 0)
             return: 0
         p := p + mark_skip
         text := (source + p)
@@ -5464,14 +5862,14 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
             if: (dotted_level && (level > 0U))
                 text_length := 0U
             else:
-                lm_p0_advance_layout_line(source, byte_count, line_start, line_end, offset, line)
+                lm_p0_advance_layout_line(source, byte_count, line_start, line_end, (cast: (size_t@) (@ m\offset)), (cast: (size_t@) (@ m\line)))
                 continue
             ---
         c.memset(event, 0, c.sizeof(event[0]))
         event\level := level
         event\text := text
         event\text_length := text_length
-        event\line := line[0]
+        event\line := m\line
         event\column := ((cast: (size_t) (text - (source + line_start))) + 1U)
         event\offset := (cast: (size_t) (text - source))
         if: ((text_length = 0U) && (level > 0U))
@@ -5479,12 +5877,12 @@ fn: lm_p0_disabled_scan_next_event (c.LmP0Document@: document; c.LmP0IndentStack
         else:
             event\kind := c.LM_P0_STREAM_EVENT_ITEM
         ---
-        lm_p0_advance_layout_line(source, byte_count, line_start, line_end, offset, line)
+        lm_p0_advance_layout_line(source, byte_count, line_start, line_end, (cast: (size_t@) (@ m\offset)), (cast: (size_t@) (@ m\line)))
         has_event[0] := 1
         return: 1
     ---
     return: 1
-end: lm_p0_disabled_scan_next_event
+end: lm_p0_disabled_scan_next
 
 # Original: parser.lm1:3551 lm_p0_disabled_event_is_tail_cutter
 fn: lm_p0_disabled_event_is_tail_cutter (const: (c.LmP0StreamEvent@: event)) int
@@ -5559,69 +5957,125 @@ fn: lm_p0_disabled_state_accept_event (c.LmP0Document@: document; c.LmP0Disabled
     return: 1
 end: lm_p0_disabled_state_accept_event
 
-# Original: parser.lm1:3616 lm_p0_validate_disabled_block
-fn: lm_p0_validate_disabled_block (c.LmP0Document@: document; const: (c.LmP0IndentStack@: indent_stack); int: group_base_set; size_t: first_next_offset; size_t: first_next_line; size_t: base_level; const: (char@: header_text); size_t: header_length; size_t: header_line; size_t: header_column; size_t@: out_offset; size_t@: out_line) int
-    c.LmP0IndentStack@: local_indent
-    c.LmP0DisabledState@: state
-    c.LmP0StreamEvent@: event
-    size_t: offset
-    size_t: line
+# The lines of a disabled block are read from the boundary of an event in its record until the block ends: as
+# lm_p0_validate_disabled_block read them from its locals, with the state of the block (its base level, its lines
+# by their levels) and the clone of the indent stack kept in the record. 1 the block ended: offset and line are
+# the place after it, or the line the stream goes on from; 0 the diagnostic is set (among them 22: the block does
+# not end); 3 need more, with the record as lm_p0_disabled_scan_next leaves it.
+fn: lm_p0_disabled_scan_run (c.LmP0Document@: document; c.LmP0DisabledScan@: m) int
+    c.LmP0DisabledState@: state 0
+    c.LmP0StreamEvent@: event 0
     int: status
-    if: (lm_p0_validate_disabled_item_text(document, header_text, header_length, header_line, header_column) = 0)
-        return: 0
-    local_indent := lm_p0_indent_stack_clone(document, indent_stack, header_line, header_column)
-    if: (local_indent = 0)
-        return: 0
-    state := lm_p0_disabled_state_new(base_level)
-    if: (state = 0)
-        lm_p0_set_diagnostic(document, 1, header_line, header_column, "out of memory while creating disabled block state")
-        lm_p0_indent_stack_delete(local_indent)
-        return: 0
-    event := lm_p0_stream_event_new()
-    if: (event = 0)
-        lm_p0_set_diagnostic(document, 1, header_line, header_column, "out of memory while creating disabled block event")
-        lm_p0_disabled_state_delete(state)
-        lm_p0_indent_stack_delete(local_indent)
-        return: 0
-    offset := first_next_offset
-    line := first_next_line
+    int: answer
+    int: has_event
+    int: done_after_event
+    int: done_before_event
+    size_t: event_offset
+    size_t: event_line
+    state := (cast: (c.LmP0DisabledState@) m\state)
+    event := (cast: (c.LmP0StreamEvent@) m\event)
     status := 1
-    while: (status && (offset <= document\source_length))
-        size_t: event_offset
-        size_t: event_line
-        int: has_event
-        int: done_after_event
-        int: done_before_event
-        event_offset := offset
-        event_line := line
+    while: (status && (m\offset <= document\source_length))
+        event_offset := m\offset
+        event_line := m\line
         c.memset(event, 0, c.sizeof(event[0]))
-        if: (lm_p0_disabled_scan_next_event(document, local_indent, @ group_base_set, @ offset, @ line, event, @ has_event) = 0)
+        has_event := 0
+        answer := lm_p0_disabled_scan_next(document, m, @ has_event)
+        if: (answer = c.LM_P0_STREAM_NEED_MORE)
+            return: 3
+        if: (answer = 0)
             status := 0
             break
         if: (has_event = 0)
-            if: (state\body_started && (state\top_level > state\base_level))
-                lm_p0_set_diagnostic(document, 22, header_line, header_column, "unterminated disabled block")
+            if: ((state\body_started != 0) && (state\top_level > state\base_level))
+                lm_p0_set_diagnostic(document, 22, m\header_line, m\header_column, "unterminated disabled block")
                 status := 0
             ---
             break
+        done_after_event := 0
+        done_before_event := 0
         if: (lm_p0_disabled_state_accept_event(document, state, event, @ done_after_event, @ done_before_event) = 0)
             status := 0
             break
         if: done_before_event
-            offset := event_offset
-            line := event_line
+            m\offset := event_offset
+            m\line := event_line
             break
         if: done_after_event
             break
-        ---
     ---
+    if: (status = 0)
+        return: 0
+    if: (document\diagnostic\code = 0)
+        return: 1
+    return: 0
+end: lm_p0_disabled_scan_run
+
+# The measurement of a disabled block opens at the line after its `%` line (first_next_offset, first_next_line):
+# the indent stack of the stream is cloned as it is at that line, the state of the block and its event are made,
+# and the facts of the `%` line are kept for the event of the block (its level -- the base level of the block --,
+# its line, its column, the offset and the length of its text, the flags of its node). layout and fence are the
+# two scan records of the stream state, borrowed while the measurement lasts. 0 when memory is missing (the
+# diagnostic is set; the record owns nothing then).
+fn: lm_p0_disabled_scan_open (c.LmP0Document@: document; c.LmP0DisabledScan@: m; c.LmP0IndentStack@: indent_stack; int: group_base_set; size_t: first_next_offset; size_t: first_next_line; size_t: base_level; size_t: header_line; size_t: header_column; size_t: header_offset; size_t: header_length; unsigned: node_flags; c.LmP0LayoutScan@: layout; c.LmP0FenceScan@: fence) int
+    c.LmP0IndentStack@: clone 0
+    c.LmP0DisabledState@: state 0
+    c.LmP0StreamEvent@: event 0
+    m\indent := 0
+    m\state := 0
+    m\event := 0
+    m\layout := layout
+    m\fence := fence
+    m\subphase := c.LM_P0_DISABLED_SUB_BOUNDARY
+    m\offset := first_next_offset
+    m\line := first_next_line
+    m\group_base_set := group_base_set
+    m\base_level := base_level
+    m\header_line := header_line
+    m\header_column := header_column
+    m\header_offset := header_offset
+    m\header_length := header_length
+    m\node_flags := node_flags
+    clone := lm_p0_indent_stack_clone(document, indent_stack, header_line, header_column)
+    if: (clone = 0)
+        return: 0
+    m\indent := clone
+    state := lm_p0_disabled_state_new(base_level)
+    if: (state = 0)
+        lm_p0_set_diagnostic(document, 1, header_line, header_column, "out of memory while creating disabled block state")
+        lm_p0_indent_stack_delete(clone)
+        m\indent := 0
+        return: 0
+    m\state := state
+    event := lm_p0_stream_event_new()
+    if: (event = 0)
+        lm_p0_set_diagnostic(document, 1, header_line, header_column, "out of memory while creating disabled block event")
+        lm_p0_disabled_state_delete(state)
+        lm_p0_indent_stack_delete(clone)
+        m\state := 0
+        m\indent := 0
+        return: 0
+    m\event := event
+    return: 1
+end: lm_p0_disabled_scan_open
+
+# What the measurement of a disabled block owns is freed; the facts of its `%` line and the place after the block
+# stay in the record until the step that finishes the block has made the event of it.
+sub: lm_p0_disabled_scan_close (c.LmP0DisabledScan@: m)
+    c.LmP0DisabledState@: state 0
+    c.LmP0IndentStack@: indent 0
+    c.LmP0StreamEvent@: event 0
+    state := (cast: (c.LmP0DisabledState@) m\state)
+    indent := (cast: (c.LmP0IndentStack@) m\indent)
+    event := (cast: (c.LmP0StreamEvent@) m\event)
     lm_p0_stream_event_delete(event)
     lm_p0_disabled_state_delete(state)
-    lm_p0_indent_stack_delete(local_indent)
-    out_offset[0] := offset
-    out_line[0] := line
-    return: (status && (document\diagnostic\code = 0))
-end: lm_p0_validate_disabled_block
+    lm_p0_indent_stack_delete(indent)
+    m\state := 0
+    m\indent := 0
+    m\event := 0
+    m\subphase := c.LM_P0_DISABLED_SUB_BOUNDARY
+end: lm_p0_disabled_scan_close
 
 # A blank physical line (no characters, or only spaces and tabs) closes every open form of the current document back
 # to its root: the full boundary at the virtual level -1 (the author, 2026-11-20). It adds no field, no empty Structure,
@@ -5717,9 +6171,22 @@ fn: lm_p0_stream_state_new (c.LmP0Document@: document) c.LmP0StreamState@
     int: has_last_physical_level
     int: group_base_set
     size_t: last_physical_level
+    c.LmP0LayoutScan@: layout 0
+    c.LmP0FenceScan@: fence 0
     state := (cast: (c.LmP0StreamState@) c.lm_own_new_zero(c.sizeof(state[0])))
     if: state = 0
         lm_p0_set_diagnostic(document, 1, 0U, 0U, "out of memory while creating the stream state")
+        return: 0
+    ---
+    # The two scan records of the state (the slice P0/MIX A2): the layout line and a fence block are scanned through
+    # them; the record of a disabled block is made when the first one is met.
+    layout := (cast: (c.LmP0LayoutScan@) c.lm_own_new_zero(c.sizeof(c.LmP0LayoutScan)))
+    fence := (cast: (c.LmP0FenceScan@) c.lm_own_new_zero(c.sizeof(c.LmP0FenceScan)))
+    if: (layout = 0) || (fence = 0)
+        lm_p0_set_diagnostic(document, 1, 0U, 0U, "out of memory while creating the scan records of the stream state")
+        c.lm_own_delete(fence, 0)
+        c.lm_own_delete(layout, 0)
+        c.lm_own_delete(state, 0)
         return: 0
     ---
     offset := 0U
@@ -5729,6 +6196,8 @@ fn: lm_p0_stream_state_new (c.LmP0Document@: document) c.LmP0StreamState@
     last_physical_level := 0U
     document\root := lm_p0_new_node(document, c.LM_P0_NODE_STRUCTURE)
     if: (document\root = 0)
+        c.lm_own_delete(fence, 0)
+        c.lm_own_delete(layout, 0)
         c.lm_own_delete(state, 0)
         return: 0
     ---
@@ -5746,6 +6215,8 @@ fn: lm_p0_stream_state_new (c.LmP0Document@: document) c.LmP0StreamState@
         lm_p0_stack_delete(stack)
         lm_p0_pending_delimiter_delete(pending)
         lm_p0_pending_mix_delete(pending_mix)
+        c.lm_own_delete(fence, 0)
+        c.lm_own_delete(layout, 0)
         c.lm_own_delete(state, 0)
         return: 0
     ---
@@ -5758,6 +6229,8 @@ fn: lm_p0_stream_state_new (c.LmP0Document@: document) c.LmP0StreamState@
         lm_p0_stack_delete(stack)
         lm_p0_pending_delimiter_delete(pending)
         lm_p0_pending_mix_delete(pending_mix)
+        c.lm_own_delete(fence, 0)
+        c.lm_own_delete(layout, 0)
         c.lm_own_delete(state, 0)
         return: 0
     ---
@@ -5771,6 +6244,10 @@ fn: lm_p0_stream_state_new (c.LmP0Document@: document) c.LmP0StreamState@
     state\has_last_physical_level := has_last_physical_level
     state\group_base_set := group_base_set
     state\last_physical_level := last_physical_level
+    state\phase := c.LM_P0_STREAM_PHASE_TOP
+    state\need_offset := 0U
+    state\layout := layout
+    state\fence := fence
     return: state
 end: lm_p0_stream_state_new
 
@@ -5786,6 +6263,12 @@ sub: lm_p0_stream_state_delete (c.LmP0StreamState@: state)
     int: group_base_set
     size_t: last_physical_level
     lm_p0_parse_stream_load(state, @ offset, @ line, @ indent_stack, @ stack, @ pending, @ pending_mix, @ event, @ has_last_physical_level, @ group_base_set, @ last_physical_level)
+    # What a measurement in progress owns is freed with the state, then its records (the slice P0/MIX A2).
+    if: (state\disabled != 0)
+        lm_p0_disabled_scan_close((cast: (c.LmP0DisabledScan@) state\disabled))
+        c.lm_own_delete((cast: (@) state\disabled), 0)
+    c.lm_own_delete((cast: (@) state\fence), 0)
+    c.lm_own_delete((cast: (@) state\layout), 0)
     lm_p0_stream_event_delete(event)
     lm_p0_indent_stack_delete(indent_stack)
     lm_p0_stack_delete(stack)
@@ -5794,7 +6277,95 @@ sub: lm_p0_stream_state_delete (c.LmP0StreamState@: state)
     c.lm_own_delete(state, 0)
 end: lm_p0_stream_state_delete
 
-# One step of the stream: 1 to go on, 0 with the diagnostic set, 2 at the end of the source.
+# The fence block of the stream step (the slice P0/MIX A2): the scan goes on from the record of the state and its
+# answer is applied. 1 the step is done, 0 the diagnostic is set, 3 need more (the phase stays
+# LM_P0_STREAM_PHASE_FENCE and the position is in the record), 4 the line is no fence block and the step goes on.
+fn: lm_p0_stream_fence_finish (c.LmP0Document@: document; c.LmP0StreamState@: state; size_t: offset; size_t: line; c.LmP0IndentStack@: indent_stack; c.LmP0Stack@: stack; c.LmP0PendingDelimiter@: pending; c.LmP0PendingMix@: pending_mix; c.LmP0StreamEvent@: event; int: has_last_physical_level; int: group_base_set; size_t: last_physical_level) int
+    c.LmP0FenceScan@: scan 0
+    const: (char@: source)
+    int: answer 0
+    size_t: next_offset 0U
+    size_t: next_line 0U
+    scan := (cast: (c.LmP0FenceScan@) state\fence)
+    source := document\source
+    answer := lm_p0_fence_scan_run(document, source, document\source_length, scan, @ next_offset, @ next_line, event)
+    if: (answer = c.LM_P0_STREAM_NEED_MORE)
+        state\phase := c.LM_P0_STREAM_PHASE_FENCE
+        state\need_offset := document\source_length
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
+    state\phase := c.LM_P0_STREAM_PHASE_TOP
+    if: (answer = 2)
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
+    if: (answer = 0)
+        return: 4
+    if: (scan\kind = c.LM_P0_FENCE_RAW_COMMENT)
+        return: lm_p0_parse_stream_leave(state, next_offset, next_line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
+    event\level := lm_p0_stream_block_string_level(stack, pending)
+    if: (lm_p0_pending_mix_flush(document, stack, pending, pending_mix, (cast: (size_t) event\level)) = 0)
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
+    if: (lm_p0_stream_apply_event(document, stack, pending, event) = 0)
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
+    return: lm_p0_parse_stream_leave(state, next_offset, next_line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
+end: lm_p0_stream_fence_finish
+
+# The measurement of a disabled block of the stream step opens in the record of the state (made here at the first
+# block of the stream; the two scan records of the state are its scanners).
+fn: lm_p0_stream_disabled_open (c.LmP0Document@: document; c.LmP0StreamState@: state; c.LmP0IndentStack@: indent_stack; int: group_base_set; size_t: first_next_offset; size_t: first_next_line; size_t: base_level; size_t: header_line; size_t: header_column; size_t: header_offset; size_t: header_length; unsigned: node_flags) int
+    c.LmP0DisabledScan@: m 0
+    c.LmP0LayoutScan@: layout 0
+    c.LmP0FenceScan@: fence 0
+    if: (state\disabled = 0)
+        state\disabled := (cast: (c.LmP0DisabledScan@) c.lm_own_new_zero(c.sizeof(c.LmP0DisabledScan)))
+    if: (state\disabled = 0)
+        lm_p0_set_diagnostic(document, 1, header_line, header_column, "out of memory while creating the measurement of a disabled block")
+        return: 0
+    m := (cast: (c.LmP0DisabledScan@) state\disabled)
+    layout := (cast: (c.LmP0LayoutScan@) state\layout)
+    fence := (cast: (c.LmP0FenceScan@) state\fence)
+    return: lm_p0_disabled_scan_open(document, m, indent_stack, group_base_set, first_next_offset, first_next_line, base_level, header_line, header_column, header_offset, header_length, node_flags, layout, fence)
+end: lm_p0_stream_disabled_open
+
+# Original: parser.lm1:3616 lm_p0_validate_disabled_block
+# The measurement of a disabled block of the stream step goes on from the record of the state and its answer is
+# applied: the lines of the block are read (lm_p0_disabled_scan_run), then the event of the block is made from the
+# facts of its `%` line and applied, and the stream goes on at the place after the block. 1 the step is done, 0 the
+# diagnostic is set, 3 need more: the phase stays LM_P0_STREAM_PHASE_DISABLED and the record keeps the boundary of
+# the event of the block and what the scan of it is inside; the next step starts again at the `%` line.
+fn: lm_p0_stream_disabled_finish (c.LmP0Document@: document; c.LmP0StreamState@: state; size_t: offset; size_t: line; c.LmP0IndentStack@: indent_stack; c.LmP0Stack@: stack; c.LmP0PendingDelimiter@: pending; c.LmP0PendingMix@: pending_mix; c.LmP0StreamEvent@: event; int: has_last_physical_level; int: group_base_set; size_t: last_physical_level) int
+    c.LmP0DisabledScan@: m 0
+    const: (char@: source)
+    const: (char@: text)
+    int: answer 0
+    m := (cast: (c.LmP0DisabledScan@) state\disabled)
+    answer := lm_p0_disabled_scan_run(document, m)
+    if: (answer = c.LM_P0_STREAM_NEED_MORE)
+        state\phase := c.LM_P0_STREAM_PHASE_DISABLED
+        state\need_offset := document\source_length
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
+    lm_p0_disabled_scan_close(m)
+    state\phase := c.LM_P0_STREAM_PHASE_TOP
+    if: (answer = 0)
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
+    source := document\source
+    text := (source + m\header_offset)
+    c.memset(event, 0, c.sizeof(event[0]))
+    event\kind := c.LM_P0_STREAM_EVENT_DISABLED_BLOCK
+    event\level := m\base_level
+    event\node_flags := m\node_flags
+    event\text := text
+    event\text_length := m\header_length
+    event\line := m\header_line
+    event\column := m\header_column
+    event\offset := m\header_offset
+    if: (lm_p0_stream_apply_event(document, stack, pending, event) = 0)
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
+    return: lm_p0_parse_stream_leave(state, m\offset, m\line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
+end: lm_p0_stream_disabled_finish
+
+# One step of the stream: 1 to go on, 0 with the diagnostic set, 2 at the end of the source, 3 `need more` -- a
+# source that is not complete and a byte the step needs has not arrived; the state keeps the place and the
+# measurement in progress, and nothing of the tree, of the stacks, of the pending items or of the diagnostic
+# changed (the slice P0/MIX A2).
 fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: state) int
     const: (char@: source)
     size_t: byte_count
@@ -5814,6 +6385,16 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
     if: offset > byte_count
         return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 2)
     ---
+    if: (document\source_incomplete != 0)
+        # Nothing arrived since the last `need more`: the step answers it again and reads nothing (no observation, no
+        # node). A CR as the last arrived byte may be the first byte of a CRLF: its line break is not known yet.
+        if: (state\need_offset = byte_count)
+            return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
+        if: (source[(byte_count - 1U)] = '\r')
+            state\need_offset := byte_count
+            return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
+        ---
+    ---
     size_t: line_start
     size_t: line_end
     size_t: raw_length
@@ -5827,24 +6408,48 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
     int: group_tail
     size_t: mix_prefix_start
     size_t: mix_prefix_end
+    c.LmP0LayoutScan@: layout 0
+    c.LmP0FenceScan@: fence 0
+    int: fence_answer 0
     line_start := offset
-    if: lm_p0_scan_raw_comment_block(document, source, byte_count, line_start, line, @ offset, @ line)
-        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
-    if: (document\diagnostic\code != 0)
-        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
-    if: lm_p0_scan_block_string_event(document, source, byte_count, line_start, line, event, @ offset, @ line)
-        event\level := lm_p0_stream_block_string_level(stack, pending)
-        if: (lm_p0_pending_mix_flush(document, stack, pending, pending_mix, (cast: (size_t) event\level)) = 0)
-            return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
-        if: (lm_p0_stream_apply_event(document, stack, pending, event) = 0)
-            return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
-        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
-    if: (document\diagnostic\code != 0)
-        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
+    if: (state\phase = c.LM_P0_STREAM_PHASE_DISABLED)
+        return: lm_p0_stream_disabled_finish(document, state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level)
+    if: (state\phase = c.LM_P0_STREAM_PHASE_FENCE)
+        return: lm_p0_stream_fence_finish(document, state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level)
+    # A fence block at the start of the line -- a raw comment block, or a block string -- is read through the record of
+    # the state, and its answer is applied there (lm_p0_stream_fence_finish).
+    if: ((state\phase = c.LM_P0_STREAM_PHASE_TOP) && (line_start < byte_count)) && ((source[line_start] = '*') || (source[line_start] = '='))
+        fence := (cast: (c.LmP0FenceScan@) state\fence)
+        if: (source[line_start] = '*')
+            lm_p0_fence_scan_start(fence, c.LM_P0_FENCE_RAW_COMMENT, line_start, line)
+        else:
+            lm_p0_fence_scan_start(fence, c.LM_P0_FENCE_BLOCK_STRING, line_start, line)
+        ---
+        fence_answer := lm_p0_stream_fence_finish(document, state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level)
+        if: (fence_answer != 4)
+            return: fence_answer
+        ---
+    ---
     # The first line of a bracket group's document is the rest of the line the bracket stands on: it has no
     # indent of its own, its dots are text, and a bracket opened on it is continued as that whole line is.
     group_tail := ((document\group != 0) && (line_start = 0U))
-    line_end := lm_p0_find_layout_line_end_from(source, byte_count, offset, group_tail, (cast: (size_t) document\group_indent), (cast: (size_t) document\group_dots))
+    # The layout line is applied only when its end is known (the slice P0/MIX A2). The scan keeps its record in the
+    # state: with a source that is not complete it stops where a byte it needs has not arrived, the step answers
+    # `need more`, and nothing of the line is applied.
+    layout := (cast: (c.LmP0LayoutScan@) state\layout)
+    if: (state\phase = c.LM_P0_STREAM_PHASE_TOP)
+        lm_p0_layout_scan_start(source, byte_count, layout, offset, group_tail, (cast: (size_t) document\group_indent), (cast: (size_t) document\group_dots))
+    if: (lm_p0_layout_scan_run(document, source, byte_count, layout) = c.LM_P0_STREAM_NEED_MORE)
+        # A scan that examined nothing of the line leaves the step at its top: the next step starts the line again,
+        # as a fence block may open it.
+        state\phase := c.LM_P0_STREAM_PHASE_LAYOUT
+        if: ((layout\scan_index = line_start) && (layout\token = c.LM_P0_LAYOUT_TOKEN_NONE)) && ((layout\region = c.LM_P0_LAYOUT_REGION_LINE) && (layout\depth = 0U))
+            state\phase := c.LM_P0_STREAM_PHASE_TOP
+        ---
+        state\need_offset := byte_count
+        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
+    state\phase := c.LM_P0_STREAM_PHASE_TOP
+    line_end := layout\scan_index
     raw_length := (line_end - line_start)
     if: ((raw_length > 0U) && (source[((line_start + raw_length) - 1U)] = '\r'))
         raw_length := raw_length - 1U
@@ -5960,8 +6565,6 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
         size_t: header_column
         size_t: next_offset
         size_t: next_line
-        size_t: disabled_next_offset
-        size_t: disabled_next_line
         size_t: skip
         node_flags := node_flags | c.LM_P0_NODE_INACTIVE
         marker_column := ((cast: (size_t) (text - (source + line_start))) + 1U)
@@ -5979,22 +6582,14 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
         next_offset := line_start
         next_line := line
         lm_p0_advance_layout_line(source, byte_count, line_start, line_end, @ next_offset, @ next_line)
-        if: (lm_p0_validate_disabled_block(document, indent_stack, group_base_set, next_offset, next_line, level, text, text_length, line, header_column, @ disabled_next_offset, @ disabled_next_line) = 0)
+        if: (lm_p0_validate_disabled_item_text(document, text, text_length, line, header_column) = 0)
             return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
-        c.memset(event, 0, c.sizeof(event[0]))
-        event\kind := c.LM_P0_STREAM_EVENT_DISABLED_BLOCK
-        event\level := level
-        event\node_flags := node_flags
-        event\text := text
-        event\text_length := text_length
-        event\line := line
-        event\column := header_column
-        event\offset := (cast: (size_t) (text - source))
-        if: (lm_p0_stream_apply_event(document, stack, pending, event) = 0)
+        # The lines of the block are read through the record of the state (lm_p0_stream_disabled_open,
+        # lm_p0_stream_disabled_finish): with a source that is not complete the measurement may answer `need more`
+        # and go on from its record; the next step starts again at the `%` line.
+        if: (lm_p0_stream_disabled_open(document, state, indent_stack, group_base_set, next_offset, next_line, level, line, header_column, ((cast: (size_t) (text - source))), text_length, node_flags) = 0)
             return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 0)
-        offset := disabled_next_offset
-        line := disabled_next_line
-        return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
+        return: lm_p0_stream_disabled_finish(document, state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level)
     c.memset(event, 0, c.sizeof(event[0]))
     event\level := level
     event\node_flags := node_flags
@@ -6047,10 +6642,11 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
     return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, 1)
 end: lm_p0_parse_stream_step
 
-# The whole stream from its start, as before the record existed: the initial state, every step to the end of the
-# source, then what stands at the end (the pending MIX, the pending delimiter), and the state is freed.
-fn: lm_p0_parse_stream (c.LmP0Document@: document) int
-    c.LmP0StreamState@: state 0
+# The steps of the stream over a state that exists (the slice P0/MIX A2), then what stands at the end: the steps
+# run while they answer 1. At 3 (`need more`) the state is left as it is for the reader that goes on with it, and
+# nothing of the end runs. At 0 (the diagnostic is set) or 2 (the end of the source) the pending MIX is flushed
+# and the pending delimiter resolved; the caller frees the state. The answer of the last step: 0, 2 or 3.
+fn: lm_p0_parse_stream_state (c.LmP0Document@: document; c.LmP0StreamState@: state) int
     int: step 1
     size_t: offset
     size_t: line
@@ -6062,13 +6658,11 @@ fn: lm_p0_parse_stream (c.LmP0Document@: document) int
     int: has_last_physical_level
     int: group_base_set
     size_t: last_physical_level
-    state := lm_p0_stream_state_new(document)
-    if: state = 0
-        return: 0
-    ---
     while: step = 1
         step := lm_p0_parse_stream_step(document, state)
     ---
+    if: (step = c.LM_P0_STREAM_NEED_MORE)
+        return: step
     lm_p0_parse_stream_load(state, @ offset, @ line, @ indent_stack, @ stack, @ pending, @ pending_mix, @ event, @ has_last_physical_level, @ group_base_set, @ last_physical_level)
     if: (step != 0 && (lm_p0_pending_mix_flush(document, stack, pending, pending_mix, lm_p0_stream_block_string_level(stack, pending)) = 0))
         step := 0
@@ -6076,8 +6670,23 @@ fn: lm_p0_parse_stream (c.LmP0Document@: document) int
     if: (step != 0 && (lm_p0_stream_resolve_pending_delimiter(document, stack, pending, (cast: (size_t) -1)) = 0))
         step := 0
     ---
+    return: step
+end: lm_p0_parse_stream_state
+
+# Original: parser.lm1:3677 lm_p0_parse_stream
+# The whole stream from its start, as before the record existed: the initial state, every step to the end of the
+# source, then what stands at the end (the pending MIX, the pending delimiter), and the state is freed. The way of
+# a whole buffer and of a nested document: their sources are complete, so no step answers `need more`. 1 when the
+# source is read and no diagnostic stands, 0 otherwise.
+fn: lm_p0_parse_stream (c.LmP0Document@: document) int
+    c.LmP0StreamState@: state 0
+    int: status 0
+    state := lm_p0_stream_state_new(document)
+    if: state = 0
+        return: 0
+    status := lm_p0_parse_stream_state(document, state)
     lm_p0_stream_state_delete(state)
-    return: (step != 0 && (document\diagnostic\code = 0))
+    return: (status != 0 && (document\diagnostic\code = 0))
 end: lm_p0_parse_stream
 
 # Original: parser.lm1:3964 lm_p0_structure_recount
@@ -6696,52 +7305,201 @@ sub: lm_p0_probe_anchor (c.LmP0Document@: document; const: (char@: anchor_pointe
     ---
 end: lm_p0_probe_anchor
 
-fn: lm_p0_parse_bytes (const: (char@: source); size_t: source_length; c.LmP0Document@@: out_document) int
-    return: lm_p0_parse_bytes_observed(source, source_length, 0, out_document)
-end: lm_p0_parse_bytes
-
-# lm_p0_parse_bytes with the observation of the bounded forms: the probe of the consumer (0: off) is attached to the
-# document before its first byte is read. The document does not own the probe.
-fn: lm_p0_parse_bytes_observed (const: (char@: source); size_t: source_length; c.LmP0BoundaryProbe@: probe; c.LmP0Document@@: out_document) int
-    c.LmP0Document@: document
-    if: (out_document = 0)
-        return: 1
-    out_document[0] := 0
+# The document of a reading (the slice P0/MIX A2): the record and its owners, for a whole buffer and for a source
+# that arrives in parts. The document does not own the probe (0: none). 0 when memory is missing.
+fn: lm_p0_document_new (c.LmP0BoundaryProbe@: probe) c.LmP0Document@
+    c.LmP0Document@: document 0
     document := (cast: (c.LmP0Document@) c.lm_own_new_zero(c.sizeof(document[0])))
     if: (document = 0)
-        return: 1
+        return: 0
     if: (lm_p0_document_init_owners(document) != 0)
         c.lm_own_delete(document, 0)
-        return: 1
-    if: (source = 0)
-        source := ""
-        source_length := 0U
-    ---
-    document\source_length := source_length
-    document\source := c.lm_own_arena_copy_bytes(document\source_owner, source, document\source_length)
+        return: 0
     document\probe := probe
-    if: (document\source = 0)
-        lm_p0_document_destroy_owners(document)
-        c.lm_own_delete(document, 0)
-        return: 1
-    if: lm_p0_parse_stream(document)
+    return: document
+end: lm_p0_document_new
+
+# What stands after the stream of a document has run (read: the stream answered 1): the passes over the tree, the
+# check of the conditionals, and the cut or the freeze of the tree. 0, or the code of the diagnostic.
+fn: lm_p0_parse_end (c.LmP0Document@: document; int: read) int
+    const: (char@: source)
+    size_t: source_length 0U
+    source := document\source
+    source_length := document\source_length
+    if: read
         if: lm_p0_postprocess_node(document, (cast: (c.LmP0Node@) document\root))
             lm_p0_close_empty_by_end_in_node((cast: (c.LmP0Node@) document\root))
         ---
-        if: (document\diagnostic\code = 0) && lm_p0_source_has_question(source, source_length) != 0
+        if: ((document\diagnostic\code = 0) && lm_p0_source_has_question(source, source_length) != 0)
             lm_p0_check_conditionals_node(document, (cast: (c.LmP0Node@) document\root))
         ---
+    ---
     if: (document\diagnostic\code = 0)
         if: (c.lm_own_tree_cut(document\tree_arena) != 0)
             lm_p0_set_diagnostic(document, 1, 0U, 0U, "out of memory while promoting parser lazy text edges")
         else:
             lm_p0_document_freeze_tree(document)
         ---
-    out_document[0] := document
+    ---
     if: (document\diagnostic\code = 0)
         return: 0
     return: (cast: (int) document\diagnostic\code)
+end: lm_p0_parse_end
+
+# A whole source that lies in the document is read: the stream from its start, then what stands after it.
+# 0, or the code of the diagnostic.
+fn: lm_p0_parse_read (c.LmP0Document@: document) int
+    int: read 0
+    read := lm_p0_parse_stream(document)
+    return: lm_p0_parse_end(document, read)
+end: lm_p0_parse_read
+
+fn: lm_p0_parse_bytes (const: (char@: source); size_t: source_length; c.LmP0Document@@: out_document) int
+    return: lm_p0_parse_bytes_observed(source, source_length, 0, out_document)
+end: lm_p0_parse_bytes
+
+# lm_p0_parse_bytes with the observation of the bounded forms: the probe of the consumer (0: off) is attached to the
+# document before its first byte is read. The document does not own the probe. The bytes are copied into the source
+# of the document, which is complete; the reading is lm_p0_parse_read. 0, or the code of the diagnostic.
+fn: lm_p0_parse_bytes_observed (const: (char@: source); size_t: source_length; c.LmP0BoundaryProbe@: probe; c.LmP0Document@@: out_document) int
+    c.LmP0Document@: document 0
+    int: status 0
+    if: (out_document = 0)
+        return: 1
+    out_document[0] := 0
+    document := lm_p0_document_new(probe)
+    if: (document = 0)
+        return: 1
+    if: (source = 0)
+        source := ""
+        source_length := 0U
+    ---
+    document\source_length := source_length
+    document\source_capacity := source_length
+    document\source := c.lm_own_arena_copy_bytes(document\source_owner, source, document\source_length)
+    if: (document\source = 0)
+        lm_p0_document_destroy_owners(document)
+        c.lm_own_delete(document, 0)
+        return: 1
+    status := lm_p0_parse_read(document)
+    out_document[0] := document
+    return: status
 end: lm_p0_parse_bytes_observed
+
+# The sequential input (the slice P0/MIX A2): one automaton for a file, a buffer and a source that arrives in
+# parts. A reader opens a document whose source is empty and not complete (lm_p0_parse_begin), appends bytes at its
+# right end (lm_p0_parse_append) and lets the automaton read on (lm_p0_parse_continue); the last append says that
+# the source ends there. The steps are those of a whole buffer (lm_p0_parse_stream_state over
+# lm_p0_parse_stream_step). A step that needs a byte that has not arrived answers `need more`, and its state -- the
+# place in the source, what is pending and the measurement in progress -- stays in the document until the reader
+# goes on. At `need more` nothing of the tree, of the stacks, of the pending items or of the diagnostic has
+# changed. The source only grows: bytes that arrived do not change.
+# lm_p0_parse_begin: the document, with the probe of the consumer (0: none) and the state of its stream.
+# 0, or 1 when memory is missing.
+fn: lm_p0_parse_begin (c.LmP0BoundaryProbe@: probe; c.LmP0Document@@: out_document) int
+    c.LmP0Document@: document 0
+    c.LmP0StreamState@: state 0
+    char@: block 0
+    if: (out_document = 0)
+        return: 1
+    out_document[0] := 0
+    document := lm_p0_document_new(probe)
+    if: (document = 0)
+        return: 1
+    block := (cast: (char@) c.lm_own_arena_new_zero(document\source_owner, 1U))
+    if: (block = 0)
+        lm_p0_document_destroy_owners(document)
+        c.lm_own_delete(document, 0)
+        return: 1
+    document\source := block
+    document\source_incomplete := 1
+    state := lm_p0_stream_state_new(document)
+    if: (state = 0)
+        lm_p0_document_destroy_owners(document)
+        c.lm_own_delete(document, 0)
+        return: 1
+    document\stream := state
+    out_document[0] := document
+    return: 0
+end: lm_p0_parse_begin
+
+# lm_p0_parse_append: count bytes are added at the right end of the source. Nothing is read. The block of the source
+# is made larger when the bytes do not fit (its capacity doubles); it is a new block then and the old one is freed:
+# the state of the stream keeps offsets and makes a pointer again where it needs one. complete != 0 says that the
+# source ends with these bytes: the document is complete from here on and takes no more. 0, or 1 when the document
+# takes no more bytes (its source is complete) or memory is missing; then it is as it was.
+fn: lm_p0_parse_append (c.LmP0Document@: document; const: (char@: bytes); size_t: count; int: complete) int
+    size_t: needed 0U
+    size_t: capacity 0U
+    size_t: arrived 0U
+    char@: block 0
+    char@: target 0
+    if: ((document = 0) || (document\source_incomplete = 0))
+        return: 1
+    arrived := document\source_length
+    needed := (arrived + count)
+    if: (needed > document\source_capacity)
+        capacity := (document\source_capacity * 2U)
+        if: (capacity < needed)
+            capacity := needed
+        block := c.lm_own_arena_grow_bytes(document\source_owner, (cast: (@) document\source), arrived, (capacity + 1U))
+        if: (block = 0)
+            return: 1
+        document\source := block
+        document\source_capacity := capacity
+    ---
+    target := (cast: (char@) document\source)
+    target := target + arrived
+    if: ((bytes != 0) && (count > 0U))
+        c.memcpy(target, bytes, count)
+    document\source_length := needed
+    target[count] := '\0'
+    if: (document\root != 0)
+        # The root covers the source as far as it is known: as the whole buffer knows it from its first step, and also
+        # the tail a reader appends after a diagnostic ended the reading.
+        document\root\span\length := needed
+    ---
+    if: (complete != 0)
+        document\source_incomplete := 0
+    return: 0
+end: lm_p0_parse_append
+
+# The end of a reading in parts, once: the root of the tree covers the whole source, then what stands after the
+# reading (lm_p0_parse_end). status is the answer of the stream (lm_p0_parse_stream_state).
+fn: lm_p0_parse_finish (c.LmP0Document@: document; int: status) int
+    int: read 0
+    if: (document\root != 0)
+        document\root\span\length := document\source_length
+    ---
+    read := 0
+    if: ((status != 0) && (document\diagnostic\code = 0))
+        read := 1
+    ---
+    return: lm_p0_parse_end(document, read)
+end: lm_p0_parse_finish
+
+# lm_p0_parse_continue: the automaton reads on. 0: the source is read to its end, the document is finished (the
+# passes after the reading ran once) and it is accepted; 3, `need more`: the state stays in the document and the
+# reader appends and calls again; the code of the diagnostic otherwise -- the first diagnostic stands, nothing is
+# read after it, and the reader may append the rest of the source to it. A call that finds no state (the reading
+# ended) answers the status of the document and changes nothing.
+fn: lm_p0_parse_continue (c.LmP0Document@: document) int
+    c.LmP0StreamState@: state 0
+    int: status 0
+    if: (document = 0)
+        return: 1
+    state := (cast: (c.LmP0StreamState@) document\stream)
+    if: (state = 0)
+        if: (document\diagnostic\code = 0)
+            return: 0
+        return: (cast: (int) document\diagnostic\code)
+    status := lm_p0_parse_stream_state(document, state)
+    if: (status = c.LM_P0_STREAM_NEED_MORE)
+        return: status
+    document\stream := 0
+    lm_p0_stream_state_delete(state)
+    return: lm_p0_parse_finish(document, status)
+end: lm_p0_parse_continue
 
 # Original: parser.lm1:4408 lm_p0_parse_string
 fn: lm_p0_parse_string (const: (char@: source); c.LmP0Document@@: out_document) int
@@ -6826,11 +7584,17 @@ fn: lm_p0_path_has_extension (const: (char@: path); const: (char@: extension)) i
 end: lm_p0_path_has_extension
 
 # Original: parser.lm1:4481 lm_p0_document_destroy
+# A document is freed with the state of a stream that is still in it (a reading in parts that the reader left).
 sub: lm_p0_document_destroy (c.LmP0Document@: document)
+    c.LmP0StreamState@: stream 0
     if: (document = 0)
         return
     if: lm_p0_document_owners_belong_to_actor(document) = 0
         return
+    stream := (cast: (c.LmP0StreamState@) document\stream)
+    if: (stream != 0)
+        document\stream := 0
+        lm_p0_stream_state_delete(stream)
     lm_p0_document_destroy_owners(document)
     c.lm_own_delete(document, 0)
 end: lm_p0_document_destroy

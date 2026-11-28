@@ -1,0 +1,28 @@
+structure fields=10
+  frame head="x" body=structure fields=1
+    atom "`a.b`"
+  frame head="y" body=structure fields=1
+    atom ""M🙂{a}""
+      MIX at 3 structure fields=1
+        atom "a"
+  frame head="c" body=structure fields=1
+    atom ""a\"b{d}e""
+      MIX at 5 structure fields=1
+        atom "d"
+  frame head="d" body=structure fields=1
+    atom "`a``b`"
+  frame head="e" body=structure fields=1
+    atom "'q'"
+  frame head="f" body=structure fields=1
+    atom "L"g""
+  frame head="g" body=structure fields=1
+    atom """"py ( ) [ ] string""""
+  frame head="long" body=structure fields=1
+    atom ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)""
+  frame head="name" body=structure fields=1
+    atom "`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+  frame head="h" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+PARTS parts 20 need-more 10 readings 10 equal 10 moves 20

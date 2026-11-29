@@ -1412,16 +1412,19 @@ fn: lmx_graph_fn_written_within (c.LmxGraph@: g; c.Lmx@: code) int
 # themselves.
 fn: lmx_graph_callee_data (c.LmxGraph@: g; c.Lmx@: code) c.Lmx@
     c.Lmx@: owner 0
+    char@: code_name 0
+    char@: record_name 0
     if: code = 0 || lmx_graph_fn_written_within(g, code) != 0
         return: code
     owner := (cast: (c.Lmx@) code\parent)
     if: owner = 0
         # The S2 counter (opus; Fable, section 23.4; not for publication): a launch that takes the parent-0 branch on
         # the accepted kernel, by the name of its code.
-        if: c.lmx_graph_name_of(g, (cast: (@) code)) = 0
+        code_name := c.lmx_graph_name_of(g, (cast: (@) code))
+        if: code_name = 0
             c.fputs("S2-NULL-PARENT -\n", c.stderr)
         else:
-            c.fprintf(c.stderr, "S2-NULL-PARENT %s\n", c.lmx_graph_name_of(g, (cast: (@) code)))
+            c.fprintf(c.stderr, "S2-NULL-PARENT %s\n", code_name)
         ---
         return: code
     # The second S2 counter (Fable, FABLE-OPUS-S2-COUNTER-20261129-01): the data returned is a record of modifiers as a
@@ -1429,10 +1432,12 @@ fn: lmx_graph_callee_data (c.LmxGraph@: g; c.Lmx@: code) c.Lmx@
     if: c.lmx_graph_kind(g, (cast: (@) owner)) = 4 && c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, (cast: (@) owner))) = 3 && owner\parent != 0
         if: lmx_graph_field_limit(g, (cast: (c.Lmx@) owner\parent), (cast: (@) owner)) < c.lmx_graph_count((cast: (c.Lmx@) owner\parent))
             if: lmx_graph_marked_count(g, (cast: (c.Lmx@) owner\parent), lmx_graph_field_limit(g, (cast: (c.Lmx@) owner\parent), (cast: (@) owner))) != 0U
-                if: c.lmx_graph_name_of(g, (cast: (@) code)) = 0
-                    c.fprintf(c.stderr, "S2-RECORD-PARENT - %s\n", c.lmx_graph_name_of(g, (cast: (@) owner)))
+                code_name := c.lmx_graph_name_of(g, (cast: (@) code))
+                record_name := c.lmx_graph_name_of(g, (cast: (@) owner))
+                if: code_name = 0
+                    c.fprintf(c.stderr, "S2-RECORD-PARENT - %s\n", record_name)
                 else:
-                    c.fprintf(c.stderr, "S2-RECORD-PARENT %s %s\n", c.lmx_graph_name_of(g, (cast: (@) code)), c.lmx_graph_name_of(g, (cast: (@) owner)))
+                    c.fprintf(c.stderr, "S2-RECORD-PARENT %s %s\n", code_name, record_name)
                 ---
             ---
         ---

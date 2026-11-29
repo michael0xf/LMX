@@ -8,9 +8,10 @@
     )
 )
 @: main_case (
+    @: top Observed
     main(
         touch_case\touch()
-        Observed\done := 9
+        top\done := 9
     )
 )
 main_case\main()

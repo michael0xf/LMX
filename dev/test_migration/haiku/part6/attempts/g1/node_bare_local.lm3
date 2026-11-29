@@ -1,19 +1,20 @@
 @: Observed (
-    int: x 10
+    int: x 0
     int: r 0
 )
 @: probe_case (
+    int: x 10
     return: int
     probe(
-        int: x 10
         x := x + 1
-        Observed\x := 30
-        return: x * 100 + Observed\x
+        node\x := 30
+        return: x * 100 + node\x
     )
 )
 int: r probe_case\probe()
 @: main_case (
     main(
+        Observed\x := probe_case\x
         Observed\r := r
     )
 )

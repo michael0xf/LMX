@@ -1,14 +1,11 @@
 @: Observed (
     int: r 0
 )
-@: Store (
-    int: x 10
-)
 @: probe_case (
     dynamic: int: x
     return: int
     probe(
-        return: x * 100 + Store\x
+        return: x * 100 + node\x
     )
 )
 @: caller_case (

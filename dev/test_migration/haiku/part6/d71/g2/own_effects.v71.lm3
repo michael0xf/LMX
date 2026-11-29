@@ -32,7 +32,7 @@
 )
 int: first mytest_case\mytest(a_case\a(5))
 int: after_first a_case\calls
-int: second mytest_case\mytest(a_case\a(5))
+int: second mytest_case\mytest(a := a_case\a(5))
 int: after_second a_case\calls
 int: original 5
 int: altered alter_case\alter(original)

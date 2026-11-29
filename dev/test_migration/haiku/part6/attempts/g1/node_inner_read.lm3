@@ -5,7 +5,7 @@
     int: total 7
     return: int
     inner(
-        return: outer_case\total
+        return: node\total
     )
     outer(
         int: r inner()

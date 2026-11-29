@@ -1,13 +1,11 @@
 @: Observed (
     int: seen 0
 )
-@: Store (
-    int: hits 4
-)
 @: read_case (
+    int: hits 4
     return: int
     read(
-        return: Store\hits
+        return: node\hits
     )
 )
 int: seen read_case\read()

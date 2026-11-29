@@ -10,8 +10,9 @@
     int: in_code 0
     main(
         in_code := length(Holder\[1]Model)
-        Observed\seen := length(Holder\[1]Model)
         Observed\seen_in_code := in_code
     )
 )
 main_case\main()
+int: seen length(main_case\Holder\[1]Model)
+Observed\seen := seen

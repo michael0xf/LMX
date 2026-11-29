@@ -4,7 +4,7 @@
 @: main_case (
     int: hits 4
     Bump(
-        main_case\hits := main_case\hits + 1
+        node\hits := hits + 1
     )
     main(
         Bump()

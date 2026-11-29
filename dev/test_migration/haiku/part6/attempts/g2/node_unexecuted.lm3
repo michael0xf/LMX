@@ -1,14 +1,12 @@
 @: Observed (
     int: r 0
 )
-@: Store (
-    int: hits 4
-)
 @: f_case (
+    int: hits 4
     return: int
     f(
         if: 0
-            return: Store\hits
+            return: node\hits
         end: if
         return: 7
     )

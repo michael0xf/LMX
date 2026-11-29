@@ -7,7 +7,7 @@
     int: total 4
     return: int
     inner(
-        outer_case\total := outer_case\total + 5
+        node\total := total + 5
     )
     outer(
         inner()

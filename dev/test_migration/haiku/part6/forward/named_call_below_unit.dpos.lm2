@@ -1,0 +1,25 @@
+# The unit twin of named_call_below_os.lm2: os_bump at the unit's root, declared below the named Structure that
+# calls it. Entry 7.
+@: D (
+    int: hits 0
+    @: Counter (
+        int: n 3
+        int: r D\os_bump_case\os_bump(n)
+    )
+    @: os_bump_case (
+        int: v
+        return: int
+        os_bump:
+            D\hits := D\hits + v
+            return: 0
+        end: os_bump
+    )
+    @: count_case (
+        return: int
+        count:
+            return: D\hits
+        end: count
+    )
+)
+send: exit(exit_code: D\count_case\count() + 4; stdout: ""; stderr: "")
+return

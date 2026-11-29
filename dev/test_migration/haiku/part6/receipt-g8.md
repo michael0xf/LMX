@@ -60,4 +60,4 @@
 - e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
 - 788db06396b20c6182255d3a8d67885a5290b8c99938b3e108c78eb09fd1d202  part6/attempts/g8/struct_launch_literal.lm3  (класс A)
 - f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
-- 927c158adbee550b48cf4b0a4ac8a0e6a27069854c25510ce5117f86908f720c  part6/attempts/g8/decision.tsv
+- 64b2ecf7525ebd6907ada9e4d688873faa75b090ff8cdc5364526a041a46db10  part6/attempts/g8/decision.tsv

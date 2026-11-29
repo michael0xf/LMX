@@ -1,0 +1,22 @@
+# The unit twin of root_vertical_above_os.lm2: `os_bump:` with its argument below, above the unit's own os_bump.
+# Entry 7.
+@: D (
+    int: hits 0
+    @: os_bump_case (
+        int: v
+        return: int
+        os_bump:
+            D\hits := D\hits + v
+            return: 0
+        end: os_bump
+    )
+    int: z D\os_bump_case\os_bump(3)
+    @: count_case (
+        return: int
+        count:
+            return: D\hits
+        end: count
+    )
+)
+send: exit(exit_code: D\count_case\count() + 4; stdout: ""; stderr: "")
+return

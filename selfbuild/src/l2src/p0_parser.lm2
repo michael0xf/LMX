@@ -749,24 +749,109 @@ fn: lm_p0_level_dot_at (const: (char@: text); size_t: end_index; size_t: index) 
     return: 1
 end: lm_p0_level_dot_at
 
-# Original: parser.lm1:690 lm_p0_scan_layout_prefix
-sub: lm_p0_scan_layout_prefix (const: (char@: source); size_t: byte_count; size_t: start; size_t@: out_offset; size_t@: out_indent_column; size_t@: out_dot_level)
-    size_t: p
-    size_t: indent_column
-    size_t: dot_level
-    lm_p0_scan_indent_column(source, start, byte_count, @ p, @ indent_column)
-    dot_level := 0U
-    while: lm_p0_level_dot_at(source, byte_count, p) != 0
-        dot_level := dot_level + 1U
-        p := p + 1U
-        while: p < byte_count && c.lm_p0_is_horizontal_space(source[p]) != 0
-            p := p + 1U
+# One step of the scan of the prefix of a layout line: the indent and the level dots, by the rules of
+# lm_p0_scan_indent_column and of the one-shot scan this step replaces -- the indent is the horizontal space before the
+# first level dot (a tab goes to its stop); a dot is a level unless `(` stands after it (lm_p0_level_dot_at); the space
+# after a level dot is passed and counts for no indent. The step reads from the position the record keeps, each arrived
+# byte once (the follow-up of the slice P0/MIX A2: nothing is measured again at an append), and stops where the first
+# byte that is neither stands. 1: the result is in the record -- prefix_offset is the content offset, prefix_indent the
+# indent, prefix_dots the dots, prefix_stage 0. 3, `need more`: the source is not complete and the next byte is needed
+# -- the end of the arrived bytes, or the byte after a dot that is their last (the dot of a level or the `.` of
+# `.(E)op`: undecided until that byte arrives). The record then keeps the position and what is counted so far.
+fn: lm_p0_prefix_scan_step (const: (char@: source); size_t: byte_count; int: incomplete; c.LmP0LayoutScan@: scan) int
+    while: (scan\prefix_stage != 0)
+        if: (scan\prefix_offset >= byte_count)
+            if: (incomplete != 0)
+                return: c.LM_P0_STREAM_NEED_MORE
+            ---
+            scan\prefix_stage := 0
+            return: 1
+        ---
+        if: (scan\prefix_stage = 1)
+            # The indent before the first level dot.
+            if: (c.lm_p0_is_horizontal_space(source[scan\prefix_offset]) = 0)
+                scan\prefix_stage := 2
+            else:
+                if: (source[scan\prefix_offset] = '\t')
+                    scan\prefix_indent := lm_p0_indent_tab_column(scan\prefix_indent)
+                else:
+                    scan\prefix_indent := (scan\prefix_indent + 1U)
+                ---
+                scan\prefix_offset := (scan\prefix_offset + 1U)
+            ---
+        else:
+            if: (scan\prefix_stage = 3)
+                # The space after a level dot: passed, counted for no indent.
+                if: (c.lm_p0_is_horizontal_space(source[scan\prefix_offset]) = 0)
+                    scan\prefix_stage := 2
+                else:
+                    scan\prefix_offset := (scan\prefix_offset + 1U)
+                ---
+            else:
+                if: (source[scan\prefix_offset] != '.')
+                    scan\prefix_stage := 0
+                    return: 1
+                ---
+                if: ((scan\prefix_offset + 1U) >= byte_count)
+                    if: (incomplete != 0)
+                        return: c.LM_P0_STREAM_NEED_MORE
+                    ---
+                    # A dot alone at the end of a complete source is a level dot (lm_p0_level_dot_at).
+                    scan\prefix_dots := (scan\prefix_dots + 1U)
+                    scan\prefix_offset := (scan\prefix_offset + 1U)
+                else:
+                    if: (source[(scan\prefix_offset + 1U)] = '(')
+                        scan\prefix_stage := 0
+                        return: 1
+                    ---
+                    scan\prefix_dots := (scan\prefix_dots + 1U)
+                    scan\prefix_offset := (scan\prefix_offset + 1U)
+                    scan\prefix_stage := 3
+                ---
+            ---
         ---
     ---
-    out_offset[0] := p
-    out_indent_column[0] := indent_column
-    out_dot_level[0] := dot_level
+    return: 1
+end: lm_p0_prefix_scan_step
+
+# The prefix of the line that starts at `from`, for a scan whose source may be incomplete: a measurement that starts
+# at another place begins anew; the same place goes on from where the record stopped. 1: the result is in the record
+# (lm_p0_prefix_scan_step). 3: the next byte is needed.
+fn: lm_p0_layout_scan_prefix (const: (char@: source); size_t: byte_count; int: incomplete; c.LmP0LayoutScan@: scan; size_t: from) int
+    if: (scan\prefix_from != from)
+        scan\prefix_from := from
+        scan\prefix_offset := from
+        scan\prefix_indent := 0U
+        scan\prefix_dots := 0U
+        scan\prefix_stage := 1
+    ---
+    return: lm_p0_prefix_scan_step(source, byte_count, incomplete, scan)
+end: lm_p0_layout_scan_prefix
+
+# Original: parser.lm1:690 lm_p0_scan_layout_prefix. The prefix of a whole input: the one step over a record of its
+# own; the source is complete, so the step answers 1 and the result stands in the record.
+sub: lm_p0_scan_layout_prefix (const: (char@: source); size_t: byte_count; size_t: start; size_t@: out_offset; size_t@: out_indent_column; size_t@: out_dot_level)
+    c.LmP0LayoutScan: scan
+    c.LmP0LayoutScan@: record 0
+    record := (cast: (c.LmP0LayoutScan@) (@ scan))
+    scan\prefix_from := start
+    scan\prefix_offset := start
+    scan\prefix_indent := 0U
+    scan\prefix_dots := 0U
+    scan\prefix_stage := 1
+    lm_p0_prefix_scan_step(source, byte_count, 0, record)
+    out_offset[0] := scan\prefix_offset
+    out_indent_column[0] := scan\prefix_indent
+    out_dot_level[0] := scan\prefix_dots
 end: lm_p0_scan_layout_prefix
+
+# A CR that is the last arrived byte of a source that is not complete: its line break is not known yet (the LF of a
+# CRLF may follow). 1 where a scan is about to consume the width of the line break at index: it waits instead.
+fn: lm_p0_break_provisional (const: (char@: source); size_t: byte_count; size_t: index; int: incomplete) int
+    if: (incomplete = 0) || ((index + 1U) < byte_count)
+        return: 0
+    return: (cast: (int) (source[index] = '\r'))
+end: lm_p0_break_provisional
 
 # Original: parser.lm1:709 lm_p0_layout_prefix_is_deeper
 fn: lm_p0_layout_prefix_is_deeper (size_t: indent_column; size_t: dot_level; size_t: base_indent_column; size_t: base_dot_level) int
@@ -1146,7 +1231,8 @@ end: lm_p0_find_layout_line_end
 # end of the line as it did before the record existed. Every field is set here; the three stacks are written
 # before they are read. The indent and the dots of the line are not read here: the scan reads them itself when it
 # runs, and with a source that is not complete only once the first byte of the line that is no space and no level
-# dot has arrived (lm_p0_layout_scan_run) -- an indent that may still grow is no indent.
+# dot has arrived (lm_p0_layout_scan_run) -- an indent that may still grow is no indent. The five fields of the record
+# of the prefix scan are reset here: prefix_from holds no start, so the first measurement begins anew.
 sub: lm_p0_layout_scan_start (const: (char@: source); size_t: byte_count; c.LmP0LayoutScan@: scan; size_t: start; int: has_prefix; size_t: prefix_indent; size_t: prefix_dots)
     scan\scan_index := start
     scan\depth := 0U
@@ -1162,6 +1248,11 @@ sub: lm_p0_layout_scan_start (const: (char@: source); size_t: byte_count; c.LmP0
     scan\token_line := 0U
     scan\fence_count := 0U
     scan\prefix_done := 0
+    scan\prefix_from := (cast: (size_t) -1)
+    scan\prefix_offset := start
+    scan\prefix_indent := 0U
+    scan\prefix_dots := 0U
+    scan\prefix_stage := 0
     if: has_prefix
         scan\current_line_indent := prefix_indent
         scan\current_line_dot_level := prefix_dots
@@ -1222,11 +1313,13 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
     ---
     # The indent and the dots of the line the scan starts on are read once its first byte that is neither has
     # arrived: the indent is the base of every bracket opened on the line, and one that may still grow would make
-    # the next line look deeper than it is. The bytes of the prefix are read again at each resumption until then.
+    # the next line look deeper than it is. The prefix is measured by the step of the record (lm_p0_prefix_scan_step):
+    # a resumption reads on from the next unread byte, and nothing is measured again.
     if: (scan\prefix_done = 0)
-        lm_p0_scan_layout_prefix(source, byte_count, scan\scan_index, @ next_content_offset, (cast: (size_t@) (@ scan\current_line_indent)), (cast: (size_t@) (@ scan\current_line_dot_level)))
-        if: ((incomplete != 0) && (next_content_offset >= byte_count))
+        if: (lm_p0_layout_scan_prefix(source, byte_count, incomplete, scan, scan\scan_index) = c.LM_P0_STREAM_NEED_MORE)
             return: 3
+        scan\current_line_indent := scan\prefix_indent
+        scan\current_line_dot_level := scan\prefix_dots
         scan\prefix_done := 1
     ---
     going := 1
@@ -1236,6 +1329,8 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
             if: (scan\token = c.LM_P0_LAYOUT_TOKEN_QUOTED)
                 if: ((scan\token_quote = '"') && (source[i] = '\\'))
                     if: ((incomplete != 0) && ((i + 1U) >= byte_count))
+                        return: 3
+                    if: (lm_p0_break_provisional(source, byte_count, (i + 1U), incomplete) != 0)
                         return: 3
                     if: ((i + 1U) < byte_count)
                         line_break_width := c.lm_p0_line_break_width_at(source, byte_count, (i + 1U))
@@ -1294,6 +1389,8 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                 if: (source[i] = '\\')
                     if: ((incomplete != 0) && ((i + 1U) >= byte_count))
                         return: 3
+                    if: (lm_p0_break_provisional(source, byte_count, (i + 1U), incomplete) != 0)
+                        return: 3
                     if: ((i + 1U) < byte_count)
                         line_break_width := c.lm_p0_line_break_width_at(source, byte_count, (i + 1U))
                         if: (line_break_width > 0U)
@@ -1346,6 +1443,8 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                         scan\scan_index := (scan\token_start + 1U)
                         continue
                     if: c.lm_p0_is_line_break(source[i])
+                        if: (lm_p0_break_provisional(source, byte_count, i, incomplete) != 0)
+                            return: 3
                         line_break_width := c.lm_p0_line_break_width_at(source, byte_count, i)
                         scan\token_stage := c.LM_P0_FENCE_SEARCH
                         scan\token_line := (i + line_break_width)
@@ -1368,6 +1467,11 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                     scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
                     scan\scan_index := byte_count
                     continue
+                ---
+                # The line ends at a CR that is the last arrived byte: its break is not known yet.
+                if: (lm_p0_break_provisional(source, byte_count, current_end, incomplete) != 0)
+                    scan\scan_index := current_end
+                    return: 3
                 closed := 0
                 if: (scan\fence_char = '=')
                     closed := lm_p0_match_block_string_fence_line(source, scan\token_line, current_end, scan\fence_count)
@@ -1485,13 +1589,19 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                 scan\scan_index := i
                 continue
             if: c.lm_p0_is_line_break(source[i])
+                # A CR that is the last arrived byte of a source that is not complete: its break is not known yet.
+                if: (lm_p0_break_provisional(source, byte_count, i, incomplete) != 0)
+                    return: 3
                 if: (scan\depth = 0U)
                     return: 1
                 line_break_width := c.lm_p0_line_break_width_at(source, byte_count, i)
                 next_line_start := (i + line_break_width)
-                lm_p0_scan_layout_prefix(source, byte_count, next_line_start, @ next_content_offset, @ next_line_indent, @ next_line_dot_level)
-                if: ((incomplete != 0) && (next_content_offset >= byte_count))
+                # The prefix of the next line by the same step: a resumption reads on from the next unread byte.
+                if: (lm_p0_layout_scan_prefix(source, byte_count, incomplete, scan, next_line_start) = c.LM_P0_STREAM_NEED_MORE)
                     return: 3
+                next_content_offset := scan\prefix_offset
+                next_line_indent := scan\prefix_indent
+                next_line_dot_level := scan\prefix_dots
                 next_line_starts_with_matching_close := 0
                 if: ((scan\depth <= c.LM_P0_LAYOUT_DELIMITER_STACK_LIMIT) && (next_content_offset < byte_count))
                     top_delimiter := scan\delimiter_stack[(scan\depth - 1U)]
@@ -1837,6 +1947,9 @@ fn: lm_p0_fence_scan_run (c.LmP0Document@: document; const: (char@: source); siz
             if: (scan\fence_count < 3U)
                 return: 0
             if: c.lm_p0_is_line_break(value)
+                # A CR that is the last arrived byte of a source that is not complete: its break is not known yet.
+                if: (lm_p0_break_provisional(source, byte_count, scan\scan_index, incomplete) != 0)
+                    return: 3
                 break
             if: (c.lm_p0_is_horizontal_space(value) = 0)
                 if: (scan\kind = c.LM_P0_FENCE_RAW_COMMENT)
@@ -1873,6 +1986,11 @@ fn: lm_p0_fence_scan_run (c.LmP0Document@: document; const: (char@: source); siz
             # The last line of a whole source, without a line break.
             break_width := 0U
         else:
+            # The line ends at a CR that is the last arrived byte: its break is not known yet; the line is examined
+            # again from that end.
+            if: (lm_p0_break_provisional(source, byte_count, current_end, incomplete) != 0)
+                scan\scan_index := current_end
+                return: 3
             break_width := c.lm_p0_line_break_width_at(source, byte_count, current_end)
         matched := 0
         if: (scan\kind = c.LM_P0_FENCE_BLOCK_STRING)
@@ -6404,13 +6522,10 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
     ---
     if: (document\source_incomplete != 0)
         # Nothing arrived since the last `need more`: the step answers it again and reads nothing (no observation, no
-        # node). A CR as the last arrived byte may be the first byte of a CRLF: its line break is not known yet.
+        # node). A CR as the last arrived byte waits where its break is consumed (lm_p0_break_provisional), not here: an
+        # earlier line of the same chunk whose end is known is applied before it.
         if: (state\need_offset = byte_count)
             return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
-        if: (source[(byte_count - 1U)] = '\r')
-            state\need_offset := byte_count
-            return: lm_p0_parse_stream_leave(state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level, c.LM_P0_STREAM_NEED_MORE)
-        ---
     ---
     size_t: line_start
     size_t: line_end
@@ -7517,6 +7632,25 @@ fn: lm_p0_parse_continue (c.LmP0Document@: document) int
     lm_p0_stream_state_delete(state)
     return: lm_p0_parse_finish(document, status)
 end: lm_p0_parse_continue
+
+# The place where a reading that waits stands: an observation of the tool mode `p0 FILE parts` (its word `waits`) made
+# right after an answer `need more` and at no other time. 1, and offset and line identify the start of the current layout
+# event -- not the cursor of the scanner and not the exact byte it needs --, phase is the phase of the stream (0 the top
+# of the step, 1 a layout line, 2 a fence block, 3 a disabled block), while the document holds the state of a stream; 0
+# when there is no active stream. Three members are read; nothing changes. The record of the stream stays private to the
+# parser: this query is the one way a consumer sees where a reading waits.
+fn: lm_p0_stream_wait_place (c.LmP0Document@: document; size_t@: offset; size_t@: line; int@: phase) int
+    c.LmP0StreamState@: state 0
+    if: (document = 0)
+        return: 0
+    state := (cast: (c.LmP0StreamState@) document\stream)
+    if: (state = 0)
+        return: 0
+    offset[0] := state\offset
+    line[0] := state\line
+    phase[0] := state\phase
+    return: 1
+end: lm_p0_stream_wait_place
 
 # Original: parser.lm1:4408 lm_p0_parse_string
 fn: lm_p0_parse_string (const: (char@: source); c.LmP0Document@@: out_document) int

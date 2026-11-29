@@ -1742,6 +1742,43 @@ fn: parser_contains_checks (char@: json; size_t: count; size_t: row; char@: actu
             failed := dj_array_next(json, count, next, @ pos)
 return: failed
 
+# The words of a text separated by spaces (the value of the property `parts` of a case: the way of cutting, then the
+# words of the tool mode that go with it). Each word is copied into words[0..room); count receives their number.
+# 1 when every word is taken; 0 when there are more than room or memory is missing (the copies made stay in words).
+fn: parser_split_words (char@: text; char@@: words; int: room; int@: count) int
+    int: n 0
+    int: i 0
+    int: start 0
+    int: size 0
+    int: k 0
+    char@: word 0
+    count[0] := 0
+    if: text = 0 || words = 0
+        return: 0
+    n := (cast: (int) c.strlen(text))
+    i := 0
+    while: i <= n
+        if: (i = n) || (text[i] = 32)
+            if: i > start
+                if: count[0] >= room
+                    return: 0
+                size := (i - start)
+                word := (cast: (char@) c.malloc((cast: (size_t) (size + 1))))
+                if: word = 0
+                    return: 0
+                k := 0
+                while: k < size
+                    word[k] := text[(start + k)]
+                    k := (k + 1)
+                word[size] := (cast: (char) 0)
+                words[count[0]] := word
+                count[0] := (count[0] + 1)
+            start := (i + 1)
+        i := (i + 1)
+    ---
+    return: 1
+end: parser_split_words
+
 fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: row; char@: out; int: index; c.FILE@: report) int
     char@: name 0
     char@: source 0
@@ -1752,8 +1789,11 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
     char@: actual 0
     char@: expected_diag 0
     char@: diagnostic c.calloc(96U, 1U)
-    char@@: words c.calloc(7U, sizeof(char@))
+    char@@: words c.calloc(10U, sizeof(char@))
     char@: parts_words 0
+    char@@: part_words c.calloc(3U, sizeof(char@))
+    int: part_count 0
+    int: w 0
     size_t: parts_count 0U
     int: parts_bad 0
     int@: detail c.calloc(1U, sizeof(c.int))
@@ -1767,7 +1807,7 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
     int: checked 0
     int: check 0
     int: ok 1
-    if: number = 0 || dir = 0 || stdout_path = 0 || stderr_path = 0 || diagnostic = 0 || words = 0 || detail = 0
+    if: number = 0 || dir = 0 || stdout_path = 0 || stderr_path = 0 || diagnostic = 0 || words = 0 || part_words = 0 || detail = 0
         return: 1
     if: pi_path_string(json, count, row, "path", @ name) != 0
         ok := 0
@@ -1802,9 +1842,18 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
             if: dc_string(json, count, row, "parts", @ parts_words, @ parts_count) != 0
                 parts_bad := 1
             else:
-                words[word_count] := "parts"
-                words[(word_count + 1)] := parts_words
-                word_count := word_count + 2
+                # The value is words separated by spaces: the way of cutting, then the words of the tool mode that go
+                # with it (`waits`, `deep`). Each word is one argument of the tool.
+                if: (parser_split_words(parts_words, part_words, 3, @ part_count) = 0) || part_count = 0
+                    parts_bad := 1
+                else:
+                    words[word_count] := "parts"
+                    w := 0
+                    while: w < part_count
+                        words[(word_count + 1 + w)] := part_words[w]
+                        w := (w + 1)
+                    word_count := (word_count + 1 + part_count)
+                ---
             ---
         ok := (cast: (int) (run_self(graph, words, word_count, dir, stdout_path, stderr_path, 15000U, detail) = 0))
         if: parts_bad != 0
@@ -1859,6 +1908,11 @@ fn: parser_case (char@: repo; char@: graph; char@: json; size_t: count; size_t: 
     c.free(diagnostic)
     c.free(words)
     c.free(parts_words)
+    w := 0
+    while: w < part_count
+        c.free(part_words[w])
+        w := (w + 1)
+    c.free(part_words)
     c.free(detail)
 return: check
 

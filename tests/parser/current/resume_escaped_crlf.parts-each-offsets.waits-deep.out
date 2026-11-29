@@ -1,0 +1,12 @@
+WAIT offset 5 line 2 phase 1 nodes 5
+structure fields=1
+  frame head="z" body=structure fields=1
+    atom "0"
+WAIT-END
+structure fields=2
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="q" body=structure fields=1
+    atom ""a\
+b""
+PARTS parts 2 need-more 1 readings 1 equal 1 moves 2

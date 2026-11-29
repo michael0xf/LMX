@@ -18,8 +18,7 @@
 | select_whole_w.lm3 | PASS | run 5 | нет .expected | B | код/фаза/значения: база PASS, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
 | selector_admission.lm3 | PASS | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 13: node\calls := node\calls + 1 |
 | selector_admission_missing.lm3 | run 4 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 10: node\calls := node\calls + 1 |
-| selector_call_heads.lm3 | PASS | PASS | значения совпали: 11, 12, 13 | A | правило 9: Box сама является областью (Box(int: x; return: int; pick(return: x + 1))), пути прежние; правило 1 во второй версии не применяется | None |
-| - | None | None | None | None | None | None |
+| selector_call_heads.lm3 | PASS | PASS | значения совпали: 11, 12, 13 | A | правило 9: Box сама является областью (Box(int: x; return: int; pick(return: x + 1))), пути прежние; правило 1 во второй версии не применяется ame), 9 (область в DATA записи Box); прежний A был ошибкой: fn: внутри скобок не проверялся | - |
 | selector_collision.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
 | selector_colon.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: int: called data\effects |
 | selector_component.lm3 | PASS | PASS | значения совпали | A | - | - |
@@ -64,4 +63,4 @@
 - c97cd1d36cf6762ebce37fe939a2858793db8e3ccfb5ab5a99826b6a554f6642  part6/attempts/g7/selector_root.lm3  (класс B)
 - 09bb19ee47e0a0e1a5d67bba9d226a457f0b2b05609fcfcd6d62844968db6558  part6/attempts/g7/self_record_dispatch.lm3  (класс B)
 - 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  part6/attempts/g7/send_exit.lm3  (класс A)
-- 90cbc758e70f3246dde42876501b1731f4b65c7143b5368506e25f6e11b74135  part6/attempts/g7/decision.tsv
+- 0d36cc3db19e73363e94a633fa271f007b563baf41710796210205c36d2f4f5e  part6/attempts/g7/decision.tsv

@@ -1,4 +1,7 @@
 # Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: Observed (
+    int: result 0
+)
 @: tst_case (
     int: c 3
     int: a 2
@@ -11,11 +14,9 @@
     @: Wrong (
         c(int: x 1)
     )
-    int: result 0
     main:
-        result := tst_case\tst(Wrong)
+        Observed\result := tst_case\tst(Wrong)
     end: main
 )
 main_case\main()
-int: result main\data\result
-
+int: result Observed\result

@@ -9,7 +9,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | struct_launch_operand.lm3 | run 5 | run 5 | нет .expected | C | контроль struct_launch_operand.control.lm3 (int: r 3 вместо launch в операнде) PASS; отказ 5 из-за launch без результата | int: r S() в теле main |
 | struct_launch_operand_root.lm3 | run 5 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 13: int: after main\data\S\k |
-| struct_launch_two.lm3 | run 5 | run 5 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 22: int: seen main\data\seen |
+| struct_launch_two.lm3 | run 5 | run 5 | нет .expected | B | правило 23 применено (Observed\seen); отказ 5 остаётся; контроль с Bump(A) тоже 5: не локализован (открыто) | не найден |
 | sub_calls.lm3 | run 5 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 14: int: first add\data\sum |
 | sub_error.lm3 | run 6 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 13: seen := fails\data\count |
 | sub_void_value.lm3 | run 5 | run 5 | нет .expected | C | контроль sub_void_value.control.lm3 (effect() вместо sink()) PASS; отказ 5 из-за sub без значения как фактического аргумента | int: wrong sink_case\sink(effect_case\effect()) |
@@ -42,7 +42,7 @@
 
 - e1a5275169a8c8ccf0878105768a39062e87d2d88f5e18f76f628f632ff365d9  part6/attempts/g9/struct_launch_operand.lm3  (класс C)
 - f1b9a67ccee70d4de3e44b8b9c52e3e96e3b60b321ab90e069e185407e209943  part6/attempts/g9/struct_launch_operand_root.lm3  (класс B)
-- 8d88a3346bd4360c8bb3ef1d85b7ee0a39ac3adaae5a39cb8ada258f8981cb59  part6/attempts/g9/struct_launch_two.lm3  (класс B)
+- d50b602a42f612b47c58b09ad67e92b9ff72507b9604c051a3425bf3175f9fb6  part6/attempts/g9/struct_launch_two.lm3  (класс B)
 - 3a852bddc487f142c76c544ec4c18282cc9331a83cf440e54d727f0cf2f9ad0a  part6/attempts/g9/sub_calls.lm3  (класс B)
 - 1ba6648e5659faebd88cc8ed08e5794bcda88d3785be4c66688113edda98c48a  part6/attempts/g9/sub_error.lm3  (класс B)
 - 39ff05be79f66fda35f86f5eb9797ff9d570e88b4a2ea9ef743a52950bd8fe87  part6/attempts/g9/sub_void_value.lm3  (класс C)
@@ -60,4 +60,4 @@
 - b3514c06b616f10362f3b2f76580bb8abd34f62a1272d755dc2ab578df41f1e1  part6/attempts/g9/uninit_reference_wrong.lm3  (класс C)
 - 84f0bf1dc63715f31c16764f42e2b1012dd857af7cea6e4fbdf0c614c2e7fd36  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
 - 810c36abf9068d688448fd7e62b1a490d69a2ab5c5c3acdfef89ebb975fb16e9  part6/attempts/g9/whole_arguments.lm3  (класс B)
-- 36590e2899deaecac9c8f7434dbe8cab9b1555d08f43bc62c8c3dad2105916ae  part6/attempts/g9/decision.tsv
+- 5f67dbe126f49565968f1494908c30ebdbc6b592e0c66d23cc7f58ffa3613f40  part6/attempts/g9/decision.tsv

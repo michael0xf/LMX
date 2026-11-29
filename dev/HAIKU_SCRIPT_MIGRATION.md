@@ -56,6 +56,7 @@ Sonnet добавит их в эту таблицу, продолжит нуме
 | 1 | L2 | `ad97d592c` | Перенос на L3 после [запуска L3 с аргументами и файлами](../next_core_tasks_v3.md#script-l3-host-io-20261129), приёмка на L3 в этапе 2. [Расписка](application_sandboxes/check_coverage/README.md) |
 | 2 | L2 | `690d4f8fd` | То же. [Расписка](application_sandboxes/static_check/README.md) |
 | 3 | L2 | `3c154a5f0` | То же. [Расписка](application_sandboxes/p0_host_oracle/README.md) |
+| 4 | L2 | `72d9a45dd` | То же. [Расписка](application_sandboxes/check_lmx_sources/README.md) |
 
 | № | Команда эталона | Точки подмены | Что сравнить |
 | --- | --- | --- | --- |

@@ -1,0 +1,29 @@
+# A computed field read through a path executes its written declaration once (#call-frame-20261115); locals are not published, so before and after are observed by explicit writes.
+# Перевод (правило 48): fn в области; @: pick factory() — отложенное вычисляемое поле, написание сохранено.
+@: Observed (
+    int: before 0
+    int: after 0
+)
+int: calls 0
+@: FactoryArea (
+    return: int
+    factory(
+        node\calls := node\calls + 1
+        return: 7
+    )
+)
+@: Box (
+    @: pick FactoryArea\factory()
+)
+int: before 0
+int: after 0
+before := 1
+int: result Box\pick
+after := 2
+@: main_case (
+    main:
+        Observed\before := before
+        Observed\after := after
+    end: main
+)
+main_case\main()

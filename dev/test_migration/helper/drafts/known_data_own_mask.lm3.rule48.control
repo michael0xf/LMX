@@ -1,0 +1,20 @@
+# CONTROL for known_data_own_mask: the data field is named v (no mask of a); @: pick a resolves the function; the call passes.
+@: AArea (
+    return: int
+    a(
+        return: 1
+    )
+)
+@: UseArea (
+    int: v 7
+    return: int
+    use(
+        @: pick a
+        return: 0
+    )
+)
+int: before 0
+int: after 0
+before := 1
+int: result UseArea\use()
+after := 2

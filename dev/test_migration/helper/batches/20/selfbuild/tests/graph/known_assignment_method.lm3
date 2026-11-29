@@ -1,0 +1,11 @@
+# Formerly: tick := tick() -- the result of the call is written into the name of the function itself.
+# Перевод (правило 48): fn в области; присвоение в собственное имя сохранено.
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 5
+    )
+)
+TickArea\tick := TickArea\tick()

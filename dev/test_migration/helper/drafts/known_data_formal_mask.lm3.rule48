@@ -1,0 +1,21 @@
+# Witness: the formal int: a masks the function a inside use; @: pick a picks the int formal -- refusal 4.
+# Перевод (правило 48). Негативный; контроль — формал переименован, маски нет.
+@: AArea (
+    return: int
+    a(
+        return: 1
+    )
+)
+@: UseArea (
+    int: a
+    return: int
+    use(
+        @: pick a
+        return: 0
+    )
+)
+int: before 0
+int: after 0
+before := 1
+int: result UseArea\use(7)
+after := 2

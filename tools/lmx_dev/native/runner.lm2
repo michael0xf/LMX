@@ -1,0 +1,853 @@
+fn: dev_format (c.DevHeap@: heap; char@: format_text; c.DevJson@: variables; char@@: error_text) char@
+    char@: result ""
+    char@: start format_text
+    char@: pos format_text
+    while: pos[0] != '\0'
+        if: pos[0] != '{' && pos[0] != '}'
+            pos := pos + 1U
+            continue
+        ---
+        result := dev_cat(heap, result, dev_copy(heap, start, (cast: (size_t) (pos - start))))
+        if: pos[0] = pos[1]
+            result := dev_cat(heap, result, dev_copy(heap, pos, 1U))
+            pos := pos + 2U
+        else:
+            char@: closing c.strchr(pos + 1U, 125)
+            if: pos[0] != '{' || closing = 0
+                error_text[0] := "Invalid command template braces."
+                return: 0
+            ---
+            char@: key dev_copy(heap, pos + 1U, (cast: (size_t) (closing - pos - 1U)))
+            char@: replacement dev_prop(variables, key, 0)
+            if: replacement = 0
+                error_text[0] := dev_quote(heap, key)
+                return: 0
+            ---
+            result := dev_cat(heap, result, replacement)
+            pos := closing + 1U
+        ---
+        start := pos
+    ---
+    return: dev_cat(heap, result, start)
+end: dev_format
+
+fn: dev_env (c.DevHeap@: heap; c.DevJson@: overrides; c.DevJson@: variables; char@@: error_text) c.DevJson@
+    c.DevJson@: result dev_new(heap, 2)
+    char@@: rows c.devp_environment()
+    if: rows = 0
+        error_text[0] := "Cannot read the process environment."
+        return: 0
+    ---
+    size_t: i 0U
+    while: rows[i] != 0
+        char@: row rows[i]
+        char@: sep c.strchr(row, 61)
+        if: sep != 0
+            char@: key dev_copy(heap, row, (cast: (size_t) (sep - row)))
+            char@: text dev_copy(heap, sep + 1U, c.strlen(sep + 1U))
+            dev_pair(heap, result, dev_env_key(heap, key), text)
+        ---
+        i := i + 1U
+    ---
+    c.devp_free_environment(rows)
+    if: dev_kind(overrides) = 2
+        c.DevMember@: cell (cast: (c.DevMember@) overrides\first)
+        while: cell != 0
+            char@: key (cast: (char@) cell\key)
+            c.DevJson@: item (cast: (c.DevJson@) cell\item)
+            if: dev_kind(item) = 7
+                dev_add(heap, result, key, 0)
+            else:
+                char@: text dev_format(heap, dev_string(item, ""), variables, error_text)
+                if: text = 0
+                    return: 0
+                dev_pair(heap, result, key, text)
+            ---
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    return: result
+end: dev_env
+
+fn: dev_env_hash (c.DevHeap@: heap; c.DevJson@: env) char@
+    c.FILE@: encoded os_file_temporary()
+    if: encoded = 0
+        return: 0
+    char@@: keys dev_keys(heap, env)
+    size_t: i 0U
+    int: first 1
+    c.fputc(91, encoded)
+    while: keys[i] != 0
+        char@: text dev_prop(env, keys[i], 0)
+        if: text != 0
+            if: first = 0
+                c.fputs(", ", encoded)
+            first := 0
+            c.fputc(91, encoded)
+            dev_write_string(encoded, keys[i], c.strlen(keys[i]), 1)
+            c.fputs(", ", encoded)
+            dev_write_string(encoded, text, c.strlen(text), 1)
+            c.fputc(93, encoded)
+        ---
+        i := i + 1U
+    ---
+    c.fputc(93, encoded)
+    c.rewind(encoded)
+    char@: digest dev_alloc(heap, 65U)
+    int: rc sha256_stream(encoded, 65536U, digest)
+    c.fclose(encoded)
+    if: rc != 0
+        return: 0
+    return: digest
+end: dev_env_hash
+
+fn: dev_env_list (c.DevHeap@: heap; c.DevJson@: env) char@@
+    size_t: capacity (cast: (size_t) env\count)
+    char@@: result dev_alloc(heap, (capacity + 1U) * sizeof(char@))
+    size_t: i 0U
+    c.DevMember@: cell (cast: (c.DevMember@) env\first)
+    while: cell != 0
+        char@: text dev_string((cast: (c.DevJson@) cell\item), 0)
+        if: text != 0
+            result[i] := dev_cat(heap, dev_cat(heap, (cast: (char@) cell\key), "="), text)
+            i := i + 1U
+        ---
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: result
+end: dev_env_list
+
+sub: dev_failed (c.DevHeap@: heap; c.DevJson@: result; char@: reason; int: fault)
+    if: fault
+        dev_pair(heap, result, "execution", "protocolError")
+        dev_pair(heap, result, "result", "indeterminate")
+    dev_pair(heap, result, "message", reason)
+end: dev_failed
+
+fn: dev_window (c.DevHeap@: heap; c.DevJson@: settings; char@: config_path; char@: config_hash; c.DevJson@@: out_permit) char@
+    char@: permit_path dev_prop(settings, "permit", 0)
+    out_permit[0] := 0
+    if: permit_path = 0
+        return: "'permit'"
+    char@: raw 0
+    size_t: count 0U
+    c.DevJson@: permit_json dev_load_json(heap, permit_path, @ raw, @ count)
+    if: raw = 0
+        return: "Compiler window is closed. The lead must grant a permit from CLI after freeing the pipeline."
+    if: dev_kind(permit_json) != 2
+        return: "Cannot read the compiler permit JSON."
+    out_permit[0] := permit_json
+    char@: key "configHash"
+    if: dev_truth(dev_get(permit_json, "closures"))
+        key := "scopedConfigHash"
+    char@: actual dev_file_digest(heap, config_path)
+    if: actual = 0 || txt_eq(dev_prop(permit_json, key, ""), config_hash) = 0 || txt_eq(actual, config_hash) = 0 || dev_number(dev_get(permit_json, "expires"), (cast: (double) 0)) <= c.devp_epoch()
+        return: "Compiler permit expired or belongs to a different producer configuration."
+    return: 0
+end: dev_window
+
+fn: dev_gate_run (c.DevHeap@: heap; c.DevRun@: job) char@
+    c.DevJson@: permit_json 0
+    char@: reason dev_window(heap, (cast: (c.DevJson@) job\config), (cast: (char@) job\config_path), (cast: (char@) job\config_hash), @ permit_json)
+    if: reason != 0
+        return: reason
+    c.DevEffective@: effective (cast: (c.DevEffective@) job\effective)
+    return: dev_admission(heap, permit_json, (cast: (char@) effective\label), (cast: (char@) effective\digest))
+end: dev_gate_run
+
+fn: dev_markers_busy (c.DevJson@: settings) int
+    c.DevJson@: markers dev_get(settings, "busy_markers")
+    if: dev_kind(markers) != 3
+        return: 0
+    c.DevMember@: cell (cast: (c.DevMember@) markers\first)
+    while: cell != 0
+        if: os_path_kind(dev_string((cast: (c.DevJson@) cell\item), "")) > 0
+            return: 1
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: 0
+end: dev_markers_busy
+
+fn: dev_load_run (c.DevHeap@: heap; c.DevRun@: job; char@: file; char@: requested) int
+    c.DevJson@: result (cast: (c.DevJson@) job\result)
+    char@: option (cast: (char@) job\operation_name)
+    char@: path (cast: (char@) job\config_path)
+    char@: raw 0
+    size_t: bytes 0U
+    c.DevJson@: settings dev_load_json(heap, path, @ raw, @ bytes)
+    if: raw = 0
+        dev_failed(heap, result, dev_cat(heap, "Configure accepted producers first: ", path), 0)
+        return: 1
+    if: dev_kind(settings) != 2
+        dev_failed(heap, result, "Cannot read the service configuration JSON.", 1)
+        return: 1
+    char@: issue dev_validate_config(heap, settings)
+    if: issue != 0
+        dev_failed(heap, result, issue, 1)
+        return: 1
+    job\config := settings
+    job\config_hash := dev_hash(heap, raw, bytes)
+    c.DevJson@: operations dev_get(settings, "operations")
+    c.DevJson@: op dev_get(operations, option)
+    if: op = 0 || dev_truth(dev_get(op, "unavailable"))
+        dev_failed(heap, result, dev_prop(op, "unavailable", "Operation is not configured"), 0)
+        return: 1
+    job\operation := op
+    if: txt_starts(option, "check:")
+        char@: repo (cast: (char@) job\repo)
+        char@: source dev_absolute(heap, dev_join_path(heap, repo, file))
+        if: dev_inside(heap, source, repo) = 0 || os_path_kind(source) != 1
+            dev_failed(heap, result, "file must be an existing file inside the project", 1)
+            return: 1
+        ---
+        char@: extension c.strrchr(source, 46)
+        c.DevJson@: suffixes dev_get(op, "suffixes")
+        if: suffixes = 0
+            suffixes := dev_constant(heap, "[\".lm2\",\".lm3\"]")
+        if: extension = 0 || dev_contains(suffixes, dev_fold(heap, extension, c.strlen(extension))) = 0
+            dev_failed(heap, result, "This accepted producer does not support that file extension", 1)
+            return: 1
+        ---
+        job\file := source
+    ---
+    char@: label requested
+    if: label[0] = '\0'
+        label := "accepted"
+    c.DevJson@: registered dev_get(settings, "closures")
+    c.DevJson@: closure 0
+    if: txt_eq(label, "accepted") = 0
+        closure := dev_get(registered, label)
+        if: closure = 0
+            char@: choices "accepted"
+            if: dev_kind(registered) = 2
+                c.DevMember@: cell (cast: (c.DevMember@) registered\first)
+                while: cell != 0
+                    choices := dev_cat(heap, dev_cat(heap, choices, ", "), (cast: (char@) cell\key))
+                    cell := (cast: (c.DevMember@) cell\next)
+                ---
+            dev_failed(heap, result, dev_cat(heap, dev_cat(heap, dev_cat(heap, "Unknown producer closure: ", dev_quote(heap, label)), ". Registered: "), choices), 0)
+            return: 1
+        ---
+    c.DevEffective@: effective dev_alloc(heap, c.sizeof(c.DevEffective))
+    c.DevJson@: listed dev_closure(heap, settings, dev_checks(heap, operations), 0, label, closure, effective)
+    issue := dev_prop(listed, "problem", 0)
+    if: issue != 0
+        dev_failed(heap, result, issue, 0)
+        return: 1
+    if: txt_eq(label, "accepted") = 0 && txt_starts(option, "check:") = 0
+        dev_failed(heap, result, dev_cat(heap, dev_cat(heap, dev_cat(heap, "Operation ", option), " runs on the accepted closure only, not on "), dev_cat(heap, dev_quote(heap, label), ".")), 0)
+        return: 1
+    if: txt_eq(option, "check:static") && (cast: (int) effective\static_check) = 0
+        dev_failed(heap, result, dev_cat(heap, dev_cat(heap, "Operation check:static is not declared for closure ", dev_quote(heap, label)), ": a bundle offers it only by declaring \"static\": true for an fe producer that has the --check-only word."), 0)
+        return: 1
+    job\effective := effective
+    char@: selection "default"
+    if: requested[0] != '\0'
+        selection := "explicit"
+    c.DevJson@: meta dev_new(heap, 2)
+    dev_pair(heap, meta, "name", label)
+    dev_pair(heap, meta, "role", (cast: (char@) effective\role))
+    dev_pair(heap, meta, "selection", selection)
+    dev_pair(heap, meta, "effectiveHash", (cast: (char@) effective\digest))
+    dev_add(heap, meta, "acceptedRevision", (cast: (c.DevJson@) effective\revision))
+    dev_add(heap, result, "closure", meta)
+    return: 0
+end: dev_load_run
+
+fn: dev_stage_inventory (c.DevHeap@: heap; c.DevEffective@: effective; c.DevJson@: closure_info; c.DevJson@: watched) char@
+    char@: manifest (cast: (char@) effective\stage_manifest)
+    char@: stage (cast: (char@) effective\stage)
+    char@: label (cast: (char@) effective\label)
+    char@: prefix dev_cat(heap, dev_cat(heap, "Closure ", dev_quote(heap, label)), ": ")
+    c.DevJson@: inventory dev_new(heap, 2)
+    if: manifest[0] = '\0'
+        dev_add(heap, inventory, "tracked", dev_bool(heap, 0))
+        dev_pair(heap, inventory, "note", "stage is a path; its content is not verified")
+        dev_add(heap, closure_info, "stage", inventory)
+        return: 0
+    ---
+    c.DevJson@: expected dev_new(heap, 2)
+    c.DevJson@: keys_expected dev_new(heap, 2)
+    c.DevJson@: present dev_new(heap, 2)
+    c.DevJson@: keys_present dev_new(heap, 2)
+    char@: manifest_hash 0
+    char@: fault dev_merge_manifest(heap, expected, keys_expected, manifest, stage, @ manifest_hash)
+    if: fault != 0
+        return: fault
+    char@: src dev_join_path(heap, stage, "src")
+    char@@: keys dev_keys(heap, expected)
+    size_t: i 0U
+    while: keys[i] != 0
+        if: dev_inside(heap, keys[i], src) = 0 || txt_eq(dev_pin_key(heap, keys[i]), dev_pin_key(heap, src))
+            return: dev_cat(heap, dev_cat(heap, prefix, "the stage manifest lists a file outside stage/src: "), keys[i])
+        i := i + 1U
+    ---
+    fault := dev_walk(heap, src, "", 1, 1, present)
+    if: fault != 0
+        if: txt_starts(fault, "Cannot read directory: ")
+            return: fault
+        return: dev_cat(heap, dev_cat(heap, prefix, "stage/src contains a link: "), fault)
+    ---
+    c.DevJson@: added dev_new(heap, 3)
+    c.DevJson@: missing dev_new(heap, 3)
+    c.DevJson@: changed dev_new(heap, 3)
+    char@@: current dev_keys(heap, present)
+    i := 0U
+    while: current[i] != 0
+        char@: file dev_prop(present, current[i], "")
+        char@: key dev_pin_key(heap, file)
+        dev_pair(heap, keys_present, key, file)
+        if: dev_member(keys_expected, key) = 0
+            dev_add(heap, added, 0, dev_text(heap, file))
+        i := i + 1U
+    ---
+    i := 0U
+    while: keys[i] != 0
+        char@: file keys[i]
+        char@: found dev_prop(keys_present, dev_pin_key(heap, file), 0)
+        if: found = 0
+            dev_add(heap, missing, 0, dev_text(heap, file))
+        else:
+            char@: digest dev_file_digest(heap, found)
+            if: digest = 0 || txt_eq(digest, dev_prop(expected, file, "")) = 0
+                dev_add(heap, changed, 0, dev_text(heap, file))
+            ---
+        ---
+        dev_add(heap, watched, 0, dev_text(heap, file))
+        i := i + 1U
+    ---
+    c.DevJson@: added_first dev_prefix_items(heap, added, 5U)
+    c.DevJson@: missing_first dev_prefix_items(heap, missing, 5U)
+    c.DevJson@: changed_first dev_prefix_items(heap, changed, 5U)
+    c.DevJson@: added_count dev_int(heap, (cast: (size_t) added\count))
+    c.DevJson@: missing_count dev_int(heap, (cast: (size_t) missing\count))
+    c.DevJson@: changed_count dev_int(heap, (cast: (size_t) changed\count))
+    dev_pair(heap, inventory, "root", dev_path_spelling(heap, stage))
+    dev_pair(heap, inventory, "manifest", dev_path_spelling(heap, manifest))
+    dev_pair(heap, inventory, "manifestSha256", manifest_hash)
+    dev_add(heap, inventory, "files", dev_int(heap, (cast: (size_t) expected\count)))
+    dev_add(heap, inventory, "tracked", dev_bool(heap, 1))
+    dev_add(heap, inventory, "added", added_first)
+    dev_add(heap, inventory, "missing", missing_first)
+    dev_add(heap, inventory, "changed", changed_first)
+    dev_add(heap, inventory, "addedCount", added_count)
+    dev_add(heap, inventory, "missingCount", missing_count)
+    dev_add(heap, inventory, "changedCount", changed_count)
+    dev_pair(heap, inventory, "coverage", "The exact set of files under stage/src. Reads outside the stage are not tracked.")
+    dev_add(heap, closure_info, "stage", inventory)
+    if: dev_truth(added) = 0 && dev_truth(missing) = 0 && dev_truth(changed) = 0
+        return: 0
+    c.DevJson@: counts dev_new(heap, 3)
+    if: dev_truth(added)
+        dev_add(heap, counts, 0, dev_text(heap, dev_cat(heap, (cast: (char@) added_count\bytes), " added")))
+    if: dev_truth(missing)
+        dev_add(heap, counts, 0, dev_text(heap, dev_cat(heap, (cast: (char@) missing_count\bytes), " missing")))
+    if: dev_truth(changed)
+        dev_add(heap, counts, 0, dev_text(heap, dev_cat(heap, (cast: (char@) changed_count\bytes), " changed")))
+    char@: details dev_cat(heap, " (added ", dev_repr_list(heap, added_first))
+    details := dev_cat(heap, details, dev_cat(heap, ", missing ", dev_repr_list(heap, missing_first)))
+    details := dev_cat(heap, details, dev_cat(heap, ", changed ", dev_repr_list(heap, changed_first)))
+    char@: explanation dev_cat(heap, "stage differs from its manifest: ", dev_join_text(heap, counts, ", ", 3U))
+    return: dev_cat(heap, dev_cat(heap, prefix, explanation), dev_cat(heap, details, ")"))
+end: dev_stage_inventory
+
+fn: dev_verify_run (c.DevHeap@: heap; c.DevRun@: job) char@
+    c.DevEffective@: effective (cast: (c.DevEffective@) job\effective)
+    c.DevJson@: result (cast: (c.DevJson@) job\result)
+    c.DevJson@: closure_info dev_get(result, "closure")
+    c.DevJson@: watched (cast: (c.DevJson@) job\watched)
+    c.DevJson@: pins (cast: (c.DevJson@) effective\pins)
+    c.DevJson@: lookup dev_new(heap, 2)
+    char@: label (cast: (char@) effective\label)
+    char@: prefix ""
+    dev_add(heap, closure_info, "stage", 0)
+    if: txt_eq(label, "accepted") = 0
+        prefix := dev_cat(heap, dev_cat(heap, "Closure ", dev_quote(heap, label)), ": ")
+    if: dev_kind(pins) = 2
+        c.DevMember@: cell (cast: (c.DevMember@) pins\first)
+        while: cell != 0
+            char@: path (cast: (char@) cell\key)
+            char@: wanted dev_string((cast: (c.DevJson@) cell\item), "")
+            char@: actual dev_file_digest(heap, path)
+            if: os_path_kind(path) != 1 || actual = 0 || txt_eq(actual, wanted) = 0
+                return: dev_cat(heap, dev_cat(heap, prefix, "Accepted producer/dependency changed: "), path)
+            dev_pair(heap, lookup, dev_pin_key(heap, path), wanted)
+            dev_add(heap, watched, 0, dev_text(heap, dev_path_spelling(heap, path)))
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    size_t: verified (cast: (size_t) lookup\count)
+    char@: read_digest (cast: (char@) effective\pins_manifest_digest)
+    if: read_digest != 0
+        char@: manifest (cast: (char@) effective\pins_manifest)
+        if: txt_eq(read_digest, dev_prop(lookup, dev_pin_key(heap, manifest), "")) = 0
+            return: dev_cat(heap, dev_cat(heap, prefix, "pinsManifest changed after it was read: "), manifest)
+        ---
+    dev_add(heap, closure_info, "pinsVerified", dev_int(heap, verified))
+    c.DevJson@: evidence dev_new(heap, 2)
+    if: txt_eq(label, "accepted") = 0
+        c.DevJson@: variables (cast: (c.DevJson@) effective\variables)
+        c.DevJson@: producer_names dev_constant(heap, "[\"graph\",\"fe\"]")
+        c.DevMember@: cell (cast: (c.DevMember@) producer_names\first)
+        while: cell != 0
+            char@: name dev_string((cast: (c.DevJson@) cell\item), "")
+            char@: declared dev_prop(variables, name, "")
+            char@: wanted dev_prop(lookup, dev_pin_key(heap, declared), 0)
+            if: wanted = 0
+                return: dev_cat(heap, dev_cat(heap, dev_cat(heap, prefix, name), " producer is not pinned: "), declared)
+            char@: actual dev_file_digest(heap, declared)
+            if: actual = 0 || txt_eq(actual, wanted) = 0
+                return: dev_cat(heap, dev_cat(heap, dev_cat(heap, prefix, name), " producer changed: "), declared)
+            c.DevJson@: row dev_new(heap, 2)
+            dev_pair(heap, row, "path", declared)
+            dev_pair(heap, row, "sha256", wanted)
+            dev_add(heap, evidence, name, row)
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+        char@: used "fe"
+        if: txt_eq((cast: (char@) job\operation_name), "check:syntax")
+            used := "graph"
+        dev_pair(heap, evidence, "operation", used)
+    ---
+    dev_add(heap, closure_info, "producers", evidence)
+    return: dev_stage_inventory(heap, effective, closure_info, watched)
+end: dev_verify_run
+
+fn: dev_run_directory (c.DevHeap@: heap; c.DevRun@: job) int
+    c.DevJson@: settings (cast: (c.DevJson@) job\config)
+    c.DevJson@: result (cast: (c.DevJson@) job\result)
+    char@: base dev_prop(settings, "runs", 0)
+    if: base = 0 || c.devp_makedirs(base) != 0
+        return: 1
+    char@: name c.devp_run_suffix()
+    if: name = 0
+        return: 1
+    char@: kept dev_copy(heap, name, c.strlen(name))
+    c.free(name)
+    char@: run_dir dev_join_path(heap, base, kept)
+    if: c.devp_mkdir(run_dir) != 0
+        return: 1
+    job\run_dir := run_dir
+    job\log := dev_join_path(heap, run_dir, "output.log")
+    dev_pair(heap, result, "runId", kept)
+    dev_pair(heap, result, "runDirectory", run_dir)
+    dev_pair(heap, result, "receipt", dev_join_path(heap, run_dir, "receipt.json"))
+    return: 0
+end: dev_run_directory
+
+fn: dev_stage_copy (c.DevHeap@: heap; c.DevRun@: job; c.DevJson@: variables) char@
+    c.DevEffective@: effective (cast: (c.DevEffective@) job\effective)
+    char@: copied dev_join_path(heap, (cast: (char@) job\run_dir), "stage")
+    if: c.devp_copy_tree((cast: (char@) effective\stage), copied) != 0
+        return: "Cannot copy the accepted stage into the fresh run directory."
+    dev_pair(heap, variables, "stage", copied)
+    c.DevJson@: extras dev_get((cast: (c.DevJson@) job\config), "stage_files")
+    if: dev_kind(extras) != 2
+        return: 0
+    c.DevMember@: cell (cast: (c.DevMember@) extras\first)
+    while: cell != 0
+        char@: source (cast: (char@) cell\key)
+        char@: wanted dev_string((cast: (c.DevJson@) cell\item), "")
+        char@: destination dev_absolute(heap, dev_join_path(heap, copied, wanted))
+        if: dev_inside(heap, destination, copied) = 0
+            return: "stage_files destination escapes fresh stage"
+        char@: parent dev_parent_path(heap, destination)
+        if: c.devp_makedirs(parent) != 0 || c.devp_copy_file(source, destination) != 0
+            return: dev_cat(heap, "Cannot copy stage input: ", source)
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: 0
+end: dev_stage_copy
+
+sub: dev_assign_result (c.DevHeap@: heap; c.DevRun@: job; int: execution; char@: exit_text; c.DevJson@: variables; int: success)
+    c.DevJson@: result (cast: (c.DevJson@) job\result)
+    c.DevJson@: op (cast: (c.DevJson@) job\operation)
+    char@: order "completed"
+    dev_pair(heap, result, "result", "indeterminate")
+    if: execution = 1
+        order := "cancelled"
+    if: execution = 2
+        order := "timeout"
+    if: execution = 3
+        order := "resourceLimit"
+    if: execution = 4
+        order := "protocolError"
+        dev_pair(heap, result, "message", "Cannot start or reap the owned producer process tree. See the server error journal.")
+    dev_pair(heap, result, "execution", order)
+    if: execution != 0
+        return
+    c.DevJson@: exit_value dev_constant(heap, exit_text)
+    dev_add(heap, result, "exitCode", exit_value)
+    if: txt_eq(exit_text, "0") = 0
+        c.DevJson@: codes dev_get(op, "rejected_codes")
+        if: dev_kind(codes) = 3
+            c.DevMember@: cell (cast: (c.DevMember@) codes\first)
+            while: cell != 0
+                if: dev_equal_json((cast: (c.DevJson@) cell\item), exit_value)
+                    dev_pair(heap, result, "result", "rejected")
+                    return
+                cell := (cast: (c.DevMember@) cell\next)
+            ---
+        double: number dev_number(exit_value, (cast: (double) 0))
+        if: number < (cast: (double) 0) || number >= (cast: (double) 2147483648U)
+            dev_pair(heap, result, "execution", "crash")
+        else:
+            dev_pair(heap, result, "execution", "protocolError")
+        ---
+        dev_pair(heap, result, "message", "Exit code is outside the configured rejection contract")
+        return
+    ---
+    c.DevJson@: artifacts dev_new(heap, 2)
+    c.DevJson@: absent dev_new(heap, 3)
+    c.DevJson@: expected dev_get(op, "artifacts")
+    dev_add(heap, result, "artifacts", artifacts)
+    if: dev_kind(expected) = 3
+        c.DevMember@: cell (cast: (c.DevMember@) expected\first)
+        while: cell != 0
+            char@: error_text 0
+            char@: formatted dev_format(heap, dev_string((cast: (c.DevJson@) cell\item), ""), variables, @ error_text)
+            if: formatted = 0
+                dev_failed(heap, result, error_text, 1)
+                return
+            ---
+            char@: path dev_path_spelling(heap, formatted)
+            char@: real dev_absolute(heap, path)
+            if: dev_inside(heap, real, (cast: (char@) job\run_dir)) = 0
+                dev_failed(heap, result, "Expected artifacts must belong to this fresh run", 1)
+                return
+            ---
+            size_t: bytes 0U
+            size_t: time_ns 0U
+            if: c.devp_file_state(path, @ bytes, @ time_ns) != 0 || bytes = 0U
+                dev_add(heap, absent, 0, dev_text(heap, path))
+            else:
+                char@: digest dev_file_digest(heap, path)
+                if: digest = 0
+                    dev_failed(heap, result, dev_cat(heap, "Cannot hash artifact: ", path), 1)
+                    return
+                ---
+                dev_pair(heap, artifacts, path, digest)
+            ---
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    char@: pattern dev_prop(op, "success_pattern", "")
+    if: pattern[0] != '\0' && success != 1
+        if: success < 0
+            dev_failed(heap, result, "Invalid success_pattern in the native runner configuration.", 1)
+            return
+        ---
+        dev_add(heap, absent, 0, dev_text(heap, "success receipt in output"))
+    ---
+    if: dev_truth(absent)
+        dev_failed(heap, result, dev_cat(heap, "Missing: ", dev_join_text(heap, absent, ", ", (cast: (size_t) -1))), 1)
+    else:
+        dev_pair(heap, result, "result", "passed")
+        dev_add(heap, result, "achievedPhase", dev_get(op, "achieved_phase"))
+    ---
+end: dev_assign_result
+
+sub: dev_locked_run (c.DevHeap@: heap; c.DevRun@: job)
+    c.DevJson@: result (cast: (c.DevJson@) job\result)
+    c.DevJson@: settings (cast: (c.DevJson@) job\config)
+    c.DevJson@: op (cast: (c.DevJson@) job\operation)
+    c.DevEffective@: effective (cast: (c.DevEffective@) job\effective)
+    char@: file (cast: (char@) job\file)
+    char@: error_text dev_gate_run(heap, job)
+    if: error_text != 0
+        dev_failed(heap, result, error_text, 0)
+        return
+    int: available c.devp_memory_mb()
+    if: available = -2
+        dev_failed(heap, result, "Cannot read the system memory budget.", 1)
+        return
+    double: min_start dev_number(dev_get(op, "memory_start_mb"), dev_number(dev_get(settings, "memory_start_mb"), (cast: (double) 0)))
+    if: available >= 0 && (cast: (double) available) < min_start
+        c.DevJson@: memory_value dev_signed(heap, available)
+        dev_failed(heap, result, dev_cat(heap, dev_cat(heap, "Insufficient available RAM/commit: ", (cast: (char@) memory_value\bytes)), " MiB"), 0)
+        return
+    ---
+    c.DevJson@: watched dev_new(heap, 3)
+    job\watched := watched
+    dev_add(heap, watched, 0, dev_text(heap, (cast: (char@) job\config_path)))
+    c.DevJson@: watch dev_get(settings, "watch")
+    c.DevMember@: cell 0
+    if: dev_kind(watch) = 3
+        cell := (cast: (c.DevMember@) watch\first)
+        while: cell != 0
+            char@: path dev_string((cast: (c.DevJson@) cell\item), "")
+            dev_add(heap, watched, 0, dev_text(heap, dev_path_spelling(heap, path)))
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    error_text := dev_verify_run(heap, job)
+    if: error_text != 0
+        dev_failed(heap, result, error_text, 0)
+        return
+    if: file != 0
+        dev_add(heap, watched, 0, dev_text(heap, file))
+    if: c.devp_cancelled((cast: (c.void@) job\ticket))
+        dev_pair(heap, result, "execution", "cancelled")
+        dev_pair(heap, result, "result", "indeterminate")
+        return
+    if: dev_run_directory(heap, job) != 0
+        dev_failed(heap, result, "Cannot create a fresh run directory.", 1)
+        return
+    ---
+    char@: run_dir (cast: (char@) job\run_dir)
+    char@: before_path dev_join_path(heap, run_dir, "inputs-before.json")
+    char@: log_path (cast: (char@) job\log)
+    c.DevJson@: before dev_snapshot(heap, watched)
+    if: before = 0 || dev_save(heap, before_path, before) != 0
+        dev_failed(heap, result, "Cannot record the input snapshot.", 1)
+        return
+    c.DevJson@: variables dev_new(heap, 2)
+    c.DevJson@: declared (cast: (c.DevJson@) effective\variables)
+    if: dev_kind(declared) = 2
+        cell := (cast: (c.DevMember@) declared\first)
+        while: cell != 0
+            dev_add(heap, variables, (cast: (char@) cell\key), (cast: (c.DevJson@) cell\item))
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    dev_pair(heap, variables, "repo", (cast: (char@) job\repo))
+    dev_pair(heap, variables, "run", run_dir)
+    if: file = 0
+        dev_pair(heap, variables, "source", "")
+    else:
+        dev_pair(heap, variables, "source", file)
+    ---
+    dev_pair(heap, variables, "stage", (cast: (char@) effective\stage))
+    if: dev_truth(dev_get(op, "copy_stage"))
+        error_text := dev_stage_copy(heap, job, variables)
+        if: error_text != 0
+            dev_failed(heap, result, error_text, 1)
+            return
+        ---
+    c.DevJson@: argv_form dev_get(op, "argv")
+    if: dev_kind(argv_form) != 3 || dev_truth(argv_form) = 0
+        dev_failed(heap, result, "Operation has no executable command.", 1)
+        return
+    size_t: argc (cast: (size_t) argv_form\count)
+    char@@: argv dev_alloc(heap, (argc + 1U) * sizeof(char@))
+    c.DevJson@: command_args dev_new(heap, 3)
+    cell := (cast: (c.DevMember@) argv_form\first)
+    size_t: i 0U
+    while: cell != 0
+        argv[i] := dev_format(heap, dev_string((cast: (c.DevJson@) cell\item), ""), variables, @ error_text)
+        if: argv[i] = 0
+            dev_failed(heap, result, error_text, 1)
+            return
+        dev_add(heap, command_args, 0, dev_text(heap, argv[i]))
+        i := i + 1U
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    char@: folded dev_fold(heap, argv[0], c.strlen(argv[0]))
+    if: c.devp_is_absolute(argv[0]) = 0 || txt_ends(folded, ".bat") || txt_ends(folded, ".cmd")
+        dev_failed(heap, result, "Executable must be an absolute executable path, not a shell script", 1)
+        return
+    char@: label (cast: (char@) effective\label)
+    if: txt_eq(label, "accepted") = 0
+        c.DevJson@: info dev_get(dev_get(result, "closure"), "producers")
+        char@: used dev_prop(info, "operation", "")
+        char@: producer dev_prop(declared, used, "")
+        if: txt_eq(dev_pin_key(heap, argv[0]), dev_pin_key(heap, producer)) = 0
+            char@: why dev_cat(heap, dev_cat(heap, "Closure ", dev_quote(heap, label)), ": ")
+            why := dev_cat(heap, why, dev_cat(heap, (cast: (char@) job\operation_name), " must start with its declared "))
+            why := dev_cat(heap, why, dev_cat(heap, used, " producer ("))
+            why := dev_cat(heap, why, dev_cat(heap, producer, "); the command starts with "))
+            dev_failed(heap, result, dev_cat(heap, why, dev_cat(heap, argv[0], ".")), 0)
+            return
+        ---
+    char@: work dev_format(heap, dev_prop(op, "cwd", ""), variables, @ error_text)
+    if: work = 0
+        dev_failed(heap, result, error_text, 1)
+        return
+    work := dev_path_spelling(heap, work)
+    c.DevJson@: override_env dev_get(settings, "environment")
+    c.DevJson@: env dev_env(heap, override_env, variables, @ error_text)
+    if: env = 0
+        dev_failed(heap, result, error_text, 1)
+        return
+    char@: env_hash dev_env_hash(heap, env)
+    if: env_hash = 0
+        dev_failed(heap, result, "Cannot hash the process environment.", 1)
+        return
+    ---
+    char@: coverage "Explicit file, configured watch roots and pinned producers. External includes outside this closure are not tracked."
+    char@: stage_manifest (cast: (char@) effective\stage_manifest)
+    if: stage_manifest[0] != '\0'
+        coverage := "Explicit file, configured watch roots, pinned producers and the files of the stage manifest. Reads outside the stage are not tracked."
+    dev_add(heap, result, "argv", command_args)
+    dev_pair(heap, result, "cwd", work)
+    dev_add(heap, result, "description", dev_get(op, "description"))
+    dev_pair(heap, result, "log", log_path)
+    dev_add(heap, result, "exitCode", 0)
+    dev_pair(heap, result, "inputSnapshot", before_path)
+    dev_pair(heap, result, "inputCoverage", coverage)
+    if: override_env = 0
+        override_env := dev_new(heap, 2)
+    dev_add(heap, result, "environment", override_env)
+    dev_pair(heap, result, "environmentHash", env_hash)
+    double: started c.devp_clock()
+    char@: adapter dev_prop(op, "hosted_exit_adapter", "")
+    int: hosted txt_eq(adapter, "hosted-check-v1")
+    c.DevJson@: guard 0
+    if: hosted
+        c.DevJson@: outputs dev_constant(heap, "[\"L2_ALLOC_TRACE\",\"L2_ALLOC_LOG\",\"L2_COLON_WRITES\",\"L2_EXPR_PLACES_OUT\",\"L2_PATH_FACTS\",\"L2_FAIL_MALLOC\"]")
+        c.DevJson@: present dev_new(heap, 3)
+        cell := (cast: (c.DevMember@) outputs\first)
+        while: cell != 0
+            char@: key dev_string((cast: (c.DevJson@) cell\item), "")
+            if: dev_kind(dev_get(env, key)) != 7
+                dev_add(heap, present, 0, dev_text(heap, key))
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+        if: dev_truth(present)
+            error_text := dev_cat(heap, "The environment carries ", dev_join_text(heap, present, ", ", 6U))
+            dev_failed(heap, result, dev_cat(heap, error_text, ": it asks the frontend for a file or for a fault; a check writes nothing and injects nothing. Unset them."), 0)
+            return
+        ---
+        guard := dev_guard(heap, (cast: (char@) effective\stage), file)
+        if: guard = 0 || dev_save(heap, dev_join_path(heap, run_dir, "output-guard-before.json"), guard) != 0
+            dev_failed(heap, result, "Cannot record the output guard.", 1)
+            return
+        ---
+    ---
+    c.DevJson@: running dev_new(heap, 2)
+    cell := (cast: (c.DevMember@) result\first)
+    while: cell != 0
+        dev_add(heap, running, (cast: (char@) cell\key), (cast: (c.DevJson@) cell\item))
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    dev_pair(heap, running, "execution", "running")
+    dev_pair(heap, running, "result", "indeterminate")
+    if: dev_save(heap, dev_prop(result, "receipt", ""), running) != 0
+        dev_failed(heap, result, "Cannot write the process start receipt.", 1)
+        return
+    error_text := dev_gate_run(heap, job)
+    if: error_text != 0
+        dev_failed(heap, result, error_text, 0)
+        return
+    char@: command win_cmdline(argv, (cast: (int) argc))
+    if: command = 0
+        dev_failed(heap, result, "Cannot prepare the producer argument vector.", 1)
+        return
+    ---
+    char@: process_exit dev_alloc(heap, 32U)
+    char@@: env_list dev_env_list(heap, env)
+    int: execution c.devp_run(argv, command, env_list, work, log_path, dev_number(dev_get(op, "timeout"), (cast: (double) 60)), (cast: (int) dev_number(dev_get(settings, "memory_floor_mb"), (cast: (double) 0))), (cast: (c.void@) job\ticket), process_exit)
+    c.free(command)
+    dev_add(heap, result, "durationSeconds", dev_elapsed(heap, started))
+    int: success 0
+    char@: phase "translate"
+    if: hosted
+        phase := "static"
+    int: collected dev_log_read(heap, log_path, file, phase, result, dev_prop(op, "success_pattern", ""), @ success)
+    dev_assign_result(heap, job, execution, process_exit, variables, success)
+    if: collected != 0 && execution != 4 && execution != 1
+        dev_failed(heap, result, "Cannot read the producer log.", 1)
+    if: execution = 0 && collected = 0
+        if: hosted
+            dev_apply_hosted(heap, result, op, run_dir, guard, process_exit)
+        else:
+            if: txt_eq(adapter, "p0-v1")
+                dev_apply_p0(heap, result, process_exit)
+            ---
+        ---
+    c.DevJson@: after dev_snapshot(heap, watched)
+    if: after = 0 || dev_save(heap, dev_join_path(heap, run_dir, "inputs-after.json"), after) != 0
+        dev_failed(heap, result, "Cannot record the final input snapshot.", 1)
+        return
+    ---
+    int: stale dev_equal_json(before, after) = 0
+    dev_add(heap, result, "stale", dev_bool(heap, stale))
+    if: stale
+        dev_pair(heap, result, "result", "indeterminate")
+        dev_pair(heap, result, "message", "Inputs changed during this run; this is not a verdict on the current tree.")
+    ---
+end: dev_locked_run
+
+fn: dev_public_result (c.DevHeap@: heap; c.DevJson@: result) c.DevJson@
+    c.DevJson@: public_result dev_new(heap, 2)
+    c.DevJson@: keys dev_constant(heap, "[\"operation\",\"execution\",\"result\",\"achievedPhase\",\"stale\",\"message\",\"runId\",\"exitCode\",\"logicalExitCode\",\"durationSeconds\",\"log\",\"receipt\",\"diagnostics\",\"diagnosticCount\",\"unparsedDiagnosticLines\",\"diagnosticsOmitted\",\"closure\",\"coverage\",\"writtenFiles\"]")
+    c.DevMember@: cell (cast: (c.DevMember@) keys\first)
+    while: cell != 0
+        char@: key dev_string((cast: (c.DevJson@) cell\item), "")
+        c.DevMember@: item dev_member(result, key)
+        if: item != 0
+            dev_add(heap, public_result, key, (cast: (c.DevJson@) item\item))
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    c.DevJson@: artifacts dev_get(result, "artifacts")
+    if: dev_truth(artifacts)
+        c.DevJson@: artifact_files dev_new(heap, 3)
+        cell := (cast: (c.DevMember@) artifacts\first)
+        while: cell != 0
+            dev_add(heap, artifact_files, 0, dev_text(heap, (cast: (char@) cell\key)))
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+        dev_add(heap, public_result, "artifactFiles", artifact_files)
+    ---
+    return: public_result
+end: dev_public_result
+
+fn: dev_run (c.DevHeap@: heap; char@: repo; char@: config_path; char@: operation; char@: file; char@: requested; c.void@: ticket) c.DevJson@
+    c.DevRun@: job dev_alloc(heap, c.sizeof(c.DevRun))
+    c.DevJson@: result dev_new(heap, 2)
+    job\result := result
+    job\repo := repo
+    job\config_path := config_path
+    job\operation_name := operation
+    job\ticket := ticket
+    dev_pair(heap, result, "operation", operation)
+    dev_pair(heap, result, "execution", "unavailable")
+    dev_pair(heap, result, "result", "notRun")
+    dev_add(heap, result, "achievedPhase", 0)
+    dev_add(heap, result, "stale", 0)
+    if: dev_load_run(heap, job, file, requested) != 0
+        return: result
+    ---
+    char@: why dev_gate_run(heap, job)
+    if: why != 0
+        dev_failed(heap, result, why, 0)
+        return: result
+    c.DevJson@: settings (cast: (c.DevJson@) job\config)
+    if: dev_markers_busy(settings)
+        dev_failed(heap, result, "The existing docs/timing pipeline marker is present.", 0)
+        return: result
+    char@: lock dev_path_spelling(heap, dev_prop(settings, "lock", ""))
+    if: lock[0] = '\0' || c.devp_makedirs(dev_parent_path(heap, lock)) != 0
+        dev_failed(heap, result, "Cannot prepare the shared lock directory.", 1)
+        return: result
+    int: locked c.devp_mkdir(lock)
+    if: locked != 0
+        if: locked = 1
+            dev_failed(heap, result, dev_cat(heap, "Pipeline busy: ", lock), 0)
+        else:
+            dev_failed(heap, result, dev_cat(heap, "Cannot acquire the shared lock: ", lock), 1)
+        ---
+        return: result
+    ---
+    char@: owner dev_join_path(heap, lock, "lmx-dev-owner.json")
+    c.DevJson@: owner_info dev_new(heap, 2)
+    dev_add(heap, owner_info, "pid", dev_signed(heap, c.devp_pid()))
+    char@: epoch dev_alloc(heap, 64U)
+    c.snprintf(epoch, 64U, "%.6f", c.devp_epoch())
+    dev_add(heap, owner_info, "created", dev_constant(heap, epoch))
+    int: written dev_save(heap, owner, owner_info)
+    if: written != 0
+        dev_failed(heap, result, "Cannot record ownership of the shared lock.", 1)
+    else:
+        if: dev_markers_busy(settings)
+            dev_failed(heap, result, "Another pipeline marker appeared; no command was started.", 0)
+        else:
+            dev_locked_run(heap, job)
+        ---
+    ---
+    char@: receipt dev_prop(result, "receipt", 0)
+    if: receipt != 0 && dev_save(heap, receipt, result) != 0
+        dev_failed(heap, result, "Cannot write the final producer receipt.", 1)
+    int: removed 0
+    if: written = 0
+        removed := c.devp_unlink(owner)
+    int: released c.devp_rmdir(lock)
+    if: removed != 0 || released != 0
+        dev_failed(heap, result, "Cannot release the shared lock. Inspect its owner before attempting a repair.", 1)
+    return: dev_public_result(heap, result)
+end: dev_run

@@ -70,19 +70,25 @@ fn: dev_override (c.DevJson@: config; c.DevJson@: closure; char@: field) c.DevJs
 end: dev_override
 
 fn: dev_pin_key (c.DevHeap@: heap; char@: path) char@
-    char@: full dev_absolute(heap, path)
-    char@: native dev_path_spelling(heap, full)
-    if: native != full
-        return: dev_fold(heap, native, c.strlen(native))
-    return: native
+    char@: full c.devp_path_key(path)
+    if: full = 0
+        return: path
+    char@: kept dev_copy(heap, full, c.strlen(full))
+    c.free(full)
+    return: kept
 end: dev_pin_key
 
-fn: dev_merge_manifest (c.DevHeap@: heap; c.DevJson@: pins; c.DevJson@: by_path; char@: manifest) char@
+fn: dev_merge_manifest (c.DevHeap@: heap; c.DevJson@: pins; c.DevJson@: by_path; char@: manifest; char@: relative_base; char@@: content_hash) char@
     size_t: count 0U
     char@: raw dev_file(heap, manifest, @ count)
     size_t: pos 0U
     size_t: line 0U
-    char@: base os_path_dirname(manifest)
+    char@: base 0
+    if: relative_base = 0
+        base := os_path_dirname(manifest)
+    else:
+        base := txt_dup(relative_base)
+    ---
     if: raw = 0 || os_path_kind(manifest) != 1
         c.free(base)
         return: dev_cat(heap, "Manifest is missing: ", dev_path_spelling(heap, manifest))
@@ -91,6 +97,8 @@ fn: dev_merge_manifest (c.DevHeap@: heap; c.DevJson@: pins; c.DevJson@: by_path;
         c.free(base)
         return: dev_cat(heap, "Manifest is not UTF-8: ", dev_path_spelling(heap, manifest))
     ---
+    if: content_hash != 0
+        content_hash[0] := dev_hash(heap, raw, count)
     if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
         pos := 3U
     while: pos < count
@@ -173,7 +181,7 @@ fn: dev_admission (c.DevHeap@: heap; c.DevJson@: permit_json; char@: label; char
     return: 0
 end: dev_admission
 
-fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.DevJson@: permit_json; char@: label; c.DevJson@: closure) c.DevJson@
+fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.DevJson@: permit_json; char@: label; c.DevJson@: closure; c.DevEffective@: effective) c.DevJson@
     int: default_bundle txt_eq(label, "accepted")
     c.DevJson@: item dev_new(heap, 2)
     c.DevJson@: material dev_new(heap, 2)
@@ -188,6 +196,7 @@ fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.Dev
     char@: stage dev_string(dev_override(config, closure, "stage"), "")
     char@: prefix dev_cat(heap, dev_cat(heap, "Closure '", label), "': ")
     char@: problem 0
+    char@: pins_manifest_digest 0
     size_t: count 0U
     dev_add(heap, item, "default", dev_bool(heap, default_bundle))
     if: default_bundle = 0
@@ -219,7 +228,7 @@ fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.Dev
                 entry := (cast: (c.DevMember@) entry\next)
             ---
         if: dev_truth(pins_manifest)
-            problem := dev_merge_manifest(heap, pins, by_path, dev_string(pins_manifest, ""))
+            problem := dev_merge_manifest(heap, pins, by_path, dev_string(pins_manifest, ""), 0, @ pins_manifest_digest)
         if: problem != 0
             return: dev_problem(heap, item, problem)
         char@: stage_pin dev_string(stage_manifest, "")
@@ -255,6 +264,19 @@ fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.Dev
     if: serialized = 0
         return: dev_problem(heap, item, "Cannot serialize closure configuration.")
     char@: digest dev_hash(heap, serialized, count)
+    if: effective != 0
+        effective\label := label
+        effective\role := role
+        effective\digest := digest
+        effective\revision := dev_override(config, closure, "acceptedRevision")
+        effective\variables := variables
+        effective\pins := pins
+        effective\stage := stage
+        effective\stage_manifest := dev_string(stage_manifest, "")
+        effective\pins_manifest := dev_string(pins_manifest, "")
+        effective\pins_manifest_digest := pins_manifest_digest
+        effective\static_check := (cast: (int) (dev_kind(static_value) = 5))
+    ---
     c.DevJson@: names dev_new(heap, 3)
     field := (cast: (c.DevMember@) checks\first)
     while: field != 0
@@ -338,12 +360,12 @@ fn: dev_status (c.DevHeap@: heap; char@: config_path) c.DevJson@
             operation := (cast: (c.DevMember@) operation\next)
         ---
     c.DevJson@: checks dev_checks(heap, configured)
-    dev_add(heap, closures, "accepted", dev_closure(heap, config, checks, permit_json, "accepted", 0))
+    dev_add(heap, closures, "accepted", dev_closure(heap, config, checks, permit_json, "accepted", 0, 0))
     c.DevJson@: registered dev_get(config, "closures")
     if: dev_kind(registered) = 2
         c.DevMember@: entry (cast: (c.DevMember@) registered\first)
         while: entry != 0
-            dev_add(heap, closures, (cast: (char@) entry\key), dev_closure(heap, config, checks, permit_json, (cast: (char@) entry\key), (cast: (c.DevJson@) entry\item)))
+            dev_add(heap, closures, (cast: (char@) entry\key), dev_closure(heap, config, checks, permit_json, (cast: (char@) entry\key), (cast: (c.DevJson@) entry\item), 0))
             entry := (cast: (c.DevMember@) entry\next)
         ---
     char@: window "permitted"

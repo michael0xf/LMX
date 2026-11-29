@@ -18,20 +18,22 @@ PARTS = (
     "text.lm2", "docs_json.lm2", "docs_text.lm2", "unicode_lower.lm2",
     "sha256.lm2", "os_native_path.lm2", "os_file_open.lm2",
     "os_filesystem.lm2", "os_paths.lm2", "os_windows_paths.lm2",
+    "winargs.lm2",
 )
 
 
 def unicode_part(path):
     folds = []
+    upper = []
     word_ranges = []
     first = None
     for point in range(0x110000):
         char = chr(point)
-        folded = char.casefold()
-        if folded != char:
-            points = [point, *map(ord, folded)]
-            points.extend([0] * (4 - len(points)))
-            folds.extend(points)
+        for mapped, records in ((char.casefold(), folds), (char.upper(), upper)):
+            if mapped != char:
+                points = [point, *map(ord, mapped)]
+                points.extend([0] * (4 - len(points)))
+                records.extend(points)
         word = char.isalnum() or char == "_"
         if word and first is None:
             first = point
@@ -40,7 +42,8 @@ def unicode_part(path):
             first = None
     with path.open("w", encoding="ascii", newline="\n") as output:
         print(f"# Unicode {unicodedata.unidata_version}. Generated at build time.", file=output)
-        for name, records in (("dev_fold_table", folds), ("dev_word_table", word_ranges)):
+        for name, records in (("dev_fold_table", folds), ("dev_upper_table", upper),
+                              ("dev_word_table", word_ranges)):
             data = "".join(f"{point:06X}" for point in records)
             print(f'fn: {name} () char@\n    return: "{data}"\nend: {name}\n', file=output)
 
@@ -51,6 +54,7 @@ def run():
     parser.add_argument("--backend", type=Path, required=True)
     parser.add_argument("--stage", type=Path, required=True)
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
+    parser.add_argument("--cxx", default=os.environ.get("CXX", "c++"))
     parser.add_argument("--out", type=Path, default=ROOT / "build2/lmx_dev/native/lmx-dev.exe")
     args = parser.parse_args()
     out = args.out.resolve()
@@ -81,12 +85,13 @@ def run():
             unicode_part(unicode_source)
             l1 = temp / "lmx-dev.lm1"
             generated = temp / "lmx-dev.c"
-            app_parts = ("main.lm2", "data.lm2", "spec.lm2", "status.lm2")
+            app_parts = ("main.lm2", "data.lm2", "spec.lm2", "status.lm2",
+                         "runner.lm2", "run_files.lm2", "diagnostics.lm2", "incidents.lm2")
             for name in app_parts:
                 shutil.copyfile(SOURCE / name, temp / name)
             subprocess.run([
                 str(args.frontend.resolve()), "0", "entry", "0", "--",
-                "--library", "--machine", "main", "--header", str(header),
+                "--library", "--machine", "main", "--machine", "dev_serve_worker", "--header", str(header),
                 *(str(temp / name) for name in app_parts),
                 *(str(TOOLS / name) for name in PARTS), str(unicode_source),
                 "l2src/convert.lm2", "l2src/primitive.lm2", str(l1),
@@ -97,10 +102,15 @@ def run():
             subprocess.run([*l1_command, header.name, "lmx-dev.lm1.h"], cwd=temp, check=True)
             subprocess.run([*l1_command, l1.name, generated.name], cwd=temp, check=True)
             binary = temp / out.name
+            obj = temp / "lmx-dev.o"
             subprocess.run([
                 args.cc, "-std=gnu11", "-O2", "-Werror=implicit-function-declaration",
-                "-Werror=incompatible-pointer-types", str(generated),
-                "-o", str(binary),
+                "-Werror=incompatible-pointer-types", "-c", str(generated), "-o", str(obj),
+            ], cwd=temp, check=True)
+            subprocess.run([
+                args.cxx, "-std=c++17", "-O2", "-pthread",
+                *(["-static"] if os.name == "nt" else []),
+                str(obj), str(SOURCE / "platform.cpp"), "-o", str(binary),
             ], cwd=temp, check=True)
             os.replace(binary, out)
     finally:
@@ -110,4 +120,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    try:
+        run()
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(f"{Path(error.cmd[0]).name} failed with exit {error.returncode}") from None

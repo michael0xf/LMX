@@ -41,6 +41,8 @@ fn: dev_specs (c.DevHeap@: heap) c.DevJson@
     c.DevJson@: listed dev_new(heap, 3)
     c.DevJson@: spec_tool dev_new(heap, 2)
     c.DevJson@: status_tool dev_new(heap, 2)
+    c.DevJson@: check_tool dev_new(heap, 2)
+    c.DevJson@: bootstrap_tool dev_new(heap, 2)
     c.DevJson@: output_schema dev_constant(heap, "{\"additionalProperties\":true,\"type\":\"object\"}")
     c.DevJson@: annotations dev_constant(heap, "{\"readOnlyHint\":true,\"openWorldHint\":false}")
     dev_pair(heap, spec_tool, "name", "get_spec_rule")
@@ -53,13 +55,31 @@ fn: dev_specs (c.DevHeap@: heap) c.DevJson@
     dev_add(heap, status_tool, "outputSchema", output_schema)
     dev_add(heap, spec_tool, "annotations", annotations)
     dev_add(heap, status_tool, "annotations", annotations)
+    dev_pair(heap, check_tool, "name", "check_file")
+    dev_pair(heap, check_tool, "description", "Check one project file without running its body/tests. Needs an open compiler window.\n\nsyntax: P0 parse only. translate: .lm2 to L1 by the accepted frontend.\nstatic: the common semantic analysis of one .lm2 source in program context, before the backend's COUNT and\nemission: no L1, no C, nothing executed;\nnot the normative sys\\check; no library or machine context. Only where the selected bundle declares it, else\nunavailable/notRun. Logs/receipts go to a fresh run directory. \140closure\140 selects a registered producer closure by\nNAME only (never a path or a command); empty is the accepted bundle. An unknown, unadmitted, undeclared or\nchanged closure is refused before any process starts. This tool never opens the window.")
+    dev_add(heap, check_tool, "inputSchema", dev_constant(heap, "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"file\":{\"type\":\"string\"},\"phase\":{\"type\":\"string\",\"enum\":[\"syntax\",\"static\",\"translate\"],\"default\":\"syntax\"},\"closure\":{\"type\":\"string\",\"default\":\"\"}},\"required\":[\"file\"]}"))
+    dev_add(heap, check_tool, "outputSchema", output_schema)
+    dev_add(heap, check_tool, "annotations", dev_constant(heap, "{\"readOnlyHint\":false,\"destructiveHint\":false,\"openWorldHint\":false}"))
+    dev_pair(heap, bootstrap_tool, "name", "bootstrap")
+    dev_pair(heap, bootstrap_tool, "description", "Run component smoke or EXPLICIT full G1/G2 selfHost; both execute target programs.\n\nUses a private stage copy, accepted pinned producers and the shared pipeline lock.\nselfHost includes the full suite and may take hours. Never automatic after a check.")
+    dev_add(heap, bootstrap_tool, "inputSchema", dev_constant(heap, "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"profile\":{\"type\":\"string\",\"enum\":[\"smoke\",\"selfHost\"],\"default\":\"smoke\"}}}"))
+    dev_add(heap, bootstrap_tool, "outputSchema", output_schema)
+    dev_add(heap, bootstrap_tool, "annotations", dev_constant(heap, "{\"readOnlyHint\":false,\"destructiveHint\":true,\"openWorldHint\":false}"))
     dev_add(heap, listed, 0, spec_tool)
+    dev_add(heap, listed, 0, check_tool)
+    dev_add(heap, listed, 0, bootstrap_tool)
     dev_add(heap, listed, 0, status_tool)
     dev_add(heap, result, "tools", listed)
     return: result
 end: dev_specs
 
-fn: dev_call (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: params) c.DevJson@
+fn: dev_checked_string (c.DevJson@: item) int
+    if: dev_kind(item) != 1
+        return: 0
+    return: (cast: (int) (c.memchr((cast: (char@) item\bytes), 0, (cast: (size_t) item\count)) = 0))
+end: dev_checked_string
+
+fn: dev_call (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: params; c.void@: ticket) c.DevJson@
     char@: tool_name dev_prop(params, "name", "")
     c.DevJson@: arguments dev_get(params, "arguments")
     if: arguments != 0 && dev_kind(arguments) != 2
@@ -68,6 +88,33 @@ fn: dev_call (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: params) 
         if: dev_truth(arguments)
             return: 0
         return: dev_status(heap, config)
+    if: txt_eq(tool_name, "check_file")
+        c.DevJson@: file_arg dev_get(arguments, "file")
+        c.DevJson@: phase_arg dev_get(arguments, "phase")
+        c.DevJson@: closure_arg dev_get(arguments, "closure")
+        if: dev_checked_string(file_arg) = 0 || (phase_arg != 0 && dev_checked_string(phase_arg) = 0) || (closure_arg != 0 && dev_checked_string(closure_arg) = 0)
+            return: 0
+        size_t: expected 1U
+        if: phase_arg != 0
+            expected := expected + 1U
+        if: closure_arg != 0
+            expected := expected + 1U
+        if: (cast: (size_t) arguments\count) != expected
+            return: 0
+        char@: phase dev_string(phase_arg, "syntax")
+        if: txt_eq(phase, "syntax") = 0 && txt_eq(phase, "static") = 0 && txt_eq(phase, "translate") = 0
+            return: 0
+        return: dev_run(heap, repo, config, dev_cat(heap, "check:", phase), dev_string(file_arg, ""), dev_string(closure_arg, ""), ticket)
+    if: txt_eq(tool_name, "bootstrap")
+        c.DevJson@: profile_arg dev_get(arguments, "profile")
+        if: profile_arg != 0 && dev_checked_string(profile_arg) = 0
+            return: 0
+        if: dev_truth(arguments) && (profile_arg = 0 || (cast: (size_t) arguments\count) != 1U)
+            return: 0
+        char@: profile_name dev_string(profile_arg, "smoke")
+        if: txt_eq(profile_name, "smoke") = 0 && txt_eq(profile_name, "selfHost") = 0
+            return: 0
+        return: dev_run(heap, repo, config, dev_cat(heap, "bootstrap:", profile_name), "", "", ticket)
     if: txt_eq(tool_name, "get_spec_rule") = 0
         return: 0
     c.DevJson@: topic dev_get(arguments, "topic")
@@ -91,7 +138,7 @@ fn: dev_call (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: params) 
     return: dev_search(heap, repo, topic, limit, dev_truth(history_arg))
 end: dev_call
 
-fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request) c.DevJson@
+fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request; c.void@: ticket) c.DevJson@
     c.DevJson@: envelope dev_new(heap, 2)
     c.DevJson@: id dev_get(request, "id")
     c.DevJson@: params dev_get(request, "params")
@@ -99,10 +146,10 @@ fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request) 
     c.DevJson@: failure 0
     char@: method dev_prop(request, "method", "")
     if: request = 0
-        failure := dev_error(heap, "-32700", "Parse error")
+        failure := dev_fault_data(heap, "-32700", "Parse error", config, method, id)
     else:
         if: txt_eq(dev_prop(request, "jsonrpc", ""), "2.0") = 0 || method[0] = '\0'
-            failure := dev_error(heap, "-32600", "Invalid Request")
+            failure := dev_fault_data(heap, "-32600", "Invalid Request", config, method, id)
         else:
             if: id = 0
                 return: 0
@@ -110,7 +157,7 @@ fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request) 
                 char@: version dev_prop(params, "protocolVersion", "")
                 if: txt_eq(version, "2025-11-25") = 0 && txt_eq(version, "2025-06-18") = 0 && txt_eq(version, "2025-03-26") = 0 && txt_eq(version, "2024-11-05") = 0
                     version := "2025-11-25"
-                answer := dev_constant(heap, "{\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"LMX local development\",\"version\":\"1.0.0\"}}")
+                answer := dev_constant(heap, "{\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"LMX local development (L2)\",\"version\":\"1.1.0\"}}")
                 dev_pair(heap, answer, "protocolVersion", version)
             else:
                 if: txt_eq(method, "ping")
@@ -120,16 +167,16 @@ fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request) 
                         answer := dev_specs(heap)
                     else:
                         if: txt_eq(method, "tools/call")
-                            c.DevJson@: payload dev_call(heap, repo, config, params)
+                            c.DevJson@: payload dev_call(heap, repo, config, params, ticket)
                             if: payload = 0
-                                failure := dev_error(heap, "-32602", "Unknown tool or invalid arguments")
+                                failure := dev_fault_data(heap, "-32602", "Unknown tool or invalid arguments", config, method, id)
                             else:
                                 c.DevJson@: content dev_new(heap, 3)
                                 c.DevJson@: block dev_new(heap, 2)
                                 size_t: count 0U
                                 char@: rendered dev_serialize(heap, payload, 0, @ count)
                                 if: rendered = 0
-                                    failure := dev_error(heap, "-32603", "Cannot serialize result")
+                                    failure := dev_fault_data(heap, "-32603", "Cannot serialize result", config, method, id)
                                 else:
                                     dev_pair(heap, block, "type", "text")
                                     dev_add(heap, block, "text", dev_text_n(heap, rendered, count))
@@ -138,10 +185,26 @@ fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request) 
                                     dev_add(heap, answer, "content", content)
                                     dev_add(heap, answer, "structuredContent", payload)
                                     dev_add(heap, answer, "isError", dev_bool(heap, 0))
+                                    char@: kind dev_note_kind(payload)
+                                    if: kind != 0
+                                        char@: tool_name dev_prop(params, "name", method)
+                                        c.DevJson@: note dev_incident(heap, config, tool_name, id, payload, kind)
+                                        c.DevJson@: advice dev_new(heap, 2)
+                                        c.DevJson@: extensions dev_new(heap, 2)
+                                        dev_pair(heap, advice, "type", "text")
+                                        dev_add(heap, advice, "text", dev_get(note, "message"))
+                                        dev_add(heap, content, 0, advice)
+                                        dev_add(heap, extensions, "lmx-dev/incident", note)
+                                        dev_add(heap, answer, "_meta", extensions)
+                                        if: txt_eq(kind, "serverError")
+                                            dev_add(heap, payload, "serverIssue", note)
+                                            dev_add(heap, answer, "isError", dev_bool(heap, 1))
+                                        ---
+                                    ---
                                 ---
                             ---
                         else:
-                            failure := dev_error(heap, "-32601", "Method not found")
+                            failure := dev_fault_data(heap, "-32601", "Method not found", config, method, id)
                         ---
                     ---
                 ---
@@ -157,6 +220,56 @@ fn: dev_mcp (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request) 
     ---
     return: envelope
 end: dev_mcp
+
+sub: dev_send_reply (c.DevJson@: response)
+    if: response = 0
+        return
+    c.devp_output_lock()
+    dev_write(c.stdout, response, 0)
+    c.fputc(10, c.stdout)
+    c.fflush(c.stdout)
+    c.devp_output_unlock()
+end: dev_send_reply
+
+sub: dev_serve_worker (char@: record; size_t: count; char@: repo; char@: config; c.void@: ticket)
+    c.DevHeap: heap
+    heap\first := 0
+    c.DevJson@: request dev_json(@ heap, record, count)
+    c.DevJson@: response dev_mcp(@ heap, repo, config, request, ticket)
+    if: c.devp_cancelled(ticket) = 0
+        dev_send_reply(response)
+    dev_release(@ heap)
+end: dev_serve_worker
+
+fn: dev_route (c.DevHeap@: heap; char@: repo; char@: config; c.DevJson@: request; char@: record; size_t: count) c.DevJson@
+    char@: method dev_prop(request, "method", "")
+    if: txt_eq(dev_prop(request, "jsonrpc", ""), "2.0")
+        c.DevJson@: id dev_get(request, "id")
+        c.DevJson@: params dev_get(request, "params")
+        size_t: id_bytes 0U
+        if: txt_eq(method, "notifications/cancelled") && id = 0
+            c.DevJson@: target dev_get(params, "requestId")
+            if: dev_kind(target) = 1 || dev_kind(target) = 4
+                char@: label dev_serialize(heap, target, 0, @ id_bytes)
+                if: label != 0
+                    c.devp_cancel(label)
+            ---
+            return: 0
+        ---
+        char@: tool_name dev_prop(params, "name", "")
+        if: id != 0 && txt_eq(method, "tools/call") && (txt_eq(tool_name, "check_file") || txt_eq(tool_name, "bootstrap"))
+            char@: label dev_serialize(heap, id, 0, @ id_bytes)
+            if: label != 0 && c.devp_start(label, record, count, repo, config) = 0
+                return: 0
+            c.DevJson@: envelope dev_new(heap, 2)
+            dev_pair(heap, envelope, "jsonrpc", "2.0")
+            dev_add(heap, envelope, "id", id)
+            dev_add(heap, envelope, "error", dev_fault_data(heap, "-32603", "Cannot dispatch the producer worker or request ID is already active.", config, method, id))
+            return: envelope
+        ---
+    ---
+    return: dev_mcp(heap, repo, config, request, 0)
+end: dev_route
 
 fn: dev_serve (char@: repo; char@: config) int
     size_t: limit 1048576U
@@ -175,12 +288,8 @@ fn: dev_serve (char@: repo; char@: config) int
             request_heap\first := 0
             if: overflow = 0
                 request := dev_json(@ request_heap, buffer, count)
-            response := dev_mcp(@ request_heap, repo, config, request)
-            if: response != 0
-                dev_write(c.stdout, response, 0)
-                c.fputc(10, c.stdout)
-                c.fflush(c.stdout)
-            ---
+            response := dev_route(@ request_heap, repo, config, request, buffer, count)
+            dev_send_reply(response)
             dev_release(@ request_heap)
             count := 0U
             overflow := 0
@@ -195,6 +304,7 @@ fn: dev_serve (char@: repo; char@: config) int
         byte := c.fgetc(c.stdin)
     ---
     c.free(buffer)
+    c.devp_drain()
     return: (cast: (int) (c.ferror(c.stdin) != 0 || c.ferror(c.stdout) != 0))
 end: dev_serve
 

@@ -1,6 +1,9 @@
 os:
     win:
         include: "<windows.h>" "<wchar.h>"
+        fn: dev_env_key (c.DevHeap@: heap; char@: key) char@
+            return: dev_case_map(heap, key, c.strlen(key), dev_upper_table(), 1)
+        end: dev_env_key
         fn: os_from_native (c.void@: pointer) char@
             c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
             char@: result 0
@@ -34,6 +37,9 @@ os:
             return: spelling
         end: dev_path_spelling
     default:
+        fn: dev_env_key (c.DevHeap@: heap; char@: key) char@
+            return: key
+        end: dev_env_key
         fn: os_cwd () char@
             return: fp_posix_cwd()
         end: os_cwd
@@ -75,11 +81,10 @@ fn: dev_chars (char@: text; size_t: count) size_t
     return: chars
 end: dev_chars
 
-fn: dev_fold (c.DevHeap@: heap; char@: text; size_t: count) char@
+fn: dev_case_map (c.DevHeap@: heap; char@: text; size_t: count; char@: records_text; int: uppercase) char@
     size_t: i 0U
     size_t: written 0U
     unsigned: point 0U
-    char@: records_text dev_fold_table()
     size_t: records c.strlen(records_text) / 24U
     char@: result dev_alloc(heap, count * 3U + 1U)
     while: i < count
@@ -88,7 +93,9 @@ fn: dev_fold (c.DevHeap@: heap; char@: text; size_t: count) char@
         size_t: hi records
         i := i + width
         if: point < 128U
-            if: point >= 65U && point <= 90U
+            if: uppercase && point >= 97U && point <= 122U
+                point := point - 32U
+            if: uppercase = 0 && point >= 65U && point <= 90U
                 point := point + 32U
             result[written] := (cast: (char) point)
             written := written + 1U
@@ -117,6 +124,10 @@ fn: dev_fold (c.DevHeap@: heap; char@: text; size_t: count) char@
         ---
     ---
     return: result
+end: dev_case_map
+
+fn: dev_fold (c.DevHeap@: heap; char@: text; size_t: count) char@
+    return: dev_case_map(heap, text, count, dev_fold_table(), 0)
 end: dev_fold
 
 fn: dev_word (unsigned: point) int

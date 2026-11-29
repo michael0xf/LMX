@@ -1,0 +1,334 @@
+fn: dev_expected_exit_line () char@
+    return: "FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success"
+end: dev_expected_exit_line
+
+fn: dev_check_coverage () char@
+    return: "The common semantic analysis of one .lm2 source in program context by the accepted frontend, before the backend's COUNT and emission: its P0 parse and its CHECK of names, types, calls and providers, with the rules of a machine module. The backend's COUNT and emission do not run: no L1 is written, no C is compiled, nothing is executed. It is not the normative language sys\\check or sys\\checkL3, and it takes no library, machine or construct context: a module the build translates with --library is checked as the program's code here."
+end: dev_check_coverage
+
+fn: dev_log_text (c.DevHeap@: heap; char@: raw; size_t: count) char@
+    if: dj_utf8(raw, count) = 0 && c.memchr(raw, 0, count) = 0
+        return: raw
+    char@: repaired dev_alloc(heap, count * 3U + 1U)
+    size_t: i 0U
+    size_t: written 0U
+    unsigned: point 0U
+    while: i < count
+        size_t: width dt_point(raw, count, i, @ point)
+        if: width = 0U || point = 0U
+            c.memcpy(repaired + written, "\xef\xbf\xbd", 3U)
+            written := written + 3U
+            i := i + 1U
+        else:
+            c.memcpy(repaired + written, raw + i, width)
+            written := written + width
+            i := i + width
+        ---
+    ---
+    return: repaired
+end: dev_log_text
+
+# Parse a decimal coordinate followed by a known separator.
+fn: dev_diag_number (char@@: cursor; char@: separator; int@: out) int
+    char@: start cursor[0]
+    char@: end_number 0
+    if: start[0] < '0' || start[0] > '9'
+        return: 0
+    long: number c.strtol(start, @ end_number, 10)
+    if: txt_starts(end_number, separator) = 0
+        return: 0
+    out[0] := (cast: (int) number)
+    cursor[0] := end_number + c.strlen(separator)
+    return: 1
+end: dev_diag_number
+
+fn: dev_log_item (c.DevHeap@: heap; char@: line; char@: phase; size_t: log_line) c.DevJson@
+    int: diagnostic_id 0
+    int: row 0
+    int: column 0
+    int: parse_error 0
+    char@: cursor 0
+    char@: file 0
+    char@: note 0
+    if: txt_starts(line, "P0 parse error ")
+        cursor := line + c.strlen("P0 parse error ")
+    else:
+        if: txt_starts(line, "l2trans parse error ")
+            cursor := line + c.strlen("l2trans parse error ")
+        ---
+    ---
+    if: cursor != 0
+        if: dev_diag_number(@ cursor, " at ", @ diagnostic_id) = 0 || dev_diag_number(@ cursor, ":", @ row) = 0 || dev_diag_number(@ cursor, ": ", @ column) = 0
+            return: 0
+        parse_error := 1
+        note := cursor
+        phase := "syntax"
+    else:
+        if: txt_starts(line, "l2trans error: ") = 0
+            return: 0
+        char@: start line + c.strlen("l2trans error: ")
+        char@: colon c.strchr(start, ':')
+        while: colon != 0
+            int: next_row 0
+            int: next_column 0
+            cursor := colon + 1U
+            if: colon > start && dev_diag_number(@ cursor, ":", @ next_row) && dev_diag_number(@ cursor, ": ", @ next_column)
+                file := dev_copy(heap, start, (cast: (size_t) (colon - start)))
+                note := cursor
+                row := next_row
+                column := next_column
+            ---
+            colon := c.strchr(colon + 1U, ':')
+        ---
+        if: note = 0
+            return: 0
+    ---
+    c.DevJson@: item dev_new(heap, 2)
+    c.DevJson@: id 0
+    c.DevJson@: filename 0
+    if: parse_error
+        id := dev_signed(heap, diagnostic_id)
+    if: file != 0
+        filename := dev_text(heap, file)
+    dev_add(heap, item, "code", id)
+    dev_add(heap, item, "file", filename)
+    dev_add(heap, item, "line", dev_signed(heap, row))
+    dev_add(heap, item, "column", dev_signed(heap, column))
+    dev_pair(heap, item, "message", note)
+    dev_pair(heap, item, "phase", phase)
+    dev_pair(heap, item, "severity", "error")
+    dev_add(heap, item, "expectedTokens", 0)
+    dev_add(heap, item, "related", dev_new(heap, 3))
+    dev_pair(heap, item, "coordinateUnit", "producer-defined (not converted)")
+    dev_add(heap, item, "logLine", dev_int(heap, log_line))
+    return: item
+end: dev_log_item
+
+fn: dev_log_read (c.DevHeap@: heap; char@: path; char@: file; char@: phase; c.DevJson@: result; char@: success_pattern; int@: success) int
+    size_t: count 0U
+    char@: raw dev_file(heap, path, @ count)
+    if: raw = 0
+        return: 1
+    char@: stream dev_log_text(heap, raw, count)
+    char@: pos stream
+    size_t: row 0U
+    size_t: diagnostic_count 0U
+    size_t: unparsed 0U
+    size_t: exit_count 0U
+    size_t: summary_count 0U
+    size_t: done_count 0U
+    size_t: failed_lines 0U
+    size_t: expected_lines 0U
+    size_t: outside 0U
+    size_t: producer 0U
+    int: exit_value 0
+    int: expected 0
+    int: failed 0
+    int: total 0
+    int: checks 0
+    int: roots 0
+    c.DevJson@: diagnostics dev_new(heap, 3)
+    success[0] := 0
+    while: pos[0] != '\0'
+        char@: end_line pos
+        while: end_line[0] != '\0' && end_line[0] != '\n' && end_line[0] != '\r'
+            end_line := end_line + 1U
+        ---
+        char@: line dev_copy(heap, pos, (cast: (size_t) (end_line - pos)))
+        pos := end_line
+        if: pos[0] = '\r'
+            pos := pos + 1U
+        if: pos[0] = '\n'
+            pos := pos + 1U
+        row := row + 1U
+        if: success_pattern[0] != '\0' && success[0] = 0
+            success[0] := c.devp_regex(success_pattern, line)
+        size_t: bytes c.strlen(line)
+        int: read_to 0
+        int: first 0
+        int: second 0
+        int: is_summary 0
+        if: c.sscanf(line, "l2_eternal_driver: exit %d, expected %d%n", @ first, @ second, @ read_to) = 2 && (cast: (size_t) read_to) = bytes
+            exit_count := exit_count + 1U
+            exit_value := first
+            expected := second
+        read_to := 0
+        if: c.sscanf(line, "l2_eternal_driver: %d failed of %d%n", @ first, @ second, @ read_to) = 2 && (cast: (size_t) read_to) = bytes && first >= 0 && second >= 0
+            summary_count := summary_count + 1U
+            failed := first
+            total := second
+            is_summary := 1
+        read_to := 0
+        if: c.sscanf(line, "l2_eternal_driver: %d checks, %d roots%n", @ first, @ second, @ read_to) = 2 && (cast: (size_t) read_to) = bytes && first >= 0 && second >= 0
+            done_count := done_count + 1U
+            checks := first
+            roots := second
+        if: txt_starts(line, "FAIL [")
+            failed_lines := failed_lines + 1U
+            if: txt_eq(line, dev_expected_exit_line())
+                expected_lines := expected_lines + 1U
+        ---
+        c.DevJson@: item dev_log_item(heap, line, phase, row)
+        if: item != 0
+            diagnostic_count := diagnostic_count + 1U
+            if: diagnostic_count <= 6U
+                dev_add(heap, diagnostics, 0, item)
+            char@: reported dev_prop(item, "file", "")
+            if: reported[0] != '\0'
+                if: file = 0 || txt_eq(dev_pin_key(heap, reported), dev_pin_key(heap, file)) = 0
+                    outside := outside + 1U
+                char@: message dev_prop(item, "message", "")
+                char@: folded dev_fold(heap, message, c.strlen(message))
+                if: c.strstr(folded, "internal:") != 0 || c.strstr(folded, "out of memory") != 0 || c.strstr(folded, "size overflow") != 0 || c.strstr(folded, "cannot read the source") != 0 || txt_ends(folded, "expected a .lm2 source")
+                    producer := producer + 1U
+            ---
+        else:
+            if: is_summary = 0
+                char@: folded dev_fold(heap, line, bytes)
+                if: c.strstr(folded, "error") != 0 || c.strstr(folded, "fatal") != 0 || c.strstr(folded, "failed") != 0 || c.strstr(folded, "failure") != 0
+                    unparsed := unparsed + 1U
+            ---
+        ---
+    ---
+    dev_add(heap, result, "diagnostics", diagnostics)
+    dev_add(heap, result, "diagnosticCount", dev_int(heap, diagnostic_count))
+    dev_add(heap, result, "unparsedDiagnosticLines", dev_int(heap, unparsed))
+    size_t: omitted 0U
+    if: diagnostic_count > 6U
+        omitted := diagnostic_count - 6U
+    dev_add(heap, result, "diagnosticsOmitted", dev_int(heap, omitted))
+    if: file != 0
+        dev_pair(heap, result, "inputFile", file)
+    else:
+        dev_add(heap, result, "inputFile", 0)
+    ---
+    dev_pair(heap, result, "order", "combined log order")
+    if: file != 0
+        c.DevJson@: done 0
+        if: done_count = 1U
+            done := dev_new(heap, 2)
+            dev_add(heap, done, "checks", dev_signed(heap, checks))
+            dev_add(heap, done, "roots", dev_signed(heap, roots))
+        ---
+        dev_add(heap, result, "driverDone", done)
+        dev_add(heap, result, "failedCheckLines", dev_int(heap, failed_lines))
+        dev_add(heap, result, "diagnosticsOutsideSource", dev_int(heap, outside))
+        dev_add(heap, result, "producerFailures", dev_int(heap, producer))
+    ---
+    if: exit_count = 1U
+        c.DevJson@: driver dev_new(heap, 2)
+        dev_add(heap, result, "logicalExitCode", dev_signed(heap, exit_value))
+        dev_add(heap, driver, "expectedExitCode", dev_signed(heap, expected))
+        c.DevJson@: failed_value 0
+        c.DevJson@: total_value 0
+        if: summary_count = 1U
+            failed_value := dev_signed(heap, failed)
+            total_value := dev_signed(heap, total)
+        ---
+        dev_add(heap, driver, "failedChecks", failed_value)
+        dev_add(heap, driver, "totalChecks", total_value)
+        dev_add(heap, driver, "onlyExpectedExitFailure", dev_bool(heap, failed_lines = 1U && expected_lines = 1U && summary_count = 1U && failed = 1 && total >= 1 && unparsed = 0U))
+        dev_add(heap, result, "hostedDriver", driver)
+    ---
+    return: 0
+end: dev_log_read
+
+fn: dev_evidence (c.DevHeap@: heap; c.DevJson@: result; int: passed) c.DevJson@
+    c.DevJson@: gaps dev_new(heap, 3)
+    c.DevJson@: driver dev_get(result, "hostedDriver")
+    c.DevJson@: raw_exit dev_get(result, "logicalExitCode")
+    double: logical_exit dev_number(raw_exit, (cast: (double) -1))
+    double: number dev_number(dev_get(result, "diagnosticCount"), (cast: (double) 0))
+    if: passed
+        if: dev_kind(dev_get(result, "driverDone")) = 7
+            dev_add(heap, gaps, 0, dev_text(heap, "no single driver done line"))
+        if: raw_exit != 0 || dev_truth(dev_get(result, "failedCheckLines"))
+            dev_add(heap, gaps, 0, dev_text(heap, "a failed check"))
+        if: number != (cast: (double) 0)
+            dev_add(heap, gaps, 0, dev_text(heap, "diagnostic lines were said"))
+        ---
+    else:
+        if: dev_number(dev_get(driver, "expectedExitCode"), (cast: (double) -1)) != (cast: (double) 0)
+            dev_add(heap, gaps, 0, dev_text(heap, "no single driver summary that expected exit 0"))
+        if: dev_truth(dev_get(driver, "onlyExpectedExitFailure")) = 0
+            dev_add(heap, gaps, 0, dev_text(heap, "the failed checks are not exactly the expected-exit check"))
+        if: logical_exit != (cast: (double) 1)
+            char@: exit_name "None"
+            if: raw_exit != 0
+                exit_name := (cast: (char@) raw_exit\bytes)
+            dev_add(heap, gaps, 0, dev_text(heap, dev_cat(heap, dev_cat(heap, "the hosted frontend's own exit is ", exit_name), ", not its refusal code 1")))
+        ---
+        if: number < (cast: (double) 1)
+            dev_add(heap, gaps, 0, dev_text(heap, "no diagnostic line"))
+        c.DevJson@: outside dev_get(result, "diagnosticsOutsideSource")
+        if: dev_truth(outside)
+            dev_add(heap, gaps, 0, dev_text(heap, dev_cat(heap, (cast: (char@) outside\bytes), " diagnostic line(s) name another file than the checked source (a frontend without --check-only names the word as its source)")))
+        if: dev_truth(dev_get(result, "producerFailures"))
+            dev_add(heap, gaps, 0, dev_text(heap, "an internal, memory or read failure of the producer"))
+    ---
+    if: dev_truth(dev_get(result, "unparsedDiagnosticLines"))
+        dev_add(heap, gaps, 0, dev_text(heap, "unparsed error lines"))
+    return: gaps
+end: dev_evidence
+
+sub: dev_apply_hosted (c.DevHeap@: heap; c.DevJson@: result; c.DevJson@: operation; char@: run_dir; c.DevJson@: guard; char@: process_exit)
+    c.DevJson@: written dev_written(heap, run_dir, guard)
+    dev_add(heap, result, "achievedPhase", 0)
+    if: written = 0
+        dev_pair(heap, result, "execution", "protocolError")
+        dev_pair(heap, result, "result", "indeterminate")
+        dev_pair(heap, result, "message", "Cannot read the output guard.")
+        return
+    if: dev_truth(written)
+        dev_pair(heap, result, "execution", "protocolError")
+        dev_pair(heap, result, "result", "indeterminate")
+        dev_add(heap, result, "writtenFiles", dev_prefix_items(heap, written, 10U))
+        dev_pair(heap, result, "message", dev_cat(heap, "The check left a file behind, which is not its contract: ", dev_join_text(heap, written, "; ", 5U)))
+        return
+    ---
+    int: passed txt_eq(process_exit, "0")
+    c.DevJson@: gaps dev_evidence(heap, result, passed)
+    dev_pair(heap, result, "coverage", dev_check_coverage())
+    if: passed && dev_truth(gaps) = 0
+        dev_pair(heap, result, "result", "passed")
+        dev_add(heap, result, "achievedPhase", dev_get(operation, "achieved_phase"))
+        return
+    if: txt_eq(process_exit, "1") && dev_truth(gaps) = 0
+        dev_pair(heap, result, "execution", "completed")
+        dev_pair(heap, result, "result", "rejected")
+        dev_pair(heap, result, "message", "The hosted frontend refused the source (its own exit 1): a hosted L2 CHECK rejection.")
+        return
+    ---
+    dev_pair(heap, result, "result", "indeterminate")
+    if: txt_eq(dev_prop(result, "execution", ""), "crash")
+        dev_pair(heap, result, "message", dev_cat(heap, dev_cat(heap, "The hosted frontend crashed (process exit ", process_exit), "); not a verdict on the source."))
+        return
+    ---
+    dev_pair(heap, result, "execution", "protocolError")
+    char@: details dev_join_text(heap, gaps, "; ", (cast: (size_t) -1))
+    if: passed
+        dev_pair(heap, result, "message", dev_cat(heap, "Process exit 0 without the evidence of a completed check: ", details))
+    else:
+        if: details[0] = '\0'
+            details := "outside the contract"
+        dev_pair(heap, result, "message", dev_cat(heap, dev_cat(heap, "Process exit ", process_exit), dev_cat(heap, " is not a verdict on the source: ", details)))
+    ---
+end: dev_apply_hosted
+
+sub: dev_apply_p0 (c.DevHeap@: heap; c.DevJson@: result; char@: process_exit)
+    c.DevJson@: driver dev_get(result, "hostedDriver")
+    if: txt_eq(process_exit, "1") = 0 || dev_number(dev_get(result, "logicalExitCode"), (cast: (double) -1)) != (cast: (double) 2)
+        return
+    if: dev_number(dev_get(driver, "expectedExitCode"), (cast: (double) -1)) != (cast: (double) 0) || dev_truth(dev_get(driver, "onlyExpectedExitFailure")) = 0
+        return
+    c.DevJson@: diagnostics dev_get(result, "diagnostics")
+    c.DevMember@: cell (cast: (c.DevMember@) diagnostics\first)
+    while: cell != 0
+        if: txt_eq(dev_prop((cast: (c.DevJson@) cell\item), "phase", ""), "syntax")
+            dev_pair(heap, result, "execution", "completed")
+            dev_pair(heap, result, "result", "rejected")
+            dev_pair(heap, result, "message", "P0 rejected the source with logical exit 2; the hosted driver reports process exit 1.")
+            return
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+end: dev_apply_p0

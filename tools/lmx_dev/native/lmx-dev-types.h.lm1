@@ -45,3 +45,64 @@ struct: DevIndex
     @: char revision
     @: char error
 end: DevIndex
+
+struct: DevEffective
+    @: char label
+    @: char role
+    @: char digest
+    @: DevJson revision
+    @: DevJson variables
+    @: DevJson pins
+    @: char stage
+    @: char stage_manifest
+    @: char pins_manifest
+    @: char pins_manifest_digest
+    int: static_check
+end: DevEffective
+
+struct: DevRun
+    @: DevJson result
+    @: DevJson config
+    @: DevJson operation
+    @: DevEffective effective
+    @: DevJson watched
+    @: char repo
+    @: char config_path
+    @: char file
+    @: char operation_name
+    @: char config_hash
+    @: char run_dir
+    @: char log
+    @: void ticket
+end: DevRun
+
+prototype:
+    fn: devp_mkdir (const: @(char path)) int
+    fn: devp_makedirs (const: @(char path)) int
+    fn: devp_rmdir (const: @(char path)) int
+    fn: devp_unlink (const: @(char path)) int
+    fn: devp_is_link (const: @(char path)) int
+    fn: devp_is_absolute (const: @(char path)) int
+    fn: devp_path_key (const: @(char path)) @: char
+    fn: devp_copy_file (const: @(char source); const: @(char destination)) int
+    fn: devp_copy_tree (const: @(char source); const: @(char destination)) int
+    fn: devp_file_state (const: @(char path); @: size_t bytes; @: size_t mtime_ns) int
+    fn: devp_write_atomic (const: @(char path); const: @(char text); size_t: count) int
+    fn: devp_epoch () double
+    fn: devp_clock () double
+    fn: devp_pid () int
+    fn: devp_run_suffix () @: char
+    fn: devp_environment () @@: char
+    fn: devp_free_environment (@@: char environment) void
+    fn: devp_regex (const: @(char pattern); const: @(char line)) int
+    fn: devp_memory_mb () int
+    fn: devp_sort_strings (@@: char strings; size_t: count) void
+    fn: devp_run (@@: char argv; const: @(char command); @@: char environment; const: @(char cwd); const: @(char log); double: timeout; int: floor_mb; @: void ticket; @: char exit_text) int
+    fn: devp_start (const: @(char id); const: @(char record); size_t: count; const: @(char repo); const: @(char config)) int
+    fn: devp_cancel (const: @(char id)) void
+    fn: devp_cancelled (@: void ticket) int
+    fn: devp_drain () void
+    fn: devp_output_lock () void
+    fn: devp_output_unlock () void
+    fn: devp_log_error (const: @(char path); const: @(char line); size_t: count) void
+end: prototype

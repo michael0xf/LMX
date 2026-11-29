@@ -1,4 +1,4 @@
-"""Compare both read-only tools over real stdio MCP sessions."""
+"""Compare the MCP tool inventory, rule lookup and status over stdio."""
 
 import argparse
 import asyncio
@@ -14,11 +14,11 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 CATALOGUE = ROOT / "tools/lmx_dev/catalogue.json"
 CONFIG = ROOT / "build2/lmx_dev/config.json"
-TOOLS = {"get_spec_rule", "service_status"}
+TOOLS = {"get_spec_rule", "service_status", "check_file", "bootstrap"}
 
 
 @asynccontextmanager
-async def session(argv, config):
+async def session(argv, config, request_timeout=30):
     process = await asyncio.create_subprocess_exec(
         *argv, "--root", str(ROOT), "--config", str(config), "serve",
         cwd=config.parent, stdin=asyncio.subprocess.PIPE,
@@ -30,20 +30,22 @@ async def session(argv, config):
     async def send(method, params=None, notify=False):
         nonlocal serial
         serial += 1
+        request_id = serial
         msg = {"jsonrpc": "2.0", "method": method}
         if params is not None:
             msg["params"] = params
         if not notify:
-            msg["id"] = serial
+            msg["id"] = request_id
+            send.last_id = request_id
         process.stdin.write(json.dumps(msg, ensure_ascii=False).encode() + b"\n")
         await process.stdin.drain()
         if notify:
             return None
-        line = await asyncio.wait_for(process.stdout.readline(), timeout=30)
+        line = await asyncio.wait_for(process.stdout.readline(), timeout=request_timeout)
         if not line:
             raise AssertionError(f"{argv[0]} ended before replying to {method}")
         reply = json.loads(line)
-        assert reply["jsonrpc"] == "2.0" and reply["id"] == serial, reply
+        assert reply["jsonrpc"] == "2.0" and reply["id"] == request_id, reply
         assert "error" not in reply, reply
         return reply["result"]
 
@@ -69,7 +71,7 @@ async def session(argv, config):
 async def compare(left, right, name, arguments=None):
     params = {"name": name, "arguments": arguments or {}}
     expected = await left("tools/call", params)
-    observed = await right("tools/call", params)
+    observed = native_payload(await right("tools/call", params))
     if observed != expected:
         out_path = ROOT / "build2/lmx_dev/native/last-parity-mismatch.json"
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -78,6 +80,26 @@ async def compare(left, right, name, arguments=None):
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         raise AssertionError(f"{name} differs for {arguments!r}: {out_path}")
     return observed["structuredContent"]
+
+
+def native_payload(envelope):
+    envelope = dict(envelope)
+    extra = envelope.pop("_meta", None)
+    if extra:
+        incident = extra["lmx-dev/incident"]
+        assert incident["server"] == "lmx-dev-l2" and incident["incidentId"]
+        outcome = envelope["content"]
+        assert outcome[-1] == {"type": "text", "text": incident["message"]}
+        if incident["kind"] == "serverError":
+            assert incident["message"].startswith("LMX-DEV L2 SERVER ERROR")
+            assert "Fix the L2 server" in incident["message"]
+            assert envelope["isError"] is True
+            envelope["isError"] = False  # Python has no separate flag for a server fault.
+            payload = dict(envelope["structuredContent"])
+            assert payload.pop("serverIssue") == incident
+            envelope["structuredContent"] = payload
+        envelope["content"] = outcome[:-1]
+    return envelope
 
 
 def definition(tool):

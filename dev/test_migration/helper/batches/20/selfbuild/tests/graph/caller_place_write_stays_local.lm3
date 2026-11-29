@@ -1,0 +1,33 @@
+# Witness: голая запись через прозрачное место вызывающего меняет только это локальное место: work пишет x := 9 в x запуска; seen 9; Source\x и ячейка Holder держат 1.
+# Перевод (правило 48): Holder/Source вложены в Observed как в оригинале; work/run — области; адрес и запуск сохранены.
+@: Observed (
+    int: seen 0
+    @: Holder (
+        int: h 0
+    )
+    @: Source (
+        int: x 1
+    )
+)
+@: WorkArea (
+    return: int
+    work(
+        x := 9
+    )
+)
+@: RunArea (
+    int: x 0
+    return: int
+    run(
+        WorkArea\work()
+        Observed\seen := x
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\Holder[0] := @(Observed\Source\x)
+        RunArea\run(Observed\Source\x)
+    end: main
+)
+main_case\main()

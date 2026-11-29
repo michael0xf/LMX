@@ -1,0 +1,21 @@
+# Witness: C's `int: x` без своего значения берёт текущее значение одноимённого места непосредственного вызывающего, Main's 9 (автозаполнение): out 9.
+# Перевод (правило 48): C — область с незаписанным формалом; Main — main_case с x, записью 9 и вызовом.
+@: Observed (
+    int: out 0
+)
+@: CArea (
+    int: x
+    return: int
+    C(
+        Observed\out := x
+    )
+)
+@: main_case (
+    int: x
+    main:
+        int: k 0
+        x := 9
+        CArea\C()
+    end: main
+)
+main_case\main()

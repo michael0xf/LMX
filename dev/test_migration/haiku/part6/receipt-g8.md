@@ -13,7 +13,7 @@
 | slot_atom_replace.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); правило 23 (first, second, third) | - |
 | slot_atom_rhs.lm3 | run 3 | run 3 | нет .expected | B | правило 18: индексная запись в слот Structure (Holder\Slots[0] := …) даёт 3; без неё PASS | slot_atom_rhs.min_nomerge.lm3: @: Holder (A(int: value 1); Choices((int: value 7)); Slots(A)) и Holder\Slots[0] := Holder\Choices[0] в main; база slot_atom_rhs.lm3 |
 | slot_bounds_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 22: путевая запись в корне Holder\Slots[1] := … (код вне тела) даёт 3; без неё PASS (контроль slot_bounds_rhs_refused.nohold.lm3); в теле main PASS, граница не наблюдается | строка 11: Holder\Slots[1] := merge(Holder\Choices[rhs_case\rhs()]) |
-| slot_fact_growth.lm3 | PASS | run 3 | не сравнивались | B | расширенное правило 48 (-60) не применено: нет образца, перевод не сделан; прежняя причина: правило 18: data\sum := data\sum + \p в телах функций (DATA вызываемой функции); | data\sum := data\sum + \p |
+| slot_fact_growth.lm3 | PASS | run 3 | не сравнивались | B | перевод по правилу 48 (-64): DATA main в main_case, суммы в Observed; ответ 3 при вердикте успеха (exit 0); пробы sum+1, без p:=Grid[i], без первого цикла — всё 3; не локализовано | while и Grid[i] := ... в main_case |
 | slot_typed_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 18: индексная запись State\Typed[0] := @j в теле main даёт 3 (проверено по отдельности; State\B тоже 3); корневые записи тоже 3 | в теле: State\Typed[0] := @j (файл slot_typed_refused.only_addr.lm3) |
 | slot_typed_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | код 3 не локализован: правило 12 проверено (@A: p дает тот же 3); корневые записи и дубликат не меняют ответ (открытый вопрос) | не найден |
 | struct_actual_declaration.lm3 | run 3 | run 4 | код 4 как в комментарии; контроль PASS | B | правило 9/27: именованная Structure переписана под R0; декларация в фактическом аргументе даёт отказ 4 (контроль с значением PASS) | Sum\add(int: b bump_case\bump()) (контроль: Sum\add(7) проходит) |
@@ -47,7 +47,7 @@
 - 20a5fa56c238308a18d080f244dcba78819a23d55e6aea5b969ed00829ccc28c  part6/attempts/g8/slot_atom_replace.lm3  (класс B)
 - 1201f9f91fb3d2e415890811b90371ecf1565d8c8949473b4962c50a55588f46  part6/attempts/g8/slot_atom_rhs.lm3  (класс B)
 - ab9f28f5e7549065886fc135c03e1cda90a0713b80d6be80b78524b970bf189b  part6/attempts/g8/slot_bounds_rhs_refused.lm3  (класс B)
-- 65dc7b7e86827f27e8227c309f0d4b56fec1d46402c82a5821672c722fb2b95f  part6/attempts/g8/slot_fact_growth.lm3  (класс B)
+- 3e1964d8f81932be98d3341f9a55c292b73c171e0dfe115d2e5dd2d8dc79e4db  part6/attempts/g8/slot_fact_growth.lm3  (класс B)
 - 450978e61b0b27ae296109e01b132a13ac754953eba7ae355d82f75f3228a9b6  part6/attempts/g8/slot_typed_refused.lm3  (класс B)
 - 8cb37872f7f6dcfe0ea82aac60d03cf10ec381316ceb0d596406a6674d419592  part6/attempts/g8/slot_typed_rhs_refused.lm3  (класс B)
 - 8182400e5bacc3414ee3edf3aef2268df5e67e9deb14952510c527f0b35bb92e  part6/attempts/g8/struct_actual_declaration.lm3  (класс B)
@@ -61,4 +61,4 @@
 - e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
 - 788db06396b20c6182255d3a8d67885a5290b8c99938b3e108c78eb09fd1d202  part6/attempts/g8/struct_launch_literal.lm3  (класс A)
 - f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
-- 9b238ca34ef44ea986d3977087c9b3ebbd52a3e2b71f309189e3da5beaa3b142  part6/attempts/g8/decision.tsv
+- e8c18b8ee50b1ef86bc8d18044e19379f3498cee9c40864cc1660c666b9a6393  part6/attempts/g8/decision.tsv

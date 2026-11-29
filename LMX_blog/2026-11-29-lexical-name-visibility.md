@@ -42,4 +42,10 @@
 
 > Всегда когда value -- не вызов и не expression, объявление записывается {type value} и не хранится как дерево, вовсех остальных случаях это дерево.
 
+О назначении головы объявления указателя автор уточнил в чате Fable (выдержка, передана через Sol).
+
+> это void указатель на какую-то структуру. Тпизированная ссылка на myModel это `@Model: ptr myModel`
+
+Обе формы приведены [в разделе об указателях](../docs/spec/LMX_semantics.ru.md#explicit-copy).
+
 В книге эти вопросы разобраны в разделах [о ролях DATA и CODE](../docs/spec/LMX_semantics.ru.md#data-code-roles), [об именах полей и повторных вхождениях](../docs/spec/LMX_semantics.ru.md#colon-declares), [о видимости объявлений](../docs/spec/LMX_semantics.ru.md#declaration-visibility) и [о входе в метод](../docs/spec/LMX_semantics.ru.md#call-frame-20261115).

@@ -148,10 +148,10 @@ The same structural form is interpreted by role:
 | `int: i 5` | A primitive declaration | Declare/update the corresponding execution place |
 | `i := value` | A retained written form unless consumed by its declared contract | Write an already known writable place |
 
-A place is declared by its receiver: `int: i 5`, `@: ptr`,
-`@: ptr Model`, or `@Model: ptr candidate`. The first argument identifies the
-place. A full reference requirement belongs in the typed head; `@: ptr Model`
-initializes a universal reference with Model. Nested `Model: Other` remains a
+A receiver declares a place, as in `int: i 5` or `@: ptr`. The first argument names the place.
+In `@: ptr myModel`, `ptr` is a void pointer to the Structure denoted by `myModel`.
+In `@Model: ptr myModel`, the head requires the target to satisfy `Model`.
+Both forms take `myModel` as a value. Nested `Model: Other` remains a
 Frame; it is not an alternative spelling of the typed declaration's candidate.
 
 `i: int: 5` does not declare the primitive i. A structural declaration's name

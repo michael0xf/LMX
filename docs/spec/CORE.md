@@ -287,8 +287,9 @@ A bare atom reads a value or reference. It does not invoke a method. An explicit
 Frame invokes its resolved head in CODE; the corresponding structural form
 declares in DATA. A failed call is not reclassified as an assignment.
 
-A place declaration is written by its receiver, for example `int: i 5`,
-`@: ptr`, `@: ptr Model`, or `@Model: ptr candidate`. The outer-head form
+A place declaration is written by its receiver, for example `int: i 5` or `@: ptr`.
+`@: ptr myModel` declares a void pointer to `myModel`. `@Model: ptr myModel`
+declares a pointer to the same Structure and requires its target to satisfy `Model`. The outer-head form
 `i: int: 5` does not declare the primitive place i. Ordinary structural
 declarations do not become assignments to their names.
 

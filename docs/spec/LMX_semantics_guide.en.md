@@ -112,7 +112,8 @@ int: x 5       # int with value 5
 
 @: ptr         # void reference without an initial address
 @: ptr 0       # void reference with an explicit null address
-@: ptr Model   # a reference to an existing Structure, no longer an empty void pointer
+@: ptr myModel       # void pointer to the Structure myModel
+@Model: ptr myModel  # same target, with the Model requirement in the head
 ```
 
 Typed requirements are written before the colon. These are again independent examples; the two Model initializer positions refer to the existing Model value, preserving its identity:
@@ -131,7 +132,7 @@ Typed requirements are written before the colon. These are again independent exa
 []int: [1 2 3]
 ```
 
-A square initializer is valid for both named and anonymous arrays. The anonymous forms yield one array without inventing a variable name; an omitted initializer preserves uninitialized absence. The requirement, including compositions such as `[]@int`, `@[]int`, `[][]int` and `@@int`, stays in the complete left head. Generic `@: ptr Model` above still initializes a universal reference from a value and is not a hidden typed declaration. See the [eight positive forms and complete composition matrix](TYPE_DECLARATION_FORMS.md).
+A square initializer is valid for both named and anonymous arrays. The anonymous forms yield one array without inventing a variable name; an omitted initializer preserves uninitialized absence. The requirement, including compositions such as `[]@int`, `@[]int`, `[][]int` and `@@int`, stays in the complete left head. In the two examples with `myModel`, `ptr` names the declared place. The value `myModel` supplies the pointer target and the head determines the declared type. See the [eight positive forms and complete composition matrix](TYPE_DECLARATION_FORMS.md).
 
 
 <a id="sized-array-declarations"></a>

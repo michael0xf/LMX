@@ -171,11 +171,12 @@ does not allocate the intermediate chain shown in this initialized example.
 @: resource Resource
 ```
 
-These declarations initialize universal references from existing values. Model
-and Resource are VALUE initializers here, not hidden type arguments. An audit must
-retain such valid uses. The explicitly typed uninitialized form is `@Model: p`;
-neither `@: p Model` nor `@: Model p` means that typed declaration. A typed
-initialized form is `@Model: p Candidate`, with Candidate in the VALUE role.
+Both declarations create void pointers. `Model` and `Resource` are the values that supply their targets.
+For another example, let `myModel` denote a Structure satisfying `Model`. In `@: ptr myModel`,
+`ptr` is a void pointer to that Structure. In `@Model: ptr myModel`, the place name and target
+are the same, and the `@Model` head requires the target to satisfy `Model`. Omitting the value
+as in `@Model: ptr` leaves a typed pointer place uninitialized. The same argument order applies in
+`@: Model p`: `Model` names the void-pointer place and `p` supplies its value. Preserve these roles when migrating declarations.
 
 Trailing type constructors and the former type-after-name or type-before-name
 tails require migration. In current source, indexed heads retain their ordinary

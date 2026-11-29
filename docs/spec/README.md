@@ -55,8 +55,8 @@ functional LMX source independently, including every written declaration and
 `copy(target\throws)` reference. Green cells mark the actual minimum full count
 in each comparable row. There is no statistical reduction of Throws.
 
-**Author clarification — postfix declarations:** typed pointers use `@Model: p`
-and `@int: left`; typed arrays place `[]T` before the colon. Both named and
+**Pointer and Array declarations.** `@: ptr myModel` declares a void pointer to the Structure `myModel`. `@Model: ptr myModel` declares `ptr` with the same target and requires that target to satisfy `Model`.
+The forms `@Model: p` and `@int: left` omit the pointer value. Typed arrays place `[]T` before the colon. Both named and
 anonymous square initialization are valid, including `[]Model: arr [Model Model]`,
 `[]Model: [Model Model]`, `[]int: values [1 2 3]`, and `[]int: [1 2 3]`.
 The [eight positive forms and composition checks](TYPE_DECLARATION_FORMS.md)

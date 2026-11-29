@@ -23,6 +23,13 @@ def fwd(path):
     return str(path).replace("\\", "/")
 
 
+def require_text(source):
+    """A file without a single line of program answers success by itself: it is refused, not checked."""
+    lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
+    if not any(line.strip() and not line.lstrip().startswith("#") for line in lines):
+        sys.exit("no program text in " + fwd(source) + ": nothing to check")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exit", default="0")
@@ -42,6 +49,7 @@ def main():
         source = Path(name).resolve()
         if not source.is_file():
             sys.exit("no such file: " + fwd(source))
+        require_text(source)
         command = [fwd(DRIVER), "--root", fwd(ROOT), "sandbox-build", "--cwd", fwd(work), "--", fwd(GRAPH), "0", "entry",
                    given.exit, "--", "run", fwd(source), "1"] + ([given.entry] if given.entry else [])
         for attempt in range(120):

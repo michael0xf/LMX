@@ -20,6 +20,13 @@ def fwd(path):
     return str(path).replace("\\", "/")
 
 
+def require_text(source):
+    """A file without a single line of program answers success by itself: it is refused, not checked."""
+    lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
+    if not any(line.strip() and not line.lstrip().startswith("#") for line in lines):
+        sys.exit("no program text in " + fwd(source) + ": nothing to check")
+
+
 def main():
     files = []
     for given in sys.argv[1:]:
@@ -28,6 +35,8 @@ def main():
         files += [p for p in found if p.suffix in (".lm2", ".lm3", ".lmx")]
     if not files:
         sys.exit(__doc__)
+    for source in files:
+        require_text(source)
     out = ROOT / "build2/test_migration"
     out.mkdir(parents=True, exist_ok=True)
     number = 1

@@ -70,6 +70,10 @@
 
 > всегда только parent того кого вызывают
 
+В чате Fable автор подтвердил ожидаемый исход программы, где под `const:` объявлена `Inner`, а в `Call` выполняются `p := Inner` и `return: p()`. Ответ автора целиком.
+
+> Астра права что отказ -- inner хотя и попал в namespace но у него нет return
+
 [Программы с коротким именем, явным путём и указателем](../docs/spec/LMX_semantics_guide.ru.md#data-name-and-explicit-path).
 
 В книге эти вопросы разобраны в разделах [о ролях DATA и CODE](../docs/spec/LMX_semantics.ru.md#data-code-roles), [об именах полей и повторных вхождениях](../docs/spec/LMX_semantics.ru.md#colon-declares), [о видимости объявлений](../docs/spec/LMX_semantics.ru.md#declaration-visibility) и [о входе в метод](../docs/spec/LMX_semantics.ru.md#call-frame-20261115).

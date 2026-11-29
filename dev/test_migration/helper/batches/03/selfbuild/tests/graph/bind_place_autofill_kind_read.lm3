@@ -1,0 +1,25 @@
+# No autofill where the receiving contract does not take the value (Р110 item 3): the read of x finds no value
+# and refuses 5, not 4 for a reference in an int place.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: x
+    return: int
+    callee(
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: y 7
+        @: x int @y
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

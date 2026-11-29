@@ -1,7 +1,0 @@
-DynamicDepth:
-    int: extra
-    return: @
-    run:
-        throws: copy(`*`\throws) copy(`+`\throws)
-        @[]: rows [(1 2) (3 4)]
-        return: rows .(1 + extra)* 10

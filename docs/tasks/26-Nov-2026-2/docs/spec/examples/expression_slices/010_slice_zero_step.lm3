@@ -1,6 +1,0 @@
-ZeroSliceStep:
-    return: @
-    run:
-        throws: copy(slice\throws)
-        int[]: nums [0 1 2]
-        return: nums[::0]

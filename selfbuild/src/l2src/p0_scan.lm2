@@ -180,9 +180,39 @@ fn: lm_p0_scan_c_prefixed_quote_token (const: (char@: text); size_t: end_index; 
     return: start + 1U
 end: lm_p0_scan_c_prefixed_quote_token
 
+# The prefix of a surface head at start (LMX_grammar section 23, foreign_head): `c.` of two bytes, the explicit form of the
+# C surface, or `py.` of three bytes, the access to the namespace of the chosen Python session. The common P0 reads both by the
+# same boundaries; nothing is told apart by the prefix beyond its spelling. 0 when no prefix stands at start, and 0 when
+# start stands at the end of the slice or past it: a scanner of this module reads no byte beyond its end.
+fn: lm_p0_surface_prefix_length (const: (char@: text); size_t: end_index; size_t: start) size_t
+    if: start >= end_index
+        return: 0U
+    if: (text[start] = 'c') && ((start + 1U) < end_index) && (text[(start + 1U)] = '.')
+        return: 2U
+    if: ((text[start] = 'p') && ((start + 2U) < end_index)) && ((text[(start + 1U)] = 'y') && (text[(start + 2U)] = '.'))
+        return: 3U
+    return: 0U
+end: lm_p0_surface_prefix_length
+
 fn: lm_p0_starts_c_surface_atom (const: (char@: text); size_t: end_index; size_t: start) int
-    return: start + 1U < end_index && text[start] = 'c' && text[start + 1U] = '.'
+    return: (cast: (int) (lm_p0_surface_prefix_length(text, end_index, start) != 0U))
 end: lm_p0_starts_c_surface_atom
+
+# 1 when a prefix of a surface head stands at start and has no tail: foreign_head is a prefix and a NONEMPTY spelling, and
+# the end, a line break or a top boundary of the surface stands right after the prefix, or an index bracket does. The
+# common reading refuses it where the head or the atom is read (lm_p0_surface_tail_refused of the parser), for `c.` and
+# for `py.` alike.
+fn: lm_p0_surface_tail_is_empty (const: (char@: text); size_t: end_index; size_t: start) int
+    size_t: prefix 0U
+    size_t: after 0U
+    prefix := lm_p0_surface_prefix_length(text, end_index, start)
+    if: prefix = 0U
+        return: 0
+    after := (start + prefix)
+    if: after >= end_index || text[after] = '['
+        return: 1
+    return: (cast: (int) (lm_p0_scan_c_surface_atom(text, end_index, start) <= after))
+end: lm_p0_surface_tail_is_empty
 
 fn: lm_p0_is_c_surface_top_boundary (char: value) int
     return: c.lm_p0_is_field_space(value) || c.lm_p0_is_field_separator(value) || value = '(' || value = ')' || value = ':' || value = '#' || value = '{' || value = '}'
@@ -191,9 +221,11 @@ end: lm_p0_is_c_surface_top_boundary
 fn: lm_p0_scan_c_surface_atom (const: (char@: text); size_t: end_index; size_t: start) size_t
     size_t: i 0U
     size_t: bracket_depth 0U
-    if: lm_p0_starts_c_surface_atom(text, end_index, start) = 0
+    size_t: prefix 0U
+    prefix := lm_p0_surface_prefix_length(text, end_index, start)
+    if: prefix = 0U
         return: start
-    i := start + 2U
+    i := start + prefix
     while: i < end_index
         if: c.lm_p0_is_line_break(text[i])
             break
@@ -215,8 +247,10 @@ fn: lm_p0_scan_c_surface_piece (const: (char@: text); size_t: end_index; size_t:
     size_t: i 0U
     size_t: piece_stop 0U
     size_t: bracket_depth 0U
+    size_t: prefix 0U
+    prefix := lm_p0_surface_prefix_length(text, end_index, start)
     piece_stop := lm_p0_scan_c_surface_atom(text, end_index, start)
-    i := start + 2U
+    i := (start + prefix)
     while: i < piece_stop
         if: text[i] = '['
             bracket_depth := bracket_depth + 1U
@@ -224,7 +258,7 @@ fn: lm_p0_scan_c_surface_piece (const: (char@: text); size_t: end_index; size_t:
             if: text[i] = ']' && bracket_depth > 0U
                 bracket_depth := bracket_depth - 1U
             ---
-        if: bracket_depth = 0U && text[i] = '@' && i > start + 2U
+        if: bracket_depth = 0U && text[i] = '@' && i > (start + prefix)
             return: i
         i := i + 1U
     return: piece_stop

@@ -1,0 +1,19 @@
+a: c.abs(-7)
+b: c.math.factorial(6)
+d: c.score(21)
+e: c.open(path)
+f: c.os.path.join(1 2)
+g: c.a.b(1)
+i: c.buf[i](1)
+j: c.abs
+c.abs: x 1
+k: c.abs[1 2]
+l: f(c.abs(1))
+m: a c.abs(-7) b
+n: (c.abs(1); c.abs(2))
+o: c.abs(1) # a comment
+c.FILE@: p
+q: c.\f(1)
+r: c..
+s: c..(1)
+u: c.py.f(1)

@@ -2624,12 +2624,26 @@ fn: lm_p0_append_positional_skip (c.LmP0Document@: document; c.LmP0Structure@: s
     return: lm_p0_append_field(document, structure, p0_node)
 end: lm_p0_append_positional_skip
 
+# The refusal of a prefix of a surface head without its tail (LMX_grammar section 23: foreign_head is `c.` or `py.` and a
+# NONEMPTY spelling; lm_p0_surface_tail_is_empty of p0_scan.lm2): the common structural check, one for `c.` and for `py.`,
+# with the position after the prefix. It is asked where a head or an atom is read, before the node reaches the tree.
+# 0: the diagnostic is set.
+fn: lm_p0_surface_tail_refused (c.LmP0Document@: document; const: (char@: text); size_t: byte_count; size_t: start; size_t: line; size_t: column) int
+    size_t: diagnostic_line
+    size_t: diagnostic_column
+    lm_p0_position_in_slice(text, byte_count, (start + c.lm_p0_surface_prefix_length(text, byte_count, start)), line, column, @ diagnostic_line, @ diagnostic_column)
+    lm_p0_set_diagnostic(document, 6, diagnostic_line, diagnostic_column, "surface head without a name after its prefix")
+    return: 0
+end: lm_p0_surface_tail_refused
+
 # Original: parser.lm1:1714 lm_p0_append_compact_atom_pieces
 # The compact-piece reader delegates exact identifiers to the one quoted-token lexer.
 fn: lm_p0_compact_piece (c.LmP0Document@: document; const: (char@: text); size_t: end_index; size_t: start; int: allow_signed_number; size_t: line; size_t: column; size_t@: piece_end) int
     piece_end[0] := start
     if: start < end_index && text[start] = 96
         return: lm_p0_scan_quoted(document, text, end_index, piece_end, (cast: (char) 96), line, column)
+    if: c.lm_p0_surface_tail_is_empty(text, end_index, start) != 0
+        return: lm_p0_surface_tail_refused(document, text, end_index, start, line, column)
     piece_end[0] := c.lm_p0_scan_compact_atom_piece(text, end_index, start, allow_signed_number)
     return: 1
 end: lm_p0_compact_piece
@@ -3601,8 +3615,11 @@ fn: lm_p0_scan_head (c.LmP0Document@: document; const: (char@: text); size_t: by
     if: i >= byte_count
         return: 1
     if: c.lm_p0_starts_c_surface_atom(text, byte_count, i)
+        if: c.lm_p0_surface_tail_is_empty(text, byte_count, i) != 0
+            return: lm_p0_surface_tail_refused(document, text, byte_count, i, line, column)
         index[0] := c.lm_p0_scan_c_surface_atom(text, byte_count, i)
         return: 1
+    ---
     if: c.lm_p0_starts_c_prefixed_quote(text, byte_count, i)
         quoted_head[0] := 1
         return: lm_p0_scan_c_prefixed_quote(document, text, byte_count, index, line, column)

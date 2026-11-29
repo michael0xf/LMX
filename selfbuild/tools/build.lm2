@@ -4437,7 +4437,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     char@: libc_abi txt_path(stage, "src/l1src/libc_abi.lm1")
     char@@: own_names c.calloc(25U, sizeof(char@))
     char@@: text_names c.calloc(15U, sizeof(char@))
-    char@@: scan_names c.calloc(6U, sizeof(char@))
+    char@@: scan_names c.calloc(8U, sizeof(char@))
     char@@: copy_names c.calloc(3U, sizeof(char@))
     char@@: parser_names c.calloc(28U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
@@ -4511,6 +4511,8 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     scan_names[3] := "lm_p0_starts_c_surface_atom"
     scan_names[4] := "lm_p0_scan_c_surface_atom"
     scan_names[5] := "lm_p0_scan_compact_atom_piece"
+    scan_names[6] := "lm_p0_surface_prefix_length"
+    scan_names[7] := "lm_p0_surface_tail_is_empty"
     copy_names[0] := "lm_compiler_use_note"
     copy_names[1] := "lm_compiler_record_note"
     copy_names[2] := "lm_compiler_has_lexical"
@@ -7019,7 +7021,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "p0_scan") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "p0_scan", scan_names, 6, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "p0_scan", scan_names, 8, 1) != 0
             return: 1
         ---
     ---

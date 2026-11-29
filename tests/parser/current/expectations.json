@@ -4016,5 +4016,229 @@
     "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
     "diagnostic": "19@2:8",
     "stdout_exact": "PARTS parts 1 need-more 1 readings 1 equal 1 moves 1\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_ab.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
+    "diagnostic": "6@1:5"
+  },
+  {
+    "path": "tests/parser/current/foreign_alone.lmx",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
+    "stdout_file": "tests/parser/current/foreign_alone.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_c_forms.lmx",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
+    "stdout_file": "tests/parser/current/foreign_c_forms.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_eof_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:6"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_eof_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_group_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_group_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:8"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_head_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:3"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_head_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:4"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_index_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:6"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_index_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_paren_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:6"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_paren_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_space_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:6"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_space_dot_c.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:6"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_space_dot_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_space_py.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_mixed_c.lmx",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
+    "stdout_file": "tests/parser/current/foreign_mixed_c.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_not_prefix.lmx",
+    "exit": 1,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
+    "diagnostic": "6@1:7"
+  },
+  {
+    "path": "tests/parser/current/foreign_mixed_py.lmx",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. The tree of a py form is the tree of the c form with `py.` in place of `c.`: the print of the base coder-p0a205 for the c form, with the prefix replaced",
+    "stdout_file": "tests/parser/current/foreign_mixed_py.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_py_forms.lmx",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. The tree of a py form is the tree of the c form with `py.` in place of `c.`: the print of the base coder-p0a205 for the c form, with the prefix replaced",
+    "stdout_file": "tests/parser/current/foreign_py_forms.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_py_forms.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/foreign_py_forms.parts-lines.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_py_forms.lmx",
+    "parts": "each:offsets:4,5,6,75,76,77,79,80,152,155,183,185,210,213,247,249,262,263,264,275,276,277",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/foreign_py_forms.parts-each-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_py_forms.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/foreign_py_forms.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_c_forms.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/foreign_c_forms.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_mixed_py.lmx",
+    "parts": "each:offsets:4,5,6,8,9,17,18,19,21",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/foreign_mixed_py.parts-each-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_alone.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/foreign_alone.parts-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_eof_py.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:7",
+    "stdout_exact": "PARTS parts 7 need-more 6 readings 1 equal 1 moves 4\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_eof_py.lmx",
+    "parts": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:7",
+    "stdout_exact": "PARTS parts 1 need-more 0 readings 1 equal 1 moves 1\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_paren_py.lmx",
+    "parts": "each:offsets:1,2,3,4,5,6,7",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:7",
+    "stdout_exact": "PARTS parts 14 need-more 7 readings 7 equal 7 moves 14\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_head_py.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:4",
+    "stdout_exact": "PARTS parts 2 need-more 0 readings 1 equal 1 moves 2\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_index_c.lmx",
+    "parts": "each:offsets:4,5,6",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:6",
+    "stdout_exact": "PARTS parts 6 need-more 3 readings 3 equal 3 moves 6\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_group_py.lmx",
+    "parts": "each:offsets:4,5,6,7",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:8",
+    "stdout_exact": "PARTS parts 8 need-more 4 readings 4 equal 4 moves 8\n"
+  },
+  {
+    "path": "tests/parser/current/foreign_empty_space_dot_py.lmx",
+    "parts": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
+    "diagnostic": "6@1:7",
+    "stdout_exact": "PARTS parts 2 need-more 0 readings 1 equal 1 moves 2\n"
   }
 ]

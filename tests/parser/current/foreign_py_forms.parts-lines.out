@@ -1,0 +1,64 @@
+structure fields=19
+  frame head="a" body=structure fields=1
+    frame head="py.abs" body=structure fields=1
+      atom "-7"
+  frame head="b" body=structure fields=1
+    frame head="py.math.factorial" body=structure fields=1
+      atom "6"
+  frame head="d" body=structure fields=1
+    frame head="py.score" body=structure fields=1
+      atom "21"
+  frame head="e" body=structure fields=1
+    frame head="py.open" body=structure fields=1
+      atom "path"
+  frame head="f" body=structure fields=1
+    frame head="py.os.path.join" body=structure fields=2
+      atom "1"
+      atom "2"
+  frame head="g" body=structure fields=1
+    frame head="py.a.b" body=structure fields=1
+      atom "1"
+  frame head="i" body=structure fields=1
+    frame head="py.buf[i]" body=structure fields=1
+      atom "1"
+  frame head="j" body=structure fields=1
+    atom "py.abs"
+  frame head="py.abs" body=structure fields=2
+    atom "x"
+    atom "1"
+  frame head="k" body=structure fields=1
+    atom "py.abs[1 2]"
+  frame head="l" body=structure fields=1
+    frame head="f" body=structure fields=1
+      frame head="py.abs" body=structure fields=1
+        atom "1"
+  frame head="m" body=structure fields=3
+    atom "a"
+    frame head="py.abs" body=structure fields=1
+      atom "-7"
+    atom "b"
+  frame head="n" body=structure fields=1
+    structure fields=2
+      structure fields=1
+        frame head="py.abs" body=structure fields=1
+          atom "1"
+      structure fields=1
+        frame head="py.abs" body=structure fields=1
+          atom "2"
+  frame head="o" body=structure fields=1
+    frame head="py.abs" body=structure fields=1
+      atom "1"
+  frame head="py.FILE@" body=structure fields=1
+    atom "p"
+  frame head="q" body=structure fields=1
+    frame head="py.\f" body=structure fields=1
+      atom "1"
+  frame head="r" body=structure fields=1
+    atom "py.."
+  frame head="s" body=structure fields=1
+    frame head="py.." body=structure fields=1
+      atom "1"
+  frame head="u" body=structure fields=1
+    frame head="py.py.f" body=structure fields=1
+      atom "1"
+PARTS parts 19 need-more 19 readings 1 equal 1 moves 5

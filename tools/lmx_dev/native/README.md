@@ -5,6 +5,9 @@
 Приложение читает `tools/lmx_dev/catalogue.json`, рабочие документы,
 `build2/lmx_dev/config.json` и указанные в нём манифесты, permit и lock.
 
+[Расширение для чтения каталога штатной сборки](../../../docs/runtime_server/MCP.md#development-build-catalogue)
+запланировано после приёмки первой публикации в SQLite.
+
 ## Сборка
 
 Из корня репозитория вызовите скрипт с путями к уже принятым frontend,

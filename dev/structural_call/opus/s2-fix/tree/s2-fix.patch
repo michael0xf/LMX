@@ -1,0 +1,26 @@
+--- a/selfbuild/src/l2src/lmx_graph_run.lm2
++++ b/selfbuild/src/l2src/lmx_graph_run.lm2
+@@ -7832,6 +7832,7 @@
+     size_t: count c.lmx_graph_count(expression)
+     size_t: supplied 0U
+     size_t: width 0U
++    size_t: room 0U
+     int: stage 0
+     int: reached 0
+     int: admitted 0
+@@ -7856,8 +7857,13 @@
+     if: count = 1U && lmx_graph_written_group(g, c.lmx_graph_get_in(g, expression, 0U)) != 0
+         written := 1
+     width := lmx_graph_formal_width(g, data)
+-    values := (cast: (c.LmxWalkValue@) c.calloc(width + 1U, c.sizeof(c.LmxWalkValue)))
+-    bindings := (cast: (size_t@) c.calloc(width + 1U, sizeof(size_t)))
++    # The buffers take one entry per input and one per actual, as in the structural diagnosis: the pairs clear an entry
++    # per actual (lmx_graph_pair_structural), and data 0 -- a Structure with no parent -- have no input at all.
++    room := width
++    if: room < count
++        room := count
++    values := (cast: (c.LmxWalkValue@) c.calloc(room + 1U, c.sizeof(c.LmxWalkValue)))
++    bindings := (cast: (size_t@) c.calloc(room + 1U, sizeof(size_t)))
+     if: values = 0 || bindings = 0
+         status := 4
+     if: status = 0 && lmx_graph_carry_needed(g, expression) != 0

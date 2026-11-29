@@ -54,7 +54,10 @@ s2-controls stmt_named_const 12
 s2-controls stmt_named_plain 12
 s2-controls stmt_bare_const 12
 s2-controls v4_caller_other_data R
-s2-controls v4t_caller_other_data_before 7"
+s2-controls v4t_caller_other_data_before 7
+s2-controls c2_detached_actual R
+s2-controls c2t_detached_bare 12
+s2-controls c3_extra_actual R"
 [ -x "$GRAPH" ] || { echo "S2-ACCEPT-REFUSED: no graph tool $GRAPH"; exit 5; }
 [ -e "$A" ] && { echo "S2-ACCEPT-REFUSED: the receipts exist $A"; exit 5; }
 mkdir -p "$A"

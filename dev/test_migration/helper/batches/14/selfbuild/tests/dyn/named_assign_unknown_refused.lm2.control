@@ -1,0 +1,17 @@
+# CONTROL for named_assign_unknown_refused (positive): the named actual names an existing formal; the call passes:
+# 35, exit 7.
+@: TstArea (
+    int: c 3
+    int: a 2
+    return: int
+    tst(
+        return: c * 10 + a
+    )
+)
+
+int: code 7
+if: TstArea\tst(a := 5) != 35
+    code := 81
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

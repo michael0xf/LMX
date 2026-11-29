@@ -1,0 +1,176 @@
+# Slice 289 (INDEX-NUMERIC-RECEPTION) re-pinned by plan 27.17 (the index slice, parts I and II):
+# native L2 uses the int index in its own C type; walker consumes its sign/magnitude through the checked operation;
+# neither receives the index into size_t. The index of a machine pointer an own field or a formal holds is a plain
+# SIGNED offset from it: the program's receiver of that conversion (lm_stg_convert_int_size_t, a row of
+# l2src/convert.lm2) stays declared here and counts its calls (Calls\n), and no read, write or address by an index ever
+# calls it -- the one direct call below only proves the counter alive. Every pointer starts at the MIDDLE element of its
+# three-cell Array, so -1 selects the first cell and +1 the third; the pointer of a first element is never indexed with
+# -1. The value of a write is evaluated exactly once (seen[0U] counts value(), which returns 40 plus the count, so the
+# two writes differ). The same through the root's own pointer, a formal and a method's own pointer: a read, a write and
+# an address.
+# Entry 7; 11.. name the failing check.
+@: Calls (
+    int: n 0
+)
+@: ConvertArea (
+    return: size_t
+    lm_stg_convert_int_size_t(
+        throws: range
+        Calls\n := Calls\n + 1
+        if: n < 0
+            throw: range
+        return: (cast: (size_t) n)
+    )
+)
+@: TouchArea (
+    return: int
+    touch(
+        return: 0
+    )
+)
+@: ValueArea (
+    @: k int
+    return: int
+    value(
+        k[0U] := k[0U] + 1
+        return: 40 + k[0U]
+    )
+)
+@: GetArea (
+    @: p int
+    int: at
+    return: int
+    get(
+        return: p[at]
+    )
+)
+@: PutArea (
+    @: p int
+    int: at
+    int: v
+    put(
+        p[at] := v
+    )
+)
+@: OwnGetArea (
+    int: at
+    return: int
+    own_get(
+        []: int slots 3
+        slots[0U] := 8
+        slots[1U] := 9
+        slots[2U] := 10
+        @: q int @ slots[1U]
+        return: q[at]
+    )
+)
+@: OwnPutArea (
+    int: at
+    int: v
+    return: int
+    own_put(
+        []: int slots 3
+        slots[0U] := 8
+        slots[1U] := 9
+        slots[2U] := 10
+        @: q int @ slots[1U]
+        q[at] := v
+        return: slots[0U] * 100 + slots[2U]
+    )
+)
+@: AddressOfArea (
+    @: p int
+    int: at
+    return: int
+    address_of(
+        @: pz int @ p[at]
+        return: \pz
+    )
+)
+@: OwnAddressArea (
+    int: at
+    return: int
+    own_address(
+        []: int slots 3
+        slots[0U] := 8
+        slots[1U] := 9
+        slots[2U] := 10
+        @: q int @ slots[1U]
+        @: pz int @ q[at]
+        return: \pz
+    )
+)
+
+[]: int cells 3
+cells[0U] := 5
+cells[1U] := 17
+cells[2U] := 7
+[]: int seen 1
+seen[0U] := 0
+@: pm int @ cells[1U]
+@: ps int @ seen[0U]
+int: code 7
+int: t TouchArea\touch()
+int: zero 0
+int: one 1
+int: neg 0 - 1
+size_t: probe 0U
+---
+    probe := ConvertArea\lm_stg_convert_int_size_t(3)
+    catch: range ()
+        probe := 99U
+---
+if: probe != 3U
+    code := 11
+if: code = 7 && Calls\n != 1
+    code := 11
+if: code = 7 && pm[zero] != 17
+    code := 12
+if: code = 7 && pm[neg] != 5
+    code := 13
+if: code = 7 && pm[one] != 7
+    code := 14
+pm[neg] := ValueArea\value(ps)
+if: code = 7 && cells[0U] != 41
+    code := 15
+if: code = 7 && seen[0U] != 1
+    code := 15
+pm[one] := ValueArea\value(ps)
+if: code = 7 && cells[2U] != 42
+    code := 16
+if: code = 7 && seen[0U] != 2
+    code := 16
+if: code = 7 && cells[1U] != 17
+    code := 17
+if: code = 7 && GetArea\get(pm, neg) != 41
+    code := 18
+if: code = 7 && GetArea\get(pm, one) != 42
+    code := 19
+PutArea\put(pm, neg, 23)
+if: code = 7 && cells[0U] != 23
+    code := 20
+PutArea\put(pm, one, 29)
+if: code = 7 && cells[2U] != 29
+    code := 21
+if: code = 7 && AddressOfArea\address_of(pm, neg) != 23
+    code := 22
+if: code = 7 && AddressOfArea\address_of(pm, one) != 29
+    code := 23
+if: code = 7 && OwnGetArea\own_get(neg) != 8
+    code := 24
+if: code = 7 && OwnGetArea\own_get(one) != 10
+    code := 25
+if: code = 7 && OwnPutArea\own_put(neg, 3) != 310
+    code := 26
+if: code = 7 && OwnPutArea\own_put(one, 4) != 804
+    code := 27
+if: code = 7 && OwnAddressArea\own_address(neg) != 8
+    code := 28
+if: code = 7 && OwnAddressArea\own_address(one) != 10
+    code := 29
+if: code = 7 && Calls\n != 1
+    code := 30
+if: code = 7 && cells[1U] != 17
+    code := 31
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

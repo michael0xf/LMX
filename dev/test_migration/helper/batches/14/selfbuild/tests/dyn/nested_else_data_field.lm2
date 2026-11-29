@@ -1,0 +1,27 @@
+# The own DATA field is read only in an else body (the other branch is taken for flag 0). 5 + 2 = 7.
+@: OnlyElseArea (
+    int: flag
+    int: k 5
+    return: int
+    only_else(
+        int: r 0
+        if: flag
+            r := 1
+        else:
+            r := k + 2
+        ---
+        return: r
+    )
+)
+@: ProbeD3eArea (
+    return: int
+    probe_d3e(
+        int: got OnlyElseArea\only_else(0)
+        if: got != 7
+            return: 83
+        return: 7
+    )
+)
+
+send: exit(exit_code: ProbeD3eArea\probe_d3e(); stdout: ""; stderr: "")
+return

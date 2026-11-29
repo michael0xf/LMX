@@ -1,0 +1,17 @@
+# CONTROL for named_assign_positional_after_refused (positive): the positional actual precedes the named one;
+# the call passes: 21, exit 7.
+@: TstArea (
+    int: c 3
+    int: a 2
+    return: int
+    tst(
+        return: c * 10 + a
+    )
+)
+
+int: code 7
+if: TstArea\tst(2; a := 1) != 21
+    code := 81
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

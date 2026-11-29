@@ -1,0 +1,17 @@
+# Existing DATA of the wrong kind cannot be hidden by auto-adding a same-name place.
+# Форма x(int: y 1) в обёртке данных сохранена как написана (предмет отказа, база 3).
+@: WrongArea (
+    int: x
+    return: int
+    wrong(
+        x(int: y 1)
+        int: x 2
+        return: x
+    )
+)
+
+int: before 0
+int: after 0
+before := 1
+int: result WrongArea\wrong(7)
+after := 2

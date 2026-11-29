@@ -4,28 +4,30 @@
 # The root retains primitive places and observes types through explicit paths after initialization.
 int: i 5
 int: u
-@int: p @i
+@: p int @i
 @: main_case (
     @: Box (
         int: value 1
     )
     @Box: h
-) ()
+    main:
+    end: main
+)
 main_case\main()
 int: t_cell typeof(@i)
 int: t_ref typeof(p)
 int: t_uninit typeof(@u)
-int: t_box typeof(main\data\Box)
-int: t_held typeof(main\data\h)
+int: t_box typeof(main_case\Box)
+int: t_held typeof(main_case\h)
 int: t_null typeof(0)
 int: same t_cell = t_ref
 int: differs t_cell != t_box
-fn: inside (int: a) int
-    return: typeof(@a)
-end: inside
-int: t_formal inside(7)
-@: observed_h main\data\h
-
-    main:
-    end: main
+@: inside_case (
+    int: a
+    return: int
+    inside:
+        return: typeof(@a)
+    end: inside
 )
+int: t_formal inside_case\inside(7)
+@: observed_h main_case\h

@@ -26,7 +26,7 @@
 | struct_launch_args.lm3 | run 5 | run 5 | не сравнивались | B | перевод по правилу 48 (S, Bump, A в DATA; значение в Observed): отказ 5; контроль с верным именем n (Bump(n := A\n)) тоже 5 — причина не в имени; не локализовано (-66) | Bump(args := A) в f_case |
 | struct_launch_given.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | struct_launch_literal.lm3 | run 3 | PASS | значения совпали (.expected) | A | - | - |
-| struct_launch_method.lm3 | PASS | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| struct_launch_method.lm3 | PASS | run 3 | не сравнивались | B | перевод по правилу 48 (f в DATA main_case, Observed; Own, Bump, Counter в DATA): отказ 3; значения не сверяются (-67) | - |
 
 ## Классы A в batches
 
@@ -61,5 +61,5 @@
 - 5c18f4b7bd7f95b0a4c18d468a57d67fdf2b3c05617a55d4a34f3f0a152ed254  part6/attempts/g8/struct_launch_args.lm3  (класс B)
 - e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
 - 788db06396b20c6182255d3a8d67885a5290b8c99938b3e108c78eb09fd1d202  part6/attempts/g8/struct_launch_literal.lm3  (класс A)
-- f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
-- 9cdc378e566d5e03ddcb5e8dd9060a19b0237b45fa1bcb41be3835c847702150  part6/attempts/g8/decision.tsv
+- fa98e526a58bcd23b2bfec936b95f5ebc1c8b3ca18e619cf44bb8c6b2deb39a4  part6/attempts/g8/struct_launch_method.lm3  (класс B)
+- 2ac3a91782c9a5fad2c6191895f363d6c954cda148a57209e1d1aef61f54538e  part6/attempts/g8/decision.tsv

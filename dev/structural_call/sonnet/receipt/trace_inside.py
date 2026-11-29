@@ -4,12 +4,16 @@ indirect ones, to name the target), so the run stays short.
 
     python -I -B trace_inside.py FUNCTION[,FUNCTION...] LABEL=BINARY [LABEL=BINARY ...]
 
+The traced launch is lmx_graph_invoke_data_value of the code `wrong`; the environment variables TRACE_GATE (a function
+whose second argument is the code) and TRACE_NAME (the code's name) choose another one.
+
 BINARY is a graph-set program (p-prod.exe, run with `0 entry 1`). lmx_graph_invoke_data_value is always expanded.
 Writes build2/sonnet-s1base/inside-NN/: LABEL.trace.txt, one line per returned call in execution order:
 `function+offset call target = low32`, then the answer of the launch.
 """
 from pathlib import Path
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -60,7 +64,7 @@ class Point(gdb.Breakpoint):
 gdb.execute("set pagination off")
 gdb.execute("set confirm off")
 gdb.execute("starti", to_string=True)
-invoke = number("(long long)&lmx_graph_invoke_data_value")
+invoke = number("(long long)&" + GATE)
 after, indirect, targets = {}, {}, {}
 for name in EXPAND:
     listing = gdb.execute("disassemble %s" % name, to_string=True)
@@ -94,8 +98,8 @@ while True:
         gate.enabled = False
         name = text(number("((char*(*)(void*,void*))lmx_graph_name_of)((void*)%d,(void*)%d)" % (g, code)))
         gate.enabled = True
-        OUT.write("invoke_data_value code %s\n" % name)
-        if name != "wrong":
+        OUT.write("%s code %s\n" % (GATE, name))
+        if name != NAME:
             continue
         active, gate.enabled = True, False
         back = word64(rsp)
@@ -104,7 +108,7 @@ while True:
         continue
     value = number("$rax") & 0xFFFFFFFF
     if pc == outer[0] and rsp == outer[1] + 8:
-        OUT.write("lmx_graph_invoke_data_value answers %d\n" % value)
+        OUT.write("%s answers %d\n" % (GATE, value))
         active = False
         for each in points:
             each.delete()
@@ -127,7 +131,9 @@ def fwd(path):
 
 
 def main():
-    expand = ["lmx_graph_invoke_data_value"] + [n for n in sys.argv[1].split(",") if n and n != "-"]
+    gate = os.environ.get("TRACE_GATE", "lmx_graph_invoke_data_value")
+    launched = os.environ.get("TRACE_NAME", "wrong")
+    expand = [gate] + [n for n in sys.argv[1].split(",") if n and n != "-"]
     out = ROOT / "build2/sonnet-s1base"
     number = 1
     while (out / ("inside-%02d" % number)).exists():
@@ -140,10 +146,10 @@ def main():
         label, binary = pair.split("=", 1)
         binary = Path(binary).resolve()
         command, trace = work / (label + ".gdb"), work / (label + ".trace.txt")
-        command.write_text('python TRACE_OUT = r"%s"\npython EXPAND = %r\nsource %s\n'
-                           % (fwd(trace), expand, fwd(script)), encoding="utf-8", newline="\n")
+        command.write_text('python TRACE_OUT = r"%s"\npython EXPAND = %r\npython GATE = %r\npython NAME = %r\nsource %s\n'
+                           % (fwd(trace), expand, gate, launched, fwd(script)), encoding="utf-8", newline="\n")
         argv = [fwd(DRIVER), "--root", fwd(ROOT), "sandbox-build", "--cwd", fwd(work), "--", fwd(GDB), "-nx", "-batch",
-                "-x", fwd(command), "--args", fwd(binary), "0", "entry", "1"]
+                "-x", fwd(command), "--args", fwd(binary)] + os.environ.get("TRACE_ARGS", "0 entry 1").split(" ")
         for attempt in range(120):
             # No short timeout: killing the driver leaves the sandbox slot locked.
             done = subprocess.run(argv, capture_output=True, timeout=7200, stdin=subprocess.DEVNULL)

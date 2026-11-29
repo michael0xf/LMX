@@ -13,7 +13,7 @@
 | slot_atom_replace.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); правило 23 (first, second, third) | - |
 | slot_atom_rhs.lm3 | run 3 | run 3 | нет .expected | B | правило 18: индексная запись в слот Structure (Holder\Slots[0] := …) даёт 3; без неё PASS | slot_atom_rhs.min_nomerge.lm3: @: Holder (A(int: value 1); Choices((int: value 7)); Slots(A)) и Holder\Slots[0] := Holder\Choices[0] в main; база slot_atom_rhs.lm3 |
 | slot_bounds_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 22: путевая запись в корне Holder\Slots[1] := … (код вне тела) даёт 3; без неё PASS (контроль slot_bounds_rhs_refused.nohold.lm3); в теле main PASS, граница не наблюдается | строка 11: Holder\Slots[1] := merge(Holder\Choices[rhs_case\rhs()]) |
-| slot_fact_growth.lm3 | PASS | run 3 | не сравнивались | B | правило 18: data\sum := data\sum + \p в телах функций (DATA вызываемой функции); база PASS, попытка 3 (-59) | data\sum := data\sum + \p |
+| slot_fact_growth.lm3 | PASS | run 3 | не сравнивались | B | расширенное правило 48 (-60) не применено: нет образца, перевод не сделан; прежняя причина: правило 18: data\sum := data\sum + \p в телах функций (DATA вызываемой функции); | data\sum := data\sum + \p |
 | slot_typed_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 18: индексная запись State\Typed[0] := @j в теле main даёт 3 (проверено по отдельности; State\B тоже 3); корневые записи тоже 3 | в теле: State\Typed[0] := @j (файл slot_typed_refused.only_addr.lm3) |
 | slot_typed_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | код 3 не локализован: правило 12 проверено (@A: p дает тот же 3); корневые записи и дубликат не меняют ответ (открытый вопрос) | не найден |
 | struct_actual_declaration.lm3 | run 3 | run 4 | код 4 как в комментарии; контроль PASS | B | правило 9/27: именованная Structure переписана под R0; декларация в фактическом аргументе даёт отказ 4 (контроль с значением PASS) | Sum\add(int: b bump_case\bump()) (контроль: Sum\add(7) проходит) |
@@ -24,9 +24,9 @@
 | struct_index_admit.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); main%B%data%B%S%B%j | - |
 | struct_index_range.lm3 | run 7 | run 7 | не сравнивались | B | ответ 7 совпал с базой 7; контроль не построен, C не выставлен (-59) | - |
 | struct_launch_args.lm3 | run 5 | run 5 | не сравнивались | B | ответ 5 совпал с базой 5; контроль не построен, C не выставлен (-59) | - |
-| struct_launch_given.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: data\x := data\x + 10 |
+| struct_launch_given.lm3 | run 3 | run 3 | не сравнивались | B | ответ 3 совпал с базой; контроль не построен, C не выставлена (-59) | - |
 | struct_launch_literal.lm3 | run 3 | PASS | значения совпали (.expected) | A | - | - |
-| struct_launch_method.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 15: Own(int: n 5; data\n := data\n + 1) |
+| struct_launch_method.lm3 | PASS | run 3 | расходятся (SAME 2, DIFF 2) | B | правило 18: launch метода с DATA вызова; база PASS, попытка 3; значения расходятся (2 совпали, 2 нет) (-59) | - |
 
 ## Классы A в batches
 
@@ -61,4 +61,4 @@
 - e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
 - 788db06396b20c6182255d3a8d67885a5290b8c99938b3e108c78eb09fd1d202  part6/attempts/g8/struct_launch_literal.lm3  (класс A)
 - f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
-- 800e036e432d721aff03b428273712377102433b4f8b81d447d9a98e56254118  part6/attempts/g8/decision.tsv
+- 9b238ca34ef44ea986d3977087c9b3ebbd52a3e2b71f309189e3da5beaa3b142  part6/attempts/g8/decision.tsv

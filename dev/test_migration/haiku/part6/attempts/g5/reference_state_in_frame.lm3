@@ -18,21 +18,22 @@ int: n 5
         int: value 1
     )
     @Box: h
-) ()
-build_case\build()
-sub: main ()
-    Observed\typed := @n
-    Observed\seen_first := \(Observed\typed)
-    n := 6
-    Observed\seen_after := \(Observed\typed)
-    Observed\type_untouched := typeof(Observed[1])
-    Observed\type_untouched_int := typeof(Observed[2])
-    Observed\type_set := typeof(Observed[0])
-    Observed\zero := build\data\h
-    Observed\seen_zero := Observed\zero\value
-    Observed\typed := 0
-main()
-
     build:
     end: build
 )
+build_case\build()
+@: main_case (
+    main:
+        Observed\typed := @n
+        Observed\seen_first := \(Observed\typed)
+        n := 6
+        Observed\seen_after := \(Observed\typed)
+        Observed\type_untouched := typeof(Observed[1])
+        Observed\type_untouched_int := typeof(Observed[2])
+        Observed\type_set := typeof(Observed[0])
+        Observed\zero := build_case\h
+        Observed\seen_zero := Observed\zero\value
+        Observed\typed := 0
+    end: main
+)
+main_case\main()

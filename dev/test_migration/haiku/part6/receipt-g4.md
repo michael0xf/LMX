@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g4 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 0, B 17, C 3; B без попытки: 0.
+Итог: A 1, B 16, C 3; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -8,7 +8,7 @@
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
 | received_field_read_refused.lm3 | run 4 | run answered 4 | control PASS exit 0 | C | control received_field_read_refused.control.lm3 (field read replaced by literal) exits 0; cause: read line 21 | line 21: int: observed length(Holder p) (read of field p, declared by call touch()) |
-| received_structure_values.lm3 | run 5 | run 3 | нет .expected | B | правило 18: Own\data\held, call(D; Code) — DATA вызова и group-роли; значения расходятся с .expected (-59) | call(D; Code) |
+| received_structure_values.lm3 | run 5 | run 3 | нет .expected | B | расширенное правило 48 (-60) не применено: нет образца, перевод не сделан; прежняя причина: правило 18: Own\data\held, call(D; Code) — DATA вызова и group-роли; значения ра | call(D; Code) |
 | receiver_actual_order.lm3 | run 5 | run answered 5 | after rule 16: run answered 5 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 23: fn: f bad_case\bad() int later_code_case\later_code() |
 | receiver_args_refused.lm3 | run 3 | run 3 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 5: fn: f missing_args() int (return: 7) |
 | receiver_code_refused.lm3 | run 3 | run 3 |  | C | фрагмент сохранён: неизвестный код missing_code() в теле f; вызов f_case\f() добавлен, иначе код не вычисляется; отказ 3 сохранён; контроль (return: 7) PASS (-54) | тело f: missing_code() (attempts/g4/receiver_code_refused.lm3) |
@@ -23,13 +23,14 @@
 | receiving_unknown_door.lm2 | PASS | PASS | control (call from root) refuses 3; declaration pair not kept | B | pair: c.Custom: p (prior local p) changed to c.Custom: p_case p (other declaration); no observation | line 4: c.Custom: p_case p |
 | receiving_whole_read.lm3 | run 3 | run answered 4 | after rule 16: run answered 4 | B | rule 16 applied; code changed: base run 3, attempt run answered 4 | not localized after rule 16 |
 | receiving_whole_read_list.lm3 | run 5 | run answered 4 | after rule 16: run answered 4 | B | rule 16 applied; code changed: base run 5, attempt run answered 4 | not localized after rule 16 |
-| reference_alias.lm3 | PASS | run 3 | нет .expected | B | правило 18: f1\data\calls и h\data\calls — DATA вызываемого читается; база PASS, попытка 3 (-59) | c1 := f1\data\calls |
-| reference_int_work.lm3 | run 3 | run 4 | нет .expected | B | правило 18: @(data\x) — DATA sub как место ссылки; база 3, попытка 4 (-59) | q := @(data\y) |
+| reference_alias.lm3 | PASS | PASS | значения совпали со значениями из -60: r1 21, r2 33, c1 3, c2 3, m_a 7 (.expected без разбираемых записей) | A | - | - |
+| reference_int_work.lm3 | run 3 | run 4 | нет .expected | B | расширенное правило 48 (-60) не применено: нет образца, перевод не сделан; прежняя причина: правило 18: @(data\x) — DATA sub как место ссылки; база 3, попытка 4 (-59) | q := @(data\y) |
 | reference_model_refused.lm3 | run 5 | run 3 | нет .expected | B | правило 18: call(data; F) — DATA вызова как фактический аргумент; база 5, попытка 3 (-59) | call(data; F) |
 | reference_number_refused.lm3 | run 2 | run answered 2 | control PASS exit 0 | C | control reference_number_refused.control.lm3 (merge replaced by plain call) exits 0; cause: merge in numeric context | line 10: dest := merge(A; tap_case tap()) |
 
 ## Классы A в batches
 
+- 959089c241520a0af3add794dedad74ba2d812d1820435e8ae96f93ac1f39ce3  batches/g4/selfbuild/tests/graph/reference_alias.lm3
 
 ## Контроли класса C
 
@@ -55,8 +56,8 @@
 - 3cb53cfe4b948ed6514dc49ad1136a2fc8a24e3121eb046f0f53c0344b7333e3  part6/attempts/g4/receiving_unknown_door.lm2  (класс B)
 - 645eb77aa4b46bcfd971248a83bbca0747032dae43141989f43a1b1585919e16  part6/attempts/g4/receiving_whole_read.lm3  (класс B)
 - 486166b85036d6c7343dd845b25dd8963b4169a00f6a2edb06e54f654288d43d  part6/attempts/g4/receiving_whole_read_list.lm3  (класс B)
-- a2d2cd12570254de45f4e59405d54ac6b3c44658f94180f35755c1b0a0fd9baa  part6/attempts/g4/reference_alias.lm3  (класс B)
+- 959089c241520a0af3add794dedad74ba2d812d1820435e8ae96f93ac1f39ce3  part6/attempts/g4/reference_alias.lm3  (класс A)
 - 246cd22307fa1a12f69502ca1aa47aa1c480adf6568b826046b58c131c81f78b  part6/attempts/g4/reference_int_work.lm3  (класс B)
 - 3ba82c528dd91ae8967e364a7c9d309291b0d0e3de003f39c382b11f9f03254a  part6/attempts/g4/reference_model_refused.lm3  (класс B)
 - d3162444001e68f56a2e88f5698c2e66237b73c56336ab20556fb651269c0718  part6/attempts/g4/reference_number_refused.lm3  (класс C)
-- 04cc0338afea89cb5aa987d2b19ee7ff040df2477f22f90691400370c64fb02d  part6/attempts/g4/decision.tsv
+- 4ad0401c386dbc538f7bee069dd12c7ce0e14c7d99feb8ac560586f11459f4b7  part6/attempts/g4/decision.tsv

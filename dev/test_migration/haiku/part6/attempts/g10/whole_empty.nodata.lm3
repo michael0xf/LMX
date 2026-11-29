@@ -1,0 +1,33 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: z0 0
+    int: z1 0
+    int: d0 0
+    int: d1 0
+)
+@: zero_case (
+    return: int
+    zero:
+        return: 7
+    end: zero
+)
+@: defaults_case (
+    int: c 3
+    return: int
+    defaults:
+        return: c
+    end: defaults
+)
+int: z0 zero_case\zero()
+int: d0 defaults_case\defaults()
+
+@: main_case (
+    main:
+        Observed\z0 := z0
+        Observed\z1 := z1
+        Observed\d0 := d0
+        Observed\d1 := d1
+    end: main
+)
+main_case\main()
+

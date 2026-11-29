@@ -1,0 +1,21 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: mytest_case (
+    int: c 3
+    int: a
+    return: int
+    mytest:
+        return: c * 10 + a
+    end: mytest
+)
+@: main_case (
+    @: OnlyC (
+        int: c 4
+    )
+    int: result 0
+    main:
+        result := mytest_case\mytest(OnlyC)
+    end: main
+)
+main_case\main()
+int: result main_case\result
+

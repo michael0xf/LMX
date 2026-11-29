@@ -1,23 +1,25 @@
-# Расписка Haiku: part 6, партия g10 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g10 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 3 (A 0, B 3, C 0); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 0, B 3, C 0; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| whole_empty.lm3 | B | Q-N | fn:9,12 sub:20 node:21 main:20,26 root_block:2 |
-| whole_kind.lm3 | B | Q-E | fn:2 sub:4 data:11 main:4,10 |
-| whole_missing.lm3 | B | Q-E | fn:2 sub:4 data:11 main:4,10 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| whole_empty.lm3 | PASS | run 3 | нет .expected | B | код 3 при базе PASS; удаление строк с zero\data не меняет ответ; не локализован (открыто) | не найден |
+| whole_kind.lm3 | run 4 | run 4 | нет .expected | B | правило 18: старая форма main\data\result в корне; замена на main_case\result не меняет код 4 (открыто) | root: int: result main\data\result |
+| whole_missing.lm3 | run 5 | run 5 | нет .expected | B | правило 18: старая форма main\data\result в корне; замена на main_case\result не меняет код 5 (открыто) | root: int: result main\data\result |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
-- d6470ded897f3fed0d3739e24176f56334994c7b94c86f7097f9c2bca276f1f1  selfbuild/tests/graph/whole_empty.lm3
-- 5fcd71a6e57f48a6e902971a2c46a4be6da773241eedb3dff240cff978bf55d7  selfbuild/tests/graph/whole_kind.lm3
-- 0887504365d993a1c0286faaa3e23dffcea36f3d865942e1ea6d11fdf7e3bb7e  selfbuild/tests/graph/whole_missing.lm3
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-E: вход sub: main или main() (правило 22)
-- Q-N: node из перенесённого тела (правило 21)
+
+## Попытки (SHA-256)
+
+- 23836553c0c59f0abf87a659e3078973baca9234ae366f0e70fd1fb26954cdae  part6/attempts/g10/whole_empty.lm3  (класс B)
+- e9d8914ec9ee2f62bf6a83c58a34bc75eee0669036cd9358f09a6a8419cf51c2  part6/attempts/g10/whole_kind.lm3  (класс B)
+- a7d6d53eedd486debcb23681933a2f4574b7588d9c185078eedc16b16638d3a4  part6/attempts/g10/whole_missing.lm3  (класс B)
+- a6402565af7ad182289a7e5642637fb3b25eec7001090ff8a8c9fae825cbdd0f  part6/attempts/g10/decision.tsv

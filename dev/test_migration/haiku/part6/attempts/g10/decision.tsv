@@ -1,0 +1,4 @@
+path	name	base	attempt	values	class	route	minimal_example
+selfbuild/tests/graph/whole_empty.lm3	whole_empty.lm3	PASS	run 3	нет .expected	B	код 3 при базе PASS; удаление строк с zero\data не меняет ответ; не локализован (открыто)	не найден
+selfbuild/tests/graph/whole_kind.lm3	whole_kind.lm3	run 4	run 4	нет .expected	B	правило 18: старая форма main\data\result в корне; замена на main_case\result не меняет код 4 (открыто)	root: int: result main\data\result
+selfbuild/tests/graph/whole_missing.lm3	whole_missing.lm3	run 5	run 5	нет .expected	B	правило 18: старая форма main\data\result в корне; замена на main_case\result не меняет код 5 (открыто)	root: int: result main\data\result

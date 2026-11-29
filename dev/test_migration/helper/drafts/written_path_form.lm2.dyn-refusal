@@ -1,0 +1,139 @@
+# Slice 283: a written Structure through a path head is the same two acts as at a simple head: the definition stays where
+# it is written and the line assigns a reference to the place.  At the root, in a method, through a formal, a free root and
+# in a named body.  Entry 7.
+@: Model (
+    int: a 1
+)
+@: Read (
+    int: q 1
+)
+@: Box (
+    @: k (
+        int: a 1
+    )
+    @: r Model Model
+    @: Inner (
+        @: kid (
+            int: a 1
+        )
+    )
+    @: held Read Read
+)
+@: InMethodArea (
+    return: int
+    in_method(
+        Box\k: (int: a 20)
+        return: Box\k\a
+    )
+)
+@: ByFormalArea (
+    @: h Box
+    return: int
+    by_formal(
+        h\k: (int: a 21)
+        return: h\k\a
+    )
+)
+@: Named (
+    Named(
+        Box\k: (int: a 22)
+    )
+)
+@: OtherOrderArea (
+    return: int
+    other_order(
+        Box\k: (int: z 24; int: a 23)
+        return: Box\k\a
+    )
+)
+@: RepeatedArea (
+    return: int
+    repeated(
+        int: i 0
+        int: sum 0
+        while: i < 2
+            Box\k: (int: a 40)
+            sum := sum + Box\k\a
+            Box\k\a := 41
+            i := i + 1
+        ---
+        return: sum
+    )
+)
+@: WrittenFreeArea (
+    return: int
+    written_free(
+        Hb\k: (int: a 30)
+        return: Hb\k\a
+    )
+)
+@: ThroughFreeArea (
+    return: int
+    through_free(
+        @: Hb Box Box
+        return: WrittenFreeArea\written_free()
+    )
+)
+@: ReaderArea (
+    return: int
+    reader(
+        return: Box\held\q
+    )
+)
+@: RefusedArea (
+    return: int
+    refused(
+        ---
+            Box\held: (int: z 5)
+            return: 11
+            catch: satisfies ()
+                return: Box\held\q
+        ---
+    )
+)
+
+int: Hb 0
+int: code 7
+Box\k: (int: a 8)
+if: Box\k\a != 8
+    code := 11
+---
+Box\r: (int: a 9)
+if: code = 7 && Box\r\a != 9
+    code := 12
+---
+Box\Inner\kid: (int: a 10)
+if: code = 7 && Box\Inner\kid\a != 10
+    code := 13
+---
+if: code = 7 && InMethodArea\in_method() != 20
+    code := 14
+---
+if: code = 7 && ByFormalArea\by_formal(Box) != 21
+    code := 15
+---
+call: Named
+if: code = 7 && Box\k\a != 22
+    code := 16
+---
+if: code = 7 && OtherOrderArea\other_order() != 23
+    code := 17
+---
+if: code = 7 && RepeatedArea\repeated() != 81
+    code := 18
+---
+if: code = 7 && ThroughFreeArea\through_free() != 30
+    code := 19
+---
+@: Box\k (int: a 50)
+if: code = 7 && Box\k\a != 50
+    code := 20
+---
+if: code = 7 && RefusedArea\refused() != 1
+    code := 21
+---
+if: code = 7 && ReaderArea\reader() != 1
+    code := 22
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

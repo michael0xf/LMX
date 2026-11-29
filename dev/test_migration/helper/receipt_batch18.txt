@@ -1,0 +1,30 @@
+batch 18 receipt + batch 17 v3 - helper
+
+ПАРТИЯ 18 (6 файлов types_* — machine, настоящие причины):
+types_arena_drop (ty_drop_check), types_arena_release (ty_release_check), types_attach (ty_attach_check),
+types_compositions (ty_compositions_check), types_ref_prefix (type_ref_prefix_check), types_rollback
+(ty_rollback_check) — все machine-режим, тексты не готовятся до решения о машинных самопроверках.
+CLASSES batch 18: A 0 / B 6.
+
+ПАРТИЯ 17 v3 (пополнена попытками по -45; было A 2 / B 8 / НЕ ПРОБОВАНО 8):
+НОВЫЕ ПОПЫТКИ (4):
+- var_own_nested: база 3 = черновик 3 (run-1255) — не расходится; бывшие чтения var-частей (one\var\b) сохранены
+  против имён областей; публикация var-частей ждёт решения. drafts/.
+- whole_direct_fields: база 3 = черновик 3 (run-1223) — не расходится; whole-вызов k(QZ)/k(q := QZ) — правило 32. drafts/.
+- var_own_repeat_unavailable: база 3 -> черновик 5 (run-1223); приём недоступным маршрутом (срез 299, правило 45). drafts/.
+- written_path_form: база 3 -> черновик 5 (run-1261); написанная Structure через путь головы (Box\k: (int: a 8)) —
+  композиция места и значения, маршрут не определён. drafts/.
+НЕ ПРОБОВАНО (4, крупные): unary_complement (13 форм), var_own_fields (12), whole_arguments (24), written_form (33).
+CLASSES batch 17 v3: A 2 / B 12 / НЕ ПРОБОВАНО 4.
+
+-46 выполнено: walk_public_header_control перенесён в drafts/ (batches/17 — только два A).
+
+Самопроверка: fn:/sub: — 0, CR/TAB — 0, значения/коды из логов тех же файлов (run-1202…1261).
+
+Хэши (по буквам, после последней записи):
+cards.tsv b80d7a78840f572b619d722733f1d666e7e197af30184dc8520615993efda04f
+receipt_batch18.txt (после записи — в письме)
+questions.md f26dea49…, batch17 f37e0bd9…, batch16 b8119793….
+
+Дальше: 4 крупных попытки (unary_complement, var_own_fields, whole_arguments, written_form) — затем остаток
+среза: graph c-m (мои) и граф-семейства вне n-z.

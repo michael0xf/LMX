@@ -20,7 +20,7 @@
     "*.pyc",
     ".git"
   ],
-  "file_count_without_manifest": 2027,
+  "file_count_without_manifest": 2029,
   "files": [
     {
       "path": "ARRAY_EXPRESSIONS.en.md",
@@ -919,8 +919,8 @@
     },
     {
       "path": "examples/expression_slices/doc_examples/README.md",
-      "bytes": 1863,
-      "sha256": "6bebee88cf3ec906c32ab7afaec8aa4965247d2090043713ac85f0d31b7b7d63"
+      "bytes": 1857,
+      "sha256": "0e48b265b5854f577d249bc1c5462f3b4be78f8a7c2495968579c70f7da06290"
     },
     {
       "path": "examples/expression_slices/doc_examples/index.tsv",
@@ -9956,6 +9956,16 @@
       "path": "tools/register_assignment_examples.py",
       "bytes": 9694,
       "sha256": "46eb8c052668d489a7dcf4fc3fa79ec80d34dc3cc1e1dca5d079553f26d30ac0"
+    },
+    {
+      "path": "tools/register_expression_slices_examples.exe",
+      "bytes": 144635,
+      "sha256": "5c5f63b1f8d49ff8ab7bc9904b9f45b1690f84d82755cac5e1dea1349f06db42"
+    },
+    {
+      "path": "tools/register_expression_slices_examples.lm2",
+      "bytes": 43113,
+      "sha256": "97a5d1070eb9c06023cdcce0ef01edd8e86a50050c01484d597d1e3fdcd49585"
     },
     {
       "path": "tools/register_expression_slices_examples.py",

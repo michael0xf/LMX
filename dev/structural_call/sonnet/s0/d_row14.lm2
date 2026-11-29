@@ -1,0 +1,11 @@
+# s0 row 14: call(code := Pair) runs Pair without E: Counter a 1, b 1.
+Counter:
+    int: a 0
+    int: b 0
+end: Counter
+Pair:
+    Counter\a := 1
+    Counter\b := 1
+end: Pair
+Main:
+    call(code := Pair)

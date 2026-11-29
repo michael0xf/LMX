@@ -1,0 +1,37 @@
+# Plan M9 (the book, receiver-args-only): `int: 6` is the one value of a write by name, by path, by index and through
+# a reference; the check of a received value reads it as the value it is.  Entry 7; 81.. name the failing check.
+@: ByNameArea (
+    return: int
+    by_name(
+        int: i 0
+        i := int: 6
+        return: i + 1
+    )
+)
+@: ByReferenceArea (
+    return: int
+    by_reference(
+        int: i 3
+        @: p int @ i
+        \p := int: 6
+        return: \p + 1
+    )
+)
+@: Holder (
+    int: cell 1
+)
+
+[]: int cells 3
+int: code ByNameArea\by_name()
+if: code != 7
+    code := 81
+cells[1] := int: 6
+if: cells[1] != 6
+    code := 82
+if: ByReferenceArea\by_reference() != 7
+    code := 83
+Holder\cell := int: 19
+if: Holder\cell != 19
+    code := 84
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

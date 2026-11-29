@@ -1,0 +1,22 @@
+batch 17 receipt - helper - 18 файлов dyn: until_* (2), unary_* (2), var_* (5), walk_* (2), whole_* (4),
+write_through_address, written_* (2)
+(базы прогоны по всем; у каждой строки колонка «база»; указание -44 выполнено — root_data_path и
+typed_value_write перенесены в drafts/, batches/16 пуст)
+
+A (1):
+- until_outer_local_control: --exit 7 PASS (run-1137); база жива (7): t до блока — привязка переживает обороты,
+  peek из области читает локаль вызывающего (свободное имя на один уровень вверх работает).
+
+B (17):
+- until_body_locals — перевод в drafts/; БАЗА 83 = черновик 83 (run-1143): интерпретатор не держит привязку
+  локали блока (peek видит корневую 100, цикл до n=3); норма шапки (n=1) и поведение расходятся — наблюдение.
+- 16 карточек без текстов (очередь base-first): unary_complement/unary_data_selection (базы 3), var_ordinary_child,
+  var_own_fields/nested/repeat_receive (базы 3, правила 16/18), var_own_repeat_unavailable (база 5),
+  walk_private_header/walk_public_header_control (walk-маршрут, базы 3), whole_arguments (24 формы)/direct_fields/
+  field_refused/unsupplied_formal (базы 3), write_through_address (адресация), written_form (33 формы)/written_path_form.
+
+Самопроверка: fn:/sub: — 0, CR/TAB — 0, значения/коды из логов тех же файлов (run-1137, 1143).
+
+CLASSES batch 17: A 1 / B 17.
+Хэши (по буквам, после последней записи):
+cards.tsv, receipt_batch17.txt — в письме; questions.md f26dea49…; ранние партии без изменений.

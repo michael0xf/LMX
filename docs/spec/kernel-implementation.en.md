@@ -676,7 +676,7 @@ The receiver opts into contextual binding: **a visible `dynamic` declaration per
 <a id="binding-chain"></a>
 **A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
@@ -1187,10 +1187,7 @@ with different ordinary ownership:
 | External name transparently denoting caller | Caller x becomes 9 immediately | Caller cell |
 | Retained fallback copy | Copy becomes 9; source stays 5 | Own activation cell |
 
-All three have language type T. Explicit paths do not need a special “foreign caller” access
-check, but retain type/const/immutable/lifetime requirements. Physical `D[n] := p` stores the
-slot's actual reference representation and does not preserve a former x requirement as a frozen
-slot fact.
+All three activation places have language type T. During execution, `const` protects a frame or namespace binding. Direct assignment by `D\x := p`, `D\[n]x := p`, or `D[n] := p` selects a physical clean-graph slot. The address and index undergo the ordinary array-store checks for that execution mode. The selected slot accepts any value, including `0`, without checking its content. The next traversal reads the value from that slot.
 
 For receiving inputs iteration/body, the accepted form
 `iterate(int: item numbers\next(); (item *= 2))` transfers two Structures. At transfer, next

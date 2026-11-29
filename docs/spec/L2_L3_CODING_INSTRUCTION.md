@@ -156,7 +156,7 @@ Frame; it is not an alternative spelling of the typed declaration's candidate.
 
 `i: int: 5` does not declare the primitive i. A structural declaration's name
 does not become assignable merely because an expression appears after its colon.
-Use a declared reference variable when the stored reference must change.
+The name of a declared Structure is bound permanently with or without `const:`. Use a declared reference variable to rebind a reference in the frame. To replace a physical clean-graph slot, select it by path or index and write the new content. Addressing follows the array rules for the execution mode. The selected slot accepts any value, including `0`. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
 
 Repeated CODE declarations retain initializer evaluation, admission, and writing
 to the existing same-level place; they do not require another C declaration.
@@ -341,7 +341,7 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 
 A transparent place uses the caller's actual cell; admitted writes and initialization changes are immediate. Direct dynamic writing requires source dynamic and ordinary lexical write conditions. Retained fallback remains an own working value. A hidden native transport pointer does not change the LMX type or add a visible reference level. Reachability through A → B → C needs no forwarding-only declarations and no static transitive requirement union. Each receiving declaration independently permits contextual lookup. A suspended producer does not rebind dependencies to a later next-caller.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 ## 9. Visibility and evaluation timing
 

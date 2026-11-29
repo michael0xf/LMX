@@ -74,7 +74,9 @@ values[::-1] := values
 values[:] := 0
 ```
 
-Structure is Array `[]@`, so the first example uses ordinary elementwise assignment under the actual place/value types. Preserve all required RHS values before stores, validate count/shape and store admission, then write. Overlapping selections read the pre-write values. Destination length and shape do not change, and effects of obtaining RHS do not silently retarget a stale selection. Existing const/immutable, lifetime and access contracts remain in force. Resizing requires an explicit operation such as `replaceRange` or `splice` under its own contract.
+In `(a b c) := (b c a)`, the group of places is represented by a Structure (`[]@`). For execution places, store admission against each selected place's contract is checked before the first write. A slice of physical clean-graph slots uses ordinary array addressing for the execution mode. Each selected slot accepts the corresponding value, including `0`, without checking its content. [Direct graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
+
+A slice matches the element count and shape. All required RHS values and the destination are established before the first store. Overlapping selections therefore read the pre-write values, and RHS effects cannot silently retarget a store. The destination keeps its length and shape. Resizing uses an explicit operation such as `replaceRange` or `splice` under its own contract.
 
 For `.:`, align Array RHS axes on the right of the selected destination shape. RHS rank cannot exceed destination rank. Each matched RHS extent must equal the destination extent or be 1; absent leading RHS axes and extent-1 axes repeat. A scalar fills the slice. The destination never grows. Extent 1 may map to a zero target extent; extent 0 may map only to extent 0. An empty target causes no element writes or element reads for stores; obtaining demanded actuals retains ordinary effects.
 

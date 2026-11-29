@@ -421,7 +421,7 @@ Used interface checking executes none of the candidate, Consumer, method or conv
 <a id="correspondence-stability"></a>
 #### Preservation of established correspondence
 
-Named receiving places use the ordinary admission contract. For `S\x := value` and `S\[n]x := value`, the field requirement is checked during clean-graph construction where it and the candidate are known. `S[n] := p` is a `void*` array write, identical for a Structure and `Array<@>`. It inherits no name, type, or requirement from the previous content and performs no field admission. Subsequent structural access interprets current graph content. No table of former physical-slot requirements is needed for this write. Admission still applies where a value is actually received against a description.
+A receiving place checks the value it receives against the input description. In a direct write to the clean graph, `S\x := value`, `S\[n]x := value`, and `S[n] := p` select a physical slot by name, occurrence, or index. The address and index undergo the same checks as for an array store on that execution path. The selected slot accepts any value, including `0`, without checking its content. For a Structure, `S[n]` has the same physical `void*` slot representation as `Array<@>`. The next traversal reads the new content. [Writing a physical slot](#graph-fragment-assignment).
 
 <a id="argument-compatibility-stage"></a>
 Translation checks the signatures, argument assignments and obligations needed for correct generated code, including written throws/catch. It uses the same admission rules as other consumers. A known method name alone does not prove the current type of a mutable binding. Calls use the selected declaration and actual-to-formal map; their input requirement is obtained from actual `parent(C)`, and a fn-constrained reference also applies its public-label/position map. The interpreter checks through the standard mechanism at reached operations; prepared native code does not add an automatic runtime admission layer.
@@ -721,7 +721,7 @@ A bare identifier follows ordinary resolution and the receiving role. In a whole
 <a id="colon-declares"></a>
 In DATA, an ordinary `Name: tail` declares a Structure whose content is that tail. `Struct1: Struct2` contains one reference atom to the existing Struct2: it neither makes the two names equal nor copies or expands Struct2's fields. Its parent is unchanged, so a path such as `Struct1\Struct2\a` reaches the original target. In `Struct1: (Struct2 a b c)` the written group remains one anonymous Structure; its own a and the a reached through Struct2 are different fields. If fields `A` and `B` of an already available Structure `S` refer to each other, `A` can select `S\[0]B` and `B` can select `S\[0]A`. The direct paths form the cycle. Writing `A: B` before the declaration of `B` does not itself create an edge to that later `B`. An unresolved atom remains a word.
 
-A structural name is a constant binding. `Struct1 := Struct2` does not reassign it. The declaration `@: ptr myModel` gives the mutable void pointer `ptr` the Structure `myModel` as its target. The declaration `@: ptr 0` supplies an explicit null. A subsequent `ptr := Other` changes the value of the place. The atom's physical slot remains accessible by ordinary indexed graph operations; that does not make its bare name an assignable variable. Repeating a DATA declaration preserves another occurrence and requires ordinary occurrence selection. In CODE the corresponding `Name: tail` or `Name(args)` is a call, not a declaration or assignment. Reference passing does not reparent its target or capture its caller.
+A Structure declaration binds its name permanently in the namespace. Assignment to that bare name, `Struct1 := Struct2`, is refused with or without `const:`. The declaration `@: ptr myModel` gives the mutable void pointer `ptr` the Structure `myModel` as its target. The declaration `@: ptr 0` supplies an explicit null. A subsequent `ptr := Other` changes the value of the place. The atom's physical slot remains accessible by ordinary indexed graph operations; that does not make its bare name an assignable variable. Repeating a DATA declaration preserves another occurrence and requires ordinary occurrence selection. In CODE the corresponding `Name: tail` or `Name(args)` is a call, not a declaration or assignment. Reference passing does not reparent its target or capture its caller.
 
 In data a structural form declares a Structure, and its tail is the content: `A(int: x 1)` and `A: int: x 1` declare `A` with a field `x`. Empty `A()` and `A:` declare a Structure without fields. `A: ()` declares `A` with one empty anonymous Structure inside it, and `A: (int: x 1)` declares `A` with an anonymous Structure inside it that has the field `x`: P0 does not unwrap a sole Structure in a tail ([values](#values)). Bare `A` reads a reference to an already selected ordinary Structure. If `A` is already declared at this level, a repeated structural form, including an empty one, is a repeated declaration, not an assignment: one more occurrence of the name `A`, which is addressed only with the index of an occurrence after that; in data no call of the former `A` results. Executable code has no description of a Structure -- such a form there is a call of its head; a distinct scope arises on a call of a Structure -- by an explicit `call` or by a form `A()`. Inline `if`/`for` operators remain in the same activation. In both DATA and CODE, the walker resolves a name among the lexical declarations already visible at that point, including named Structures and callables. In CODE an ordinary headed form calls its head, and a local variable, including `const`, becomes visible when execution reaches its declaring receiver. Root data inputs are available to executing code; namespace preparation neither exposes future code locals nor evaluates initializers ([visibility](#declaration-visibility), [call frames](#call-frame-20261115)). A form with a path in its head, `Outer\Model()` or `Outer\Model:`, is in code a call of what stands at that path; bare `Outer\Model` reads its reference without calling. To execute the selected ordinary Structure, use `call: Outer\Model` or, in code, the form `Outer\Model()`.
 
@@ -1526,14 +1526,9 @@ For the two-input fixtures use `PairSignature` of the section on the template an
 ### Explicit graph assignment replaces written material
 
 <a id="receiver-replacement"></a>
-The clean graph is a full literal reflection of the source, including primitive leaves in `{type value}`
-form. `for`, `if`, `merge`, `copy`, `import`, declarations and all other receiver structures remain as
-written. Their presence does not make them permanent or nonreplaceable. An explicitly selected graph
-cell can receive a new graph fragment, including a different receiver Structure or other material;
-there is no representation-level whitelist of editable forms or special code-only mutation API.
-Ordinary scope and explicit qualification/protection contracts remain separate from that representability.
-A bare constant Structure name is not thereby made into a mutable local variable.
-An explicit graph assignment replaces the fragment at its selected structural place subject to the applicable type, const, immutable, ownership, and lifetime rules. A typed machine-storage dereference retains its own ordinary storage-write contract.
+The clean graph preserves the full meaning of the source. Primitive leaves are represented as `{type value}`, and `for`, `if`, `merge`, `copy`, `import`, declarations, and all other receivers remain as written. A direct step by name, occurrence, or index selects a physical slot. Addressing uses the ordinary array-store checks for the language and execution mode. The selected slot accepts any content, including `0`. The store checks neither the value's type nor modifiers on the former declaration, including `const` and `immutable`. For example, if `D` contains `Inner` under `const:`, then `D\const\Inner := 7` replaces that Structure with the number `7`. The next traversal reads and interprets what the slot now holds.
+
+`Inner := 7` addresses the Structure name's permanent namespace binding and is refused. A write through a typed machine-memory dereference follows the machine storage contract.
 
 <a id="frame-and-graph-assignment"></a>
 For source `int: novalue`, the graph holds `{uninit_int}` with no value storage. A local
@@ -1648,7 +1643,9 @@ In the required initial `fuse` profile, `target := fuse(expression)` or `slice .
 <a id="qualification"></a>
 ## 10. const, immutable and independent
 
-`const` protects a binding: it cannot be assigned, rebound or replaced. The value behind a protected reference may remain mutable. `immutable` protects the value itself for its entire life through every alias; a variable holding its reference may remain rebindable. `const: immutable` combines both guarantees. They are independent qualifications, not degrees of one scale.
+`const` protects a frame or namespace binding during execution. A write to that binding is refused. A declared Structure's name already has a permanent binding without `const:`. A written `const` receiver remains part of the physical path, for example `D\const\Inner`. A physical clean-graph slot is addressed under the array rules for the execution mode and accepts any content, including `0`. [Direct graph assignment](#graph-fragment-assignment).
+
+The value behind a protected reference may remain mutable. `immutable` protects the value itself through every alias throughout its lifetime. This guarantee is enforced independently of the physical graph-slot store. A variable holding its reference may remain rebindable. `const: immutable` combines both guarantees.
 
 Immutability applies to a primitive, a Structure and its selected tree, or an Array with its descriptor and elements. It covers every field and explicitly included descriptions, not just Consumer's paths. Passing, returning and storing an immutable value preserve its identity; qualification requires no copy, including for a primitive. It does not freeze a foreign resource denoted by an immutable identifier.
 
@@ -2491,7 +2488,7 @@ The decisions about filling and place ownership below are read within the [singl
 | R03 | An empty own input receives same-named caller data only with receiving dynamic; actual/default priority is unchanged. |
 | R04 | A visible dynamic declaration outside the current own DATA/CODE may permit binding to the immediate caller place. Explicit versus computed type does not decide ownership. |
 | R05 | Receiving dynamic admits lookup. Sources need no mark for reads/filling; direct dynamic writing to the selected caller place requires source dynamic and ordinary lexical write conditions. |
-| R06 | Explicit actuals, lexical lookup and explicit paths preserve their contracts; const/immutable and admission constrain writes. |
+| R06 | An actual argument is admitted against the receiving place. A write to an execution binding respects its `const`. An update to a value respects its `immutable`. A direct path to a physical clean-graph slot allows its content to be replaced with anything. |
 | R07 | A → B → C reaches caller data for a dynamically enabled receiving occurrence in C even when B does not consume the name; B needs no forwarding declaration. |
 | R08 | node and real lexical parents remain. dynamic controls contextual override and does not restrict graph visibility. |
 | R09 | For the selected executable Structure C, its actual parent plays the role of data. The special word `data` and the separate data parameter of call are removed. |
@@ -2530,7 +2527,7 @@ Expectations revised on 2026-11-29; these are requirements, not a runtime PASS f
 | B15 | Explicit path reads lexical x while dynamic x is in scope | Path selects the graph field |
 | B16 | A new inner unmarked own x shadows outer dynamic x | Ordinary shadowing; same spelling does not transfer dynamic permission |
 | B17 | Nearest source unmarked; a farther source dynamic | Read selects the nearest source; its missing write permission does not redirect a direct dynamic write to the farther source |
-| B18 | A const/immutable place is obtained by the transparent way or by an explicit path | An inadmissible write is rejected by the existing contract |
+| B18 | A reference is used to reassign a `const` frame binding or mutate an `immutable` value | The write is refused under the contract of the binding or the value respectively. |
 | B19 | A → B → C; B does not consume x; C has an external receiving dynamic declaration | Reachability remains; fallback in C is own and does not write A |
 | B20 | B owns a copy from A declared dynamic; dynamic external C selects B.x | Admitted C write changes B.x, not A.x |
 | B21 | B aliases a dynamically writable A.x; dynamic external C selects that place | The same A.x address and source write conditions are retained |
@@ -3840,7 +3837,7 @@ ordinary execution locals do not publish into the source graph.
 The complete source graph includes those primitive leaves and every receiver as written. The same ordinary
 graph-assignment mechanism can replace `for`, `if`, `merge`, `copy`, `import`, their arguments, and other
 receiver structures. These application operations add no restriction making executable source unreplaceable
-and require no second graph or special mutation protocol. Existing ownership/protection contracts still apply.
+and require no second graph or special mutation protocol. Any selected physical slot accepts replacement content of any kind. [Direct graph assignment](#graph-fragment-assignment).
 
 Graph edits are not tracked to clear native. Explicit sys\compile prepares a machine update through
 clean-graph construction/checking → L1/C → the required build/test phase, interpreted on the graph being accepted → machine compilation/registration, only if the tests passed.

@@ -77,11 +77,7 @@ not replace source receiver records with their computed results. A computed RHS
 remains a written form. Serialization reconstructs a terminal primitive declaration
 from its value record and name; it preserves other written receiver records.
 
-A runtime operation can allocate the values and graph nodes required for its
-result. This does not replace its source record. An explicit permitted graph
-assignment replaces the graph fragment at its selected structural place; an
-assignment to an activation's own local does not publish that local into the
-source graph. The semantics states this distinction in [graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
+A runtime operation can allocate the values and graph nodes required for its result. Its source record remains in the graph. A direct write to a physical clean-graph slot uses ordinary array addressing for the execution mode. The selected slot accepts any value, including `0`, without checking the content. The next traversal interprets the new content. An assignment to an activation's own local updates its frame. LMX `const` protects the binding in that frame or namespace. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
 
 A Structure is an ordered collection of fields holding references to values.
 Lexical nesting forms a forest, while stored references may add sharing and cycles.
@@ -259,7 +255,7 @@ An own place uses explicit actual, then its own value/default, then permitted dy
 
 Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 Only declarations introduce names into the namespace, including named Structure declarations in DATA. Variables, const, named Structures and callables become visible from their declaration onward
 on the lexical level and below; bare-name two-way visibility is removed. A nested declaration

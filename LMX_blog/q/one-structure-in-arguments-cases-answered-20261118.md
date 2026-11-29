@@ -4,6 +4,10 @@
 ([журнал](../2026-11-18.md#receivers-in-data-code-role)). Статус: **закрыт ответами автора
 2026-11-18**.
 
+Пробы и синтаксис ниже относятся к принятой на ту дату сборке. Действующие
+[структурные вызовы](../../docs/spec/LMX_semantics.ru.md#structural-call) и
+[обход DATA](../../docs/spec/LMX_semantics.ru.md#data-root-declaration-execution) описаны в семантике.
+
 Правило, о котором речь ([книга](../../docs/spec/LMX_semantics.ru.md#whole-arguments),
 [журнал](../2026-11-18.md#one-unnamed-structure-for-receivers)): в аргументах, которые считаются `code`, ровно одна
 Structure — это вся структура аргументов; правило вызова общее для вызываемого и ресивера; парсер ничего не
@@ -78,8 +82,6 @@ const: immutable: S
   безымянная неизменяемая Structure с двумя полями.
 - `const: immutable: S`: аргумент `const` — запись `immutable: S`. (а) она исполняется, и `const` получает её
   результат одним значением; (б) результат — Structure, и `const` получает её поля.
-
-Сегодня объявление под `const`, `immutable`, `independent` чистый граф не исполняет вовсе (отказ).
 
 ## С4. `required` и `private` с именем Structure
 

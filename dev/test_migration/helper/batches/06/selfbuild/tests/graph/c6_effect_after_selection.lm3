@@ -1,0 +1,38 @@
+# Witness c6_effect_after_selection -- f(tick(); 4): the two-argument signature is chosen before the arguments
+# run; tick runs once: seen 1, r 34
+# Norm: fable R102 (выбор ничего не исполняет; автор 2026-11-07 «Имена и форму вызова проверять до вычисления
+# аргументов»; книга #named-actuals: вызываемое выбирается один раз, до аргументов); step C6
+# The two overloads stay two declarations of one name: the second area shadows the first (rule 29),
+# and the needed two-argument pair is the last declaration.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        Observed\r := a * 10 + b
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick(); 4)
+    )
+)
+MainArea\main()

@@ -1,0 +1,25 @@
+# read видит лексически x = 7 своей Lib; x = 11 вызывающего его не заменяет: seen 7.
+# Норма: книга, #binding-decisions, лексическая привязка и явное чтение (наблюдение B11); снятая обёртка
+# private удалена (правила 13 и 20), имя и комментарий приведены к лексической привязке и явному чтению (правило 20).
+@: Lib (
+    int: x 7
+    return: int
+    read(
+        return: x
+    )
+)
+@: Observed (int: seen 0)
+@: FArea (
+    return: int
+    f(
+        int: x 11
+        return: Lib\read()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

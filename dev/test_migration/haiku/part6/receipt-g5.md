@@ -7,7 +7,7 @@
 
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
-| reference_state_in_frame.lm3 | PASS | run 4 | не сравнивались | B | правило 9/22 применено (Box, build в DATA области build_case); отказ 4 вместо PASS базы; не локализовано (-60) | build_caseuild() |
+| reference_state_in_frame.lm3 | PASS | run 4 | не сравнивались | B | правило 9/22 применено (Box, build в DATA области build_case); отказ 4 вместо PASS базы; не локализовано (-60) | build_case\build() |
 | reference_work.lm3 | run 3 | run 3 | нет .expected | B | расширенное правило 48 (-60) не применено: нет образца, перевод не сделан; прежняя причина: правило 18: main\data\pending := main\data\A из sub reset (DATA main пишется изв | main\data\pending := main\data\A |
 | requirement_at_use_ok.lm3 | PASS | run 3 | нет .expected | B | расширенное правило 48 (-60) не применено: нет образца, перевод не сделан; прежняя причина: правило 18: C(data\entered := 1; ...; data\x := x) — DATA вызова пишется из тела | data\entered := 1 |
 | requirement_at_use_refused.lm3 | run 4 | run 4 | нет .expected | B | правило 18: то же, DATA вызова пишется из тела; ответы совпадают (4) (-59) | data\x := x |

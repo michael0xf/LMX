@@ -8,23 +8,26 @@
 # (the default one gives 9).
 os:
     win:
-        const:
-            os_win_case:
-                return: int
-                os_win_only:
-                    return: 4
-        const:
-            os_common_case:
-                return: int
-                os_common:
-                    return: 3
+        @: os_win_case (
+            return: int
+            os_win_only:
+                return: 4
+            end: os_win_only
+        )
+        @: os_common_case (
+            return: int
+            os_common:
+                return: 3
+            end: os_common
+        )
     default:
         include: "<l2_os_sentinel_missing_header_171.h>"
-        const:
-            os_common_case:
-                return: int
-                os_common:
-                    return: 9
+        @: os_common_case (
+            return: int
+            os_common:
+                return: 9
+            end: os_common
+        )
 end: os
 int: code (os_win_case\os_win_only() + os_common_case\os_common())
 send: exit(exit_code: code; stdout: ""; stderr: "")

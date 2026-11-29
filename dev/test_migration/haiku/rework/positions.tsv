@@ -1,0 +1,8 @@
+file	old_line	old_col	new_line	new_col	old_text	new_text
+batches/01/tests/l2/bits/bit_mixed_refused.lm2	8	17	7	13	(a & b) != 8U	(a & b) != 8U
+batches/01/tests/l2/bits/bit_reference_refused.lm2	7	13	6	9	if: (p & 1U) != 0U	if: (p & 1U) != 0U
+batches/01/tests/l2/os/os_unknown_name_refused.lm2	9	29	8	25	os_helper()	os_helper()
+batches/01/tests/l2/os/os_branch_head_refused.lm2	9	5	10	5	linux:	linux:
+batches/01/tests/l2/os/os_branch_twice_refused.lm2	9	5	10	5	win:	win:
+batches/01/tests/l2/os/os_implements_refused.lm2	27	23	29	23	os_take_case\os_take(	os_take_case\os_take(
+batches/01/tests/l2/os/os_second_block_refused.lm2	16	1	18	1	os:	os:

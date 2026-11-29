@@ -1,11 +1,12 @@
 # A bitwise operation on a reference is refused (the machine profile's bitwise operations take integers).
-const:
-    bit_reference_case:
-        @char: p
-        return: int
-        run:
-            if: (p & 1U) != 0U
-                return: 1
-            return: 7
+@: bit_reference_case (
+    @char: p
+    return: int
+    run:
+        if: (p & 1U) != 0U
+            return: 1
+        return: 7
+    end: run
+)
 send: exit(exit_code: bit_reference_case\run("x"); stdout: ""; stderr: "")
 return

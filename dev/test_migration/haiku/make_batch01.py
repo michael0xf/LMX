@@ -63,9 +63,9 @@ BATCH = [
     ("cdoor/c_call_one_actual_root.lm2", "A",
      "текст готов: sendMessage (26) → send; записи в объявленные места (10, 12, 14, 15, 17, 19, 20, 22) → :=; fn нет, структур нет",
      "Q2, Q3", "области нет"),
-    ("rr2/unit_rr2_qualified_merge_root.lm2", "A",
-     "Integer и Extra под const: (правило 22); результаты merge — явные ссылки @: a … @: e (правило 27), квалификаторы на тех же операндах; записи code → := (правило 11); sendMessage → send (правило 10); ожидание до прогона",
-     "Q2, Q3", "области нет"),
+    ("rr2/unit_rr2_qualified_merge_root.lm2", "B",
+     "ожидание S1 (Codex LMX-SONNET-DATA-CODE-CLARIFICATION-20261129-01): @: a … @: e в корне — объявления в CODE; текст черновик, имена и пины не закрепляются",
+     "S1 (ожидание): Integer, Extra, a, b, c, d, e; итог 7", "Integer, Extra, a, b, c, d, e"),
     ("cdoor/c_call_one_actual.lm2", "A",
      "текст готов по правилу 9: область под const:, вход и колонка входа не меняются; записи (10–22) → := (правило 11); end: снят (правило 14); вызов области\\имя (правило 6)",
      "Q2", "c_strdup_case (под const:)"),
@@ -194,7 +194,9 @@ BATCH2 = [  # partia 02 (SONNET-HAIKU-TESTMIG-20261129-10..13; rules 22, 25, 26,
     ("os_twins/root_path_read_unit.lm2", "A", "явный State, mix_case (правило 26)", "нет", "State, mix_case"),
     ("suite/entry_large.lm2", "A", "run_case; вход без изменений", "нет", "run_case"),
     ("suite/entry_negative.lm2", "A", "run_case; вход без изменений", "нет", "run_case"),
-    ("os/os_duplicate_refused.lm2", "A", "правило 29 (ce4d92b17): повторное объявление затеняет; короткое имя даёт второе (2)", "Q14 (физическое вхождение по индексу)", "os_one_case (две области с одним именем)"),
+    ("os/os_duplicate_refused.lm2", "B",
+     "ожидание S1 (Codex LMX-SONNET-DATA-CODE-CLARIFICATION-20261129-01): выбор последнего объявления os_one_case не закрепляется; пины: os_one_case, os_one; ожидание 2 (win) до сверки",
+     "S1 (ожидание): os_one_case, os_one, 2", "os_one_case (две области, пины до S1)"),
     ("os/os_bodies.lm2", "B", "вызов более раннего метода ветви в более позднее объявление той же ветви", "Q19, Q10 (правило 28)", "—"),
     ("os/os_callable_result.lm2", "B", "результат метода — callable (fn-заголовок в месте результата)", "Q17", "—"),
     ("os/os_requirements.lm2", "B", "формалы callable: inc: g и op(fn: ...)", "Q17", "—"),
@@ -213,8 +215,10 @@ BATCH2 = [  # partia 02 (SONNET-HAIKU-TESTMIG-20261129-10..13; rules 22, 25, 26,
     ("os_twins/root_vertical_above_os.lm2", "B", "вертикальный вызов выше объявления", "Q18", "—"),
     ("os_twins/root_vertical_above_unit.lm2", "B", "вертикальный вызов выше объявления", "Q18", "—"),
     ("rr2/unit_rr2_qualified_merge_callable.lm2", "B", "callable-поле Box и merge в методе", "Q17, Q22", "—"),
-    ("rr2/unit_rr2_qualified_merge_immutable.lm2", "B", "merge в теле метода, квалификаторы, запись через результат", "Q22", "—"),
-    ("cdoor/define_struct_tm.lm2", "B", "@c.L2Tm с точечным типом; запись полей через указатель", "Q20", "—"),
+    ("rr2/unit_rr2_qualified_merge_immutable.lm2", "B",
+     "ожидание S1: @: объявления в теле метода (CODE) не закрепляются; пины Integer, Extra, m_case, b, c, d, e и итог 7 до сверки",
+     "S1 (ожидание): Integer, Extra, m_case, b, c, d, e", "Integer, Extra, m_case"),
+    ("cdoor/define_struct_tm.lm2", "A", "типизированная ссылка @c.L2Tm: t (правило 33, ответ Q20); запись полей t\tm_year := 123; черновик r1 проверен Соннетом по check и run: исполнение не подтверждено (интерпретатор отвечает 3)", "Q20 закрыт правилом 33; исполнение не подтверждено", "run_case"),
     ("sha/sha256_vectors.lm2", "B", "внешний вызов sha256_bytes из другого модуля; формал @: data char", "Q21", "—"),
 ]
 BATCH_NO = {entry[0]: "02" for entry in BATCH2}
@@ -315,7 +319,52 @@ def predef_consumers():
     return rows
 
 
+UNSUPPORTED_NOTE = {
+    "bits/bit_values.lm2": "беззнаковые формалы и беззнаковые значения времени выполнения",
+    "cdoor/c_call_one_actual.lm2": "скалярные ссылки @Тип: имя значение",
+    "os/os_select_only.lm2": "блок os: (вызов и без вызова)",
+}
+
+PASSED_RUN = {"os_twins/sub_call_unit.lm2", "os_twins/hidden_input_unit.lm2", "os_twins/recursion_unit.lm2",
+              "suite/entry_large.lm2", "suite/entry_negative.lm2"}
+
+
+def rework_note(path):
+    """Rules 9 and 36 (509351e06): a const: area in R0 code (or in an os branch) is a declaration in DATA now."""
+    if path in UNSUPPORTED_NOTE:
+        return "; разбор да, исполнение не подтверждено (неподдержано интерпретатором: " + UNSUPPORTED_NOTE[path] + "; -22, receipt-rework-22.md)"
+    for root in ("batches/01", "batches/02"):
+        f = OUT / root / LIST_ROOT / path
+        if f.exists():
+            text = f.read_text(encoding="utf-8").split("\n")
+            if any(l.startswith("@: ") for l in text) and not any(l.strip() == "const:" for l in text):
+                if path == "os_twins/root_path_read_unit.lm2":
+                    return "; разбор да, исполнение не подтверждено, фактический Structure отвечает 5 (наименьший пример: rework/run/t4_state_arg_plus.lm2; -21)"
+                if path in PASSED_RUN:
+                    return "; переделано по правилам 9, 14 и 36: разбор да; интерпретатор прошёл (-20)"
+                return "; переделано по правилам 9, 14 и 36: разбор да, исполнение не подтверждено"
+    return ""
+
+
+def position_notes():
+    """New refusal positions after the DATA form (rework/positions.tsv)."""
+    notes = {}
+    f = HERE_REWORK / "positions.tsv"
+    if f.exists():
+        for row in f.read_text(encoding="utf-8").split("\n")[1:]:
+            parts = row.split("	")
+            if len(parts) >= 5:
+                rel = parts[0].split("/tests/", 1)[1]
+                notes["tests/" + rel] = f"{parts[3]}:{parts[4]}"
+    return notes
+
+
+HERE_REWORK = OUT.parent / "rework" if False else Path(__file__).resolve().parent / "rework"
+
+
 def main():
+    global POSITIONS
+    POSITIONS = position_notes()
     rows = registry()
     cards = []
     counts = {}
@@ -328,6 +377,8 @@ def main():
         forms = forms_of(text)
         if writes:
             forms += f"; запись в объявленное место (правило 11) {','.join(str(n) for n in writes)}"
+        if "tests/" + path in POSITIONS:
+            forms += f"; позиция после переделки {POSITIONS['tests/' + path]} (ожидание до прогона)"
         if path in COMMENT_NOTES:
             forms += f"; {COMMENT_NOTES[path]}"
         cards.append({
@@ -338,7 +389,7 @@ def main():
             "forms": forms,
             "class": cls,
             "area_names": area,
-            "question": questions,
+            "question": questions + rework_note(path),
             "batch": BATCH_NO.get(path, "01"),
         })
     with (OUT / "cards.tsv").open("w", encoding="utf-8", newline="\n") as handle:

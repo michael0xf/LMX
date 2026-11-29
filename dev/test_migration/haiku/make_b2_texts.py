@@ -70,12 +70,14 @@ def signatures_differ():
         "                return: int",
         "                os_size:",
         "                    return: n",
+        "        const:",
         "            pair_case:",
         "                int: n",
         "                size_t: k",
         "                return: int",
         "                os_pair:",
         "                    return: n + (cast: (int) k)",
+        "        const:",
         "            check_case:",
         "                int: n",
         "                return: int",
@@ -91,12 +93,14 @@ def signatures_differ():
         "                return: unsigned",
         "                os_size:",
         "                    return: (cast: (unsigned) n)",
+        "        const:",
         "            pair_case:",
         "                size_t: k",
         "                int: m",
         "                return: int",
         "                os_pair:",
         "                    return: m",
+        "        const:",
         "            check_case:",
         "                char: c",
         "                return: int",
@@ -167,12 +171,12 @@ def sub_call_os():
         "    win:",
         "        const:",
         "            tick_case:",
-        "                sub: os_tick ()",
+        "                os_tick:",
         "                    sub_call_state\\hits := sub_call_state\\hits + 1",
         "    default:",
         "        const:",
         "            tick_case:",
-        "                sub: os_tick ()",
+        "                os_tick:",
         "                    sub_call_state\\hits := sub_call_state\\hits + 2",
         "end: os",
         "const:",
@@ -288,7 +292,7 @@ def root_path_read_os():
         "        const:",
         "            mix_case:",
         "                int: a",
-        "                State: state",
+        "                @State: state",
         "                return: int",
         "                os_mix:",
         "                    int: last 0",
@@ -299,7 +303,7 @@ def root_path_read_os():
         "        const:",
         "            mix_case:",
         "                int: a",
-        "                State: state",
+        "                @State: state",
         "                return: int",
         "                os_mix:",
         "                    int: last 0",
@@ -324,7 +328,7 @@ def root_path_read_unit():
         "const:",
         "    mix_case:",
         "        int: a",
-        "        State: state",
+        "        @State: state",
         "        return: int",
         "        os_mix:",
         "            int: last 0",
@@ -404,13 +408,48 @@ def duplicate_refused():
     write("os/os_duplicate_refused.lm2", head + body)
 
 
+def rr2_immutable():
+    # Q22 (Соннет -15): a method body is CODE too; the declaration form of rule 27 (`@: name (...)`); the writes through
+    # the merge result are rule 11 `:=`; the expectation stays until the run.
+    head = base_lines("rr2/unit_rr2_qualified_merge_immutable.lm2")[:7]
+    body = [
+        "const:",
+        "    Integer:",
+        "        int: value 0",
+        "const:",
+        "    Extra:",
+        "        int: more 2",
+        "const:",
+        "    m_case:",
+        "        return: int",
+        "        m:",
+        "            @: b (immutable: merge(Integer  int: value 7))",
+        "            if: b\\value != 7",
+        "                return: 81",
+        "            @: c merge(b; Extra)",
+        "            c\\value := 8",
+        "            if: c\\value * 10 + c\\more != 82 || b\\value != 7",
+        "                return: 82",
+        "            @: d (immutable: merge(Integer; (int: value 9)))",
+        "            if: d\\value != 9",
+        "                return: 83",
+        "            @: e (const: immutable: merge(Integer  int: value 4))",
+        "            if: e\\value != 4",
+        "                return: 84",
+        "            return: 7",
+        'send: exit(exit_code: m_case\\m(); stdout: ""; stderr: "")',
+        "return",
+    ]
+    write("rr2/unit_rr2_qualified_merge_immutable.lm2", head + body)
+
+
 def copies():
     """Copies whose selfbuild original has the same code: same text (own header comment kept, rule 15)."""
     same = [
         "os/os_implements.lm2", "os/os_signatures_differ.lm2", "os/os_throws.lm2", "os_twins/sub_call_os.lm2",
         "os_twins/hidden_input_os.lm2", "os_twins/hidden_input_unit.lm2", "os_twins/recursion_os.lm2",
         "os_twins/recursion_unit.lm2", "suite/entry_large.lm2", "suite/entry_negative.lm2",
-    ]
+        ]
     for rel in same:
         data = (L2_OUT / rel).read_bytes()
         target = SELF_OUT / rel
@@ -432,5 +471,6 @@ if __name__ == "__main__":
     entry_large()
     entry_negative()
     duplicate_refused()
+    rr2_immutable()
     copies()
     print("batch 02 texts written")

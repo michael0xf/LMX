@@ -1,11 +1,12 @@
 # The unit twin of recursion_os.lm2: the unit's own recursive method. Entry 7.
-const:
-    fact_case:
-        int: n
-        return: int
-        os_fact:
-            if: n <= 1
-                return: 1
-            return: n * fact_case\os_fact(n - 1)
+@: fact_case (
+    int: n
+    return: int
+    os_fact:
+        if: n <= 1
+            return: 1
+        return: n * fact_case\os_fact(n - 1)
+    end: os_fact
+)
 send: exit(exit_code: fact_case\os_fact(3) + 1; stdout: ""; stderr: "")
 return

@@ -3,23 +3,25 @@
 # Entry os_fact(3) + 1: 7 for win, 13 for default.
 os:
     win:
-        const:
-            fact_case:
-                int: n
-                return: int
-                os_fact:
-                    if: n <= 1
-                        return: 1
-                    return: n * fact_case\os_fact(n - 1)
+        @: fact_case (
+            int: n
+            return: int
+            os_fact:
+                if: n <= 1
+                    return: 1
+                return: n * fact_case\os_fact(n - 1)
+            end: os_fact
+        )
     default:
-        const:
-            fact_case:
-                int: n
-                return: int
-                os_fact:
-                    if: n <= 1
-                        return: 2
-                    return: n * fact_case\os_fact(n - 1)
+        @: fact_case (
+            int: n
+            return: int
+            os_fact:
+                if: n <= 1
+                    return: 2
+                return: n * fact_case\os_fact(n - 1)
+            end: os_fact
+        )
 end: os
 send: exit(exit_code: fact_case\os_fact(3) + 1; stdout: ""; stderr: "")
 return

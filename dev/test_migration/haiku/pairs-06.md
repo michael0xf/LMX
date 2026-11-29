@@ -5,9 +5,10 @@
 - готово: один текст для обеих копий (партия 01): 3
 - готово: один текст для обеих копий (партия 02): 10
 - класс A (партия 02) для tests/l2; копия selfbuild — другой код, не сведена: 2
-- класс A (партия 02, правило 29): два os_one_case, короткое имя даёт второе; копия selfbuild с прежним отказом, не сведена; физическое вхождение по индексу — вопрос Q14: 1
-- класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02): 28
+- класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02): 27
 - класс C: один текст для обеих копий (различие только send); ожидание до прогона: 8
+- ожидание S1 (класс B): @: объявления в CODE не закрепляются; копия selfbuild не записана: 1
+- ожидание S1 (класс B): два os_one_case; выбор последнего объявления не закрепляется; копия с прежним отказом не сведена; физическое вхождение по индексу — вопрос Q14: 1
 
 Тексты копий selfbuild: batches/06/selfbuild/tests/ (сведённые пары).
 
@@ -28,7 +29,7 @@ selfbuild/tests/os/os_bodies.lm2 | tests/l2/os/os_bodies.lm2 | класс B: о�
 selfbuild/tests/os/os_branch_head_refused.lm2 | tests/l2/os/os_branch_head_refused.lm2 | класс C: один текст для обеих копий (различие только send); ожидание до прогона
 selfbuild/tests/os/os_branch_twice_refused.lm2 | tests/l2/os/os_branch_twice_refused.lm2 | класс C: один текст для обеих копий (различие только send); ожидание до прогона
 selfbuild/tests/os/os_callable_result.lm2 | tests/l2/os/os_callable_result.lm2 | класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02)
-selfbuild/tests/os/os_duplicate_refused.lm2 | tests/l2/os/os_duplicate_refused.lm2 | класс A (партия 02, правило 29): два os_one_case, короткое имя даёт второе; копия selfbuild с прежним отказом, не сведена; физическое вхождение по индексу — вопрос Q14
+selfbuild/tests/os/os_duplicate_refused.lm2 | tests/l2/os/os_duplicate_refused.lm2 | ожидание S1 (класс B): два os_one_case; выбор последнего объявления не закрепляется; копия с прежним отказом не сведена; физическое вхождение по индексу — вопрос Q14
 selfbuild/tests/os/os_implements.lm2 | tests/l2/os/os_implements.lm2 | готово: один текст для обеих копий (партия 02)
 selfbuild/tests/os/os_implements_refused.lm2 | tests/l2/os/os_implements_refused.lm2 | класс C: один текст для обеих копий (различие только send); ожидание до прогона
 selfbuild/tests/os/os_item_refused.lm2 | tests/l2/os/os_item_refused.lm2 | класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02)
@@ -63,7 +64,7 @@ selfbuild/tests/os_twins/root_vertical_above_unit.lm2 | tests/l2/os_twins/root_v
 selfbuild/tests/os_twins/sub_call_os.lm2 | tests/l2/os_twins/sub_call_os.lm2 | готово: один текст для обеих копий (партия 02)
 selfbuild/tests/os_twins/sub_call_unit.lm2 | tests/l2/os_twins/sub_call_unit.lm2 | готово: один текст для обеих копий (партия 01)
 selfbuild/tests/rr2/unit_rr2_qualified_merge_callable.lm2 | tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2 | класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02)
-selfbuild/tests/rr2/unit_rr2_qualified_merge_immutable.lm2 | tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2 | класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02)
+selfbuild/tests/rr2/unit_rr2_qualified_merge_immutable.lm2 | tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2 | ожидание S1 (класс B): @: объявления в CODE не закрепляются; копия selfbuild не записана
 selfbuild/tests/sha/sha256_vectors.lm2 | tests/l2/sha/sha256_vectors.lm2 | класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02)
 selfbuild/tests/suite/entry_large.lm2 | tests/l2/suite/entry_large.lm2 | готово: один текст для обеих копий (партия 02)
 selfbuild/tests/suite/entry_negative.lm2 | tests/l2/suite/entry_negative.lm2 | готово: один текст для обеих копий (партия 02)

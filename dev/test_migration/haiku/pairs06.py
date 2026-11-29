@@ -57,8 +57,11 @@ ROUND02_SAME = {  # copy with the same code as the batch 02 text (rule 11 `:=` a
 ROUND02_NOCOPY_A = {  # class A text in batch 02; the copy has different code: not written
     "os_twins/root_path_read_os.lm2", "os_twins/root_path_read_unit.lm2",
 }
-ROUND02_DUPLICATE = {  # rule 29 (ce4d92b17): class A text; the copy still has the old refusal, not converged
+ROUND02_DUPLICATE = {  # rule 29 (ce4d92b17): pending S1 (Codex -01): the choice of the last declaration is not fixed
     "os/os_duplicate_refused.lm2",
+}
+ROUND02_S1 = {  # declarations in CODE (Codex LMX-SONNET-DATA-CODE-CLARIFICATION-20261129-01): pending, no copy
+    "rr2/unit_rr2_qualified_merge_immutable.lm2",
 }
 CLASS_B = {  # libraries (C ABI), native entries (rule 30), and the round 02 class B pairs
     "lib/lib_a.lm2", "lib/lib_b.lm2", "lib/lib_c.lm2", "lib/lib_m.lm2", "lib/lib_owner.lm2",
@@ -72,10 +75,11 @@ CLASS_B = {  # libraries (C ABI), native entries (rule 30), and the round 02 cla
     "os_twins/named_call_below_os.lm2", "os_twins/named_call_below_unit.lm2",
     "os_twins/root_colon_above_os.lm2", "os_twins/root_colon_above_unit.lm2",
     "os_twins/root_vertical_above_os.lm2", "os_twins/root_vertical_above_unit.lm2",
-    "rr2/unit_rr2_qualified_merge_callable.lm2", "rr2/unit_rr2_qualified_merge_immutable.lm2",
+    "rr2/unit_rr2_qualified_merge_callable.lm2",
     "cdoor/define_struct_tm.lm2", "sha/sha256_vectors.lm2",
 }
-STALE = {  # superseded by rule 28 / 29: their batch 01 texts and copies are removed
+STALE = {  # superseded by rule 28 / 29 / S1: their texts and copies are removed
+    "rr2/unit_rr2_qualified_merge_immutable.lm2": "rr2/unit_rr2_qualified_merge_immutable.lm2",
     "os/os_duplicate_refused.lm2": "os/os_duplicate_refused.lm2",
     "os/os_item_refused.lm2": "os/os_item_refused.lm2",
 }
@@ -96,8 +100,10 @@ def status_of(l2_path):
     if l2_path in ROUND02_NOCOPY_A:
         return "класс A (партия 02) для tests/l2; копия selfbuild — другой код, не сведена"
     if l2_path in ROUND02_DUPLICATE:
-        return ("класс A (партия 02, правило 29): два os_one_case, короткое имя даёт второе; копия selfbuild с прежним "
-                "отказом, не сведена; физическое вхождение по индексу — вопрос Q14")
+        return ("ожидание S1 (класс B): два os_one_case; выбор последнего объявления не закрепляется; копия с прежним "
+                "отказом не сведена; физическое вхождение по индексу — вопрос Q14")
+    if l2_path in ROUND02_S1:
+        return ("ожидание S1 (класс B): @: объявления в CODE не закрепляются; копия selfbuild не записана")
     if l2_path in CLASS_B:
         return "класс B: остаётся (библиотека, C-вход fn: main, правило 28 или вопрос партии 02)"
     return "не переведено: следующая партия"

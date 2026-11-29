@@ -4,33 +4,34 @@
 # No dynamic lookup, source modifier, publication or copy-back is required.
 # The win branch returns 7; the default branch returns 8.
 # Previous source and TSV expectations: tests/l2/history/binding_revision_2026-11-29/.
-const:
-    State:
-        int: last 0
-
+@: State (
+    int: last 0
+)
 os:
     win:
-        const:
-            mix_case:
-                int: a
-                State: state
-                return: int
-                os_mix:
-                    int: last 0
-                    last := a * 2
-                    state\last := last
-                    return: last
+        @: mix_case (
+            int: a
+            @State: state
+            return: int
+            os_mix:
+                int: last 0
+                last := a * 2
+                state\last := last
+                return: last
+            end: os_mix
+        )
     default:
-        const:
-            mix_case:
-                int: a
-                State: state
-                return: int
-                os_mix:
-                    int: last 0
-                    last := a * 2 + 1
-                    state\last := last
-                    return: last
+        @: mix_case (
+            int: a
+            @State: state
+            return: int
+            os_mix:
+                int: last 0
+                last := a * 2 + 1
+                state\last := last
+                return: last
+            end: os_mix
+        )
 end: os
 int: r mix_case\os_mix(3, State)
 int: s State\last

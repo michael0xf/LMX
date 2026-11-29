@@ -1,0 +1,27 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна Observed, релея main нет; пути data\count и ссылки held\data сохранены как написано.
+@: Observed (
+    int: source_call 0
+    int: held_call 0
+    int: source_count 0
+    int: held_count 0
+)
+@: LeafArea (
+    return: int
+    leaf(
+        int: count 0
+        data\count := data\count + 1
+        return: data\count
+    )
+)
+@: held LeafArea\leaf
+
+source_call := LeafArea\leaf()
+held_call := held()
+source_count := LeafArea\leaf\data\count
+held_count := held\data\count
+
+Observed\source_call := source_call
+Observed\held_call := held_call
+Observed\source_count := source_count
+Observed\held_count := held_count

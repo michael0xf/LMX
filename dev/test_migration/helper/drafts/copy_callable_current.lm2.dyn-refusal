@@ -1,0 +1,44 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна Observed, релея main нет; descriptor/clone/merge-формы сохранены как написано.
+@: Observed (
+    int: first 0
+    int: second 0
+    int: third 0
+    int: held 0
+    int: copied 0
+    int: source 0
+    int: independent 0
+    int: again 0
+    int: source_again 0
+)
+@: LeafArea (
+    return: int
+    leaf(
+        int: count 0
+        data\count := data\count + 1
+        return: data\count
+    )
+)
+
+int: first LeafArea\leaf()
+int: second LeafArea\leaf()
+int: third LeafArea\leaf()
+@: descriptor merge(LeafArea\leaf)
+int: held descriptor\data\count
+fn: clone descriptor;
+int: copied clone()
+int: source LeafArea\leaf\data\count
+descriptor\data\count := 20
+int: independent clone\data\count
+int: again clone()
+int: source_again LeafArea\leaf()
+
+Observed\first := first
+Observed\second := second
+Observed\third := third
+Observed\held := held
+Observed\copied := copied
+Observed\source := source
+Observed\independent := independent
+Observed\again := again
+Observed\source_again := source_again

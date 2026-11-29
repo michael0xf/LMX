@@ -1,0 +1,18 @@
+# Scope с touches и двумя парами (f, g вызывает f): Scope\g() — предмет (база 3). Формы сохранены.
+@: Scope (
+    int: touches 0
+    return: int
+    f(
+        node\touches := node\touches + 1
+        return: 7
+    )
+    g(
+        return: f()
+    )
+)
+
+int: before 0
+int: after 0
+before := 1
+int: result Scope\g()
+after := 2

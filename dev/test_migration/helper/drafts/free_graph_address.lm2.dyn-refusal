@@ -1,0 +1,134 @@
+# Slice 261 (design 4.5 B2b-2d; P1-PTR-COVERAGE, the address level): the address of a free name bound to a graph reference is
+# a runtime-typed reference to the activation's input cell, received by a typed pointer place by the ACTUAL pointees at every
+# level in both executors.  addr takes `@ quote` into `@@: pp Point` and reads Shape's y through `\pp` (2); addr3 takes the
+# address of a free name bound to a pointer to a graph reference into `@@@: ppp Point` and reads through two derefs (2); the
+# admission of the deref'd graph at the modelled own stays (outer_slim: Slim through the address is the implicit `satisfies`,
+# caught); a number's address at a graph pointer place (outer_num) and a graph reference's address at a depth-three place
+# (outer_short: the chain is too short) are the implicit `convert`, caught.
+@: Point (
+    int: y 0
+    int: x 0
+)
+@: Shape (
+    int: y 2
+    int: x 1
+)
+@: Slim (
+    int: pad 5
+)
+@: Thin (
+    int: pad 0
+)
+@: AddrArea (
+    return: int
+    addr(
+        @@: pp Point 0
+        pp := @ quote
+        @: p Point, \pp
+        return: p\y
+    )
+)
+@: Addr3Area (
+    return: int
+    addr3(
+        @@@: ppp Point 0
+        ppp := @ quote
+        @@: pp Point, \ppp
+        @: p Point, \pp
+        return: p\y
+    )
+)
+@: OuterArea (
+    Point: p
+    return: int
+    outer(
+        @: quote Point p
+        if: AddrArea\addr() != 2
+            return: 81
+        return: 0
+    )
+)
+@: OuterPtrArea (
+    Point: p
+    return: int
+    outer_ptr(
+        @: inst Point p
+        @@: quote Point 0
+        quote := @ inst
+        if: Addr3Area\addr3() != 2
+            return: 82
+        return: 0
+    )
+)
+@: OuterSlimArea (
+    Thin: t
+    return: int
+    outer_slim(
+        @: quote Thin t
+        int: got 0
+        ---
+            got := AddrArea\addr()
+            catch: satisfies ()
+                got := 90
+        ---
+        if: got != 90
+            return: 83
+        return: 0
+    )
+)
+@: OuterNumArea (
+    return: int
+    outer_num(
+        int: quote 5
+        int: got 0
+        ---
+            got := AddrArea\addr()
+            catch: convert ()
+                got := 91
+        ---
+        if: got != 91
+            return: 84
+        return: 0
+    )
+)
+@: OuterShortArea (
+    Point: p
+    return: int
+    outer_short(
+        @: quote Point p
+        int: got 0
+        ---
+            got := Addr3Area\addr3()
+            catch: convert ()
+                got := 92
+        ---
+        if: got != 92
+            return: 85
+        return: 0
+    )
+)
+@: MArea (
+    return: int
+    m(
+        int: r OuterArea\outer(Shape)
+        if: r != 0
+            return: r
+        r := OuterPtrArea\outer_ptr(Shape)
+        if: r != 0
+            return: r
+        r := OuterSlimArea\outer_slim(Slim)
+        if: r != 0
+            return: r
+        r := OuterNumArea\outer_num()
+        if: r != 0
+            return: r
+        r := OuterShortArea\outer_short(Shape)
+        if: r != 0
+            return: r
+        return: 7
+    )
+)
+
+int: quote 11
+send: exit(exit_code: MArea\m(); stdout: ""; stderr: "")
+return

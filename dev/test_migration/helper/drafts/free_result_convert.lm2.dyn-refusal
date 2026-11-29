@@ -1,0 +1,128 @@
+# Slice 257 (design 4.5 B2b; P1-RET of Codex's answer to FABLE-RESULT-TP118): the declared result of a walked method receives
+# every present runtime-typed value by the kernel's one admission, as the native return does.  A number returned where a
+# pointer is declared and a pointer returned where an int is declared are the implicit `convert` throw raised at the callee's
+# return -- caught by the callee's own pad when it has one, else by the caller.
+@: AsPointerArea (
+    return: @: int
+    as_pointer(
+        return: quote
+    )
+)
+@: AsIntArea (
+    return: int
+    as_int(
+        return: quote
+    )
+)
+@: NothingArea (
+    return: @: int
+    nothing(
+        return: 0
+    )
+)
+@: AsPointerPadArea (
+    return: @: int
+    as_pointer_pad(
+        int: caught 0
+        ---
+            return: quote
+            catch: convert ()
+                caught := 1
+        ---
+        if: caught != 0
+            return: @(node\other)
+        return: 0
+    )
+)
+@: AsIntPadArea (
+    return: int
+    as_int_pad(
+        int: caught 0
+        ---
+            return: quote
+            catch: convert ()
+                caught := 1
+        ---
+        if: caught != 0
+            return: 99
+        return: 98
+    )
+)
+@: OuterNumberArea (
+    return: int
+    outer_number(
+        int: quote
+        int: got 0
+        @: q int 0
+        quote := 5
+        if: AsIntArea\as_int() != 5
+            return: 81
+        ---
+            q := AsPointerArea\as_pointer()
+            catch: convert ()
+                got := 1
+        ---
+        if: got != 1
+            return: 82
+        if: q != 0
+            return: 83
+        q := AsPointerPadArea\as_pointer_pad()
+        if: q = 0
+            return: 84
+        if: \q != 2
+            return: 85
+        if: AsIntPadArea\as_int_pad() != 5
+            return: 86
+        return: 0
+    )
+)
+@: OuterPointerArea (
+    return: int
+    outer_pointer(
+        @: quote int 0
+        int: got 0
+        @: q int 0
+        quote := @ marks
+        q := AsPointerArea\as_pointer()
+        if: q = 0
+            return: 87
+        if: \q != 1
+            return: 88
+        ---
+            got := AsIntArea\as_int()
+            catch: convert ()
+                got := 2
+        ---
+        if: got != 2
+            return: 89
+        if: AsIntPadArea\as_int_pad() != 99
+            return: 90
+        q := AsPointerPadArea\as_pointer_pad()
+        if: q = 0
+            return: 91
+        if: \q != 1
+            return: 92
+        q := NothingArea\nothing()
+        if: q != 0
+            return: 93
+        return: 0
+    )
+)
+@: MArea (
+    return: int
+    m(
+        int: r OuterNumberArea\outer_number()
+        if: r != 0
+            return: r
+        r := OuterPointerArea\outer_pointer()
+        if: r != 0
+            return: r
+        return: 7
+    )
+)
+
+int: quote 11
+int: marks 1
+int: other 2
+send: exit(exit_code: MArea\m(); stdout: ""; stderr: "")
+return

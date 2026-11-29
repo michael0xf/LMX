@@ -12,7 +12,7 @@ The component is inside **one main parser**. Ignoring a delegated region means n
 
 The common P0 delegates every structural `[` to one square subparser. This covers TYPE, VALUE and DATA, the symbolic head `[]:`, indexing, slicing, field occurrence selection and compact matrix operations. Shielded bracket bytes belong to their string, comment or exact name. An explicit call such as `` `[]`(…) `` starts with one identifier.
 
-The subparser owns the separators of its current production and its `]`. The common P0 reads every full expression and Mix region. Nested structural `[` uses the same entry. The grouper receives a clean graph with spans and contexts. Method resolution and argument evaluation follow parsing.
+The subparser owns the separators of its current production and its `]`. The common P0 reads every full expression and Mix region. Nested structural `[` uses the same entry. The grouper receives a clean graph with spans and contexts. The contents of structural square brackets remain an ordinary LMX Structure, including when the brackets occur inside an Expression. Nested calls, expressions, and comments belong to the same graph and survive [serialization to LMX](LMX_semantics.en.md#source-codec). Method resolution and argument evaluation follow parsing.
 
 ## 2. Production recognition and context validation
 

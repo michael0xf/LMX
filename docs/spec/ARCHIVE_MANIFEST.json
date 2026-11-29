@@ -49,18 +49,18 @@
     },
     {
       "path": "BRACKET_SUBPARSER.en.md",
-      "bytes": 23539,
-      "sha256": "3e9a51e853941c6df4eff18fabde986534df2f6e9aed5cfd6cb1835058fa9247"
+      "bytes": 23807,
+      "sha256": "12da7b77c5b7d866b5f2fe44984587a0c056f436e16f0128213d30080af95b63"
     },
     {
       "path": "BRACKET_SUBPARSER.ru.md",
-      "bytes": 40098,
-      "sha256": "aba97e19c7f6e155d49158d83c4e5490f863547b030fdd2e6202cfbc326f73cd"
+      "bytes": 40487,
+      "sha256": "1a89ef26f1afe2b3f5c474ebe16b68d205cd4729ab0794df3a7d60320f02b7b5"
     },
     {
       "path": "CORE.md",
-      "bytes": 43295,
-      "sha256": "159f297990928107feb8903ff19d00dd91427e561b545a5a7c753b5b64d17a6f"
+      "bytes": 43372,
+      "sha256": "fafe0ca1275e1c79ae794681a80f7f7649768b202987cdc53bc05eb9ebff95be"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -159,23 +159,23 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 135485,
-      "sha256": "fe72a43e1529d38eabea4213ef6d9361548b159baf3679f4b0e893649d75aa2f"
+      "bytes": 135943,
+      "sha256": "bb438536c95b96653a453936ce29976fbdbb1a0f739832a46b468f2a2a3ff281"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 218577,
-      "sha256": "86dd9798e1b86e732910072a739c4499148e8b7eee6f4090d393e57e98c9d6d7"
+      "bytes": 219260,
+      "sha256": "3673061150802420e78015956d3baf96626a242aa892e644d713de4d80289851"
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 587493,
-      "sha256": "03f212e6597512f2e45903f0230ee3a05b5e66da30a596fb4baeb06a7fef88d7"
+      "bytes": 588485,
+      "sha256": "512c77449a9fcbac3b65a375804ae5115c7aa8805fad4e1d1af15582b29d4cb8"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 999028,
-      "sha256": "cb0b32721db268084bfeee24a831ee60668715347dd27b197e9d4875553f0afc"
+      "bytes": 1000463,
+      "sha256": "1b0ac94459076319bea95cb468b8164256219834b0966f6c35d7672635591bcf"
     },
     {
       "path": "LMX_semantics_guide.en.md",

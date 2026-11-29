@@ -1,6 +1,3 @@
-# The terminal return of an fn written with a data part and a body goes to the end of the body, not into the data: the receiver form of fn is
-# [name args return data code] (the grammar, section 17). The data value is read through data\ and counts the call.
-# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
 @: Observed (
     int: seen 0
 )
@@ -8,16 +5,14 @@
     int: value 7
     return: int
     counter:
-        data\value := data\value + 1
+        counter_case\value := counter_case\value + 1
+        return: counter_case\value
     end: counter
 )
-return: data\value
 int: seen counter_case\counter()
-
 @: main_case (
     main:
         Observed\seen := seen
     end: main
 )
 main_case\main()
-

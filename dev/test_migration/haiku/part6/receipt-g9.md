@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g9 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 1, B 13, C 3; B без попытки: 0.
+Итог: A 2, B 10, C 5; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -8,13 +8,13 @@
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
 | struct_launch_operand.lm3 | run 5 | run 5 | нет .expected | C | контроль struct_launch_operand.control.lm3 (int: r 3 вместо launch в операнде) PASS; отказ 5 из-за launch без результата | int: r S() в теле main |
-| struct_launch_operand_root.lm3 | run 5 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| struct_launch_operand_root.lm3 | run 5 | run 5 | совпало (см. маршрут) | C | контроль struct_launch_operand_root.control.lm3 (r := s\k вместо r := s()) PASS; отказ 5 при запуске по операнду s(), совпал с базой (-68) | r := s() |
 | struct_launch_two.lm3 | run 5 | run 5 | нет .expected | B | правило 23 применено (Observed\seen); отказ 5 остаётся; контроль с Bump(A) тоже 5: не локализован (открыто) | не найден |
-| sub_calls.lm3 | run 5 | run 3 | не сравнивались | B | старые формы call: и finally: с sub DATA; перевода по образцам нет, не переписано (-67) | - |
-| sub_error.lm3 | run 6 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| sub_calls.lm3 | run 5 | run 3 | не сравнивалось | B | правило 30: call: Other add запускает код add над DATA Other (other_sum 112); не переводится в новый текст (-68) | - |
+| sub_error.lm3 | run 6 | run 6 | совпало (см. маршрут) | C | контроль sub_error.control.lm3 (count := 1 / 1 вместо 1 / 0) PASS; отказ 6 деления на ноль по замыслу, совпал с базой (-68) | count := 1 / 0 |
 | sub_void_value.lm3 | run 5 | run 5 | нет .expected | C | контроль sub_void_value.control.lm3 (effect() вместо sink()) PASS; отказ 5 из-за sub без значения как фактического аргумента | int: wrong sink_case\sink(effect_case\effect()) |
 | trailer_return_fn_body.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
-| trailer_return_fn_data.lm3 | PASS | run 5 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| trailer_return_fn_data.lm3 | PASS | PASS | совпало (см. маршрут) | A | перевод counter в область counter_case (value, return, counter с записью counter_case\value); seen 8 совпало с .expected (-68) | - |
 | trailer_return_fn_empty.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
 | trailer_return_fn_structure_type.lm3 | PASS | run answered 5 | нет .expected | B | вердикт exit 0 ok (успех); попытка 5, не локализовано (-54) | не найден |
 | trailer_return_named.lm3 | PASS | PASS | значения совпали | B | вызов call: или :=: (правило 18, форма не переписана) | строка 11: call: Point |
@@ -25,29 +25,32 @@
 | uninit_reference_places.lm3 | run 5 | build 2 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | uninit_reference_visibility.lm3 | PASS | run 4 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | uninit_reference_wrong.lm3 | run 4 | run 4 | нет .expected | C | контроль uninit_reference_wrong.control.lm3 (вызов take удалён) PASS; пара @int: p и фактический аргумент даёт 4 (контроль с адресом @before тоже 4; контроль со значением в формале PASS) | take_case\take(p := Wrong) при @int: p |
-| var_copy_nesting.lm3 | run 3 | run 3 | не сравнивались | B | старые формы call: (хвост записи) и data\r := kk во вложенной записи Box; не переписано (-67) | - |
-| whole_arguments.lm3 | build 5 | run 4 | не сравнивались | B | старые формы fn: и sub: с DATA в скобках на 64 строках; не переписано (-67) | - |
+| var_copy_nesting.lm3 | run 3 | run 3 | Box kk 9 совпало; Code r расходится (ожидалось 0, получено 9) | B | правило 48: call: data\Box\Code переведён путём от main_case (Box, затем Code) со скобками; явная запись Code\r := kk меняет сохранённую запись (копия не сохранена); локальная запись r := kk не переносит значение (seen 0) (-68) | Code\r := kk в скобочной записи Code |
+| whole_arguments.lm3 | build 5 | PASS | расходятся: qz 15 vs 50 | B | перевод постранично (tst, mytest, k, first в области); значения совпали для записей Pack, Only, Inner, Extra, Mixed и корневых полей, кроме qz: .expected 15, перевод 50; позиционный k(s) в базе совпадает с вложенной записью q (1*10+5), перевод передаёт сам s (-68) | k_case\k(s) позиционный аргумент: формал @: q Q получает s |
 
 ## Классы A в batches
 
+- bcbbac1b93e9ead1b128a4de46b572448646721488ac5afaba6cd9bf259eeb9c  batches/g9/selfbuild/tests/graph/trailer_return_fn_data.lm3
 - dd938da557bad4ce2ed80b0feb7cdd785dae4872d5dfe46b504f98df10a60ade  batches/g9/selfbuild/tests/graph/uninit_reference_missing.lm3
 
 ## Контроли класса C
 
 - struct_launch_operand.lm3: struct_launch_operand.control.lm3 (см. маршрут)
+- struct_launch_operand_root.lm3: struct_launch_operand_root.control.lm3 (см. маршрут)
+- sub_error.lm3: sub_error.control.lm3 (см. маршрут)
 - sub_void_value.lm3: sub_void_value.control.lm3 (см. маршрут)
 - uninit_reference_wrong.lm3: uninit_reference_wrong.control.lm3 (см. маршрут)
 
 ## Попытки (SHA-256)
 
 - e1a5275169a8c8ccf0878105768a39062e87d2d88f5e18f76f628f632ff365d9  part6/attempts/g9/struct_launch_operand.lm3  (класс C)
-- f1b9a67ccee70d4de3e44b8b9c52e3e96e3b60b321ab90e069e185407e209943  part6/attempts/g9/struct_launch_operand_root.lm3  (класс B)
+- 5bb5efeec988a66e3d194734a45b75d80d2a40262fa412287661e1b45fd292f5  part6/attempts/g9/struct_launch_operand_root.lm3  (класс C)
 - d50b602a42f612b47c58b09ad67e92b9ff72507b9604c051a3425bf3175f9fb6  part6/attempts/g9/struct_launch_two.lm3  (класс B)
 - 3a852bddc487f142c76c544ec4c18282cc9331a83cf440e54d727f0cf2f9ad0a  part6/attempts/g9/sub_calls.lm3  (класс B)
-- 1ba6648e5659faebd88cc8ed08e5794bcda88d3785be4c66688113edda98c48a  part6/attempts/g9/sub_error.lm3  (класс B)
+- 9bc468aef583c01b91f8798d56e7505d8ff7c21da20e9997eb1f44355c27f34f  part6/attempts/g9/sub_error.lm3  (класс C)
 - 39ff05be79f66fda35f86f5eb9797ff9d570e88b4a2ea9ef743a52950bd8fe87  part6/attempts/g9/sub_void_value.lm3  (класс C)
 - 63803ad1ffcf723e8b9cf323fb2f6084f38b1e27482d2d20c4f2a6ee259a84e7  part6/attempts/g9/trailer_return_fn_body.lm3  (класс D)
-- c2290abc9c62fea2494a72b59c128d964ddc83eb76ba25db87eb4c38075cec80  part6/attempts/g9/trailer_return_fn_data.lm3  (класс B)
+- bcbbac1b93e9ead1b128a4de46b572448646721488ac5afaba6cd9bf259eeb9c  part6/attempts/g9/trailer_return_fn_data.lm3  (класс A)
 - 4e21e4a313dc43805f1e1ebc950698127c72359f2ce7723c3e2d1049998fc8fd  part6/attempts/g9/trailer_return_fn_empty.lm3  (класс D)
 - c59b61425ddbc109fb66b52e5f6aacdbd4c83c2747ff3b7db5ce648de0afda8f  part6/attempts/g9/trailer_return_fn_structure_type.lm3  (класс B)
 - ec1366bfb04bef2e812a24528672e40fe2a5aa77593c55ae739986bc628dbb73  part6/attempts/g9/trailer_return_named.lm3  (класс B)
@@ -58,6 +61,6 @@
 - c6be36d2fc977a90adaa3686df0907880704b092d179f17fb86be50789fe1a10  part6/attempts/g9/uninit_reference_places.lm3  (класс B)
 - 34f42b34a0f310468cbe7abd5107fb03309f35df82bbb2f2d44021a8fa34addf  part6/attempts/g9/uninit_reference_visibility.lm3  (класс B)
 - b3514c06b616f10362f3b2f76580bb8abd34f62a1272d755dc2ab578df41f1e1  part6/attempts/g9/uninit_reference_wrong.lm3  (класс C)
-- 84f0bf1dc63715f31c16764f42e2b1012dd857af7cea6e4fbdf0c614c2e7fd36  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
-- 810c36abf9068d688448fd7e62b1a490d69a2ab5c5c3acdfef89ebb975fb16e9  part6/attempts/g9/whole_arguments.lm3  (класс B)
-- 6b3743bd01bf2a5cf9625b384be55c3ec359d7f4b001852660db0d5523caef9f  part6/attempts/g9/decision.tsv
+- fb5c9d5483a344f32386ffa6f59612dc40ef6101a79c6f5e49b81200013c54a5  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
+- 27119048d65525d9e036f35c161faec52e4eeef6c62a70e40aee0cbd64ba9c8f  part6/attempts/g9/whole_arguments.lm3  (класс B)
+- 02c59d42878d92a58082f4329c53f9b4258c4eaae2cf1ba90d5ffbbff756d882  part6/attempts/g9/decision.tsv

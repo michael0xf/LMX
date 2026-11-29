@@ -6,17 +6,24 @@
 # K2, S3: the former tail record `call: data\Box\Code data\Box\Code` still has the two positionals of [args, code]
 # and answers 5 here). probe returns the r of that copy: 9.
 # Norm: the book #structural-call («The selected Structure C is executed in CODE; its actual parent supplies DATA»).
-Observed:
+@: Observed (
     int: seen 0
-end: Observed
-@: probe_case (
-    Box(int: kk 9; Code(int: r 0; data\r := kk))
-    return: int
-    probe:
-        Box\Code()
-        return: data\Box\Code\r
-    end: probe
 )
-Main:
-    Observed\seen := probe_case\probe()
-
+@: probe_case (
+    return: int
+    @: Box (
+        int: kk 9
+        Code(int: r 0; Code\r := kk)
+    )
+    probe(
+        Box\Code()
+        return: Box\Code\r
+    )
+)
+@: main_case (
+    main:
+        Observed\seen := probe_case\probe()
+    end: main
+)
+main_case\main()
+int: seen Observed\seen

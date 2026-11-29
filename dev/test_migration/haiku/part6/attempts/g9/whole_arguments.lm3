@@ -1,19 +1,34 @@
 # Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: Observed (
+    int: whole_both 0
+    int: whole_one 0
+    int: whole_required 0
+    int: whole_path 0
+    int: qz 0
+    int: qz_named 0
+    int: positional 0
+    int: number 0
+    int: plain_int 0
+    int: whole_unnamed 0
+    int: whole_mixed 0
+    int: only_fields 0
+    int: extra_fields 0
+)
 @: tst_case (
     int: c 3
     int: a 2
     return: int
-    tst:
+    tst(
         return: c * 10 + a
-    end: tst
+    )
 )
 @: mytest_case (
     int: c 3
     int: a
     return: int
-    mytest:
+    mytest(
         return: c * 10 + a
-    end: mytest
+    )
 )
 @: main_case (
     @: Pack (
@@ -26,70 +41,62 @@
     @: Holder (
         Inner(int: c 6; int: a 1)
     )
-    Q:
+    @: Q (
         int: z 0
-    s:
+    )
+    @: s (
         int: z 5
         q(int: z 1)
+    )
     @: Extra (
         int: a 1
         int: z 9
     )
     Unnamed(2 3)
     Mixed(4; int: a 6)
-    int: whole_both 0
-    int: whole_one 0
-    int: whole_required 0
-    int: whole_path 0
-    int: qz 0
-    int: qz_named 0
-    int: positional 0
-    int: number 0
-    int: plain_int 0
-    int: whole_unnamed 0
-    int: whole_mixed 0
+    @: k_case (
+        @: q Q
+        int: z 0
+        return: int
+        k(
+            return: q\z * 10 + z
+        )
+    )
+    @: first_case (
+        @: e Extra
+        int: q 2
+        return: int
+        first(
+            return: e\a * 10 + q
+        )
+    )
     main:
-        @: k_case (
-            Q: q
-            int: z 0
-            return: int
-            k:
-                return: q\z * 10 + z
-            end: k
-        )
-        @: first_case (
-            Extra: e
-            int: q 2
-            return: int
-            first:
-                return: e\a * 10 + q
-            end: first
-        )
-        whole_both := tst_case\tst(Pack)
-        whole_one := tst_case\tst(Only)
-        whole_required := mytest_case\mytest(Only)
-        whole_path := tst_case\tst(Holder\Inner)
-        qz := k_case\k(s)
-        qz_named := k_case\k(q := s)
-        positional := first_case\first(Extra)
-        number := tst_case\tst(5)
-        plain_int := tst_case\tst(whole_both)
-        whole_unnamed := tst_case\tst(Unnamed)
-        whole_mixed := tst_case\tst(Mixed)
+        Observed\whole_both := tst_case\tst(Pack)
+        Observed\whole_one := tst_case\tst(Only)
+        Observed\whole_required := mytest_case\mytest(Only)
+        Observed\whole_path := tst_case\tst(Holder\Inner)
+        Observed\qz := k_case\k(s)
+        Observed\qz_named := k_case\k(q := s)
+        Observed\positional := first_case\first(Extra)
+        Observed\number := tst_case\tst(5)
+        Observed\plain_int := tst_case\tst(Observed\whole_both)
+        Observed\whole_unnamed := tst_case\tst(Unnamed)
+        Observed\whole_mixed := tst_case\tst(Mixed)
+        Observed\only_fields := length(Only)
+        Observed\extra_fields := length(Extra)
     end: main
 )
 main_case\main()
-int: whole_both main\data\whole_both
-int: whole_one main\data\whole_one
-int: whole_required main\data\whole_required
-int: whole_path main\data\whole_path
-int: qz main\data\qz
-int: qz_named main\data\qz_named
-int: positional main\data\positional
-int: number main\data\number
-int: plain_int main\data\plain_int
-int: whole_unnamed main\data\whole_unnamed
-int: whole_mixed main\data\whole_mixed
-int: only_fields length(main\data\Only)
-int: extra_fields length(main\data\Extra)
-
+int: whole_both Observed\whole_both
+int: whole_one Observed\whole_one
+int: whole_required Observed\whole_required
+int: whole_path Observed\whole_path
+int: qz Observed\qz
+int: qz_named Observed\qz_named
+int: positional Observed\positional
+int: number Observed\number
+int: plain_int Observed\plain_int
+int: whole_unnamed Observed\whole_unnamed
+int: whole_mixed Observed\whole_mixed
+int: only_fields Observed\only_fields
+int: extra_fields Observed\extra_fields

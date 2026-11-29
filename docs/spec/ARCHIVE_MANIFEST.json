@@ -20,7 +20,7 @@
     "*.pyc",
     ".git"
   ],
-  "file_count_without_manifest": 2026,
+  "file_count_without_manifest": 2027,
   "files": [
     {
       "path": "ARRAY_EXPRESSIONS.en.md",
@@ -5514,8 +5514,8 @@
     },
     {
       "path": "patterns/MANIFEST.sha256",
-      "bytes": 209295,
-      "sha256": "5b1485e7d00cb85747466067bb43923c9bb0227975e9aca92bef96129d327dc3"
+      "bytes": 209413,
+      "sha256": "832098074951755341550a6cbb350b138d610814d8f1a9cc7d5ec3b671458a20"
     },
     {
       "path": "patterns/MESSAGE_HTTP_PROFILE.md",
@@ -5719,8 +5719,8 @@
     },
     {
       "path": "patterns/examples/SBCL_comparison/FABLE_INTEGRATION.md",
-      "bytes": 5546,
-      "sha256": "8a3b11a0cad8369c0dc50e3c377ce5ae3085b2b01595e68a108648bbb3026552"
+      "bytes": 5591,
+      "sha256": "4d1d4d5faa29c07ea79220b553602f94baf85da01554e22f676ff12c9a3bbe22"
     },
     {
       "path": "patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.md",
@@ -5744,8 +5744,8 @@
     },
     {
       "path": "patterns/examples/SBCL_comparison/MANIFEST.sha256",
-      "bytes": 16939,
-      "sha256": "2c9194a0b2969f0d0c3c508af28bc49d66d1b93bfaf0b5ae197582921de3867c"
+      "bytes": 17032,
+      "sha256": "df3f3b31649a0bda2a9535739231ef31f78573a90946e5c90925e83cd065fc56"
     },
     {
       "path": "patterns/examples/SBCL_comparison/MESSAGE_FIXTURE.md",
@@ -5754,8 +5754,8 @@
     },
     {
       "path": "patterns/examples/SBCL_comparison/README.md",
-      "bytes": 19503,
-      "sha256": "ed482cdf74984cc95087d1c9ff4a142e8ccb9e66b08b6f555f96d027629c78c6"
+      "bytes": 19834,
+      "sha256": "033bb07e1eefd04db50ca68e86ae4d24067f6893810763313d56591791cbac98"
     },
     {
       "path": "patterns/examples/SBCL_comparison/S01_comparision.md",
@@ -5899,8 +5899,8 @@
     },
     {
       "path": "patterns/examples/SBCL_comparison/VALIDATION.md",
-      "bytes": 10697,
-      "sha256": "3733bf27354749311bf0817c8471ea9c579b3393f5443e199ee2f195e14e86a9"
+      "bytes": 10944,
+      "sha256": "1244a91b8b0cc78fb78e5b914ee74016ba89cdb610d936475923f227bd1799cc"
     },
     {
       "path": "patterns/examples/SBCL_comparison/WORKFLOW_EXPANSION.md",
@@ -6493,9 +6493,14 @@
       "sha256": "62d8280a9d3679f85d785294b19d0a55e40da40f8d169daf477097d264a167eb"
     },
     {
-      "path": "patterns/examples/SBCL_comparison/tools/verify_manifest.py",
-      "bytes": 1221,
-      "sha256": "1d5d7ef2403c603f3649f7be060e6bd4671f8912317e72c4d1d2f0dfb9c3fe3f"
+      "path": "patterns/examples/SBCL_comparison/tools/verify_manifest.exe",
+      "bytes": 127808,
+      "sha256": "bfd2f66e5716ff96165db8ee0373001c160c4c30fa2c0e49a4f26d2aa1f1fac4"
+    },
+    {
+      "path": "patterns/examples/SBCL_comparison/tools/verify_manifest.lm2",
+      "bytes": 8442,
+      "sha256": "bd8e18e95fae3222a42f6b05e3bdf197ed00db59e8884ca3abab86fb13ba9953"
     },
     {
       "path": "patterns/examples/SBCL_comparison/validation/artifact_validation.json",

@@ -43,7 +43,9 @@ SHA-256 фиксирует конкретную основу сравнений.
 
 ```sh
 python3 tools/validate.py
-python3 tools/verify_manifest.py
-python3 tools/verify_manifest.py --spec-root /path/to/spec
 ```
-Последняя команда дополнительно сверяет внешние базовые ссылки и ничего там не изменяет. Она не запускает LMX и не выдаёт проверку SHA-256 за проверку семантики.
+
+Из корня пакета на Windows выполните `./tools/verify_manifest.exe`.
+С `--spec-root /path/to/spec` проверяльщик LMX L2 дополнительно сверяет внешние
+базовые ссылки по SHA-256. Он читает файлы пакета и спецификации без изменений.
+[Исходник проверяльщика](tools/verify_manifest.lm2)

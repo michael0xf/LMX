@@ -1,0 +1,13 @@
+# fn в теле main (правило 36 — предмет отказа); вызов с неизвестным формалом в if: 0.
+@: MainArea (
+    main(
+        fn: take (int: value) int
+            return: value
+        end: take
+        if: 0
+            take(unknown := 1)
+        end: if
+    )
+)
+
+int: done 1

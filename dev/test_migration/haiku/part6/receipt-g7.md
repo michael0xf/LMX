@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g7 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 5, B 11, C 2; B без попытки: 0.
+Итог: A 6, B 10, C 2; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -22,7 +22,7 @@
 | selector_collision.lm3 | PASS | run answered 3 | нет .expected | B | вердикт exit 0 ok (успех); попытка 3, не локализовано (-54) | не найден |
 | selector_colon.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | selector_component.lm3 | PASS | PASS | значения совпали | A | - | - |
-| selector_escaped.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 5: fn: `a``b\c[0]+d` (int: x) int (return: x + 3) |
+| selector_escaped.lm3 | PASS | PASS | result 7 совпало с .expected | A | правило 1–3: fn с именем в обратных кавычках стала методом S_case; имя сохранено | - |
 | selector_lookahead.lm3 | PASS | PASS | значения совпали | A | - | - |
 | selector_root.lm3 | run 3 | run 3 | нет .expected | B | rule 9/22: names in backquotes (R\Q) not converted; code 3 not localized | line 8: @: backquoted R\Q record |
 | self_record_dispatch.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
@@ -33,6 +33,7 @@
 - 681466f9da0e6a4e0a8217c5ea026c16b0fbea8560cd0ceddf724cd2af69f2f8  batches/g7/selfbuild/tests/graph/select_required_default.lm3
 - 219157a09e3188b2b0a9855ec62c44a72687f464d52c4c1ba289bff3873d7b66  batches/g7/selfbuild/tests/graph/selector_call_heads.lm3
 - e5d4a78de97eaeefa889c8394294d17b3e8e60c03c551ceaa6eeff1b47aff0fe  batches/g7/selfbuild/tests/graph/selector_component.lm3
+- 777a668ffa5811bd49e7dbae8b815653927a843853dfff2bf02645d73d53a295  batches/g7/selfbuild/tests/graph/selector_escaped.lm3
 - 80ca2af4dee75a226d03ab7cd878090176dca4b94d0a68911fd6e4f99ba38e45  batches/g7/selfbuild/tests/graph/selector_lookahead.lm3
 - 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  batches/g7/selfbuild/tests/graph/send_exit.lm3
 
@@ -56,9 +57,9 @@
 - 3358da39c15f888370ff2d8d869a2bbfbe11a45f851487b2ca364c626bf776d2  part6/attempts/g7/selector_collision.lm3  (класс B)
 - 6d40b20edc9d5381f19dcbf37b41cd64dc47fac4b67b75f2f957dceb03db9ee0  part6/attempts/g7/selector_colon.lm3  (класс B)
 - e5d4a78de97eaeefa889c8394294d17b3e8e60c03c551ceaa6eeff1b47aff0fe  part6/attempts/g7/selector_component.lm3  (класс A)
-- 0179a95d779edf43d5b714be65255b7cfaf73a31c6521e399e10979fed1db467  part6/attempts/g7/selector_escaped.lm3  (класс B)
+- 777a668ffa5811bd49e7dbae8b815653927a843853dfff2bf02645d73d53a295  part6/attempts/g7/selector_escaped.lm3  (класс A)
 - 80ca2af4dee75a226d03ab7cd878090176dca4b94d0a68911fd6e4f99ba38e45  part6/attempts/g7/selector_lookahead.lm3  (класс A)
 - c97cd1d36cf6762ebce37fe939a2858793db8e3ccfb5ab5a99826b6a554f6642  part6/attempts/g7/selector_root.lm3  (класс B)
 - 09bb19ee47e0a0e1a5d67bba9d226a457f0b2b05609fcfcd6d62844968db6558  part6/attempts/g7/self_record_dispatch.lm3  (класс B)
 - 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  part6/attempts/g7/send_exit.lm3  (класс A)
-- f4f0d6cbf2061447e90114323319238519c5ace55692fcfc584e8fff94af7ba7  part6/attempts/g7/decision.tsv
+- 8d5e904a31c0ae6a8e33c6a3f11b1a9e439b88a4cf34bd24dd82e208a90c2be8  part6/attempts/g7/decision.tsv

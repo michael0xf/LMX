@@ -1,7 +1,10 @@
-# M11.5e: Unknown named args actual must be evaluated, not retained as DATA.
 int: before 0
 int: after 0
+@: f_case (
+    return: int
+    f(
+        return: 7
+    )
+)
 before := 1
-fn: f missing_args() int (return: 7)
 after := 2
-

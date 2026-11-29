@@ -1,0 +1,21 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/node_bare_local.v71.lm3 
+Observed:
+    int: x 30
+    int: r 1130
+end: Observed
+probe_case:
+    return: int
+    probe:
+        int: x 10
+        :=: x (x + 1)
+        :=: (Observed \ x) 30
+        return: ((x * 100) + (Observed \ x))
+    end: probe
+end: probe_case
+int: r probe_case\probe()
+main_case:
+    main: (:= (Observed \ r) r)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2967

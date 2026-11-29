@@ -1,0 +1,14 @@
+@: First (
+    int: x 1
+)
+@: Second (
+    int: x 2
+)
+@: main_case (
+    @: w First
+    main(
+        w := Second
+        w\x := 9
+    )
+)
+main_case\main()

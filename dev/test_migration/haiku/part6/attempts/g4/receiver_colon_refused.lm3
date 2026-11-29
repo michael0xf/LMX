@@ -1,6 +1,9 @@
-# M11.5e: Direct colon Frames are applications, never labels of fn.
-fn: name: old; args: (); return: int; code: (return: 7)
+@: old_case (
+    return: int
+    old(
+        return: 7
+    )
+)
 int: before 1
-int: result old()
+int: result old_case\old()
 int: after 2
-

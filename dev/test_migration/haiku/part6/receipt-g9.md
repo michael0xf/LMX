@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g9 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 2, B 9, C 5; B без попытки: 0.
+Итог: A 2, B 8, C 5; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -17,7 +17,7 @@
 | trailer_return_fn_data.lm3 | PASS | PASS | seen 8 совпало, но это не сохранённое назначение | D | история (правило 41): завершающий return старой формы fn с частью данных уходит в конец тела; при переносе назначение не сохраняется (-69) | return: data\value в конце fn counter |
 | trailer_return_fn_empty.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
 | trailer_return_fn_structure_type.lm3 | PASS | run answered 5 | нет .expected | B | вердикт exit 0 ok (успех); попытка 5, не локализовано (-54) | не найден |
-| trailer_return_named.lm3 | PASS | PASS | значения совпали | B | вызов call: или :=: (правило 18, форма не переписана) | строка 11: call: Point |
+| trailer_return_named.lm3 | PASS | PASS | y 7 совпало с .expected (Point_case\y := x + 4 и вызов Point_case\Point()) | D | история (правило 41): голый return на уровне записи Point (раздел 17) — граница кадра; в переводе его нет, значение 7 сохранено | - |
 | trailer_return_sub.lm3 | PASS | PASS | значения совпали | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
 | typeof.lm3 | PASS | run 3 | не сравнивались | B | перевод по правилу 48 (Box, h в DATA main_case; fn inside в область inside_case; main\data\Box -> main_case\Box): отказ 3 (-67) | - |
 | uninit_reference_merge.lm3 | run 5 | run 5 | расходятся с ожидаемым успехом: отказ 5 (база 5); без строки call(Mixed; fill_case\Fill) отказ 2 (-69) | B | call(Mixed; fill_case\Fill) запускает код Fill над данными Mixed (правило 30) и отказ 5; без этой строки отказ 2: не локализовано | call(Mixed; Fill) |
@@ -52,7 +52,7 @@
 - 63803ad1ffcf723e8b9cf323fb2f6084f38b1e27482d2d20c4f2a6ee259a84e7  part6/attempts/g9/trailer_return_fn_body.lm3  (класс D)
 - 4e21e4a313dc43805f1e1ebc950698127c72359f2ce7723c3e2d1049998fc8fd  part6/attempts/g9/trailer_return_fn_empty.lm3  (класс D)
 - c59b61425ddbc109fb66b52e5f6aacdbd4c83c2747ff3b7db5ce648de0afda8f  part6/attempts/g9/trailer_return_fn_structure_type.lm3  (класс B)
-- ec1366bfb04bef2e812a24528672e40fe2a5aa77593c55ae739986bc628dbb73  part6/attempts/g9/trailer_return_named.lm3  (класс B)
+- a97921f7196e16b51e58db02461302321b9355b89e041ed45e71b8e2b132e914  part6/attempts/g9/trailer_return_named.lm3  (класс D)
 - bf6709c137218ac52953c5ed9446066d0a4beefaf059dc6ba13cf143775b0f5d  part6/attempts/g9/trailer_return_sub.lm3  (класс D)
 - a6e14e493858f9f835efa9557ae54cd9c52d24978320a89e021c911d0bcceeb1  part6/attempts/g9/typeof.lm3  (класс B)
 - eb9c18c0c7536ce4ca45760064241864466e6e6b7d8186dc7d3460cf89b64912  part6/attempts/g9/uninit_reference_merge.lm3  (класс B)
@@ -62,4 +62,4 @@
 - b3514c06b616f10362f3b2f76580bb8abd34f62a1272d755dc2ab578df41f1e1  part6/attempts/g9/uninit_reference_wrong.lm3  (класс C)
 - fb5c9d5483a344f32386ffa6f59612dc40ef6101a79c6f5e49b81200013c54a5  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
 - 27119048d65525d9e036f35c161faec52e4eeef6c62a70e40aee0cbd64ba9c8f  part6/attempts/g9/whole_arguments.lm3  (класс B)
-- e0dae8ae81062f73b4debefa5f901027c6eb9c4670c93d14ca2b418e2f17a52d  part6/attempts/g9/decision.tsv
+- 14320acc7b61a023eedcdaf4a2517bb4395796c029afb101ada9aef2933b8334  part6/attempts/g9/decision.tsv

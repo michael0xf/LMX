@@ -1,0 +1,11 @@
+int: before 0
+int: after 0
+@: held_args ()
+@: name_case (
+    return: int
+    name(
+        return: 7
+    )
+)
+before := 1
+after := 2

@@ -1,10 +1,11 @@
-# The field marker must survive the ordinary GraphTool image. Its value is readable lexically and explicitly;
-# no dynamic source takes it, and where a method sees it lexically no dynamic source replaces it (book #binding-decisions).
-@: Library (
-    private: (int: x 10)
-    fn: read () int
-    return: x
-    end: read
+    # The field marker must survive the ordinary GraphTool image. Its value is readable lexically and explicitly;
+    # no dynamic source takes it, and where a method sees it lexically no dynamic source replaces it (book #binding-decisions).
+@: Library_case (
+    int: x 10
+    return: int
+    read(
+        return: x
+    )
 )
 @: Observed (
     int: private_result 0
@@ -12,36 +13,39 @@
     int: library_source 0
     int: header_result 0
 )
-@: CodePrivate_case (
+@: code_private_case (
     return: int
-    CodePrivate:
-        private: (int: x 20)
-        x := 21
-        return: x * 100 + Library\read()
-    end: CodePrivate
-)
-@: CodePublic_case (
-    return: int
-    CodePublic:
+    CodePrivate(
         int: x 20
         x := 21
-        return: x * 100 + Library\read()
-    end: CodePublic
+        return: x * 100 + Library_case\read()
+    )
 )
-@: DataPrivate_case (
-    private: (int: x 20)
+@: code_public_case (
     return: int
-    DataPrivate:
-        return: x * 100 + Library\read()
-    end: DataPrivate
+    CodePublic(
+        int: x 20
+        x := 21
+        return: x * 100 + Library_case\read()
+    )
+)
+@: data_private_case (
+    int: x 20
+    return: int
+    DataPrivate(
+        return: x * 100 + Library_case\read()
+    )
 )
 @: main_case (
-    main:
-        Observed\private_result := CodePrivate_case\CodePrivate()
-        Observed\public_result := CodePublic_case\CodePublic()
-        Observed\library_source := Library\x
-        Observed\header_result := DataPrivate_case\DataPrivate()
-    end: main
+    main(
+        Observed\private_result := code_private_case\CodePrivate()
+        Observed\public_result := code_public_case\CodePublic()
+        Observed\library_source := Library_case\x
+        Observed\header_result := data_private_case\DataPrivate()
+    )
 )
 main_case\main()
-
+int: private_result Observed\private_result
+int: public_result Observed\public_result
+int: library_source Observed\library_source
+int: header_result Observed\header_result

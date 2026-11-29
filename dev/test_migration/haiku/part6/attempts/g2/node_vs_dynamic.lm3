@@ -1,0 +1,27 @@
+@: Observed (
+    int: r 0
+)
+@: Store (
+    int: x 10
+)
+@: probe_case (
+    dynamic: int: x
+    return: int
+    probe(
+        return: x * 100 + Store\x
+    )
+)
+@: caller_case (
+    int: x 25
+    return: int
+    caller(
+        return: probe_case\probe()
+    )
+)
+int: r caller_case\caller()
+@: main_case (
+    main(
+        Observed\r := r
+    )
+)
+main_case\main()

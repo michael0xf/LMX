@@ -1,0 +1,17 @@
+@: Observed (
+    int: seen 0
+    int: seen_in_code 0
+)
+@: main_case (
+    @: Holder (
+        Model(a b)
+        Model(c d e)
+    )
+    int: in_code 0
+    main(
+        in_code := length(Holder\[1]Model)
+        Observed\seen := length(Holder\[1]Model)
+        Observed\seen_in_code := in_code
+    )
+)
+main_case\main()

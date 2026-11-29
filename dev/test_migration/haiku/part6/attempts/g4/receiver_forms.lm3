@@ -4,15 +4,28 @@
     int: direct_result 0
     int: wrapped_result 0
 )
-fn: name := direct; args := (int: x); return := int; data := (int: bias 7); code := (return: x + bias)
-fn: (name: wrapped; args: (int: x); return: int; data: (int: bias 7); code: (return: x + bias))
-int: direct_result direct(5)
-int: wrapped_result wrapped(5)
+@: direct_case (
+    int: x
+    int: bias 7
+    return: int
+    direct(
+        return: x + bias
+    )
+)
+@: wrapped_case (
+    int: x
+    int: bias 7
+    return: int
+    wrapped(
+        return: x + bias
+    )
+)
+int: direct_result direct_case\direct(5)
+int: wrapped_result wrapped_case\wrapped(5)
 @: main_case (
-    main:
+    main(
         Observed\direct_result := direct_result
         Observed\wrapped_result := wrapped_result
-    end: main
+    )
 )
 main_case\main()
-

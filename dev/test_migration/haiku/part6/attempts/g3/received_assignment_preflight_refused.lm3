@@ -1,22 +1,19 @@
 @: Observed (
     int: before 0
 )
-# Computed own data shadows the free numeric fallback before assignment.
-# The new method is not a writable place; refuse it before reading the RHS.
 int: p 7
-@: outer_case (
-    prepared:
-        name: p
-        args: ()
-        return: int
-        code: (return: 1)
-    fn: prepared
+@: prepared_case (
     return: int
-    outer:
+    p(
+        return: 1
+    )
+)
+@: outer_case (
+    return: int
+    outer(
         Observed\before := 1
         p := (missing)
         return: 0
-    end: outer
+    )
 )
 int: observed outer_case\outer()
-

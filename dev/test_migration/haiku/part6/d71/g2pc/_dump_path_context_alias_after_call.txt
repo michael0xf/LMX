@@ -1,0 +1,14 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2pc/path_context_alias_after_call.v71.lm3 
+Observed:
+    int: seen 1
+    int: done 9
+end: Observed
+touch_case:
+    touch: (:= (Observed \ seen) ((Observed \ seen) + 1))
+end: touch_case
+main_case:
+    main: touch_case\touch() (:= (Observed \ done) 9)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3019

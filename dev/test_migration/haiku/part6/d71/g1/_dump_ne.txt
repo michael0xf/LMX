@@ -1,0 +1,76 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/nested_expressions.v71.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: arithmetic 33
+    int: negative 28
+    int: boundary 0
+    int: unary 0
+    int: nested 0
+    int: through_path 0
+    int: call_parentheses 0
+    int: call_colon 0
+    int: candidate_inner_len 0
+end: Observed
+numeric_case:
+    int: x
+    int: y
+    return: int
+    numeric:
+        return: ((x * 10) + y)
+    end: numeric
+end: numeric_case
+a_case:
+    int: x
+    return: int
+    a:
+        return: (x + 1)
+    end: a
+end: a_case
+mytest_case:
+    int: a
+    return: int
+    mytest:
+        return: (a + 30)
+    end: mytest
+end: mytest_case
+main_case:
+    Point:
+        Inner:
+            int: y 0
+            int: x 0
+        end: Inner
+    end: Point
+    Candidate:
+        Inner:
+            int: y 3
+        end: Inner
+    end: Candidate
+    Flat:
+        int: y 0
+    end: Flat
+    take_case:
+        @: p Point
+        int: q
+        return: int
+        take:
+            return: ((((p \ Inner) \ y) * 10) + q)
+        end: take
+    end: take_case
+    choose_case:
+        @: p Point
+        return: int
+        choose:
+            return: take_case\take(p; ((1 + 2)))
+        end: choose
+    end: choose_case
+    access_case:
+        @: value Flat
+        return: int
+        access:
+            return: (value \ y)
+        end: access
+    end: access_case
+    main: (:= (Observed \ arithmetic) take_case\take(Candidate; (1 + 2))) (:= (Observed \ negative) take_case\take(Candidate; -2)) (:= (Observed \ nested) choose_case\choose(Candidate)) (:= (Observed \ through_path) access_case\access((Candidate \ Inner))) (:= (Observed \ boundary) numeric_case\numeric((8 - 2); (3 * 4))) (:= (Observed \ unary) ((- (2 + 3)) * 4)) (:= (Observed \ call_parentheses) mytest_case\mytest(a_case\a(5))) (:= (Observed \ call_colon) mytest_case\mytest(a_case\a(5))) (:= (Observed \ candidate_inner_len) (length (Candidate \ Inner)))
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2990

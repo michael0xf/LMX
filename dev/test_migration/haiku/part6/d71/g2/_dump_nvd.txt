@@ -1,0 +1,30 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2/node_vs_dynamic.v71.lm3 
+Observed:
+    int: r 2510
+end: Observed
+Store:
+    int: x 10
+end: Store
+probe_case:
+    dynamic:
+        int: x
+    end: dynamic
+    return: int
+    probe:
+        return: ((x * 100) + (Store \ x))
+    end: probe
+end: probe_case
+caller_case:
+    int: x 25
+    return: int
+    caller:
+        return: probe_case\probe()
+    end: caller
+end: caller_case
+int: r caller_case\caller()
+main_case:
+    main: (:= (Observed \ r) r)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2976

@@ -2,13 +2,17 @@
 @: Observed (
     int: result 0
 )
-fn: `a``b\c[0]+d` (int: x) int (return: x + 3)
-@: S (`a``b\c[0]+d`)
-int: result S\`a``b\c[0]+d`(4)
+@: S_case (
+    int: x
+    return: int
+    `a``b\c[0]+d`(
+        return: x + 3
+    )
+)
+int: result S_case\`a``b\c[0]+d`(4)
 @: main_case (
-    main:
+    main(
         Observed\result := result
-    end: main
+    )
 )
 main_case\main()
-

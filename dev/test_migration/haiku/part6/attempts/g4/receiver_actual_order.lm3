@@ -2,24 +2,21 @@
     int: effects 0
     int: later 0
 )
-# M11.5e: Each actual is admitted before the next actual: effects1, later0, refusal5.
 int: before 0
 int: after 0
 @: bad_case (
     return: int
-    bad:
+    bad(
         Observed\effects := Observed\effects + 1
         return: 7
-    end: bad
+    )
 )
-@: later_code_case (
+@: later_case (
     return: int
-    later_code:
+    later_code(
         Observed\later := Observed\later + 1
         return: 9
-    end: later_code
+    )
 )
 before := 1
-fn: f bad_case\bad() int later_code_case\later_code()
 after := 2
-

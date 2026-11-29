@@ -1,0 +1,16 @@
+@: Observed (
+    int: seen 0
+    int: done 0
+)
+@: touch_case (
+    touch(
+        Observed\seen := Observed\seen + 1
+    )
+)
+@: main_case (
+    main(
+        touch_case\touch()
+        Observed\done := 9
+    )
+)
+main_case\main()

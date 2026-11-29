@@ -1,0 +1,27 @@
+@: Observed (
+    int: first 0
+    int: second 0
+    int: cell 0
+)
+@: outer_case (
+    int: total 4
+    return: int
+    inner(
+        outer_case\total := outer_case\total + 5
+    )
+    outer(
+        inner()
+        return: total
+    )
+)
+int: first outer_case\outer()
+int: second outer_case\outer()
+int: cell outer_case\total
+@: main_case (
+    main(
+        Observed\first := first
+        Observed\second := second
+        Observed\cell := cell
+    )
+)
+main_case\main()

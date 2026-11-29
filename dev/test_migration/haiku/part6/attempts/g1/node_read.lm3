@@ -1,0 +1,19 @@
+@: Observed (
+    int: seen 0
+)
+@: Store (
+    int: hits 4
+)
+@: read_case (
+    return: int
+    read(
+        return: Store\hits
+    )
+)
+int: seen read_case\read()
+@: main_case (
+    main(
+        Observed\seen := seen
+    )
+)
+main_case\main()

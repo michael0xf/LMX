@@ -1,0 +1,22 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/node_inner_read.v71.lm3 
+Observed:
+    int: seen 7
+end: Observed
+outer_case:
+    int: total 7
+    return: int
+    inner:
+        return: (outer_case \ total)
+    end: inner
+    outer:
+        int: r (inner)
+        return: r
+    end: outer
+end: outer_case
+int: seen outer_case\outer()
+main_case:
+    main: (:= (Observed \ seen) seen)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2969

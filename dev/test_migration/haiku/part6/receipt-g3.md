@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g3 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 4, B 13, C 3; B без попытки: 0.
+Итог: A 5, B 12, C 3; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -22,10 +22,10 @@
 | post_error.lm3 | run 6 | run 6 | контроль PASS (выход 1) | C | отказ 6 в базе и в попытке; контроль post_error.control.lm3 (1 / 1) даёт выход 1 | - |
 | post_loop.lm3 | run 5 | build answered 2 | нет .expected | B | правило 18: condition\data\calls и RepeatOwn\data\x читают DATA вызова (-58) | own_before := RepeatOwn\data\x |
 | precedence.lm3 | PASS | PASS | значения совпали | A | - | - |
-| private_binding.lm3 | PASS | build 2 | нет .expected | B | правило 13/20 (private: не переписан) | строка 4: private: (int: x 10) |
+| private_binding.lm3 | PASS | run/exit 0 PASS | 2110, 2110, 10, 2010 совпали с .expected | A | правило 13/20: обёртка private снята, действующая часть перенесена в области (значения совпали) | - |
 | private_data_write.lm3 | PASS | PASS | значения расходятся: private_result 2121 ≠ 2110 | B | правило 20: назначение — private; без private поле вызывающего затеняет Library: 2121 вместо 2110 (история) | read: return: x при x=21 у вызывающего |
 | private_path_write.lm3 | PASS | PASS | значения расходятся: private_result 2121 ≠ 2133 | B | правило 20: назначение — private; без private значения 2121 вместо 2133 (история) | read: return: x при x=21 у вызывающего |
-| received_assignment_preflight_refused.lm3 | run 3 | run answered 5 | after rule 16: run answered 5 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 13: fn: prepared |
+| received_assignment_preflight_refused.lm3 | run 3 | run 3 | не сравнивались (отказ 3) | B | код 3: присваивание p := (missing) при предварительной проверке; контроль с p := 1 PASS (причина локализована); вердикт exit 1 — тест ждёт успех (-71) | p := (missing) |
 | received_assignment_snapshots.lm3 | PASS | run answered 5 | нет .expected | B | правило 18: State\data\k — DATA вызываемой State подставляется (-58) | State\data\k := 5 |
 
 ## Классы A в batches
@@ -34,6 +34,7 @@
 - 75146cbbce71ada06f99aa52f9b276f0f827470f69900b6bd522652d15fff485  batches/g3/selfbuild/tests/graph/point_fields.lm3
 - 82952a43bbc65fdf9c49585f9fabcf3352cd1310cf3be789a4b511863c68d2ed  batches/g3/selfbuild/tests/graph/point_take.lm3
 - 0c3bb56b4f2eedebee613f5b14a636acc9034af98ec09334ca76d4813e1cae87  batches/g3/selfbuild/tests/graph/precedence.lm3
+- 39f7ff515d4bbb12bf37bdd5689638240fd1ac3b614f74d969196bcbf7038d2c  batches/g3/selfbuild/tests/graph/private_binding.lm3
 
 ## Контроли класса C
 
@@ -58,9 +59,9 @@
 - 9a719e0f86ba5c648c862015ac5132aec47d73779c454e0507ccd045be0d81a9  part6/attempts/g3/post_error.lm3  (класс C)
 - c40a77cd18940d96f6ce96886408135e9bef363811cfb2d24038c2e7092c4777  part6/attempts/g3/post_loop.lm3  (класс B)
 - 0c3bb56b4f2eedebee613f5b14a636acc9034af98ec09334ca76d4813e1cae87  part6/attempts/g3/precedence.lm3  (класс A)
-- edd1517450ad0adda3e51a56325aa8bd7748af8a7936898b3d40fb69a1269f15  part6/attempts/g3/private_binding.lm3  (класс B)
+- 39f7ff515d4bbb12bf37bdd5689638240fd1ac3b614f74d969196bcbf7038d2c  part6/attempts/g3/private_binding.lm3  (класс A)
 - d06fdd4b4ee9679a4faa15f80b20331b88de248dd89646b2f2cc70ddb91a70d7  part6/attempts/g3/private_data_write.lm3  (класс B)
 - d06fdd4b4ee9679a4faa15f80b20331b88de248dd89646b2f2cc70ddb91a70d7  part6/attempts/g3/private_path_write.lm3  (класс B)
-- 1f4939875ef48d1d6ba73c2e8cf073e3bed1d36e6614c79c31b3c6f0be310511  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
+- df1aee3cbf3c2a0ab7a0718743d08e4e02eb7a8d023b17a8dcd0b30fc77ecb52  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
 - fb1b47ccc3a7c405b4436db38fffa841d81544a5e8cc038f73ff0503ed2fafa5  part6/attempts/g3/received_assignment_snapshots.lm3  (класс B)
-- 2d4e31b0281d8ed04176df7256dc85abb7dd125eff17e246648c11a8e375f7ed  part6/attempts/g3/decision.tsv
+- e7152cf575ba4be1635dd6c58260a888c51d91d6ac16df8625ac5b5c1cdb32fa  part6/attempts/g3/decision.tsv

@@ -1,0 +1,50 @@
+@: Observed (
+    int: first 0
+    int: after_first 0
+    int: second 0
+    int: after_second 0
+    int: altered 0
+    int: preserved 0
+)
+@: a_case (
+    int: x
+    int: calls 0
+    return: int
+    a(
+        a_case\calls := a_case\calls + 1
+        return: x + 1
+    )
+)
+@: mytest_case (
+    int: a
+    return: int
+    mytest(
+        return: a + 30
+    )
+)
+@: alter_case (
+    int: x
+    return: int
+    alter(
+        x := x + 2
+        return: x
+    )
+)
+int: first mytest_case\mytest(a_case\a(5))
+int: after_first a_case\calls
+int: second mytest_case\mytest(a_case\a(5))
+int: after_second a_case\calls
+int: original 5
+int: altered alter_case\alter(original)
+int: preserved original
+@: main_case (
+    main(
+        Observed\first := first
+        Observed\after_first := after_first
+        Observed\second := second
+        Observed\after_second := after_second
+        Observed\altered := altered
+        Observed\preserved := preserved
+    )
+)
+main_case\main()

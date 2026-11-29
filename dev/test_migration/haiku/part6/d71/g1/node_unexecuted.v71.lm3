@@ -1,0 +1,22 @@
+@: Observed (
+    int: r 0
+)
+@: Store (
+    int: hits 4
+)
+@: f_case (
+    return: int
+    f(
+        if: 0
+            return: Store\hits
+        end: if
+        return: 7
+    )
+)
+int: r f_case\f()
+@: main_case (
+    main(
+        Observed\r := r
+    )
+)
+main_case\main()

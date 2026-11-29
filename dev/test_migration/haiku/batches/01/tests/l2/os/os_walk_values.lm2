@@ -1,0 +1,71 @@
+# Explicit-state revision 2026-11-29; production parser/compiler/runtime NOT_RUN.
+# The own local last stays in the callee frame. os_mix receives State explicitly and
+# writes state\last by an ordinary qualified path; the caller reads State\last.
+# No dynamic lookup, source modifier, publication or copy-back is required.
+# The win branch gives r1=47 and r2=21, then returns 7; the default branch gives 48 and 22, then 8.
+# Previous source and TSV expectations: tests/l2/history/binding_revision_2026-11-29/.
+const:
+    State:
+        int: last 0
+
+os:
+    win:
+        const:
+            twice_case:
+                int: x
+                return: int
+                os_twice:
+                    int: d x + x
+                    return: d
+        const:
+            mix_case:
+                int: a
+                int: b
+                State: state
+                return: int
+                os_mix:
+                    int: last 0
+                    int: t twice_case\os_twice(a)
+                    last := t + b * 10
+                    last := last + 1
+                    state\last := last
+                    return: last
+    default:
+        const:
+            twice_case:
+                int: x
+                return: int
+                os_twice:
+                    int: d 2 * x
+                    return: d
+        const:
+            mix_case:
+                int: a
+                int: b
+                State: state
+                return: int
+                os_mix:
+                    int: last 0
+                    int: t twice_case\os_twice(a)
+                    last := t + 10 * b
+                    last := last + 2
+                    state\last := last
+                    return: last
+end: os
+
+const:
+    run_case:
+        return: int
+        run:
+            int: r1 mix_case\os_mix(3, 4, State)
+            int: seen 0
+            int: r2 0
+            seen := State\last
+            r2 := mix_case\os_mix(5, 1, State)
+            if: seen != r1
+                return: 81
+            if: r2 != r1 - 26
+                return: 82
+            return: r1 - 40
+send: exit(exit_code: run_case\run(); stdout: ""; stderr: "")
+return

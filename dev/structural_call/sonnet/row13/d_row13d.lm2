@@ -1,0 +1,9 @@
+# row 13: Pair has two written groups: call(Pair) is ambiguous before effects, Counter a 0.
+Counter:
+    int: a 0
+    int: b 0
+end: Counter
+@: Pair ((int: x 2); (Counter\a := 1))
+Main:
+    call(Pair)
+    Counter\b := 1

@@ -1,0 +1,7 @@
+# f1: two written records of the name K under const: in one DATA. The short name answers nothing (an explicit
+# choice goes by index, Astra): an ordinary refusal.
+@: D (return: int; const: K(int: v 1); const: K(int: v 2); R(return: K\v))
+int: a 0
+a := D\R()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

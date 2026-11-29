@@ -4,11 +4,11 @@
     int: seen 0
 )
 @: main_case (
-    const:
-        int: b 1
-    end: const
     main:
         int: k 0
+        const:
+            int: b 1
+        end: const
         b := 2
         Observed\seen := 1
     end: main

@@ -1,87 +1,94 @@
 # Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
-@: add_case (
-    int: delta 2
-    int: sum 0
-    add:
-        finally:
-            sum := sum + 10
-        end: finally
-        sum := sum + delta
-    end: add
+@: tst_case (
+    int: c 3
+    int: a 2
+    return: int
+    tst:
+        return: c * 10 + a
+    end: tst
 )
-add_case\add()
-add
-int: first add\data\sum
-add: 3
-int: second add\data\sum
-call: add
-int: third add\data\sum
+@: mytest_case (
+    int: c 3
+    int: a
+    return: int
+    mytest:
+        return: c * 10 + a
+    end: mytest
+)
 @: main_case (
-    @: Other (
-        int: sum 100
+    @: Pack (
+        int: c 4
+        int: a 7
     )
+    @: Only (
+        int: a 5
+    )
+    @: Holder (
+        Inner(int: c 6; int: a 1)
+    )
+    Q:
+        int: z 0
+    s:
+        int: z 5
+        q(int: z 1)
+    @: Extra (
+        int: a 1
+        int: z 9
+    )
+    Unnamed(2 3)
+    Mixed(4; int: a 6)
+    int: whole_both 0
+    int: whole_one 0
+    int: whole_required 0
+    int: whole_path 0
+    int: qz 0
+    int: qz_named 0
+    int: positional 0
+    int: number 0
+    int: plain_int 0
+    int: whole_unnamed 0
+    int: whole_mixed 0
     main:
-        call: Other add
+        @: k_case (
+            Q: q
+            int: z 0
+            return: int
+            k:
+                return: q\z * 10 + z
+            end: k
+        )
+        @: first_case (
+            Extra: e
+            int: q 2
+            return: int
+            first:
+                return: e\a * 10 + q
+            end: first
+        )
+        whole_both := tst_case\tst(Pack)
+        whole_one := tst_case\tst(Only)
+        whole_required := mytest_case\mytest(Only)
+        whole_path := tst_case\tst(Holder\Inner)
+        qz := k_case\k(s)
+        qz_named := k_case\k(q := s)
+        positional := first_case\first(Extra)
+        number := tst_case\tst(5)
+        plain_int := tst_case\tst(whole_both)
+        whole_unnamed := tst_case\tst(Unnamed)
+        whole_mixed := tst_case\tst(Mixed)
     end: main
 )
 main_case\main()
-int: other_sum main\data\Other\sum
-int: own_sum add\data\sum
-@: early_case (
-    int: x
-    int: value 0
-    early:
-        finally:
-            value := value + 10
-        end: finally
-        value := x
-        if: x > 0
-            return:
-        end: if
-        value := 99
-    end: early
-)
-early_case\early(5)
-int: early_value early\data\value
-@: normal_case (
-    normal:
-        late := 7
-        int: late
-        finally:
-            late := late + 1
-        end: finally
-    end: normal
-)
-normal_case\normal()
-int: normal_value normal\data\late
-@: wrapper_case (
-    int: total 4
-    return: int
-    wrapper:
-        capture_case\capture()
-        @: capture_case (
-            int: seen 0
-            capture:
-                seen := total
-                total := total + 1
-            end: capture
-        )
-        return: capture\data\seen * 10 + total
-    end: wrapper
-)
-int: nested_value wrapper_case\wrapper()
-@: outer_case (
-    int: trace 0
-    outer:
-        finally:
-            trace := trace + 1
-        end: finally
-        finally:
-            return()
-        end: finally
-        trace := 2
-    end: outer
-)
-outer_case\outer()
-int: outer_trace outer\data\trace
+int: whole_both main\data\whole_both
+int: whole_one main\data\whole_one
+int: whole_required main\data\whole_required
+int: whole_path main\data\whole_path
+int: qz main\data\qz
+int: qz_named main\data\qz_named
+int: positional main\data\positional
+int: number main\data\number
+int: plain_int main\data\plain_int
+int: whole_unnamed main\data\whole_unnamed
+int: whole_mixed main\data\whole_mixed
+int: only_fields length(main\data\Only)
 

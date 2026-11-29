@@ -8,25 +8,25 @@
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
 | struct_launch_operand.lm3 | run 5 | run 5 | нет .expected | C | контроль struct_launch_operand.control.lm3 (int: r 3 вместо launch в операнде) PASS; отказ 5 из-за launch без результата | int: r S() в теле main |
-| struct_launch_operand_root.lm3 | run 5 | run 3 | совпали (без записей) | B | правило 18: main\data\S\k в корне (DATA launch); база 5, попытка 3 (-59) | int: after main\data\S\k |
+| struct_launch_operand_root.lm3 | run 5 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | struct_launch_two.lm3 | run 5 | run 5 | нет .expected | B | правило 23 применено (Observed\seen); отказ 5 остаётся; контроль с Bump(A) тоже 5: не локализован (открыто) | не найден |
-| sub_calls.lm3 | run 5 | run 3 | совпали (SAME 1) | B | правило 18: add\data\sum — DATA sub; база 5, попытка 3 (-59) | int: first add\data\sum |
-| sub_error.lm3 | run 6 | run 3 | совпали (без записей) | B | правило 18: fails\data\count — DATA sub как значение; база 6, попытка 3 (-59) | seen := fails\data\count |
+| sub_calls.lm3 | run 5 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| sub_error.lm3 | run 6 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | sub_void_value.lm3 | run 5 | run 5 | нет .expected | C | контроль sub_void_value.control.lm3 (effect() вместо sink()) PASS; отказ 5 из-за sub без значения как фактического аргумента | int: wrong sink_case\sink(effect_case\effect()) |
 | trailer_return_fn_body.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
-| trailer_return_fn_data.lm3 | PASS | run 5 | расходятся (DIFF 2) | B | правило 18: data\value := data\value + 1 в fn (DATA вызова); база PASS, попытка 5 (-59) | data\value := data\value + 1 |
+| trailer_return_fn_data.lm3 | PASS | run 5 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | trailer_return_fn_empty.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
 | trailer_return_fn_structure_type.lm3 | PASS | run answered 5 | нет .expected | B | вердикт exit 0 ok (успех); попытка 5, не локализовано (-54) | не найден |
 | trailer_return_named.lm3 | PASS | PASS | значения совпали | B | вызов call: или :=: (правило 18, форма не переписана) | строка 11: call: Point |
 | trailer_return_sub.lm3 | PASS | PASS | значения совпали | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
-| typeof.lm3 | PASS | build 2 | расходятся (DIFF 1) | B | правило 18/16: typeof(main\data\Box) — DATA main как тип; ошибка сборки 2; база PASS (-59) | int: t_box typeof(main\data\Box) |
-| uninit_reference_merge.lm3 | run 5 | run 3 | расходятся (SAME 1, DIFF 1) | B | правило 18: ran data\calls — DATA sub; база 5, попытка 3 (-59) | int: ran data\calls |
+| typeof.lm3 | PASS | build 2 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| uninit_reference_merge.lm3 | run 5 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | uninit_reference_missing.lm3 | PASS | PASS | значения совпали | A | - | - |
-| uninit_reference_places.lm3 | run 5 | build 2 | совпали (без записей) | B | правило 18: @int: p @(data\x) — ссылка на DATA sub; база 5, попытка сборка 2 (-59) | @int: p @(data\x) |
-| uninit_reference_visibility.lm3 | PASS | run 4 | расходятся (DIFF 2) | B | правило 18: data\before_write := ... в теле sub (DATA sub); база PASS, попытка 4 (-59) | data\before_write := typeof(D[0]) |
+| uninit_reference_places.lm3 | run 5 | build 2 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| uninit_reference_visibility.lm3 | PASS | run 4 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 | uninit_reference_wrong.lm3 | run 4 | run 4 | нет .expected | C | контроль uninit_reference_wrong.control.lm3 (вызов take удалён) PASS; пара @int: p и фактический аргумент даёт 4 (контроль с адресом @before тоже 4; контроль со значением в формале PASS) | take_case\take(p := Wrong) при @int: p |
-| var_copy_nesting.lm3 | run 3 | run 3 | не сравнивались | B | правило 18: data\Box\Code\r := kk и return data\Box\Code\r — DATA вызова как значение; ответ 3 совпал с базой; контроль не построен (-59) | data\r := kk в Code |
-| whole_arguments.lm3 | build 5 | run 4 | не сравнивались | B | правило 18: whole_both, whole_one, whole_required, whole_path, qz, qz_named = main\data\... — DATA main как значение; база сборка 5, попытка 4 (-59) | int: whole_both main\data\whole_both |
+| var_copy_nesting.lm3 | run 3 | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
+| whole_arguments.lm3 | build 5 | run 4 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 
 ## Классы A в batches
 
@@ -60,4 +60,4 @@
 - b3514c06b616f10362f3b2f76580bb8abd34f62a1272d755dc2ab578df41f1e1  part6/attempts/g9/uninit_reference_wrong.lm3  (класс C)
 - 84f0bf1dc63715f31c16764f42e2b1012dd857af7cea6e4fbdf0c614c2e7fd36  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
 - 810c36abf9068d688448fd7e62b1a490d69a2ab5c5c3acdfef89ebb975fb16e9  part6/attempts/g9/whole_arguments.lm3  (класс B)
-- d717daba5e434922f4779d685c9954b692126b632fd0f1504ffc7273656661f5  part6/attempts/g9/decision.tsv
+- d589329a9db67929c0301533f509d842f6badd3430237f053d44a0d87b18804a  part6/attempts/g9/decision.tsv

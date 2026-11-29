@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g8 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 5, B 15, C 0; B без попытки: 0.
+Итог: A 5, B 14, C 1; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -22,11 +22,11 @@
 | struct_actual_named_unknown_refused.lm3 | run 3 | run 5 | код 5 как в комментарии; контроль PASS | B | правило 9/27: именованный фактический аргумент data без входа даёт отказ 5 (контроль с x проходит) | Step\add(data := bump_case\bump()) (контроль: имя x проходит) |
 | struct_index.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | struct_index_admit.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); контроль (int: seen 0 вместо main\data\S\j) PASS: причина — чтение main\data\S\j; перевод main_case\S\j даёт 3 | - |
-| struct_index_range.lm3 | run 7 | run 7 | не сравнивались | B | ответ 7 совпал с базой; вердикт не найден; однострочная проба не даёт PASS (-65) | - |
-| struct_launch_args.lm3 | run 5 | run 5 | не сравнивались | B | ответ 5 совпал с базой; вердикт не найден; однострочная проба не даёт PASS (-65) | - |
+| struct_index_range.lm3 | run 7 | run 7 | не сравнивались | C | контроль struct_index_range.control.lm3 (S[1] вместо S[2]) PASS; отказ 7 — индекс вне полей S (-66; перевод: S в DATA main_case, t в Observed) | typeof(S[2]) при двух полях |
+| struct_launch_args.lm3 | run 5 | run 5 | не сравнивались | B | перевод по правилу 48 (S, Bump, A в DATA; значение в Observed): отказ 5; контроль с верным именем n (Bump(n := A\n)) тоже 5 — причина не в имени; не локализовано (-66) | Bump(args := A) в f_case |
 | struct_launch_given.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | struct_launch_literal.lm3 | run 3 | PASS | значения совпали (.expected) | A | - | - |
-| struct_launch_method.lm3 | PASS | run 3 | расходятся (SAME 2, DIFF 2) | B | правило 18: launch метода с DATA вызова; база PASS, попытка 3; значения расходятся (2 совпали, 2 нет) (-59) | - |
+| struct_launch_method.lm3 | PASS | run 3 | не сравнивались | B | однострочная проба (-65/-66): ни одна строка не даёт PASS; образца перевода нет; не локализовано | - |
 
 ## Классы A в batches
 
@@ -38,6 +38,7 @@
 
 ## Контроли класса C
 
+- struct_index_range.lm3: struct_index_range.control.lm3 (см. маршрут)
 
 ## Попытки (SHA-256)
 
@@ -56,9 +57,9 @@
 - b69cc64c3b0d2a03dc25185a2257538f55867a3755fac11723759fc2c1f075e2  part6/attempts/g8/struct_actual_named_unknown_refused.lm3  (класс B)
 - 00d6fc0c6eab0d7c378e5c65b0da40ab6fb04b79b353edbe1cfe63b8c1cf0fa7  part6/attempts/g8/struct_index.lm3  (класс B)
 - 565f82fa9353a4f58c6986950974d9eec67cab93418947cac655971cc0f7baaf  part6/attempts/g8/struct_index_admit.lm3  (класс B)
-- 830c43e23b658b2108712ff29329dc346ee4655146e5e38eb1a8a434e9178723  part6/attempts/g8/struct_index_range.lm3  (класс B)
-- dd0682becb3d17f80d9e3cb123b1e556051de10a9eb60f1222c5f324e937713c  part6/attempts/g8/struct_launch_args.lm3  (класс B)
+- 711b95afaff6dbf17a286d1ef7b927e61cf393010113ccd496124e7f56178eca  part6/attempts/g8/struct_index_range.lm3  (класс C)
+- 5c18f4b7bd7f95b0a4c18d468a57d67fdf2b3c05617a55d4a34f3f0a152ed254  part6/attempts/g8/struct_launch_args.lm3  (класс B)
 - e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
 - 788db06396b20c6182255d3a8d67885a5290b8c99938b3e108c78eb09fd1d202  part6/attempts/g8/struct_launch_literal.lm3  (класс A)
 - f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
-- dbb4d670908646f0d59b79a156b473c0f07536c58fbc64986700380212c96aba  part6/attempts/g8/decision.tsv
+- 9cdc378e566d5e03ddcb5e8dd9060a19b0237b45fa1bcb41be3835c847702150  part6/attempts/g8/decision.tsv

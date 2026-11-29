@@ -9,3 +9,12 @@ struct_launch_args.lm3	base run answered 5
 struct_launch_given.lm3	base run answered 3	
 struct_launch_method.lm3	base run answered 3	
 struct_launch_operand_root.lm3	base run answered 3	
+sub_calls.lm3	base run answered 3	
+sub_error.lm3	base run answered 3	
+trailer_return_fn_data.lm3	base run answered 5	
+typeof.lm3	base build answered 2	
+uninit_reference_merge.lm3	base run answered 3	
+uninit_reference_places.lm3	base build answered 2	
+uninit_reference_visibility.lm3	base run answered 4	
+var_copy_nesting.lm3	base run answered 3	
+whole_arguments.lm3	base run answered 4	

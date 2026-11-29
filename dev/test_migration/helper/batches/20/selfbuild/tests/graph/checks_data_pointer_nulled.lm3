@@ -1,0 +1,15 @@
+# Slice C2 (пин: seen 1) — обнуление ссылки допустимо.
+# Перевод (правило 48).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: x 5
+    @: q int @x
+    main:
+        int: kk 0
+        q := 0
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

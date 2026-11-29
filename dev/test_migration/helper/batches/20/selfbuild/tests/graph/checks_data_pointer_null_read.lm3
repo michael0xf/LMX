@@ -1,0 +1,17 @@
+# Slice C2 (пин: отказ 2) — чтение через обнулённую ссылку.
+# Перевод (правило 48). Негативный; контроль — чтение до обнуления.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: x 5
+    @: q int @x
+    int: k 0
+    main:
+        int: kk 0
+        q := 0
+        k := \q
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

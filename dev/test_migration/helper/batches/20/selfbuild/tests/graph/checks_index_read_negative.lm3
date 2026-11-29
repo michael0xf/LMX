@@ -1,0 +1,18 @@
+# Slice C1 (пин: отказ 7) — отрицательный индекс.
+# Перевод (правило 48): S — область. Негативный; контроль — S[0].
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: S (
+        int: a 1
+        int: b 2
+    )
+    int: t 0
+    main:
+        int: kk 0
+        t := typeof(S[0 - 1])
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

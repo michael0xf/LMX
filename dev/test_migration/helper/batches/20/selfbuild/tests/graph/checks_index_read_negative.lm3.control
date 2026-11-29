@@ -1,0 +1,17 @@
+# CONTROL for checks_index_read_negative: индекс S[0] в границах — проходит: seen 1.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: S (
+        int: a 1
+        int: b 2
+    )
+    int: t 0
+    main:
+        int: kk 0
+        t := typeof(S[0])
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

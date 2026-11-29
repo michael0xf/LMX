@@ -28,3 +28,11 @@ questions.md f26dea49…, batch17 f37e0bd9…, batch16 b8119793….
 
 Дальше: 4 крупных попытки (unary_complement, var_own_fields, whole_arguments, written_form) — затем остаток
 среза: graph c-m (мои) и граф-семейства вне n-z.
+
+ДОПОЛНЕНИЕ (партия 17 финал): оставшиеся четыре попытки сделаны — var_own_fields 3=3 (run-1269),
+unary_complement 3=3 (run-1270) — оба не расходятся, черновики в drafts/; whole_arguments 3->5 (run-1311,
+в одном файле merge в вызове + слоты Places\f + whole-вызовы — несколько нерешённых маршрутов), drafts/;
+written_form (562 строки, 33 формы) — НЕ ПРОБОВАНО, крупнейший файл среза, попытка следующей очередью
+(формы родственны var_own_nested/var_own_fields — оба base-equal 3=3).
+CLASSES партия 17 ФИНАЛ: A 2 / B 16 (written_form — не пробовано, отмечено в карточке).
+cards.tsv 10ed9a023bf83fad07db795012e299da21e97580f2966cfe1a95cb63ff44f075

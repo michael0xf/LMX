@@ -1,0 +1,184 @@
+# Slice 292 (VAR-PATH-OF-SHORT-FN): an own field a method's body declares is a field of its var part; its statement and
+# initializer stay in the body and run when reached.  Under explicit data the body's uses of var's fields are requirements
+# on the selected data.  The former \var\ paths are kept as written against the area names.  Entry 7; 81.. name the check.
+@: ReadLogArea (
+    return: int
+    read_log(
+        return: node\log
+    )
+)
+@: ReadSeenArea (
+    return: int
+    read_seen(
+        return: node\seen
+    )
+)
+@: NoteArea (
+    int: v
+    note(
+        node\log := node\log * 10 + v
+    )
+)
+@: MArea (
+    return: int
+    m(
+        int: a 5
+        a := a + 1
+        return: a
+    )
+)
+@: SArea (
+    s(
+        int: w 6
+        w := w + 1
+        node\seen := w
+    )
+)
+@: EarlyArea (
+    return: int
+    early(
+        int: got a
+        int: a 5
+        return: got * 10 + a
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: a 4
+        return: EarlyArea\early()
+    )
+)
+@: EarlyVArea (
+    int: k 1
+    return: int
+    early_v(
+        int: got a
+        int: a 5
+        return: got * 10 + a + k
+    )
+)
+@: CallerVArea (
+    return: int
+    caller_v(
+        int: a 4
+        return: EarlyVArea\early_v()
+    )
+)
+@: TwoArea (
+    return: int
+    two(
+        NoteArea\note(2)
+        return: 2
+    )
+)
+@: OrderedArea (
+    return: int
+    ordered(
+        NoteArea\note(1)
+        int: b TwoArea\two()
+        return: b
+    )
+)
+@: FactArea (
+    int: n
+    return: int
+    fact(
+        int: acc 1
+        if: n > 1
+            acc := n * FactArea\fact(n - 1)
+        ---
+        return: acc
+    )
+)
+@: BothArea (
+    int: k 1
+    return: int
+    both(
+        int: c k + 4
+        c := c + 1
+        return: c
+    )
+)
+@: D (
+    int: a 0
+)
+@: TArea (
+    t(
+        int: a 5
+        a := a + 1
+    )
+)
+@: E (
+    int: k 10
+)
+@: WvArea (
+    int: k 1
+    return: int
+    wv(
+        k := k + 5
+        return: k
+    )
+)
+
+int: log 0
+int: seen 0
+int: code 7
+if: MArea\m() != 6
+    code := 81
+---
+if: code = 7 && MArea\var\a != 6
+    code := 82
+---
+MArea\var\a := 40
+if: code = 7 && MArea\var\a != 40
+    code := 83
+---
+if: code = 7 && MArea\m() != 6
+    code := 84
+---
+if: code = 7 && MArea\a != 6
+    code := 85
+---
+SArea\s()
+if: code = 7 && ReadSeenArea\read_seen() != 7
+    code := 86
+---
+if: code = 7 && SArea\var\w != 7
+    code := 87
+---
+call: SArea SArea\var
+if: code = 7 && ReadSeenArea\read_seen() != 7
+    code := 88
+---
+if: code = 7 && CallerArea\caller() != 45
+    code := 89
+---
+if: code = 7 && CallerVArea\caller_v() != 46
+    code := 97
+---
+if: code = 7 && OrderedArea\ordered() != 2
+    code := 90
+---
+if: code = 7 && ReadLogArea\read_log() != 12
+    code := 91
+---
+if: code = 7 && FactArea\fact(5) != 120
+    code := 92
+---
+if: code = 7 && BothArea\both() != 6
+    code := 93
+---
+if: code = 7 && (BothArea\var\k != 1 || BothArea\var\c != 6)
+    code := 94
+---
+call: TArea D
+if: code = 7 && D\a != 6
+    code := 95
+---
+call: WvArea E
+if: code = 7 && E\k != 15
+    code := 96
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

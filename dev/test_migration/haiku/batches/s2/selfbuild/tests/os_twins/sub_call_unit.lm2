@@ -1,14 +1,15 @@
-# The unit twin of sub_call_os.lm2: the unit's own sub, called twice. Entry 7.
-int: hits 0
+# The unit twin of sub_call_os.lm2: the unit's own sub, called twice. Entry 7. Rule 16: the state is the
+# named record Observed, written and read by its explicit path Observed\hits.
+@: Observed (int: hits 0)
 @: os_tick_case (
     os_tick:
-        node\hits := node\hits + 1
+        Observed\hits := Observed\hits + 1
     end: os_tick
 )
 @: count_case (
     return: int
     count:
-        return: node\hits
+        return: Observed\hits
     end: count
 )
 os_tick_case\os_tick()

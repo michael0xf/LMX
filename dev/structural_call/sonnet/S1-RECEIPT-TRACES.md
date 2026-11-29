@@ -97,8 +97,8 @@ Sonnet, 29 ноября 2026, поручение `OPUS-SONNET-S1-RECEIPT-TRACES-
   (Structure, держатель — DATA `wrong`, `at 1`, `field 1`), та же ветвь `:815`
   (события 11–12).
 - Различие только в событии 2: `invoke_data_value` отвечает interp **4**, forced **4**,
-  native **1**. На `s1k02` те же три числа: S1 этого не меняет. Причину статуса 1 не
-  разбирал.
+  native **1**. На `s1k02` те же три числа. Откуда берётся 1 и что отвечает база —
+  в пункте 6.
 - Обе программы печатают `R0 was stopped: its turn failed` и выходят с 0 при закреплённом
   `entry 1`. Строка набора: interp `FAIL` (ответ 4, закреплён 3), native и forced
   `PASS`.
@@ -108,3 +108,32 @@ Sonnet, 29 ноября 2026, поручение `OPUS-SONNET-S1-RECEIPT-TRACES-
 - Ответ тот же, что на базе и на `s1k02`: S1 его не меняет.
 - Событие 25: `declared_private` на `declared` из `Lib` отвечает 0, дальше строка `x`
   вызывающего берётся с `dynamic 1` (событие 26).
+
+## 6. `ambig_place_structure`: ответ native базы и откуда берётся 1 на `s1k04`
+
+Поручение `OPUS-SONNET-AMBIG-NATIVE-20261129-20`. Бинарники строки из наборов, под gdb в
+слоте sandbox-build; ничего не собирал. Скрипт —
+[trace_inside.py](receipt/trace_inside.py) (точки останова после каждого `call` названной
+функции, внутри запуска `wrong`); трассы — `build2/sonnet-s1base/inside-04` … `inside-07`.
+
+- База — native из `build2/coder-grammar-20261127/p0mix-a2/a2-05/accept/graph/`
+  (`p-prod.exe` `3d8a6efd`, `p.lm1` `2b5cb12e`). Своего native этой строки под `p0a402` не
+  нашёл (`build2`, каталоги строки с `p0a4` в пути, до глубины 6).
+- Кандидат — `s1k04` native (`c609de1c`, `p.lm1` `7d732c20`) и forced (`8a310a33`).
+
+| Маршрут | `lmx_graph_invoke_data_value(wrong)` | Что внутри |
+| --- | --- | --- |
+| база native | **1** | `lm_graph_body0`: `lmx_graph_eval_record` отвечает **3** → `return: 1` (`p.lm1:23-24`) |
+| `s1k04` native | **1** | `lm_graph_body0`: `eval_record` 0, `lmx_graph_result_receive` отвечает **4** → `return: 1` (`p.lm1:25-26`) |
+| `s1k04` forced | **4** | `lmx_native_entry` 0; `lmx_graph_method_run_value` отвечает 4, ответ идёт наружу как есть |
+
+- Цепочка native: `lm_graph_body0` = 1 → `lm_graph_method0` отдаёт тот же статус
+  (`lmx_graph_work_finish`, `p.lm1:53-55`) → `lmx_call_prim_values_origins` = 1 →
+  `invoke_data_value` = 1.
+- Отвечает 1 сгенерированное тело `lm_graph_body0`. Пишет это генератор:
+  `l2_graph_tool.lm2:1990-1991` (`lm_graph_emit_leave_text(leave_failure, temps[1], 1)` —
+  без метки выхода это строка `return: 1`), для результата `return` — `:2214`. Так же
+  завершается отказ `eval_record`: `:469-470` и `:476`.
+- Значит, native-тело заменяет любой ненулевой статус на 1: на базе 3, на `s1k04` 4.
+  По числу 1 эти два отказа не различить; изменение S1 (3 → 4) в native видно только по
+  тому, какой вызов отказал.

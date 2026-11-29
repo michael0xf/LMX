@@ -1,0 +1,6 @@
+GRAPH-BEFORE-BEGIN
+z: 0
+x: a
+y: (f 1 2)
+GRAPH-BEFORE-END
+GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1

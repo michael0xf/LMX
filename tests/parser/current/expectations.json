@@ -4471,5 +4471,131 @@
     "exit": 0,
     "authority": "Follow-up of the slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md section 8; Sol SOL-CODER-P0MIX-A2-LIMITS-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-REVIEW-20261128, SOL-CODER-P0MIX-A2-FOLLOWUP-EXPORT-ACK-20261128 and SOL-CODER-P0MIX-A2-FOLLOWUP-KEEP-QUERY-20261128): the wait for a CR stands where its break is consumed, not at the head of the step -- a line of a chunk whose end is known is applied before it; the prefix of a line is measured by one resumable step (each arrived byte once) at its two places; a repeated continue is looked at deeply (a fingerprint of the tree, of the rows of the observation and of the diagnostic before and after it). The tree at a wait and the final tree are the prints of the base coder-p0a205; the WAIT line and the PARTS line are written from the rule and from the model of the reading before the candidate ran",
     "stdout_file": "tests/parser/current/resume_empty_line_crlf.parts-each-offsets.waits-deep.out"
+  },
+  {
+    "path": "tests/parser/current/graph_mix_nested.lmx",
+    "graph": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_mix_nested.lmx.graph-lines.out"
+  },
+  {
+    "path": "tests/parser/current/graph_mix_nested.lmx",
+    "graph": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_mix_nested.lmx.graph-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/graph_nested_l2.lm2",
+    "graph": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_nested_l2.lm2.graph-lines.out"
+  },
+  {
+    "path": "tests/parser/current/graph_nested_l2.lm2",
+    "graph": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_nested_l2.lm2.graph-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/graph_nested_square_call.lmx",
+    "graph": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_nested_square_call.lmx.graph-lines.out"
+  },
+  {
+    "path": "tests/parser/current/graph_nested_square_call.lmx",
+    "graph": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_nested_square_call.lmx.graph-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/graph_nested_square_call.lmx",
+    "graph": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_nested_square_call.lmx.graph-chunk.out"
+  },
+  {
+    "path": "tests/parser/current/graph_nested_square_call.lmx",
+    "graph": "each:offsets:14,28",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_nested_square_call.lmx.graph-each-offsets.out"
+  },
+  {
+    "path": "tests/parser/current/graph_refused_unclosed.lmx",
+    "graph": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_refused_unclosed.lmx.graph-lines.out"
+  },
+  {
+    "path": "tests/parser/current/graph_refused_unclosed.lmx",
+    "graph": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_refused_unclosed.lmx.graph-chunk.out"
+  },
+  {
+    "path": "tests/parser/current/graph_square_lines.lmx",
+    "graph": "lines",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_square_lines.lmx.graph-lines.out"
+  },
+  {
+    "path": "tests/parser/current/graph_square_lines.lmx",
+    "graph": "bytes",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_square_lines.lmx.graph-bytes.out"
+  },
+  {
+    "path": "tests/parser/current/graph_square_lines.lmx",
+    "graph": "chunk",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/graph_square_lines.lmx.graph-chunk.out"
+  },
+  {
+    "path": "tests/parser/current/mix_mark_plain.lmx",
+    "parts": "lines boundaries",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/mix_mark_plain.lmx.parts-lines.boundaries.out"
+  },
+  {
+    "path": "tests/parser/current/mix_mark_plain.lmx",
+    "parts": "chunk boundaries",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/mix_mark_plain.lmx.parts-chunk.boundaries.out"
+  },
+  {
+    "path": "tests/parser/current/mix_marks_chars.lmx",
+    "parts": "lines boundaries",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/mix_marks_chars.lmx.parts-lines.boundaries.out"
+  },
+  {
+    "path": "tests/parser/current/mix_marks_chars.lmx",
+    "parts": "bytes boundaries",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/mix_marks_chars.lmx.parts-bytes.boundaries.out"
+  },
+  {
+    "path": "tests/parser/current/mix_marks_chars.lmx",
+    "parts": "each:offsets:11 boundaries",
+    "exit": 0,
+    "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
+    "stdout_file": "tests/parser/current/mix_marks_chars.lmx.parts-each-offsets.boundaries.out"
   }
 ]

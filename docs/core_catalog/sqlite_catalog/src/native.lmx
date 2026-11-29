@@ -1,0 +1,105 @@
+# DRAFT LMX adapter bodies for the concrete, C99-tested native gate.
+# The retained service instance is ordinary DATA. Its lower field is resolved
+# through actual lexical parents; no hidden closure/reparenting is introduced.
+# The six c.* calls are in L2 and correspond exactly to sqlite_catalog.h.
+L2:
+    include: "\"sqlite_catalog.h\""
+
+SqlCatalogNative:
+    private: @SqlCatalogLowerPort: lower
+    Open:
+        []char: file
+        []char: table
+        required: file table
+        return: @BridgeData\Resource
+        run:
+            throws: copy(SqlCatalogThrows)
+            L2:
+                @: frame lower\open(operation := SqlCatalogOperations\open; arguments := (file; table))
+                finally:
+                    lower\release(frame := frame)
+                int: status c.lmx_sqlcat_open(frame)
+                return: lower\finish(frame := frame; status := status)
+    ---
+    Begin:
+        @BridgeData\Resource: session
+        []char: snapshot
+        @SqlCatalogBasis: basis
+        []char: graphLmx
+        required: session snapshot basis graphLmx
+        run:
+            throws: copy(SqlCatalogThrows)
+            L2:
+                @: frame lower\open(operation := SqlCatalogOperations\begin; arguments := (session; snapshot; basis\ownerKey; "runtime-graph"; graphLmx; basis\coverageJSON; basis\sourceDigest; basis\createdUTC))
+                finally:
+                    lower\release(frame := frame)
+                int: status c.lmx_sqlcat_begin(frame)
+                lower\finish(frame := frame; status := status)
+    ---
+    Append:
+        @BridgeData\Resource: session
+        @LmxCatalogueFact: fact
+        required: session fact
+        run:
+            throws: copy(SqlCatalogThrows)
+            @SqlCatalogFactFields: fields fact\fields
+            L2:
+                @: frame lower\open(operation := SqlCatalogOperations\fact; arguments := (session; fact\recordKey; fact\kind; fields\subjectKey; fields\predicate; fields\objectKey; fields\ordinal; fields\name; fields\typeLmx; fields\valueLmx; fields\evidence))
+                finally:
+                    lower\release(frame := frame)
+                int: status c.lmx_sqlcat_fact(frame)
+                lower\finish(frame := frame; status := status)
+    ---
+    Commit:
+        @BridgeData\Resource: session
+        required: session
+        run:
+            throws: copy(SqlCatalogThrows)
+            @: arguments (copy(()))
+            sys\resize(arguments; 1)
+            arguments[0] := session
+            L2:
+                @: frame lower\open(operation := SqlCatalogOperations\commit; arguments := arguments)
+                finally:
+                    lower\release(frame := frame)
+                int: status c.lmx_sqlcat_commit(frame)
+                lower\finishCommit(frame := frame; status := status)
+    ---
+    Rollback:
+        @BridgeData\Resource: session
+        required: session
+        run:
+            L2:
+                @: frame lower\cleanupOpen(operation := SqlCatalogOperations\rollback; session := session)
+                finally:
+                    lower\release(frame := frame)
+                int: status c.lmx_sqlcat_rollback(frame)
+                lower\cleanup(frame := frame; status := status)
+    ---
+    Close:
+        @BridgeData\Resource: session
+        required: session
+        run:
+            L2:
+                @: frame lower\cleanupOpen(operation := SqlCatalogOperations\close; session := session)
+                finally:
+                    lower\release(frame := frame)
+                int: status c.lmx_sqlcat_close(frame)
+                lower\cleanup(frame := frame; status := status)
+
+SqlCatalogNativeBind:
+    @SqlCatalogLowerPort: lower
+    required: lower
+    return: @SqlCatalogSqlPort
+    bind:
+        private: @: service (copy(SqlCatalogNative))
+        private: @: owner parent(service\Open)
+        owner\private\lower := lower
+        private: @: result (copy(SqlCatalogSqlPort))
+        result\open := service\Open\run
+        result\begin := service\Begin\run
+        result\append := service\Append\run
+        result\commit := service\Commit\run
+        result\rollback := service\Rollback\run
+        result\close := service\Close\run
+        return: result

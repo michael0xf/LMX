@@ -130,3 +130,243 @@ C99Calls_geospatial_rtree:
             int: s c.lmx_bridge_rtree_set_udata_12f5649112263d49(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_e17f29fd21dfb122 | rtree_clone | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e17f29fd21dfb122:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    required: context arg_tr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_rtree\capi_e17f29fd21dfb122(request := request)
+
+# capi_d9aef1298360f406 | rtree_count | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d9aef1298360f406:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    required: context arg_tr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_rtree\capi_d9aef1298360f406(request := request)
+
+# capi_7a3095ca44af00de | rtree_delete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7a3095ca44af00de:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Pointer: arg_min
+    private: @BridgeAbi\Pointer: arg_max
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_tr arg_min arg_max arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_min
+        argumentsVector[2] := arg_max
+        argumentsVector[3] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_rtree\capi_7a3095ca44af00de(request := request)
+
+# capi_884a07bfa7f092bb | rtree_delete_with_comparator | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_884a07bfa7f092bb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Pointer: arg_min
+    private: @BridgeAbi\Pointer: arg_max
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\Callback: arg_compare
+    private: @BridgeAbi\Pointer: arg_udata
+    required: context arg_tr arg_min arg_max arg_data arg_compare arg_udata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_min
+        argumentsVector[2] := arg_max
+        argumentsVector[3] := arg_data
+        argumentsVector[4] := arg_compare
+        argumentsVector[5] := arg_udata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_geospatial_rtree\capi_884a07bfa7f092bb(request := request)
+
+# capi_249f3d97d609fe05 | rtree_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_249f3d97d609fe05:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    required: context arg_tr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_rtree\capi_249f3d97d609fe05(request := request)
+
+# capi_4d096ee227d83779 | rtree_insert | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4d096ee227d83779:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Pointer: arg_min
+    private: @BridgeAbi\Pointer: arg_max
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_tr arg_min arg_max arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_min
+        argumentsVector[2] := arg_max
+        argumentsVector[3] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_rtree\capi_4d096ee227d83779(request := request)
+
+# capi_ccc9036738a89c4a | rtree_new | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ccc9036738a89c4a:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_geospatial_rtree\capi_ccc9036738a89c4a(request := request)
+
+# capi_5fe0027fb179e342 | rtree_new_with_allocator | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5fe0027fb179e342:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_malloc
+    private: @BridgeAbi\Callback: arg_free
+    required: context arg_malloc arg_free
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_malloc
+        argumentsVector[1] := arg_free
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_rtree\capi_5fe0027fb179e342(request := request)
+
+# capi_2a90151301899328 | rtree_opt_relaxed_atomics | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2a90151301899328:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    required: context arg_tr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_rtree\capi_2a90151301899328(request := request)
+
+# capi_2c0a805aa5987e82 | rtree_rect | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2c0a805aa5987e82:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Pointer: arg_min
+    private: @BridgeAbi\Pointer: arg_max
+    required: context arg_tr arg_min arg_max
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_min
+        argumentsVector[2] := arg_max
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_rtree\capi_2c0a805aa5987e82(request := request)
+
+# capi_06279c98eef81c4c | rtree_scan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_06279c98eef81c4c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Callback: arg_iter
+    private: @BridgeAbi\Pointer: arg_udata
+    required: context arg_tr arg_iter arg_udata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_iter
+        argumentsVector[2] := arg_udata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_rtree\capi_06279c98eef81c4c(request := request)
+
+# capi_56aedb6d5e9b2e25 | rtree_search | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_56aedb6d5e9b2e25:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Pointer: arg_min
+    private: @BridgeAbi\Pointer: arg_max
+    private: @BridgeAbi\Callback: arg_iter
+    private: @BridgeAbi\Pointer: arg_udata
+    required: context arg_tr arg_min arg_max arg_iter arg_udata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_min
+        argumentsVector[2] := arg_max
+        argumentsVector[3] := arg_iter
+        argumentsVector[4] := arg_udata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_geospatial_rtree\capi_56aedb6d5e9b2e25(request := request)
+
+# capi_28d05c0f42570c11 | rtree_set_item_callbacks | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_28d05c0f42570c11:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Callback: arg_clone
+    private: @BridgeAbi\Callback: arg_free
+    required: context arg_tr arg_clone arg_free
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_clone
+        argumentsVector[2] := arg_free
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_rtree\capi_28d05c0f42570c11(request := request)
+
+# capi_12f5649112263d49 | rtree_set_udata | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_12f5649112263d49:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tr
+    private: @BridgeAbi\Pointer: arg_udata
+    required: context arg_tr arg_udata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tr
+        argumentsVector[1] := arg_udata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_rtree\capi_12f5649112263d49(request := request)

@@ -22,3 +22,35 @@ C99Calls_control_extra_pid:
             int: s c.lmx_bridge_PIDController_Update_939f3e869425716a(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_3b81ddd5a532c191 | PIDController_Init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3b81ddd5a532c191:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pid
+    required: context arg_pid
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_pid
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_control_extra_pid\capi_3b81ddd5a532c191(request := request)
+
+# capi_939f3e869425716a | PIDController_Update | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_939f3e869425716a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pid
+    private: float: arg_setpoint
+    private: float: arg_measurement
+    required: context arg_pid arg_setpoint arg_measurement
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_pid
+        argumentsVector[1] := arg_setpoint
+        argumentsVector[2] := arg_measurement
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_control_extra_pid\capi_939f3e869425716a(request := request)

@@ -12,7 +12,7 @@
 
 ## Граница двух стилей
 
-Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы.
+Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\lib\eval и Trace\lib\code имеют явные входы x и failureMode: acquire вызывает lib\code(1; 2), action — lib\code(2; 1), release — lib\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\events. Договор отказов и освобождение ресурса сохранены.
 
 ## LMX — процедурный
 
@@ -35,34 +35,34 @@ Resource:
 Trace:
     int: mode 0
     int: events 0
-    eval:
-        Trace\events := events * 10 + x
-    code:
-        throws: ResourceFailure
-        eval()
-        if: Trace\mode = mode
-            throw: ResourceFailure()
-    end: code
+    lib:
+        int: x
+        int: failureMode
+        eval:
+            Trace\events := Trace\events * 10 + x
+        code:
+            throws: ResourceFailure
+            eval(x)
+            if: Trace\mode = failureMode
+                throw: ResourceFailure()
+        end: code
     Acquire:
         return: @
         open:
             throws: ResourceFailure
-            int: x 1
-            code(2)
+            lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            int: x 2
-            code(1)
+            lib\code(2; 1)
         return: resource\value
     Release:
         @: resource
         close:
-            int: x 3
-            eval()
+            lib\eval(3)
         end: close
     Example:
         int: mode
@@ -76,7 +76,7 @@ Trace:
                 return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 709 непробельных символов; 55 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 746 непробельных символов; 55 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -87,34 +87,34 @@ Resource:
 Trace:
     int: mode 0
     int: events 0
-    eval:
-        Trace\events := events * 10 + x
-    code:
-        throws: ResourceFailure
-        eval()
-        if: Trace\mode = mode
-            throw: ResourceFailure()
-    end: code
+    lib:
+        int: x
+        int: failureMode
+        eval:
+            Trace\events := Trace\events * 10 + x
+        code:
+            throws: ResourceFailure
+            eval(x)
+            if: Trace\mode = failureMode
+                throw: ResourceFailure()
+        end: code
     Acquire:
         return: @
         open:
             throws: ResourceFailure
-            int: x 1
-            code(2)
+            lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            int: x 2
-            code(1)
+            lib\code(2; 1)
         return: resource\value
     Release:
         @: resource
         close:
-            int: x 3
-            eval()
+            lib\eval(3)
         end: close
     Example:
         int: mode
@@ -129,7 +129,7 @@ Trace:
                 return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/084_execute_around.lm3). 586 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/084_execute_around.lm3). 623 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -205,8 +205,8 @@ object ExecuteAroundExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 709 | 55 |
-| LMX — функциональный | 586 | 45 |
+| LMX — процедурный | 746 | 55 |
+| LMX — функциональный | 623 | 45 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 
@@ -241,4 +241,4 @@ Both complete LMX client styles are counted in full. Foreign controls retain the
 
 ## Проверка
 
-[Проверка публикации](VALIDATION_2026-11-26.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.
+[Проверка публикации](VALIDATION_2026-11-29.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.

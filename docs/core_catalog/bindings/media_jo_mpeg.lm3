@@ -13,3 +13,25 @@ C99Calls_media_jo_mpeg:
             int: s c.lmx_bridge_jo_write_mpeg_4b1df25f0240a045(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_4b1df25f0240a045 | jo_write_mpeg | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4b1df25f0240a045:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_fp
+    private: @BridgeAbi\Pointer: arg_rgbx
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_fps
+    required: context arg_fp arg_rgbx arg_width arg_height arg_fps
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_fp
+        argumentsVector[1] := arg_rgbx
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        argumentsVector[4] := arg_fps
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_jo_mpeg\capi_4b1df25f0240a045(request := request)

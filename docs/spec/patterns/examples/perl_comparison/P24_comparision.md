@@ -6,7 +6,7 @@
 
 Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.
 
-Процедурный вариант непосредственно вызывает acquire/action и освобождает ресурс через finally внутри Use, до чтения итогового журнала. Функциональный использует bracket. Оба сохраняют исходные события, однократное освобождение и три исхода режима; копии throws взяты у действительных вызываемых методов.
+Процедурный вариант непосредственно вызывает acquire/action и освобождает ресурс через finally внутри Use, до чтения итогового журнала. Функциональный использует bracket. Оба сохраняют исходные события, однократное освобождение и три исхода режима; копии throws взяты у действительных вызываемых методов. Общие методы Trace\lib принимают номер события и режим отказа явными аргументами; журнал читается и меняется через Trace\events. Внешние одноимённые x/failureMode не определяют номер события или проверяемый режим отказа. [Текущая ограниченная проверка P24](validation/p24_trace_revision_20261129.json) фиксирует fingerprints этой редакции; ранее опубликованные receipts других сценариев не перезапускались.
 
 ## Вход и ожидаемое наблюдение
 
@@ -26,8 +26,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 755 | 1245 | 53 |
-| LMX функциональный | 633 | 1058 | 45 |
+| LMX процедурный | 800 | 1304 | 53 |
+| LMX функциональный | 678 | 1117 | 45 |
 | Perl | <span style="color:#176233"><u>365</u></span> | 521 | 18 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -42,34 +42,34 @@ Resource:
 Trace:
     int: mode 0
     int: events 0
-    eval:
-        Trace\events := events * 10 + x
-    code:
-        throws: ResourceFailure
-        eval()
-        if: Trace\mode = mode
-            throw: ResourceFailure()
-    end: code
+    lib:
+        int: x
+        int: failureMode
+        eval:
+            Trace\events := Trace\events * 10 + x
+        code:
+            throws: ResourceFailure
+            eval(x)
+            if: Trace\mode = failureMode
+                throw: ResourceFailure()
+        end: code
     Acquire:
         return: @
         open:
-            throws: copy(Trace\code\throws)
-            int: x 1
-            code(2)
+            throws: copy(Trace\lib\code\throws)
+            lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
-            throws: copy(Trace\code\throws)
-            int: x 2
-            code(1)
+            throws: copy(Trace\lib\code\throws)
+            lib\code(2; 1)
         return: resource\value + resource\width
     Release:
         @: resource
         close:
-            int: x 3
-            eval()
+            lib\eval(3)
 
 
 Use:
@@ -95,7 +95,7 @@ Example:
             return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/procedural/P24.lm3). 755 непробельных символов; 53 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P24.lm3). 800 непробельных символов; 53 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -107,34 +107,34 @@ Resource:
 Trace:
     int: mode 0
     int: events 0
-    eval:
-        Trace\events := events * 10 + x
-    code:
-        throws: ResourceFailure
-        eval()
-        if: Trace\mode = mode
-            throw: ResourceFailure()
-    end: code
+    lib:
+        int: x
+        int: failureMode
+        eval:
+            Trace\events := Trace\events * 10 + x
+        code:
+            throws: ResourceFailure
+            eval(x)
+            if: Trace\mode = failureMode
+                throw: ResourceFailure()
+        end: code
     Acquire:
         return: @
         open:
-            throws: copy(Trace\code\throws)
-            int: x 1
-            code(2)
+            throws: copy(Trace\lib\code\throws)
+            lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
-            throws: copy(Trace\code\throws)
-            int: x 2
-            code(1)
+            throws: copy(Trace\lib\code\throws)
+            lib\code(2; 1)
         return: resource\value + resource\width
     Release:
         @: resource
         close:
-            int: x 3
-            eval()
+            lib\eval(3)
 
 Example:
     int: mode
@@ -149,7 +149,7 @@ Example:
             return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/P24.lm3). 633 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P24.lm3). 678 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

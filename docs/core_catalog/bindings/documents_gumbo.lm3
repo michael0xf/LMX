@@ -112,3 +112,187 @@ C99Calls_documents_gumbo:
             int: s c.lmx_bridge_gumbo_vector_index_of_2671948aec07e0bd(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_be734616003b04fd | gumbo_destroy_output | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_be734616003b04fd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_options
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_options arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_options
+        argumentsVector[1] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_gumbo\capi_be734616003b04fd(request := request)
+
+# capi_ae6679635bb5e163 | gumbo_get_attribute | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ae6679635bb5e163:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_attrs
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_attrs arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_attrs
+        argumentsVector[1] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_gumbo\capi_ae6679635bb5e163(request := request)
+
+# capi_dd70a688154d68a9 | gumbo_normalize_svg_tagname | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dd70a688154d68a9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tagname
+    required: context arg_tagname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tagname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_gumbo\capi_dd70a688154d68a9(request := request)
+
+# capi_0e1e4b31c44256f7 | gumbo_normalized_tagname | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0e1e4b31c44256f7:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_tag
+    required: context arg_tag
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tag
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_gumbo\capi_0e1e4b31c44256f7(request := request)
+
+# capi_c9ebbb232ddc24bc | gumbo_parse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c9ebbb232ddc24bc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buffer
+    required: context arg_buffer
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_buffer
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_gumbo\capi_c9ebbb232ddc24bc(request := request)
+
+# capi_53d532c4109be566 | gumbo_parse_with_options | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_53d532c4109be566:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_options
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: size_t: arg_buffer_length
+    required: context arg_options arg_buffer arg_buffer_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_options
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_buffer_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_documents_gumbo\capi_53d532c4109be566(request := request)
+
+# capi_cafcbfab56552dae | gumbo_string_equals | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cafcbfab56552dae:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_str1
+    private: @BridgeAbi\Pointer: arg_str2
+    required: context arg_str1 arg_str2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_str1
+        argumentsVector[1] := arg_str2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_gumbo\capi_cafcbfab56552dae(request := request)
+
+# capi_b28737df7f011191 | gumbo_string_equals_ignore_case | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b28737df7f011191:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_str1
+    private: @BridgeAbi\Pointer: arg_str2
+    required: context arg_str1 arg_str2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_str1
+        argumentsVector[1] := arg_str2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_gumbo\capi_b28737df7f011191(request := request)
+
+# capi_1e16ec3fea535930 | gumbo_tag_enum | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1e16ec3fea535930:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tagname
+    required: context arg_tagname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tagname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_gumbo\capi_1e16ec3fea535930(request := request)
+
+# capi_7888b70b8f37675f | gumbo_tag_from_original_text | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7888b70b8f37675f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_text
+    required: context arg_text
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_text
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_gumbo\capi_7888b70b8f37675f(request := request)
+
+# capi_b63b50c074d02711 | gumbo_tagn_enum | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b63b50c074d02711:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tagname
+    private: unsigned: arg_length
+    required: context arg_tagname arg_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tagname
+        argumentsVector[1] := arg_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_gumbo\capi_b63b50c074d02711(request := request)
+
+# capi_2671948aec07e0bd | gumbo_vector_index_of | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2671948aec07e0bd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_vector
+    private: @BridgeAbi\Pointer: arg_element
+    required: context arg_vector arg_element
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_vector
+        argumentsVector[1] := arg_element
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_gumbo\capi_2671948aec07e0bd(request := request)

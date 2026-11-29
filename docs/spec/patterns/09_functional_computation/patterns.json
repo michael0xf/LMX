@@ -362,8 +362,8 @@
       "scenario_en": "For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep; (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.",
       "expected_ru": "0 → true, 1 → false, 100001 → false; LMX возвращает 1, 0, 0. Каждый шаг возвращает управление драйверу; вложенная цепочка вызовов even/odd не накапливается.",
       "expected_en": "0 yields true, 1 false and 100001 false; LMX returns 1, 0, 0. Every step returns control to the driver; no nested even/odd call chain accumulates.",
-      "lmx_notes_ru": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092.",
-      "lmx_notes_en": "Both complete styles are compared, with their entire declarations and Throws.",
+      "lmx_notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлен int: x; evenStep и oddStep передают 1 и 0 обычными аргументами lib\\f(1) и lib\\f(0). Локальный next по-прежнему доступен через обычное динамическое связывание, n остаётся внешним входным параметром. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
+      "lmx_notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x; evenStep and oddStep pass 1 and 0 as ordinary arguments through lib\\f(1) and lib\\f(0). Their local next still uses ordinary dynamic binding, and n remains the enclosing input. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
       "comparison_ru": "Готовый API используется только на уровне клиента; реализация соответствующего компонента сравнивается отдельной строкой. Небольшие изменения записи объясняются без повторного полного листинга.",
       "comparison_en": "Ready APIs are used by clients; component implementations are compared separately. Minor spelling differences are described without duplicate full listings.",
       "limits_ru": "Ограничение n≥0 принадлежит задаче чётности. Общий trampoline не ограничивает результат int или bool. Это последовательный батут; Message, планирование и параллельное выполнение не добавлены. Создание thunk не вызывает исходный шаг.",
@@ -371,19 +371,19 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Steps:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    code:\n        throws: copy(Throws)\n        if: n = 0\n            return: done(x)\n        return: more(thunk := partial(next; (n - 1)))\n    even_step:\n        throws: copy(Throws)\n        int: x 1\n        @: next odd_step\n        return: code()\n    odd_step:\n        throws: copy(Throws)\n        int: x 0\n        @: next even_step\n        return: code()\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(even_step(n))\n",
-          "notes_ru": "Общий алгоритм шага находится в Steps\\code; even_step и odd_step задают локальные x и next, доступные по динамическому связыванию. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Входы: Steps\\Example\\run(0), Steps\\Example\\run(1), Steps\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
-          "notes_en": "Steps\\code owns the shared step algorithm. even_step and odd_step supply local x and next through dynamic binding. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Steps\\Example\\run(0), Steps\\Example\\run(1), and Steps\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
+          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        @: next oddStep\n        return: lib\\f(1)\n    oddStep:\n        throws: copy(Throws)\n        @: next evenStep\n        return: lib\\f(0)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n",
+          "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлен int: x; evenStep и oddStep передают 1 и 0 обычными аргументами lib\\f(1) и lib\\f(0). Локальный next по-прежнему доступен через обычное динамическое связывание, n остаётся внешним входным параметром. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
+          "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x; evenStep and oddStep pass 1 and 0 as ordinary arguments through lib\\f(1) and lib\\f(0). Their local next still uses ordinary dynamic binding, and n remains the enclosing input. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
           "depends_on": [
             92,
             99
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 344,
+            "characters": 342,
             "nonblank_lines": 25,
-            "utf8_bytes": 576,
-            "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+            "utf8_bytes": 587,
+            "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -433,7 +433,7 @@
       "variants": {
         "LMX": {
           "procedural": "Steps:\n    Example:\n        int: n\n        return: int\n        run:\n            int: value 1\n            while: n > 0\n                value := 1 - value\n                n -= 1\n            return: value\n",
-          "functional": "Steps:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    code:\n        throws: copy(Throws)\n        if: n = 0\n            return: done(x)\n        return: more(thunk := partial(next; (n - 1)))\n    even_step:\n        throws: copy(Throws)\n        int: x 1\n        @: next odd_step\n        return: code()\n    odd_step:\n        throws: copy(Throws)\n        int: x 0\n        @: next even_step\n        return: code()\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(even_step(n))\n"
+          "functional": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        @: next oddStep\n        return: lib\\f(1)\n    oddStep:\n        throws: copy(Throws)\n        @: next evenStep\n        return: lib\\f(0)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n"
         },
         "Haskell": {
           "standard": "module TrampolineExample where\nimport Control.Monad.Free (Free(..), iter)\nimport Data.Functor.Identity (Identity(..))\n\nevenStep, oddStep :: Int -> Free Identity Bool\nevenStep 0 = Pure True\nevenStep n = Free (Identity (oddStep (n - 1)))\noddStep 0 = Pure False\noddStep n = Free (Identity (evenStep (n - 1)))\n\nparity :: Int -> Bool\nparity = iter runIdentity . evenStep\n"
@@ -449,8 +449,8 @@
             "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN."
           },
           "functional": {
-            "notes_ru": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092.",
-            "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN."
+            "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлен int: x; evenStep и oddStep передают 1 и 0 обычными аргументами lib\\f(1) и lib\\f(0). Локальный next по-прежнему доступен через обычное динамическое связывание, n остаётся внешним входным параметром. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
+            "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x; evenStep and oddStep pass 1 and 0 as ordinary arguments through lib\\f(1) and lib\\f(0). Their local next still uses ordinary dynamic binding, and n remains the enclosing input. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline)."
           }
         },
         "Haskell": {
@@ -517,16 +517,16 @@
           }
         },
         "functional": {
-          "code": "Steps:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    code:\n        throws: copy(Throws)\n        if: n = 0\n            return: done(x)\n        return: more(thunk := partial(next; (n - 1)))\n    even_step:\n        throws: copy(Throws)\n        int: x 1\n        @: next odd_step\n        return: code()\n    odd_step:\n        throws: copy(Throws)\n        int: x 0\n        @: next even_step\n        return: code()\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(even_step(n))\n",
+          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        @: next oddStep\n        return: lib\\f(1)\n    oddStep:\n        throws: copy(Throws)\n        @: next evenStep\n        return: lib\\f(0)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n",
           "source_file": "examples/lmx/083_trampoline.lm3",
           "contract_id": "functional/083",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 344,
-            "characters_with_whitespace": 576,
+            "characters": 342,
+            "characters_with_whitespace": 587,
             "nonblank_lines": 25,
-            "utf8_bytes": 576,
-            "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+            "utf8_bytes": 587,
+            "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
           }
         }
       },
@@ -536,8 +536,9 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092.",
-      "lmx_operation_phase": "after_root_startup"
+      "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x явно: lib объявляет int: x, а evenStep и oddStep вызывают lib\\f(1) и lib\\f(0). Локальный next сохраняет обычное динамическое связывание.",
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-29.md"
     },
     {
       "id": 92,
@@ -716,8 +717,8 @@
       "scenario_en": "The resource holds42. acquire/action/release append1/2/3 to the trace. Both complete LMX styles preserve success, action failure and acquisition failure; only an acquired resource is released.",
       "expected_ru": "run(0) → 42123: результат 42, журнал 123. run(1) → −123: ошибка тела дошла до клиента и release выполнен. run(2) → −1: acquisition отказал, release не выполнен. Ресурс не используется после cleanup.",
       "expected_en": "run(0) yields 42123: result 42 and log 123. run(1) yields −123: body failure reaches the client after release. run(2) yields −1: acquisition failed and no release ran. The resource is not used after cleanup.",
-      "lmx_notes_ru": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы.",
-      "lmx_notes_en": "Both complete styles are compared, with their entire declarations and Throws.",
+      "lmx_notes_ru": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
+      "lmx_notes_en": "Both complete styles are compared, with their entire declarations and Throws. The shared Trace\\lib\\eval and Trace\\lib\\code use declared x and failureMode inputs: acquire calls lib\\code(1; 2), action calls lib\\code(2; 1), and release calls lib\\eval(3). code forwards x through eval(x), and the update explicitly reads and writes Trace\\events. Failure contracts and resource cleanup remain unchanged.",
       "comparison_ru": "Готовый API используется только на уровне клиента; реализация соответствующего компонента сравнивается отдельной строкой. Небольшие изменения записи объясняются без повторного полного листинга.",
       "comparison_en": "Ready APIs are used by clients; component implementations are compared separately. Minor spelling differences are described without duplicate full listings.",
       "limits_ru": "Общие наблюдения проверяют ошибку получения и действия. В 098 дополнительно описаны ошибка освобождения и остановка. Haskell маскирует асинхронные исключения при организации/освобождении ресурса; Scala объединяет два исключения по приоритету; LMX использует штатные finally и владение Message. Разные политики ошибок указаны явно.",
@@ -725,18 +726,18 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Resource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            int: x 2\n            code(1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(FxThrows\\sequence)\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value \\bracket(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: FxCallFailure (@: error)\n                return: -Trace\\events\n",
-          "notes_ru": "В этом закрытом наборе Acquire/Action объявляют только ResourceFailure, Release не объявляет отказов. FxApply оборачивает только объявленные отказы своего target, а инфраструктурные отказы bracket идут отдельно. Поэтому здесь FxCallFailure означает именно ResourceFailure; проверка его имени и повторный throw не нужны. Payload принимается обычным @-параметром error, чтобы сохранить арность handler. FxCallFailure полностью обработан и не повторяется в outward throws. Общий клиент с произвольными callbacks обязан анализировать свой набор отказов. Доказательство: review/084_failure_boundary.md.",
-          "notes_en": "This closed callback set declares only ResourceFailure in acquire/action and no release failures. FxApply wraps only the target-declared failures; bracket infrastructure failures propagate under their separate names. Consequently this handler needs no failure-name comparison or rethrow. Its ordinary @ payload parameter preserves handler arity. FxCallFailure is fully handled and omitted from outward throws. A generic caller must review its own callback failure set; see review/084_failure_boundary.md.",
+          "code": "Resource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2; 1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(FxThrows\\sequence)\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value \\bracket(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: FxCallFailure (@: error)\n                return: -Trace\\events\n",
+          "notes_ru": "В этом закрытом наборе Acquire/Action объявляют только ResourceFailure, Release не объявляет отказов. FxApply оборачивает только объявленные отказы своего target, а инфраструктурные отказы bracket идут отдельно. Поэтому здесь FxCallFailure означает именно ResourceFailure; проверка его имени и повторный throw не нужны. Payload принимается обычным @-параметром error, чтобы сохранить арность handler. FxCallFailure полностью обработан и не повторяется в outward throws. Общий клиент с произвольными callbacks обязан анализировать свой набор отказов. Доказательство: review/084_failure_boundary.md. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
+          "notes_en": "This closed callback set declares only ResourceFailure in acquire/action and no release failures. FxApply wraps only the target-declared failures; bracket infrastructure failures propagate under their separate names. Consequently this handler needs no failure-name comparison or rethrow. Its ordinary @ payload parameter preserves handler arity. FxCallFailure is fully handled and omitted from outward throws. A generic caller must review its own callback failure set; see review/084_failure_boundary.md. The shared Trace\\lib\\eval and Trace\\lib\\code use declared x and failureMode inputs: acquire calls lib\\code(1; 2), action calls lib\\code(2; 1), and release calls lib\\eval(3). code forwards x through eval(x), and the update explicitly reads and writes Trace\\events. Failure contracts and resource cleanup remain unchanged.",
           "depends_on": [
             98
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 586,
+            "characters": 623,
             "nonblank_lines": 45,
-            "utf8_bytes": 1057,
-            "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+            "utf8_bytes": 1108,
+            "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -784,8 +785,8 @@
       ],
       "variants": {
         "LMX": {
-          "procedural": "Around:\n    @: acquire\n    @: release\n    @: action\n    return: int\n    use:\n        throws: ResourceFailure\n        @: resource acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            int: x 2\n            code(1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value Around\\use(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: ResourceFailure ()\n                return: -Trace\\events\n",
-          "functional": "Resource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            int: x 2\n            code(1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(FxThrows\\sequence)\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value \\bracket(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: FxCallFailure (@: error)\n                return: -Trace\\events\n"
+          "procedural": "Around:\n    @: acquire\n    @: release\n    @: action\n    return: int\n    use:\n        throws: ResourceFailure\n        @: resource acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2; 1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value Around\\use(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: ResourceFailure ()\n                return: -Trace\\events\n",
+          "functional": "Resource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2; 1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(FxThrows\\sequence)\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value \\bracket(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: FxCallFailure (@: error)\n                return: -Trace\\events\n"
         },
         "Haskell": {
           "standard": "module ExecuteAroundExample where\nimport Control.Exception (Exception, bracket, throwIO, try)\nimport Data.IORef (newIORef, modifyIORef', readIORef)\n\nnewtype Resource = Resource Int\ndata ResourceFailure = ResourceFailure deriving Show\ninstance Exception ResourceFailure\n\nrun :: Int -> IO Int\nrun mode = do\n  events <- newIORef 0\n  let note n = modifyIORef' events (\\x -> x * 10 + n)\n      failure = throwIO ResourceFailure\n      acquire = do\n        note 1\n        if mode == 2 then failure else pure (Resource 42)\n      action (Resource value) = do\n        note 2\n        if mode == 1 then failure else pure value\n      release _ = note 3\n  result <- try (bracket acquire release action) :: IO (Either ResourceFailure Int)\n  logValue <- readIORef events\n  pure (either (const (-logValue)) (\\value -> value * 1000 + logValue) result)\n"
@@ -797,12 +798,12 @@
       "variant_notes": {
         "LMX": {
           "procedural": {
-            "notes_ru": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы.",
-            "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN."
+            "notes_ru": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
+            "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN. The shared Trace\\lib\\eval and Trace\\lib\\code use declared x and failureMode inputs: acquire calls lib\\code(1; 2), action calls lib\\code(2; 1), and release calls lib\\eval(3). code forwards x through eval(x), and the update explicitly reads and writes Trace\\events. Failure contracts and resource cleanup remain unchanged."
           },
           "functional": {
-            "notes_ru": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы.",
-            "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN."
+            "notes_ru": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
+            "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN. The shared Trace\\lib\\eval and Trace\\lib\\code use declared x and failureMode inputs: acquire calls lib\\code(1; 2), action calls lib\\code(2; 1), and release calls lib\\eval(3). code forwards x through eval(x), and the update explicitly reads and writes Trace\\events. Failure contracts and resource cleanup remain unchanged."
           }
         },
         "Haskell": {
@@ -861,29 +862,29 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Around:\n    @: acquire\n    @: release\n    @: action\n    return: int\n    use:\n        throws: ResourceFailure\n        @: resource acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            int: x 2\n            code(1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value Around\\use(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: ResourceFailure ()\n                return: -Trace\\events\n",
+          "code": "Around:\n    @: acquire\n    @: release\n    @: action\n    return: int\n    use:\n        throws: ResourceFailure\n        @: resource acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2; 1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value Around\\use(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: ResourceFailure ()\n                return: -Trace\\events\n",
           "source_file": "examples/lmx/procedural/084_execute_around.lm3",
           "contract_id": "functional/084",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 709,
-            "characters_with_whitespace": 1253,
+            "characters": 746,
+            "characters_with_whitespace": 1304,
             "nonblank_lines": 55,
-            "utf8_bytes": 1253,
-            "sha256": "0deea91ebcc1a22bd52330325ebf709216d9daf1a0cdde5d6d16daa41336c687"
+            "utf8_bytes": 1304,
+            "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
           }
         },
         "functional": {
-          "code": "Resource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            int: x 2\n            code(1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(FxThrows\\sequence)\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value \\bracket(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: FxCallFailure (@: error)\n                return: -Trace\\events\n",
+          "code": "Resource:\n    int: value 42\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2; 1)\n        return: resource\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(FxThrows\\sequence)\n            Trace\\mode := mode\n            Trace\\events := 0\n            int: value \\bracket(Acquire\\open; Release\\close; Action\\use)\n            return: value * 1000 + Trace\\events\n            catch: FxCallFailure (@: error)\n                return: -Trace\\events\n",
           "source_file": "examples/lmx/084_execute_around.lm3",
           "contract_id": "functional/084",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 586,
-            "characters_with_whitespace": 1057,
+            "characters": 623,
+            "characters_with_whitespace": 1108,
             "nonblank_lines": 45,
-            "utf8_bytes": 1057,
-            "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+            "utf8_bytes": 1108,
+            "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
           }
         }
       },
@@ -893,8 +894,9 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы.",
-      "lmx_operation_phase": "after_root_startup"
+      "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-29.md"
     },
     {
       "id": 98,

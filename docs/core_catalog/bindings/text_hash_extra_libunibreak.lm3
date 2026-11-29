@@ -168,3 +168,315 @@ C99Direct_capi_4de5968266451706:
         L2:
             c.init_wordbreak()
 
+
+# capi_2478e5bc67112c89 | is_line_breakable | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2478e5bc67112c89:
+    private: @: context
+    private: unsigned: arg_char1
+    private: unsigned: arg_char2
+    private: @BridgeAbi\Pointer: arg_lang
+    required: context arg_char1 arg_char2 arg_lang
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_char1
+        argumentsVector[1] := arg_char2
+        argumentsVector[2] := arg_lang
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_text_hash_extra_libunibreak\capi_2478e5bc67112c89(request := request)
+
+# capi_bb669dd7d9c42054 | set_graphemebreaks_utf16 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bb669dd7d9c42054:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_bb669dd7d9c42054(request := request)
+
+# capi_984d1a666f433106 | set_graphemebreaks_utf32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_984d1a666f433106:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_984d1a666f433106(request := request)
+
+# capi_b891eef88b9d3255 | set_graphemebreaks_utf8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b891eef88b9d3255:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_b891eef88b9d3255(request := request)
+
+# capi_f06785d5966c5853 | set_linebreaks_utf16 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f06785d5966c5853:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_f06785d5966c5853(request := request)
+
+# capi_f8eac6bcfe9283d7 | set_linebreaks_utf16_per_code_point | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f8eac6bcfe9283d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_f8eac6bcfe9283d7(request := request)
+
+# capi_064a12979df5095d | set_linebreaks_utf32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_064a12979df5095d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_064a12979df5095d(request := request)
+
+# capi_ca52386c878ed1f0 | set_linebreaks_utf8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ca52386c878ed1f0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_ca52386c878ed1f0(request := request)
+
+# capi_db82fc500e67e2c2 | set_linebreaks_utf8_per_code_point | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_db82fc500e67e2c2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_db82fc500e67e2c2(request := request)
+
+# capi_cb2d23e092c29375 | set_wordbreaks_utf16 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cb2d23e092c29375:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_cb2d23e092c29375(request := request)
+
+# capi_7f28fbd1caf64b93 | set_wordbreaks_utf32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7f28fbd1caf64b93:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_7f28fbd1caf64b93(request := request)
+
+# capi_970608ec0995ecb6 | set_wordbreaks_utf8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_970608ec0995ecb6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_lang
+    private: @BridgeAbi\Pointer: arg_brks
+    required: context arg_s arg_len arg_lang arg_brks
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_lang
+        argumentsVector[3] := arg_brks
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_970608ec0995ecb6(request := request)
+
+# capi_1e391efbb488d9ac | ub_bsearch | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1e391efbb488d9ac:
+    private: @: context
+    private: unsigned: arg_ch
+    private: @BridgeAbi\Pointer: arg_ptr
+    private: size_t: arg_count
+    private: size_t: arg_size
+    required: context arg_ch arg_ptr arg_count arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_ch
+        argumentsVector[1] := arg_ptr
+        argumentsVector[2] := arg_count
+        argumentsVector[3] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_text_hash_extra_libunibreak\capi_1e391efbb488d9ac(request := request)
+
+# capi_2853df539df9a409 | ub_get_next_char_utf16 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2853df539df9a409:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_sv
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_ip
+    required: context arg_sv arg_len arg_ip
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_sv
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_ip
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_text_hash_extra_libunibreak\capi_2853df539df9a409(request := request)
+
+# capi_72611734c5fad56d | ub_get_next_char_utf32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_72611734c5fad56d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_sv
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_ip
+    required: context arg_sv arg_len arg_ip
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_sv
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_ip
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_text_hash_extra_libunibreak\capi_72611734c5fad56d(request := request)
+
+# capi_32e149b3ccd1c48f | ub_get_next_char_utf8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_32e149b3ccd1c48f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_sv
+    private: size_t: arg_len
+    private: @BridgeAbi\Pointer: arg_ip
+    required: context arg_sv arg_len arg_ip
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_sv
+        argumentsVector[1] := arg_len
+        argumentsVector[2] := arg_ip
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_text_hash_extra_libunibreak\capi_32e149b3ccd1c48f(request := request)

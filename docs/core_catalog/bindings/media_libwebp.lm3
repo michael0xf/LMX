@@ -1328,3 +1328,2595 @@ C99Direct_capi_876e6ad063c417b6:
         L2:
             return: c.WebPGetMuxVersion()
 
+
+# capi_17429466862cc877 | SharpYuvComputeConversionMatrix | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_17429466862cc877:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_yuv_color_space
+    private: @BridgeAbi\Pointer: arg_matrix
+    required: context arg_yuv_color_space arg_matrix
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_yuv_color_space
+        argumentsVector[1] := arg_matrix
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_17429466862cc877(request := request)
+
+# capi_aa936809a761bd06 | SharpYuvConvert | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_aa936809a761bd06:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_r_ptr
+    private: @BridgeAbi\Pointer: arg_g_ptr
+    private: @BridgeAbi\Pointer: arg_b_ptr
+    private: int: arg_rgb_step
+    private: int: arg_rgb_stride
+    private: int: arg_rgb_bit_depth
+    private: @BridgeAbi\Pointer: arg_y_ptr
+    private: int: arg_y_stride
+    private: @BridgeAbi\Pointer: arg_u_ptr
+    private: int: arg_u_stride
+    private: @BridgeAbi\Pointer: arg_v_ptr
+    private: int: arg_v_stride
+    private: int: arg_yuv_bit_depth
+    private: int: arg_width
+    private: int: arg_height
+    private: @BridgeAbi\Pointer: arg_yuv_matrix
+    required: context arg_r_ptr arg_g_ptr arg_b_ptr arg_rgb_step arg_rgb_stride arg_rgb_bit_depth arg_y_ptr arg_y_stride arg_u_ptr arg_u_stride arg_v_ptr arg_v_stride arg_yuv_bit_depth arg_width arg_height arg_yuv_matrix
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 16)
+        argumentsVector[0] := arg_r_ptr
+        argumentsVector[1] := arg_g_ptr
+        argumentsVector[2] := arg_b_ptr
+        argumentsVector[3] := arg_rgb_step
+        argumentsVector[4] := arg_rgb_stride
+        argumentsVector[5] := arg_rgb_bit_depth
+        argumentsVector[6] := arg_y_ptr
+        argumentsVector[7] := arg_y_stride
+        argumentsVector[8] := arg_u_ptr
+        argumentsVector[9] := arg_u_stride
+        argumentsVector[10] := arg_v_ptr
+        argumentsVector[11] := arg_v_stride
+        argumentsVector[12] := arg_yuv_bit_depth
+        argumentsVector[13] := arg_width
+        argumentsVector[14] := arg_height
+        argumentsVector[15] := arg_yuv_matrix
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 16)
+        return: C99Calls_media_libwebp\capi_aa936809a761bd06(request := request)
+
+# capi_a3f16b6895972261 | SharpYuvConvertWithOptions | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a3f16b6895972261:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_r_ptr
+    private: @BridgeAbi\Pointer: arg_g_ptr
+    private: @BridgeAbi\Pointer: arg_b_ptr
+    private: int: arg_rgb_step
+    private: int: arg_rgb_stride
+    private: int: arg_rgb_bit_depth
+    private: @BridgeAbi\Pointer: arg_y_ptr
+    private: int: arg_y_stride
+    private: @BridgeAbi\Pointer: arg_u_ptr
+    private: int: arg_u_stride
+    private: @BridgeAbi\Pointer: arg_v_ptr
+    private: int: arg_v_stride
+    private: int: arg_yuv_bit_depth
+    private: int: arg_width
+    private: int: arg_height
+    private: @BridgeAbi\Pointer: arg_options
+    required: context arg_r_ptr arg_g_ptr arg_b_ptr arg_rgb_step arg_rgb_stride arg_rgb_bit_depth arg_y_ptr arg_y_stride arg_u_ptr arg_u_stride arg_v_ptr arg_v_stride arg_yuv_bit_depth arg_width arg_height arg_options
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 16)
+        argumentsVector[0] := arg_r_ptr
+        argumentsVector[1] := arg_g_ptr
+        argumentsVector[2] := arg_b_ptr
+        argumentsVector[3] := arg_rgb_step
+        argumentsVector[4] := arg_rgb_stride
+        argumentsVector[5] := arg_rgb_bit_depth
+        argumentsVector[6] := arg_y_ptr
+        argumentsVector[7] := arg_y_stride
+        argumentsVector[8] := arg_u_ptr
+        argumentsVector[9] := arg_u_stride
+        argumentsVector[10] := arg_v_ptr
+        argumentsVector[11] := arg_v_stride
+        argumentsVector[12] := arg_yuv_bit_depth
+        argumentsVector[13] := arg_width
+        argumentsVector[14] := arg_height
+        argumentsVector[15] := arg_options
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 16)
+        return: C99Calls_media_libwebp\capi_a3f16b6895972261(request := request)
+
+# capi_5306b2a0a522c21d | SharpYuvGetConversionMatrix | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5306b2a0a522c21d:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_matrix_type
+    required: context arg_matrix_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_matrix_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_5306b2a0a522c21d(request := request)
+
+# capi_59aa25eea6cdbcaa | SharpYuvOptionsInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_59aa25eea6cdbcaa:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_yuv_matrix
+    private: @BridgeAbi\Pointer: arg_options
+    required: context arg_yuv_matrix arg_options
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_yuv_matrix
+        argumentsVector[1] := arg_options
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_59aa25eea6cdbcaa(request := request)
+
+# capi_ec3ae1364141ef06 | SharpYuvOptionsInitInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ec3ae1364141ef06:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: int: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_ec3ae1364141ef06(request := request)
+
+# capi_66075bf45dd6b172 | WebPAnimDecoderDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_66075bf45dd6b172:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec
+    required: context arg_dec
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_dec
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_66075bf45dd6b172(request := request)
+
+# capi_18d57f56c95fea96 | WebPAnimDecoderGetDemuxer | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_18d57f56c95fea96:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec
+    required: context arg_dec
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_dec
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_18d57f56c95fea96(request := request)
+
+# capi_02dde58c9e069586 | WebPAnimDecoderGetInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_02dde58c9e069586:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_dec arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_dec
+        argumentsVector[1] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_02dde58c9e069586(request := request)
+
+# capi_13a135dceeaaa027 | WebPAnimDecoderGetNext | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_13a135dceeaaa027:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec
+    private: @BridgeAbi\Pointer: arg_buf
+    private: @BridgeAbi\Pointer: arg_timestamp
+    required: context arg_dec arg_buf arg_timestamp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_dec
+        argumentsVector[1] := arg_buf
+        argumentsVector[2] := arg_timestamp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_13a135dceeaaa027(request := request)
+
+# capi_dfcac8f66bb386c1 | WebPAnimDecoderHasMoreFrames | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dfcac8f66bb386c1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec
+    required: context arg_dec
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_dec
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_dfcac8f66bb386c1(request := request)
+
+# capi_95db820e57ddacec | WebPAnimDecoderNew | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_95db820e57ddacec:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_webp_data
+    private: @BridgeAbi\Pointer: arg_dec_options
+    required: context arg_webp_data arg_dec_options
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_webp_data
+        argumentsVector[1] := arg_dec_options
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_95db820e57ddacec(request := request)
+
+# capi_e22a86c2433a1f0e | WebPAnimDecoderNewInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e22a86c2433a1f0e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: int: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_e22a86c2433a1f0e(request := request)
+
+# capi_942e9c1c9740dc84 | WebPAnimDecoderOptionsInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_942e9c1c9740dc84:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec_options
+    required: context arg_dec_options
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_dec_options
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_942e9c1c9740dc84(request := request)
+
+# capi_30b8d87f1888b07c | WebPAnimDecoderOptionsInitInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30b8d87f1888b07c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_30b8d87f1888b07c(request := request)
+
+# capi_98afffb434fd0f73 | WebPAnimDecoderReset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_98afffb434fd0f73:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dec
+    required: context arg_dec
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_dec
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_98afffb434fd0f73(request := request)
+
+# capi_8ac153563341d092 | WebPAnimEncoderAdd | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8ac153563341d092:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    private: @BridgeAbi\Pointer: arg_frame
+    private: int: arg_timestamp_ms
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_enc arg_frame arg_timestamp_ms arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_enc
+        argumentsVector[1] := arg_frame
+        argumentsVector[2] := arg_timestamp_ms
+        argumentsVector[3] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_8ac153563341d092(request := request)
+
+# capi_331ec3ec049d6de6 | WebPAnimEncoderAssemble | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_331ec3ec049d6de6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    private: @BridgeAbi\Pointer: arg_webp_data
+    required: context arg_enc arg_webp_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_enc
+        argumentsVector[1] := arg_webp_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_331ec3ec049d6de6(request := request)
+
+# capi_77e7f4934113d429 | WebPAnimEncoderDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_77e7f4934113d429:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    required: context arg_enc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_enc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_77e7f4934113d429(request := request)
+
+# capi_dc7c09c5d15e6571 | WebPAnimEncoderDeleteChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dc7c09c5d15e6571:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    required: context arg_enc arg_fourcc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_enc
+        argumentsVector[1] := arg_fourcc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_dc7c09c5d15e6571(request := request)
+
+# capi_47df5d34aefabc8f | WebPAnimEncoderGetChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_47df5d34aefabc8f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    private: @BridgeAbi\Pointer: arg_chunk_data
+    required: context arg_enc arg_fourcc arg_chunk_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_enc
+        argumentsVector[1] := arg_fourcc
+        argumentsVector[2] := arg_chunk_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_47df5d34aefabc8f(request := request)
+
+# capi_32e7b163ed690ccb | WebPAnimEncoderGetError | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_32e7b163ed690ccb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    required: context arg_enc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_enc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_32e7b163ed690ccb(request := request)
+
+# capi_eddeea7843a4610a | WebPAnimEncoderNew | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eddeea7843a4610a:
+    private: @: context
+    private: int: arg_width
+    private: int: arg_height
+    private: @BridgeAbi\Pointer: arg_enc_options
+    required: context arg_width arg_height arg_enc_options
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_width
+        argumentsVector[1] := arg_height
+        argumentsVector[2] := arg_enc_options
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_eddeea7843a4610a(request := request)
+
+# capi_d730e3cbc79234f2 | WebPAnimEncoderNewInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d730e3cbc79234f2:
+    private: @: context
+    private: int: arg_arg1
+    private: int: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: int: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_d730e3cbc79234f2(request := request)
+
+# capi_1f31a2390d092af0 | WebPAnimEncoderOptionsInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1f31a2390d092af0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc_options
+    required: context arg_enc_options
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_enc_options
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_1f31a2390d092af0(request := request)
+
+# capi_a11af4e57cb8981c | WebPAnimEncoderOptionsInitInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a11af4e57cb8981c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_a11af4e57cb8981c(request := request)
+
+# capi_19887ada13b0669f | WebPAnimEncoderSetChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_19887ada13b0669f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_enc
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    private: @BridgeAbi\Pointer: arg_chunk_data
+    private: int: arg_copy_data
+    required: context arg_enc arg_fourcc arg_chunk_data arg_copy_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_enc
+        argumentsVector[1] := arg_fourcc
+        argumentsVector[2] := arg_chunk_data
+        argumentsVector[3] := arg_copy_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_19887ada13b0669f(request := request)
+
+# capi_9f8553d3d6c17151 | WebPBlendAlpha | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9f8553d3d6c17151:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: unsigned: arg_background_rgb
+    required: context arg_picture arg_background_rgb
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_background_rgb
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_9f8553d3d6c17151(request := request)
+
+# capi_0660ce97ef65a01f | WebPCleanupTransparentArea | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0660ce97ef65a01f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_0660ce97ef65a01f(request := request)
+
+# capi_bcedf8aa6239e448 | WebPConfigInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bcedf8aa6239e448:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_bcedf8aa6239e448(request := request)
+
+# capi_6ff3241037a0669c | WebPConfigInitInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6ff3241037a0669c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\NativeValue: arg_arg2
+    private: float: arg_arg3
+    private: int: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_6ff3241037a0669c(request := request)
+
+# capi_282e1e9e6eda26bd | WebPConfigLosslessPreset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_282e1e9e6eda26bd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    private: int: arg_level
+    required: context arg_config arg_level
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_config
+        argumentsVector[1] := arg_level
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_282e1e9e6eda26bd(request := request)
+
+# capi_3645636bbc685ea3 | WebPConfigPreset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3645636bbc685ea3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    private: @BridgeAbi\NativeValue: arg_preset
+    private: float: arg_quality
+    required: context arg_config arg_preset arg_quality
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_config
+        argumentsVector[1] := arg_preset
+        argumentsVector[2] := arg_quality
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_3645636bbc685ea3(request := request)
+
+# capi_33279b1754e93e04 | WebPDataClear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_33279b1754e93e04:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_webp_data
+    required: context arg_webp_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_webp_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_33279b1754e93e04(request := request)
+
+# capi_7144bfcf73b1bf73 | WebPDataCopy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7144bfcf73b1bf73:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_src
+    private: @BridgeAbi\Pointer: arg_dst
+    required: context arg_src arg_dst
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_src
+        argumentsVector[1] := arg_dst
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_7144bfcf73b1bf73(request := request)
+
+# capi_ed404817c844e0d8 | WebPDataInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ed404817c844e0d8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_webp_data
+    required: context arg_webp_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_webp_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_ed404817c844e0d8(request := request)
+
+# capi_591f64bd91e96981 | WebPDecode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_591f64bd91e96981:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_data arg_data_size arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_591f64bd91e96981(request := request)
+
+# capi_cc476b7a228e3ee0 | WebPDecodeARGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cc476b7a228e3ee0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_data arg_data_size arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_cc476b7a228e3ee0(request := request)
+
+# capi_7050e504f2cc5009 | WebPDecodeARGBInto | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7050e504f2cc5009:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    private: size_t: arg_output_buffer_size
+    private: int: arg_output_stride
+    required: context arg_data arg_data_size arg_output_buffer arg_output_buffer_size arg_output_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_output_buffer
+        argumentsVector[3] := arg_output_buffer_size
+        argumentsVector[4] := arg_output_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_7050e504f2cc5009(request := request)
+
+# capi_acf44acd46b24af9 | WebPDecodeBGR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_acf44acd46b24af9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_data arg_data_size arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_acf44acd46b24af9(request := request)
+
+# capi_02837e3b1257497e | WebPDecodeBGRA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_02837e3b1257497e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_data arg_data_size arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_02837e3b1257497e(request := request)
+
+# capi_c82e687311322e00 | WebPDecodeBGRAInto | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c82e687311322e00:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    private: size_t: arg_output_buffer_size
+    private: int: arg_output_stride
+    required: context arg_data arg_data_size arg_output_buffer arg_output_buffer_size arg_output_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_output_buffer
+        argumentsVector[3] := arg_output_buffer_size
+        argumentsVector[4] := arg_output_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_c82e687311322e00(request := request)
+
+# capi_dfc8b2d3fbe836af | WebPDecodeBGRInto | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dfc8b2d3fbe836af:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    private: size_t: arg_output_buffer_size
+    private: int: arg_output_stride
+    required: context arg_data arg_data_size arg_output_buffer arg_output_buffer_size arg_output_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_output_buffer
+        argumentsVector[3] := arg_output_buffer_size
+        argumentsVector[4] := arg_output_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_dfc8b2d3fbe836af(request := request)
+
+# capi_4b9f63238488dda1 | WebPDecodeRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4b9f63238488dda1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_data arg_data_size arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_4b9f63238488dda1(request := request)
+
+# capi_bc8d3e78c0477a13 | WebPDecodeRGBA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bc8d3e78c0477a13:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_data arg_data_size arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_bc8d3e78c0477a13(request := request)
+
+# capi_c1b65e9bbb83cc6d | WebPDecodeRGBAInto | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c1b65e9bbb83cc6d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    private: size_t: arg_output_buffer_size
+    private: int: arg_output_stride
+    required: context arg_data arg_data_size arg_output_buffer arg_output_buffer_size arg_output_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_output_buffer
+        argumentsVector[3] := arg_output_buffer_size
+        argumentsVector[4] := arg_output_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_c1b65e9bbb83cc6d(request := request)
+
+# capi_45e3764ce25cc545 | WebPDecodeRGBInto | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_45e3764ce25cc545:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    private: size_t: arg_output_buffer_size
+    private: int: arg_output_stride
+    required: context arg_data arg_data_size arg_output_buffer arg_output_buffer_size arg_output_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_output_buffer
+        argumentsVector[3] := arg_output_buffer_size
+        argumentsVector[4] := arg_output_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_45e3764ce25cc545(request := request)
+
+# capi_fc1103b16018c4f2 | WebPDecodeYUV | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fc1103b16018c4f2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    private: @BridgeAbi\Pointer: arg_u
+    private: @BridgeAbi\Pointer: arg_v
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_uv_stride
+    required: context arg_data arg_data_size arg_width arg_height arg_u arg_v arg_stride arg_uv_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        argumentsVector[4] := arg_u
+        argumentsVector[5] := arg_v
+        argumentsVector[6] := arg_stride
+        argumentsVector[7] := arg_uv_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_media_libwebp\capi_fc1103b16018c4f2(request := request)
+
+# capi_2a8dbbe51df85a97 | WebPDecodeYUVInto | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2a8dbbe51df85a97:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_luma
+    private: size_t: arg_luma_size
+    private: int: arg_luma_stride
+    private: @BridgeAbi\Pointer: arg_u
+    private: size_t: arg_u_size
+    private: int: arg_u_stride
+    private: @BridgeAbi\Pointer: arg_v
+    private: size_t: arg_v_size
+    private: int: arg_v_stride
+    required: context arg_data arg_data_size arg_luma arg_luma_size arg_luma_stride arg_u arg_u_size arg_u_stride arg_v arg_v_size arg_v_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 11)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_luma
+        argumentsVector[3] := arg_luma_size
+        argumentsVector[4] := arg_luma_stride
+        argumentsVector[5] := arg_u
+        argumentsVector[6] := arg_u_size
+        argumentsVector[7] := arg_u_stride
+        argumentsVector[8] := arg_v
+        argumentsVector[9] := arg_v_size
+        argumentsVector[10] := arg_v_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 11)
+        return: C99Calls_media_libwebp\capi_2a8dbbe51df85a97(request := request)
+
+# capi_3204c87f4198c840 | WebPDemux | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3204c87f4198c840:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_3204c87f4198c840(request := request)
+
+# capi_fdd599e080b05f82 | WebPDemuxDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fdd599e080b05f82:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dmux
+    required: context arg_dmux
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_dmux
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_fdd599e080b05f82(request := request)
+
+# capi_b6c544d4c0221619 | WebPDemuxGetChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b6c544d4c0221619:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dmux
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    private: int: arg_chunk_number
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_dmux arg_fourcc arg_chunk_number arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_dmux
+        argumentsVector[1] := arg_fourcc
+        argumentsVector[2] := arg_chunk_number
+        argumentsVector[3] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_b6c544d4c0221619(request := request)
+
+# capi_91749a3286fe859c | WebPDemuxGetFrame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_91749a3286fe859c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dmux
+    private: int: arg_frame_number
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_dmux arg_frame_number arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_dmux
+        argumentsVector[1] := arg_frame_number
+        argumentsVector[2] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_91749a3286fe859c(request := request)
+
+# capi_299a4f1be02a42b0 | WebPDemuxGetI | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_299a4f1be02a42b0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dmux
+    private: @BridgeAbi\NativeValue: arg_feature
+    required: context arg_dmux arg_feature
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_dmux
+        argumentsVector[1] := arg_feature
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_299a4f1be02a42b0(request := request)
+
+# capi_7d7641b573db065d | WebPDemuxInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7d7641b573db065d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: int: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_7d7641b573db065d(request := request)
+
+# capi_10a1fda2e3ec0ba4 | WebPDemuxNextChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_10a1fda2e3ec0ba4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_10a1fda2e3ec0ba4(request := request)
+
+# capi_5524db8ae23c92ae | WebPDemuxNextFrame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5524db8ae23c92ae:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_5524db8ae23c92ae(request := request)
+
+# capi_8fd0075f38566ecf | WebPDemuxPartial | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8fd0075f38566ecf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\Pointer: arg_state
+    required: context arg_data arg_state
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_state
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_8fd0075f38566ecf(request := request)
+
+# capi_698356ffdf68dc4a | WebPDemuxPrevChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_698356ffdf68dc4a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_698356ffdf68dc4a(request := request)
+
+# capi_76f0738567f8ad79 | WebPDemuxPrevFrame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_76f0738567f8ad79:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_76f0738567f8ad79(request := request)
+
+# capi_20a1b105fc736cfa | WebPDemuxReleaseChunkIterator | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_20a1b105fc736cfa:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_20a1b105fc736cfa(request := request)
+
+# capi_ad8121c5f1924fc7 | WebPDemuxReleaseIterator | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ad8121c5f1924fc7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_iter
+    required: context arg_iter
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_iter
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_ad8121c5f1924fc7(request := request)
+
+# capi_3a66edfca53c289c | WebPEncode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3a66edfca53c289c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_config arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_config
+        argumentsVector[1] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_3a66edfca53c289c(request := request)
+
+# capi_11353bcd24426031 | WebPEncodeBGR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_11353bcd24426031:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_bgr
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: float: arg_quality_factor
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_bgr arg_width arg_height arg_stride arg_quality_factor arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_bgr
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_quality_factor
+        argumentsVector[5] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_libwebp\capi_11353bcd24426031(request := request)
+
+# capi_21425cae84b9447b | WebPEncodeBGRA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_21425cae84b9447b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_bgra
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: float: arg_quality_factor
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_bgra arg_width arg_height arg_stride arg_quality_factor arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_bgra
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_quality_factor
+        argumentsVector[5] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_libwebp\capi_21425cae84b9447b(request := request)
+
+# capi_a034e6bffe8912dd | WebPEncodeLosslessBGR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a034e6bffe8912dd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_bgr
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_bgr arg_width arg_height arg_stride arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_bgr
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_a034e6bffe8912dd(request := request)
+
+# capi_e5a390aaaab8bf80 | WebPEncodeLosslessBGRA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e5a390aaaab8bf80:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_bgra
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_bgra arg_width arg_height arg_stride arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_bgra
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_e5a390aaaab8bf80(request := request)
+
+# capi_8f3f71e28ae90bc4 | WebPEncodeLosslessRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8f3f71e28ae90bc4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_rgb
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_rgb arg_width arg_height arg_stride arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_rgb
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_8f3f71e28ae90bc4(request := request)
+
+# capi_9c0f880d78e94f4e | WebPEncodeLosslessRGBA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9c0f880d78e94f4e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_rgba
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_rgba arg_width arg_height arg_stride arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_rgba
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_9c0f880d78e94f4e(request := request)
+
+# capi_4e3a9aecffd47348 | WebPEncodeRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4e3a9aecffd47348:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_rgb
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: float: arg_quality_factor
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_rgb arg_width arg_height arg_stride arg_quality_factor arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_rgb
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_quality_factor
+        argumentsVector[5] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_libwebp\capi_4e3a9aecffd47348(request := request)
+
+# capi_7a9b281277c1c9f6 | WebPEncodeRGBA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7a9b281277c1c9f6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_rgba
+    private: int: arg_width
+    private: int: arg_height
+    private: int: arg_stride
+    private: float: arg_quality_factor
+    private: @BridgeAbi\Pointer: arg_output
+    required: context arg_rgba arg_width arg_height arg_stride arg_quality_factor arg_output
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_rgba
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_quality_factor
+        argumentsVector[5] := arg_output
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_libwebp\capi_7a9b281277c1c9f6(request := request)
+
+# capi_3cb9e938104f69fa | WebPFree | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3cb9e938104f69fa:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_ptr
+    required: context arg_ptr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_ptr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_3cb9e938104f69fa(request := request)
+
+# capi_d20537252f8d2b7d | WebPFreeDecBuffer | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d20537252f8d2b7d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buffer
+    required: context arg_buffer
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_buffer
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_d20537252f8d2b7d(request := request)
+
+# capi_c741ecf142d92c30 | WebPGetFeatures | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c741ecf142d92c30:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_features
+    required: context arg_data arg_data_size arg_features
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_features
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_c741ecf142d92c30(request := request)
+
+# capi_16104e47d61a86fa | WebPGetFeaturesInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_16104e47d61a86fa:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: size_t: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: int: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_16104e47d61a86fa(request := request)
+
+# capi_7c1bbc2db18b2bae | WebPGetInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7c1bbc2db18b2bae:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_data arg_data_size arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_7c1bbc2db18b2bae(request := request)
+
+# capi_bf53114ed94e0da4 | WebPIAppend | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bf53114ed94e0da4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    required: context arg_idec arg_data arg_data_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_idec
+        argumentsVector[1] := arg_data
+        argumentsVector[2] := arg_data_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_bf53114ed94e0da4(request := request)
+
+# capi_c2c085d0415ee669 | WebPIDecGetRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c2c085d0415ee669:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    private: @BridgeAbi\Pointer: arg_last_y
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    private: @BridgeAbi\Pointer: arg_stride
+    required: context arg_idec arg_last_y arg_width arg_height arg_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_idec
+        argumentsVector[1] := arg_last_y
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        argumentsVector[4] := arg_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_c2c085d0415ee669(request := request)
+
+# capi_b2d698f8b40eca13 | WebPIDecGetYUV | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b2d698f8b40eca13:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    private: @BridgeAbi\Pointer: arg_last_y
+    private: @BridgeAbi\Pointer: arg_u
+    private: @BridgeAbi\Pointer: arg_v
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_uv_stride
+    required: context arg_idec arg_last_y arg_u arg_v arg_width arg_height arg_stride arg_uv_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_idec
+        argumentsVector[1] := arg_last_y
+        argumentsVector[2] := arg_u
+        argumentsVector[3] := arg_v
+        argumentsVector[4] := arg_width
+        argumentsVector[5] := arg_height
+        argumentsVector[6] := arg_stride
+        argumentsVector[7] := arg_uv_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_media_libwebp\capi_b2d698f8b40eca13(request := request)
+
+# capi_40d124326ab6c82f | WebPIDecGetYUVA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_40d124326ab6c82f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    private: @BridgeAbi\Pointer: arg_last_y
+    private: @BridgeAbi\Pointer: arg_u
+    private: @BridgeAbi\Pointer: arg_v
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_uv_stride
+    private: @BridgeAbi\Pointer: arg_a_stride
+    required: context arg_idec arg_last_y arg_u arg_v arg_a arg_width arg_height arg_stride arg_uv_stride arg_a_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 10)
+        argumentsVector[0] := arg_idec
+        argumentsVector[1] := arg_last_y
+        argumentsVector[2] := arg_u
+        argumentsVector[3] := arg_v
+        argumentsVector[4] := arg_a
+        argumentsVector[5] := arg_width
+        argumentsVector[6] := arg_height
+        argumentsVector[7] := arg_stride
+        argumentsVector[8] := arg_uv_stride
+        argumentsVector[9] := arg_a_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
+        return: C99Calls_media_libwebp\capi_40d124326ab6c82f(request := request)
+
+# capi_b7074d203398c28e | WebPIDecode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b7074d203398c28e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_data arg_data_size arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_b7074d203398c28e(request := request)
+
+# capi_3decc44ce71f3c18 | WebPIDecodedArea | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3decc44ce71f3c18:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    private: @BridgeAbi\Pointer: arg_left
+    private: @BridgeAbi\Pointer: arg_top
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_idec arg_left arg_top arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_idec
+        argumentsVector[1] := arg_left
+        argumentsVector[2] := arg_top
+        argumentsVector[3] := arg_width
+        argumentsVector[4] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_3decc44ce71f3c18(request := request)
+
+# capi_bce7062b00b5902f | WebPIDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bce7062b00b5902f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    required: context arg_idec
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_idec
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_bce7062b00b5902f(request := request)
+
+# capi_0c211d5c4434c924 | WebPINewDecoder | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0c211d5c4434c924:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    required: context arg_output_buffer
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_output_buffer
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_0c211d5c4434c924(request := request)
+
+# capi_7ff7f15c485b24fd | WebPINewRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7ff7f15c485b24fd:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_csp
+    private: @BridgeAbi\Pointer: arg_output_buffer
+    private: size_t: arg_output_buffer_size
+    private: int: arg_output_stride
+    required: context arg_csp arg_output_buffer arg_output_buffer_size arg_output_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_csp
+        argumentsVector[1] := arg_output_buffer
+        argumentsVector[2] := arg_output_buffer_size
+        argumentsVector[3] := arg_output_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_7ff7f15c485b24fd(request := request)
+
+# capi_0059a7469d5b820e | WebPINewYUV | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0059a7469d5b820e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_luma
+    private: size_t: arg_luma_size
+    private: int: arg_luma_stride
+    private: @BridgeAbi\Pointer: arg_u
+    private: size_t: arg_u_size
+    private: int: arg_u_stride
+    private: @BridgeAbi\Pointer: arg_v
+    private: size_t: arg_v_size
+    private: int: arg_v_stride
+    required: context arg_luma arg_luma_size arg_luma_stride arg_u arg_u_size arg_u_stride arg_v arg_v_size arg_v_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 9)
+        argumentsVector[0] := arg_luma
+        argumentsVector[1] := arg_luma_size
+        argumentsVector[2] := arg_luma_stride
+        argumentsVector[3] := arg_u
+        argumentsVector[4] := arg_u_size
+        argumentsVector[5] := arg_u_stride
+        argumentsVector[6] := arg_v
+        argumentsVector[7] := arg_v_size
+        argumentsVector[8] := arg_v_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
+        return: C99Calls_media_libwebp\capi_0059a7469d5b820e(request := request)
+
+# capi_2cee5b557c32f941 | WebPINewYUVA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2cee5b557c32f941:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_luma
+    private: size_t: arg_luma_size
+    private: int: arg_luma_stride
+    private: @BridgeAbi\Pointer: arg_u
+    private: size_t: arg_u_size
+    private: int: arg_u_stride
+    private: @BridgeAbi\Pointer: arg_v
+    private: size_t: arg_v_size
+    private: int: arg_v_stride
+    private: @BridgeAbi\Pointer: arg_a
+    private: size_t: arg_a_size
+    private: int: arg_a_stride
+    required: context arg_luma arg_luma_size arg_luma_stride arg_u arg_u_size arg_u_stride arg_v arg_v_size arg_v_stride arg_a arg_a_size arg_a_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 12)
+        argumentsVector[0] := arg_luma
+        argumentsVector[1] := arg_luma_size
+        argumentsVector[2] := arg_luma_stride
+        argumentsVector[3] := arg_u
+        argumentsVector[4] := arg_u_size
+        argumentsVector[5] := arg_u_stride
+        argumentsVector[6] := arg_v
+        argumentsVector[7] := arg_v_size
+        argumentsVector[8] := arg_v_stride
+        argumentsVector[9] := arg_a
+        argumentsVector[10] := arg_a_size
+        argumentsVector[11] := arg_a_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 12)
+        return: C99Calls_media_libwebp\capi_2cee5b557c32f941(request := request)
+
+# capi_ef922be3d8759220 | WebPIUpdate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ef922be3d8759220:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_idec
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    required: context arg_idec arg_data arg_data_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_idec
+        argumentsVector[1] := arg_data
+        argumentsVector[2] := arg_data_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_ef922be3d8759220(request := request)
+
+# capi_1b850d7d394cb499 | WebPInitDecBuffer | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1b850d7d394cb499:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buffer
+    required: context arg_buffer
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_buffer
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_1b850d7d394cb499(request := request)
+
+# capi_75c532d2ee127464 | WebPInitDecBufferInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_75c532d2ee127464:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_75c532d2ee127464(request := request)
+
+# capi_f5a5d54ac7373102 | WebPInitDecoderConfig | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f5a5d54ac7373102:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_f5a5d54ac7373102(request := request)
+
+# capi_a70d581cb47c50cf | WebPInitDecoderConfigInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a70d581cb47c50cf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_a70d581cb47c50cf(request := request)
+
+# capi_f6024dfd2dc0da83 | WebPIsAlphaMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f6024dfd2dc0da83:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_mode
+    required: context arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_f6024dfd2dc0da83(request := request)
+
+# capi_488d43f9ec949f60 | WebPIsPremultipliedMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_488d43f9ec949f60:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_mode
+    required: context arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_488d43f9ec949f60(request := request)
+
+# capi_2dee8587081f65cc | WebPIsRGBMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2dee8587081f65cc:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_mode
+    required: context arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_2dee8587081f65cc(request := request)
+
+# capi_07bd0548b060a900 | WebPMalloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_07bd0548b060a900:
+    private: @: context
+    private: size_t: arg_size
+    required: context arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_07bd0548b060a900(request := request)
+
+# capi_338aa5b20e2e9a84 | WebPMemoryWrite | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_338aa5b20e2e9a84:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_data_size
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_data arg_data_size arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_data
+        argumentsVector[1] := arg_data_size
+        argumentsVector[2] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_338aa5b20e2e9a84(request := request)
+
+# capi_112432d11545be18 | WebPMemoryWriterClear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_112432d11545be18:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_writer
+    required: context arg_writer
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_writer
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_112432d11545be18(request := request)
+
+# capi_d1f8d903f7ae051a | WebPMemoryWriterInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d1f8d903f7ae051a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_writer
+    required: context arg_writer
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_writer
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_d1f8d903f7ae051a(request := request)
+
+# capi_92cd8b0256c94397 | WebPMuxAssemble | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_92cd8b0256c94397:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_assembled_data
+    required: context arg_mux arg_assembled_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_assembled_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_92cd8b0256c94397(request := request)
+
+# capi_4e495e7a65bdb14b | WebPMuxCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4e495e7a65bdb14b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_bitstream
+    private: int: arg_copy_data
+    required: context arg_bitstream arg_copy_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_bitstream
+        argumentsVector[1] := arg_copy_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_4e495e7a65bdb14b(request := request)
+
+# capi_c67f2c99f5ae8dc2 | WebPMuxCreateInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c67f2c99f5ae8dc2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    private: int: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_c67f2c99f5ae8dc2(request := request)
+
+# capi_4ae08005508cae8b | WebPMuxDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4ae08005508cae8b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    required: context arg_mux
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mux
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_4ae08005508cae8b(request := request)
+
+# capi_7b617a39a3d0712a | WebPMuxDeleteChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7b617a39a3d0712a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    required: context arg_mux arg_fourcc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_fourcc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_7b617a39a3d0712a(request := request)
+
+# capi_b1f340c9d7d08b34 | WebPMuxDeleteFrame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b1f340c9d7d08b34:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: unsigned: arg_nth
+    required: context arg_mux arg_nth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_nth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_b1f340c9d7d08b34(request := request)
+
+# capi_0d295b5817b0c8a5 | WebPMuxGetAnimationParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0d295b5817b0c8a5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_params
+    required: context arg_mux arg_params
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_params
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_0d295b5817b0c8a5(request := request)
+
+# capi_2e8cb8d63b3f2d90 | WebPMuxGetCanvasSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2e8cb8d63b3f2d90:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_width
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_mux arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_2e8cb8d63b3f2d90(request := request)
+
+# capi_52e3cd93051553c8 | WebPMuxGetChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_52e3cd93051553c8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    private: @BridgeAbi\Pointer: arg_chunk_data
+    required: context arg_mux arg_fourcc arg_chunk_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_fourcc
+        argumentsVector[2] := arg_chunk_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_52e3cd93051553c8(request := request)
+
+# capi_8f8c59b620975263 | WebPMuxGetFeatures | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8f8c59b620975263:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_flags
+    required: context arg_mux arg_flags
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_flags
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_8f8c59b620975263(request := request)
+
+# capi_546caf516e3a1cb7 | WebPMuxGetFrame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_546caf516e3a1cb7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: unsigned: arg_nth
+    private: @BridgeAbi\Pointer: arg_frame
+    required: context arg_mux arg_nth arg_frame
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_nth
+        argumentsVector[2] := arg_frame
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_546caf516e3a1cb7(request := request)
+
+# capi_98e2050dd796478f | WebPMuxNew | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_98e2050dd796478f:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_media_libwebp\capi_98e2050dd796478f(request := request)
+
+# capi_553417cff9b70485 | WebPMuxNumChunks | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_553417cff9b70485:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\NativeValue: arg_id
+    private: @BridgeAbi\Pointer: arg_num_elements
+    required: context arg_mux arg_id arg_num_elements
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_id
+        argumentsVector[2] := arg_num_elements
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_553417cff9b70485(request := request)
+
+# capi_b86c576fa2d14c62 | WebPMuxPushFrame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b86c576fa2d14c62:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_frame
+    private: int: arg_copy_data
+    required: context arg_mux arg_frame arg_copy_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_frame
+        argumentsVector[2] := arg_copy_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_b86c576fa2d14c62(request := request)
+
+# capi_e2f8107d9aa69ed5 | WebPMuxSetAnimationParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e2f8107d9aa69ed5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_params
+    required: context arg_mux arg_params
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_params
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_e2f8107d9aa69ed5(request := request)
+
+# capi_71108fe4dc023c97 | WebPMuxSetCanvasSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_71108fe4dc023c97:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: int: arg_width
+    private: int: arg_height
+    required: context arg_mux arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_71108fe4dc023c97(request := request)
+
+# capi_55e09cd02e043d3a | WebPMuxSetChunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55e09cd02e043d3a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\NativeArray: arg_fourcc
+    private: @BridgeAbi\Pointer: arg_chunk_data
+    private: int: arg_copy_data
+    required: context arg_mux arg_fourcc arg_chunk_data arg_copy_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_fourcc
+        argumentsVector[2] := arg_chunk_data
+        argumentsVector[3] := arg_copy_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_55e09cd02e043d3a(request := request)
+
+# capi_7d7fc335f32bad84 | WebPMuxSetImage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7d7fc335f32bad84:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mux
+    private: @BridgeAbi\Pointer: arg_bitstream
+    private: int: arg_copy_data
+    required: context arg_mux arg_bitstream arg_copy_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mux
+        argumentsVector[1] := arg_bitstream
+        argumentsVector[2] := arg_copy_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_7d7fc335f32bad84(request := request)
+
+# capi_5e113a2544a5e9d5 | WebPNewInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5e113a2544a5e9d5:
+    private: @: context
+    private: int: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_5e113a2544a5e9d5(request := request)
+
+# capi_3855bbfb12460cb1 | WebPPictureARGBToYUVA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3855bbfb12460cb1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\NativeValue: arg_arg2
+    required: context arg_picture arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_3855bbfb12460cb1(request := request)
+
+# capi_efc7ce8b34c5de44 | WebPPictureARGBToYUVADithered | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_efc7ce8b34c5de44:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\NativeValue: arg_colorspace
+    private: float: arg_dithering
+    required: context arg_picture arg_colorspace arg_dithering
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_colorspace
+        argumentsVector[2] := arg_dithering
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_efc7ce8b34c5de44(request := request)
+
+# capi_c6293a0054d472f3 | WebPPictureAlloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c6293a0054d472f3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_c6293a0054d472f3(request := request)
+
+# capi_b0af5fbd0891501e | WebPPictureCopy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b0af5fbd0891501e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_src
+    private: @BridgeAbi\Pointer: arg_dst
+    required: context arg_src arg_dst
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_src
+        argumentsVector[1] := arg_dst
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_b0af5fbd0891501e(request := request)
+
+# capi_554798a652cb77cd | WebPPictureCrop | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_554798a652cb77cd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: int: arg_left
+    private: int: arg_top
+    private: int: arg_width
+    private: int: arg_height
+    required: context arg_picture arg_left arg_top arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_left
+        argumentsVector[2] := arg_top
+        argumentsVector[3] := arg_width
+        argumentsVector[4] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_libwebp\capi_554798a652cb77cd(request := request)
+
+# capi_2e616f07a958eee0 | WebPPictureDistortion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2e616f07a958eee0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_src
+    private: @BridgeAbi\Pointer: arg_ref
+    private: int: arg_metric_type
+    private: @BridgeAbi\NativeArray: arg_result
+    required: context arg_src arg_ref arg_metric_type arg_result
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_src
+        argumentsVector[1] := arg_ref
+        argumentsVector[2] := arg_metric_type
+        argumentsVector[3] := arg_result
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_libwebp\capi_2e616f07a958eee0(request := request)
+
+# capi_d68dbbff80857238 | WebPPictureFree | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d68dbbff80857238:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_d68dbbff80857238(request := request)
+
+# capi_82525eb4e2140649 | WebPPictureHasTransparency | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_82525eb4e2140649:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_82525eb4e2140649(request := request)
+
+# capi_9b6600820a66fa70 | WebPPictureImportBGR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9b6600820a66fa70:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\Pointer: arg_bgr
+    private: int: arg_bgr_stride
+    required: context arg_picture arg_bgr arg_bgr_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_bgr
+        argumentsVector[2] := arg_bgr_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_9b6600820a66fa70(request := request)
+
+# capi_3fabaaadcf2b9009 | WebPPictureImportBGRA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3fabaaadcf2b9009:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\Pointer: arg_bgra
+    private: int: arg_bgra_stride
+    required: context arg_picture arg_bgra arg_bgra_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_bgra
+        argumentsVector[2] := arg_bgra_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_3fabaaadcf2b9009(request := request)
+
+# capi_0b4ffb27024b6476 | WebPPictureImportBGRX | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0b4ffb27024b6476:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\Pointer: arg_bgrx
+    private: int: arg_bgrx_stride
+    required: context arg_picture arg_bgrx arg_bgrx_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_bgrx
+        argumentsVector[2] := arg_bgrx_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_0b4ffb27024b6476(request := request)
+
+# capi_ef4ae24ae06a305d | WebPPictureImportRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ef4ae24ae06a305d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\Pointer: arg_rgb
+    private: int: arg_rgb_stride
+    required: context arg_picture arg_rgb arg_rgb_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_rgb
+        argumentsVector[2] := arg_rgb_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_ef4ae24ae06a305d(request := request)
+
+# capi_46fff7a4c70ddf21 | WebPPictureImportRGBA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_46fff7a4c70ddf21:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\Pointer: arg_rgba
+    private: int: arg_rgba_stride
+    required: context arg_picture arg_rgba arg_rgba_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_rgba
+        argumentsVector[2] := arg_rgba_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_46fff7a4c70ddf21(request := request)
+
+# capi_a920d631d26adc6b | WebPPictureImportRGBX | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a920d631d26adc6b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: @BridgeAbi\Pointer: arg_rgbx
+    private: int: arg_rgbx_stride
+    required: context arg_picture arg_rgbx arg_rgbx_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_rgbx
+        argumentsVector[2] := arg_rgbx_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_a920d631d26adc6b(request := request)
+
+# capi_363ed8a9161e8e96 | WebPPictureInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_363ed8a9161e8e96:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_363ed8a9161e8e96(request := request)
+
+# capi_e5338d740ac471af | WebPPictureInitInternal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e5338d740ac471af:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_libwebp\capi_e5338d740ac471af(request := request)
+
+# capi_b0d4e07f72c1625e | WebPPictureIsView | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b0d4e07f72c1625e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_b0d4e07f72c1625e(request := request)
+
+# capi_26c23d0e50a69b94 | WebPPictureRescale | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_26c23d0e50a69b94:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    private: int: arg_width
+    private: int: arg_height
+    required: context arg_picture arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_picture
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_libwebp\capi_26c23d0e50a69b94(request := request)
+
+# capi_fadabf15267dc761 | WebPPictureSharpARGBToYUVA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fadabf15267dc761:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_fadabf15267dc761(request := request)
+
+# capi_6dde8040c7426fc4 | WebPPictureSmartARGBToYUVA | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6dde8040c7426fc4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_6dde8040c7426fc4(request := request)
+
+# capi_21241bef99fb79c2 | WebPPictureView | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_21241bef99fb79c2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_src
+    private: int: arg_left
+    private: int: arg_top
+    private: int: arg_width
+    private: int: arg_height
+    private: @BridgeAbi\Pointer: arg_dst
+    required: context arg_src arg_left arg_top arg_width arg_height arg_dst
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_src
+        argumentsVector[1] := arg_left
+        argumentsVector[2] := arg_top
+        argumentsVector[3] := arg_width
+        argumentsVector[4] := arg_height
+        argumentsVector[5] := arg_dst
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_libwebp\capi_21241bef99fb79c2(request := request)
+
+# capi_d49fe368a3e3a503 | WebPPictureYUVAToARGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d49fe368a3e3a503:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_picture
+    required: context arg_picture
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_picture
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_d49fe368a3e3a503(request := request)
+
+# capi_efc409fc96fe2be2 | WebPPlaneDistortion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_efc409fc96fe2be2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_src
+    private: size_t: arg_src_stride
+    private: @BridgeAbi\Pointer: arg_ref
+    private: size_t: arg_ref_stride
+    private: int: arg_width
+    private: int: arg_height
+    private: size_t: arg_x_step
+    private: int: arg_type
+    private: @BridgeAbi\Pointer: arg_distortion
+    private: @BridgeAbi\Pointer: arg_result
+    required: context arg_src arg_src_stride arg_ref arg_ref_stride arg_width arg_height arg_x_step arg_type arg_distortion arg_result
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 10)
+        argumentsVector[0] := arg_src
+        argumentsVector[1] := arg_src_stride
+        argumentsVector[2] := arg_ref
+        argumentsVector[3] := arg_ref_stride
+        argumentsVector[4] := arg_width
+        argumentsVector[5] := arg_height
+        argumentsVector[6] := arg_x_step
+        argumentsVector[7] := arg_type
+        argumentsVector[8] := arg_distortion
+        argumentsVector[9] := arg_result
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
+        return: C99Calls_media_libwebp\capi_efc409fc96fe2be2(request := request)
+
+# capi_c415a924a107d3a6 | WebPValidateConfig | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c415a924a107d3a6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_c415a924a107d3a6(request := request)
+
+# capi_08225e06c96dde3f | WebPValidateDecoderConfig | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_08225e06c96dde3f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_config
+    required: context arg_config
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_config
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_libwebp\capi_08225e06c96dde3f(request := request)

@@ -627,3 +627,1189 @@ C99Direct_capi_083f8084ae837c48:
         L2:
             return: c.getCWTScaleLength(N)
 
+
+# capi_211e472aa0d2e50a | conv_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_211e472aa0d2e50a:
+    private: @: context
+    private: int: arg_N
+    private: int: arg_L
+    required: context arg_N arg_L
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_N
+        argumentsVector[1] := arg_L
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_211e472aa0d2e50a(request := request)
+
+# capi_d675fb6f8a0a8996 | cwt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d675fb6f8a0a8996:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_d675fb6f8a0a8996(request := request)
+
+# capi_bc0457d07f3f13ac | cwt_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bc0457d07f3f13ac:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_object
+    required: context arg_object
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_object
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_bc0457d07f3f13ac(request := request)
+
+# capi_de5b76bbc2a5a5df | cwt_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_de5b76bbc2a5a5df:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_wave
+    private: double: arg_param
+    private: int: arg_siglength
+    private: double: arg_dt
+    private: int: arg_J
+    required: context arg_wave arg_param arg_siglength arg_dt arg_J
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_wave
+        argumentsVector[1] := arg_param
+        argumentsVector[2] := arg_siglength
+        argumentsVector[3] := arg_dt
+        argumentsVector[4] := arg_J
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_wavelib\capi_de5b76bbc2a5a5df(request := request)
+
+# capi_a89e9ec527fed634 | cwt_summary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a89e9ec527fed634:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    required: context arg_wt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_a89e9ec527fed634(request := request)
+
+# capi_d610d69a996555e0 | denoise | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d610d69a996555e0:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_obj
+    private: @BridgeAbi\Pointer: arg_signal
+    private: @BridgeAbi\Pointer: arg_denoised
+    required: context arg_obj arg_signal arg_denoised
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_obj
+        argumentsVector[1] := arg_signal
+        argumentsVector[2] := arg_denoised
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_d610d69a996555e0(request := request)
+
+# capi_9642732f986c3705 | denoise_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9642732f986c3705:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_object
+    required: context arg_object
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_object
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_9642732f986c3705(request := request)
+
+# capi_db1209f59b05c66c | denoise_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_db1209f59b05c66c:
+    private: @: context
+    private: int: arg_length
+    private: int: arg_J
+    private: @BridgeAbi\Pointer: arg_wname
+    required: context arg_length arg_J arg_wname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_length
+        argumentsVector[1] := arg_J
+        argumentsVector[2] := arg_wname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_db1209f59b05c66c(request := request)
+
+# capi_f6555ebbfb3adab5 | dispWT2Coeffs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f6555ebbfb3adab5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_A
+    private: int: arg_row
+    private: int: arg_col
+    required: context arg_A arg_row arg_col
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_A
+        argumentsVector[1] := arg_row
+        argumentsVector[2] := arg_col
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_f6555ebbfb3adab5(request := request)
+
+# capi_43f032a6b968a7fa | dwpt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_43f032a6b968a7fa:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_43f032a6b968a7fa(request := request)
+
+# capi_895eada2929b4390 | dwt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_895eada2929b4390:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_895eada2929b4390(request := request)
+
+# capi_91055192f2ec3460 | dwt2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_91055192f2ec3460:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_91055192f2ec3460(request := request)
+
+# capi_f17cead4809255ae | fft_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f17cead4809255ae:
+    private: @: context
+    private: int: arg_N
+    private: int: arg_sgn
+    required: context arg_N arg_sgn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_N
+        argumentsVector[1] := arg_sgn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_f17cead4809255ae(request := request)
+
+# capi_f9816f5992956126 | fft_real_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f9816f5992956126:
+    private: @: context
+    private: int: arg_N
+    private: int: arg_sgn
+    required: context arg_N arg_sgn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_N
+        argumentsVector[1] := arg_sgn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_f9816f5992956126(request := request)
+
+# capi_e570752fc1ab069e | getDWPTCoeffs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e570752fc1ab069e:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: int: arg_X
+    private: int: arg_Y
+    private: @BridgeAbi\Pointer: arg_coeffs
+    private: int: arg_N
+    required: context arg_wt arg_X arg_Y arg_coeffs arg_N
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_X
+        argumentsVector[2] := arg_Y
+        argumentsVector[3] := arg_coeffs
+        argumentsVector[4] := arg_N
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_wavelib\capi_e570752fc1ab069e(request := request)
+
+# capi_4a1f3d25be4691a1 | getDWPTNodelength | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4a1f3d25be4691a1:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: int: arg_X
+    required: context arg_wt arg_X
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_X
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_4a1f3d25be4691a1(request := request)
+
+# capi_0c1d0e18a62c03e8 | getDWTRecCoeff | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0c1d0e18a62c03e8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_coeff
+    private: @BridgeAbi\Pointer: arg_length
+    private: @BridgeAbi\Pointer: arg_ctype
+    private: @BridgeAbi\Pointer: arg_ext
+    private: int: arg_level
+    private: int: arg_J
+    private: @BridgeAbi\Pointer: arg_lpr
+    private: @BridgeAbi\Pointer: arg_hpr
+    private: int: arg_lf
+    private: int: arg_siglength
+    private: @BridgeAbi\Pointer: arg_reccoeff
+    required: context arg_coeff arg_length arg_ctype arg_ext arg_level arg_J arg_lpr arg_hpr arg_lf arg_siglength arg_reccoeff
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 11)
+        argumentsVector[0] := arg_coeff
+        argumentsVector[1] := arg_length
+        argumentsVector[2] := arg_ctype
+        argumentsVector[3] := arg_ext
+        argumentsVector[4] := arg_level
+        argumentsVector[5] := arg_J
+        argumentsVector[6] := arg_lpr
+        argumentsVector[7] := arg_hpr
+        argumentsVector[8] := arg_lf
+        argumentsVector[9] := arg_siglength
+        argumentsVector[10] := arg_reccoeff
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 11)
+        return: C99Calls_base_wavelib\capi_0c1d0e18a62c03e8(request := request)
+
+# capi_868cb5a788edd286 | getDWTmra | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_868cb5a788edd286:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wavecoeffs
+    required: context arg_wt arg_wavecoeffs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wavecoeffs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_868cb5a788edd286(request := request)
+
+# capi_4e368fa64c89e437 | getMODWTmra | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4e368fa64c89e437:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wavecoeffs
+    required: context arg_wt arg_wavecoeffs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wavecoeffs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_4e368fa64c89e437(request := request)
+
+# capi_b2f5e120252935c9 | getSWTmra | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b2f5e120252935c9:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wavecoeffs
+    required: context arg_wt arg_wavecoeffs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wavecoeffs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_b2f5e120252935c9(request := request)
+
+# capi_7decb97f79f1ddb0 | getWT2Coeffs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7decb97f79f1ddb0:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wcoeffs
+    private: int: arg_level
+    private: @BridgeAbi\Pointer: arg_type
+    private: @BridgeAbi\Pointer: arg_rows
+    private: @BridgeAbi\Pointer: arg_cols
+    required: context arg_wt arg_wcoeffs arg_level arg_type arg_rows arg_cols
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wcoeffs
+        argumentsVector[2] := arg_level
+        argumentsVector[3] := arg_type
+        argumentsVector[4] := arg_rows
+        argumentsVector[5] := arg_cols
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_base_wavelib\capi_7decb97f79f1ddb0(request := request)
+
+# capi_60ebd134b37cc450 | getWTREECoeffs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_60ebd134b37cc450:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: int: arg_X
+    private: int: arg_Y
+    private: @BridgeAbi\Pointer: arg_coeffs
+    private: int: arg_N
+    required: context arg_wt arg_X arg_Y arg_coeffs arg_N
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_X
+        argumentsVector[2] := arg_Y
+        argumentsVector[3] := arg_coeffs
+        argumentsVector[4] := arg_N
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_wavelib\capi_60ebd134b37cc450(request := request)
+
+# capi_beeaeb65e382cfa3 | getWTREENodelength | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_beeaeb65e382cfa3:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: int: arg_X
+    required: context arg_wt arg_X
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_X
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_beeaeb65e382cfa3(request := request)
+
+# capi_d6cd8b2ded2a6820 | icwt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d6cd8b2ded2a6820:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_cwtop
+    required: context arg_wt arg_cwtop
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_cwtop
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_d6cd8b2ded2a6820(request := request)
+
+# capi_9db07e5a0b125fec | idwpt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9db07e5a0b125fec:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_dwtop
+    required: context arg_wt arg_dwtop
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_dwtop
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_9db07e5a0b125fec(request := request)
+
+# capi_5279029d14eeb6b2 | idwt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5279029d14eeb6b2:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_dwtop
+    required: context arg_wt arg_dwtop
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_dwtop
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_5279029d14eeb6b2(request := request)
+
+# capi_f4b9fc531a026ab8 | idwt2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f4b9fc531a026ab8:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wavecoeff
+    private: @BridgeAbi\Pointer: arg_oup
+    required: context arg_wt arg_wavecoeff arg_oup
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wavecoeff
+        argumentsVector[2] := arg_oup
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_f4b9fc531a026ab8(request := request)
+
+# capi_a8e56604ba74221f | imodwt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a8e56604ba74221f:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_dwtop
+    required: context arg_wt arg_dwtop
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_dwtop
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_a8e56604ba74221f(request := request)
+
+# capi_eb8b5adcab67359f | imodwt2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eb8b5adcab67359f:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wavecoeff
+    private: @BridgeAbi\Pointer: arg_oup
+    required: context arg_wt arg_wavecoeff arg_oup
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wavecoeff
+        argumentsVector[2] := arg_oup
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_eb8b5adcab67359f(request := request)
+
+# capi_d5e7efd9b40849da | iswt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d5e7efd9b40849da:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_swtop
+    required: context arg_wt arg_swtop
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_swtop
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_d5e7efd9b40849da(request := request)
+
+# capi_5f9fa70e79c28176 | iswt2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5f9fa70e79c28176:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_wavecoeffs
+    private: @BridgeAbi\Pointer: arg_oup
+    required: context arg_wt arg_wavecoeffs arg_oup
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_wavecoeffs
+        argumentsVector[2] := arg_oup
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_5f9fa70e79c28176(request := request)
+
+# capi_953e0b2b1aed8f89 | mad | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_953e0b2b1aed8f89:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    private: int: arg_N
+    required: context arg_x arg_N
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_N
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_953e0b2b1aed8f89(request := request)
+
+# capi_4cbfdb077a9212a6 | modwt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4cbfdb077a9212a6:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_4cbfdb077a9212a6(request := request)
+
+# capi_93500a763908665b | modwt2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_93500a763908665b:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_93500a763908665b(request := request)
+
+# capi_b0e045fa22c4dbad | modwtshrink | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b0e045fa22c4dbad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_signal
+    private: int: arg_N
+    private: int: arg_J
+    private: @BridgeAbi\Pointer: arg_wname
+    private: @BridgeAbi\Pointer: arg_cmethod
+    private: @BridgeAbi\Pointer: arg_ext
+    private: @BridgeAbi\Pointer: arg_thresh
+    private: @BridgeAbi\Pointer: arg_denoised
+    required: context arg_signal arg_N arg_J arg_wname arg_cmethod arg_ext arg_thresh arg_denoised
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_signal
+        argumentsVector[1] := arg_N
+        argumentsVector[2] := arg_J
+        argumentsVector[3] := arg_wname
+        argumentsVector[4] := arg_cmethod
+        argumentsVector[5] := arg_ext
+        argumentsVector[6] := arg_thresh
+        argumentsVector[7] := arg_denoised
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_base_wavelib\capi_b0e045fa22c4dbad(request := request)
+
+# capi_6480121d76a261bc | setCWTPadding | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6480121d76a261bc:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: int: arg_pad
+    required: context arg_wt arg_pad
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_pad
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_6480121d76a261bc(request := request)
+
+# capi_2b8053aa691877ca | setCWTScaleVector | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2b8053aa691877ca:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_scale
+    private: int: arg_J
+    private: double: arg_s0
+    private: double: arg_dj
+    required: context arg_wt arg_scale arg_J arg_s0 arg_dj
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_scale
+        argumentsVector[2] := arg_J
+        argumentsVector[3] := arg_s0
+        argumentsVector[4] := arg_dj
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_wavelib\capi_2b8053aa691877ca(request := request)
+
+# capi_4fc875d5f0ca72b6 | setCWTScales | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4fc875d5f0ca72b6:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: double: arg_s0
+    private: double: arg_dj
+    private: @BridgeAbi\Pointer: arg_type
+    private: int: arg_power
+    required: context arg_wt arg_s0 arg_dj arg_type arg_power
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_s0
+        argumentsVector[2] := arg_dj
+        argumentsVector[3] := arg_type
+        argumentsVector[4] := arg_power
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_wavelib\capi_4fc875d5f0ca72b6(request := request)
+
+# capi_a065b04b72bbe16a | setDWPTEntropy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a065b04b72bbe16a:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_entropy
+    private: double: arg_eparam
+    required: context arg_wt arg_entropy arg_eparam
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_entropy
+        argumentsVector[2] := arg_eparam
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_a065b04b72bbe16a(request := request)
+
+# capi_4c62ac78d2aa3162 | setDWPTExtension | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4c62ac78d2aa3162:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_extension
+    required: context arg_wt arg_extension
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_extension
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_4c62ac78d2aa3162(request := request)
+
+# capi_a96fe56d3993c3d2 | setDWT2Extension | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a96fe56d3993c3d2:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_extension
+    required: context arg_wt arg_extension
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_extension
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_a96fe56d3993c3d2(request := request)
+
+# capi_b82e62778c552dbe | setDWTExtension | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b82e62778c552dbe:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_extension
+    required: context arg_wt arg_extension
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_extension
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_b82e62778c552dbe(request := request)
+
+# capi_48c76368f5cc260a | setDenoiseMethod | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_48c76368f5cc260a:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_obj
+    private: @BridgeAbi\Pointer: arg_dmethod
+    required: context arg_obj arg_dmethod
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_obj
+        argumentsVector[1] := arg_dmethod
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_48c76368f5cc260a(request := request)
+
+# capi_91b5dfa30ee38f07 | setDenoiseParameters | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_91b5dfa30ee38f07:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_obj
+    private: @BridgeAbi\Pointer: arg_thresh
+    private: @BridgeAbi\Pointer: arg_level
+    required: context arg_obj arg_thresh arg_level
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_obj
+        argumentsVector[1] := arg_thresh
+        argumentsVector[2] := arg_level
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_91b5dfa30ee38f07(request := request)
+
+# capi_4c3dca67b4a11b16 | setDenoiseWTExtension | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4c3dca67b4a11b16:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_obj
+    private: @BridgeAbi\Pointer: arg_extension
+    required: context arg_obj arg_extension
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_obj
+        argumentsVector[1] := arg_extension
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_4c3dca67b4a11b16(request := request)
+
+# capi_4590f3bda001078f | setDenoiseWTMethod | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4590f3bda001078f:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_obj
+    private: @BridgeAbi\Pointer: arg_wmethod
+    required: context arg_obj arg_wmethod
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_obj
+        argumentsVector[1] := arg_wmethod
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_4590f3bda001078f(request := request)
+
+# capi_e417438a54aed4ef | setWTConv | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e417438a54aed4ef:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_cmethod
+    required: context arg_wt arg_cmethod
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_cmethod
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_e417438a54aed4ef(request := request)
+
+# capi_d7beeea8e21e2cf4 | setWTREEExtension | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d7beeea8e21e2cf4:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_extension
+    required: context arg_wt arg_extension
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_extension
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_d7beeea8e21e2cf4(request := request)
+
+# capi_b628ba5f93808aad | sureshrink | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b628ba5f93808aad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_signal
+    private: int: arg_N
+    private: int: arg_J
+    private: @BridgeAbi\Pointer: arg_wname
+    private: @BridgeAbi\Pointer: arg_method
+    private: @BridgeAbi\Pointer: arg_ext
+    private: @BridgeAbi\Pointer: arg_thresh
+    private: @BridgeAbi\Pointer: arg_level
+    private: @BridgeAbi\Pointer: arg_denoised
+    required: context arg_signal arg_N arg_J arg_wname arg_method arg_ext arg_thresh arg_level arg_denoised
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 9)
+        argumentsVector[0] := arg_signal
+        argumentsVector[1] := arg_N
+        argumentsVector[2] := arg_J
+        argumentsVector[3] := arg_wname
+        argumentsVector[4] := arg_method
+        argumentsVector[5] := arg_ext
+        argumentsVector[6] := arg_thresh
+        argumentsVector[7] := arg_level
+        argumentsVector[8] := arg_denoised
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
+        return: C99Calls_base_wavelib\capi_b628ba5f93808aad(request := request)
+
+# capi_b772e5a05fcfeb27 | swt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b772e5a05fcfeb27:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_b772e5a05fcfeb27(request := request)
+
+# capi_9c91e9acabef4a4c | swt2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9c91e9acabef4a4c:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_9c91e9acabef4a4c(request := request)
+
+# capi_70adcb569b4fe9bf | visushrink | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_70adcb569b4fe9bf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_signal
+    private: int: arg_N
+    private: int: arg_J
+    private: @BridgeAbi\Pointer: arg_wname
+    private: @BridgeAbi\Pointer: arg_method
+    private: @BridgeAbi\Pointer: arg_ext
+    private: @BridgeAbi\Pointer: arg_thresh
+    private: @BridgeAbi\Pointer: arg_level
+    private: @BridgeAbi\Pointer: arg_denoised
+    required: context arg_signal arg_N arg_J arg_wname arg_method arg_ext arg_thresh arg_level arg_denoised
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 9)
+        argumentsVector[0] := arg_signal
+        argumentsVector[1] := arg_N
+        argumentsVector[2] := arg_J
+        argumentsVector[3] := arg_wname
+        argumentsVector[4] := arg_method
+        argumentsVector[5] := arg_ext
+        argumentsVector[6] := arg_thresh
+        argumentsVector[7] := arg_level
+        argumentsVector[8] := arg_denoised
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
+        return: C99Calls_base_wavelib\capi_70adcb569b4fe9bf(request := request)
+
+# capi_a03d2a1a7379fb65 | wave_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a03d2a1a7379fb65:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_object
+    required: context arg_object
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_object
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_a03d2a1a7379fb65(request := request)
+
+# capi_32b928228bb44578 | wave_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_32b928228bb44578:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_wname
+    required: context arg_wname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_32b928228bb44578(request := request)
+
+# capi_8769c93ac9a85ba3 | wave_summary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8769c93ac9a85ba3:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_obj
+    required: context arg_obj
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_obj
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_8769c93ac9a85ba3(request := request)
+
+# capi_163639cb77e47a2a | wpt_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_163639cb77e47a2a:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_object
+    required: context arg_object
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_object
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_163639cb77e47a2a(request := request)
+
+# capi_6b5751ec676b5fc7 | wpt_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6b5751ec676b5fc7:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wave
+    private: int: arg_siglength
+    private: int: arg_J
+    required: context arg_wave arg_siglength arg_J
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_wave
+        argumentsVector[1] := arg_siglength
+        argumentsVector[2] := arg_J
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_6b5751ec676b5fc7(request := request)
+
+# capi_acd1d5ad4a3e735e | wpt_summary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_acd1d5ad4a3e735e:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    required: context arg_wt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_acd1d5ad4a3e735e(request := request)
+
+# capi_496716d982e9e6dc | wt2_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_496716d982e9e6dc:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    required: context arg_wt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_496716d982e9e6dc(request := request)
+
+# capi_e417b9633363c89d | wt2_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e417b9633363c89d:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wave
+    private: @BridgeAbi\Pointer: arg_method
+    private: int: arg_rows
+    private: int: arg_cols
+    private: int: arg_J
+    required: context arg_wave arg_method arg_rows arg_cols arg_J
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_wave
+        argumentsVector[1] := arg_method
+        argumentsVector[2] := arg_rows
+        argumentsVector[3] := arg_cols
+        argumentsVector[4] := arg_J
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_wavelib\capi_e417b9633363c89d(request := request)
+
+# capi_21eee4040705c64e | wt2_summary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_21eee4040705c64e:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    required: context arg_wt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_21eee4040705c64e(request := request)
+
+# capi_b2b384b494bafc16 | wt_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b2b384b494bafc16:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_object
+    required: context arg_object
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_object
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_b2b384b494bafc16(request := request)
+
+# capi_5376050f6d67c1a1 | wt_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5376050f6d67c1a1:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wave
+    private: @BridgeAbi\Pointer: arg_method
+    private: int: arg_siglength
+    private: int: arg_J
+    required: context arg_wave arg_method arg_siglength arg_J
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_wave
+        argumentsVector[1] := arg_method
+        argumentsVector[2] := arg_siglength
+        argumentsVector[3] := arg_J
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_base_wavelib\capi_5376050f6d67c1a1(request := request)
+
+# capi_32fcd698d8ec8ca5 | wt_summary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_32fcd698d8ec8ca5:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    required: context arg_wt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_32fcd698d8ec8ca5(request := request)
+
+# capi_1728cff4783058d9 | wtree | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1728cff4783058d9:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    private: @BridgeAbi\Pointer: arg_inp
+    required: context arg_wt arg_inp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wt
+        argumentsVector[1] := arg_inp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_wavelib\capi_1728cff4783058d9(request := request)
+
+# capi_4c69c8588e95ea15 | wtree_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4c69c8588e95ea15:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_object
+    required: context arg_object
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_object
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_4c69c8588e95ea15(request := request)
+
+# capi_3cdd0875904a0ed8 | wtree_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3cdd0875904a0ed8:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wave
+    private: int: arg_siglength
+    private: int: arg_J
+    required: context arg_wave arg_siglength arg_J
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_wave
+        argumentsVector[1] := arg_siglength
+        argumentsVector[2] := arg_J
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_wavelib\capi_3cdd0875904a0ed8(request := request)
+
+# capi_d1a6083cb1671f35 | wtree_summary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d1a6083cb1671f35:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_wt
+    required: context arg_wt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_wt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_wavelib\capi_d1a6083cb1671f35(request := request)

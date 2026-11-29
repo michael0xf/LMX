@@ -1731,3 +1731,3013 @@ C99Direct_capi_3db551cead9666fa:
         L2:
             return: c.pg_valid_server_encoding_id(encoding)
 
+
+# capi_5107febc49b524a0 | PQbackendPID | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5107febc49b524a0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_5107febc49b524a0(request := request)
+
+# capi_f8a2286951973cb0 | PQbinaryTuples | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f8a2286951973cb0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f8a2286951973cb0(request := request)
+
+# capi_fa9c4e69f0a819e8 | PQcancel | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fa9c4e69f0a819e8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancel
+    private: @BridgeAbi\Pointer: arg_errbuf
+    private: int: arg_errbufsize
+    required: context arg_cancel arg_errbuf arg_errbufsize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cancel
+        argumentsVector[1] := arg_errbuf
+        argumentsVector[2] := arg_errbufsize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fa9c4e69f0a819e8(request := request)
+
+# capi_70eae5f8c63379e6 | PQcancelBlocking | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_70eae5f8c63379e6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_70eae5f8c63379e6(request := request)
+
+# capi_9f97df9e67db915e | PQcancelCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9f97df9e67db915e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_9f97df9e67db915e(request := request)
+
+# capi_c6fb27c4eff24317 | PQcancelErrorMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c6fb27c4eff24317:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_c6fb27c4eff24317(request := request)
+
+# capi_3e0829bd7543e63f | PQcancelFinish | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3e0829bd7543e63f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_3e0829bd7543e63f(request := request)
+
+# capi_8994332913ba2743 | PQcancelPoll | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8994332913ba2743:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_8994332913ba2743(request := request)
+
+# capi_607ebb38b6676160 | PQcancelReset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_607ebb38b6676160:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_607ebb38b6676160(request := request)
+
+# capi_4968037a8dbc9cbd | PQcancelSocket | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4968037a8dbc9cbd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4968037a8dbc9cbd(request := request)
+
+# capi_fa5e0b3a6fa019d3 | PQcancelStart | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fa5e0b3a6fa019d3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fa5e0b3a6fa019d3(request := request)
+
+# capi_977960365a229020 | PQcancelStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_977960365a229020:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancelConn
+    required: context arg_cancelConn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancelConn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_977960365a229020(request := request)
+
+# capi_e10be9994d432cd9 | PQchangePassword | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e10be9994d432cd9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_user
+    private: @BridgeAbi\Pointer: arg_passwd
+    required: context arg_conn arg_user arg_passwd
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_user
+        argumentsVector[2] := arg_passwd
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_e10be9994d432cd9(request := request)
+
+# capi_90fbffab2fd99ea4 | PQclear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_90fbffab2fd99ea4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_90fbffab2fd99ea4(request := request)
+
+# capi_8dde6bdd53981b7c | PQclientEncoding | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8dde6bdd53981b7c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_8dde6bdd53981b7c(request := request)
+
+# capi_a0999f2735e6cf5f | PQclosePortal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a0999f2735e6cf5f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_portal
+    required: context arg_conn arg_portal
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_portal
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a0999f2735e6cf5f(request := request)
+
+# capi_7fb238ddd3fa4ec1 | PQclosePrepared | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7fb238ddd3fa4ec1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmt
+    required: context arg_conn arg_stmt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7fb238ddd3fa4ec1(request := request)
+
+# capi_e34dd28f18bfbe2f | PQcmdStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e34dd28f18bfbe2f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_e34dd28f18bfbe2f(request := request)
+
+# capi_7847128c5218b21a | PQcmdTuples | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7847128c5218b21a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7847128c5218b21a(request := request)
+
+# capi_9a1e18835fd02f0a | PQconndefaults | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9a1e18835fd02f0a:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_postgresql_postgresql_libpq\capi_9a1e18835fd02f0a(request := request)
+
+# capi_40aedac9b316bbf2 | PQconnectPoll | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_40aedac9b316bbf2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_40aedac9b316bbf2(request := request)
+
+# capi_eef84ccdc21c5c80 | PQconnectStart | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eef84ccdc21c5c80:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conninfo
+    required: context arg_conninfo
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conninfo
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_eef84ccdc21c5c80(request := request)
+
+# capi_4b1e62b8ab47b6d0 | PQconnectStartParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4b1e62b8ab47b6d0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_keywords
+    private: @BridgeAbi\Pointer: arg_values
+    private: int: arg_expand_dbname
+    required: context arg_keywords arg_values arg_expand_dbname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_keywords
+        argumentsVector[1] := arg_values
+        argumentsVector[2] := arg_expand_dbname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4b1e62b8ab47b6d0(request := request)
+
+# capi_2ddfc3605fd1818d | PQconnectdb | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2ddfc3605fd1818d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conninfo
+    required: context arg_conninfo
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conninfo
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_2ddfc3605fd1818d(request := request)
+
+# capi_c898e74dc9435a92 | PQconnectdbParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c898e74dc9435a92:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_keywords
+    private: @BridgeAbi\Pointer: arg_values
+    private: int: arg_expand_dbname
+    required: context arg_keywords arg_values arg_expand_dbname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_keywords
+        argumentsVector[1] := arg_values
+        argumentsVector[2] := arg_expand_dbname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_c898e74dc9435a92(request := request)
+
+# capi_c3a619e8250a7eeb | PQconnectionNeedsPassword | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c3a619e8250a7eeb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_c3a619e8250a7eeb(request := request)
+
+# capi_3567d8859dfc4107 | PQconnectionUsedGSSAPI | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3567d8859dfc4107:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_3567d8859dfc4107(request := request)
+
+# capi_fd90d2e5a36024f0 | PQconnectionUsedPassword | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fd90d2e5a36024f0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fd90d2e5a36024f0(request := request)
+
+# capi_6cf3398d17f83664 | PQconninfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6cf3398d17f83664:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6cf3398d17f83664(request := request)
+
+# capi_52121c86e83cf04b | PQconninfoFree | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_52121c86e83cf04b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_connOptions
+    required: context arg_connOptions
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_connOptions
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_52121c86e83cf04b(request := request)
+
+# capi_40dd27759e00f603 | PQconninfoParse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_40dd27759e00f603:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conninfo
+    private: @BridgeAbi\Pointer: arg_errmsg
+    required: context arg_conninfo arg_errmsg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conninfo
+        argumentsVector[1] := arg_errmsg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_40dd27759e00f603(request := request)
+
+# capi_821206aeb06f01c3 | PQconsumeInput | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_821206aeb06f01c3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_821206aeb06f01c3(request := request)
+
+# capi_22661bdf1b8e0445 | PQcopyResult | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_22661bdf1b8e0445:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_src
+    private: int: arg_flags
+    required: context arg_src arg_flags
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_src
+        argumentsVector[1] := arg_flags
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_22661bdf1b8e0445(request := request)
+
+# capi_800110ccae66107f | PQdb | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_800110ccae66107f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_800110ccae66107f(request := request)
+
+# capi_fa7bfa6a51611c31 | PQdefaultAuthDataHook | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fa7bfa6a51611c31:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_type
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_type arg_conn arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_type
+        argumentsVector[1] := arg_conn
+        argumentsVector[2] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fa7bfa6a51611c31(request := request)
+
+# capi_1848d80ca12651af | PQdefaultSSLKeyPassHook_OpenSSL | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1848d80ca12651af:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buf
+    private: int: arg_size
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_buf arg_size arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_buf
+        argumentsVector[1] := arg_size
+        argumentsVector[2] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1848d80ca12651af(request := request)
+
+# capi_32b4f45076d1bcd4 | PQdescribePortal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_32b4f45076d1bcd4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_portal
+    required: context arg_conn arg_portal
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_portal
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_32b4f45076d1bcd4(request := request)
+
+# capi_3017c31eab3c2758 | PQdescribePrepared | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3017c31eab3c2758:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmt
+    required: context arg_conn arg_stmt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_3017c31eab3c2758(request := request)
+
+# capi_edd8067cef09edd5 | PQdisplayTuples | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_edd8067cef09edd5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: @BridgeAbi\Pointer: arg_fp
+    private: int: arg_fillAlign
+    private: @BridgeAbi\Pointer: arg_fieldSep
+    private: int: arg_printHeader
+    private: int: arg_quiet
+    required: context arg_res arg_fp arg_fillAlign arg_fieldSep arg_printHeader arg_quiet
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_fp
+        argumentsVector[2] := arg_fillAlign
+        argumentsVector[3] := arg_fieldSep
+        argumentsVector[4] := arg_printHeader
+        argumentsVector[5] := arg_quiet
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_postgresql_postgresql_libpq\capi_edd8067cef09edd5(request := request)
+
+# capi_05556c4ba271a7d9 | PQdsplen | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_05556c4ba271a7d9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: int: arg_encoding
+    required: context arg_s arg_encoding
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_encoding
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_05556c4ba271a7d9(request := request)
+
+# capi_5023225378f32410 | PQencryptPassword | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5023225378f32410:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_passwd
+    private: @BridgeAbi\Pointer: arg_user
+    required: context arg_passwd arg_user
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_passwd
+        argumentsVector[1] := arg_user
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_5023225378f32410(request := request)
+
+# capi_1d7460c4d5ff70c6 | PQencryptPasswordConn | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1d7460c4d5ff70c6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_passwd
+    private: @BridgeAbi\Pointer: arg_user
+    private: @BridgeAbi\Pointer: arg_algorithm
+    required: context arg_conn arg_passwd arg_user arg_algorithm
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_passwd
+        argumentsVector[2] := arg_user
+        argumentsVector[3] := arg_algorithm
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1d7460c4d5ff70c6(request := request)
+
+# capi_a9b3bd3df47a365c | PQendcopy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a9b3bd3df47a365c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a9b3bd3df47a365c(request := request)
+
+# capi_ffdc75db7ebfe1a4 | PQenterPipelineMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ffdc75db7ebfe1a4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_ffdc75db7ebfe1a4(request := request)
+
+# capi_54127c46fd5b2190 | PQerrorMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_54127c46fd5b2190:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_54127c46fd5b2190(request := request)
+
+# capi_4801a5bb6dee5f76 | PQescapeBytea | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4801a5bb6dee5f76:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_from
+    private: size_t: arg_from_length
+    private: @BridgeAbi\Pointer: arg_to_length
+    required: context arg_from arg_from_length arg_to_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_from
+        argumentsVector[1] := arg_from_length
+        argumentsVector[2] := arg_to_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4801a5bb6dee5f76(request := request)
+
+# capi_2dcf6f0593c42d6d | PQescapeByteaConn | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2dcf6f0593c42d6d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_from
+    private: size_t: arg_from_length
+    private: @BridgeAbi\Pointer: arg_to_length
+    required: context arg_conn arg_from arg_from_length arg_to_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_from
+        argumentsVector[2] := arg_from_length
+        argumentsVector[3] := arg_to_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_2dcf6f0593c42d6d(request := request)
+
+# capi_fb072368b8ed0801 | PQescapeIdentifier | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fb072368b8ed0801:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_str
+    private: size_t: arg_len
+    required: context arg_conn arg_str arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_str
+        argumentsVector[2] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fb072368b8ed0801(request := request)
+
+# capi_755f7e79098d9688 | PQescapeLiteral | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_755f7e79098d9688:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_str
+    private: size_t: arg_len
+    required: context arg_conn arg_str arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_str
+        argumentsVector[2] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_755f7e79098d9688(request := request)
+
+# capi_cb809d9831100d05 | PQescapeString | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cb809d9831100d05:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_to
+    private: @BridgeAbi\Pointer: arg_from
+    private: size_t: arg_length
+    required: context arg_to arg_from arg_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_to
+        argumentsVector[1] := arg_from
+        argumentsVector[2] := arg_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_cb809d9831100d05(request := request)
+
+# capi_7a104d6b4d9c65ba | PQescapeStringConn | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7a104d6b4d9c65ba:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_to
+    private: @BridgeAbi\Pointer: arg_from
+    private: size_t: arg_length
+    private: @BridgeAbi\Pointer: arg_error
+    required: context arg_conn arg_to arg_from arg_length arg_error
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_to
+        argumentsVector[2] := arg_from
+        argumentsVector[3] := arg_length
+        argumentsVector[4] := arg_error
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7a104d6b4d9c65ba(request := request)
+
+# capi_d8646e2ff435cf8c | PQexec | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d8646e2ff435cf8c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_query
+    required: context arg_conn arg_query
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_query
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_d8646e2ff435cf8c(request := request)
+
+# capi_7cca44c86807a073 | PQexecParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7cca44c86807a073:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_command
+    private: int: arg_nParams
+    private: @BridgeAbi\Pointer: arg_paramTypes
+    private: @BridgeAbi\Pointer: arg_paramValues
+    private: @BridgeAbi\Pointer: arg_paramLengths
+    private: @BridgeAbi\Pointer: arg_paramFormats
+    private: int: arg_resultFormat
+    required: context arg_conn arg_command arg_nParams arg_paramTypes arg_paramValues arg_paramLengths arg_paramFormats arg_resultFormat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_command
+        argumentsVector[2] := arg_nParams
+        argumentsVector[3] := arg_paramTypes
+        argumentsVector[4] := arg_paramValues
+        argumentsVector[5] := arg_paramLengths
+        argumentsVector[6] := arg_paramFormats
+        argumentsVector[7] := arg_resultFormat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7cca44c86807a073(request := request)
+
+# capi_bb1789318fb9f97d | PQexecPrepared | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bb1789318fb9f97d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmtName
+    private: int: arg_nParams
+    private: @BridgeAbi\Pointer: arg_paramValues
+    private: @BridgeAbi\Pointer: arg_paramLengths
+    private: @BridgeAbi\Pointer: arg_paramFormats
+    private: int: arg_resultFormat
+    required: context arg_conn arg_stmtName arg_nParams arg_paramValues arg_paramLengths arg_paramFormats arg_resultFormat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmtName
+        argumentsVector[2] := arg_nParams
+        argumentsVector[3] := arg_paramValues
+        argumentsVector[4] := arg_paramLengths
+        argumentsVector[5] := arg_paramFormats
+        argumentsVector[6] := arg_resultFormat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_postgresql_postgresql_libpq\capi_bb1789318fb9f97d(request := request)
+
+# capi_70379624e079ade6 | PQexitPipelineMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_70379624e079ade6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_70379624e079ade6(request := request)
+
+# capi_a917453df7ad9830 | PQfformat | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a917453df7ad9830:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a917453df7ad9830(request := request)
+
+# capi_135fd64ce24116bc | PQfinish | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_135fd64ce24116bc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_135fd64ce24116bc(request := request)
+
+# capi_52ce87fc84ba364c | PQfireResultCreateEvents | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_52ce87fc84ba364c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_conn arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_52ce87fc84ba364c(request := request)
+
+# capi_ce7407ccb78bc59e | PQflush | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ce7407ccb78bc59e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_ce7407ccb78bc59e(request := request)
+
+# capi_10e0f223877bcad8 | PQfmod | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_10e0f223877bcad8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_10e0f223877bcad8(request := request)
+
+# capi_1ed84f44e7849762 | PQfn | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1ed84f44e7849762:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fnid
+    private: @BridgeAbi\Pointer: arg_result_buf
+    private: @BridgeAbi\Pointer: arg_result_len
+    private: int: arg_result_is_int
+    private: @BridgeAbi\Pointer: arg_args
+    private: int: arg_nargs
+    required: context arg_conn arg_fnid arg_result_buf arg_result_len arg_result_is_int arg_args arg_nargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fnid
+        argumentsVector[2] := arg_result_buf
+        argumentsVector[3] := arg_result_len
+        argumentsVector[4] := arg_result_is_int
+        argumentsVector[5] := arg_args
+        argumentsVector[6] := arg_nargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1ed84f44e7849762(request := request)
+
+# capi_19121871f8b2c522 | PQfname | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_19121871f8b2c522:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_19121871f8b2c522(request := request)
+
+# capi_4678cef32a8d0a90 | PQfnumber | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4678cef32a8d0a90:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: @BridgeAbi\Pointer: arg_field_name
+    required: context arg_res arg_field_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4678cef32a8d0a90(request := request)
+
+# capi_36b664606c5510c8 | PQfreeCancel | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_36b664606c5510c8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cancel
+    required: context arg_cancel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cancel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_36b664606c5510c8(request := request)
+
+# capi_0deeb3a8e58729c6 | PQfreemem | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0deeb3a8e58729c6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_ptr
+    required: context arg_ptr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_ptr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_0deeb3a8e58729c6(request := request)
+
+# capi_60d272bf93404955 | PQfsize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_60d272bf93404955:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_60d272bf93404955(request := request)
+
+# capi_ab2114117f8cbff1 | PQftable | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ab2114117f8cbff1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_ab2114117f8cbff1(request := request)
+
+# capi_2c16cd2c65ad2d13 | PQftablecol | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2c16cd2c65ad2d13:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_2c16cd2c65ad2d13(request := request)
+
+# capi_14b0434ee9d70c48 | PQftype | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_14b0434ee9d70c48:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_field_num
+    required: context arg_res arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_14b0434ee9d70c48(request := request)
+
+# capi_020b185303706717 | PQfullProtocolVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_020b185303706717:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_020b185303706717(request := request)
+
+# capi_264f89bca91ebd31 | PQgetAuthDataHook | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_264f89bca91ebd31:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_postgresql_postgresql_libpq\capi_264f89bca91ebd31(request := request)
+
+# capi_a1ffc3e6b9f7ebc7 | PQgetCancel | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a1ffc3e6b9f7ebc7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a1ffc3e6b9f7ebc7(request := request)
+
+# capi_3454c7dc13dfc011 | PQgetCopyData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3454c7dc13dfc011:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_async
+    required: context arg_conn arg_buffer arg_async
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_async
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_3454c7dc13dfc011(request := request)
+
+# capi_7d4abc4afccf6035 | PQgetCurrentTimeUSec | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7d4abc4afccf6035:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7d4abc4afccf6035(request := request)
+
+# capi_9b5cc8aa80d5d156 | PQgetResult | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9b5cc8aa80d5d156:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_9b5cc8aa80d5d156(request := request)
+
+# capi_1387c16ef3c109e8 | PQgetSSLKeyPassHook_OpenSSL | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1387c16ef3c109e8:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1387c16ef3c109e8(request := request)
+
+# capi_7e52e6cdc3070775 | PQgetgssctx | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7e52e6cdc3070775:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7e52e6cdc3070775(request := request)
+
+# capi_90da7a1ea658bc17 | PQgetisnull | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_90da7a1ea658bc17:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_tup_num
+    private: int: arg_field_num
+    required: context arg_res arg_tup_num arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_tup_num
+        argumentsVector[2] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_90da7a1ea658bc17(request := request)
+
+# capi_7901027b43865f89 | PQgetlength | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7901027b43865f89:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_tup_num
+    private: int: arg_field_num
+    required: context arg_res arg_tup_num arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_tup_num
+        argumentsVector[2] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7901027b43865f89(request := request)
+
+# capi_1b0657429fc20bba | PQgetline | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1b0657429fc20bba:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_length
+    required: context arg_conn arg_buffer arg_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1b0657429fc20bba(request := request)
+
+# capi_d9e4b02283e316a6 | PQgetlineAsync | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d9e4b02283e316a6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_bufsize
+    required: context arg_conn arg_buffer arg_bufsize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_bufsize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_d9e4b02283e316a6(request := request)
+
+# capi_65f9a6d1b0e37570 | PQgetssl | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_65f9a6d1b0e37570:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_65f9a6d1b0e37570(request := request)
+
+# capi_71f5881f91148b30 | PQgetvalue | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_71f5881f91148b30:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_tup_num
+    private: int: arg_field_num
+    required: context arg_res arg_tup_num arg_field_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_tup_num
+        argumentsVector[2] := arg_field_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_71f5881f91148b30(request := request)
+
+# capi_22504fbe18361486 | PQgssEncInUse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_22504fbe18361486:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_22504fbe18361486(request := request)
+
+# capi_fa1a70c2384010a5 | PQhost | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fa1a70c2384010a5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fa1a70c2384010a5(request := request)
+
+# capi_f345c1bfb592b769 | PQhostaddr | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f345c1bfb592b769:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f345c1bfb592b769(request := request)
+
+# capi_93f307338fee5218 | PQinstanceData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_93f307338fee5218:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Callback: arg_proc
+    required: context arg_conn arg_proc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_proc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_93f307338fee5218(request := request)
+
+# capi_eb9f0e6c4b851751 | PQisBusy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eb9f0e6c4b851751:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_eb9f0e6c4b851751(request := request)
+
+# capi_a8465bd2557f87b1 | PQisnonblocking | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a8465bd2557f87b1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a8465bd2557f87b1(request := request)
+
+# capi_5efa0868403e3496 | PQmakeEmptyPGresult | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5efa0868403e3496:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_status
+    required: context arg_conn arg_status
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_status
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_5efa0868403e3496(request := request)
+
+# capi_167abcbd36f69441 | PQmblen | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_167abcbd36f69441:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: int: arg_encoding
+    required: context arg_s arg_encoding
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_encoding
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_167abcbd36f69441(request := request)
+
+# capi_4f8444466ea33269 | PQmblenBounded | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4f8444466ea33269:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_s
+    private: int: arg_encoding
+    required: context arg_s arg_encoding
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_s
+        argumentsVector[1] := arg_encoding
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4f8444466ea33269(request := request)
+
+# capi_8d25bcfd3a33d199 | PQnfields | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8d25bcfd3a33d199:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_8d25bcfd3a33d199(request := request)
+
+# capi_1c54b57dc0028e9e | PQnotifies | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1c54b57dc0028e9e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1c54b57dc0028e9e(request := request)
+
+# capi_a14ba45879f8d0ca | PQnparams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a14ba45879f8d0ca:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a14ba45879f8d0ca(request := request)
+
+# capi_71abeabd8e94a5cd | PQntuples | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_71abeabd8e94a5cd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_71abeabd8e94a5cd(request := request)
+
+# capi_b9e0d4879b63ac42 | PQoidStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b9e0d4879b63ac42:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_b9e0d4879b63ac42(request := request)
+
+# capi_1b8dba7f43977f57 | PQoidValue | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1b8dba7f43977f57:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1b8dba7f43977f57(request := request)
+
+# capi_659cd3481e2a06ac | PQoptions | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_659cd3481e2a06ac:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_659cd3481e2a06ac(request := request)
+
+# capi_6a20c39eea6ac8ad | PQparameterStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6a20c39eea6ac8ad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_paramName
+    required: context arg_conn arg_paramName
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_paramName
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6a20c39eea6ac8ad(request := request)
+
+# capi_8b8b260757aca338 | PQparamtype | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8b8b260757aca338:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_param_num
+    required: context arg_res arg_param_num
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_param_num
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_8b8b260757aca338(request := request)
+
+# capi_fe7ea39cdccb8474 | PQpass | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fe7ea39cdccb8474:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fe7ea39cdccb8474(request := request)
+
+# capi_6e2d3baf67cf8618 | PQping | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6e2d3baf67cf8618:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conninfo
+    required: context arg_conninfo
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conninfo
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6e2d3baf67cf8618(request := request)
+
+# capi_f7efc3a945203fa4 | PQpingParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f7efc3a945203fa4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_keywords
+    private: @BridgeAbi\Pointer: arg_values
+    private: int: arg_expand_dbname
+    required: context arg_keywords arg_values arg_expand_dbname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_keywords
+        argumentsVector[1] := arg_values
+        argumentsVector[2] := arg_expand_dbname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f7efc3a945203fa4(request := request)
+
+# capi_a1726c6d25f486d3 | PQpipelineStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a1726c6d25f486d3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a1726c6d25f486d3(request := request)
+
+# capi_6eba9f66de093279 | PQpipelineSync | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6eba9f66de093279:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6eba9f66de093279(request := request)
+
+# capi_608f8b8d54740278 | PQport | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_608f8b8d54740278:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_608f8b8d54740278(request := request)
+
+# capi_bc7928d0325a346f | PQprepare | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bc7928d0325a346f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmtName
+    private: @BridgeAbi\Pointer: arg_query
+    private: int: arg_nParams
+    private: @BridgeAbi\Pointer: arg_paramTypes
+    required: context arg_conn arg_stmtName arg_query arg_nParams arg_paramTypes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmtName
+        argumentsVector[2] := arg_query
+        argumentsVector[3] := arg_nParams
+        argumentsVector[4] := arg_paramTypes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_postgresql_postgresql_libpq\capi_bc7928d0325a346f(request := request)
+
+# capi_2014a73354f65f9c | PQprint | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2014a73354f65f9c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_fout
+    private: @BridgeAbi\Pointer: arg_res
+    private: @BridgeAbi\Pointer: arg_po
+    required: context arg_fout arg_res arg_po
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_fout
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_po
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_2014a73354f65f9c(request := request)
+
+# capi_de477fb6bc7fe76f | PQprintTuples | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_de477fb6bc7fe76f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: @BridgeAbi\Pointer: arg_fout
+    private: int: arg_PrintAttNames
+    private: int: arg_TerseOutput
+    private: int: arg_colWidth
+    required: context arg_res arg_fout arg_PrintAttNames arg_TerseOutput arg_colWidth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_fout
+        argumentsVector[2] := arg_PrintAttNames
+        argumentsVector[3] := arg_TerseOutput
+        argumentsVector[4] := arg_colWidth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_postgresql_postgresql_libpq\capi_de477fb6bc7fe76f(request := request)
+
+# capi_1536917162c64970 | PQprotocolVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1536917162c64970:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1536917162c64970(request := request)
+
+# capi_dc07b41fde6a582f | PQputCopyData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dc07b41fde6a582f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_nbytes
+    required: context arg_conn arg_buffer arg_nbytes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_nbytes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_dc07b41fde6a582f(request := request)
+
+# capi_d8bd8e97a94ab97e | PQputCopyEnd | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d8bd8e97a94ab97e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_errormsg
+    required: context arg_conn arg_errormsg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_errormsg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_d8bd8e97a94ab97e(request := request)
+
+# capi_8c4e46202d2e9589 | PQputline | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8c4e46202d2e9589:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_string
+    required: context arg_conn arg_string
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_string
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_8c4e46202d2e9589(request := request)
+
+# capi_bb0dc4c26c535b9a | PQputnbytes | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bb0dc4c26c535b9a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_nbytes
+    required: context arg_conn arg_buffer arg_nbytes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_nbytes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_bb0dc4c26c535b9a(request := request)
+
+# capi_a6ab7031e747b0a8 | PQregisterEventProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a6ab7031e747b0a8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Callback: arg_proc
+    private: @BridgeAbi\Pointer: arg_name
+    private: @BridgeAbi\Pointer: arg_passThrough
+    required: context arg_conn arg_proc arg_name arg_passThrough
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_proc
+        argumentsVector[2] := arg_name
+        argumentsVector[3] := arg_passThrough
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a6ab7031e747b0a8(request := request)
+
+# capi_972d55051d9c385c | PQregisterThreadLock | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_972d55051d9c385c:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_newhandler
+    required: context arg_newhandler
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_newhandler
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_972d55051d9c385c(request := request)
+
+# capi_24f9f58d02f19d73 | PQrequestCancel | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_24f9f58d02f19d73:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_24f9f58d02f19d73(request := request)
+
+# capi_531a7731b7f2a7e5 | PQresStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_531a7731b7f2a7e5:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_status
+    required: context arg_status
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_status
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_531a7731b7f2a7e5(request := request)
+
+# capi_2a5e68a16c1c201c | PQreset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2a5e68a16c1c201c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_2a5e68a16c1c201c(request := request)
+
+# capi_c1e3bbf5e177a551 | PQresetPoll | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c1e3bbf5e177a551:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_c1e3bbf5e177a551(request := request)
+
+# capi_fb6b9afa7f627f9e | PQresetStart | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fb6b9afa7f627f9e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_fb6b9afa7f627f9e(request := request)
+
+# capi_6599626b902f959a | PQresultAlloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6599626b902f959a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: size_t: arg_nBytes
+    required: context arg_res arg_nBytes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_nBytes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6599626b902f959a(request := request)
+
+# capi_086dd6fd63d07323 | PQresultErrorField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_086dd6fd63d07323:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_fieldcode
+    required: context arg_res arg_fieldcode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_fieldcode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_086dd6fd63d07323(request := request)
+
+# capi_d426753168b4a60d | PQresultErrorMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d426753168b4a60d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_d426753168b4a60d(request := request)
+
+# capi_f33a274741a4c5ab | PQresultInstanceData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f33a274741a4c5ab:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_result
+    private: @BridgeAbi\Callback: arg_proc
+    required: context arg_result arg_proc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_result
+        argumentsVector[1] := arg_proc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f33a274741a4c5ab(request := request)
+
+# capi_0c74532658c20014 | PQresultMemorySize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0c74532658c20014:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_0c74532658c20014(request := request)
+
+# capi_25ba80f8b21d591c | PQresultSetInstanceData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_25ba80f8b21d591c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_result
+    private: @BridgeAbi\Callback: arg_proc
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_result arg_proc arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_result
+        argumentsVector[1] := arg_proc
+        argumentsVector[2] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_25ba80f8b21d591c(request := request)
+
+# capi_7caee68362a66b3e | PQresultStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7caee68362a66b3e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7caee68362a66b3e(request := request)
+
+# capi_db30008ed106c43f | PQresultVerboseErrorMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_db30008ed106c43f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: @BridgeAbi\NativeValue: arg_verbosity
+    private: @BridgeAbi\NativeValue: arg_show_context
+    required: context arg_res arg_verbosity arg_show_context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_verbosity
+        argumentsVector[2] := arg_show_context
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_db30008ed106c43f(request := request)
+
+# capi_1574e6bb85dda079 | PQsendClosePortal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1574e6bb85dda079:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_portal
+    required: context arg_conn arg_portal
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_portal
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1574e6bb85dda079(request := request)
+
+# capi_18d98ab5b962c8d6 | PQsendClosePrepared | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_18d98ab5b962c8d6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmt
+    required: context arg_conn arg_stmt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_18d98ab5b962c8d6(request := request)
+
+# capi_5769a7bbf6a50c23 | PQsendDescribePortal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5769a7bbf6a50c23:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_portal
+    required: context arg_conn arg_portal
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_portal
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_5769a7bbf6a50c23(request := request)
+
+# capi_45aaef07403f834e | PQsendDescribePrepared | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_45aaef07403f834e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmt
+    required: context arg_conn arg_stmt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_45aaef07403f834e(request := request)
+
+# capi_dc3d7031404d37d9 | PQsendFlushRequest | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dc3d7031404d37d9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_dc3d7031404d37d9(request := request)
+
+# capi_500ec2cf085a9f76 | PQsendPipelineSync | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_500ec2cf085a9f76:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_500ec2cf085a9f76(request := request)
+
+# capi_f7b62e287666405b | PQsendPrepare | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f7b62e287666405b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmtName
+    private: @BridgeAbi\Pointer: arg_query
+    private: int: arg_nParams
+    private: @BridgeAbi\Pointer: arg_paramTypes
+    required: context arg_conn arg_stmtName arg_query arg_nParams arg_paramTypes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmtName
+        argumentsVector[2] := arg_query
+        argumentsVector[3] := arg_nParams
+        argumentsVector[4] := arg_paramTypes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f7b62e287666405b(request := request)
+
+# capi_21d3c3e6b8fb80da | PQsendQuery | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_21d3c3e6b8fb80da:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_query
+    required: context arg_conn arg_query
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_query
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_21d3c3e6b8fb80da(request := request)
+
+# capi_f666e02076d960fb | PQsendQueryParams | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f666e02076d960fb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_command
+    private: int: arg_nParams
+    private: @BridgeAbi\Pointer: arg_paramTypes
+    private: @BridgeAbi\Pointer: arg_paramValues
+    private: @BridgeAbi\Pointer: arg_paramLengths
+    private: @BridgeAbi\Pointer: arg_paramFormats
+    private: int: arg_resultFormat
+    required: context arg_conn arg_command arg_nParams arg_paramTypes arg_paramValues arg_paramLengths arg_paramFormats arg_resultFormat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_command
+        argumentsVector[2] := arg_nParams
+        argumentsVector[3] := arg_paramTypes
+        argumentsVector[4] := arg_paramValues
+        argumentsVector[5] := arg_paramLengths
+        argumentsVector[6] := arg_paramFormats
+        argumentsVector[7] := arg_resultFormat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f666e02076d960fb(request := request)
+
+# capi_58f09a7b71f4a2ea | PQsendQueryPrepared | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_58f09a7b71f4a2ea:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_stmtName
+    private: int: arg_nParams
+    private: @BridgeAbi\Pointer: arg_paramValues
+    private: @BridgeAbi\Pointer: arg_paramLengths
+    private: @BridgeAbi\Pointer: arg_paramFormats
+    private: int: arg_resultFormat
+    required: context arg_conn arg_stmtName arg_nParams arg_paramValues arg_paramLengths arg_paramFormats arg_resultFormat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_stmtName
+        argumentsVector[2] := arg_nParams
+        argumentsVector[3] := arg_paramValues
+        argumentsVector[4] := arg_paramLengths
+        argumentsVector[5] := arg_paramFormats
+        argumentsVector[6] := arg_resultFormat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_postgresql_postgresql_libpq\capi_58f09a7b71f4a2ea(request := request)
+
+# capi_49d20a699dab8821 | PQserverVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_49d20a699dab8821:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_49d20a699dab8821(request := request)
+
+# capi_4862c38c91fee26c | PQsetAuthDataHook | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4862c38c91fee26c:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_hook
+    required: context arg_hook
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_hook
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4862c38c91fee26c(request := request)
+
+# capi_27d2dc7177d1c7fd | PQsetChunkedRowsMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_27d2dc7177d1c7fd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_chunkSize
+    required: context arg_conn arg_chunkSize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_chunkSize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_27d2dc7177d1c7fd(request := request)
+
+# capi_c0ec5f7560a1f09c | PQsetClientEncoding | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c0ec5f7560a1f09c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_encoding
+    required: context arg_conn arg_encoding
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_encoding
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_c0ec5f7560a1f09c(request := request)
+
+# capi_d6ef48a0451aaa70 | PQsetErrorContextVisibility | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d6ef48a0451aaa70:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_show_context
+    required: context arg_conn arg_show_context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_show_context
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_d6ef48a0451aaa70(request := request)
+
+# capi_07be57f94f2e4840 | PQsetErrorVerbosity | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_07be57f94f2e4840:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_verbosity
+    required: context arg_conn arg_verbosity
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_verbosity
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_07be57f94f2e4840(request := request)
+
+# capi_dae8f0e0d686e8d4 | PQsetInstanceData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dae8f0e0d686e8d4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Callback: arg_proc
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_conn arg_proc arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_proc
+        argumentsVector[2] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_dae8f0e0d686e8d4(request := request)
+
+# capi_9d0efff01db42379 | PQsetNoticeProcessor | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9d0efff01db42379:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Callback: arg_proc
+    private: @BridgeAbi\Pointer: arg_arg
+    required: context arg_conn arg_proc arg_arg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_proc
+        argumentsVector[2] := arg_arg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_9d0efff01db42379(request := request)
+
+# capi_7052b33d44523309 | PQsetNoticeReceiver | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7052b33d44523309:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Callback: arg_proc
+    private: @BridgeAbi\Pointer: arg_arg
+    required: context arg_conn arg_proc arg_arg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_proc
+        argumentsVector[2] := arg_arg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7052b33d44523309(request := request)
+
+# capi_7d50885762e6316c | PQsetResultAttrs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7d50885762e6316c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_numAttributes
+    private: @BridgeAbi\Pointer: arg_attDescs
+    required: context arg_res arg_numAttributes arg_attDescs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_numAttributes
+        argumentsVector[2] := arg_attDescs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7d50885762e6316c(request := request)
+
+# capi_841abab3e29dbefb | PQsetSSLKeyPassHook_OpenSSL | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_841abab3e29dbefb:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_hook
+    required: context arg_hook
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_hook
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_841abab3e29dbefb(request := request)
+
+# capi_08731f9fe29d51bf | PQsetSingleRowMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_08731f9fe29d51bf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_08731f9fe29d51bf(request := request)
+
+# capi_1c5cd23286110e49 | PQsetTraceFlags | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1c5cd23286110e49:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_flags
+    required: context arg_conn arg_flags
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_flags
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1c5cd23286110e49(request := request)
+
+# capi_07cb86e3c1e643f5 | PQsetdbLogin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_07cb86e3c1e643f5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pghost
+    private: @BridgeAbi\Pointer: arg_pgport
+    private: @BridgeAbi\Pointer: arg_pgoptions
+    private: @BridgeAbi\Pointer: arg_pgtty
+    private: @BridgeAbi\Pointer: arg_dbName
+    private: @BridgeAbi\Pointer: arg_login
+    private: @BridgeAbi\Pointer: arg_pwd
+    required: context arg_pghost arg_pgport arg_pgoptions arg_pgtty arg_dbName arg_login arg_pwd
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_pghost
+        argumentsVector[1] := arg_pgport
+        argumentsVector[2] := arg_pgoptions
+        argumentsVector[3] := arg_pgtty
+        argumentsVector[4] := arg_dbName
+        argumentsVector[5] := arg_login
+        argumentsVector[6] := arg_pwd
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_postgresql_postgresql_libpq\capi_07cb86e3c1e643f5(request := request)
+
+# capi_e2ff0b29dce9a641 | PQsetnonblocking | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e2ff0b29dce9a641:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_arg
+    required: context arg_conn arg_arg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_arg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_e2ff0b29dce9a641(request := request)
+
+# capi_a60a9700a3175403 | PQsetvalue | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a60a9700a3175403:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_res
+    private: int: arg_tup_num
+    private: int: arg_field_num
+    private: @BridgeAbi\Pointer: arg_value
+    private: int: arg_len
+    required: context arg_res arg_tup_num arg_field_num arg_value arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_tup_num
+        argumentsVector[2] := arg_field_num
+        argumentsVector[3] := arg_value
+        argumentsVector[4] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a60a9700a3175403(request := request)
+
+# capi_0973d5d1bdfcd4a4 | PQsocket | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0973d5d1bdfcd4a4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_0973d5d1bdfcd4a4(request := request)
+
+# capi_7c0046fbe1bb1c37 | PQsocketPoll | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7c0046fbe1bb1c37:
+    private: @: context
+    private: int: arg_sock
+    private: int: arg_forRead
+    private: int: arg_forWrite
+    private: i64: arg_end_time
+    required: context arg_sock arg_forRead arg_forWrite arg_end_time
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_sock
+        argumentsVector[1] := arg_forRead
+        argumentsVector[2] := arg_forWrite
+        argumentsVector[3] := arg_end_time
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_7c0046fbe1bb1c37(request := request)
+
+# capi_e13bce1f165db1d9 | PQsslAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e13bce1f165db1d9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_attribute_name
+    required: context arg_conn arg_attribute_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_attribute_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_e13bce1f165db1d9(request := request)
+
+# capi_168a90da81afb603 | PQsslAttributeNames | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_168a90da81afb603:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_168a90da81afb603(request := request)
+
+# capi_6437f8275ec19391 | PQsslInUse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6437f8275ec19391:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6437f8275ec19391(request := request)
+
+# capi_ebbc602c948bdeef | PQsslStruct | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ebbc602c948bdeef:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_struct_name
+    required: context arg_conn arg_struct_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_struct_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_ebbc602c948bdeef(request := request)
+
+# capi_9b2050117e282cc1 | PQstatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9b2050117e282cc1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_9b2050117e282cc1(request := request)
+
+# capi_9c441e6a6aa680d9 | PQtrace | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9c441e6a6aa680d9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_debug_port
+    required: context arg_conn arg_debug_port
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_debug_port
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_9c441e6a6aa680d9(request := request)
+
+# capi_aaca8b2eac1f832c | PQtransactionStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_aaca8b2eac1f832c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_aaca8b2eac1f832c(request := request)
+
+# capi_accd3a7c7c3ee010 | PQtty | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_accd3a7c7c3ee010:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_accd3a7c7c3ee010(request := request)
+
+# capi_6336daac7f012c89 | PQunescapeBytea | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6336daac7f012c89:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_strtext
+    private: @BridgeAbi\Pointer: arg_retbuflen
+    required: context arg_strtext arg_retbuflen
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_strtext
+        argumentsVector[1] := arg_retbuflen
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6336daac7f012c89(request := request)
+
+# capi_b020f1a8a3c32deb | PQuntrace | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b020f1a8a3c32deb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_b020f1a8a3c32deb(request := request)
+
+# capi_d1d4ae74e15e059b | PQuser | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d1d4ae74e15e059b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    required: context arg_conn
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_conn
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_d1d4ae74e15e059b(request := request)
+
+# capi_b73d4797df732f6b | lo_close | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b73d4797df732f6b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    required: context arg_conn arg_fd
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_b73d4797df732f6b(request := request)
+
+# capi_5d119dfa6bd9dafe | lo_creat | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5d119dfa6bd9dafe:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_mode
+    required: context arg_conn arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_5d119dfa6bd9dafe(request := request)
+
+# capi_be672b335b628e40 | lo_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_be672b335b628e40:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_lobjId
+    required: context arg_conn arg_lobjId
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_lobjId
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_be672b335b628e40(request := request)
+
+# capi_f215e8ad605065c6 | lo_export | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f215e8ad605065c6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_lobjId
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_conn arg_lobjId arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_lobjId
+        argumentsVector[2] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_f215e8ad605065c6(request := request)
+
+# capi_1caf7baff5337260 | lo_import | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1caf7baff5337260:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_conn arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_1caf7baff5337260(request := request)
+
+# capi_6890e9f26bc40f9e | lo_import_with_oid | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6890e9f26bc40f9e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\Pointer: arg_filename
+    private: @BridgeAbi\NativeValue: arg_lobjId
+    required: context arg_conn arg_filename arg_lobjId
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_filename
+        argumentsVector[2] := arg_lobjId
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_6890e9f26bc40f9e(request := request)
+
+# capi_be303b7b603bdd67 | lo_lseek | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_be303b7b603bdd67:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    private: int: arg_offset
+    private: int: arg_whence
+    required: context arg_conn arg_fd arg_offset arg_whence
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        argumentsVector[2] := arg_offset
+        argumentsVector[3] := arg_whence
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_be303b7b603bdd67(request := request)
+
+# capi_cf15bec7a2e71bb0 | lo_lseek64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cf15bec7a2e71bb0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    private: i64: arg_offset
+    private: int: arg_whence
+    required: context arg_conn arg_fd arg_offset arg_whence
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        argumentsVector[2] := arg_offset
+        argumentsVector[3] := arg_whence
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_cf15bec7a2e71bb0(request := request)
+
+# capi_e564f94d327dea04 | lo_open | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e564f94d327dea04:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_lobjId
+    private: int: arg_mode
+    required: context arg_conn arg_lobjId arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_lobjId
+        argumentsVector[2] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_e564f94d327dea04(request := request)
+
+# capi_20788dcc76eaf198 | lo_read | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_20788dcc76eaf198:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    private: @BridgeAbi\Pointer: arg_buf
+    private: size_t: arg_len
+    required: context arg_conn arg_fd arg_buf arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        argumentsVector[2] := arg_buf
+        argumentsVector[3] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_20788dcc76eaf198(request := request)
+
+# capi_41757a893ccf2860 | lo_tell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_41757a893ccf2860:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    required: context arg_conn arg_fd
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_41757a893ccf2860(request := request)
+
+# capi_94e9269a9d49e41e | lo_tell64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_94e9269a9d49e41e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    required: context arg_conn arg_fd
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_94e9269a9d49e41e(request := request)
+
+# capi_b63d35d389fbf0a3 | lo_truncate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b63d35d389fbf0a3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    private: size_t: arg_len
+    required: context arg_conn arg_fd arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        argumentsVector[2] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_b63d35d389fbf0a3(request := request)
+
+# capi_4e08eab15b69b572 | lo_truncate64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4e08eab15b69b572:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    private: i64: arg_len
+    required: context arg_conn arg_fd arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        argumentsVector[2] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_postgresql_postgresql_libpq\capi_4e08eab15b69b572(request := request)
+
+# capi_a2ba3fefd354c8f1 | lo_unlink | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a2ba3fefd354c8f1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: @BridgeAbi\NativeValue: arg_lobjId
+    required: context arg_conn arg_lobjId
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_lobjId
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_postgresql_postgresql_libpq\capi_a2ba3fefd354c8f1(request := request)
+
+# capi_5ee0d41b18ff9158 | lo_write | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5ee0d41b18ff9158:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_conn
+    private: int: arg_fd
+    private: @BridgeAbi\Pointer: arg_buf
+    private: size_t: arg_len
+    required: context arg_conn arg_fd arg_buf arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_conn
+        argumentsVector[1] := arg_fd
+        argumentsVector[2] := arg_buf
+        argumentsVector[3] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_postgresql_postgresql_libpq\capi_5ee0d41b18ff9158(request := request)
+
+# capi_b00b64568a124534 | pg_char_to_encoding | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b00b64568a124534:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_b00b64568a124534(request := request)
+
+# capi_8efc0e1eb3dfa629 | pg_encoding_to_char | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8efc0e1eb3dfa629:
+    private: @: context
+    private: int: arg_encoding
+    required: context arg_encoding
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_encoding
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_postgresql_postgresql_libpq\capi_8efc0e1eb3dfa629(request := request)

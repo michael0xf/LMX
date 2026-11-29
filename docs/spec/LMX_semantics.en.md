@@ -281,6 +281,11 @@ An empty Structure is a present value with zero fields. It differs from an absen
 
 Text, images, decimal notation and machine words are substrate storage before recognition by a receiving expression. After parsing or decoding, they are values of the same graph. Format and numeric-library names do not introduce additional fundamental value kinds.
 
+The [C ABI type audit and adapter drafts](C_ABI_TYPES_2026-11-29.md) retain
+exact native typedefs, target ranges, qualifiers and ownership through these
+same value and TypeRef contracts. Ordinary adapter models and proposed simple
+aliases do not themselves register a new primitive or prove its kernel support.
+
 <a id="identity"></a>
 ## 3. Identity and lexical trees
 

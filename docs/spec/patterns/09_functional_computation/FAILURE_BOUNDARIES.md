@@ -5,7 +5,7 @@ This edition compares procedural and functional LMX clients for the same observa
 <a id="trampoline"></a>
 ## 083: trampoline and ordinary failures
 
-The [functional LMX client](examples/lmx/083_trampoline.lm3) declares its finite failure list once in `Steps\Throws`; the shared step, two entry methods and `Example\run` reuse it with `copy`. `trampoline` is an ordinary core receiver. Prefix `\` in `\trampoline(...)` reads its returned value record; it is not part of the receiver's name.
+The [functional LMX client](examples/lmx/083_trampoline.lm3) declares its finite failure list once in `Trampoline\Throws`; the shared `lib\f` step, `evenStep`, `oddStep` and `Example\run` reuse it with `copy`. `lib` declares `int: x`, and the two step methods pass that value explicitly through `lib\f(1)` and `lib\f(0)`. Their local `next` still uses ordinary dynamic binding; `n` is the enclosing input. The shared algorithm has one body, and all four `copy(Throws)` uses remain part of the full source count. `trampoline` is an ordinary core receiver. Prefix `\` in `\trampoline(...)` reads its returned value record; it is not part of the receiver's name.
 
 `throws` describes exits propagated by this callable. Its caller must handle or redeclare those names under [the ordinary LMX rule](../../LMX_semantics.en.md#exceptions). Haskell and Scala parity functions are likewise callable components, not complete applications. No silently swallowed error or invented successful parity value is added to make them shorter.
 
@@ -18,7 +18,7 @@ The [procedural parity client](examples/lmx/procedural/083_trampoline.lm3) uses 
 <a id="execute-around"></a>
 ## 084: complete local Around and shared bracket
 
-The [functional LMX client](examples/lmx/084_execute_around.lm3) calls `bracket`. The [procedural LMX client](examples/lmx/procedural/084_execute_around.lm3) includes the complete local `Around` helper with ordinary `finally` and the original named `ResourceFailure` handler. Both are compared in full; neither style is excluded by shortest-source selection. Both reuse one Trace\eval and one Trace\code. The shared kernel implementation remains one separate body in098.
+The [functional LMX client](examples/lmx/084_execute_around.lm3) calls `bracket`. The [procedural LMX client](examples/lmx/procedural/084_execute_around.lm3) includes the complete local `Around` helper with ordinary `finally` and the original named `ResourceFailure` handler. Both are compared in full; neither style is excluded by shortest-source selection. Both reuse one `Trace\lib\eval` and one `Trace\lib\code`. The helper declares `x` and `failureMode`; acquire and action pass `(1; 2)` and `(2; 1)` to `lib\code`, while release passes `3` to `lib\eval`. The shared kernel implementation remains one separate body in 098.
 
 Both LMX styles and the two unchanged foreign clients preserve the resource field `value = 42`, acquire/action/release callbacks, and trace. Their common observations remain:
 

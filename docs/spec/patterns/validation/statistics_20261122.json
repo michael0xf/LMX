@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-29",
   "method": "Complete nonwhitespace Unicode codepoints, nonblank lines and UTF-8 bytes; all declarations, Throws arguments and copy references are included. Where lmx_variants are declared, procedural and functional are both compared under one contract; their compatibility LMX listing is not a third comparison. Equal minimal forms share one physical source and retain both style metrics. Implementation comparisons use one common body with dependencies counted separately. Other published controls retain their declared comparison scope. No size-based style selection, runtime execution or performance claim.",
   "groups": [
     {
@@ -2633,24 +2633,140 @@
               "sha256": "0eab9fa54be25f79eef389c00787c94f621cca3bd7430c45b7bfbf8408af0e85"
             }
           }
+        },
+        {
+          "id": 109,
+          "name": "Request-Response / Ask",
+          "layer": "scenario",
+          "kind": "pattern",
+          "source": "06_async_and_messages/109_request_response_ask_comparision.md",
+          "implementation_ids": [],
+          "usage_ids": [],
+          "metrics": {
+            "LMX": {
+              "characters": 930,
+              "nonblank_lines": 52,
+              "utf8_bytes": 1418,
+              "sha256": "a79d8ae7b81e287ed5c33494c0f7ce9cfbf04012d82be32ca415d72c39cedefe"
+            },
+            "Go": {
+              "characters": 799,
+              "nonblank_lines": 38,
+              "utf8_bytes": 1215,
+              "sha256": "24760ba888f4f85f877c6b7407f10af561ee7170d6b54a1e4bae3d30a55b412c"
+            },
+            "Erlang": {
+              "characters": 1024,
+              "nonblank_lines": 33,
+              "utf8_bytes": 1458,
+              "sha256": "c3f428075c1a6f4f890489ce5e1c79828332f8d234d9f49df01e3b3ff9cc0755"
+            }
+          }
+        },
+        {
+          "id": 110,
+          "name": "Become / Selective Stash",
+          "layer": "scenario",
+          "kind": "pattern",
+          "source": "06_async_and_messages/110_become_selective_stash_comparision.md",
+          "implementation_ids": [],
+          "usage_ids": [],
+          "metrics": {
+            "LMX": {
+              "characters": 1144,
+              "nonblank_lines": 64,
+              "utf8_bytes": 1901,
+              "sha256": "85cb965c1079a22ddd8afee6d90d3c89a10a0d7142850fdf5fbd3e29773dc84d"
+            },
+            "Go": {
+              "characters": 936,
+              "nonblank_lines": 43,
+              "utf8_bytes": 1651,
+              "sha256": "16949daf5b53729bf30ae167b0996c374e80739096a9aca77e8a0d0aaf4f7bd4"
+            },
+            "Erlang": {
+              "characters": 1120,
+              "nonblank_lines": 36,
+              "utf8_bytes": 1672,
+              "sha256": "2a8876b6e4fd6c9527fae74343e67722f629b7ce19c175dfc3efca66f0511bff"
+            }
+          }
+        },
+        {
+          "id": 111,
+          "name": "Phased Message Lifecycle",
+          "layer": "scenario",
+          "kind": "pattern",
+          "source": "06_async_and_messages/111_phased_message_lifecycle_comparision.md",
+          "implementation_ids": [],
+          "usage_ids": [],
+          "metrics": {
+            "LMX": {
+              "characters": 1562,
+              "nonblank_lines": 80,
+              "utf8_bytes": 2384,
+              "sha256": "87dded3374cc792ab15017491b96c5afa8cc537164a1ad41da9857c43abbc526"
+            },
+            "Go": {
+              "characters": 1233,
+              "nonblank_lines": 55,
+              "utf8_bytes": 1856,
+              "sha256": "468e15438a13a03b26590a03f4faaf504fe11aacb98082b19727e33c0a1f4b38"
+            },
+            "Erlang": {
+              "characters": 1858,
+              "nonblank_lines": 52,
+              "utf8_bytes": 2586,
+              "sha256": "6a4508192282ca808cd61042ec374f871eca8f9f1917bc7e42458bc2c38dacf1"
+            }
+          }
+        },
+        {
+          "id": 112,
+          "name": "External Blocking Adapter",
+          "layer": "scenario",
+          "kind": "pattern",
+          "source": "06_async_and_messages/112_external_blocking_adapter_comparision.md",
+          "implementation_ids": [],
+          "usage_ids": [],
+          "metrics": {
+            "LMX": {
+              "characters": 877,
+              "nonblank_lines": 49,
+              "utf8_bytes": 1371,
+              "sha256": "67dc3251c18326179cadc35857cd308024c2edf9e94cfa676088a31129ca2e02"
+            },
+            "Go": {
+              "characters": 1031,
+              "nonblank_lines": 37,
+              "utf8_bytes": 1620,
+              "sha256": "0a39b8e3a7f32b5ec0e2f16c80ae786bbde53e88698dd3ec9fcbf7f902e88c74"
+            },
+            "Erlang": {
+              "characters": 1109,
+              "nonblank_lines": 33,
+              "utf8_bytes": 1577,
+              "sha256": "47c19cca7fc69528ef2d99dde0f8fcd072f20ecffd437076b96416b4e086dbf0"
+            }
+          }
         }
       ],
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 2119,
-            "nonblank_lines": 175,
-            "utf8_bytes": 3645
+            "characters": 6632,
+            "nonblank_lines": 420,
+            "utf8_bytes": 10719
           },
           "Go": {
-            "characters": 2652,
-            "nonblank_lines": 116,
-            "utf8_bytes": 3683
+            "characters": 6651,
+            "nonblank_lines": 289,
+            "utf8_bytes": 10025
           },
           "Erlang": {
-            "characters": 2899,
-            "nonblank_lines": 104,
-            "utf8_bytes": 3882
+            "characters": 8010,
+            "nonblank_lines": 258,
+            "utf8_bytes": 11175
           }
         },
         "usage": {
@@ -2705,10 +2821,10 @@
           }
         }
       },
-      "pattern_count": 11,
+      "pattern_count": 15,
       "algorithm_count": 0,
       "implementation_count": 0,
-      "compared_listing_count": 33
+      "compared_listing_count": 45
     },
     {
       "directory": "07_state_coordination",
@@ -3461,10 +3577,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 344,
+              "characters": 342,
               "nonblank_lines": 25,
-              "utf8_bytes": 576,
-              "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+              "utf8_bytes": 587,
+              "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
             },
             "Haskell": {
               "characters": 307,
@@ -3497,11 +3613,11 @@
               "contract_id": "functional/083",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 344,
-                "characters_with_whitespace": 576,
+                "characters": 342,
+                "characters_with_whitespace": 587,
                 "nonblank_lines": 25,
-                "utf8_bytes": 576,
-                "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+                "utf8_bytes": 587,
+                "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
               }
             }
           },
@@ -3511,7 +3627,7 @@
           ],
           "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
           "style_relation": "distinct",
-          "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092."
+          "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x явно: lib объявляет int: x, а evenStep и oddStep вызывают lib\\f(1) и lib\\f(0). Локальный next сохраняет обычное динамическое связывание."
         },
         {
           "id": 92,
@@ -3556,10 +3672,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 586,
+              "characters": 623,
               "nonblank_lines": 45,
-              "utf8_bytes": 1057,
-              "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+              "utf8_bytes": 1108,
+              "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
             },
             "Haskell": {
               "characters": 642,
@@ -3580,11 +3696,11 @@
               "contract_id": "functional/084",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 709,
-                "characters_with_whitespace": 1253,
+                "characters": 746,
+                "characters_with_whitespace": 1304,
                 "nonblank_lines": 55,
-                "utf8_bytes": 1253,
-                "sha256": "0deea91ebcc1a22bd52330325ebf709216d9daf1a0cdde5d6d16daa41336c687"
+                "utf8_bytes": 1304,
+                "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
               }
             },
             "functional": {
@@ -3592,11 +3708,11 @@
               "contract_id": "functional/084",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 586,
-                "characters_with_whitespace": 1057,
+                "characters": 623,
+                "characters_with_whitespace": 1108,
                 "nonblank_lines": 45,
-                "utf8_bytes": 1057,
-                "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+                "utf8_bytes": 1108,
+                "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
               }
             }
           },
@@ -3606,7 +3722,7 @@
           ],
           "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
           "style_relation": "distinct",
-          "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы."
+          "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены."
         },
         {
           "id": 98,
@@ -3756,9 +3872,9 @@
         },
         "usage": {
           "LMX": {
-            "characters": 1315,
+            "characters": 1350,
             "nonblank_lines": 94,
-            "utf8_bytes": 2216
+            "utf8_bytes": 2278
           },
           "Haskell": {
             "characters": 1205,
@@ -3826,14 +3942,14 @@
         },
         "usage": {
           "procedural": {
-            "characters": 1475,
+            "characters": 1512,
             "nonblank_lines": 110,
-            "utf8_bytes": 2515
+            "utf8_bytes": 2566
           },
           "functional": {
-            "characters": 1315,
+            "characters": 1350,
             "nonblank_lines": 94,
-            "utf8_bytes": 2216
+            "utf8_bytes": 2278
           }
         },
         "shared_implementation_client": {
@@ -5150,9 +5266,9 @@
       "fairness_note": "LMX вызывает компонент текущего ядра; контрольный язык использует реальную стандартную библиотеку, установленный пакет или собственный синтаксис. Самописные модули соседнего сравнения не импортируются.",
       "characters": {
         "procedural": 82,
-        "functional": 344
+        "functional": 342
       },
-      "selected_characters": 344,
+      "selected_characters": 342,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5246,10 +5362,10 @@
       ],
       "fairness_note": "Оба подхода сохраняют один сценарий и три результата; локальный Around включён полностью. Прямой именованный отказ и упакованный generic failure — разные подходы. Основным является кратчайший полный сопоставимый листинг, а не автоматически клиент core.",
       "characters": {
-        "procedural": 709,
-        "functional": 586
+        "procedural": 746,
+        "functional": 623
       },
-      "selected_characters": 586,
+      "selected_characters": 623,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -5629,12 +5745,12 @@
     }
   ],
   "compatibility_listing_role": "compatibility_mirror_not_separate_comparison",
-  "pattern_count": 93,
+  "pattern_count": 97,
   "algorithm_count": 6,
   "implementation_count": 9,
-  "primary_listing_count": 324,
-  "compatibility_listing_count": 324,
-  "compared_listing_count": 337,
+  "primary_listing_count": 336,
+  "compatibility_listing_count": 336,
+  "compared_listing_count": 349,
   "shared_implementation_components": [
     {
       "implementation_id": 97,
@@ -11303,13 +11419,13 @@
   "receiver_library": {
     "public_receivers": 215,
     "assembled": {
-      "characters": 269601,
-      "nonblank_lines": 10715,
-      "utf8_bytes": 389785,
-      "sha256": "c211e3860a1d3d9a39b2b29123c0e49f77e6edfa2b032a82283677b52957c66c"
+      "characters": 271227,
+      "nonblank_lines": 10761,
+      "utf8_bytes": 392012,
+      "sha256": "e9245e6d3951625263a5e3cb7ae6b8ea714229c85f6fd599341844bea815cfb6"
     },
-    "assembled_file_utf8_bytes": 389786,
-    "assembled_file_sha256": "5775987d17b43bcf6e5f12b8f6756421d0e1c0424822b16c6142f6a5174559eb",
+    "assembled_file_utf8_bytes": 392013,
+    "assembled_file_sha256": "e23f4a9ee69256df3d395b314b15dbe3d383b61b9e59bae38ae372f912488305",
     "runtime_executed": false
   }
 }

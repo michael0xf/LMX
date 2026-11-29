@@ -7,8 +7,8 @@
   "totals": {
     "client": {
       "LMX": {
-        "characters": 8401,
-        "nonwhitespace": 5944,
+        "characters": 8460,
+        "nonwhitespace": 5989,
         "nonblank_lines": 306
       },
       "Perl": {
@@ -31,8 +31,8 @@
     }
   },
   "style_totals": {
-    "procedural": 10887,
-    "functional": 5944,
+    "procedural": 10932,
+    "functional": 5989,
     "foreign": 3963
   },
   "shared_lmx": {
@@ -591,8 +591,8 @@
       "id": "P24",
       "title": "Освобождение ресурса при успехе и исключении",
       "language": "LMX",
-      "characters": 1058,
-      "nonwhitespace": 633,
+      "characters": 1117,
+      "nonwhitespace": 678,
       "nonblank_lines": 45
     },
     {
@@ -1487,11 +1487,11 @@
       "style": "procedural",
       "contract_id": "P24",
       "source_file": "source/lmx/procedural/P24.lm3",
-      "characters": 755,
-      "characters_with_whitespace": 1245,
+      "characters": 800,
+      "characters_with_whitespace": 1304,
       "nonblank_lines": 53,
-      "utf8_bytes": 1245,
-      "sha256": "74265372e354d796ff83d0c14498545850626006ca06b2d5795acb9433e7cec0"
+      "utf8_bytes": 1304,
+      "sha256": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e"
     },
     {
       "id": "P24",
@@ -1500,11 +1500,11 @@
       "style": "functional",
       "contract_id": "P24",
       "source_file": "source/lmx/P24.lm3",
-      "characters": 633,
-      "characters_with_whitespace": 1058,
+      "characters": 678,
+      "characters_with_whitespace": 1117,
       "nonblank_lines": 45,
-      "utf8_bytes": 1058,
-      "sha256": "07518cf02fcd3629bc464ea57282b924cd35b41e8c4f32a16e876eefcc6c07e9"
+      "utf8_bytes": 1117,
+      "sha256": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f"
     },
     {
       "id": "P24",

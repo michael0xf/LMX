@@ -13,3 +13,27 @@ C99Calls_media_jo_mp1:
             int: s c.lmx_bridge_jo_read_mp1_dd7db9a5c2d6654c(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_dd7db9a5c2d6654c | jo_read_mp1 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dd7db9a5c2d6654c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: int: arg_inputSize
+    private: @BridgeAbi\Pointer: arg_output
+    private: @BridgeAbi\Pointer: arg_outputSize
+    private: @BridgeAbi\Pointer: arg_hz
+    private: @BridgeAbi\Pointer: arg_channels
+    required: context arg_input arg_inputSize arg_output arg_outputSize arg_hz arg_channels
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_inputSize
+        argumentsVector[2] := arg_output
+        argumentsVector[3] := arg_outputSize
+        argumentsVector[4] := arg_hz
+        argumentsVector[5] := arg_channels
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_jo_mp1\capi_dd7db9a5c2d6654c(request := request)

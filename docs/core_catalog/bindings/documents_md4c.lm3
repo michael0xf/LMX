@@ -22,3 +22,47 @@ C99Calls_documents_md4c:
             int: s c.lmx_bridge_md_parse_30bf1b1fd3228f1f(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_cc00007eea7cd145 | md_html | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cc00007eea7cd145:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: unsigned: arg_input_size
+    private: @BridgeAbi\Callback: arg_process_output
+    private: @BridgeAbi\Pointer: arg_userdata
+    private: unsigned: arg_parser_flags
+    private: unsigned: arg_renderer_flags
+    required: context arg_input arg_input_size arg_process_output arg_userdata arg_parser_flags arg_renderer_flags
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_input_size
+        argumentsVector[2] := arg_process_output
+        argumentsVector[3] := arg_userdata
+        argumentsVector[4] := arg_parser_flags
+        argumentsVector[5] := arg_renderer_flags
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_documents_md4c\capi_cc00007eea7cd145(request := request)
+
+# capi_30bf1b1fd3228f1f | md_parse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30bf1b1fd3228f1f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_text
+    private: unsigned: arg_size
+    private: @BridgeAbi\Pointer: arg_parser
+    private: @BridgeAbi\Pointer: arg_userdata
+    required: context arg_text arg_size arg_parser arg_userdata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_text
+        argumentsVector[1] := arg_size
+        argumentsVector[2] := arg_parser
+        argumentsVector[3] := arg_userdata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_documents_md4c\capi_30bf1b1fd3228f1f(request := request)

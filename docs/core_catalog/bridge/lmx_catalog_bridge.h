@@ -90,6 +90,9 @@ int lmx_catalog_write_none(lmx_catalog_frame *);
  * callbacks; alternatively refuse every callback that can mutate/close them.
  * Shared immutable input may be copied into an owner-local lease. The strict
  * same-owner rule here does not repeal LMX independent-immutable sharing.
- * Async retention/callbacks need a different owned lease and an actor message.
+ * Retention beyond this call needs its own admitted lifetime contract. An
+ * ordinary callback uses an admitted ordinary LMX call and returns its actual
+ * result to C. Message exchange occurs only when explicitly requested by the
+ * program; it is not an automatic replacement for a callback or its return.
  * Review-required is not a successful C result and must never be swallowed. */
 #endif

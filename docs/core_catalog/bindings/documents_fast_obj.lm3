@@ -31,3 +31,49 @@ C99Calls_documents_fast_obj:
             int: s c.lmx_bridge_fast_obj_read_with_callbacks_5849ffce6b154bdf(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_9b483bfca972ec7c | fast_obj_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9b483bfca972ec7c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mesh
+    required: context arg_mesh
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mesh
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_fast_obj\capi_9b483bfca972ec7c(request := request)
+
+# capi_41fe1c6e5be4d9fe | fast_obj_read | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_41fe1c6e5be4d9fe:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_path
+    required: context arg_path
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_path
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_fast_obj\capi_41fe1c6e5be4d9fe(request := request)
+
+# capi_5849ffce6b154bdf | fast_obj_read_with_callbacks | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5849ffce6b154bdf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_path
+    private: @BridgeAbi\Pointer: arg_callbacks
+    private: @BridgeAbi\Pointer: arg_user_data
+    required: context arg_path arg_callbacks arg_user_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_path
+        argumentsVector[1] := arg_callbacks
+        argumentsVector[2] := arg_user_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_documents_fast_obj\capi_5849ffce6b154bdf(request := request)

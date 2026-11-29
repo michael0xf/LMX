@@ -1,0 +1,30 @@
+# DRAFT alias additions. No kernel table is modified by reading this DATA.
+# Native c.TYPE names already remain usable at the L2 foreign-type boundary.
+# These aliases join the ordinary TypeRef canonicalization when implemented;
+# they do not create numeric type ids, independent arenas or opaque-width casts.
+#
+CAbiAliasProposals:
+    ptrdiff_t:
+        []char: cSpelling "ptrdiff_t"
+        []char: header "stddef.h"
+        []char: valueContract "signed difference type with actual PTRDIFF_MIN..PTRDIFF_MAX"
+        []char: adapter "types/native_adapters/abi_ptrdiff.lmx"
+        []char: interimModel "BridgeAbi\\Integer"
+        []char: typeIdentity "canonical system TypeRef of the complete admitted native requirement"
+        []char: status "PROPOSED_SIMPLE_NAME; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
+    intmax_t:
+        []char: cSpelling "intmax_t"
+        []char: header "stdint.h"
+        []char: valueContract "greatest-width signed integer of selected C implementation"
+        []char: adapter "types/native_adapters/abi_intmax.lmx"
+        []char: interimModel "BridgeAbi\\Integer"
+        []char: typeIdentity "exact native typedef target, never guessed equal to i64 or llong"
+        []char: status "PROPOSED_SIMPLE_NAME; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
+    uintmax_t:
+        []char: cSpelling "uintmax_t"
+        []char: header "stdint.h"
+        []char: valueContract "greatest-width unsigned integer of selected C implementation"
+        []char: adapter "types/native_adapters/abi_uintmax.lmx"
+        []char: interimModel "BridgeAbi\\Integer"
+        []char: typeIdentity "exact native typedef target, never guessed equal to u64 or ullong"
+        []char: status "PROPOSED_SIMPLE_NAME; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"

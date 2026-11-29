@@ -16,34 +16,34 @@ Resource:
 Trace:
     int: mode 0
     int: events 0
-    eval:
-        Trace\events := events * 10 + x
-    code:
-        throws: ResourceFailure
-        eval()
-        if: Trace\mode = mode
-            throw: ResourceFailure()
-    end: code
+    lib:
+        int: x
+        int: failureMode
+        eval:
+            Trace\events := Trace\events * 10 + x
+        code:
+            throws: ResourceFailure
+            eval(x)
+            if: Trace\mode = failureMode
+                throw: ResourceFailure()
+        end: code
     Acquire:
         return: @
         open:
             throws: ResourceFailure
-            int: x 1
-            code(2)
+            lib\code(1; 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: ResourceFailure
-            int: x 2
-            code(1)
+            lib\code(2; 1)
         return: resource\value
     Release:
         @: resource
         close:
-            int: x 3
-            eval()
+            lib\eval(3)
         end: close
     Example:
         int: mode

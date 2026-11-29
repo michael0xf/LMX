@@ -688,3 +688,1337 @@ C99Calls_graphics_lodepng:
             int: s c.lmx_bridge_lodepng_zlib_decompress_f23d619238289cc6(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_26d5e7736706b048 | lodepng_add_itext | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_26d5e7736706b048:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    private: @BridgeAbi\Pointer: arg_key
+    private: @BridgeAbi\Pointer: arg_langtag
+    private: @BridgeAbi\Pointer: arg_transkey
+    private: @BridgeAbi\Pointer: arg_str
+    required: context arg_info arg_key arg_langtag arg_transkey arg_str
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_info
+        argumentsVector[1] := arg_key
+        argumentsVector[2] := arg_langtag
+        argumentsVector[3] := arg_transkey
+        argumentsVector[4] := arg_str
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_26d5e7736706b048(request := request)
+
+# capi_8bb31ea405765036 | lodepng_add_text | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8bb31ea405765036:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    private: @BridgeAbi\Pointer: arg_key
+    private: @BridgeAbi\Pointer: arg_str
+    required: context arg_info arg_key arg_str
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_info
+        argumentsVector[1] := arg_key
+        argumentsVector[2] := arg_str
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_8bb31ea405765036(request := request)
+
+# capi_c16e3d5f567de123 | lodepng_can_have_alpha | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c16e3d5f567de123:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_c16e3d5f567de123(request := request)
+
+# capi_20d0bd0545563b5b | lodepng_chunk_ancillary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_20d0bd0545563b5b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_20d0bd0545563b5b(request := request)
+
+# capi_95c30cd6def3ade7 | lodepng_chunk_append | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_95c30cd6def3ade7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_out arg_outsize arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_95c30cd6def3ade7(request := request)
+
+# capi_857fc7f65c859625 | lodepng_chunk_check_crc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_857fc7f65c859625:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_857fc7f65c859625(request := request)
+
+# capi_4e58c8b740030ae3 | lodepng_chunk_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4e58c8b740030ae3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: size_t: arg_length
+    private: @BridgeAbi\Pointer: arg_type
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_out arg_outsize arg_length arg_type arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_length
+        argumentsVector[3] := arg_type
+        argumentsVector[4] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_4e58c8b740030ae3(request := request)
+
+# capi_19309b1e0b661c57 | lodepng_chunk_data | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_19309b1e0b661c57:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_19309b1e0b661c57(request := request)
+
+# capi_3a4f49f323c571e5 | lodepng_chunk_data_const | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3a4f49f323c571e5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_3a4f49f323c571e5(request := request)
+
+# capi_856195355132512f | lodepng_chunk_find | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_856195355132512f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    private: @BridgeAbi\Pointer: arg_end
+    private: @BridgeAbi\NativeArray: arg_type
+    required: context arg_chunk arg_end arg_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_chunk
+        argumentsVector[1] := arg_end
+        argumentsVector[2] := arg_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_856195355132512f(request := request)
+
+# capi_837546cb5e998ca2 | lodepng_chunk_find_const | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_837546cb5e998ca2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    private: @BridgeAbi\Pointer: arg_end
+    private: @BridgeAbi\NativeArray: arg_type
+    required: context arg_chunk arg_end arg_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_chunk
+        argumentsVector[1] := arg_end
+        argumentsVector[2] := arg_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_837546cb5e998ca2(request := request)
+
+# capi_b62d3d83e03e107f | lodepng_chunk_generate_crc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b62d3d83e03e107f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_b62d3d83e03e107f(request := request)
+
+# capi_e2c04f972e478c6c | lodepng_chunk_length | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e2c04f972e478c6c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_e2c04f972e478c6c(request := request)
+
+# capi_96866e22aa5c2733 | lodepng_chunk_next | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_96866e22aa5c2733:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    private: @BridgeAbi\Pointer: arg_end
+    required: context arg_chunk arg_end
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_chunk
+        argumentsVector[1] := arg_end
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_96866e22aa5c2733(request := request)
+
+# capi_e0aa9647e31e651e | lodepng_chunk_next_const | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e0aa9647e31e651e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    private: @BridgeAbi\Pointer: arg_end
+    required: context arg_chunk arg_end
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_chunk
+        argumentsVector[1] := arg_end
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_e0aa9647e31e651e(request := request)
+
+# capi_76cbdbdd9beda4de | lodepng_chunk_private | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_76cbdbdd9beda4de:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_76cbdbdd9beda4de(request := request)
+
+# capi_2ea9e4e2560964af | lodepng_chunk_safetocopy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2ea9e4e2560964af:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_2ea9e4e2560964af(request := request)
+
+# capi_c2c4ffb24c61c247 | lodepng_chunk_type | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c2c4ffb24c61c247:
+    private: @: context
+    private: @BridgeAbi\NativeArray: arg_type
+    private: @BridgeAbi\Pointer: arg_chunk
+    required: context arg_type arg_chunk
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_type
+        argumentsVector[1] := arg_chunk
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_c2c4ffb24c61c247(request := request)
+
+# capi_ebfc725fa75d230c | lodepng_chunk_type_equals | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ebfc725fa75d230c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_chunk
+    private: @BridgeAbi\Pointer: arg_type
+    required: context arg_chunk arg_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_chunk
+        argumentsVector[1] := arg_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_ebfc725fa75d230c(request := request)
+
+# capi_8e2df04a927711c7 | lodepng_clear_exif | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8e2df04a927711c7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_8e2df04a927711c7(request := request)
+
+# capi_d39ce62e93cd2cf2 | lodepng_clear_icc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d39ce62e93cd2cf2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_d39ce62e93cd2cf2(request := request)
+
+# capi_750251b9d3ca687d | lodepng_clear_itext | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_750251b9d3ca687d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_750251b9d3ca687d(request := request)
+
+# capi_a4bb3a5e32ae5d04 | lodepng_clear_text | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a4bb3a5e32ae5d04:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_a4bb3a5e32ae5d04(request := request)
+
+# capi_fc57ef08b0f98dba | lodepng_color_mode_cleanup | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fc57ef08b0f98dba:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_fc57ef08b0f98dba(request := request)
+
+# capi_18d4416629671d8e | lodepng_color_mode_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_18d4416629671d8e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dest
+    private: @BridgeAbi\Pointer: arg_source
+    required: context arg_dest arg_source
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_dest
+        argumentsVector[1] := arg_source
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_18d4416629671d8e(request := request)
+
+# capi_55414170957336cc | lodepng_color_mode_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55414170957336cc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_55414170957336cc(request := request)
+
+# capi_e327dbdff60bc235 | lodepng_color_mode_make | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e327dbdff60bc235:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_colortype
+    private: unsigned: arg_bitdepth
+    required: context arg_colortype arg_bitdepth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_colortype
+        argumentsVector[1] := arg_bitdepth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_e327dbdff60bc235(request := request)
+
+# capi_9d4781193cb53721 | lodepng_color_stats_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9d4781193cb53721:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_stats
+    required: context arg_stats
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_stats
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_9d4781193cb53721(request := request)
+
+# capi_58558a2265a70e46 | lodepng_compress_settings_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_58558a2265a70e46:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_58558a2265a70e46(request := request)
+
+# capi_e1ee1c6a5ff07ba3 | lodepng_compute_color_stats | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e1ee1c6a5ff07ba3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_stats
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    private: @BridgeAbi\Pointer: arg_mode_in
+    required: context arg_stats arg_image arg_w arg_h arg_mode_in
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_stats
+        argumentsVector[1] := arg_image
+        argumentsVector[2] := arg_w
+        argumentsVector[3] := arg_h
+        argumentsVector[4] := arg_mode_in
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_e1ee1c6a5ff07ba3(request := request)
+
+# capi_332d60c1ae3fab47 | lodepng_convert | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_332d60c1ae3fab47:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_in
+    private: @BridgeAbi\Pointer: arg_mode_out
+    private: @BridgeAbi\Pointer: arg_mode_in
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    required: context arg_out arg_in arg_mode_out arg_mode_in arg_w arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_in
+        argumentsVector[2] := arg_mode_out
+        argumentsVector[3] := arg_mode_in
+        argumentsVector[4] := arg_w
+        argumentsVector[5] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_graphics_lodepng\capi_332d60c1ae3fab47(request := request)
+
+# capi_4cc25f757019495a | lodepng_crc32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4cc25f757019495a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buf
+    private: size_t: arg_len
+    required: context arg_buf arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_buf
+        argumentsVector[1] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_4cc25f757019495a(request := request)
+
+# capi_35d8146afdd8698b | lodepng_decode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_35d8146afdd8698b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_state
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    required: context arg_out arg_w arg_h arg_state arg_in arg_insize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_state
+        argumentsVector[4] := arg_in
+        argumentsVector[5] := arg_insize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_graphics_lodepng\capi_35d8146afdd8698b(request := request)
+
+# capi_a3f6bf3e99e19775 | lodepng_decode24 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a3f6bf3e99e19775:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    required: context arg_out arg_w arg_h arg_in arg_insize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_in
+        argumentsVector[4] := arg_insize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_a3f6bf3e99e19775(request := request)
+
+# capi_4ef60fb082640e25 | lodepng_decode24_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4ef60fb082640e25:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_out arg_w arg_h arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_4ef60fb082640e25(request := request)
+
+# capi_caf3978dd36bb36a | lodepng_decode32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_caf3978dd36bb36a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    required: context arg_out arg_w arg_h arg_in arg_insize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_in
+        argumentsVector[4] := arg_insize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_caf3978dd36bb36a(request := request)
+
+# capi_a957778a973168d6 | lodepng_decode32_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a957778a973168d6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_out arg_w arg_h arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_a957778a973168d6(request := request)
+
+# capi_0727a498dc88b698 | lodepng_decode_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0727a498dc88b698:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_filename
+    private: @BridgeAbi\NativeValue: arg_colortype
+    private: unsigned: arg_bitdepth
+    required: context arg_out arg_w arg_h arg_filename arg_colortype arg_bitdepth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_filename
+        argumentsVector[4] := arg_colortype
+        argumentsVector[5] := arg_bitdepth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_graphics_lodepng\capi_0727a498dc88b698(request := request)
+
+# capi_61b08626f94e1fb0 | lodepng_decode_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_61b08626f94e1fb0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    private: @BridgeAbi\NativeValue: arg_colortype
+    private: unsigned: arg_bitdepth
+    required: context arg_out arg_w arg_h arg_in arg_insize arg_colortype arg_bitdepth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_h
+        argumentsVector[3] := arg_in
+        argumentsVector[4] := arg_insize
+        argumentsVector[5] := arg_colortype
+        argumentsVector[6] := arg_bitdepth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_graphics_lodepng\capi_61b08626f94e1fb0(request := request)
+
+# capi_55d09ab62f1b7a04 | lodepng_decoder_settings_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55d09ab62f1b7a04:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_55d09ab62f1b7a04(request := request)
+
+# capi_a68ef3d835bd314a | lodepng_decompress_settings_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a68ef3d835bd314a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_a68ef3d835bd314a(request := request)
+
+# capi_b7e11434f67873aa | lodepng_deflate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b7e11434f67873aa:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_out arg_outsize arg_in arg_insize arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_in
+        argumentsVector[3] := arg_insize
+        argumentsVector[4] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_b7e11434f67873aa(request := request)
+
+# capi_ed4873d25120d1e5 | lodepng_encode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ed4873d25120d1e5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    private: @BridgeAbi\Pointer: arg_state
+    required: context arg_out arg_outsize arg_image arg_w arg_h arg_state
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_image
+        argumentsVector[3] := arg_w
+        argumentsVector[4] := arg_h
+        argumentsVector[5] := arg_state
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_graphics_lodepng\capi_ed4873d25120d1e5(request := request)
+
+# capi_0c064af48e4e2820 | lodepng_encode24 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0c064af48e4e2820:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    required: context arg_out arg_outsize arg_image arg_w arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_image
+        argumentsVector[3] := arg_w
+        argumentsVector[4] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_0c064af48e4e2820(request := request)
+
+# capi_408cd4b16bc67690 | lodepng_encode24_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_408cd4b16bc67690:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    required: context arg_filename arg_image arg_w arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_filename
+        argumentsVector[1] := arg_image
+        argumentsVector[2] := arg_w
+        argumentsVector[3] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_408cd4b16bc67690(request := request)
+
+# capi_15df76dd4fba9072 | lodepng_encode32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_15df76dd4fba9072:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    required: context arg_out arg_outsize arg_image arg_w arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_image
+        argumentsVector[3] := arg_w
+        argumentsVector[4] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_15df76dd4fba9072(request := request)
+
+# capi_83cc33ae18519da7 | lodepng_encode32_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_83cc33ae18519da7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    required: context arg_filename arg_image arg_w arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_filename
+        argumentsVector[1] := arg_image
+        argumentsVector[2] := arg_w
+        argumentsVector[3] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_83cc33ae18519da7(request := request)
+
+# capi_da57b44af1e26f1d | lodepng_encode_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_da57b44af1e26f1d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    private: @BridgeAbi\NativeValue: arg_colortype
+    private: unsigned: arg_bitdepth
+    required: context arg_filename arg_image arg_w arg_h arg_colortype arg_bitdepth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_filename
+        argumentsVector[1] := arg_image
+        argumentsVector[2] := arg_w
+        argumentsVector[3] := arg_h
+        argumentsVector[4] := arg_colortype
+        argumentsVector[5] := arg_bitdepth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_graphics_lodepng\capi_da57b44af1e26f1d(request := request)
+
+# capi_91bd9cc5e98c4bfb | lodepng_encode_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_91bd9cc5e98c4bfb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_image
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    private: @BridgeAbi\NativeValue: arg_colortype
+    private: unsigned: arg_bitdepth
+    required: context arg_out arg_outsize arg_image arg_w arg_h arg_colortype arg_bitdepth
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_image
+        argumentsVector[3] := arg_w
+        argumentsVector[4] := arg_h
+        argumentsVector[5] := arg_colortype
+        argumentsVector[6] := arg_bitdepth
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_graphics_lodepng\capi_91bd9cc5e98c4bfb(request := request)
+
+# capi_088c0b6c09bb3563 | lodepng_encoder_settings_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_088c0b6c09bb3563:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_088c0b6c09bb3563(request := request)
+
+# capi_239ae9440e2ecd14 | lodepng_error_text | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_239ae9440e2ecd14:
+    private: @: context
+    private: unsigned: arg_code
+    required: context arg_code
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_code
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_239ae9440e2ecd14(request := request)
+
+# capi_40c443e47b01356f | lodepng_get_bpp | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_40c443e47b01356f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_40c443e47b01356f(request := request)
+
+# capi_37cb345e892fbf98 | lodepng_get_channels | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_37cb345e892fbf98:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_37cb345e892fbf98(request := request)
+
+# capi_0038fb10a1c85897 | lodepng_get_raw_size | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0038fb10a1c85897:
+    private: @: context
+    private: unsigned: arg_w
+    private: unsigned: arg_h
+    private: @BridgeAbi\Pointer: arg_color
+    required: context arg_w arg_h arg_color
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_w
+        argumentsVector[1] := arg_h
+        argumentsVector[2] := arg_color
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_0038fb10a1c85897(request := request)
+
+# capi_6e0d2b2b7b32df77 | lodepng_has_palette_alpha | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6e0d2b2b7b32df77:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_6e0d2b2b7b32df77(request := request)
+
+# capi_2b3eeeea8f4cc6d0 | lodepng_huffman_code_lengths | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2b3eeeea8f4cc6d0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_lengths
+    private: @BridgeAbi\Pointer: arg_frequencies
+    private: size_t: arg_numcodes
+    private: unsigned: arg_maxbitlen
+    required: context arg_lengths arg_frequencies arg_numcodes arg_maxbitlen
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_lengths
+        argumentsVector[1] := arg_frequencies
+        argumentsVector[2] := arg_numcodes
+        argumentsVector[3] := arg_maxbitlen
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_2b3eeeea8f4cc6d0(request := request)
+
+# capi_68eb03b9f9913253 | lodepng_inflate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_68eb03b9f9913253:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_out arg_outsize arg_in arg_insize arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_in
+        argumentsVector[3] := arg_insize
+        argumentsVector[4] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_68eb03b9f9913253(request := request)
+
+# capi_ca76d96009c1d12e | lodepng_info_cleanup | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ca76d96009c1d12e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_ca76d96009c1d12e(request := request)
+
+# capi_bac932605d2c4710 | lodepng_info_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bac932605d2c4710:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dest
+    private: @BridgeAbi\Pointer: arg_source
+    required: context arg_dest arg_source
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_dest
+        argumentsVector[1] := arg_source
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_bac932605d2c4710(request := request)
+
+# capi_ba40e23a73f71ee1 | lodepng_info_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ba40e23a73f71ee1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_ba40e23a73f71ee1(request := request)
+
+# capi_3b6e607ec23b22e4 | lodepng_inspect | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3b6e607ec23b22e4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_h
+    private: @BridgeAbi\Pointer: arg_state
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    required: context arg_w arg_h arg_state arg_in arg_insize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_w
+        argumentsVector[1] := arg_h
+        argumentsVector[2] := arg_state
+        argumentsVector[3] := arg_in
+        argumentsVector[4] := arg_insize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_3b6e607ec23b22e4(request := request)
+
+# capi_948828f91e37bfec | lodepng_inspect_chunk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_948828f91e37bfec:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_state
+    private: size_t: arg_pos
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    required: context arg_state arg_pos arg_in arg_insize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_state
+        argumentsVector[1] := arg_pos
+        argumentsVector[2] := arg_in
+        argumentsVector[3] := arg_insize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_948828f91e37bfec(request := request)
+
+# capi_30f6ba5737c95875 | lodepng_is_alpha_type | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30f6ba5737c95875:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_30f6ba5737c95875(request := request)
+
+# capi_d1be6f62220fd214 | lodepng_is_greyscale_type | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d1be6f62220fd214:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_d1be6f62220fd214(request := request)
+
+# capi_e83b982bac299758 | lodepng_is_palette_type | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e83b982bac299758:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_e83b982bac299758(request := request)
+
+# capi_849b11263f6983ce | lodepng_load_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_849b11263f6983ce:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_out arg_outsize arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_849b11263f6983ce(request := request)
+
+# capi_88412c455afefd04 | lodepng_palette_add | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_88412c455afefd04:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    private: uchar: arg_r
+    private: uchar: arg_g
+    private: uchar: arg_b
+    private: uchar: arg_a
+    required: context arg_info arg_r arg_g arg_b arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_info
+        argumentsVector[1] := arg_r
+        argumentsVector[2] := arg_g
+        argumentsVector[3] := arg_b
+        argumentsVector[4] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_88412c455afefd04(request := request)
+
+# capi_ac0d0dc6a5142870 | lodepng_palette_clear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ac0d0dc6a5142870:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_ac0d0dc6a5142870(request := request)
+
+# capi_cb9fea4228524dbd | lodepng_save_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cb9fea4228524dbd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: size_t: arg_buffersize
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_buffer arg_buffersize arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_buffer
+        argumentsVector[1] := arg_buffersize
+        argumentsVector[2] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_cb9fea4228524dbd(request := request)
+
+# capi_a0534406bb2d535b | lodepng_set_exif | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a0534406bb2d535b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    private: @BridgeAbi\Pointer: arg_exif
+    private: unsigned: arg_exif_size
+    required: context arg_info arg_exif arg_exif_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_info
+        argumentsVector[1] := arg_exif
+        argumentsVector[2] := arg_exif_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_lodepng\capi_a0534406bb2d535b(request := request)
+
+# capi_a2bd5d6cc416f4a3 | lodepng_set_icc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a2bd5d6cc416f4a3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_info
+    private: @BridgeAbi\Pointer: arg_name
+    private: @BridgeAbi\Pointer: arg_profile
+    private: unsigned: arg_profile_size
+    required: context arg_info arg_name arg_profile arg_profile_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_info
+        argumentsVector[1] := arg_name
+        argumentsVector[2] := arg_profile
+        argumentsVector[3] := arg_profile_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_graphics_lodepng\capi_a2bd5d6cc416f4a3(request := request)
+
+# capi_6d79e94d0697cc07 | lodepng_state_cleanup | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6d79e94d0697cc07:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_state
+    required: context arg_state
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_state
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_6d79e94d0697cc07(request := request)
+
+# capi_75c730d77e3b3d6b | lodepng_state_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_75c730d77e3b3d6b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dest
+    private: @BridgeAbi\Pointer: arg_source
+    required: context arg_dest arg_source
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_dest
+        argumentsVector[1] := arg_source
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_lodepng\capi_75c730d77e3b3d6b(request := request)
+
+# capi_30e20f4112017807 | lodepng_state_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30e20f4112017807:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_state
+    required: context arg_state
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_state
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_graphics_lodepng\capi_30e20f4112017807(request := request)
+
+# capi_1deed667362136f4 | lodepng_zlib_compress | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1deed667362136f4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_out arg_outsize arg_in arg_insize arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_in
+        argumentsVector[3] := arg_insize
+        argumentsVector[4] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_1deed667362136f4(request := request)
+
+# capi_f23d619238289cc6 | lodepng_zlib_decompress | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f23d619238289cc6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_outsize
+    private: @BridgeAbi\Pointer: arg_in
+    private: size_t: arg_insize
+    private: @BridgeAbi\Pointer: arg_settings
+    required: context arg_out arg_outsize arg_in arg_insize arg_settings
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_outsize
+        argumentsVector[2] := arg_in
+        argumentsVector[3] := arg_insize
+        argumentsVector[4] := arg_settings
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_lodepng\capi_f23d619238289cc6(request := request)

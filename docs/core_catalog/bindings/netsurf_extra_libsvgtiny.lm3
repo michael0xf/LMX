@@ -31,3 +31,53 @@ C99Calls_netsurf_extra_libsvgtiny:
             int: s c.lmx_bridge_svgtiny_parse_58bd4a7e8160fa7a(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_6cf4d2e35be6982c | svgtiny_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6cf4d2e35be6982c:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_netsurf_extra_libsvgtiny\capi_6cf4d2e35be6982c(request := request)
+
+# capi_352a1c0fb5fe6ac7 | svgtiny_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_352a1c0fb5fe6ac7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_svg
+    required: context arg_svg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_svg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_netsurf_extra_libsvgtiny\capi_352a1c0fb5fe6ac7(request := request)
+
+# capi_58bd4a7e8160fa7a | svgtiny_parse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_58bd4a7e8160fa7a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_diagram
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: size_t: arg_size
+    private: @BridgeAbi\Pointer: arg_url
+    private: int: arg_width
+    private: int: arg_height
+    required: context arg_diagram arg_buffer arg_size arg_url arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_diagram
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_size
+        argumentsVector[3] := arg_url
+        argumentsVector[4] := arg_width
+        argumentsVector[5] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_netsurf_extra_libsvgtiny\capi_58bd4a7e8160fa7a(request := request)

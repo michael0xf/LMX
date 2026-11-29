@@ -1752,3 +1752,3111 @@ C99Direct_capi_1d060f56690b4b9b:
         L2:
             return: c.uv_encode(arg1, arg2, arg3)
 
+
+# capi_5db8d9a7cc3299ac | LogLuv24fromXYZ | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5db8d9a7cc3299ac:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_5db8d9a7cc3299ac(request := request)
+
+# capi_106d81dd4e0dadd6 | LogLuv24toXYZ | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_106d81dd4e0dadd6:
+    private: @: context
+    private: u32: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_106d81dd4e0dadd6(request := request)
+
+# capi_f4445094569745d7 | LogLuv32fromXYZ | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f4445094569745d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_f4445094569745d7(request := request)
+
+# capi_5694797d6f607801 | LogLuv32toXYZ | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5694797d6f607801:
+    private: @: context
+    private: u32: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_5694797d6f607801(request := request)
+
+# capi_dca1c65fad6c17d4 | TIFFAccessTagMethods | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dca1c65fad6c17d4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_dca1c65fad6c17d4(request := request)
+
+# capi_2a83eef3b8fde6e7 | TIFFCIELabToRGBInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2a83eef3b8fde6e7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_2a83eef3b8fde6e7(request := request)
+
+# capi_600338a7ca3e5721 | TIFFCIELabToXYZ | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_600338a7ca3e5721:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: i32: arg_arg3
+    private: i32: arg_arg4
+    private: @BridgeAbi\Pointer: arg_arg5
+    private: @BridgeAbi\Pointer: arg_arg6
+    private: @BridgeAbi\Pointer: arg_arg7
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        argumentsVector[5] := arg_arg6
+        argumentsVector[6] := arg_arg7
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_knowledge_extra_libtiff\capi_600338a7ca3e5721(request := request)
+
+# capi_d7d9a70488e0fc69 | TIFFCheckTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d7d9a70488e0fc69:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_x
+    private: u32: arg_y
+    private: u32: arg_z
+    private: u16: arg_s
+    required: context arg_tif arg_x arg_y arg_z arg_s
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_x
+        argumentsVector[2] := arg_y
+        argumentsVector[3] := arg_z
+        argumentsVector[4] := arg_s
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_libtiff\capi_d7d9a70488e0fc69(request := request)
+
+# capi_5ee4b887845d9bf6 | TIFFCheckpointDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5ee4b887845d9bf6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_5ee4b887845d9bf6(request := request)
+
+# capi_dbb674a8e648e521 | TIFFCleanup | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dbb674a8e648e521:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_dbb674a8e648e521(request := request)
+
+# capi_af73a2540ee87539 | TIFFClientOpen | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_af73a2540ee87539:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\NativeValue: arg_arg3
+    private: @BridgeAbi\Callback: arg_arg4
+    private: @BridgeAbi\Callback: arg_arg5
+    private: @BridgeAbi\Callback: arg_arg6
+    private: @BridgeAbi\Callback: arg_arg7
+    private: @BridgeAbi\Callback: arg_arg8
+    private: @BridgeAbi\Callback: arg_arg9
+    private: @BridgeAbi\Callback: arg_arg10
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7 arg_arg8 arg_arg9 arg_arg10
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 10)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        argumentsVector[5] := arg_arg6
+        argumentsVector[6] := arg_arg7
+        argumentsVector[7] := arg_arg8
+        argumentsVector[8] := arg_arg9
+        argumentsVector[9] := arg_arg10
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
+        return: C99Calls_knowledge_extra_libtiff\capi_af73a2540ee87539(request := request)
+
+# capi_3ef190a6aebffb71 | TIFFClientOpenExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3ef190a6aebffb71:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\NativeValue: arg_arg3
+    private: @BridgeAbi\Callback: arg_arg4
+    private: @BridgeAbi\Callback: arg_arg5
+    private: @BridgeAbi\Callback: arg_arg6
+    private: @BridgeAbi\Callback: arg_arg7
+    private: @BridgeAbi\Callback: arg_arg8
+    private: @BridgeAbi\Callback: arg_arg9
+    private: @BridgeAbi\Callback: arg_arg10
+    private: @BridgeAbi\Pointer: arg_opts
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7 arg_arg8 arg_arg9 arg_arg10 arg_opts
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 11)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        argumentsVector[5] := arg_arg6
+        argumentsVector[6] := arg_arg7
+        argumentsVector[7] := arg_arg8
+        argumentsVector[8] := arg_arg9
+        argumentsVector[9] := arg_arg10
+        argumentsVector[10] := arg_opts
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 11)
+        return: C99Calls_knowledge_extra_libtiff\capi_3ef190a6aebffb71(request := request)
+
+# capi_b4cedcf31d41fe72 | TIFFClientdata | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b4cedcf31d41fe72:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_b4cedcf31d41fe72(request := request)
+
+# capi_29dfd2be8f6a5fce | TIFFClose | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_29dfd2be8f6a5fce:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_29dfd2be8f6a5fce(request := request)
+
+# capi_843d1824801f5d1f | TIFFComputeStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_843d1824801f5d1f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: u16: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_843d1824801f5d1f(request := request)
+
+# capi_e7ff8f0f575ff3c8 | TIFFComputeTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e7ff8f0f575ff3c8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_x
+    private: u32: arg_y
+    private: u32: arg_z
+    private: u16: arg_s
+    required: context arg_tif arg_x arg_y arg_z arg_s
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_x
+        argumentsVector[2] := arg_y
+        argumentsVector[3] := arg_z
+        argumentsVector[4] := arg_s
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_libtiff\capi_e7ff8f0f575ff3c8(request := request)
+
+# capi_6bf1c0aec1268038 | TIFFCreateCustomDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6bf1c0aec1268038:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_6bf1c0aec1268038(request := request)
+
+# capi_23b071c619d9eab0 | TIFFCreateDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_23b071c619d9eab0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_23b071c619d9eab0(request := request)
+
+# capi_5a11271476b2fbd4 | TIFFCreateEXIFDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5a11271476b2fbd4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_5a11271476b2fbd4(request := request)
+
+# capi_38b3ee78405a08cc | TIFFCreateGPSDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_38b3ee78405a08cc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_38b3ee78405a08cc(request := request)
+
+# capi_20a04f8ee4e0230f | TIFFCurrentDirOffset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_20a04f8ee4e0230f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_20a04f8ee4e0230f(request := request)
+
+# capi_868688993e9bc2fe | TIFFCurrentDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_868688993e9bc2fe:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_868688993e9bc2fe(request := request)
+
+# capi_7887e78c9af88c88 | TIFFCurrentRow | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7887e78c9af88c88:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_7887e78c9af88c88(request := request)
+
+# capi_30d158839436359e | TIFFCurrentStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30d158839436359e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_30d158839436359e(request := request)
+
+# capi_271b4d4a42e5ff5b | TIFFCurrentTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_271b4d4a42e5ff5b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_271b4d4a42e5ff5b(request := request)
+
+# capi_b8fc4b2cb6320a09 | TIFFDataWidth | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b8fc4b2cb6320a09:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_b8fc4b2cb6320a09(request := request)
+
+# capi_7f9680242e78a362 | TIFFDefaultStripSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7f9680242e78a362:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_request
+    required: context arg_tif arg_request
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_request
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_7f9680242e78a362(request := request)
+
+# capi_b1cf2f88c39b7d4e | TIFFDefaultTileSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b1cf2f88c39b7d4e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b1cf2f88c39b7d4e(request := request)
+
+# capi_3f451298305ee3fb | TIFFDeferStrileArrayWriting | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3f451298305ee3fb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_3f451298305ee3fb(request := request)
+
+# capi_e592f8646a758913 | TIFFError | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e592f8646a758913:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_e592f8646a758913(request := request)
+
+# capi_44446e60d02774c0 | TIFFErrorExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_44446e60d02774c0:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_44446e60d02774c0(request := request)
+
+# capi_41497ac628389a63 | TIFFErrorExtR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_41497ac628389a63:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_41497ac628389a63(request := request)
+
+# capi_b679ebb18f145e9c | TIFFFdOpen | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b679ebb18f145e9c:
+    private: @: context
+    private: int: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b679ebb18f145e9c(request := request)
+
+# capi_409086e7d13acead | TIFFFdOpenExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_409086e7d13acead:
+    private: @: context
+    private: int: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: @BridgeAbi\Pointer: arg_opts
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_opts
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_opts
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_409086e7d13acead(request := request)
+
+# capi_5b670b232d17c9f4 | TIFFFieldDataType | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5b670b232d17c9f4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_5b670b232d17c9f4(request := request)
+
+# capi_23a61b4e5c0db6ca | TIFFFieldIsAnonymous | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_23a61b4e5c0db6ca:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_23a61b4e5c0db6ca(request := request)
+
+# capi_913e1579e5066dd2 | TIFFFieldName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_913e1579e5066dd2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_913e1579e5066dd2(request := request)
+
+# capi_8489bb758c25b9d5 | TIFFFieldPassCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8489bb758c25b9d5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_8489bb758c25b9d5(request := request)
+
+# capi_0c2100868675643c | TIFFFieldReadCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0c2100868675643c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_0c2100868675643c(request := request)
+
+# capi_5230f1cf4da420d7 | TIFFFieldSetGetCountSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5230f1cf4da420d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_5230f1cf4da420d7(request := request)
+
+# capi_e14f409ed493cebb | TIFFFieldSetGetSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e14f409ed493cebb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_e14f409ed493cebb(request := request)
+
+# capi_a32cf226c4f86d2c | TIFFFieldTag | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a32cf226c4f86d2c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_a32cf226c4f86d2c(request := request)
+
+# capi_2fc87dccb6479729 | TIFFFieldWithName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2fc87dccb6479729:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_2fc87dccb6479729(request := request)
+
+# capi_1945b6f1842bfd18 | TIFFFieldWithTag | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1945b6f1842bfd18:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_1945b6f1842bfd18(request := request)
+
+# capi_08a1474bca012659 | TIFFFieldWriteCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_08a1474bca012659:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_08a1474bca012659(request := request)
+
+# capi_90a5af98a126e695 | TIFFFileName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_90a5af98a126e695:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_90a5af98a126e695(request := request)
+
+# capi_8529c80af56ed092 | TIFFFileno | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8529c80af56ed092:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_8529c80af56ed092(request := request)
+
+# capi_76e0c4e696c94d70 | TIFFFindCODEC | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_76e0c4e696c94d70:
+    private: @: context
+    private: u16: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_76e0c4e696c94d70(request := request)
+
+# capi_bf185ab1a2612a30 | TIFFFindField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bf185ab1a2612a30:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: @BridgeAbi\NativeValue: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_bf185ab1a2612a30(request := request)
+
+# capi_f6195af5dbe83e48 | TIFFFlush | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f6195af5dbe83e48:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_f6195af5dbe83e48(request := request)
+
+# capi_559f8fa69fd607f2 | TIFFFlushData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_559f8fa69fd607f2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_559f8fa69fd607f2(request := request)
+
+# capi_b15fa1d0e83e876a | TIFFForceStrileArrayWriting | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b15fa1d0e83e876a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_b15fa1d0e83e876a(request := request)
+
+# capi_8689ece2a64e6379 | TIFFFreeDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8689ece2a64e6379:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_8689ece2a64e6379(request := request)
+
+# capi_4cf7b52b520f4da9 | TIFFGetBitRevTable | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4cf7b52b520f4da9:
+    private: @: context
+    private: int: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_4cf7b52b520f4da9(request := request)
+
+# capi_2086fcb9db45882b | TIFFGetClientInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2086fcb9db45882b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_2086fcb9db45882b(request := request)
+
+# capi_187370964aacabcd | TIFFGetCloseProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_187370964aacabcd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_187370964aacabcd(request := request)
+
+# capi_581ba05e313b9013 | TIFFGetConfiguredCODECs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_581ba05e313b9013:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_knowledge_extra_libtiff\capi_581ba05e313b9013(request := request)
+
+# capi_2b008a5394fb44b1 | TIFFGetField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2b008a5394fb44b1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tag
+    private: []@: arg_varargs
+    required: context arg_tif arg_tag arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tag
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_2b008a5394fb44b1(request := request)
+
+# capi_b4fcd502ccb905ce | TIFFGetFieldDefaulted | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b4fcd502ccb905ce:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tag
+    private: []@: arg_varargs
+    required: context arg_tif arg_tag arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tag
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b4fcd502ccb905ce(request := request)
+
+# capi_137116ccc523adf8 | TIFFGetMapFileProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_137116ccc523adf8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_137116ccc523adf8(request := request)
+
+# capi_d3fb917aa6d28da6 | TIFFGetMaxCompressionRatio | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d3fb917aa6d28da6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_d3fb917aa6d28da6(request := request)
+
+# capi_2ddc4c296b2d696d | TIFFGetMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2ddc4c296b2d696d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_2ddc4c296b2d696d(request := request)
+
+# capi_cdc2701fa9b2720b | TIFFGetReadProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cdc2701fa9b2720b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_cdc2701fa9b2720b(request := request)
+
+# capi_c19e78d8cd579d7f | TIFFGetSeekProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c19e78d8cd579d7f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_c19e78d8cd579d7f(request := request)
+
+# capi_792bd1bd025a65c6 | TIFFGetSizeProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_792bd1bd025a65c6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_792bd1bd025a65c6(request := request)
+
+# capi_415a7315472816f7 | TIFFGetStrileByteCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_415a7315472816f7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strile
+    required: context arg_tif arg_strile
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strile
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_415a7315472816f7(request := request)
+
+# capi_b4f686f54d79ca21 | TIFFGetStrileByteCountWithErr | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b4f686f54d79ca21:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strile
+    private: @BridgeAbi\Pointer: arg_pbErr
+    required: context arg_tif arg_strile arg_pbErr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strile
+        argumentsVector[2] := arg_pbErr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b4f686f54d79ca21(request := request)
+
+# capi_7875a8ce1a075a56 | TIFFGetStrileOffset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7875a8ce1a075a56:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strile
+    required: context arg_tif arg_strile
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strile
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_7875a8ce1a075a56(request := request)
+
+# capi_b4d8378c3f655c3c | TIFFGetStrileOffsetWithErr | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b4d8378c3f655c3c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strile
+    private: @BridgeAbi\Pointer: arg_pbErr
+    required: context arg_tif arg_strile arg_pbErr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strile
+        argumentsVector[2] := arg_pbErr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b4d8378c3f655c3c(request := request)
+
+# capi_1b9d32b0a518e2f2 | TIFFGetTagListCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1b9d32b0a518e2f2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_1b9d32b0a518e2f2(request := request)
+
+# capi_6e8a6abc74f90ea2 | TIFFGetTagListEntry | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6e8a6abc74f90ea2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_tag_index
+    required: context arg_arg1 arg_tag_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_tag_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_6e8a6abc74f90ea2(request := request)
+
+# capi_f9b37096c068f4b2 | TIFFGetUnmapFileProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f9b37096c068f4b2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_f9b37096c068f4b2(request := request)
+
+# capi_e431c40c18f4fcd4 | TIFFGetVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e431c40c18f4fcd4:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_knowledge_extra_libtiff\capi_e431c40c18f4fcd4(request := request)
+
+# capi_d7db1f3e93a3fddb | TIFFGetWriteProc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d7db1f3e93a3fddb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_d7db1f3e93a3fddb(request := request)
+
+# capi_afdb2f613c7e81d6 | TIFFIsBigEndian | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_afdb2f613c7e81d6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_afdb2f613c7e81d6(request := request)
+
+# capi_155e1eadb483a51f | TIFFIsBigTIFF | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_155e1eadb483a51f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_155e1eadb483a51f(request := request)
+
+# capi_c64e1b49f4c3aff0 | TIFFIsByteSwapped | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c64e1b49f4c3aff0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_c64e1b49f4c3aff0(request := request)
+
+# capi_f0701bb764382ae6 | TIFFIsCODECConfigured | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f0701bb764382ae6:
+    private: @: context
+    private: u16: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_f0701bb764382ae6(request := request)
+
+# capi_c92fe91053e52bbf | TIFFIsMSB2LSB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c92fe91053e52bbf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_c92fe91053e52bbf(request := request)
+
+# capi_79772dcd77b41f63 | TIFFIsTiled | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_79772dcd77b41f63:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_79772dcd77b41f63(request := request)
+
+# capi_acbd6252251b79e4 | TIFFIsUpSampled | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_acbd6252251b79e4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_acbd6252251b79e4(request := request)
+
+# capi_86ece1600e0f5b9e | TIFFLastDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_86ece1600e0f5b9e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_86ece1600e0f5b9e(request := request)
+
+# capi_ecc289faeb7dc23e | TIFFMergeFieldInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ecc289faeb7dc23e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\NativeArray: arg_arg2
+    private: u32: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_ecc289faeb7dc23e(request := request)
+
+# capi_c3255f8fc70ac1b8 | TIFFNumberOfDirectories | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c3255f8fc70ac1b8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_c3255f8fc70ac1b8(request := request)
+
+# capi_d4b9df1ecb67ba36 | TIFFNumberOfStrips | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d4b9df1ecb67ba36:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_d4b9df1ecb67ba36(request := request)
+
+# capi_fe0f060a176adfa4 | TIFFNumberOfTiles | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fe0f060a176adfa4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_fe0f060a176adfa4(request := request)
+
+# capi_14f3b07949f990f4 | TIFFOpen | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_14f3b07949f990f4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_14f3b07949f990f4(request := request)
+
+# capi_e1a1dc5ee55ded25 | TIFFOpenExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e1a1dc5ee55ded25:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_opts
+    required: context arg_arg1 arg_arg2 arg_opts
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_opts
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_e1a1dc5ee55ded25(request := request)
+
+# capi_cc2c2737f00f8acd | TIFFOpenOptionsAlloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cc2c2737f00f8acd:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_knowledge_extra_libtiff\capi_cc2c2737f00f8acd(request := request)
+
+# capi_0d93ccd814d07697 | TIFFOpenOptionsFree | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0d93ccd814d07697:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_0d93ccd814d07697(request := request)
+
+# capi_b6ed0ba09abd0ae8 | TIFFOpenOptionsSetErrorHandlerExtR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b6ed0ba09abd0ae8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_opts
+    private: @BridgeAbi\Callback: arg_handler
+    private: @BridgeAbi\Pointer: arg_errorhandler_user_data
+    required: context arg_opts arg_handler arg_errorhandler_user_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_opts
+        argumentsVector[1] := arg_handler
+        argumentsVector[2] := arg_errorhandler_user_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b6ed0ba09abd0ae8(request := request)
+
+# capi_50f31fb7d12463c3 | TIFFOpenOptionsSetMaxCumulatedMemAlloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_50f31fb7d12463c3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_opts
+    private: @BridgeAbi\NativeValue: arg_max_cumulated_mem_alloc
+    required: context arg_opts arg_max_cumulated_mem_alloc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_opts
+        argumentsVector[1] := arg_max_cumulated_mem_alloc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_50f31fb7d12463c3(request := request)
+
+# capi_70f4c4f33f29ecea | TIFFOpenOptionsSetMaxSingleMemAlloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_70f4c4f33f29ecea:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_opts
+    private: @BridgeAbi\NativeValue: arg_max_single_mem_alloc
+    required: context arg_opts arg_max_single_mem_alloc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_opts
+        argumentsVector[1] := arg_max_single_mem_alloc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_70f4c4f33f29ecea(request := request)
+
+# capi_a6bef27d58dc8fcf | TIFFOpenOptionsSetWarnAboutUnknownTags | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a6bef27d58dc8fcf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_opts
+    private: int: arg_warn_about_unknown_tags
+    required: context arg_opts arg_warn_about_unknown_tags
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_opts
+        argumentsVector[1] := arg_warn_about_unknown_tags
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_a6bef27d58dc8fcf(request := request)
+
+# capi_df072e46746d1476 | TIFFOpenOptionsSetWarningHandlerExtR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_df072e46746d1476:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_opts
+    private: @BridgeAbi\Callback: arg_handler
+    private: @BridgeAbi\Pointer: arg_warnhandler_user_data
+    required: context arg_opts arg_handler arg_warnhandler_user_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_opts
+        argumentsVector[1] := arg_handler
+        argumentsVector[2] := arg_warnhandler_user_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_df072e46746d1476(request := request)
+
+# capi_0995f39b4a2e6f7d | TIFFOpenW | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0995f39b4a2e6f7d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_0995f39b4a2e6f7d(request := request)
+
+# capi_7c022437737fc613 | TIFFOpenWExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7c022437737fc613:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_opts
+    required: context arg_arg1 arg_arg2 arg_opts
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_opts
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_7c022437737fc613(request := request)
+
+# capi_f9e78e8d853eec90 | TIFFPrintDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f9e78e8d853eec90:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: long: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_f9e78e8d853eec90(request := request)
+
+# capi_42836e305fd73d7b | TIFFRGBAImageBegin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_42836e305fd73d7b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: int: arg_arg3
+    private: @BridgeAbi\NativeArray: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_42836e305fd73d7b(request := request)
+
+# capi_2372a73a4af01b09 | TIFFRGBAImageEnd | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2372a73a4af01b09:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_2372a73a4af01b09(request := request)
+
+# capi_327d51e00922fa33 | TIFFRGBAImageGet | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_327d51e00922fa33:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: u32: arg_arg3
+    private: u32: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_327d51e00922fa33(request := request)
+
+# capi_c3b86d9dcf1f64f7 | TIFFRGBAImageOK | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c3b86d9dcf1f64f7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\NativeArray: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_c3b86d9dcf1f64f7(request := request)
+
+# capi_3d3392e9d73b2725 | TIFFRasterScanlineSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3d3392e9d73b2725:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_3d3392e9d73b2725(request := request)
+
+# capi_11dfc8b0ba97efd3 | TIFFRasterScanlineSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_11dfc8b0ba97efd3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_11dfc8b0ba97efd3(request := request)
+
+# capi_3eac30a68537a58c | TIFFRawStripSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3eac30a68537a58c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strip
+    required: context arg_tif arg_strip
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strip
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_3eac30a68537a58c(request := request)
+
+# capi_953253e1220d3ca5 | TIFFRawStripSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_953253e1220d3ca5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strip
+    required: context arg_tif arg_strip
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strip
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_953253e1220d3ca5(request := request)
+
+# capi_b4ffc73dad62de61 | TIFFReadBufferSetup | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b4ffc73dad62de61:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: @BridgeAbi\Pointer: arg_bp
+    private: @BridgeAbi\NativeValue: arg_size
+    required: context arg_tif arg_bp arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_bp
+        argumentsVector[2] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_b4ffc73dad62de61(request := request)
+
+# capi_4cde705b661748e6 | TIFFReadCustomDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4cde705b661748e6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u64: arg_diroff
+    private: @BridgeAbi\Pointer: arg_infoarray
+    required: context arg_tif arg_diroff arg_infoarray
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_diroff
+        argumentsVector[2] := arg_infoarray
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_4cde705b661748e6(request := request)
+
+# capi_e9f0444ab9f7c29e | TIFFReadDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e9f0444ab9f7c29e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_e9f0444ab9f7c29e(request := request)
+
+# capi_ec3b982d4dd93cb4 | TIFFReadEXIFDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ec3b982d4dd93cb4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u64: arg_diroff
+    required: context arg_tif arg_diroff
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_diroff
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_ec3b982d4dd93cb4(request := request)
+
+# capi_4ca06bd01fc79f91 | TIFFReadEncodedStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4ca06bd01fc79f91:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strip
+    private: @BridgeAbi\Pointer: arg_buf
+    private: @BridgeAbi\NativeValue: arg_size
+    required: context arg_tif arg_strip arg_buf arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strip
+        argumentsVector[2] := arg_buf
+        argumentsVector[3] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_4ca06bd01fc79f91(request := request)
+
+# capi_319fbd1a381ed05a | TIFFReadEncodedTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_319fbd1a381ed05a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tile
+    private: @BridgeAbi\Pointer: arg_buf
+    private: @BridgeAbi\NativeValue: arg_size
+    required: context arg_tif arg_tile arg_buf arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tile
+        argumentsVector[2] := arg_buf
+        argumentsVector[3] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_319fbd1a381ed05a(request := request)
+
+# capi_0aa823f358536136 | TIFFReadFromUserBuffer | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0aa823f358536136:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strile
+    private: @BridgeAbi\Pointer: arg_inbuf
+    private: @BridgeAbi\NativeValue: arg_insize
+    private: @BridgeAbi\Pointer: arg_outbuf
+    private: @BridgeAbi\NativeValue: arg_outsize
+    required: context arg_tif arg_strile arg_inbuf arg_insize arg_outbuf arg_outsize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strile
+        argumentsVector[2] := arg_inbuf
+        argumentsVector[3] := arg_insize
+        argumentsVector[4] := arg_outbuf
+        argumentsVector[5] := arg_outsize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_libtiff\capi_0aa823f358536136(request := request)
+
+# capi_f3a1383a41b42dc3 | TIFFReadGPSDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f3a1383a41b42dc3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u64: arg_diroff
+    required: context arg_tif arg_diroff
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_diroff
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_f3a1383a41b42dc3(request := request)
+
+# capi_ba6873cef6396084 | TIFFReadRGBAImage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ba6873cef6396084:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: u32: arg_arg3
+    private: @BridgeAbi\Pointer: arg_arg4
+    private: int: arg_arg5
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_libtiff\capi_ba6873cef6396084(request := request)
+
+# capi_863e3bba3696bc69 | TIFFReadRGBAImageOriented | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_863e3bba3696bc69:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: u32: arg_arg3
+    private: @BridgeAbi\Pointer: arg_arg4
+    private: int: arg_arg5
+    private: int: arg_arg6
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5 arg_arg6
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        argumentsVector[5] := arg_arg6
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_libtiff\capi_863e3bba3696bc69(request := request)
+
+# capi_4c9231f42126911b | TIFFReadRGBAStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4c9231f42126911b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_4c9231f42126911b(request := request)
+
+# capi_cd8b457c903fdcb0 | TIFFReadRGBAStripExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cd8b457c903fdcb0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: int: arg_stop_on_error
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_stop_on_error
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_stop_on_error
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_cd8b457c903fdcb0(request := request)
+
+# capi_ff4e3f3b2ecfd4ce | TIFFReadRGBATile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ff4e3f3b2ecfd4ce:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: u32: arg_arg3
+    private: @BridgeAbi\Pointer: arg_arg4
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_ff4e3f3b2ecfd4ce(request := request)
+
+# capi_8e58091c671188f5 | TIFFReadRGBATileExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8e58091c671188f5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: u32: arg_arg3
+    private: @BridgeAbi\Pointer: arg_arg4
+    private: int: arg_stop_on_error
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_stop_on_error
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_stop_on_error
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_libtiff\capi_8e58091c671188f5(request := request)
+
+# capi_0a2a4603f90c33ba | TIFFReadRawStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0a2a4603f90c33ba:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strip
+    private: @BridgeAbi\Pointer: arg_buf
+    private: @BridgeAbi\NativeValue: arg_size
+    required: context arg_tif arg_strip arg_buf arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strip
+        argumentsVector[2] := arg_buf
+        argumentsVector[3] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_0a2a4603f90c33ba(request := request)
+
+# capi_f27dedd1d73e13c9 | TIFFReadRawTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f27dedd1d73e13c9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tile
+    private: @BridgeAbi\Pointer: arg_buf
+    private: @BridgeAbi\NativeValue: arg_size
+    required: context arg_tif arg_tile arg_buf arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tile
+        argumentsVector[2] := arg_buf
+        argumentsVector[3] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_f27dedd1d73e13c9(request := request)
+
+# capi_532880442c2a0dc9 | TIFFReadScanline | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_532880442c2a0dc9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: @BridgeAbi\Pointer: arg_buf
+    private: u32: arg_row
+    private: u16: arg_sample
+    required: context arg_tif arg_buf arg_row arg_sample
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_buf
+        argumentsVector[2] := arg_row
+        argumentsVector[3] := arg_sample
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_532880442c2a0dc9(request := request)
+
+# capi_84e6ffeda825c37a | TIFFReadTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_84e6ffeda825c37a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: @BridgeAbi\Pointer: arg_buf
+    private: u32: arg_x
+    private: u32: arg_y
+    private: u32: arg_z
+    private: u16: arg_s
+    required: context arg_tif arg_buf arg_x arg_y arg_z arg_s
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_buf
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_z
+        argumentsVector[5] := arg_s
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_libtiff\capi_84e6ffeda825c37a(request := request)
+
+# capi_0835b957c51240b4 | TIFFRegisterCODEC | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0835b957c51240b4:
+    private: @: context
+    private: u16: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Callback: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_0835b957c51240b4(request := request)
+
+# capi_141fc35b342c54e2 | TIFFReverseBits | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_141fc35b342c54e2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_cp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_cp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_141fc35b342c54e2(request := request)
+
+# capi_5f569faf90aca047 | TIFFRewriteDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5f569faf90aca047:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_5f569faf90aca047(request := request)
+
+# capi_041f379714864404 | TIFFScanlineSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_041f379714864404:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_041f379714864404(request := request)
+
+# capi_1a6ec3c9113a2c9e | TIFFScanlineSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1a6ec3c9113a2c9e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_1a6ec3c9113a2c9e(request := request)
+
+# capi_be2bc553eb1ac087 | TIFFSetClientInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_be2bc553eb1ac087:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_be2bc553eb1ac087(request := request)
+
+# capi_93c995472fb61b11 | TIFFSetClientdata | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_93c995472fb61b11:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\NativeValue: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_93c995472fb61b11(request := request)
+
+# capi_ab883e94cc4792b6 | TIFFSetDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ab883e94cc4792b6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_ab883e94cc4792b6(request := request)
+
+# capi_ee236d3c225a9e82 | TIFFSetErrorHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ee236d3c225a9e82:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_ee236d3c225a9e82(request := request)
+
+# capi_dc3f46e3ee5abb15 | TIFFSetErrorHandlerExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dc3f46e3ee5abb15:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_dc3f46e3ee5abb15(request := request)
+
+# capi_ab3690704a5f8f8a | TIFFSetField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ab3690704a5f8f8a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_ab3690704a5f8f8a(request := request)
+
+# capi_c99669b805e2d0d7 | TIFFSetFileName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c99669b805e2d0d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_c99669b805e2d0d7(request := request)
+
+# capi_53024d794b1ce445 | TIFFSetFileno | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_53024d794b1ce445:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_53024d794b1ce445(request := request)
+
+# capi_e5328a2d35478bd7 | TIFFSetMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e5328a2d35478bd7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_e5328a2d35478bd7(request := request)
+
+# capi_f7611985755f4d20 | TIFFSetSubDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f7611985755f4d20:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u64: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_f7611985755f4d20(request := request)
+
+# capi_0e36a2e402132539 | TIFFSetTagExtender | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0e36a2e402132539:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_0e36a2e402132539(request := request)
+
+# capi_687c3e87744108ea | TIFFSetWarningHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_687c3e87744108ea:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_687c3e87744108ea(request := request)
+
+# capi_98db305019e654b9 | TIFFSetWarningHandlerExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_98db305019e654b9:
+    private: @: context
+    private: @BridgeAbi\Callback: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_98db305019e654b9(request := request)
+
+# capi_faa83f12d3a96423 | TIFFSetWriteOffset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_faa83f12d3a96423:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u64: arg_off
+    required: context arg_tif arg_off
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_off
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_faa83f12d3a96423(request := request)
+
+# capi_0a27f26c3b2c3576 | TIFFSetupStrips | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0a27f26c3b2c3576:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_0a27f26c3b2c3576(request := request)
+
+# capi_41e4d8a19c0c0dc0 | TIFFStripSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_41e4d8a19c0c0dc0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_41e4d8a19c0c0dc0(request := request)
+
+# capi_aae128034e23d557 | TIFFStripSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_aae128034e23d557:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_aae128034e23d557(request := request)
+
+# capi_c75172a049f460f0 | TIFFSwabArrayOfDouble | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c75172a049f460f0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_dp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_dp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_c75172a049f460f0(request := request)
+
+# capi_484c1f4b618834e4 | TIFFSwabArrayOfFloat | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_484c1f4b618834e4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_fp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_fp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_fp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_484c1f4b618834e4(request := request)
+
+# capi_e4ee8b9e92d256d7 | TIFFSwabArrayOfLong | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e4ee8b9e92d256d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_lp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_lp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_lp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_e4ee8b9e92d256d7(request := request)
+
+# capi_516882ab55283a80 | TIFFSwabArrayOfLong8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_516882ab55283a80:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_lp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_lp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_lp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_516882ab55283a80(request := request)
+
+# capi_9d52ebecbf3326b4 | TIFFSwabArrayOfShort | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9d52ebecbf3326b4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_wp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_wp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_wp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_9d52ebecbf3326b4(request := request)
+
+# capi_227d656ebd7432f7 | TIFFSwabArrayOfTriples | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_227d656ebd7432f7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tp
+    private: @BridgeAbi\NativeValue: arg_n
+    required: context arg_tp arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tp
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_227d656ebd7432f7(request := request)
+
+# capi_cf72dd17e4edf009 | TIFFSwabDouble | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cf72dd17e4edf009:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_cf72dd17e4edf009(request := request)
+
+# capi_e2b5499b719023a9 | TIFFSwabFloat | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e2b5499b719023a9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_e2b5499b719023a9(request := request)
+
+# capi_0b8054fd0565a9de | TIFFSwabLong | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0b8054fd0565a9de:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_0b8054fd0565a9de(request := request)
+
+# capi_4173a3c9b4de31e9 | TIFFSwabLong8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4173a3c9b4de31e9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_4173a3c9b4de31e9(request := request)
+
+# capi_734fa8948d2118f0 | TIFFSwabShort | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_734fa8948d2118f0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_734fa8948d2118f0(request := request)
+
+# capi_8b7337419c298b30 | TIFFTileRowSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8b7337419c298b30:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_8b7337419c298b30(request := request)
+
+# capi_8196b5263367e9b0 | TIFFTileRowSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8196b5263367e9b0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_8196b5263367e9b0(request := request)
+
+# capi_f3d03e38144f0933 | TIFFTileSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f3d03e38144f0933:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_f3d03e38144f0933(request := request)
+
+# capi_1f5dab2d7c1602eb | TIFFTileSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1f5dab2d7c1602eb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    required: context arg_tif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_1f5dab2d7c1602eb(request := request)
+
+# capi_465110cddc65ee67 | TIFFUnRegisterCODEC | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_465110cddc65ee67:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_465110cddc65ee67(request := request)
+
+# capi_8eda840c1ac7f599 | TIFFUnlinkDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8eda840c1ac7f599:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_8eda840c1ac7f599(request := request)
+
+# capi_80116722000e87e3 | TIFFUnsetField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_80116722000e87e3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_80116722000e87e3(request := request)
+
+# capi_6e9f2e354f94add4 | TIFFVGetField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6e9f2e354f94add4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tag
+    private: @BridgeAbi\VaList: arg_ap
+    required: context arg_tif arg_tag arg_ap
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tag
+        argumentsVector[2] := arg_ap
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_6e9f2e354f94add4(request := request)
+
+# capi_c10f304ef092d5dd | TIFFVGetFieldDefaulted | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c10f304ef092d5dd:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tag
+    private: @BridgeAbi\VaList: arg_ap
+    required: context arg_tif arg_tag arg_ap
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tag
+        argumentsVector[2] := arg_ap
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_c10f304ef092d5dd(request := request)
+
+# capi_e0de4c18a277a747 | TIFFVSetField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e0de4c18a277a747:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: @BridgeAbi\VaList: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_e0de4c18a277a747(request := request)
+
+# capi_58e8ca0381008125 | TIFFVStripSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_58e8ca0381008125:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_nrows
+    required: context arg_tif arg_nrows
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_nrows
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_58e8ca0381008125(request := request)
+
+# capi_ca5bede6ba017b51 | TIFFVStripSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ca5bede6ba017b51:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_nrows
+    required: context arg_tif arg_nrows
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_nrows
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_ca5bede6ba017b51(request := request)
+
+# capi_c80a3d2af5e14b65 | TIFFVTileSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c80a3d2af5e14b65:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_nrows
+    required: context arg_tif arg_nrows
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_nrows
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_c80a3d2af5e14b65(request := request)
+
+# capi_c8578504c8149dad | TIFFVTileSize64 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c8578504c8149dad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_nrows
+    required: context arg_tif arg_nrows
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_nrows
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_c8578504c8149dad(request := request)
+
+# capi_fed3a927e75c05ae | TIFFWarning | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fed3a927e75c05ae:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_fed3a927e75c05ae(request := request)
+
+# capi_5b4acd641e597672 | TIFFWarningExt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5b4acd641e597672:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_5b4acd641e597672(request := request)
+
+# capi_3800512ee49a1863 | TIFFWarningExtR | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3800512ee49a1863:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    private: []@: arg_varargs
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_3800512ee49a1863(request := request)
+
+# capi_96404151f108f5b0 | TIFFWriteBufferSetup | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_96404151f108f5b0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: @BridgeAbi\Pointer: arg_bp
+    private: @BridgeAbi\NativeValue: arg_size
+    required: context arg_tif arg_bp arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_bp
+        argumentsVector[2] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_96404151f108f5b0(request := request)
+
+# capi_8a2ec1a9c73af85f | TIFFWriteCheck | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8a2ec1a9c73af85f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: int: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_8a2ec1a9c73af85f(request := request)
+
+# capi_4d69ea5273519ed3 | TIFFWriteCustomDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4d69ea5273519ed3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_4d69ea5273519ed3(request := request)
+
+# capi_a919531025ef3d06 | TIFFWriteDirectory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a919531025ef3d06:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    required: context arg_arg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_arg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_libtiff\capi_a919531025ef3d06(request := request)
+
+# capi_6b16e2d9fe14ac5b | TIFFWriteEncodedStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6b16e2d9fe14ac5b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strip
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\NativeValue: arg_cc
+    required: context arg_tif arg_strip arg_data arg_cc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strip
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_cc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_6b16e2d9fe14ac5b(request := request)
+
+# capi_617db38a761fd4a2 | TIFFWriteEncodedTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_617db38a761fd4a2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tile
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\NativeValue: arg_cc
+    required: context arg_tif arg_tile arg_data arg_cc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tile
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_cc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_617db38a761fd4a2(request := request)
+
+# capi_dcf0dd20aa8c5a8c | TIFFWriteRawStrip | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dcf0dd20aa8c5a8c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_strip
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\NativeValue: arg_cc
+    required: context arg_tif arg_strip arg_data arg_cc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_strip
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_cc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_dcf0dd20aa8c5a8c(request := request)
+
+# capi_9c328cc646a8e45b | TIFFWriteRawTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9c328cc646a8e45b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: u32: arg_tile
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\NativeValue: arg_cc
+    required: context arg_tif arg_tile arg_data arg_cc
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_tile
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_cc
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_9c328cc646a8e45b(request := request)
+
+# capi_9ebf776d5177c96c | TIFFWriteScanline | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9ebf776d5177c96c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: @BridgeAbi\Pointer: arg_buf
+    private: u32: arg_row
+    private: u16: arg_sample
+    required: context arg_tif arg_buf arg_row arg_sample
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_buf
+        argumentsVector[2] := arg_row
+        argumentsVector[3] := arg_sample
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_libtiff\capi_9ebf776d5177c96c(request := request)
+
+# capi_19ec7bf35183aa91 | TIFFWriteTile | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_19ec7bf35183aa91:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tif
+    private: @BridgeAbi\Pointer: arg_buf
+    private: u32: arg_x
+    private: u32: arg_y
+    private: u32: arg_z
+    private: u16: arg_s
+    required: context arg_tif arg_buf arg_x arg_y arg_z arg_s
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_tif
+        argumentsVector[1] := arg_buf
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_z
+        argumentsVector[5] := arg_s
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_libtiff\capi_19ec7bf35183aa91(request := request)
+
+# capi_b89f3b03741355b3 | TIFFXYZToRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b89f3b03741355b3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: float: arg_arg2
+    private: float: arg_arg3
+    private: float: arg_arg4
+    private: @BridgeAbi\Pointer: arg_arg5
+    private: @BridgeAbi\Pointer: arg_arg6
+    private: @BridgeAbi\Pointer: arg_arg7
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        argumentsVector[5] := arg_arg6
+        argumentsVector[6] := arg_arg7
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_knowledge_extra_libtiff\capi_b89f3b03741355b3(request := request)
+
+# capi_64f7e6315e64ab2c | TIFFYCbCrToRGBInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_64f7e6315e64ab2c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: @BridgeAbi\Pointer: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_64f7e6315e64ab2c(request := request)
+
+# capi_03f7623eee27e85d | TIFFYCbCrtoRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_03f7623eee27e85d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: u32: arg_arg2
+    private: i32: arg_arg3
+    private: i32: arg_arg4
+    private: @BridgeAbi\Pointer: arg_arg5
+    private: @BridgeAbi\Pointer: arg_arg6
+    private: @BridgeAbi\Pointer: arg_arg7
+    required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        argumentsVector[3] := arg_arg4
+        argumentsVector[4] := arg_arg5
+        argumentsVector[5] := arg_arg6
+        argumentsVector[6] := arg_arg7
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_knowledge_extra_libtiff\capi_03f7623eee27e85d(request := request)
+
+# capi_34f84cf4f4f0c972 | XYZtoRGB24 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_34f84cf4f4f0c972:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    required: context arg_arg1 arg_arg2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_libtiff\capi_34f84cf4f4f0c972(request := request)
+
+# capi_1487229d27c7dc59 | uv_decode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1487229d27c7dc59:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_arg1
+    private: @BridgeAbi\Pointer: arg_arg2
+    private: int: arg_arg3
+    required: context arg_arg1 arg_arg2 arg_arg3
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_arg1
+        argumentsVector[1] := arg_arg2
+        argumentsVector[2] := arg_arg3
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_libtiff\capi_1487229d27c7dc59(request := request)

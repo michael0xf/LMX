@@ -6,9 +6,9 @@ applies to the shown program, not to arbitrary callers of `bracket`.
 
 | Reached path | Declared recoverable failures | Delivery to `Trace\Example\run` |
 | --- | --- | --- |
-| `Acquire\open` → shared `Trace\code` | `ResourceFailure` | `FxCallFailure(originalOutcome)` from `FxApply` |
-| `Action\use` → shared `Trace\code` | `ResourceFailure` | `FxCallFailure(originalOutcome)` from `FxApply`, after cleanup |
-| `Release\close` → shared `Trace\eval` | none | Ordinary return; implicit failures retain their normal path |
+| `Acquire\open` → shared `Trace\lib\code` | `ResourceFailure` | `FxCallFailure(originalOutcome)` from `FxApply` |
+| `Action\use` → shared `Trace\lib\code` | `ResourceFailure` | `FxCallFailure(originalOutcome)` from `FxApply`, after cleanup |
+| `Release\close` → shared `Trace\lib\eval` | none | Ordinary return; implicit failures retain their normal path |
 | Bracket storage, argument concatenation and bridge admission | `FxKernelFailure`, `FxTypeToken`, `ReceiverIndex`, `SequenceSize` as applicable | Their own names, outside the target-failure envelope |
 
 The proof follows the actual [core source](../../LMX_Fn_Receivers/src/generic_wrappers.lmx):
@@ -43,7 +43,7 @@ ordinary outward paths. Release failure/dual-failure policy is separately
 described by comparison 098 and is not invented by this client.
 
 The complete author `Around` variant from 22-Nov remains visible and measured
-at 709 nonwhitespace characters. The selected core client is 586 characters
+at 746 nonwhitespace characters. The selected core client is 623 characters
 after removing the redundant guard; it still includes the complete shared
 `Trace` callbacks. No new public string-equality function is needed.
 

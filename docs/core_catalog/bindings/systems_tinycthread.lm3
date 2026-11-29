@@ -217,3 +217,333 @@ C99Direct_capi_79b424762d76bcdc:
         L2:
             c.thrd_yield()
 
+
+# capi_29328a620c741055 | cnd_broadcast | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_29328a620c741055:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cond
+    required: context arg_cond
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cond
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_29328a620c741055(request := request)
+
+# capi_d840eefd9d5ec224 | cnd_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d840eefd9d5ec224:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cond
+    required: context arg_cond
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cond
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_d840eefd9d5ec224(request := request)
+
+# capi_2276719ae21a476a | cnd_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2276719ae21a476a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cond
+    required: context arg_cond
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cond
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_2276719ae21a476a(request := request)
+
+# capi_f98b5b27791c87b1 | cnd_signal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f98b5b27791c87b1:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cond
+    required: context arg_cond
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_cond
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_f98b5b27791c87b1(request := request)
+
+# capi_6cd86149e05ecfa6 | cnd_timedwait | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6cd86149e05ecfa6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cond
+    private: @BridgeAbi\Pointer: arg_mtx
+    private: @BridgeAbi\Pointer: arg_ts
+    required: context arg_cond arg_mtx arg_ts
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cond
+        argumentsVector[1] := arg_mtx
+        argumentsVector[2] := arg_ts
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_systems_tinycthread\capi_6cd86149e05ecfa6(request := request)
+
+# capi_7940997da910fc59 | cnd_wait | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7940997da910fc59:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_cond
+    private: @BridgeAbi\Pointer: arg_mtx
+    required: context arg_cond arg_mtx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_cond
+        argumentsVector[1] := arg_mtx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_7940997da910fc59(request := request)
+
+# capi_119d50abe17cb7d6 | mtx_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_119d50abe17cb7d6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mtx
+    required: context arg_mtx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mtx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_119d50abe17cb7d6(request := request)
+
+# capi_c9ec46b33ddf0e4d | mtx_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c9ec46b33ddf0e4d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mtx
+    private: int: arg_type
+    required: context arg_mtx arg_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mtx
+        argumentsVector[1] := arg_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_c9ec46b33ddf0e4d(request := request)
+
+# capi_f53e11efe3b3d51e | mtx_lock | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f53e11efe3b3d51e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mtx
+    required: context arg_mtx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mtx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_f53e11efe3b3d51e(request := request)
+
+# capi_f2a12ebae9124e1f | mtx_timedlock | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f2a12ebae9124e1f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mtx
+    private: @BridgeAbi\Pointer: arg_ts
+    required: context arg_mtx arg_ts
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mtx
+        argumentsVector[1] := arg_ts
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_f2a12ebae9124e1f(request := request)
+
+# capi_da17b18e1ba435d7 | mtx_trylock | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_da17b18e1ba435d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mtx
+    required: context arg_mtx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mtx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_da17b18e1ba435d7(request := request)
+
+# capi_c4e904628b6bb302 | mtx_unlock | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c4e904628b6bb302:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mtx
+    required: context arg_mtx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mtx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_c4e904628b6bb302(request := request)
+
+# capi_2c3107e411f68857 | thrd_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2c3107e411f68857:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_thr
+    private: @BridgeAbi\Callback: arg_func
+    private: @BridgeAbi\Pointer: arg_arg
+    required: context arg_thr arg_func arg_arg
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_thr
+        argumentsVector[1] := arg_func
+        argumentsVector[2] := arg_arg
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_systems_tinycthread\capi_2c3107e411f68857(request := request)
+
+# capi_0fb1f069aa7ff255 | thrd_current | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0fb1f069aa7ff255:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_systems_tinycthread\capi_0fb1f069aa7ff255(request := request)
+
+# capi_55d276627c6d821b | thrd_detach | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55d276627c6d821b:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_thr
+    required: context arg_thr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_thr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_55d276627c6d821b(request := request)
+
+# capi_dd46ba538bf8ad27 | thrd_equal | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dd46ba538bf8ad27:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_thr0
+    private: @BridgeAbi\NativeValue: arg_thr1
+    required: context arg_thr0 arg_thr1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_thr0
+        argumentsVector[1] := arg_thr1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_dd46ba538bf8ad27(request := request)
+
+# capi_2f84f25e3140cbce | thrd_join | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2f84f25e3140cbce:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_thr
+    private: @BridgeAbi\Pointer: arg_res
+    required: context arg_thr arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_thr
+        argumentsVector[1] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_2f84f25e3140cbce(request := request)
+
+# capi_eda223a0470adaa0 | thrd_sleep | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eda223a0470adaa0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_time_point
+    private: @BridgeAbi\Pointer: arg_remaining
+    required: context arg_time_point arg_remaining
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_time_point
+        argumentsVector[1] := arg_remaining
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_eda223a0470adaa0(request := request)
+
+# capi_f5f067a9a75ec3c2 | tss_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f5f067a9a75ec3c2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_key
+    private: @BridgeAbi\Callback: arg_dtor
+    required: context arg_key arg_dtor
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_key
+        argumentsVector[1] := arg_dtor
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_f5f067a9a75ec3c2(request := request)
+
+# capi_3dc0631076aa5509 | tss_delete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3dc0631076aa5509:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_key
+    required: context arg_key
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_key
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_3dc0631076aa5509(request := request)
+
+# capi_93e89d85a219885b | tss_get | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_93e89d85a219885b:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_key
+    required: context arg_key
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_key
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_systems_tinycthread\capi_93e89d85a219885b(request := request)
+
+# capi_1647d13164c4813b | tss_set | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1647d13164c4813b:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_key
+    private: @BridgeAbi\Pointer: arg_val
+    required: context arg_key arg_val
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_key
+        argumentsVector[1] := arg_val
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_systems_tinycthread\capi_1647d13164c4813b(request := request)

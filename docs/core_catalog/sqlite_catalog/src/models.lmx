@@ -1,0 +1,170 @@
+# DRAFT. Ordinary LMX DATA and signatures; no new parser or runtime category.
+# Load runtime_server/models, ports, catalogue and core_catalog/types first.
+# Named signatures constrain calls. Assembly must also admit actual failures,
+# lifetime and ownership. Unbound native/graph ports do not count as execution.
+
+SqlCatalogThrows:
+    SqlCatalogFailure
+    copy(LmxServerPortThrows)
+
+SqlCatalogOptionalBytes:
+    int: present 0
+    []char: value ""
+
+SqlCatalogOptionalOrdinal:
+    int: present 0
+    i64: value 0
+
+# These are the fields of LmxCatalogueFact.fields at this storage boundary.
+# Absence is present=0; empty name is present=1 plus zero bytes. Do not read an
+# absent source value or substitute a numeric zero for an uninitialized record.
+SqlCatalogFactFields:
+    []char: subjectKey
+    []char: predicate
+    @SqlCatalogOptionalBytes: objectKey
+    @SqlCatalogOptionalOrdinal: ordinal
+    @SqlCatalogOptionalBytes: name
+    @SqlCatalogOptionalBytes: typeLmx
+    @SqlCatalogOptionalBytes: valueLmx
+    []char: evidence
+
+# basis belongs to a sealed owner observation. root is the actual selected
+# Structure/L3Thread, not a disk reparse, compiler namespace, or activation copy.
+SqlCatalogBasis:
+    @: root
+    []char: ownerKey
+    []char: sourceDigest
+    []char: createdUTC
+    []char: coverageJSON
+    i64: revision
+    int: graphComplete
+    int: factsComplete
+
+SqlCatalogReceipt:
+    []char: snapshot
+    []char: table
+    []char: state
+    i64: facts
+    size_t: graphBytes
+
+SqlCatalogBasisAPI :: (@LmxCatalogueCursor: cursor; return: @SqlCatalogBasis; throws: copy(SqlCatalogThrows))
+SqlCatalogVerifyAPI :: (@LmxCatalogueCursor: cursor; @SqlCatalogBasis: basis; return: int; throws: copy(SqlCatalogThrows))
+SqlCatalogFactProjectAPI :: (@LmxCatalogueFact: source; return: @LmxCatalogueFact; throws: copy(LmxServerPortThrows))
+
+# The first three slots reuse runtime_server's cursor signatures. nextFact
+# below is a REAL projection wrapper; same signature alone does not establish
+# compatibility with runtime_server's older fact.fields payload. basis/verify
+# adapt owner observation metadata, without another graph/parser/resolver.
+SqlCatalogFactsPort:
+    @LmxCatalogueOpenFactsAPI: openFacts
+    @LmxCatalogueNextFactAPI: nextFact
+    @LmxCatalogueCloseFactsAPI: closeFacts
+    @SqlCatalogBasisAPI: basis
+    @SqlCatalogVerifyAPI: verify
+
+SqlCatalogOpenAPI :: ([]char: file; []char: table; return: @BridgeData\Resource; throws: copy(SqlCatalogThrows))
+SqlCatalogBeginAPI :: (@BridgeData\Resource: session; []char: snapshot; @SqlCatalogBasis: basis; []char: graphLmx; throws: copy(SqlCatalogThrows))
+SqlCatalogFactAPI :: (@BridgeData\Resource: session; @LmxCatalogueFact: fact; throws: copy(SqlCatalogThrows))
+SqlCatalogCommitAPI :: (@BridgeData\Resource: session; throws: copy(SqlCatalogThrows))
+SqlCatalogCleanupAPI :: (@BridgeData\Resource: session)
+
+SqlCatalogSqlPort:
+    @SqlCatalogOpenAPI: open
+    @SqlCatalogBeginAPI: begin
+    @SqlCatalogFactAPI: append
+    @SqlCatalogCommitAPI: commit
+    @SqlCatalogCleanupAPI: rollback
+    @SqlCatalogCleanupAPI: close
+
+# C-only frames use native/sqlite_catalog.h, not graph arena records. open
+# checks the exact operation descriptor, owners, spans and option markers.
+# finish translates BOTH frame.status and sqlite_status, transfers an acquired
+# managed resource exactly once, or throws SqlCatalogFailure with copied detail.
+# release is idempotent/nonthrowing and disposes untransferred native ownership.
+# cleanup preserves the primary failure and records native cleanup diagnostics
+# on the managed Resource; it never silently discards a live connection.
+SqlCatalogLowerOpenAPI :: (int: operation; @: arguments; return: @; throws: copy(SqlCatalogThrows))
+SqlCatalogLowerCleanupOpenAPI :: (int: operation; @BridgeData\Resource: session; return: @)
+SqlCatalogLowerFinishAPI :: (@: frame; int: status; return: @; throws: copy(SqlCatalogThrows))
+SqlCatalogLowerCommitAPI :: (@: frame; int: status; throws: copy(SqlCatalogThrows))
+SqlCatalogLowerReleaseAPI :: (@: frame)
+SqlCatalogLowerCleanupAPI :: (@: frame; int: status)
+
+SqlCatalogLowerPort:
+    @SqlCatalogLowerOpenAPI: open
+    @SqlCatalogLowerCleanupOpenAPI: cleanupOpen
+    @SqlCatalogLowerFinishAPI: finish
+    @SqlCatalogLowerCommitAPI: finishCommit
+    @SqlCatalogLowerReleaseAPI: release
+    @SqlCatalogLowerCleanupAPI: cleanup
+
+# cleanupOpen uses storage reserved when the session was admitted. It neither
+# allocates nor repeats a fallible user admission while unwinding. Cleanup
+# frames still retain the session and its generation guard until release.
+# finishCommit's SQLITE_OK branch performs no allocation, user conversion or
+# further fallible admission: open admitted the frame before native COMMIT.
+# It returns no newly allocated success object. A non-OK native commit remains
+# a real error; after an I/O failure the caller may need to inspect the database
+# again rather than assuming a graph/native operation was rolled back.
+
+# Operation descriptors are consumed by the explicit lowering implementation.
+# They are not symbol names to dispatch or canonical runtime TypeRef numbers.
+SqlCatalogOperations:
+    int: open 0
+    int: begin 1
+    int: fact 2
+    int: commit 3
+    int: rollback 4
+    int: close 5
+
+SqlCatalogFactsBind:
+    @LmxCataloguePort: catalogue
+    @SqlCatalogBasisAPI: basis
+    @SqlCatalogVerifyAPI: verify
+    @SqlCatalogFactProjectAPI: project
+    required: catalogue basis verify project
+    return: @SqlCatalogFactsPort
+    bind:
+        private: @: result (copy(SqlCatalogFactsPort))
+        private: @: projection (copy(SqlCatalogProjectFacts))
+        private: @: owner parent(projection\Next)
+        owner\private\source := catalogue\nextFact
+        owner\private\project := project
+        result\openFacts := catalogue\openFacts
+        result\nextFact := projection\Next\run
+        result\closeFacts := catalogue\closeFacts
+        result\basis := basis
+        result\verify := verify
+        return: result
+
+SqlCatalogProjectFacts:
+    private:
+        @LmxCatalogueNextFactAPI: source
+        @SqlCatalogFactProjectAPI: project
+    Next:
+        @LmxCatalogueCursor: cursor
+        required: cursor
+        return: @LmxCatalogueNext
+        run:
+            throws: copy(LmxServerPortThrows)
+            @LmxCatalogueNext: next source(cursor := cursor)
+            if: next\hasValue = 0
+                return: next
+            if: next\hasValue != 1
+                throw: LmxServerPortFailure("invalid source fact marker")
+            @LmxCatalogueFact: value project(source := next\value)
+            @: result (copy(LmxCatalogueNext))
+            result\hasValue := 1
+            result\value := value
+            return: result
+
+# Only a provider already supplying SqlCatalogFactFields-v1 may use identity.
+# This never claims that the older SQL row shape is structurally equivalent.
+SqlCatalogIdentityProject:
+    @LmxCatalogueFact: source
+    required: source
+    return: @LmxCatalogueFact
+    project:
+        throws: copy(LmxServerPortThrows)
+        @SqlCatalogFactFields: fields source\fields
+        return: source

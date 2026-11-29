@@ -94,3 +94,143 @@ C99Calls_numeric_extra_fp16:
             int: s c.lmx_bridge_lmx_fp16_ieee_to_float_e39a35e284e54833(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_787b339a01eaeb12 | fp16_alt_from_fp32_value | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_787b339a01eaeb12:
+    private: @: context
+    private: float: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_787b339a01eaeb12(request := request)
+
+# capi_e9c66d559c0d3541 | fp16_alt_to_fp32_bits | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e9c66d559c0d3541:
+    private: @: context
+    private: u16: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_e9c66d559c0d3541(request := request)
+
+# capi_d4fe9dfd00889900 | fp16_alt_to_fp32_value | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d4fe9dfd00889900:
+    private: @: context
+    private: u16: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_d4fe9dfd00889900(request := request)
+
+# capi_e913ebfed223b8ee | fp16_ieee_from_fp32_value | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e913ebfed223b8ee:
+    private: @: context
+    private: float: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_e913ebfed223b8ee(request := request)
+
+# capi_28c5f578890d1dbf | fp16_ieee_to_fp32_bits | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_28c5f578890d1dbf:
+    private: @: context
+    private: u16: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_28c5f578890d1dbf(request := request)
+
+# capi_489e42148ed8b5b6 | fp16_ieee_to_fp32_value | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_489e42148ed8b5b6:
+    private: @: context
+    private: u16: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_489e42148ed8b5b6(request := request)
+
+# capi_116ba00baa7b24a7 | lmx_fp16_alt_from_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_116ba00baa7b24a7:
+    private: @: context
+    private: float: arg_value
+    required: context arg_value
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_value
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_116ba00baa7b24a7(request := request)
+
+# capi_21e753e6992e30af | lmx_fp16_alt_to_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_21e753e6992e30af:
+    private: @: context
+    private: u16: arg_encoded
+    required: context arg_encoded
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_encoded
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_21e753e6992e30af(request := request)
+
+# capi_13a34a69631f0371 | lmx_fp16_ieee_from_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_13a34a69631f0371:
+    private: @: context
+    private: float: arg_value
+    required: context arg_value
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_value
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_13a34a69631f0371(request := request)
+
+# capi_e39a35e284e54833 | lmx_fp16_ieee_to_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e39a35e284e54833:
+    private: @: context
+    private: u16: arg_encoded
+    required: context arg_encoded
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_encoded
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_fp16\capi_e39a35e284e54833(request := request)

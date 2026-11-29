@@ -31,3 +31,59 @@ C99Calls_media_jo_gif:
             int: s c.lmx_bridge_jo_gif_start_004a3b6330597532(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_b51b879aeb0dccae | jo_gif_end | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b51b879aeb0dccae:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_gif
+    required: context arg_gif
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_gif
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_jo_gif\capi_b51b879aeb0dccae(request := request)
+
+# capi_d0152a072505d0ae | jo_gif_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d0152a072505d0ae:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_gif
+    private: @BridgeAbi\Pointer: arg_rgba
+    private: short: arg_delayCsec
+    private: _Bool: arg_localPalette
+    required: context arg_gif arg_rgba arg_delayCsec arg_localPalette
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_gif
+        argumentsVector[1] := arg_rgba
+        argumentsVector[2] := arg_delayCsec
+        argumentsVector[3] := arg_localPalette
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_jo_gif\capi_d0152a072505d0ae(request := request)
+
+# capi_004a3b6330597532 | jo_gif_start | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_004a3b6330597532:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    private: short: arg_width
+    private: short: arg_height
+    private: short: arg_repeat
+    private: int: arg_palSize
+    required: context arg_filename arg_width arg_height arg_repeat arg_palSize
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_filename
+        argumentsVector[1] := arg_width
+        argumentsVector[2] := arg_height
+        argumentsVector[3] := arg_repeat
+        argumentsVector[4] := arg_palSize
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_jo_gif\capi_004a3b6330597532(request := request)

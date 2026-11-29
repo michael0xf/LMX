@@ -1184,3 +1184,581 @@ C99Direct_capi_8c7bbe4f67ddc74f:
         L2:
             return: c.lmx_cephes_yv(v, x)
 
+
+# capi_4471672649e43562 | lmx_cephes_airy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4471672649e43562:
+    private: @: context
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_ai
+    private: @BridgeAbi\Pointer: arg_aip
+    private: @BridgeAbi\Pointer: arg_bi
+    private: @BridgeAbi\Pointer: arg_bip
+    required: context arg_x arg_ai arg_aip arg_bi arg_bip
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_ai
+        argumentsVector[2] := arg_aip
+        argumentsVector[3] := arg_bi
+        argumentsVector[4] := arg_bip
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_cephes\capi_4471672649e43562(request := request)
+
+# capi_c97bb84f7b8a882e | lmx_cephes_cabs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c97bb84f7b8a882e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    required: context arg_z
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_z
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_cephes\capi_c97bb84f7b8a882e(request := request)
+
+# capi_4b1dc55e36f737b4 | lmx_cephes_cacos | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4b1dc55e36f737b4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_4b1dc55e36f737b4(request := request)
+
+# capi_039f19eaace562ba | lmx_cephes_cacosh | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_039f19eaace562ba:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_039f19eaace562ba(request := request)
+
+# capi_1891ff982e551417 | lmx_cephes_cadd | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1891ff982e551417:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    private: @BridgeAbi\Pointer: arg_c
+    required: context arg_a arg_b arg_c
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_c
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_1891ff982e551417(request := request)
+
+# capi_a4023a9b571e4acf | lmx_cephes_casin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a4023a9b571e4acf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_a4023a9b571e4acf(request := request)
+
+# capi_8db993ade65f90c8 | lmx_cephes_casinh | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8db993ade65f90c8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_8db993ade65f90c8(request := request)
+
+# capi_780145de0f7f77a2 | lmx_cephes_catan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_780145de0f7f77a2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_780145de0f7f77a2(request := request)
+
+# capi_9d6ff6c332ef7299 | lmx_cephes_catanh | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9d6ff6c332ef7299:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_9d6ff6c332ef7299(request := request)
+
+# capi_9f23fa66d705619d | lmx_cephes_ccos | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9f23fa66d705619d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_9f23fa66d705619d(request := request)
+
+# capi_f4edcf6aa4e1abbb | lmx_cephes_ccosh | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f4edcf6aa4e1abbb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_f4edcf6aa4e1abbb(request := request)
+
+# capi_21d837b2e725e75e | lmx_cephes_ccot | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_21d837b2e725e75e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_21d837b2e725e75e(request := request)
+
+# capi_849cbfc54ee1a1ad | lmx_cephes_cdiv | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_849cbfc54ee1a1ad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    private: @BridgeAbi\Pointer: arg_c
+    required: context arg_a arg_b arg_c
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_c
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_849cbfc54ee1a1ad(request := request)
+
+# capi_64ce623adcbb719c | lmx_cephes_cexp | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_64ce623adcbb719c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_64ce623adcbb719c(request := request)
+
+# capi_66074631b0733a60 | lmx_cephes_chbevl | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_66074631b0733a60:
+    private: @: context
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_array
+    private: int: arg_n
+    required: context arg_x arg_array arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_array
+        argumentsVector[2] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_66074631b0733a60(request := request)
+
+# capi_1bd2a7b9cb6cd14d | lmx_cephes_clog | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1bd2a7b9cb6cd14d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_1bd2a7b9cb6cd14d(request := request)
+
+# capi_b0d7f99d1ecf9620 | lmx_cephes_cmov | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b0d7f99d1ecf9620:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_b0d7f99d1ecf9620(request := request)
+
+# capi_4a7215282768c204 | lmx_cephes_cmul | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4a7215282768c204:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    private: @BridgeAbi\Pointer: arg_c
+    required: context arg_a arg_b arg_c
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_c
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_4a7215282768c204(request := request)
+
+# capi_38193f032414c977 | lmx_cephes_cneg | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_38193f032414c977:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_cephes\capi_38193f032414c977(request := request)
+
+# capi_2cdb10261f5d1854 | lmx_cephes_cpow | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2cdb10261f5d1854:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_a arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_z
+        argumentsVector[2] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_2cdb10261f5d1854(request := request)
+
+# capi_27e9f2e9c2935760 | lmx_cephes_csin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_27e9f2e9c2935760:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_27e9f2e9c2935760(request := request)
+
+# capi_87b33880182eb270 | lmx_cephes_csinh | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_87b33880182eb270:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_87b33880182eb270(request := request)
+
+# capi_fa5883bd46bf232c | lmx_cephes_csqrt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fa5883bd46bf232c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_fa5883bd46bf232c(request := request)
+
+# capi_476aee6ffab92ca6 | lmx_cephes_csub | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_476aee6ffab92ca6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    private: @BridgeAbi\Pointer: arg_c
+    required: context arg_a arg_b arg_c
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_c
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_476aee6ffab92ca6(request := request)
+
+# capi_a0e696bf7526bb41 | lmx_cephes_ctan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a0e696bf7526bb41:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_a0e696bf7526bb41(request := request)
+
+# capi_d851703cf6a9eb23 | lmx_cephes_ctanh | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d851703cf6a9eb23:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_z
+    private: @BridgeAbi\Pointer: arg_w
+    required: context arg_z arg_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_z
+        argumentsVector[1] := arg_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_d851703cf6a9eb23(request := request)
+
+# capi_abc34594e0e81356 | lmx_cephes_drand | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_abc34594e0e81356:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_base_cephes\capi_abc34594e0e81356(request := request)
+
+# capi_0fe0ddce9b8a55e6 | lmx_cephes_frexp | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0fe0ddce9b8a55e6:
+    private: @: context
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_pw2
+    required: context arg_x arg_pw2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_pw2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_0fe0ddce9b8a55e6(request := request)
+
+# capi_c15fae9fbbe95bd2 | lmx_cephes_hyp2f0 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c15fae9fbbe95bd2:
+    private: @: context
+    private: double: arg_a
+    private: double: arg_b
+    private: double: arg_x
+    private: int: arg_type
+    private: @BridgeAbi\Pointer: arg_err
+    required: context arg_a arg_b arg_x arg_type arg_err
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_type
+        argumentsVector[4] := arg_err
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_cephes\capi_c15fae9fbbe95bd2(request := request)
+
+# capi_2a187df77e099022 | lmx_cephes_mtherr | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2a187df77e099022:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_name
+    private: int: arg_code
+    required: context arg_name arg_code
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_name
+        argumentsVector[1] := arg_code
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_base_cephes\capi_2a187df77e099022(request := request)
+
+# capi_3887f01ee3306290 | lmx_cephes_onef2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3887f01ee3306290:
+    private: @: context
+    private: double: arg_a
+    private: double: arg_b
+    private: double: arg_c
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_err
+    required: context arg_a arg_b arg_c arg_x arg_err
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_c
+        argumentsVector[3] := arg_x
+        argumentsVector[4] := arg_err
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_cephes\capi_3887f01ee3306290(request := request)
+
+# capi_a055bd6490b30c33 | lmx_cephes_p1evl | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a055bd6490b30c33:
+    private: @: context
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_coef
+    private: int: arg_N
+    required: context arg_x arg_coef arg_N
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_coef
+        argumentsVector[2] := arg_N
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_a055bd6490b30c33(request := request)
+
+# capi_36c7d9582c3b9667 | lmx_cephes_polevl | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_36c7d9582c3b9667:
+    private: @: context
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_coef
+    private: int: arg_N
+    required: context arg_x arg_coef arg_N
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_coef
+        argumentsVector[2] := arg_N
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_cephes\capi_36c7d9582c3b9667(request := request)
+
+# capi_b682b2a0c3c3a97c | lmx_cephes_threef0 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b682b2a0c3c3a97c:
+    private: @: context
+    private: double: arg_a
+    private: double: arg_b
+    private: double: arg_c
+    private: double: arg_x
+    private: @BridgeAbi\Pointer: arg_err
+    required: context arg_a arg_b arg_c arg_x arg_err
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        argumentsVector[2] := arg_c
+        argumentsVector[3] := arg_x
+        argumentsVector[4] := arg_err
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_cephes\capi_b682b2a0c3c3a97c(request := request)

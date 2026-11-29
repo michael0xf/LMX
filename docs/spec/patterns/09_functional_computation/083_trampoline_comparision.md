@@ -12,7 +12,7 @@
 
 ## Граница двух стилей
 
-Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092.
+Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\lib\f получает x явно: lib объявляет int: x, а evenStep и oddStep вызывают lib\f(1) и lib\f(0). Локальный next сохраняет обычное динамическое связывание.
 
 ## LMX — процедурный
 
@@ -34,34 +34,34 @@ Steps:
 ## LMX — функциональный
 
 ```lmx
-Steps:
+Trampoline:
     int: n
     return: @
     Throws: copy(partial\throws) FxCallFailure
-    code:
+    lib:
+        int: x
+        f:
+            throws: copy(Throws)
+            if: n = 0
+                return: done(x)
+            return: more(thunk := partial(next; (n - 1)))
+    evenStep:
         throws: copy(Throws)
-        if: n = 0
-            return: done(x)
-        return: more(thunk := partial(next; (n - 1)))
-    even_step:
+        @: next oddStep
+        return: lib\f(1)
+    oddStep:
         throws: copy(Throws)
-        int: x 1
-        @: next odd_step
-        return: code()
-    odd_step:
-        throws: copy(Throws)
-        int: x 0
-        @: next even_step
-        return: code()
+        @: next evenStep
+        return: lib\f(0)
     Example:
         int: n
         return: int
         run:
             throws: copy(Throws)
-            return: \trampoline(even_step(n))
+            return: \trampoline(evenStep(n))
 ```
 
-[Полный исходник](examples/lmx/083_trampoline.lm3). 344 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/083_trampoline.lm3). 342 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -108,7 +108,7 @@ object TrampolineExample {
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
 | LMX — процедурный | <span style="color:#176233"><u>82</u></span> | 10 |
-| LMX — функциональный | 344 | 25 |
+| LMX — функциональный | 342 | 25 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 
@@ -141,4 +141,4 @@ Both complete LMX client styles are counted in full. Foreign controls retain the
 
 ## Проверка
 
-[Проверка публикации](VALIDATION_2026-11-26.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.
+[Проверка публикации](VALIDATION_2026-11-29.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.

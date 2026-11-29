@@ -20,6 +20,7 @@ def samples(row):
 
 def render(row,by):
     implementation=row.get('kind')=='implementation'
+    validation_report=row.get('publication_validation','VALIDATION_2026-11-26.md')
     lines=[f"# {row['id']:03d}. {row['name']}",row['summary_ru'],'## Общий сценарий',row['scenario_ru'],'**Ожидается:** '+row['expected_ru']]
     if row.get('implementation_ids'):lines += ['Общие реализации: '+', '.join(link(by[n]) for n in row['implementation_ids'])+'. Они учитываются отдельно; иностранные клиенты не импортируют эти сравнительные модули.']
     if row.get('usage_ids'):lines += ['Клиенты: '+', '.join(link(by[n]) for n in row['usage_ids'])+'. Одно тело ядра обслуживает обе формы записи.']
@@ -46,7 +47,7 @@ def render(row,by):
               '## English explanation',row['summary_en'],'**Scenario.** '+row['scenario_en'],'**Expected.** '+row['expected_en'],'**Limits.** '+row['limits_en'],
               'Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.',
               '## Источники','\n'.join('- ['+s['title']+']('+s['url']+')' for s in row.get('sources',[])),
-              '## Проверка','[Проверка публикации](VALIDATION_2026-11-26.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.']
+              '## Проверка',f'[Проверка публикации]({validation_report}) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.']
     return '\n\n'.join(x for x in lines if x)+'\n'
 
 def main():

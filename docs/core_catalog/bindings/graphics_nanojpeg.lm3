@@ -76,3 +76,103 @@ C99Calls_graphics_nanojpeg:
             int: s c.lmx_bridge_njIsColor_782971db28315e2c(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_1fe68c07d348c766 | njDecode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1fe68c07d348c766:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_jpeg
+    private: int: arg_size
+    required: context arg_jpeg arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_jpeg
+        argumentsVector[1] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_graphics_nanojpeg\capi_1fe68c07d348c766(request := request)
+
+# capi_7ebc52cc054eafed | njDone | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7ebc52cc054eafed:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_7ebc52cc054eafed(request := request)
+
+# capi_37f50cffca86a3bb | njGetHeight | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_37f50cffca86a3bb:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_37f50cffca86a3bb(request := request)
+
+# capi_837502caa5cd4d3b | njGetImage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_837502caa5cd4d3b:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_837502caa5cd4d3b(request := request)
+
+# capi_6f2a7ce8bcc9359a | njGetImageSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6f2a7ce8bcc9359a:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_6f2a7ce8bcc9359a(request := request)
+
+# capi_ce856e10ad48ded1 | njGetWidth | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ce856e10ad48ded1:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_ce856e10ad48ded1(request := request)
+
+# capi_c0e83c8c0708b7a8 | njInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c0e83c8c0708b7a8:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_c0e83c8c0708b7a8(request := request)
+
+# capi_782971db28315e2c | njIsColor | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_782971db28315e2c:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_graphics_nanojpeg\capi_782971db28315e2c(request := request)

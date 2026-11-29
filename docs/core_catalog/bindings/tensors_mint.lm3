@@ -463,3 +463,871 @@ C99Calls_tensors_mint:
             int: s c.lmx_bridge_mt_upsample_3836ad0fea24b776(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_e7e7b4bb34eabf47 | mt_adaptive_avg_pool_2d | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_e7e7b4bb34eabf47:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    private: int: arg_out_h
+    private: int: arg_out_w
+    required: context arg_x arg_out_h arg_out_w
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_out_h
+        argumentsVector[2] := arg_out_w
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_e7e7b4bb34eabf47(request := request)
+
+# capi_fc09cdc183d52517 | mt_add | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_fc09cdc183d52517:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_fc09cdc183d52517(request := request)
+
+# capi_f23a2c432d8b3834 | mt_affine | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_f23a2c432d8b3834:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_x arg_w arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_f23a2c432d8b3834(request := request)
+
+# capi_8766bad795ecbff4 | mt_avg_pool_2d | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_8766bad795ecbff4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    private: int: arg_kernel_size
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_pad
+    required: context arg_x arg_kernel_size arg_stride arg_pad
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_kernel_size
+        argumentsVector[2] := arg_stride
+        argumentsVector[3] := arg_pad
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_tensors_mint\capi_8766bad795ecbff4(request := request)
+
+# capi_cb788388ea32c9f6 | mt_concat | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_cb788388ea32c9f6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_inputs
+    private: int: arg_num_inputs
+    private: int: arg_axis
+    required: context arg_inputs arg_num_inputs arg_axis
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_inputs
+        argumentsVector[1] := arg_num_inputs
+        argumentsVector[2] := arg_axis
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_cb788388ea32c9f6(request := request)
+
+# capi_6a205b43351af0cb | mt_convolve_2d | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_6a205b43351af0cb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    private: @BridgeAbi\Pointer: arg_w
+    private: @BridgeAbi\Pointer: arg_b
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_pads
+    private: @BridgeAbi\Pointer: arg_dilations
+    private: int: arg_group
+    required: context arg_x arg_w arg_b arg_stride arg_pads arg_dilations arg_group
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_w
+        argumentsVector[2] := arg_b
+        argumentsVector[3] := arg_stride
+        argumentsVector[4] := arg_pads
+        argumentsVector[5] := arg_dilations
+        argumentsVector[6] := arg_group
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_tensors_mint\capi_6a205b43351af0cb(request := request)
+
+# capi_68f8dd7124abbc89 | mt_div | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_68f8dd7124abbc89:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_68f8dd7124abbc89(request := request)
+
+# capi_4587ad6c4485d03e | mt_exp | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_4587ad6c4485d03e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_4587ad6c4485d03e(request := request)
+
+# capi_c17d632f5a0cfc8f | mt_global_avg_pool_2d | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_c17d632f5a0cfc8f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_c17d632f5a0cfc8f(request := request)
+
+# capi_790bfbde82b171bc | mt_image_resize | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_790bfbde82b171bc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: int: arg_target_height
+    private: int: arg_target_width
+    required: context arg_t arg_target_height arg_target_width
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_target_height
+        argumentsVector[2] := arg_target_width
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_790bfbde82b171bc(request := request)
+
+# capi_1a1fc643fdb3f324 | mt_image_standardize | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_1a1fc643fdb3f324:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: @BridgeAbi\Pointer: arg_mu
+    private: @BridgeAbi\Pointer: arg_std
+    required: context arg_t arg_mu arg_std
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_mu
+        argumentsVector[2] := arg_std
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_1a1fc643fdb3f324(request := request)
+
+# capi_5ddf7975f330e3f5 | mt_instance_normalize | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_5ddf7975f330e3f5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: @BridgeAbi\Pointer: arg_scale
+    private: @BridgeAbi\Pointer: arg_b
+    private: float: arg_epsilon
+    required: context arg_t arg_scale arg_b arg_epsilon
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_scale
+        argumentsVector[2] := arg_b
+        argumentsVector[3] := arg_epsilon
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_tensors_mint\capi_5ddf7975f330e3f5(request := request)
+
+# capi_ec3cfd4dd518c4ef | mt_layer_debug_info | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_ec3cfd4dd518c4ef:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_l
+    required: context arg_l
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_l
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_ec3cfd4dd518c4ef(request := request)
+
+# capi_6d1b16293d2ef2f6 | mt_layer_kind_to_string | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_6d1b16293d2ef2f6:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_kind
+    required: context arg_kind
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_kind
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_6d1b16293d2ef2f6(request := request)
+
+# capi_9c8d1033dfe4b583 | mt_leaky_relu_inplace | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_9c8d1033dfe4b583:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: float: arg_alpha
+    required: context arg_t arg_alpha
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_alpha
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_9c8d1033dfe4b583(request := request)
+
+# capi_b29a051fc5257f8b | mt_local_response_norm | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_b29a051fc5257f8b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: int: arg_size
+    private: float: arg_alpha
+    private: float: arg_beta
+    private: float: arg_k
+    required: context arg_t arg_size arg_alpha arg_beta arg_k
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_size
+        argumentsVector[2] := arg_alpha
+        argumentsVector[3] := arg_beta
+        argumentsVector[4] := arg_k
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_tensors_mint\capi_b29a051fc5257f8b(request := request)
+
+# capi_0a4443a4477ca02f | mt_matmul | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_0a4443a4477ca02f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_0a4443a4477ca02f(request := request)
+
+# capi_e14346718031e20b | mt_max | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_e14346718031e20b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: int: arg_axis
+    private: int: arg_keep_dims
+    required: context arg_input arg_axis arg_keep_dims
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_axis
+        argumentsVector[2] := arg_keep_dims
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_e14346718031e20b(request := request)
+
+# capi_d437989e58b19361 | mt_maxpool_2d | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_d437989e58b19361:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_x
+    private: int: arg_kernel_size
+    private: int: arg_stride
+    private: @BridgeAbi\Pointer: arg_pads
+    required: context arg_x arg_kernel_size arg_stride arg_pads
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_kernel_size
+        argumentsVector[2] := arg_stride
+        argumentsVector[3] := arg_pads
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_tensors_mint\capi_d437989e58b19361(request := request)
+
+# capi_51a4568d2922a976 | mt_mean | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_51a4568d2922a976:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: int: arg_axis
+    private: int: arg_keep_dims
+    required: context arg_input arg_axis arg_keep_dims
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_axis
+        argumentsVector[2] := arg_keep_dims
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_51a4568d2922a976(request := request)
+
+# capi_955e8c53bd63686b | mt_min | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_955e8c53bd63686b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: int: arg_axis
+    private: int: arg_keep_dims
+    required: context arg_input arg_axis arg_keep_dims
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_axis
+        argumentsVector[2] := arg_keep_dims
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_955e8c53bd63686b(request := request)
+
+# capi_84fa6a45c30c06f6 | mt_model_free | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_84fa6a45c30c06f6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_model
+    required: context arg_model
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_model
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_84fa6a45c30c06f6(request := request)
+
+# capi_8f68a748d7ba8213 | mt_model_get_output | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_8f68a748d7ba8213:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_model
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_model arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_model
+        argumentsVector[1] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_8f68a748d7ba8213(request := request)
+
+# capi_a93e2069b73af6a2 | mt_model_load | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_a93e2069b73af6a2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_a93e2069b73af6a2(request := request)
+
+# capi_40288704a13c54d4 | mt_model_run | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_40288704a13c54d4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_model
+    private: @BridgeAbi\Callback: arg_callbak
+    private: @BridgeAbi\Pointer: arg_data
+    required: context arg_model arg_callbak arg_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_model
+        argumentsVector[1] := arg_callbak
+        argumentsVector[2] := arg_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_40288704a13c54d4(request := request)
+
+# capi_12add7468f0c2c38 | mt_model_set_input | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_12add7468f0c2c38:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_model
+    private: @BridgeAbi\Pointer: arg_name
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_model arg_name arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_model
+        argumentsVector[1] := arg_name
+        argumentsVector[2] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_12add7468f0c2c38(request := request)
+
+# capi_450a7a5d21c3a3c2 | mt_mul | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_450a7a5d21c3a3c2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_450a7a5d21c3a3c2(request := request)
+
+# capi_f06cb40a7ade7d6a | mt_reduce | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_f06cb40a7ade7d6a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: int: arg_axis
+    private: @BridgeAbi\Callback: arg_reduce_op
+    private: float: arg_init_val
+    private: int: arg_keep_dims
+    required: context arg_t arg_axis arg_reduce_op arg_init_val arg_keep_dims
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_axis
+        argumentsVector[2] := arg_reduce_op
+        argumentsVector[3] := arg_init_val
+        argumentsVector[4] := arg_keep_dims
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_tensors_mint\capi_f06cb40a7ade7d6a(request := request)
+
+# capi_2fee9d9ad6b51807 | mt_relu_inplace | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_2fee9d9ad6b51807:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_2fee9d9ad6b51807(request := request)
+
+# capi_0adfb184da699e0c | mt_sigmoid_inplace | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_0adfb184da699e0c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_0adfb184da699e0c(request := request)
+
+# capi_629e7060c7e095e7 | mt_softmax | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_629e7060c7e095e7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: int: arg_axis
+    required: context arg_input arg_axis
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_axis
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_629e7060c7e095e7(request := request)
+
+# capi_1fa233b5800a3352 | mt_sub | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_1fa233b5800a3352:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_1fa233b5800a3352(request := request)
+
+# capi_abcf1e70168650a7 | mt_sum | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_abcf1e70168650a7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: int: arg_axis
+    private: int: arg_keep_dims
+    required: context arg_input arg_axis arg_keep_dims
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_axis
+        argumentsVector[2] := arg_keep_dims
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_abcf1e70168650a7(request := request)
+
+# capi_7b860fe894029519 | mt_tensor_alloc | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_7b860fe894029519:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_shape
+    private: int: arg_ndim
+    required: context arg_shape arg_ndim
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_shape
+        argumentsVector[1] := arg_ndim
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_7b860fe894029519(request := request)
+
+# capi_3187fe68c01b575c | mt_tensor_alloc_fill | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_3187fe68c01b575c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_shape
+    private: int: arg_ndim
+    private: float: arg_value
+    required: context arg_shape arg_ndim arg_value
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_shape
+        argumentsVector[1] := arg_ndim
+        argumentsVector[2] := arg_value
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_3187fe68c01b575c(request := request)
+
+# capi_5b685e55776bfcfb | mt_tensor_alloc_random | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_5b685e55776bfcfb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_shape
+    private: int: arg_ndim
+    required: context arg_shape arg_ndim
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_shape
+        argumentsVector[1] := arg_ndim
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_5b685e55776bfcfb(request := request)
+
+# capi_3f49313fce314214 | mt_tensor_alloc_values | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_3f49313fce314214:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_shape
+    private: int: arg_ndim
+    private: @BridgeAbi\Pointer: arg_values
+    required: context arg_shape arg_ndim arg_values
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_shape
+        argumentsVector[1] := arg_ndim
+        argumentsVector[2] := arg_values
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_3f49313fce314214(request := request)
+
+# capi_62bcc0a0d156c544 | mt_tensor_clone | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_62bcc0a0d156c544:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_62bcc0a0d156c544(request := request)
+
+# capi_8ec8ab463f0558b0 | mt_tensor_count_element | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_8ec8ab463f0558b0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_8ec8ab463f0558b0(request := request)
+
+# capi_d3f80f258667dbd9 | mt_tensor_debug_info | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_d3f80f258667dbd9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_d3f80f258667dbd9(request := request)
+
+# capi_71ba831c07f927f5 | mt_tensor_free | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_71ba831c07f927f5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_71ba831c07f927f5(request := request)
+
+# capi_2e17e0f214a978b2 | mt_tensor_load_image | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_2e17e0f214a978b2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_2e17e0f214a978b2(request := request)
+
+# capi_545a72391594ef55 | mt_tensor_pad | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_545a72391594ef55:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: @BridgeAbi\Pointer: arg_pads
+    private: @BridgeAbi\NativeValue: arg_mode
+    required: context arg_t arg_pads arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_pads
+        argumentsVector[2] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_545a72391594ef55(request := request)
+
+# capi_eb0c11df479e7466 | mt_tensor_permute_dims | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_eb0c11df479e7466:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: @BridgeAbi\Pointer: arg_dims
+    required: context arg_t arg_dims
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_dims
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_eb0c11df479e7466(request := request)
+
+# capi_927be6f2cd9bff60 | mt_tensor_print | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_927be6f2cd9bff60:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_927be6f2cd9bff60(request := request)
+
+# capi_73d23ad378630020 | mt_tensor_reshape_inplace | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_73d23ad378630020:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: @BridgeAbi\Pointer: arg_new_shape
+    private: int: arg_new_ndim
+    required: context arg_t arg_new_shape arg_new_ndim
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_new_shape
+        argumentsVector[2] := arg_new_ndim
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_tensors_mint\capi_73d23ad378630020(request := request)
+
+# capi_ad9ec8914531a3dc | mt_tensor_slice | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_ad9ec8914531a3dc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: @BridgeAbi\Pointer: arg_starts
+    private: @BridgeAbi\Pointer: arg_ends
+    private: @BridgeAbi\Pointer: arg_axes
+    private: @BridgeAbi\Pointer: arg_steps
+    private: int: arg_num_axes
+    required: context arg_t arg_starts arg_ends arg_axes arg_steps arg_num_axes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_starts
+        argumentsVector[2] := arg_ends
+        argumentsVector[3] := arg_axes
+        argumentsVector[4] := arg_steps
+        argumentsVector[5] := arg_num_axes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_tensors_mint\capi_ad9ec8914531a3dc(request := request)
+
+# capi_33e9a4129d882ff6 | mt_tensor_split | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_33e9a4129d882ff6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: int: arg_axis
+    private: @BridgeAbi\Pointer: arg_splits
+    private: int: arg_n_split
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_t arg_axis arg_splits arg_n_split arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_axis
+        argumentsVector[2] := arg_splits
+        argumentsVector[3] := arg_n_split
+        argumentsVector[4] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_tensors_mint\capi_33e9a4129d882ff6(request := request)
+
+# capi_62863910810296d9 | mt_tensor_squeeze_inplace | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_62863910810296d9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    required: context arg_t
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_t
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_tensors_mint\capi_62863910810296d9(request := request)
+
+# capi_2c4717a9147186af | mt_tensor_unsqueeze_inplace | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_2c4717a9147186af:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_t
+    private: int: arg_axis
+    required: context arg_t arg_axis
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_t
+        argumentsVector[1] := arg_axis
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_tensors_mint\capi_2c4717a9147186af(request := request)
+
+# capi_3836ad0fea24b776 | mt_upsample | UNAVAILABLE_IN_SELECTED_PROFILE
+C99Typed_capi_3836ad0fea24b776:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_input
+    private: float: arg_x_scale
+    private: float: arg_y_scale
+    private: int: arg_mode
+    required: context arg_input arg_x_scale arg_y_scale arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_input
+        argumentsVector[1] := arg_x_scale
+        argumentsVector[2] := arg_y_scale
+        argumentsVector[3] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_tensors_mint\capi_3836ad0fea24b776(request := request)

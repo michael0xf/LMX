@@ -724,3 +724,1351 @@ C99Calls_geospatial_h3:
             int: s c.lmx_bridge_vertexToLatLng_5f918e1cda055832(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_f066040a58337ee6 | areNeighborCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f066040a58337ee6:
+    private: @: context
+    private: u64: arg_origin
+    private: u64: arg_destination
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_destination arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_destination
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_f066040a58337ee6(request := request)
+
+# capi_3e51d32ced145ca7 | cellAreaKm2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3e51d32ced145ca7:
+    private: @: context
+    private: u64: arg_h
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_3e51d32ced145ca7(request := request)
+
+# capi_333076c0a581afb8 | cellAreaM2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_333076c0a581afb8:
+    private: @: context
+    private: u64: arg_h
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_333076c0a581afb8(request := request)
+
+# capi_2103ceac69c8bbee | cellAreaRads2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2103ceac69c8bbee:
+    private: @: context
+    private: u64: arg_h
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_2103ceac69c8bbee(request := request)
+
+# capi_8a2a8688257b6f2e | cellToBoundary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8a2a8688257b6f2e:
+    private: @: context
+    private: u64: arg_h3
+    private: @BridgeAbi\Pointer: arg_gp
+    required: context arg_h3 arg_gp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h3
+        argumentsVector[1] := arg_gp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_8a2a8688257b6f2e(request := request)
+
+# capi_24d3ff62be974c3b | cellToCenterChild | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_24d3ff62be974c3b:
+    private: @: context
+    private: u64: arg_h
+    private: int: arg_childRes
+    private: @BridgeAbi\Pointer: arg_child
+    required: context arg_h arg_childRes arg_child
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_childRes
+        argumentsVector[2] := arg_child
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_24d3ff62be974c3b(request := request)
+
+# capi_af917a3d95a1071f | cellToChildPos | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_af917a3d95a1071f:
+    private: @: context
+    private: u64: arg_child
+    private: int: arg_parentRes
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_child arg_parentRes arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_child
+        argumentsVector[1] := arg_parentRes
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_af917a3d95a1071f(request := request)
+
+# capi_ce305b84260d8c92 | cellToChildren | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ce305b84260d8c92:
+    private: @: context
+    private: u64: arg_h
+    private: int: arg_childRes
+    private: @BridgeAbi\Pointer: arg_children
+    required: context arg_h arg_childRes arg_children
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_childRes
+        argumentsVector[2] := arg_children
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_ce305b84260d8c92(request := request)
+
+# capi_35d29cbc456ab3eb | cellToChildrenSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_35d29cbc456ab3eb:
+    private: @: context
+    private: u64: arg_h
+    private: int: arg_childRes
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h arg_childRes arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_childRes
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_35d29cbc456ab3eb(request := request)
+
+# capi_a55975fb79c71cfe | cellToLatLng | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a55975fb79c71cfe:
+    private: @: context
+    private: u64: arg_h3
+    private: @BridgeAbi\Pointer: arg_g
+    required: context arg_h3 arg_g
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h3
+        argumentsVector[1] := arg_g
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_a55975fb79c71cfe(request := request)
+
+# capi_44dcf5cef7bc75fa | cellToLocalIj | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_44dcf5cef7bc75fa:
+    private: @: context
+    private: u64: arg_origin
+    private: u64: arg_h3
+    private: u32: arg_mode
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_h3 arg_mode arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_h3
+        argumentsVector[2] := arg_mode
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_44dcf5cef7bc75fa(request := request)
+
+# capi_bd4a8e78ad46336b | cellToParent | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bd4a8e78ad46336b:
+    private: @: context
+    private: u64: arg_h
+    private: int: arg_parentRes
+    private: @BridgeAbi\Pointer: arg_parent
+    required: context arg_h arg_parentRes arg_parent
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_parentRes
+        argumentsVector[2] := arg_parent
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_bd4a8e78ad46336b(request := request)
+
+# capi_3afc2e979db3e655 | cellToVertex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3afc2e979db3e655:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_vertexNum
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_vertexNum arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_vertexNum
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_3afc2e979db3e655(request := request)
+
+# capi_64e6a615579121e0 | cellToVertexes | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_64e6a615579121e0:
+    private: @: context
+    private: u64: arg_origin
+    private: @BridgeAbi\Pointer: arg_vertexes
+    required: context arg_origin arg_vertexes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_vertexes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_64e6a615579121e0(request := request)
+
+# capi_bba38623cb312db4 | cellsToDirectedEdge | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bba38623cb312db4:
+    private: @: context
+    private: u64: arg_origin
+    private: u64: arg_destination
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_destination arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_destination
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_bba38623cb312db4(request := request)
+
+# capi_753a9c285912854e | cellsToLinkedMultiPolygon | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_753a9c285912854e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_h3Set
+    private: int: arg_numHexes
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h3Set arg_numHexes arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h3Set
+        argumentsVector[1] := arg_numHexes
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_753a9c285912854e(request := request)
+
+# capi_dfe68878f3b85f2b | childPosToCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dfe68878f3b85f2b:
+    private: @: context
+    private: i64: arg_childPos
+    private: u64: arg_parent
+    private: int: arg_childRes
+    private: @BridgeAbi\Pointer: arg_child
+    required: context arg_childPos arg_parent arg_childRes arg_child
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_childPos
+        argumentsVector[1] := arg_parent
+        argumentsVector[2] := arg_childRes
+        argumentsVector[3] := arg_child
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_dfe68878f3b85f2b(request := request)
+
+# capi_f6eeb618b6eec915 | compactCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f6eeb618b6eec915:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_h3Set
+    private: @BridgeAbi\Pointer: arg_compactedSet
+    private: i64: arg_numHexes
+    required: context arg_h3Set arg_compactedSet arg_numHexes
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h3Set
+        argumentsVector[1] := arg_compactedSet
+        argumentsVector[2] := arg_numHexes
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_f6eeb618b6eec915(request := request)
+
+# capi_266e7c3c6efa36af | constructCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_266e7c3c6efa36af:
+    private: @: context
+    private: int: arg_res
+    private: int: arg_baseCellNumber
+    private: @BridgeAbi\Pointer: arg_digits
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_baseCellNumber arg_digits arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_baseCellNumber
+        argumentsVector[2] := arg_digits
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_266e7c3c6efa36af(request := request)
+
+# capi_3932e2695b69a859 | degsToRads | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3932e2695b69a859:
+    private: @: context
+    private: double: arg_degrees
+    required: context arg_degrees
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_degrees
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_3932e2695b69a859(request := request)
+
+# capi_0a6b17b8e1d27366 | describeH3Error | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0a6b17b8e1d27366:
+    private: @: context
+    private: u32: arg_err
+    required: context arg_err
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_err
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_0a6b17b8e1d27366(request := request)
+
+# capi_9ee9eb243831f7d9 | destroyLinkedMultiPolygon | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9ee9eb243831f7d9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_polygon
+    required: context arg_polygon
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_polygon
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_9ee9eb243831f7d9(request := request)
+
+# capi_39b7c8592f8646ad | directedEdgeToBoundary | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_39b7c8592f8646ad:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_gb
+    required: context arg_edge arg_gb
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_gb
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_39b7c8592f8646ad(request := request)
+
+# capi_221d20f1c61f282c | directedEdgeToCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_221d20f1c61f282c:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_originDestination
+    required: context arg_edge arg_originDestination
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_originDestination
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_221d20f1c61f282c(request := request)
+
+# capi_125de1f9af5be43f | edgeLengthKm | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_125de1f9af5be43f:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_length
+    required: context arg_edge arg_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_125de1f9af5be43f(request := request)
+
+# capi_54ac056232976556 | edgeLengthM | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_54ac056232976556:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_length
+    required: context arg_edge arg_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_54ac056232976556(request := request)
+
+# capi_7a345aaa22f0f387 | edgeLengthRads | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7a345aaa22f0f387:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_length
+    required: context arg_edge arg_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_7a345aaa22f0f387(request := request)
+
+# capi_72b0185b62bb82c8 | edgeToVertexes | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_72b0185b62bb82c8:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_v1
+    private: @BridgeAbi\Pointer: arg_v2
+    required: context arg_edge arg_v1 arg_v2
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_v1
+        argumentsVector[2] := arg_v2
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_72b0185b62bb82c8(request := request)
+
+# capi_31873a8f9b583c71 | getBaseCellNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_31873a8f9b583c71:
+    private: @: context
+    private: u64: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_31873a8f9b583c71(request := request)
+
+# capi_50729cf5a7c770b4 | getDirectedEdgeDestination | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_50729cf5a7c770b4:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_edge arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_50729cf5a7c770b4(request := request)
+
+# capi_b0cec00ece02e716 | getDirectedEdgeOrigin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b0cec00ece02e716:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_edge arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_b0cec00ece02e716(request := request)
+
+# capi_8ab747714572200e | getHexagonAreaAvgKm2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8ab747714572200e:
+    private: @: context
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_8ab747714572200e(request := request)
+
+# capi_89ee8c7c1488fff2 | getHexagonAreaAvgM2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_89ee8c7c1488fff2:
+    private: @: context
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_89ee8c7c1488fff2(request := request)
+
+# capi_0ef3b135ec9247be | getHexagonEdgeLengthAvgKm | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0ef3b135ec9247be:
+    private: @: context
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_0ef3b135ec9247be(request := request)
+
+# capi_aea13d36c02cf902 | getHexagonEdgeLengthAvgM | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_aea13d36c02cf902:
+    private: @: context
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_aea13d36c02cf902(request := request)
+
+# capi_60cd446ca5aea357 | getIcosahedronFaces | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_60cd446ca5aea357:
+    private: @: context
+    private: u64: arg_h3
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h3 arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h3
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_60cd446ca5aea357(request := request)
+
+# capi_51284a83e2fcf941 | getIndexDigit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_51284a83e2fcf941:
+    private: @: context
+    private: u64: arg_h
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_51284a83e2fcf941(request := request)
+
+# capi_956c9057ed34f8f3 | getNumCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_956c9057ed34f8f3:
+    private: @: context
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_956c9057ed34f8f3(request := request)
+
+# capi_4c8b23956a5abace | getPentagons | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4c8b23956a5abace:
+    private: @: context
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_res
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_4c8b23956a5abace(request := request)
+
+# capi_4f07fc1f9ab79720 | getRes0Cells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4f07fc1f9ab79720:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_4f07fc1f9ab79720(request := request)
+
+# capi_8e6b9f63e55b313d | getResolution | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8e6b9f63e55b313d:
+    private: @: context
+    private: u64: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_8e6b9f63e55b313d(request := request)
+
+# capi_76877a60f679d8ff | greatCircleDistanceKm | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_76877a60f679d8ff:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_76877a60f679d8ff(request := request)
+
+# capi_23d24954330c976f | greatCircleDistanceM | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_23d24954330c976f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_23d24954330c976f(request := request)
+
+# capi_bee0d31ea285f2ba | greatCircleDistanceRads | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bee0d31ea285f2ba:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_a
+    private: @BridgeAbi\Pointer: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_bee0d31ea285f2ba(request := request)
+
+# capi_fc3c954075692378 | gridDisk | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fc3c954075692378:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_fc3c954075692378(request := request)
+
+# capi_df231f6cd707e666 | gridDiskDistances | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_df231f6cd707e666:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_distances
+    required: context arg_origin arg_k arg_out arg_distances
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        argumentsVector[3] := arg_distances
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_df231f6cd707e666(request := request)
+
+# capi_b1ac80c3058d483a | gridDiskDistancesSafe | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b1ac80c3058d483a:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_distances
+    required: context arg_origin arg_k arg_out arg_distances
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        argumentsVector[3] := arg_distances
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_b1ac80c3058d483a(request := request)
+
+# capi_2f19d7530c33aa03 | gridDiskDistancesUnsafe | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2f19d7530c33aa03:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    private: @BridgeAbi\Pointer: arg_distances
+    required: context arg_origin arg_k arg_out arg_distances
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        argumentsVector[3] := arg_distances
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_2f19d7530c33aa03(request := request)
+
+# capi_f739fc4c8ebe7ee0 | gridDiskUnsafe | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f739fc4c8ebe7ee0:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_f739fc4c8ebe7ee0(request := request)
+
+# capi_575e3033f7fd3a21 | gridDisksUnsafe | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_575e3033f7fd3a21:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_h3Set
+    private: int: arg_length
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h3Set arg_length arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_h3Set
+        argumentsVector[1] := arg_length
+        argumentsVector[2] := arg_k
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_575e3033f7fd3a21(request := request)
+
+# capi_5baf05c450c4bb59 | gridDistance | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5baf05c450c4bb59:
+    private: @: context
+    private: u64: arg_origin
+    private: u64: arg_h3
+    private: @BridgeAbi\Pointer: arg_distance
+    required: context arg_origin arg_h3 arg_distance
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_h3
+        argumentsVector[2] := arg_distance
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_5baf05c450c4bb59(request := request)
+
+# capi_dd0aafced9f18e7d | gridPathCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dd0aafced9f18e7d:
+    private: @: context
+    private: u64: arg_start
+    private: u64: arg_end
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_start arg_end arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_start
+        argumentsVector[1] := arg_end
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_dd0aafced9f18e7d(request := request)
+
+# capi_2c4d276507f722f1 | gridPathCellsSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2c4d276507f722f1:
+    private: @: context
+    private: u64: arg_start
+    private: u64: arg_end
+    private: @BridgeAbi\Pointer: arg_size
+    required: context arg_start arg_end arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_start
+        argumentsVector[1] := arg_end
+        argumentsVector[2] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_2c4d276507f722f1(request := request)
+
+# capi_432ac1b89b76b0b2 | gridRing | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_432ac1b89b76b0b2:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_432ac1b89b76b0b2(request := request)
+
+# capi_68e10bdd4d951359 | gridRingUnsafe | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_68e10bdd4d951359:
+    private: @: context
+    private: u64: arg_origin
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_k
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_68e10bdd4d951359(request := request)
+
+# capi_40e67fe347553716 | h3ToString | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_40e67fe347553716:
+    private: @: context
+    private: u64: arg_h
+    private: @BridgeAbi\Pointer: arg_str
+    private: size_t: arg_sz
+    required: context arg_h arg_str arg_sz
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_h
+        argumentsVector[1] := arg_str
+        argumentsVector[2] := arg_sz
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_40e67fe347553716(request := request)
+
+# capi_b10655bafa20744c | isPentagon | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b10655bafa20744c:
+    private: @: context
+    private: u64: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_b10655bafa20744c(request := request)
+
+# capi_610d238030215e20 | isResClassIII | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_610d238030215e20:
+    private: @: context
+    private: u64: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_610d238030215e20(request := request)
+
+# capi_0aeaebae5977e899 | isValidCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0aeaebae5977e899:
+    private: @: context
+    private: u64: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_0aeaebae5977e899(request := request)
+
+# capi_ca90ebd573a554e3 | isValidDirectedEdge | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ca90ebd573a554e3:
+    private: @: context
+    private: u64: arg_edge
+    required: context arg_edge
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_edge
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_ca90ebd573a554e3(request := request)
+
+# capi_db4208d0f2ad0004 | isValidIndex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_db4208d0f2ad0004:
+    private: @: context
+    private: u64: arg_h
+    required: context arg_h
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_h
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_db4208d0f2ad0004(request := request)
+
+# capi_503af3039c6f7c7a | isValidVertex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_503af3039c6f7c7a:
+    private: @: context
+    private: u64: arg_vertex
+    required: context arg_vertex
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_vertex
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_503af3039c6f7c7a(request := request)
+
+# capi_d81ed50642d3e02d | latLngToCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d81ed50642d3e02d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_g
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_g arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_g
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_geospatial_h3\capi_d81ed50642d3e02d(request := request)
+
+# capi_cf491c4731dbb942 | localIjToCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cf491c4731dbb942:
+    private: @: context
+    private: u64: arg_origin
+    private: @BridgeAbi\Pointer: arg_ij
+    private: u32: arg_mode
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_origin arg_ij arg_mode arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_ij
+        argumentsVector[2] := arg_mode
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_cf491c4731dbb942(request := request)
+
+# capi_7856ce16ab390a59 | maxFaceCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7856ce16ab390a59:
+    private: @: context
+    private: u64: arg_h3
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_h3 arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_h3
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_7856ce16ab390a59(request := request)
+
+# capi_cd976581dc68084a | maxGridDiskSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cd976581dc68084a:
+    private: @: context
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_k
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_cd976581dc68084a(request := request)
+
+# capi_2e3d0bbfc419643b | maxGridRingSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2e3d0bbfc419643b:
+    private: @: context
+    private: int: arg_k
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_k arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_k
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_2e3d0bbfc419643b(request := request)
+
+# capi_184917989a2e6a8e | maxPolygonToCellsSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_184917989a2e6a8e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_geoPolygon
+    private: int: arg_res
+    private: u32: arg_flags
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_geoPolygon arg_res arg_flags arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_geoPolygon
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_flags
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_184917989a2e6a8e(request := request)
+
+# capi_c219833ef68684a4 | maxPolygonToCellsSizeExperimental | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c219833ef68684a4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_polygon
+    private: int: arg_res
+    private: u32: arg_flags
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_polygon arg_res arg_flags arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_polygon
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_flags
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_c219833ef68684a4(request := request)
+
+# capi_e0a76693bbd8bf53 | originToDirectedEdges | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e0a76693bbd8bf53:
+    private: @: context
+    private: u64: arg_origin
+    private: @BridgeAbi\Pointer: arg_edges
+    required: context arg_origin arg_edges
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_origin
+        argumentsVector[1] := arg_edges
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_e0a76693bbd8bf53(request := request)
+
+# capi_b5117897b2caca08 | pentagonCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b5117897b2caca08:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_geospatial_h3\capi_b5117897b2caca08(request := request)
+
+# capi_e050cc2764f77753 | polygonToCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e050cc2764f77753:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_geoPolygon
+    private: int: arg_res
+    private: u32: arg_flags
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_geoPolygon arg_res arg_flags arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_geoPolygon
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_flags
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_e050cc2764f77753(request := request)
+
+# capi_1db77bd830cba99e | polygonToCellsExperimental | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1db77bd830cba99e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_polygon
+    private: int: arg_res
+    private: u32: arg_flags
+    private: i64: arg_size
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_polygon arg_res arg_flags arg_size arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_polygon
+        argumentsVector[1] := arg_res
+        argumentsVector[2] := arg_flags
+        argumentsVector[3] := arg_size
+        argumentsVector[4] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_geospatial_h3\capi_1db77bd830cba99e(request := request)
+
+# capi_18a4a69943cea89d | radsToDegs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_18a4a69943cea89d:
+    private: @: context
+    private: double: arg_radians
+    required: context arg_radians
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_radians
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_geospatial_h3\capi_18a4a69943cea89d(request := request)
+
+# capi_cb5557d3d9934e9a | res0CellCount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cb5557d3d9934e9a:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_geospatial_h3\capi_cb5557d3d9934e9a(request := request)
+
+# capi_fc3faceedced63bf | reverseDirectedEdge | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fc3faceedced63bf:
+    private: @: context
+    private: u64: arg_edge
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_edge arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_edge
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_fc3faceedced63bf(request := request)
+
+# capi_1e0c6888c45e6c9a | stringToH3 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1e0c6888c45e6c9a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_str
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_str arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_str
+        argumentsVector[1] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_1e0c6888c45e6c9a(request := request)
+
+# capi_2dc53834cea3e3c3 | uncompactCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2dc53834cea3e3c3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_compactedSet
+    private: i64: arg_numCompacted
+    private: @BridgeAbi\Pointer: arg_outSet
+    private: i64: arg_numOut
+    private: int: arg_res
+    required: context arg_compactedSet arg_numCompacted arg_outSet arg_numOut arg_res
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_compactedSet
+        argumentsVector[1] := arg_numCompacted
+        argumentsVector[2] := arg_outSet
+        argumentsVector[3] := arg_numOut
+        argumentsVector[4] := arg_res
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_geospatial_h3\capi_2dc53834cea3e3c3(request := request)
+
+# capi_24aa6b1d4314f7e9 | uncompactCellsSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_24aa6b1d4314f7e9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_compactedSet
+    private: i64: arg_numCompacted
+    private: int: arg_res
+    private: @BridgeAbi\Pointer: arg_out
+    required: context arg_compactedSet arg_numCompacted arg_res arg_out
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_compactedSet
+        argumentsVector[1] := arg_numCompacted
+        argumentsVector[2] := arg_res
+        argumentsVector[3] := arg_out
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_geospatial_h3\capi_24aa6b1d4314f7e9(request := request)
+
+# capi_5f918e1cda055832 | vertexToLatLng | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5f918e1cda055832:
+    private: @: context
+    private: u64: arg_vertex
+    private: @BridgeAbi\Pointer: arg_point
+    required: context arg_vertex arg_point
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_vertex
+        argumentsVector[1] := arg_point
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_geospatial_h3\capi_5f918e1cda055832(request := request)

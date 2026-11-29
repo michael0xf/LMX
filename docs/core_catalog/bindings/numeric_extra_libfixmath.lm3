@@ -436,3 +436,725 @@ C99Calls_numeric_extra_libfixmath:
             int: s c.lmx_bridge_uint32_log2_f94f26a077d4e61b(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_f581149da0d44ac4 | fix16_abs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f581149da0d44ac4:
+    private: @: context
+    private: i32: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_f581149da0d44ac4(request := request)
+
+# capi_6054a6a29935a63c | fix16_acos | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6054a6a29935a63c:
+    private: @: context
+    private: i32: arg_inValue
+    required: context arg_inValue
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inValue
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_6054a6a29935a63c(request := request)
+
+# capi_be05e5e850bf4240 | fix16_add | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_be05e5e850bf4240:
+    private: @: context
+    private: i32: arg_a
+    private: i32: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_be05e5e850bf4240(request := request)
+
+# capi_30833f9368e6b123 | fix16_asin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30833f9368e6b123:
+    private: @: context
+    private: i32: arg_inValue
+    required: context arg_inValue
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inValue
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_30833f9368e6b123(request := request)
+
+# capi_2eb2d97760baedd6 | fix16_atan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2eb2d97760baedd6:
+    private: @: context
+    private: i32: arg_inValue
+    required: context arg_inValue
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inValue
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_2eb2d97760baedd6(request := request)
+
+# capi_faa89674796e4407 | fix16_atan2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_faa89674796e4407:
+    private: @: context
+    private: i32: arg_inY
+    private: i32: arg_inX
+    required: context arg_inY arg_inX
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inY
+        argumentsVector[1] := arg_inX
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_faa89674796e4407(request := request)
+
+# capi_5c0074ee8322ff16 | fix16_ceil | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5c0074ee8322ff16:
+    private: @: context
+    private: i32: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_5c0074ee8322ff16(request := request)
+
+# capi_bfe4e31e1a1a5f32 | fix16_clamp | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bfe4e31e1a1a5f32:
+    private: @: context
+    private: i32: arg_x
+    private: i32: arg_lo
+    private: i32: arg_hi
+    required: context arg_x arg_lo arg_hi
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_lo
+        argumentsVector[2] := arg_hi
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_numeric_extra_libfixmath\capi_bfe4e31e1a1a5f32(request := request)
+
+# capi_f2280b5d9af141f7 | fix16_cos | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f2280b5d9af141f7:
+    private: @: context
+    private: i32: arg_inAngle
+    required: context arg_inAngle
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inAngle
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_f2280b5d9af141f7(request := request)
+
+# capi_4ced96fa229099f7 | fix16_deg_to_rad | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4ced96fa229099f7:
+    private: @: context
+    private: i32: arg_degrees
+    required: context arg_degrees
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_degrees
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_4ced96fa229099f7(request := request)
+
+# capi_472d068a83364174 | fix16_div | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_472d068a83364174:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    required: context arg_inArg0 arg_inArg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_472d068a83364174(request := request)
+
+# capi_e5be00fd202178d4 | fix16_exp | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e5be00fd202178d4:
+    private: @: context
+    private: i32: arg_inValue
+    required: context arg_inValue
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inValue
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_e5be00fd202178d4(request := request)
+
+# capi_c3a4ffc35ab3cc8a | fix16_floor | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c3a4ffc35ab3cc8a:
+    private: @: context
+    private: i32: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_c3a4ffc35ab3cc8a(request := request)
+
+# capi_0b74335b08296221 | fix16_from_dbl | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0b74335b08296221:
+    private: @: context
+    private: double: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_0b74335b08296221(request := request)
+
+# capi_cb945eb05321070c | fix16_from_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cb945eb05321070c:
+    private: @: context
+    private: float: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_cb945eb05321070c(request := request)
+
+# capi_cd4c00569622717f | fix16_from_int | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cd4c00569622717f:
+    private: @: context
+    private: int: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_cd4c00569622717f(request := request)
+
+# capi_98f8c7b426021d21 | fix16_from_str | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_98f8c7b426021d21:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buf
+    required: context arg_buf
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_buf
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_98f8c7b426021d21(request := request)
+
+# capi_55ece7578072760e | fix16_lerp16 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55ece7578072760e:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    private: u16: arg_inFract
+    required: context arg_inArg0 arg_inArg1 arg_inFract
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        argumentsVector[2] := arg_inFract
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_numeric_extra_libfixmath\capi_55ece7578072760e(request := request)
+
+# capi_5dcf640c7bc03370 | fix16_lerp32 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5dcf640c7bc03370:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    private: u32: arg_inFract
+    required: context arg_inArg0 arg_inArg1 arg_inFract
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        argumentsVector[2] := arg_inFract
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_numeric_extra_libfixmath\capi_5dcf640c7bc03370(request := request)
+
+# capi_6a73e0cff94b57dd | fix16_lerp8 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6a73e0cff94b57dd:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    private: u8: arg_inFract
+    required: context arg_inArg0 arg_inArg1 arg_inFract
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        argumentsVector[2] := arg_inFract
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_numeric_extra_libfixmath\capi_6a73e0cff94b57dd(request := request)
+
+# capi_bd92956fb2a056d2 | fix16_log | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bd92956fb2a056d2:
+    private: @: context
+    private: i32: arg_inValue
+    required: context arg_inValue
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inValue
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_bd92956fb2a056d2(request := request)
+
+# capi_ea6f20bd7953971d | fix16_log2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ea6f20bd7953971d:
+    private: @: context
+    private: i32: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_ea6f20bd7953971d(request := request)
+
+# capi_f1fe33966d5d494f | fix16_max | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f1fe33966d5d494f:
+    private: @: context
+    private: i32: arg_x
+    private: i32: arg_y
+    required: context arg_x arg_y
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_y
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_f1fe33966d5d494f(request := request)
+
+# capi_b5ca9808dbb2600b | fix16_min | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b5ca9808dbb2600b:
+    private: @: context
+    private: i32: arg_x
+    private: i32: arg_y
+    required: context arg_x arg_y
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_y
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_b5ca9808dbb2600b(request := request)
+
+# capi_498a72045e026dfe | fix16_mod | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_498a72045e026dfe:
+    private: @: context
+    private: i32: arg_x
+    private: i32: arg_y
+    required: context arg_x arg_y
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_x
+        argumentsVector[1] := arg_y
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_498a72045e026dfe(request := request)
+
+# capi_dd1cc40a9a41698c | fix16_mul | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dd1cc40a9a41698c:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    required: context arg_inArg0 arg_inArg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_dd1cc40a9a41698c(request := request)
+
+# capi_0b3b143c38652344 | fix16_rad_to_deg | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0b3b143c38652344:
+    private: @: context
+    private: i32: arg_radians
+    required: context arg_radians
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_radians
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_0b3b143c38652344(request := request)
+
+# capi_42c3fc7a50803630 | fix16_sadd | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_42c3fc7a50803630:
+    private: @: context
+    private: i32: arg_a
+    private: i32: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_42c3fc7a50803630(request := request)
+
+# capi_3767905c9b5ab296 | fix16_sdiv | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3767905c9b5ab296:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    required: context arg_inArg0 arg_inArg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_3767905c9b5ab296(request := request)
+
+# capi_fec4d45ce59e88c5 | fix16_sin | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fec4d45ce59e88c5:
+    private: @: context
+    private: i32: arg_inAngle
+    required: context arg_inAngle
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inAngle
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_fec4d45ce59e88c5(request := request)
+
+# capi_e120abc61c965d4c | fix16_sin_parabola | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e120abc61c965d4c:
+    private: @: context
+    private: i32: arg_inAngle
+    required: context arg_inAngle
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inAngle
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_e120abc61c965d4c(request := request)
+
+# capi_5ead741d9d33ef88 | fix16_slog2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5ead741d9d33ef88:
+    private: @: context
+    private: i32: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_5ead741d9d33ef88(request := request)
+
+# capi_18cdc5209b5d00e9 | fix16_smul | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_18cdc5209b5d00e9:
+    private: @: context
+    private: i32: arg_inArg0
+    private: i32: arg_inArg1
+    required: context arg_inArg0 arg_inArg1
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inArg0
+        argumentsVector[1] := arg_inArg1
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_18cdc5209b5d00e9(request := request)
+
+# capi_0516cccff336be1e | fix16_sq | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0516cccff336be1e:
+    private: @: context
+    private: i32: arg_x
+    required: context arg_x
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_x
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_0516cccff336be1e(request := request)
+
+# capi_160cee2b171c190d | fix16_sqrt | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_160cee2b171c190d:
+    private: @: context
+    private: i32: arg_inValue
+    required: context arg_inValue
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inValue
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_160cee2b171c190d(request := request)
+
+# capi_c0e4bdc947968493 | fix16_ssub | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c0e4bdc947968493:
+    private: @: context
+    private: i32: arg_a
+    private: i32: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_c0e4bdc947968493(request := request)
+
+# capi_0844185161ffa34f | fix16_sub | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0844185161ffa34f:
+    private: @: context
+    private: i32: arg_a
+    private: i32: arg_b
+    required: context arg_a arg_b
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_a
+        argumentsVector[1] := arg_b
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_0844185161ffa34f(request := request)
+
+# capi_8627d20720866ff6 | fix16_tan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8627d20720866ff6:
+    private: @: context
+    private: i32: arg_inAngle
+    required: context arg_inAngle
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inAngle
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_8627d20720866ff6(request := request)
+
+# capi_c269317eb1c9bd72 | fix16_to_dbl | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c269317eb1c9bd72:
+    private: @: context
+    private: i32: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_c269317eb1c9bd72(request := request)
+
+# capi_1dd2bf772f44f74d | fix16_to_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1dd2bf772f44f74d:
+    private: @: context
+    private: i32: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_1dd2bf772f44f74d(request := request)
+
+# capi_52b512171b319b92 | fix16_to_int | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_52b512171b319b92:
+    private: @: context
+    private: i32: arg_a
+    required: context arg_a
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_a
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_52b512171b319b92(request := request)
+
+# capi_1cde697f21d1a5fd | fix16_to_str | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1cde697f21d1a5fd:
+    private: @: context
+    private: i32: arg_value
+    private: @BridgeAbi\Pointer: arg_buf
+    private: int: arg_decimals
+    required: context arg_value arg_buf arg_decimals
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_value
+        argumentsVector[1] := arg_buf
+        argumentsVector[2] := arg_decimals
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_numeric_extra_libfixmath\capi_1cde697f21d1a5fd(request := request)
+
+# capi_1a4383b698cc066d | fix_abs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1a4383b698cc066d:
+    private: @: context
+    private: i32: arg_in
+    required: context arg_in
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_in
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_1a4383b698cc066d(request := request)
+
+# capi_618bdcb3cef9e74d | fract32_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_618bdcb3cef9e74d:
+    private: @: context
+    private: u32: arg_inNumerator
+    private: u32: arg_inDenominator
+    required: context arg_inNumerator arg_inDenominator
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inNumerator
+        argumentsVector[1] := arg_inDenominator
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_618bdcb3cef9e74d(request := request)
+
+# capi_2ba7596543c72b46 | fract32_invert | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2ba7596543c72b46:
+    private: @: context
+    private: u32: arg_inFract
+    required: context arg_inFract
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inFract
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_2ba7596543c72b46(request := request)
+
+# capi_c700a5e255bdb3df | fract32_smul | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c700a5e255bdb3df:
+    private: @: context
+    private: i32: arg_inVal
+    private: u32: arg_inFract
+    required: context arg_inVal arg_inFract
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inVal
+        argumentsVector[1] := arg_inFract
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_c700a5e255bdb3df(request := request)
+
+# capi_3bb07d635308c741 | fract32_usmul | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3bb07d635308c741:
+    private: @: context
+    private: u32: arg_inVal
+    private: u32: arg_inFract
+    required: context arg_inVal arg_inFract
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_inVal
+        argumentsVector[1] := arg_inFract
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_numeric_extra_libfixmath\capi_3bb07d635308c741(request := request)
+
+# capi_f94f26a077d4e61b | uint32_log2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f94f26a077d4e61b:
+    private: @: context
+    private: u32: arg_inVal
+    required: context arg_inVal
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_inVal
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_numeric_extra_libfixmath\capi_f94f26a077d4e61b(request := request)

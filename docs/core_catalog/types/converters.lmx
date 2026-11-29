@@ -178,7 +178,7 @@ BridgeConverters:
         []char: nativeSymbol "one typed trampoline per C callback signature"
         []char: status "REQUIRE_IMPLEMENTATION"
         []char: ownership "owner retains callable/context until unregister and quiescence"
-        []char: checks "same-thread synchronous vs queued foreign-thread event; no direct foreign-arena access; errors returned through C protocol"
+        []char: checks "ordinary callable admitted by the existing signature/receiver contract; actual typed return to C; owner/context/thread admission; Message only when explicitly written, never an implicit wait for a future result; errors use the selected C protocol"
     resource:
         []char: from "BridgeData\\Resource"
         []char: to "exact native handle for the selected backend"

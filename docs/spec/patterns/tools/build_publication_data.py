@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -362,10 +363,13 @@ def retain_document_editions(model, previous):
 
 
 def main():
+    global DATE
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--text',action='store_true',help='Also write the publication Markdown/CSV summaries')
     parser.add_argument('--changed-only',action='store_true',help='Write text summaries only when their published payload changes')
+    parser.add_argument('--report-date',default=DATE,help='Date of this publication revision, YYYY-MM-DD')
     args=parser.parse_args()
+    DATE=date.fromisoformat(args.report_date).isoformat()
     model=build()
     if model['errors']:
         print(json.dumps({'status':'FAIL','errors':model['errors']},ensure_ascii=False,indent=2))

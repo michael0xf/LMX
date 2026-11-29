@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "purpose": "review metadata; not numeric TypeRef registration",
+  "types": [
+    {
+      "c_spelling": "FILE",
+      "lmx_type": "@BridgeData\\Resource",
+      "abi_family": "opaque_stream_type",
+      "header": "stdio.h",
+      "availability": "C99",
+      "requirements": [
+        "FILE is not an independently copyable by-value stream; exact FILE* owner and fclose policy"
+      ],
+      "conversion": "owner_bound_FILE_pointer",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "_Bool",
+      "lmx_type": "_Bool",
+      "abi_family": "boolean",
+      "header": "",
+      "availability": "C99",
+      "requirements": [
+        "value 0 or 1; sizeof(_Bool) is target-defined, not fixed8"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "char",
+      "lmx_type": "char",
+      "abi_family": "plain_char",
+      "header": "",
+      "availability": "C99",
+      "requirements": [
+        "CHAR_BIT and CHAR_MIN from selected target; distinct from signed char"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "clock_t",
+      "lmx_type": "@BridgeAbi\\Scalar",
+      "abi_family": "arithmetic_clock",
+      "header": "time.h",
+      "availability": "C99",
+      "requirements": [
+        "implementation-defined arithmetic type; CLOCKS_PER_SEC and failure sentinel"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "div_t",
+      "lmx_type": "@BridgeAbi\\NativeRecord",
+      "abi_family": "native_record",
+      "header": "stdlib.h",
+      "availability": "C99",
+      "requirements": [
+        "quot and rem preserve native integer type; never memcpy graph fields"
+      ],
+      "conversion": "fieldwise_typed_record",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "double",
+      "lmx_type": "double",
+      "abi_family": "binary_or_target_real",
+      "header": "",
+      "availability": "C99",
+      "requirements": [
+        "no assumption that C double is IEEE binary64 without target admission"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "double _Complex",
+      "lmx_type": "@BridgeData\\Complex",
+      "abi_family": "complex",
+      "header": "complex.h",
+      "availability": "C99",
+      "requirements": [
+        "components retain native scalar precision; no cast of a graph Structure to C complex"
+      ],
+      "conversion": "typed_complex_components",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "fenv_t",
+      "lmx_type": "@BridgeAbi\\NativeValue",
+      "abi_family": "opaque_native_state",
+      "header": "fenv.h",
+      "availability": "C99",
+      "requirements": [
+        "exact selected implementation; no raw graph serialization or representation guess"
+      ],
+      "conversion": "exact_owner_bound_native_state",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "fexcept_t",
+      "lmx_type": "@BridgeAbi\\NativeValue",
+      "abi_family": "opaque_native_state",
+      "header": "fenv.h",
+      "availability": "C99",
+      "requirements": [
+        "exact selected implementation; no raw graph serialization or representation guess"
+      ],
+      "conversion": "exact_owner_bound_native_state",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "float",
+      "lmx_type": "float",
+      "abi_family": "binary_or_target_real",
+      "header": "",
+      "availability": "C99",
+      "requirements": [
+        "FLT_RADIX, FLT_MANT_DIG, exponent range and exceptional values are target properties"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "float _Complex",
+      "lmx_type": "@BridgeData\\Complex",
+      "abi_family": "complex",
+      "header": "complex.h",
+      "availability": "C99",
+      "requirements": [
+        "components retain native scalar precision; no cast of a graph Structure to C complex"
+      ],
+      "conversion": "typed_complex_components",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "fpos_t",
+      "lmx_type": "@BridgeAbi\\NativeValue",
+      "abi_family": "opaque_native_state",
+      "header": "stdio.h",
+      "availability": "C99",
+      "requirements": [
+        "exact selected implementation; no raw graph serialization or representation guess"
+      ],
+      "conversion": "exact_owner_bound_native_state",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int",
+      "lmx_type": "int",
+      "abi_family": "signed_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "int16_t",
+      "lmx_type": "i16",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "INT16_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "int32_t",
+      "lmx_type": "i32",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "INT32_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "int64_t",
+      "lmx_type": "i64",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "INT64_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "int8_t",
+      "lmx_type": "i8",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "INT8_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "int_fast16_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_FAST16_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_fast32_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_FAST32_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_fast64_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_FAST64_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_fast8_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_FAST8_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_least16_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_LEAST16_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_least32_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_LEAST32_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_least64_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_LEAST64_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "int_least8_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use INT_LEAST8_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "intmax_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "INTMAX_MIN..INTMAX_MAX; may be wider than long long"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "intptr_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "INTPTR_MAX must exist; integer does not grant pointer provenance or resource authority"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "jmp_buf",
+      "lmx_type": "@BridgeAbi\\NativeValue",
+      "abi_family": "opaque_native_state",
+      "header": "setjmp.h",
+      "availability": "C99",
+      "requirements": [
+        "exact selected implementation; no raw graph serialization or representation guess"
+      ],
+      "conversion": "exact_owner_bound_native_state",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "ldiv_t",
+      "lmx_type": "@BridgeAbi\\NativeRecord",
+      "abi_family": "native_record",
+      "header": "stdlib.h",
+      "availability": "C99",
+      "requirements": [
+        "quot and rem preserve native integer type; never memcpy graph fields"
+      ],
+      "conversion": "fieldwise_typed_record",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "lldiv_t",
+      "lmx_type": "@BridgeAbi\\NativeRecord",
+      "abi_family": "native_record",
+      "header": "stdlib.h",
+      "availability": "C99",
+      "requirements": [
+        "quot and rem preserve native integer type; never memcpy graph fields"
+      ],
+      "conversion": "fieldwise_typed_record",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "long",
+      "lmx_type": "long",
+      "abi_family": "signed_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "long double",
+      "lmx_type": "flong",
+      "abi_family": "extended_real",
+      "header": "",
+      "availability": "C99",
+      "requirements": [
+        "preserve native long double; never narrow through double"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "long double _Complex",
+      "lmx_type": "@BridgeData\\Complex",
+      "abi_family": "complex",
+      "header": "complex.h",
+      "availability": "C99",
+      "requirements": [
+        "components retain native scalar precision; no cast of a graph Structure to C complex"
+      ],
+      "conversion": "typed_complex_components",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "long long",
+      "lmx_type": "llong",
+      "abi_family": "signed_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "mbstate_t",
+      "lmx_type": "@BridgeAbi\\NativeValue",
+      "abi_family": "opaque_native_state",
+      "header": "wchar.h",
+      "availability": "C99",
+      "requirements": [
+        "exact selected implementation; no raw graph serialization or representation guess"
+      ],
+      "conversion": "exact_owner_bound_native_state",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "ptrdiff_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signed_integer",
+      "header": "stddef.h",
+      "availability": "C99",
+      "requirements": [
+        "PTRDIFF_MIN..PTRDIFF_MAX; difference is valid only for pointers in the same array"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "short",
+      "lmx_type": "short",
+      "abi_family": "signed_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "sig_atomic_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "signal_integer",
+      "header": "signal.h",
+      "availability": "C99",
+      "requirements": [
+        "SIG_ATOMIC_MIN..SIG_ATOMIC_MAX; does not permit arbitrary actor access from signal handlers"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "signed char",
+      "lmx_type": "schar",
+      "abi_family": "signed_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "size_t",
+      "lmx_type": "size_t",
+      "abi_family": "unsigned_integer",
+      "header": "stddef.h",
+      "availability": "C99",
+      "requirements": [
+        "SIZE_MAX; element count and byte count are distinct units"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "time_t",
+      "lmx_type": "@BridgeAbi\\Scalar",
+      "abi_family": "arithmetic_time",
+      "header": "time.h",
+      "availability": "C99",
+      "requirements": [
+        "implementation-defined arithmetic type, epoch and resolution; use BridgeData Time conversion"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint16_t",
+      "lmx_type": "u16",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "UINT16_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "uint32_t",
+      "lmx_type": "u32",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "UINT32_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "uint64_t",
+      "lmx_type": "u64",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "UINT64_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "uint8_t",
+      "lmx_type": "u8",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "UINT8_MAX must exist; exact-width type has no padding"
+      ],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "uint_fast16_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_FAST16_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_fast32_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_FAST32_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_fast64_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_FAST64_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_fast8_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_FAST8_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_least16_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_LEAST16_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_least32_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_LEAST32_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_least64_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_LEAST64_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uint_least8_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "use UINT_LEAST8_MAX; minimum width is not the actual width"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uintmax_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "C99",
+      "requirements": [
+        "0..UINTMAX_MAX; may be wider than unsigned long long"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "uintptr_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "unsigned_integer",
+      "header": "stdint.h",
+      "availability": "OPTIONAL_C99",
+      "requirements": [
+        "UINTPTR_MAX must exist; no portable round-trip guarantee for function pointers"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "unsigned char",
+      "lmx_type": "uchar",
+      "abi_family": "unsigned_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "unsigned int",
+      "lmx_type": "unsigned",
+      "abi_family": "unsigned_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "unsigned long",
+      "lmx_type": "ulong",
+      "abi_family": "unsigned_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "unsigned long long",
+      "lmx_type": "ullong",
+      "abi_family": "unsigned_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "unsigned short",
+      "lmx_type": "ushort",
+      "abi_family": "unsigned_integer",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "checked_native_scalar",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "va_list",
+      "lmx_type": "@BridgeAbi\\VaList",
+      "abi_family": "opaque_varargs_state",
+      "header": "stdarg.h",
+      "availability": "C99",
+      "requirements": [
+        "no graph copy or serialization; va_copy/va_end in one valid native activation"
+      ],
+      "conversion": "scoped_native_varargs_only",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "void",
+      "lmx_type": "void",
+      "abi_family": "void",
+      "header": "",
+      "availability": "C99",
+      "requirements": [],
+      "conversion": "no_value",
+      "kernel_name_recognized": true
+    },
+    {
+      "c_spelling": "wchar_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "wide_character_integer",
+      "header": "stddef.h",
+      "availability": "C99",
+      "requirements": [
+        "WCHAR_MIN..WCHAR_MAX; not automatically Unicode scalar, UTF-16 or UTF-32"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    },
+    {
+      "c_spelling": "wint_t",
+      "lmx_type": "@BridgeAbi\\Integer",
+      "abi_family": "wide_character_or_eof",
+      "header": "wchar.h",
+      "availability": "C99",
+      "requirements": [
+        "WINT_MIN..WINT_MAX; WEOF separate from an ordinary character"
+      ],
+      "conversion": "canonical_integer_to_native",
+      "kernel_name_recognized": false
+    }
+  ],
+  "integer_adapters": [
+    {
+      "c_type": "char",
+      "lmx_native_type": "char",
+      "converter_suffix": "char",
+      "capability_macro": null,
+      "file": "native_adapters/abi_char.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "signed char",
+      "lmx_native_type": "schar",
+      "converter_suffix": "schar",
+      "capability_macro": null,
+      "file": "native_adapters/abi_schar.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "unsigned char",
+      "lmx_native_type": "uchar",
+      "converter_suffix": "uchar",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uchar.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "short",
+      "lmx_native_type": "short",
+      "converter_suffix": "short",
+      "capability_macro": null,
+      "file": "native_adapters/abi_short.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "unsigned short",
+      "lmx_native_type": "ushort",
+      "converter_suffix": "ushort",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ushort.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int",
+      "lmx_native_type": "int",
+      "converter_suffix": "int",
+      "capability_macro": null,
+      "file": "native_adapters/abi_int.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "unsigned int",
+      "lmx_native_type": "unsigned",
+      "converter_suffix": "uint",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uint.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "long",
+      "lmx_native_type": "long",
+      "converter_suffix": "long",
+      "capability_macro": null,
+      "file": "native_adapters/abi_long.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "unsigned long",
+      "lmx_native_type": "ulong",
+      "converter_suffix": "ulong",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ulong.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "long long",
+      "lmx_native_type": "llong",
+      "converter_suffix": "llong",
+      "capability_macro": null,
+      "file": "native_adapters/abi_llong.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "unsigned long long",
+      "lmx_native_type": "ullong",
+      "converter_suffix": "ullong",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ullong.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "_Bool",
+      "lmx_native_type": "_Bool",
+      "converter_suffix": "bool",
+      "capability_macro": null,
+      "file": "native_adapters/abi_bool.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "size_t",
+      "lmx_native_type": "size_t",
+      "converter_suffix": "size",
+      "capability_macro": null,
+      "file": "native_adapters/abi_size.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "ptrdiff_t",
+      "lmx_native_type": "c.ptrdiff_t",
+      "converter_suffix": "ptrdiff",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ptrdiff.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "intmax_t",
+      "lmx_native_type": "c.intmax_t",
+      "converter_suffix": "intmax",
+      "capability_macro": null,
+      "file": "native_adapters/abi_intmax.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uintmax_t",
+      "lmx_native_type": "c.uintmax_t",
+      "converter_suffix": "uintmax",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uintmax.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "wchar_t",
+      "lmx_native_type": "c.wchar_t",
+      "converter_suffix": "wchar",
+      "capability_macro": null,
+      "file": "native_adapters/abi_wchar.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "wint_t",
+      "lmx_native_type": "c.wint_t",
+      "converter_suffix": "wint",
+      "capability_macro": null,
+      "file": "native_adapters/abi_wint.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "sig_atomic_t",
+      "lmx_native_type": "c.sig_atomic_t",
+      "converter_suffix": "sig_atomic",
+      "capability_macro": null,
+      "file": "native_adapters/abi_sig_atomic.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "intptr_t",
+      "lmx_native_type": "c.intptr_t",
+      "converter_suffix": "intptr",
+      "capability_macro": "INTPTR_MAX",
+      "file": "native_adapters/abi_intptr.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uintptr_t",
+      "lmx_native_type": "c.uintptr_t",
+      "converter_suffix": "uintptr",
+      "capability_macro": "UINTPTR_MAX",
+      "file": "native_adapters/abi_uintptr.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int8_t",
+      "lmx_native_type": "i8",
+      "converter_suffix": "i8",
+      "capability_macro": "INT8_MAX",
+      "file": "native_adapters/abi_i8.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_least8_t",
+      "lmx_native_type": "c.int_least8_t",
+      "converter_suffix": "least8",
+      "capability_macro": null,
+      "file": "native_adapters/abi_least8.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_fast8_t",
+      "lmx_native_type": "c.int_fast8_t",
+      "converter_suffix": "fast8",
+      "capability_macro": null,
+      "file": "native_adapters/abi_fast8.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint8_t",
+      "lmx_native_type": "u8",
+      "converter_suffix": "u8",
+      "capability_macro": "UINT8_MAX",
+      "file": "native_adapters/abi_u8.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_least8_t",
+      "lmx_native_type": "c.uint_least8_t",
+      "converter_suffix": "uleast8",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uleast8.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_fast8_t",
+      "lmx_native_type": "c.uint_fast8_t",
+      "converter_suffix": "ufast8",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ufast8.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int16_t",
+      "lmx_native_type": "i16",
+      "converter_suffix": "i16",
+      "capability_macro": "INT16_MAX",
+      "file": "native_adapters/abi_i16.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_least16_t",
+      "lmx_native_type": "c.int_least16_t",
+      "converter_suffix": "least16",
+      "capability_macro": null,
+      "file": "native_adapters/abi_least16.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_fast16_t",
+      "lmx_native_type": "c.int_fast16_t",
+      "converter_suffix": "fast16",
+      "capability_macro": null,
+      "file": "native_adapters/abi_fast16.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint16_t",
+      "lmx_native_type": "u16",
+      "converter_suffix": "u16",
+      "capability_macro": "UINT16_MAX",
+      "file": "native_adapters/abi_u16.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_least16_t",
+      "lmx_native_type": "c.uint_least16_t",
+      "converter_suffix": "uleast16",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uleast16.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_fast16_t",
+      "lmx_native_type": "c.uint_fast16_t",
+      "converter_suffix": "ufast16",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ufast16.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int32_t",
+      "lmx_native_type": "i32",
+      "converter_suffix": "i32",
+      "capability_macro": "INT32_MAX",
+      "file": "native_adapters/abi_i32.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_least32_t",
+      "lmx_native_type": "c.int_least32_t",
+      "converter_suffix": "least32",
+      "capability_macro": null,
+      "file": "native_adapters/abi_least32.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_fast32_t",
+      "lmx_native_type": "c.int_fast32_t",
+      "converter_suffix": "fast32",
+      "capability_macro": null,
+      "file": "native_adapters/abi_fast32.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint32_t",
+      "lmx_native_type": "u32",
+      "converter_suffix": "u32",
+      "capability_macro": "UINT32_MAX",
+      "file": "native_adapters/abi_u32.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_least32_t",
+      "lmx_native_type": "c.uint_least32_t",
+      "converter_suffix": "uleast32",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uleast32.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_fast32_t",
+      "lmx_native_type": "c.uint_fast32_t",
+      "converter_suffix": "ufast32",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ufast32.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int64_t",
+      "lmx_native_type": "i64",
+      "converter_suffix": "i64",
+      "capability_macro": "INT64_MAX",
+      "file": "native_adapters/abi_i64.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_least64_t",
+      "lmx_native_type": "c.int_least64_t",
+      "converter_suffix": "least64",
+      "capability_macro": null,
+      "file": "native_adapters/abi_least64.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "int_fast64_t",
+      "lmx_native_type": "c.int_fast64_t",
+      "converter_suffix": "fast64",
+      "capability_macro": null,
+      "file": "native_adapters/abi_fast64.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint64_t",
+      "lmx_native_type": "u64",
+      "converter_suffix": "u64",
+      "capability_macro": "UINT64_MAX",
+      "file": "native_adapters/abi_u64.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_least64_t",
+      "lmx_native_type": "c.uint_least64_t",
+      "converter_suffix": "uleast64",
+      "capability_macro": null,
+      "file": "native_adapters/abi_uleast64.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    },
+    {
+      "c_type": "uint_fast64_t",
+      "lmx_native_type": "c.uint_fast64_t",
+      "converter_suffix": "ufast64",
+      "capability_macro": null,
+      "file": "native_adapters/abi_ufast64.lmx",
+      "native_status": "C99_REFERENCE",
+      "lmx_status": "NOT_RUN"
+    }
+  ]
+}

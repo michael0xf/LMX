@@ -22,3 +22,43 @@ C99Calls_graphics_tjpgdec:
             int: s c.lmx_bridge_jd_prepare_2d369764c2d816c7(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_ad25fd77f65640fe | jd_decomp | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ad25fd77f65640fe:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_jd
+    private: @BridgeAbi\Callback: arg_outfunc
+    private: uchar: arg_scale
+    required: context arg_jd arg_outfunc arg_scale
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_jd
+        argumentsVector[1] := arg_outfunc
+        argumentsVector[2] := arg_scale
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_graphics_tjpgdec\capi_ad25fd77f65640fe(request := request)
+
+# capi_2d369764c2d816c7 | jd_prepare | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2d369764c2d816c7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_jd
+    private: @BridgeAbi\Callback: arg_infunc
+    private: @BridgeAbi\Pointer: arg_pool
+    private: size_t: arg_sz_pool
+    private: @BridgeAbi\Pointer: arg_dev
+    required: context arg_jd arg_infunc arg_pool arg_sz_pool arg_dev
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_jd
+        argumentsVector[1] := arg_infunc
+        argumentsVector[2] := arg_pool
+        argumentsVector[3] := arg_sz_pool
+        argumentsVector[4] := arg_dev
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_graphics_tjpgdec\capi_2d369764c2d816c7(request := request)

@@ -589,3 +589,1109 @@ C99Calls_knowledge_extra_matio:
             int: s c.lmx_bridge_Mat_Warning_73704d8df1bc3a3e(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_4b7870784a51d670 | Mat_CalcSingleSubscript | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4b7870784a51d670:
+    private: @: context
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: @BridgeAbi\Pointer: arg_subs
+    required: context arg_rank arg_dims arg_subs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_rank
+        argumentsVector[1] := arg_dims
+        argumentsVector[2] := arg_subs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_4b7870784a51d670(request := request)
+
+# capi_1bb3065c6ee5943c | Mat_CalcSingleSubscript2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1bb3065c6ee5943c:
+    private: @: context
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: @BridgeAbi\Pointer: arg_subs
+    private: @BridgeAbi\Pointer: arg_index
+    required: context arg_rank arg_dims arg_subs arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_rank
+        argumentsVector[1] := arg_dims
+        argumentsVector[2] := arg_subs
+        argumentsVector[3] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_1bb3065c6ee5943c(request := request)
+
+# capi_8495062b4e612b53 | Mat_CalcSubscripts | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8495062b4e612b53:
+    private: @: context
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: int: arg_index
+    required: context arg_rank arg_dims arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_rank
+        argumentsVector[1] := arg_dims
+        argumentsVector[2] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_8495062b4e612b53(request := request)
+
+# capi_08e99f1257bce819 | Mat_CalcSubscripts2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_08e99f1257bce819:
+    private: @: context
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: size_t: arg_index
+    required: context arg_rank arg_dims arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_rank
+        argumentsVector[1] := arg_dims
+        argumentsVector[2] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_08e99f1257bce819(request := request)
+
+# capi_970060d7a2afaa63 | Mat_Close | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_970060d7a2afaa63:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_970060d7a2afaa63(request := request)
+
+# capi_892d5a89fbe4c2b6 | Mat_CreateVer | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_892d5a89fbe4c2b6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matname
+    private: @BridgeAbi\Pointer: arg_hdr_str
+    private: @BridgeAbi\Enum: arg_mat_file_ver
+    required: context arg_matname arg_hdr_str arg_mat_file_ver
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_matname
+        argumentsVector[1] := arg_hdr_str
+        argumentsVector[2] := arg_mat_file_ver
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_892d5a89fbe4c2b6(request := request)
+
+# capi_764572380f522dcf | Mat_Critical | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_764572380f522dcf:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_format
+    private: []@: arg_varargs
+    required: context arg_format arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_format
+        argumentsVector[1] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_764572380f522dcf(request := request)
+
+# capi_92577a2fdaafba24 | Mat_DebugMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_92577a2fdaafba24:
+    private: @: context
+    private: int: arg_level
+    private: @BridgeAbi\Pointer: arg_format
+    private: []@: arg_varargs
+    required: context arg_level arg_format arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_level
+        argumentsVector[1] := arg_format
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_92577a2fdaafba24(request := request)
+
+# capi_726c9349a840d28c | Mat_Error | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_726c9349a840d28c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_format
+    private: []@: arg_varargs
+    required: context arg_format arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_format
+        argumentsVector[1] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_726c9349a840d28c(request := request)
+
+# capi_7aace6b0c4141e69 | Mat_GetDir | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7aace6b0c4141e69:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_n
+    required: context arg_mat arg_n
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_n
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_7aace6b0c4141e69(request := request)
+
+# capi_628668d4fc2e7f43 | Mat_GetFileAccessMode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_628668d4fc2e7f43:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_628668d4fc2e7f43(request := request)
+
+# capi_c40510c58bb2f1c4 | Mat_GetFilename | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c40510c58bb2f1c4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_c40510c58bb2f1c4(request := request)
+
+# capi_5e27162d17a3dbe7 | Mat_GetHeader | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5e27162d17a3dbe7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_5e27162d17a3dbe7(request := request)
+
+# capi_6e2028f0726b0831 | Mat_GetLibraryVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6e2028f0726b0831:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_major
+    private: @BridgeAbi\Pointer: arg_minor
+    private: @BridgeAbi\Pointer: arg_release
+    required: context arg_major arg_minor arg_release
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_major
+        argumentsVector[1] := arg_minor
+        argumentsVector[2] := arg_release
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_6e2028f0726b0831(request := request)
+
+# capi_dac68f6e93d5db8a | Mat_GetVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dac68f6e93d5db8a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_dac68f6e93d5db8a(request := request)
+
+# capi_14a09d69a1866858 | Mat_Help | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_14a09d69a1866858:
+    private: @: context
+    private: @BridgeAbi\NativeArray: arg_helpstr
+    required: context arg_helpstr
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_helpstr
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_14a09d69a1866858(request := request)
+
+# capi_145845907154d34d | Mat_LogClose | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_145845907154d34d:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_knowledge_extra_matio\capi_145845907154d34d(request := request)
+
+# capi_d8c13f6aae912530 | Mat_LogInit | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d8c13f6aae912530:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_prog_name
+    required: context arg_prog_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_prog_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_d8c13f6aae912530(request := request)
+
+# capi_ccef6c225b427574 | Mat_LogInitFunc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ccef6c225b427574:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_prog_name
+    private: @BridgeAbi\Callback: arg_log_func
+    required: context arg_prog_name arg_log_func
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_prog_name
+        argumentsVector[1] := arg_log_func
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_ccef6c225b427574(request := request)
+
+# capi_34106572540ce0cb | Mat_Message | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_34106572540ce0cb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_format
+    private: []@: arg_varargs
+    required: context arg_format arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_format
+        argumentsVector[1] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_34106572540ce0cb(request := request)
+
+# capi_a87a9710926dc74f | Mat_Open | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a87a9710926dc74f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matname
+    private: int: arg_mode
+    required: context arg_matname arg_mode
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_matname
+        argumentsVector[1] := arg_mode
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_a87a9710926dc74f(request := request)
+
+# capi_e4a0fd5db1f648b0 | Mat_Rewind | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e4a0fd5db1f648b0:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_e4a0fd5db1f648b0(request := request)
+
+# capi_455163f1ae540e99 | Mat_SetDebug | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_455163f1ae540e99:
+    private: @: context
+    private: int: arg_d
+    required: context arg_d
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_d
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_455163f1ae540e99(request := request)
+
+# capi_a48212b0db5c35bb | Mat_SetVerbose | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a48212b0db5c35bb:
+    private: @: context
+    private: int: arg_verb
+    private: int: arg_s
+    required: context arg_verb arg_s
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_verb
+        argumentsVector[1] := arg_s
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_a48212b0db5c35bb(request := request)
+
+# capi_3ded817195ca9354 | Mat_SizeOf | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3ded817195ca9354:
+    private: @: context
+    private: @BridgeAbi\Enum: arg_data_type
+    required: context arg_data_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_data_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_3ded817195ca9354(request := request)
+
+# capi_27196d4aa267f7d1 | Mat_SizeOfClass | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_27196d4aa267f7d1:
+    private: @: context
+    private: int: arg_class_type
+    required: context arg_class_type
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_class_type
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_27196d4aa267f7d1(request := request)
+
+# capi_62bdea1956fd1b3b | Mat_VarAddStructField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_62bdea1956fd1b3b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_fieldname
+    required: context arg_matvar arg_fieldname
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_fieldname
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_62bdea1956fd1b3b(request := request)
+
+# capi_23f1404b2baccebe | Mat_VarCalloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_23f1404b2baccebe:
+    private: @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_knowledge_extra_matio\capi_23f1404b2baccebe(request := request)
+
+# capi_0bc89ff60791ba18 | Mat_VarCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0bc89ff60791ba18:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_name
+    private: @BridgeAbi\Enum: arg_class_type
+    private: @BridgeAbi\Enum: arg_data_type
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: @BridgeAbi\Pointer: arg_data
+    private: int: arg_opt
+    required: context arg_name arg_class_type arg_data_type arg_rank arg_dims arg_data arg_opt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_name
+        argumentsVector[1] := arg_class_type
+        argumentsVector[2] := arg_data_type
+        argumentsVector[3] := arg_rank
+        argumentsVector[4] := arg_dims
+        argumentsVector[5] := arg_data
+        argumentsVector[6] := arg_opt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_knowledge_extra_matio\capi_0bc89ff60791ba18(request := request)
+
+# capi_c3526c350f5e7f2a | Mat_VarCreateStruct | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c3526c350f5e7f2a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_name
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: @BridgeAbi\Pointer: arg_fields
+    private: unsigned: arg_nfields
+    required: context arg_name arg_rank arg_dims arg_fields arg_nfields
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_name
+        argumentsVector[1] := arg_rank
+        argumentsVector[2] := arg_dims
+        argumentsVector[3] := arg_fields
+        argumentsVector[4] := arg_nfields
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_matio\capi_c3526c350f5e7f2a(request := request)
+
+# capi_73592af256724ed5 | Mat_VarCreateStruct2 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_73592af256724ed5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_name
+    private: int: arg_rank
+    private: @BridgeAbi\Pointer: arg_dims
+    private: @BridgeAbi\Pointer: arg_fields
+    required: context arg_name arg_rank arg_dims arg_fields
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_name
+        argumentsVector[1] := arg_rank
+        argumentsVector[2] := arg_dims
+        argumentsVector[3] := arg_fields
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_73592af256724ed5(request := request)
+
+# capi_237f5b0c5033445d | Mat_VarDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_237f5b0c5033445d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_mat arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_237f5b0c5033445d(request := request)
+
+# capi_7208cb418400d258 | Mat_VarDuplicate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7208cb418400d258:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_in
+    private: int: arg_opt
+    required: context arg_in arg_opt
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_in
+        argumentsVector[1] := arg_opt
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_7208cb418400d258(request := request)
+
+# capi_d28005bff9ff7151 | Mat_VarFree | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d28005bff9ff7151:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_d28005bff9ff7151(request := request)
+
+# capi_791506cf277c7a8a | Mat_VarGetCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_791506cf277c7a8a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: int: arg_index
+    required: context arg_matvar arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_791506cf277c7a8a(request := request)
+
+# capi_239ec5a73ac5ce57 | Mat_VarGetCells | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_239ec5a73ac5ce57:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_start
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_edge
+    required: context arg_matvar arg_start arg_stride arg_edge
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_start
+        argumentsVector[2] := arg_stride
+        argumentsVector[3] := arg_edge
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_239ec5a73ac5ce57(request := request)
+
+# capi_cd8ffccbfb291340 | Mat_VarGetCellsLinear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_cd8ffccbfb291340:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: int: arg_start
+    private: int: arg_stride
+    private: int: arg_edge
+    required: context arg_matvar arg_start arg_stride arg_edge
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_start
+        argumentsVector[2] := arg_stride
+        argumentsVector[3] := arg_edge
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_cd8ffccbfb291340(request := request)
+
+# capi_04da0cb78b52aa8b | Mat_VarGetClassName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_04da0cb78b52aa8b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_04da0cb78b52aa8b(request := request)
+
+# capi_9c415487db8ccc25 | Mat_VarGetNumberOfFields | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9c415487db8ccc25:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_9c415487db8ccc25(request := request)
+
+# capi_566426dd470ad09a | Mat_VarGetSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_566426dd470ad09a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_566426dd470ad09a(request := request)
+
+# capi_7a91f8e86d57b5b4 | Mat_VarGetStructField | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7a91f8e86d57b5b4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_name_or_index
+    private: int: arg_opt
+    private: int: arg_index
+    required: context arg_matvar arg_name_or_index arg_opt arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_name_or_index
+        argumentsVector[2] := arg_opt
+        argumentsVector[3] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_7a91f8e86d57b5b4(request := request)
+
+# capi_1d71c3566bddee65 | Mat_VarGetStructFieldByIndex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1d71c3566bddee65:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: size_t: arg_field_index
+    private: size_t: arg_index
+    required: context arg_matvar arg_field_index arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_field_index
+        argumentsVector[2] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_1d71c3566bddee65(request := request)
+
+# capi_f2d2e7cebbf0bc28 | Mat_VarGetStructFieldByName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f2d2e7cebbf0bc28:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_field_name
+    private: size_t: arg_index
+    required: context arg_matvar arg_field_name arg_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_field_name
+        argumentsVector[2] := arg_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_f2d2e7cebbf0bc28(request := request)
+
+# capi_3f3a7e3d35995321 | Mat_VarGetStructFieldnames | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3f3a7e3d35995321:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_3f3a7e3d35995321(request := request)
+
+# capi_33d85b3493421b06 | Mat_VarGetStructs | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_33d85b3493421b06:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_start
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_edge
+    private: int: arg_copy_fields
+    required: context arg_matvar arg_start arg_stride arg_edge arg_copy_fields
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_start
+        argumentsVector[2] := arg_stride
+        argumentsVector[3] := arg_edge
+        argumentsVector[4] := arg_copy_fields
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_matio\capi_33d85b3493421b06(request := request)
+
+# capi_177def12c9bebcc3 | Mat_VarGetStructsLinear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_177def12c9bebcc3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: int: arg_start
+    private: int: arg_stride
+    private: int: arg_edge
+    private: int: arg_copy_fields
+    required: context arg_matvar arg_start arg_stride arg_edge arg_copy_fields
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_start
+        argumentsVector[2] := arg_stride
+        argumentsVector[3] := arg_edge
+        argumentsVector[4] := arg_copy_fields
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_knowledge_extra_matio\capi_177def12c9bebcc3(request := request)
+
+# capi_e2d36f969794f612 | Mat_VarPrint | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e2d36f969794f612:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: int: arg_printdata
+    required: context arg_matvar arg_printdata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_printdata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_e2d36f969794f612(request := request)
+
+# capi_bf36a80a4343004e | Mat_VarRead | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bf36a80a4343004e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_mat arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_bf36a80a4343004e(request := request)
+
+# capi_31f6e2ce10ae92fc | Mat_VarReadData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_31f6e2ce10ae92fc:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\Pointer: arg_start
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_edge
+    required: context arg_mat arg_matvar arg_data arg_start arg_stride arg_edge
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_start
+        argumentsVector[4] := arg_stride
+        argumentsVector[5] := arg_edge
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_matio\capi_31f6e2ce10ae92fc(request := request)
+
+# capi_f90828da1c2361cb | Mat_VarReadDataAll | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f90828da1c2361cb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_mat arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_f90828da1c2361cb(request := request)
+
+# capi_9873043966bb4106 | Mat_VarReadDataLinear | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9873043966bb4106:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_data
+    private: int: arg_start
+    private: int: arg_stride
+    private: int: arg_edge
+    required: context arg_mat arg_matvar arg_data arg_start arg_stride arg_edge
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_start
+        argumentsVector[4] := arg_stride
+        argumentsVector[5] := arg_edge
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_matio\capi_9873043966bb4106(request := request)
+
+# capi_b00ed6a7aa741087 | Mat_VarReadInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b00ed6a7aa741087:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_mat arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_b00ed6a7aa741087(request := request)
+
+# capi_220bffe162dc5319 | Mat_VarReadNext | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_220bffe162dc5319:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_220bffe162dc5319(request := request)
+
+# capi_a07a016d3b1b45d7 | Mat_VarReadNextInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a07a016d3b1b45d7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    required: context arg_mat
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_mat
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_knowledge_extra_matio\capi_a07a016d3b1b45d7(request := request)
+
+# capi_ffb737e24610a0ad | Mat_VarReadNextInfoPredicate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ffb737e24610a0ad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Callback: arg_pred
+    private: @BridgeAbi\Pointer: arg_user_data
+    required: context arg_mat arg_pred arg_user_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_pred
+        argumentsVector[2] := arg_user_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_ffb737e24610a0ad(request := request)
+
+# capi_66feeedd1079788b | Mat_VarReadNextPredicate | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_66feeedd1079788b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Callback: arg_pred
+    private: @BridgeAbi\Pointer: arg_user_data
+    required: context arg_mat arg_pred arg_user_data
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_pred
+        argumentsVector[2] := arg_user_data
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_66feeedd1079788b(request := request)
+
+# capi_0af762344c187dc4 | Mat_VarSetCell | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0af762344c187dc4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: int: arg_index
+    private: @BridgeAbi\Pointer: arg_cell
+    required: context arg_matvar arg_index arg_cell
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_index
+        argumentsVector[2] := arg_cell
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_0af762344c187dc4(request := request)
+
+# capi_2316a516b93fd30b | Mat_VarSetStructFieldByIndex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2316a516b93fd30b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: size_t: arg_field_index
+    private: size_t: arg_index
+    private: @BridgeAbi\Pointer: arg_field
+    required: context arg_matvar arg_field_index arg_index arg_field
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_field_index
+        argumentsVector[2] := arg_index
+        argumentsVector[3] := arg_field
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_2316a516b93fd30b(request := request)
+
+# capi_910c71733fbca6f6 | Mat_VarSetStructFieldByName | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_910c71733fbca6f6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_field_name
+    private: size_t: arg_index
+    private: @BridgeAbi\Pointer: arg_field
+    required: context arg_matvar arg_field_name arg_index arg_field
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_matvar
+        argumentsVector[1] := arg_field_name
+        argumentsVector[2] := arg_index
+        argumentsVector[3] := arg_field
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_910c71733fbca6f6(request := request)
+
+# capi_a687c0f2eaeb2bc7 | Mat_VarWrite | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a687c0f2eaeb2bc7:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Enum: arg_compress
+    required: context arg_mat arg_matvar arg_compress
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        argumentsVector[2] := arg_compress
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_a687c0f2eaeb2bc7(request := request)
+
+# capi_f8f3ed7c2c0ac8c4 | Mat_VarWriteAppend | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f8f3ed7c2c0ac8c4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Enum: arg_compress
+    private: int: arg_dim
+    required: context arg_mat arg_matvar arg_compress arg_dim
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        argumentsVector[2] := arg_compress
+        argumentsVector[3] := arg_dim
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_knowledge_extra_matio\capi_f8f3ed7c2c0ac8c4(request := request)
+
+# capi_dc8135c294f75046 | Mat_VarWriteData | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_dc8135c294f75046:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    private: @BridgeAbi\Pointer: arg_data
+    private: @BridgeAbi\Pointer: arg_start
+    private: @BridgeAbi\Pointer: arg_stride
+    private: @BridgeAbi\Pointer: arg_edge
+    required: context arg_mat arg_matvar arg_data arg_start arg_stride arg_edge
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        argumentsVector[2] := arg_data
+        argumentsVector[3] := arg_start
+        argumentsVector[4] := arg_stride
+        argumentsVector[5] := arg_edge
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_knowledge_extra_matio\capi_dc8135c294f75046(request := request)
+
+# capi_8fe1b55b76e3e58b | Mat_VarWriteInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8fe1b55b76e3e58b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_mat
+    private: @BridgeAbi\Pointer: arg_matvar
+    required: context arg_mat arg_matvar
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_mat
+        argumentsVector[1] := arg_matvar
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_8fe1b55b76e3e58b(request := request)
+
+# capi_48e5e6df4d812756 | Mat_VerbMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_48e5e6df4d812756:
+    private: @: context
+    private: int: arg_level
+    private: @BridgeAbi\Pointer: arg_format
+    private: []@: arg_varargs
+    required: context arg_level arg_format arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_level
+        argumentsVector[1] := arg_format
+        argumentsVector[2] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_knowledge_extra_matio\capi_48e5e6df4d812756(request := request)
+
+# capi_73704d8df1bc3a3e | Mat_Warning | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_73704d8df1bc3a3e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_format
+    private: []@: arg_varargs
+    required: context arg_format arg_varargs
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_format
+        argumentsVector[1] := arg_varargs
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_knowledge_extra_matio\capi_73704d8df1bc3a3e(request := request)

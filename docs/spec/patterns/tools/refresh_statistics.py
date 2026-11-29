@@ -8,6 +8,7 @@ style columns. Per-case prose, source listings, PDF/XLSX and historical receipts
 are never rewritten here. No language runtime is executed.
 """
 from pathlib import Path
+from datetime import date
 import argparse
 import hashlib
 import json
@@ -281,15 +282,20 @@ def build_metadata(root=ROOT):
 
 
 def main():
+    global DATE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--metadata-only', action='store_true',
                         help='Refresh only current JSON metrics; keep prose, model and every exported file unchanged')
+    parser.add_argument('--report-date', default=DATE,
+                        help='Date of the current metadata revision, YYYY-MM-DD')
     args = parser.parse_args()
+    DATE = date.fromisoformat(args.report_date).isoformat()
     report, writes = build_metadata()
     # Validate all inputs before publishing any of the prepared metadata changes.
     changed = [path.relative_to(ROOT).as_posix() for path, value in writes if write_json(path, value)]
     if not args.metadata_only:
-        subprocess.run([sys.executable, str(ROOT / 'tools/build_publication_data.py'), '--text'], check=True)
+        subprocess.run([sys.executable, str(ROOT / 'tools/build_publication_data.py'), '--text',
+                        '--report-date', DATE], check=True)
     print(json.dumps({'status': 'PASS', 'mode': 'metadata_only' if args.metadata_only else 'metadata_and_shared_summary_text',
                       'groups': len(report['groups']),
                       'comparisons': sum(len(group['records']) for group in report['groups']),

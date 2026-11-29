@@ -22,3 +22,39 @@ C99Calls_extras_whereami:
             int: s c.lmx_bridge_wai_getModulePath_41dbd56714810e95(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_5f8b741ff264264e | wai_getExecutablePath | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5f8b741ff264264e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: int: arg_capacity
+    private: @BridgeAbi\Pointer: arg_dirname_length
+    required: context arg_out arg_capacity arg_dirname_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_capacity
+        argumentsVector[2] := arg_dirname_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_extras_whereami\capi_5f8b741ff264264e(request := request)
+
+# capi_41dbd56714810e95 | wai_getModulePath | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_41dbd56714810e95:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_out
+    private: int: arg_capacity
+    private: @BridgeAbi\Pointer: arg_dirname_length
+    required: context arg_out arg_capacity arg_dirname_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_out
+        argumentsVector[1] := arg_capacity
+        argumentsVector[2] := arg_dirname_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_extras_whereami\capi_41dbd56714810e95(request := request)

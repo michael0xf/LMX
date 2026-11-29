@@ -1,0 +1,124 @@
+# DRAFT ordinary DATA models for foreign C types, not kernel registration.
+# TypeRef is the actual canonical immutable system Structure, never a number.
+# A TypePlan is review metadata; merely constructing it grants no native access.
+# Existing Buffer, Tensor, Resource and Complex models remain canonical.
+#
+BridgeAbi:
+    TypePlan:
+        []char: cSpelling
+        []char: component
+        []char: abiFamily
+        []char: lmxType
+        []char: conversion
+        []char: status
+        [][]char: requirements
+#
+    Type:
+        @: typeRef
+        []char: cSpelling
+        []char: component
+        @: selectedBuild
+#
+    Integer:
+        []char: decimal
+#
+    Scalar:
+        @BridgeAbi\Type: nativeType
+        @: value
+#
+    Enum:
+        @BridgeAbi\Type: nativeType
+        @BridgeAbi\Integer: ordinal
+#
+    NativeRecord:
+        @BridgeAbi\Type: nativeType
+        @: fields
+#
+    NativeValue:
+        @BridgeAbi\Type: nativeType
+        @BridgeData\Resource: storage
+#
+    Pointer:
+        @BridgeAbi\Type: nativeType
+        @: target
+        []char: direction
+        int: nullable
+#
+    NativeArray:
+        @BridgeAbi\Type: nativeType
+        @BridgeData\Tensor: elements
+#
+    Signature:
+        @BridgeAbi\Type: result
+        []@: arguments
+        int: variadic
+        []char: callingConvention
+#
+    Callback:
+        copy(BridgeData\Callback)
+        @BridgeAbi\Signature: signature
+#
+    VaList:
+        @BridgeData\Resource: state
+        @: activation
+
+BridgeAbiError:
+    int: code
+    []char: message
+
+# Strict canonical decimal validation is useful before any native temporary.
+# It does not assert that the value fits the selected C type.
+BridgeAbiIntegerText:
+    private: []char: text
+    required: text
+    return: int
+    valid:
+        size_t: count length(text)
+        if: count = 0
+            return: 0
+        size_t: start 0
+        if: text[0] = 45
+            start := 1
+            if: count = 1
+                return: 0
+        ---
+        if: text[start] = 48
+            return: count = 1
+        if: text[start] < 49 || text[start] > 57
+            return: 0
+        size_t: i start + 1
+        while: i < count
+            if: text[i] < 48 || text[i] > 57
+                return: 0
+            i += 1
+        return: 1
+
+BridgeAbiIntegerMake:
+    private: []char: text
+    required: text
+    return: @BridgeAbi\Integer
+    make:
+        throws: BridgeAbiError
+        if: BridgeAbiIntegerText\valid(text) = 0
+            throw: BridgeAbiError(1; "Expected canonical decimal integer")
+        @: value (copy(BridgeAbi\Integer))
+        value\decimal := text
+        return: value
+
+# Expected cases for the LMX runner. Host tests exercise the corresponding C
+# parser independently; neither test report claims these bodies have run.
+BridgeAbiIntegerCases:
+    return: int
+    run:
+        int: failures 0
+        failures += BridgeAbiIntegerText\valid("0") != 1
+        failures += BridgeAbiIntegerText\valid("-1") != 1
+        failures += BridgeAbiIntegerText\valid("18446744073709551615") != 1
+        failures += BridgeAbiIntegerText\valid("") != 0
+        failures += BridgeAbiIntegerText\valid("-0") != 0
+        failures += BridgeAbiIntegerText\valid("00") != 0
+        failures += BridgeAbiIntegerText\valid("+1") != 0
+        failures += BridgeAbiIntegerText\valid(" 1") != 0
+        failures += BridgeAbiIntegerText\valid("1 ") != 0
+        failures += BridgeAbiIntegerText\valid("1x") != 0
+        return: failures

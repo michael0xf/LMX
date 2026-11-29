@@ -143,3 +143,251 @@ C99Direct_capi_4488a19c73e22051:
         L2:
             return: c.kiss_fft_next_fast_size(n)
 
+
+# capi_efbe456a765fdfa1 | kfc_fft | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_efbe456a765fdfa1:
+    private: @: context
+    private: int: arg_nfft
+    private: @BridgeData\ComplexBuffer: arg_fin
+    private: @BridgeData\ComplexBuffer: arg_fout
+    required: context arg_nfft arg_fin arg_fout
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_nfft
+        argumentsVector[1] := arg_fin
+        argumentsVector[2] := arg_fout
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_efbe456a765fdfa1(request := request)
+
+# capi_4d486dcd91cde067 | kfc_ifft | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4d486dcd91cde067:
+    private: @: context
+    private: int: arg_nfft
+    private: @BridgeData\ComplexBuffer: arg_fin
+    private: @BridgeData\ComplexBuffer: arg_fout
+    required: context arg_nfft arg_fin arg_fout
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_nfft
+        argumentsVector[1] := arg_fin
+        argumentsVector[2] := arg_fout
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_4d486dcd91cde067(request := request)
+
+# capi_fe71bec71a4ba0fb | kiss_fft | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fe71bec71a4ba0fb:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeData\ComplexBuffer: arg_fin
+    private: @BridgeData\ComplexBuffer: arg_fout
+    required: context arg_cfg arg_fin arg_fout
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_fin
+        argumentsVector[2] := arg_fout
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_fe71bec71a4ba0fb(request := request)
+
+# capi_8318dc5908d4364d | kiss_fft_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8318dc5908d4364d:
+    private: @: context
+    private: int: arg_nfft
+    private: int: arg_inverse_fft
+    private: @BridgeAbi\Pointer: arg_mem
+    private: @BridgeAbi\Pointer: arg_lenmem
+    required: context arg_nfft arg_inverse_fft arg_mem arg_lenmem
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_nfft
+        argumentsVector[1] := arg_inverse_fft
+        argumentsVector[2] := arg_mem
+        argumentsVector[3] := arg_lenmem
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_base_kissfft\capi_8318dc5908d4364d(request := request)
+
+# capi_55a4d7c587d73fca | kiss_fft_stride | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55a4d7c587d73fca:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeData\ComplexBuffer: arg_fin
+    private: @BridgeData\ComplexBuffer: arg_fout
+    private: int: arg_fin_stride
+    required: context arg_cfg arg_fin arg_fout arg_fin_stride
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_fin
+        argumentsVector[2] := arg_fout
+        argumentsVector[3] := arg_fin_stride
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_base_kissfft\capi_55a4d7c587d73fca(request := request)
+
+# capi_c4861bb39d1b570d | kiss_fftnd | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c4861bb39d1b570d:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeData\ComplexBuffer: arg_fin
+    private: @BridgeData\ComplexBuffer: arg_fout
+    required: context arg_cfg arg_fin arg_fout
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_fin
+        argumentsVector[2] := arg_fout
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_c4861bb39d1b570d(request := request)
+
+# capi_e00b29335be3d451 | kiss_fftnd_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e00b29335be3d451:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dims
+    private: int: arg_ndims
+    private: int: arg_inverse_fft
+    private: @BridgeAbi\Pointer: arg_mem
+    private: @BridgeAbi\Pointer: arg_lenmem
+    required: context arg_dims arg_ndims arg_inverse_fft arg_mem arg_lenmem
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_dims
+        argumentsVector[1] := arg_ndims
+        argumentsVector[2] := arg_inverse_fft
+        argumentsVector[3] := arg_mem
+        argumentsVector[4] := arg_lenmem
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_kissfft\capi_e00b29335be3d451(request := request)
+
+# capi_4ca8e1bfccf3006f | kiss_fftndr | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4ca8e1bfccf3006f:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeAbi\Pointer: arg_timedata
+    private: @BridgeData\ComplexBuffer: arg_freqdata
+    required: context arg_cfg arg_timedata arg_freqdata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_timedata
+        argumentsVector[2] := arg_freqdata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_4ca8e1bfccf3006f(request := request)
+
+# capi_853c2de1df470a8e | kiss_fftndr_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_853c2de1df470a8e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_dims
+    private: int: arg_ndims
+    private: int: arg_inverse_fft
+    private: @BridgeAbi\Pointer: arg_mem
+    private: @BridgeAbi\Pointer: arg_lenmem
+    required: context arg_dims arg_ndims arg_inverse_fft arg_mem arg_lenmem
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_dims
+        argumentsVector[1] := arg_ndims
+        argumentsVector[2] := arg_inverse_fft
+        argumentsVector[3] := arg_mem
+        argumentsVector[4] := arg_lenmem
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_base_kissfft\capi_853c2de1df470a8e(request := request)
+
+# capi_4214401cc8fa50ce | kiss_fftndri | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4214401cc8fa50ce:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeData\ComplexBuffer: arg_freqdata
+    private: @BridgeAbi\Pointer: arg_timedata
+    required: context arg_cfg arg_freqdata arg_timedata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_freqdata
+        argumentsVector[2] := arg_timedata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_4214401cc8fa50ce(request := request)
+
+# capi_a3e765d3dfc10e81 | kiss_fftr | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a3e765d3dfc10e81:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeAbi\Pointer: arg_timedata
+    private: @BridgeData\ComplexBuffer: arg_freqdata
+    required: context arg_cfg arg_timedata arg_freqdata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_timedata
+        argumentsVector[2] := arg_freqdata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_a3e765d3dfc10e81(request := request)
+
+# capi_1bd7eeaf6e1b9b01 | kiss_fftr_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1bd7eeaf6e1b9b01:
+    private: @: context
+    private: int: arg_nfft
+    private: int: arg_inverse_fft
+    private: @BridgeAbi\Pointer: arg_mem
+    private: @BridgeAbi\Pointer: arg_lenmem
+    required: context arg_nfft arg_inverse_fft arg_mem arg_lenmem
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_nfft
+        argumentsVector[1] := arg_inverse_fft
+        argumentsVector[2] := arg_mem
+        argumentsVector[3] := arg_lenmem
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_base_kissfft\capi_1bd7eeaf6e1b9b01(request := request)
+
+# capi_f184bbf783bbdf1e | kiss_fftri | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f184bbf783bbdf1e:
+    private: @: context
+    private: @BridgeAbi\NativeValue: arg_cfg
+    private: @BridgeData\ComplexBuffer: arg_freqdata
+    private: @BridgeAbi\Pointer: arg_timedata
+    required: context arg_cfg arg_freqdata arg_timedata
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_cfg
+        argumentsVector[1] := arg_freqdata
+        argumentsVector[2] := arg_timedata
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_base_kissfft\capi_f184bbf783bbdf1e(request := request)

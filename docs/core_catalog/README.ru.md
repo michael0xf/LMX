@@ -1,5 +1,16 @@
 # Каталог ядра LMX и компактных C99-библиотек
 
+**Продолжение 2026-11-29:** [типизированные адаптеры ко всему C API](ADAPTER_DRAFTS_2026-11-29.ru.md) добавляют 54 261 полный план параметров/результата и 31 944 именованных DATA-façade поверх существующих ворот; 1 104 прямых scalar-контекста сохранены. Общие C ABI-типы, component-scoped typedef и точные непокрытые договоры выделены отдельно. [Планы](adapter_plans/base_sqlite3.lmx) пригодны для автоматической каталогизации; [новый cwalk C99-адаптер](bridge/cwalk_normalize_example.c) проверен на реальном закреплённом backend. Исполнение LMX остаётся **NOT_RUN**.
+
+[Аудит C ABI](../spec/C_ABI_TYPES_2026-11-29.md) сопоставляет 35 уже распознаваемых
+имён ядра, 64 плана стандартных типов и 90 LMX-тел преобразования целых.
+[Прототип SQLite-каталога](sqlite_catalog/README.ru.md) содержит LMX-библиотеку,
+конкретный C99-адаптер и запускаемый импортёр текущих LMX-таблиц в файл БД.
+Порядок подключения, воспроизведения и дальнейшей работы собран в
+[договоре серверного каталога](../runtime_server/CATALOGUE.md).
+Полный импорт выполнен; результаты и точная граница проверки находятся в
+[итоговой сводке](RESULTS_2026-11-29.ru.md).
+
 **Редакция 2026-11-27:** [единый тензорный договор](../spec/TENSOR_EXPRESSIONS.md) разделяет обычные поэлементные операции, матричные/индексные `[op …]`, `:=` и присваивание срезу с транслированием `.:`. Depth 0 означает максимум, положительное N — N внешних осей без повторного автоматического Map; rank остаётся числом осей Array. Каталог C-функций — источник будущих адаптеров, наличие записи не подтверждает их подключение. Production-интеграция новых профилей — **NOT_RUN**.
 
 Каталог включает опись, предложение пакетов, исходники обёрток и руководство
@@ -34,13 +45,16 @@ Markdown и поисковые JSON-файлы являются их справ�
 | [catalog/schema.lmx](catalog/schema.lmx) и `catalog/*.lmx` | Опись C API; общие таблицы типов, аргументов, исходников и профилей |
 | `bindings/*.lm3` | LMX-контексты и CODE с конкретными вызовами `c.*` внутри `L2:` |
 | [publication.lmx](publication.lmx) | План публикации C-обёрток и разрешение коллизий имён |
+| [adapter_plans/base_sqlite3.lmx](adapter_plans/base_sqlite3.lmx) и `adapter_plans/*.lmx` | Полные планы всех записей API; исходный C-тип, модель LMX, преобразования и нерешённые договоры |
 | [types/common_models.lmx](types/common_models.lmx) | 38 общих моделей данных |
+| [types/abi_types.lmx](types/abi_types.lmx), [abi_registry.lmx](types/abi_registry.lmx), [native_adapters](types/native_adapters/README.md) | Общие C ABI-модели, 64 плана типов и проверяемые преобразователи |
 | [types/converters.lmx](types/converters.lmx) | 30 договоров преобразования данных |
 | [types/backend_models.lmx](types/backend_models.lmx) | Соответствие всех компонентов моделям и конвертерам |
 | [matrix/README.ru.md](matrix/README.ru.md) | Матрица альтернатив, проверенные C entry и реальные LMX-тела адаптеров |
 | [types/scientific_profiles.lmx](types/scientific_profiles.lmx) | Форматы HDF5/MAT/netCDF, включая явное имя netCDF-5 / CDF-5; MPI отдельно от числовых примитивов |
 | [new_primitives/profiles.lmx](new_primitives/profiles.lmx) | Новые числовые примитивы и допустимые профили реализаций |
 | [bridge/lowering_contract.lmx](bridge/lowering_contract.lmx) | Явные требования к L3/L2-границе, которую предстоит связать с ядром |
+| [sqlite_catalog/README.ru.md](sqlite_catalog/README.ru.md) | Библиотека снимков графа, SQLite-схема, native-ворота и построение БД из текущего каталога |
 
 Для чтения структуры начать с [ARCHITECTURE.ru.md](ARCHITECTURE.ru.md),
 для формата компактной описи — с [CATALOG_FORMAT.ru.md](CATALOG_FORMAT.ru.md).

@@ -1,0 +1,91 @@
+# DRAFT. All traversal comes from the common graph observation provider.
+# Opening an observation does not execute CODE, defaults, tests or compilation.
+# This stores an explicit snapshot; runtime-server publication/endturn policy
+# is a separate caller decision, not an effect of this function.
+
+SqlCatalogDrain:
+    @SqlCatalogFactsPort: facts
+    @SqlCatalogSqlPort: sql
+    @LmxCatalogueCursor: cursor
+    @BridgeData\Resource: session
+    i64: maximumFacts
+    required: facts sql cursor session maximumFacts
+    return: i64
+    drain:
+        throws: copy(SqlCatalogThrows)
+        i64: count 0
+        while: 1
+            @LmxCatalogueNext: next facts\nextFact(cursor := cursor)
+            if: next\hasValue = 0
+                return: count
+            if: next\hasValue != 1
+                throw: SqlCatalogFailure("invalid fact stream marker")
+            if: count >= maximumFacts
+                throw: SqlCatalogFailure("fact budget exhausted; snapshot not published")
+            sql\append(session := session; fact := next\value)
+            count += 1
+
+SqlCatalogCapture:
+    @SqlCatalogFactsPort: facts
+    @SqlCatalogSqlPort: sql
+    @: scope
+    @: graph
+    []char: file
+    []char: table
+    []char: snapshot
+    i64: maximumFacts
+    size_t: maximumGraphBytes
+    required: facts sql scope graph file table snapshot maximumFacts maximumGraphBytes
+    return: @SqlCatalogReceipt
+    capture:
+        throws: copy(SqlCatalogThrows)
+        if: maximumFacts < 0
+            throw: SqlCatalogFailure("negative fact budget")
+        @LmxCatalogueCursor: cursor facts\openFacts(scope := scope; observation := graph)
+        finally:
+            facts\closeFacts(cursor := cursor)
+        @SqlCatalogBasis: basis facts\basis(cursor := cursor)
+        if: basis\root != graph || basis\graphComplete != 1 || basis\factsComplete != 1
+            throw: SqlCatalogFailure("incomplete or different graph observation")
+        if: facts\verify(cursor := cursor; basis := basis) != 1
+            throw: SqlCatalogFailure("graph observation is not stable")
+        []char: graphLmx sys\toLmx(graph)
+        if: length(graphLmx) > maximumGraphBytes
+            throw: SqlCatalogFailure("graph byte budget exhausted; no truncation")
+        @BridgeData\Resource: session sql\open(file := file; table := table)
+        finally:
+            sql\close(session := session)
+        int: committed 0
+        finally:
+            if: committed = 0
+                sql\rollback(session := session)
+        ---
+        sql\begin(session := session; snapshot := snapshot; basis := basis; graphLmx := graphLmx)
+        i64: count SqlCatalogDrain\drain(facts := facts; sql := sql; cursor := cursor; session := session; maximumFacts := maximumFacts)
+        if: facts\verify(cursor := cursor; basis := basis) != 1
+            throw: SqlCatalogFailure("graph changed while cataloguing")
+        @: result (copy(SqlCatalogReceipt))
+        result\snapshot := snapshot
+        result\table := table
+        result\state := "snapshot-stored"
+        result\facts := count
+        result\graphBytes := length(graphLmx)
+        sql\commit(session := session)
+        committed := 1
+        return: result
+
+SqlCatalogFromText:
+    @SqlCatalogFactsPort: facts
+    @SqlCatalogSqlPort: sql
+    []char: source
+    []char: file
+    []char: table
+    []char: snapshot
+    i64: maximumFacts
+    size_t: maximumGraphBytes
+    required: facts sql source file table snapshot maximumFacts maximumGraphBytes
+    return: @SqlCatalogReceipt
+    capture:
+        throws: copy(SqlCatalogThrows)
+        @: graph sys\fromLmx(source)
+        return: SqlCatalogCapture\capture(facts := facts; sql := sql; scope := graph; graph := graph; file := file; table := table; snapshot := snapshot; maximumFacts := maximumFacts; maximumGraphBytes := maximumGraphBytes)

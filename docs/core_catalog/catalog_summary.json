@@ -3407,9 +3407,22 @@
   "native_whole_archive_link": "NOT_RUN",
   "generated_bytes": {
     "catalog": 16356391,
-    "bindings": 13286793,
+    "bindings": 37207439,
     "reference": 220385,
     "c_shims": 5403,
-    "catalog_index.json.gz": 1210067
+    "catalog_index.json.gz": 1210067,
+    "adapter_plans": 89828708
+  },
+  "typed_adapter_drafts": {
+    "format": "lmx.typed-adapter-plans.v1",
+    "plans": "adapter_plans/*.lmx",
+    "report": "validation/adapter_drafts_20261129.json",
+    "entries": 54261,
+    "callable": 33048,
+    "typed_facades": 31944,
+    "parameter_declarations": 141047,
+    "source_scalar_aliases": 947,
+    "runtime": "NOT_RUN",
+    "native_status": "per-entry selected-profile review required"
   }
 }

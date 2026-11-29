@@ -265,3 +265,677 @@ C99Calls_documents_pdfgen:
             int: s c.lmx_bridge_pdf_width_69504dbf1022ce9e(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_2c32cb1db1b808a6 | pdf_add_barcode | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2c32cb1db1b808a6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: int: arg_code
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_width
+    private: float: arg_height
+    private: @BridgeAbi\Pointer: arg_string
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_code arg_x arg_y arg_width arg_height arg_string arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 9)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_code
+        argumentsVector[3] := arg_x
+        argumentsVector[4] := arg_y
+        argumentsVector[5] := arg_width
+        argumentsVector[6] := arg_height
+        argumentsVector[7] := arg_string
+        argumentsVector[8] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
+        return: C99Calls_documents_pdfgen\capi_2c32cb1db1b808a6(request := request)
+
+# capi_03b8acb9845478f8 | pdf_add_bookmark | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_03b8acb9845478f8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: int: arg_parent
+    private: @BridgeAbi\Pointer: arg_name
+    required: context arg_pdf arg_page arg_parent arg_name
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_parent
+        argumentsVector[3] := arg_name
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_documents_pdfgen\capi_03b8acb9845478f8(request := request)
+
+# capi_b30090617c8d9753 | pdf_add_circle | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b30090617c8d9753:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_radius
+    private: float: arg_width
+    private: u32: arg_colour
+    private: u32: arg_fill_colour
+    required: context arg_pdf arg_page arg_x arg_y arg_radius arg_width arg_colour arg_fill_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_radius
+        argumentsVector[5] := arg_width
+        argumentsVector[6] := arg_colour
+        argumentsVector[7] := arg_fill_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_documents_pdfgen\capi_b30090617c8d9753(request := request)
+
+# capi_1a17667a1f85af20 | pdf_add_cubic_bezier | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1a17667a1f85af20:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x1
+    private: float: arg_y1
+    private: float: arg_x2
+    private: float: arg_y2
+    private: float: arg_xq1
+    private: float: arg_yq1
+    private: float: arg_xq2
+    private: float: arg_yq2
+    private: float: arg_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x1 arg_y1 arg_x2 arg_y2 arg_xq1 arg_yq1 arg_xq2 arg_yq2 arg_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 12)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x1
+        argumentsVector[3] := arg_y1
+        argumentsVector[4] := arg_x2
+        argumentsVector[5] := arg_y2
+        argumentsVector[6] := arg_xq1
+        argumentsVector[7] := arg_yq1
+        argumentsVector[8] := arg_xq2
+        argumentsVector[9] := arg_yq2
+        argumentsVector[10] := arg_width
+        argumentsVector[11] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 12)
+        return: C99Calls_documents_pdfgen\capi_1a17667a1f85af20(request := request)
+
+# capi_ca42ffc3b9d6c9a9 | pdf_add_custom_path | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ca42ffc3b9d6c9a9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: @BridgeAbi\Pointer: arg_operations
+    private: int: arg_operation_count
+    private: float: arg_stroke_width
+    private: u32: arg_stroke_colour
+    private: u32: arg_fill_colour
+    required: context arg_pdf arg_page arg_operations arg_operation_count arg_stroke_width arg_stroke_colour arg_fill_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_operations
+        argumentsVector[3] := arg_operation_count
+        argumentsVector[4] := arg_stroke_width
+        argumentsVector[5] := arg_stroke_colour
+        argumentsVector[6] := arg_fill_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_documents_pdfgen\capi_ca42ffc3b9d6c9a9(request := request)
+
+# capi_f413221b3703a0f5 | pdf_add_ellipse | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f413221b3703a0f5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_xradius
+    private: float: arg_yradius
+    private: float: arg_width
+    private: u32: arg_colour
+    private: u32: arg_fill_colour
+    required: context arg_pdf arg_page arg_x arg_y arg_xradius arg_yradius arg_width arg_colour arg_fill_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 9)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_xradius
+        argumentsVector[5] := arg_yradius
+        argumentsVector[6] := arg_width
+        argumentsVector[7] := arg_colour
+        argumentsVector[8] := arg_fill_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
+        return: C99Calls_documents_pdfgen\capi_f413221b3703a0f5(request := request)
+
+# capi_75e90b0934ed70ed | pdf_add_filled_polygon | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_75e90b0934ed70ed:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: @BridgeAbi\NativeArray: arg_x
+    private: @BridgeAbi\NativeArray: arg_y
+    private: int: arg_count
+    private: float: arg_border_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x arg_y arg_count arg_border_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_count
+        argumentsVector[5] := arg_border_width
+        argumentsVector[6] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_documents_pdfgen\capi_75e90b0934ed70ed(request := request)
+
+# capi_b2271a8e19431571 | pdf_add_filled_rectangle | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b2271a8e19431571:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_width
+    private: float: arg_height
+    private: float: arg_border_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x arg_y arg_width arg_height arg_border_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_width
+        argumentsVector[5] := arg_height
+        argumentsVector[6] := arg_border_width
+        argumentsVector[7] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_documents_pdfgen\capi_b2271a8e19431571(request := request)
+
+# capi_36152f0243ee3de4 | pdf_add_image_data | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_36152f0243ee3de4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_display_width
+    private: float: arg_display_height
+    private: @BridgeAbi\Pointer: arg_data
+    private: size_t: arg_len
+    required: context arg_pdf arg_page arg_x arg_y arg_display_width arg_display_height arg_data arg_len
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_display_width
+        argumentsVector[5] := arg_display_height
+        argumentsVector[6] := arg_data
+        argumentsVector[7] := arg_len
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_documents_pdfgen\capi_36152f0243ee3de4(request := request)
+
+# capi_6f284dd1c94adb4f | pdf_add_image_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6f284dd1c94adb4f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_display_width
+    private: float: arg_display_height
+    private: @BridgeAbi\Pointer: arg_image_filename
+    required: context arg_pdf arg_page arg_x arg_y arg_display_width arg_display_height arg_image_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_display_width
+        argumentsVector[5] := arg_display_height
+        argumentsVector[6] := arg_image_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_documents_pdfgen\capi_6f284dd1c94adb4f(request := request)
+
+# capi_02378b6a48c3d7be | pdf_add_line | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_02378b6a48c3d7be:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x1
+    private: float: arg_y1
+    private: float: arg_x2
+    private: float: arg_y2
+    private: float: arg_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x1 arg_y1 arg_x2 arg_y2 arg_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x1
+        argumentsVector[3] := arg_y1
+        argumentsVector[4] := arg_x2
+        argumentsVector[5] := arg_y2
+        argumentsVector[6] := arg_width
+        argumentsVector[7] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_documents_pdfgen\capi_02378b6a48c3d7be(request := request)
+
+# capi_989a3135dd634eb5 | pdf_add_polygon | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_989a3135dd634eb5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: @BridgeAbi\NativeArray: arg_x
+    private: @BridgeAbi\NativeArray: arg_y
+    private: int: arg_count
+    private: float: arg_border_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x arg_y arg_count arg_border_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_count
+        argumentsVector[5] := arg_border_width
+        argumentsVector[6] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_documents_pdfgen\capi_989a3135dd634eb5(request := request)
+
+# capi_7c342e1cfffe64f3 | pdf_add_quadratic_bezier | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7c342e1cfffe64f3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x1
+    private: float: arg_y1
+    private: float: arg_x2
+    private: float: arg_y2
+    private: float: arg_xq1
+    private: float: arg_yq1
+    private: float: arg_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x1 arg_y1 arg_x2 arg_y2 arg_xq1 arg_yq1 arg_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 10)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x1
+        argumentsVector[3] := arg_y1
+        argumentsVector[4] := arg_x2
+        argumentsVector[5] := arg_y2
+        argumentsVector[6] := arg_xq1
+        argumentsVector[7] := arg_yq1
+        argumentsVector[8] := arg_width
+        argumentsVector[9] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
+        return: C99Calls_documents_pdfgen\capi_7c342e1cfffe64f3(request := request)
+
+# capi_0fc9f8b49fc9e63b | pdf_add_rectangle | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0fc9f8b49fc9e63b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_width
+    private: float: arg_height
+    private: float: arg_border_width
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_x arg_y arg_width arg_height arg_border_width arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 8)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_width
+        argumentsVector[5] := arg_height
+        argumentsVector[6] := arg_border_width
+        argumentsVector[7] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
+        return: C99Calls_documents_pdfgen\capi_0fc9f8b49fc9e63b(request := request)
+
+# capi_61b9e555f702f33d | pdf_add_rgb24 | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_61b9e555f702f33d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_x
+    private: float: arg_y
+    private: float: arg_display_width
+    private: float: arg_display_height
+    private: @BridgeAbi\Pointer: arg_data
+    private: unsigned: arg_width
+    private: unsigned: arg_height
+    required: context arg_pdf arg_page arg_x arg_y arg_display_width arg_display_height arg_data arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 9)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_x
+        argumentsVector[3] := arg_y
+        argumentsVector[4] := arg_display_width
+        argumentsVector[5] := arg_display_height
+        argumentsVector[6] := arg_data
+        argumentsVector[7] := arg_width
+        argumentsVector[8] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
+        return: C99Calls_documents_pdfgen\capi_61b9e555f702f33d(request := request)
+
+# capi_030ad8ee2780a076 | pdf_add_text | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_030ad8ee2780a076:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: @BridgeAbi\Pointer: arg_text
+    private: float: arg_size
+    private: float: arg_xoff
+    private: float: arg_yoff
+    private: u32: arg_colour
+    required: context arg_pdf arg_page arg_text arg_size arg_xoff arg_yoff arg_colour
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 7)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_text
+        argumentsVector[3] := arg_size
+        argumentsVector[4] := arg_xoff
+        argumentsVector[5] := arg_yoff
+        argumentsVector[6] := arg_colour
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
+        return: C99Calls_documents_pdfgen\capi_030ad8ee2780a076(request := request)
+
+# capi_8fc3a9675c1fc27c | pdf_add_text_wrap | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8fc3a9675c1fc27c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: @BridgeAbi\Pointer: arg_text
+    private: float: arg_size
+    private: float: arg_xoff
+    private: float: arg_yoff
+    private: u32: arg_colour
+    private: float: arg_wrap_width
+    private: int: arg_align
+    private: @BridgeAbi\Pointer: arg_height
+    required: context arg_pdf arg_page arg_text arg_size arg_xoff arg_yoff arg_colour arg_wrap_width arg_align arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 10)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_text
+        argumentsVector[3] := arg_size
+        argumentsVector[4] := arg_xoff
+        argumentsVector[5] := arg_yoff
+        argumentsVector[6] := arg_colour
+        argumentsVector[7] := arg_wrap_width
+        argumentsVector[8] := arg_align
+        argumentsVector[9] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
+        return: C99Calls_documents_pdfgen\capi_8fc3a9675c1fc27c(request := request)
+
+# capi_268c763fd31be329 | pdf_append_page | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_268c763fd31be329:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    required: context arg_pdf
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_pdf
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_pdfgen\capi_268c763fd31be329(request := request)
+
+# capi_b1892ab295be00ea | pdf_clear_err | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b1892ab295be00ea:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    required: context arg_pdf
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_pdf
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_pdfgen\capi_b1892ab295be00ea(request := request)
+
+# capi_500e16312f328667 | pdf_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_500e16312f328667:
+    private: @: context
+    private: float: arg_width
+    private: float: arg_height
+    private: @BridgeAbi\Pointer: arg_info
+    required: context arg_width arg_height arg_info
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_width
+        argumentsVector[1] := arg_height
+        argumentsVector[2] := arg_info
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_documents_pdfgen\capi_500e16312f328667(request := request)
+
+# capi_3c5cd83b84fc9838 | pdf_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3c5cd83b84fc9838:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    required: context arg_pdf
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_pdf
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_pdfgen\capi_3c5cd83b84fc9838(request := request)
+
+# capi_fd5d2c46593ba029 | pdf_get_err | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_fd5d2c46593ba029:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_errval
+    required: context arg_pdf arg_errval
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_errval
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_pdfgen\capi_fd5d2c46593ba029(request := request)
+
+# capi_c6041e80ea268b49 | pdf_get_font_text_width | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c6041e80ea268b49:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_font_name
+    private: @BridgeAbi\Pointer: arg_text
+    private: float: arg_size
+    private: @BridgeAbi\Pointer: arg_text_width
+    required: context arg_pdf arg_font_name arg_text arg_size arg_text_width
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_font_name
+        argumentsVector[2] := arg_text
+        argumentsVector[3] := arg_size
+        argumentsVector[4] := arg_text_width
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_documents_pdfgen\capi_c6041e80ea268b49(request := request)
+
+# capi_0664010e65fe2217 | pdf_height | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0664010e65fe2217:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    required: context arg_pdf
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_pdf
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_pdfgen\capi_0664010e65fe2217(request := request)
+
+# capi_6c560ee1679af1ca | pdf_page_set_size | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_6c560ee1679af1ca:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_page
+    private: float: arg_width
+    private: float: arg_height
+    required: context arg_pdf arg_page arg_width arg_height
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_page
+        argumentsVector[2] := arg_width
+        argumentsVector[3] := arg_height
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_documents_pdfgen\capi_6c560ee1679af1ca(request := request)
+
+# capi_eb75225f4319609c | pdf_save | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eb75225f4319609c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_pdf arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_pdfgen\capi_eb75225f4319609c(request := request)
+
+# capi_0d0fae05dbd2b55f | pdf_save_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0d0fae05dbd2b55f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_fp
+    required: context arg_pdf arg_fp
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_fp
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_pdfgen\capi_0d0fae05dbd2b55f(request := request)
+
+# capi_5281e01e5fb4f699 | pdf_set_font | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5281e01e5fb4f699:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    private: @BridgeAbi\Pointer: arg_font
+    required: context arg_pdf arg_font
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_pdf
+        argumentsVector[1] := arg_font
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_documents_pdfgen\capi_5281e01e5fb4f699(request := request)
+
+# capi_69504dbf1022ce9e | pdf_width | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_69504dbf1022ce9e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_pdf
+    required: context arg_pdf
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_pdf
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_documents_pdfgen\capi_69504dbf1022ce9e(request := request)

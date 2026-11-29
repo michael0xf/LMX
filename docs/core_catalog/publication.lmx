@@ -5,6 +5,8 @@ C99PublicationPlan:
     []char: ordinaryPath "Placements.package + backslash + Entries.symbol"
     []char: directMethod "C99Direct_<entry-id>\\invoke"
     []char: shimMethod "C99Calls_<component-id>\\<entry-id>"
+    []char: typedMethod "C99Typed_<entry-id>\\invoke; direct entries retain directMethod"
+    []char: typedPlans "adapter_plans/*.lmx; c.* body remains in prepared shimMethod"
     []char: status "proposal_only; runtime NOT_RUN"
     @: exceptionColumns ("id"; "publicationPath")
     Exceptions:

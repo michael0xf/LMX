@@ -1,0 +1,17 @@
+# Ordinary LMX CODE shared by every generated typed facade.
+# Native materialisation, pinning and release stay in BridgeLower; no raw pointer
+# is accepted here and no live Resource/Callback graph is deep-copied.
+BridgeDraftRequest:
+    private: @: context
+    private: []@: arguments
+    private: size_t: expectedArity
+    required: context arguments expectedArity
+    return: @BridgeData\CallRequest
+    make:
+        throws: BridgeLowerError
+        if: length(arguments) != expectedArity
+            throw: BridgeLowerError(3; "Adapter argument count differs from its exact declaration")
+        @: result (copy(BridgeData\CallRequest))
+        result\context := context
+        result\arguments := arguments
+        return: result

@@ -266,6 +266,11 @@ Array использует общий дескриптор графа и фак�
 
 Текст, изображение, десятичная запись и машинное слово до распознавания принимающим выражением являются исходным хранилищем данных. После разбора или декодирования они представлены значениями того же графа. Имена форматов и численных библиотек не вводят дополнительные фундаментальные виды значений.
 
+[Аудит C ABI типов и черновики адаптеров](C_ABI_TYPES_2026-11-29.md) сохраняют
+точные native typedef, диапазоны цели, qualifiers и ownership через эти же
+договоры значений и TypeRef. Обычная модель адаптера или предложенное простое
+имя alias сами по себе не регистрируют примитив и не доказывают его поддержку ядром.
+
 [EN]
 A Structure is an ordered collection of direct fields. Fields hold references to values: primitive cells, other Structures (including Arrays) and method records. Lexical nesting forms a forest; additional references connect it into a graph containing shared objects and cycles. A primitive cell does not acquire a Structure wrapper merely because a field references it.
 
@@ -401,6 +406,11 @@ An empty Structure is a present value with zero fields. It differs from an absen
 `None` is contextual: its representation is defined by the type expected by the receiving expression. There is no encoding shared by all types; a type without a corresponding definition of `None` does not accept it. The numeral `0` remains zero and means false in logical operations; it is not a universal absence marker. The earlier `Boolean` profile uses the range −1…1: `None = −1`, false is 0 and true is 1. This is a particular profile definition, not the universal encoding of missing values.
 
 Text, images, decimal notation and machine words are substrate storage before recognition by a receiving expression. After parsing or decoding, they are values of the same graph. Format and numeric-library names do not introduce additional fundamental value kinds.
+
+The [C ABI type audit and adapter drafts](C_ABI_TYPES_2026-11-29.md) retain
+exact native typedefs, target ranges, qualifiers and ownership through these
+same value and TypeRef contracts. Ordinary adapter models and proposed simple
+aliases do not themselves register a new primitive or prove its kernel support.
 
 @@ identity | Идентичность и лексическое дерево | Identity and lexical trees | 2; 9.1.3; 19.29.1-2
 [RU]

@@ -1,5 +1,5 @@
 {
-  "edition": "2026-11-28",
+  "edition": "2026-11-29",
   "metric": "Full nonwhitespace Unicode source; all declarations and Throws included",
   "style_policy": "Для функциональных клиентских сценариев опубликованы оба варианта LMX: процедурный с явным алгоритмом и функциональный с общими операциями и композицией. Они сохраняют один наблюдаемый договор. Выбор единственного варианта по краткости не производится. Общие реализации библиотеки учитываются отдельно и не размножаются по стилям.",
   "winner_policy": "Green underline on every equal minimum among comparable full listings",
@@ -2734,11 +2734,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 344,
-              "characters_with_whitespace": 576,
+              "characters": 342,
+              "characters_with_whitespace": 587,
               "nonblank_lines": 25,
-              "utf8_bytes": 576,
-              "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+              "utf8_bytes": 587,
+              "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
             },
             "Haskell": {
               "characters": 307,
@@ -2764,11 +2764,11 @@
               "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec"
             },
             "functional": {
-              "characters": 344,
-              "characters_with_whitespace": 576,
+              "characters": 342,
+              "characters_with_whitespace": 587,
               "nonblank_lines": 25,
-              "utf8_bytes": 576,
-              "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+              "utf8_bytes": 587,
+              "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
             }
           }
         },
@@ -2804,11 +2804,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 586,
-              "characters_with_whitespace": 1057,
+              "characters": 623,
+              "characters_with_whitespace": 1108,
               "nonblank_lines": 45,
-              "utf8_bytes": 1057,
-              "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+              "utf8_bytes": 1108,
+              "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
             },
             "Haskell": {
               "characters": 642,
@@ -2827,18 +2827,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 709,
-              "characters_with_whitespace": 1253,
+              "characters": 746,
+              "characters_with_whitespace": 1304,
               "nonblank_lines": 55,
-              "utf8_bytes": 1253,
-              "sha256": "0deea91ebcc1a22bd52330325ebf709216d9daf1a0cdde5d6d16daa41336c687"
+              "utf8_bytes": 1304,
+              "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
             },
             "functional": {
-              "characters": 586,
-              "characters_with_whitespace": 1057,
+              "characters": 623,
+              "characters_with_whitespace": 1108,
               "nonblank_lines": 45,
-              "utf8_bytes": 1057,
-              "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+              "utf8_bytes": 1108,
+              "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
             }
           }
         },
@@ -3414,8 +3414,8 @@
       "language": "Perl",
       "cases": 24,
       "paired": 24,
-      "procedural": 10887,
-      "functional": 5944,
+      "procedural": 10932,
+      "functional": 5989,
       "foreign": 3963
     },
     {
@@ -3480,11 +3480,11 @@
           "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec"
         },
         "functional": {
-          "characters": 344,
-          "characters_with_whitespace": 576,
+          "characters": 342,
+          "characters_with_whitespace": 587,
           "nonblank_lines": 25,
-          "utf8_bytes": 576,
-          "sha256": "fc4f47092924cb0e399d27544fc0ce132936207b4d89b51d2b04bbf033a630de"
+          "utf8_bytes": 587,
+          "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
         }
       },
       "foreign": {
@@ -3511,18 +3511,18 @@
       "title": "Execute Around",
       "lmx_variants": {
         "procedural": {
-          "characters": 709,
-          "characters_with_whitespace": 1253,
+          "characters": 746,
+          "characters_with_whitespace": 1304,
           "nonblank_lines": 55,
-          "utf8_bytes": 1253,
-          "sha256": "0deea91ebcc1a22bd52330325ebf709216d9daf1a0cdde5d6d16daa41336c687"
+          "utf8_bytes": 1304,
+          "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
         },
         "functional": {
-          "characters": 586,
-          "characters_with_whitespace": 1057,
+          "characters": 623,
+          "characters_with_whitespace": 1108,
           "nonblank_lines": 45,
-          "utf8_bytes": 1057,
-          "sha256": "436de050ce2c6cafb5bc733357ef6b78f78588c7e153bcaa89bf0ad8f71cf2ab"
+          "utf8_bytes": 1108,
+          "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
         }
       },
       "foreign": {
@@ -6223,18 +6223,18 @@
       "title": "Освобождение ресурса при успехе и исключении",
       "lmx_variants": {
         "procedural": {
-          "characters": 755,
-          "characters_with_whitespace": 1245,
+          "characters": 800,
+          "characters_with_whitespace": 1304,
           "nonblank_lines": 53,
-          "utf8_bytes": 1245,
-          "sha256": "74265372e354d796ff83d0c14498545850626006ca06b2d5795acb9433e7cec0"
+          "utf8_bytes": 1304,
+          "sha256": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e"
         },
         "functional": {
-          "characters": 633,
-          "characters_with_whitespace": 1058,
+          "characters": 678,
+          "characters_with_whitespace": 1117,
           "nonblank_lines": 45,
-          "utf8_bytes": 1058,
-          "sha256": "07518cf02fcd3629bc464ea57282b924cd35b41e8c4f32a16e876eefcc6c07e9"
+          "utf8_bytes": 1117,
+          "sha256": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f"
         }
       },
       "foreign": {
@@ -8236,7 +8236,7 @@
     {
       "stem": "09_functional_computation/LMX_Comparison_09_functional_computation",
       "title": "Функциональные вычисления",
-      "edition": "2026-11-26",
+      "edition": "2026-11-29",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8265,15 +8265,15 @@
                   "083",
                   "Trampoline",
                   82,
-                  344,
+                  342,
                   307,
                   265
                 ],
                 [
                   "084",
                   "Execute Around",
-                  709,
-                  586,
+                  746,
+                  623,
                   642,
                   521
                 ],
@@ -8311,8 +8311,8 @@
                 "values": [
                   "Итого",
                   null,
-                  1475,
-                  1315,
+                  1512,
+                  1350,
                   1205,
                   1090
                 ],
@@ -9191,7 +9191,7 @@
     {
       "stem": "examples/STATISTICS",
       "title": "LMX: все примеры",
-      "edition": "2026-11-27",
+      "edition": "2026-11-29",
       "sheets": [
         {
           "name": "Обзор",
@@ -9228,8 +9228,8 @@
                   "Perl",
                   24,
                   24,
-                  10887,
-                  5944,
+                  10932,
+                  5989,
                   3963
                 ],
                 [
@@ -10082,8 +10082,8 @@
                 [
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
-                  755,
-                  633,
+                  800,
+                  678,
                   365,
                   "Полная пара"
                 ]
@@ -10132,8 +10132,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10887,
-                  5944,
+                  10932,
+                  5989,
                   3963,
                   null
                 ],
@@ -11452,7 +11452,7 @@
     {
       "stem": "examples/perl_comparison/LMX_Comparison_Perl",
       "title": "LMX / Perl",
-      "edition": "2026-11-27",
+      "edition": "2026-11-29",
       "sheets": [
         {
           "name": "Примеры",
@@ -11656,8 +11656,8 @@
                 [
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
-                  755,
-                  633,
+                  800,
+                  678,
                   365,
                   "Полная пара"
                 ]
@@ -11706,8 +11706,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10887,
-                  5944,
+                  10932,
+                  5989,
                   3963,
                   null
                 ],
@@ -12220,7 +12220,7 @@
     {
       "stem": "STATISTICS_2026-11-22",
       "title": "LMX: сводная статистика",
-      "edition": "2026-11-28",
+      "edition": "2026-11-29",
       "sheets": [
         {
           "name": "Группы",
@@ -12545,14 +12545,14 @@
                 [
                   "83",
                   82,
-                  344,
+                  342,
                   307,
                   265
                 ],
                 [
                   "84",
-                  709,
-                  586,
+                  746,
+                  623,
                   642,
                   521
                 ],
@@ -12587,8 +12587,8 @@
               "total": {
                 "values": [
                   "Итого",
-                  1475,
-                  1315,
+                  1512,
+                  1350,
                   1205,
                   1090
                 ],

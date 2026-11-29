@@ -1,10 +1,32 @@
 # Проверки и границы результатов
 
-> **Граница ABI:** native-проверки прототипов ниже относятся к прежнему
-> int-code представлению. Они не подтверждают прямую TypeRef и новый размер
-> префикса. Требования миграции находятся в
+> **Граница исторических прототипов:** прежние frame и числовые прототипы
+> используют int-code представление. Их старые native-проверки не
+> подтверждают прямую TypeRef и новый размер префикса. Требования миграции находятся в
 > [Представление TypeRef](../../spec/TYPE_REFERENCES.md#type-reference) и
 > [README прототипов](../new_primitives/README.ru.md).
+
+## Дополнение 2026-11-29
+
+| Проверка | Что подтверждено | Свидетельство |
+| --- | --- | --- |
+| Текущие исходные поверхности | 180 компонентов, 1 592 объявленные поверхности; текущие файлы и fingerprints совпадают | [source_surfaces_20261129.json](source_surfaces_20261129.json) |
+| Планы и типизированные тела | Все 54 261 записи, 141 047 параметров, 33 048 кандидатов вызова; нет native-ворот у metadata-only entries | [adapter_drafts_20261129.json](adapter_drafts_20261129.json), [adapter_consistency_20261129.json](adapter_consistency_20261129.json) |
+| Scalar typedef | Учитываются только однозначные component-scoped объявления на уровне файла | [adapter_aliases_20261129.json](adapter_aliases_20261129.json) |
+| C ABI | C99 read/write целых, разные signedness plain char, профиль без complex; сложные декларатора не получают угаданный layout | [abi_verification.json](../types/abi_verification.json), [аудит исходников](../types/abi_source_audit.json) |
+| cwalk | 55 native-утверждений, четыре вызова выбранного backend; ASan/UBSan, отдельная граница временного frame | [cwalk_adapter_20261129.json](cwalk_adapter_20261129.json) |
+| SQLite C99 | Конкретные open/begin/fact/commit/rollback/close, точные BLOB, проверки владельца, ссылок и отказов | [native_report.json](../sqlite_catalog/validation/native_report.json) |
+| SQLite host | Транзакции, версии, сохранение байтов, привязка владельца и восстановление планов | [host_store_report.json](../sqlite_catalog/validation/host_store_report.json) |
+| SQLite полный каталог | 180 компонентов, 54 261 план, 616 точных исходных файлов; все поля планов восстановлены, integrity/foreign keys PASS | [full_catalog_report.json](../sqlite_catalog/validation/full_catalog_report.json) |
+| SQLite приёмка импортёра | Настоящий импорт, полные entry/plan поля, история, rollback и обратный экспорт | [host_import_report.json](../sqlite_catalog/validation/host_import_report.json) |
+| LMX-библиотека каталога | Ограниченная проверка текста; это не запуск основного P0 и не исполнение | [lmx_static_report.json](../sqlite_catalog/validation/lmx_static_report.json) |
+
+Новые C ABI-конвертеры работают с настоящими типами C и проверяемыми
+значениями. Они не читают старый int-префикс у произвольного адреса и не
+подменяют системный TypeRef числом SQL. У cwalk reference временной C-frame
+имеет отдельный, явно ограниченный договор. У SQLite свой concrete frame.
+Ни один из этих native-отчётов не подтверждает подключение всех ворот к
+актуальному LMX-ядру. **LMX runtime: NOT_RUN.**
 
 Первичные объекты проверок — [core/inventory.lmx](../core/inventory.lmx),
 [schema.lmx](../catalog/schema.lmx), [package_plan.lmx](../package_plan.lmx),

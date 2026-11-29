@@ -87,3 +87,133 @@ C99Direct_capi_1ff8f679298e1845:
         L2:
             return: c.cute_tiled_unset_flags(tile_data_gid)
 
+
+# capi_e09e1a54bf4a5f1f | cute_tiled_free_external_tileset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e09e1a54bf4a5f1f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_tileset
+    required: context arg_tileset
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_tileset
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_bundles_extra_cute_tiled\capi_e09e1a54bf4a5f1f(request := request)
+
+# capi_b46b2bb3d9a209b6 | cute_tiled_free_map | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b46b2bb3d9a209b6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_map
+    required: context arg_map
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_map
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_bundles_extra_cute_tiled\capi_b46b2bb3d9a209b6(request := request)
+
+# capi_0a9c35c8175b407f | cute_tiled_get_flags | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0a9c35c8175b407f:
+    private: @: context
+    private: int: arg_tile_data_gid
+    private: @BridgeAbi\Pointer: arg_flip_horizontal
+    private: @BridgeAbi\Pointer: arg_flip_vertical
+    private: @BridgeAbi\Pointer: arg_flip_diagonal
+    required: context arg_tile_data_gid arg_flip_horizontal arg_flip_vertical arg_flip_diagonal
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_tile_data_gid
+        argumentsVector[1] := arg_flip_horizontal
+        argumentsVector[2] := arg_flip_vertical
+        argumentsVector[3] := arg_flip_diagonal
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_bundles_extra_cute_tiled\capi_0a9c35c8175b407f(request := request)
+
+# capi_bacd8d415d2c5c6e | cute_tiled_load_external_tileset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bacd8d415d2c5c6e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_path
+    private: @BridgeAbi\Pointer: arg_mem_ctx
+    required: context arg_path arg_mem_ctx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_path
+        argumentsVector[1] := arg_mem_ctx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_bundles_extra_cute_tiled\capi_bacd8d415d2c5c6e(request := request)
+
+# capi_f7d52b32b7b8e664 | cute_tiled_load_external_tileset_from_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f7d52b32b7b8e664:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_memory
+    private: int: arg_size_in_bytes
+    private: @BridgeAbi\Pointer: arg_mem_ctx
+    required: context arg_memory arg_size_in_bytes arg_mem_ctx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_memory
+        argumentsVector[1] := arg_size_in_bytes
+        argumentsVector[2] := arg_mem_ctx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_bundles_extra_cute_tiled\capi_f7d52b32b7b8e664(request := request)
+
+# capi_30a34d217c53af01 | cute_tiled_load_map_from_file | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_30a34d217c53af01:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_path
+    private: @BridgeAbi\Pointer: arg_mem_ctx
+    required: context arg_path arg_mem_ctx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_path
+        argumentsVector[1] := arg_mem_ctx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_bundles_extra_cute_tiled\capi_30a34d217c53af01(request := request)
+
+# capi_597aeaa91faaf2d4 | cute_tiled_load_map_from_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_597aeaa91faaf2d4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_memory
+    private: int: arg_size_in_bytes
+    private: @BridgeAbi\Pointer: arg_mem_ctx
+    required: context arg_memory arg_size_in_bytes arg_mem_ctx
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_memory
+        argumentsVector[1] := arg_size_in_bytes
+        argumentsVector[2] := arg_mem_ctx
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_bundles_extra_cute_tiled\capi_597aeaa91faaf2d4(request := request)
+
+# capi_62d9235ce830da8d | cute_tiled_reverse_layers | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_62d9235ce830da8d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_map
+    required: context arg_map
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_map
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_bundles_extra_cute_tiled\capi_62d9235ce830da8d(request := request)

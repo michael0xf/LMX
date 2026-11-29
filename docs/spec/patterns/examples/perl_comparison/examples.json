@@ -5166,7 +5166,7 @@
           ]
         }
       ],
-      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(Trace\\code\\throws)\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(Trace\\code\\throws)\n            int: x 2\n            code(1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(Trace\\Acquire\\open; Trace\\Release\\close; Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch: FxCallFailure (@: failure)\n            return: (0; Trace\\events)\n",
+      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(Trace\\Acquire\\open; Trace\\Release\\close; Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch: FxCallFailure (@: failure)\n            return: (0; Trace\\events)\n",
       "foreign": "use strict;\nuse warnings;\nuse feature 'defer';\nno warnings 'experimental::defer';\nsub example {\n    my ($mode) = @_;\n    my ($events, $value) = (0, 0);\n    eval {\n        $events = $events * 10 + 1;\n        die \"ResourceFailure\\n\" if $mode == 2;\n        my $resource = {value => 42, width => 8};\n        defer { $events = $events * 10 + 3 }\n        $events = $events * 10 + 2;\n        die \"ResourceFailure\\n\" if $mode == 1;\n        $value = $resource->{value} + $resource->{width};\n    };\n    return [$value, $events];\n}\n",
       "core_functions": [
         "bracket"
@@ -5180,7 +5180,7 @@
         "https://perldoc.perl.org/5.40.1/perlsyn#defer-blocks",
         "https://perldoc.perl.org/5.40.1/functions/eval"
       ],
-      "notes": "Процедурный вариант непосредственно вызывает acquire/action и освобождает ресурс через finally внутри Use, до чтения итогового журнала. Функциональный использует bracket. Оба сохраняют исходные события, однократное освобождение и три исхода режима; копии throws взяты у действительных вызываемых методов.",
+      "notes": "Процедурный вариант непосредственно вызывает acquire/action и освобождает ресурс через finally внутри Use, до чтения итогового журнала. Функциональный использует bracket. Оба сохраняют исходные события, однократное освобождение и три исхода режима; копии throws взяты у действительных вызываемых методов. Общие методы Trace\\lib принимают номер события и режим отказа явными аргументами; журнал читается и меняется через Trace\\events. Внешние одноимённые x/failureMode не определяют номер события или проверяемый режим отказа. [Текущая ограниченная проверка P24](validation/p24_trace_revision_20261129.json) фиксирует fingerprints этой редакции; ранее опубликованные receipts других сценариев не перезапускались.",
       "syntax_dependencies": [],
       "alternatives": [],
       "input_mutation": false,
@@ -5193,8 +5193,8 @@
       },
       "counts": {
         "lmx": {
-          "characters": 1058,
-          "nonwhitespace": 633,
+          "characters": 1117,
+          "nonwhitespace": 678,
           "nonblank_lines": 45
         },
         "foreign": {
@@ -5238,16 +5238,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(Trace\\code\\throws)\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(Trace\\code\\throws)\n            int: x 2\n            code(1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n\n\nUse:\n    return: int\n    run:\n        throws: copy(Trace\\Acquire\\open\\throws) copy(Trace\\Action\\use\\throws)\n        @: resource Trace\\Acquire\\open()\n        finally:\n            Trace\\Release\\close(resource)\n        return: Trace\\Action\\use(resource)\n\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(Use\\run\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value Use\\run()\n        return: (value; Trace\\events)\n        catch: ResourceFailure()\n            return: (0; Trace\\events)\n",
+          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\n\nUse:\n    return: int\n    run:\n        throws: copy(Trace\\Acquire\\open\\throws) copy(Trace\\Action\\use\\throws)\n        @: resource Trace\\Acquire\\open()\n        finally:\n            Trace\\Release\\close(resource)\n        return: Trace\\Action\\use(resource)\n\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(Use\\run\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value Use\\run()\n        return: (value; Trace\\events)\n        catch: ResourceFailure()\n            return: (0; Trace\\events)\n",
           "source_file": "source/lmx/procedural/P24.lm3",
           "contract_id": "P24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 755,
-            "characters_with_whitespace": 1245,
+            "characters": 800,
+            "characters_with_whitespace": 1304,
             "nonblank_lines": 53,
-            "utf8_bytes": 1245,
-            "sha256": "74265372e354d796ff83d0c14498545850626006ca06b2d5795acb9433e7cec0"
+            "utf8_bytes": 1304,
+            "sha256": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e"
           },
           "core_functions": [
             "copy"
@@ -5255,16 +5255,16 @@
           "low_level_operations": []
         },
         "functional": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    eval:\n        Trace\\events := events * 10 + x\n    code:\n        throws: ResourceFailure\n        eval()\n        if: Trace\\mode = mode\n            throw: ResourceFailure()\n    end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(Trace\\code\\throws)\n            int: x 1\n            code(2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(Trace\\code\\throws)\n            int: x 2\n            code(1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            int: x 3\n            eval()\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(Trace\\Acquire\\open; Trace\\Release\\close; Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch: FxCallFailure (@: failure)\n            return: (0; Trace\\events)\n",
+          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(Trace\\Acquire\\open; Trace\\Release\\close; Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch: FxCallFailure (@: failure)\n            return: (0; Trace\\events)\n",
           "source_file": "source/lmx/P24.lm3",
           "contract_id": "P24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 633,
-            "characters_with_whitespace": 1058,
+            "characters": 678,
+            "characters_with_whitespace": 1117,
             "nonblank_lines": 45,
-            "utf8_bytes": 1058,
-            "sha256": "07518cf02fcd3629bc464ea57282b924cd35b41e8c4f32a16e876eefcc6c07e9"
+            "utf8_bytes": 1117,
+            "sha256": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f"
           },
           "core_functions": [
             "bracket"
@@ -5279,7 +5279,13 @@
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
       "style_note": "Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.",
-      "lmx_operation_phase": "after_root_startup"
+      "lmx_operation_phase": "after_root_startup",
+      "helper_revision": {
+        "date": "2026-11-29",
+        "scope": "Explicit stage and failure mode in Trace\\lib; fixed source/JSON procedural mirror",
+        "lmx_runtime": "NOT_RUN",
+        "resource_lifecycle_changed": false
+      }
     }
   ],
   "implementations": [

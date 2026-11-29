@@ -463,3 +463,867 @@ C99Calls_media_TinySoundFont:
             int: s c.lmx_bridge_tsf_set_volume_0427211921e9adb4(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_5afbbd2e0744d75a | tml_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5afbbd2e0744d75a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_5afbbd2e0744d75a(request := request)
+
+# capi_4ad8a8d6d2152512 | tml_get_info | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4ad8a8d6d2152512:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_first_message
+    private: @BridgeAbi\Pointer: arg_used_channels
+    private: @BridgeAbi\Pointer: arg_used_programs
+    private: @BridgeAbi\Pointer: arg_total_notes
+    private: @BridgeAbi\Pointer: arg_time_first_note
+    private: @BridgeAbi\Pointer: arg_time_length
+    required: context arg_first_message arg_used_channels arg_used_programs arg_total_notes arg_time_first_note arg_time_length
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 6)
+        argumentsVector[0] := arg_first_message
+        argumentsVector[1] := arg_used_channels
+        argumentsVector[2] := arg_used_programs
+        argumentsVector[3] := arg_total_notes
+        argumentsVector[4] := arg_time_first_note
+        argumentsVector[5] := arg_time_length
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
+        return: C99Calls_media_TinySoundFont\capi_4ad8a8d6d2152512(request := request)
+
+# capi_7a84557756d9192b | tml_get_tempo_value | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7a84557756d9192b:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_set_tempo_message
+    required: context arg_set_tempo_message
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_set_tempo_message
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_7a84557756d9192b(request := request)
+
+# capi_ddc63b9a40b06947 | tml_load | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ddc63b9a40b06947:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_stream
+    required: context arg_stream
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_stream
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_ddc63b9a40b06947(request := request)
+
+# capi_c493c7a42dd2b68f | tml_load_filename | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c493c7a42dd2b68f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_c493c7a42dd2b68f(request := request)
+
+# capi_8f224458342e90f4 | tml_load_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8f224458342e90f4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_size
+    required: context arg_buffer arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_buffer
+        argumentsVector[1] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_8f224458342e90f4(request := request)
+
+# capi_89daeabab65789da | tml_load_tsf_stream | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_89daeabab65789da:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_stream
+    required: context arg_stream
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_stream
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_89daeabab65789da(request := request)
+
+# capi_f2e9ece13cafbdf3 | tsf_active_voice_count | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_f2e9ece13cafbdf3:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_f2e9ece13cafbdf3(request := request)
+
+# capi_85175a4c92ab2315 | tsf_bank_get_presetname | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_85175a4c92ab2315:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_bank
+    private: int: arg_preset_number
+    required: context arg_f arg_bank arg_preset_number
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_bank
+        argumentsVector[2] := arg_preset_number
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_85175a4c92ab2315(request := request)
+
+# capi_ffac70403c7a305e | tsf_bank_note_off | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ffac70403c7a305e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_bank
+    private: int: arg_preset_number
+    private: int: arg_key
+    required: context arg_f arg_bank arg_preset_number arg_key
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_bank
+        argumentsVector[2] := arg_preset_number
+        argumentsVector[3] := arg_key
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_ffac70403c7a305e(request := request)
+
+# capi_ca5d802ff3da1cf9 | tsf_bank_note_on | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ca5d802ff3da1cf9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_bank
+    private: int: arg_preset_number
+    private: int: arg_key
+    private: float: arg_vel
+    required: context arg_f arg_bank arg_preset_number arg_key arg_vel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 5)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_bank
+        argumentsVector[2] := arg_preset_number
+        argumentsVector[3] := arg_key
+        argumentsVector[4] := arg_vel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
+        return: C99Calls_media_TinySoundFont\capi_ca5d802ff3da1cf9(request := request)
+
+# capi_b8797dd94873af92 | tsf_channel_get_pan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b8797dd94873af92:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_b8797dd94873af92(request := request)
+
+# capi_0b936e162d73bae2 | tsf_channel_get_pitchrange | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0b936e162d73bae2:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_0b936e162d73bae2(request := request)
+
+# capi_7177723fd49006ad | tsf_channel_get_pitchwheel | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7177723fd49006ad:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_7177723fd49006ad(request := request)
+
+# capi_c05fcbbcaabccced | tsf_channel_get_preset_bank | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c05fcbbcaabccced:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_c05fcbbcaabccced(request := request)
+
+# capi_e497da609bd35e47 | tsf_channel_get_preset_index | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e497da609bd35e47:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_e497da609bd35e47(request := request)
+
+# capi_054e2cf4591ee664 | tsf_channel_get_preset_number | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_054e2cf4591ee664:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_054e2cf4591ee664(request := request)
+
+# capi_a22cdae3eeaf4418 | tsf_channel_get_tuning | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a22cdae3eeaf4418:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_a22cdae3eeaf4418(request := request)
+
+# capi_4be8b14810c9ad54 | tsf_channel_get_volume | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4be8b14810c9ad54:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_4be8b14810c9ad54(request := request)
+
+# capi_c6546233be2c9254 | tsf_channel_midi_control | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_c6546233be2c9254:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_controller
+    private: int: arg_control_value
+    required: context arg_f arg_channel arg_controller arg_control_value
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_controller
+        argumentsVector[3] := arg_control_value
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_c6546233be2c9254(request := request)
+
+# capi_194ec59560ebb39f | tsf_channel_note_off | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_194ec59560ebb39f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_key
+    required: context arg_f arg_channel arg_key
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_key
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_194ec59560ebb39f(request := request)
+
+# capi_3c0f79d2ff75cf11 | tsf_channel_note_off_all | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3c0f79d2ff75cf11:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_3c0f79d2ff75cf11(request := request)
+
+# capi_b32accd926dcfba4 | tsf_channel_note_on | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_b32accd926dcfba4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_key
+    private: float: arg_vel
+    required: context arg_f arg_channel arg_key arg_vel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_key
+        argumentsVector[3] := arg_vel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_b32accd926dcfba4(request := request)
+
+# capi_4e5ebb1de501f411 | tsf_channel_set_bank | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_4e5ebb1de501f411:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_bank
+    required: context arg_f arg_channel arg_bank
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_bank
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_4e5ebb1de501f411(request := request)
+
+# capi_a524fcfe5fcab86e | tsf_channel_set_bank_preset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_a524fcfe5fcab86e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_bank
+    private: int: arg_preset_number
+    required: context arg_f arg_channel arg_bank arg_preset_number
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_bank
+        argumentsVector[3] := arg_preset_number
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_a524fcfe5fcab86e(request := request)
+
+# capi_04728fc46dade23e | tsf_channel_set_pan | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_04728fc46dade23e:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: float: arg_pan
+    required: context arg_f arg_channel arg_pan
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_pan
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_04728fc46dade23e(request := request)
+
+# capi_85d6991570e2b95d | tsf_channel_set_pitchrange | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_85d6991570e2b95d:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: float: arg_pitch_range
+    required: context arg_f arg_channel arg_pitch_range
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_pitch_range
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_85d6991570e2b95d(request := request)
+
+# capi_146b47c5e1f98ed6 | tsf_channel_set_pitchwheel | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_146b47c5e1f98ed6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_pitch_wheel
+    required: context arg_f arg_channel arg_pitch_wheel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_pitch_wheel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_146b47c5e1f98ed6(request := request)
+
+# capi_3516db733864dbaa | tsf_channel_set_presetindex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_3516db733864dbaa:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_preset_index
+    required: context arg_f arg_channel arg_preset_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_preset_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_3516db733864dbaa(request := request)
+
+# capi_d6e4eae2c1006f2f | tsf_channel_set_presetnumber | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d6e4eae2c1006f2f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_preset_number
+    private: @BridgeAbi\NativeValue: arg_CPP_DEFAULT0
+    required: context arg_f arg_channel arg_preset_number arg_CPP_DEFAULT0
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_preset_number
+        argumentsVector[3] := arg_CPP_DEFAULT0
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_d6e4eae2c1006f2f(request := request)
+
+# capi_1bde72d49baceb0f | tsf_channel_set_sustain | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1bde72d49baceb0f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: int: arg_flag_sustain
+    required: context arg_f arg_channel arg_flag_sustain
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_flag_sustain
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_1bde72d49baceb0f(request := request)
+
+# capi_881b6b9fbdd9bf25 | tsf_channel_set_tuning | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_881b6b9fbdd9bf25:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: float: arg_tuning
+    required: context arg_f arg_channel arg_tuning
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_tuning
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_881b6b9fbdd9bf25(request := request)
+
+# capi_e0247e4e8de2c29a | tsf_channel_set_volume | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e0247e4e8de2c29a:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    private: float: arg_volume
+    required: context arg_f arg_channel arg_volume
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        argumentsVector[2] := arg_volume
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_e0247e4e8de2c29a(request := request)
+
+# capi_de912829bc4d2845 | tsf_channel_sounds_off_all | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_de912829bc4d2845:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_channel
+    required: context arg_f arg_channel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_channel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_de912829bc4d2845(request := request)
+
+# capi_25392c31f14654c5 | tsf_close | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_25392c31f14654c5:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_25392c31f14654c5(request := request)
+
+# capi_df9a966c4510b295 | tsf_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_df9a966c4510b295:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_df9a966c4510b295(request := request)
+
+# capi_1c8aa7870cef8a56 | tsf_get_presetcount | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_1c8aa7870cef8a56:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_1c8aa7870cef8a56(request := request)
+
+# capi_486b056f147d2cf9 | tsf_get_presetindex | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_486b056f147d2cf9:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_bank
+    private: int: arg_preset_number
+    required: context arg_f arg_bank arg_preset_number
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_bank
+        argumentsVector[2] := arg_preset_number
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_486b056f147d2cf9(request := request)
+
+# capi_8a4eb5f102dd917f | tsf_get_presetname | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_8a4eb5f102dd917f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_preset_index
+    required: context arg_f arg_preset_index
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_preset_index
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_8a4eb5f102dd917f(request := request)
+
+# capi_2d1cec361388f64c | tsf_load | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_2d1cec361388f64c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_stream
+    required: context arg_stream
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_stream
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_2d1cec361388f64c(request := request)
+
+# capi_eff01f1da4cf7ae6 | tsf_load_filename | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eff01f1da4cf7ae6:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_filename
+    required: context arg_filename
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_filename
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_eff01f1da4cf7ae6(request := request)
+
+# capi_bc1551804c844b00 | tsf_load_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bc1551804c844b00:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_size
+    required: context arg_buffer arg_size
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_buffer
+        argumentsVector[1] := arg_size
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_bc1551804c844b00(request := request)
+
+# capi_e7488aa46dd5910f | tsf_note_off | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_e7488aa46dd5910f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_preset_index
+    private: int: arg_key
+    required: context arg_f arg_preset_index arg_key
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_preset_index
+        argumentsVector[2] := arg_key
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_media_TinySoundFont\capi_e7488aa46dd5910f(request := request)
+
+# capi_7b29f6374cd9f265 | tsf_note_off_all | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7b29f6374cd9f265:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_7b29f6374cd9f265(request := request)
+
+# capi_ed4d04c2447d0540 | tsf_note_on | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ed4d04c2447d0540:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_preset_index
+    private: int: arg_key
+    private: float: arg_vel
+    required: context arg_f arg_preset_index arg_key arg_vel
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_preset_index
+        argumentsVector[2] := arg_key
+        argumentsVector[3] := arg_vel
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_ed4d04c2447d0540(request := request)
+
+# capi_eb73428d6a125c45 | tsf_render_float | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_eb73428d6a125c45:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_samples
+    private: @BridgeAbi\NativeValue: arg_CPP_DEFAULT0
+    required: context arg_f arg_buffer arg_samples arg_CPP_DEFAULT0
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_samples
+        argumentsVector[3] := arg_CPP_DEFAULT0
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_eb73428d6a125c45(request := request)
+
+# capi_35a64b7fc0b0dff8 | tsf_render_short | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_35a64b7fc0b0dff8:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: @BridgeAbi\Pointer: arg_buffer
+    private: int: arg_samples
+    private: @BridgeAbi\NativeValue: arg_CPP_DEFAULT0
+    required: context arg_f arg_buffer arg_samples arg_CPP_DEFAULT0
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_buffer
+        argumentsVector[2] := arg_samples
+        argumentsVector[3] := arg_CPP_DEFAULT0
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_35a64b7fc0b0dff8(request := request)
+
+# capi_67ce18d22980401c | tsf_reset | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_67ce18d22980401c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    required: context arg_f
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 1)
+        argumentsVector[0] := arg_f
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+        return: C99Calls_media_TinySoundFont\capi_67ce18d22980401c(request := request)
+
+# capi_bcd2e06d1ba68838 | tsf_set_max_voices | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_bcd2e06d1ba68838:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: int: arg_max_voices
+    required: context arg_f arg_max_voices
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_max_voices
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_bcd2e06d1ba68838(request := request)
+
+# capi_7119b990a0e5d12c | tsf_set_output | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_7119b990a0e5d12c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: @BridgeAbi\Enum: arg_outputmode
+    private: int: arg_samplerate
+    private: @BridgeAbi\NativeValue: arg_CPP_DEFAULT0
+    required: context arg_f arg_outputmode arg_samplerate arg_CPP_DEFAULT0
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 4)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_outputmode
+        argumentsVector[2] := arg_samplerate
+        argumentsVector[3] := arg_CPP_DEFAULT0
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
+        return: C99Calls_media_TinySoundFont\capi_7119b990a0e5d12c(request := request)
+
+# capi_0427211921e9adb4 | tsf_set_volume | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_0427211921e9adb4:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_f
+    private: float: arg_global_gain
+    required: context arg_f arg_global_gain
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 2)
+        argumentsVector[0] := arg_f
+        argumentsVector[1] := arg_global_gain
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
+        return: C99Calls_media_TinySoundFont\capi_0427211921e9adb4(request := request)

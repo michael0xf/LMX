@@ -31,3 +31,57 @@ C99Calls_sqlite_vec_sqlite_vec:
             int: s c.lmx_bridge_sqlite3_vec_static_blobs_init_76a7ef813c7b5a8c(f)
             return: BridgeLower\finish(f, s)
 
+
+# capi_ed587c8c4b279f1f | sqlite3_vec_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_ed587c8c4b279f1f:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_db
+    private: @BridgeAbi\Pointer: arg_pzErrMsg
+    private: @BridgeAbi\Pointer: arg_pApi
+    required: context arg_db arg_pzErrMsg arg_pApi
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_db
+        argumentsVector[1] := arg_pzErrMsg
+        argumentsVector[2] := arg_pApi
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_sqlite_vec_sqlite_vec\capi_ed587c8c4b279f1f(request := request)
+
+# capi_5cbd69000ecd14bb | sqlite3_vec_numpy_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_5cbd69000ecd14bb:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_db
+    private: @BridgeAbi\Pointer: arg_pzErrMsg
+    private: @BridgeAbi\Pointer: arg_pApi
+    required: context arg_db arg_pzErrMsg arg_pApi
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_db
+        argumentsVector[1] := arg_pzErrMsg
+        argumentsVector[2] := arg_pApi
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_sqlite_vec_sqlite_vec\capi_5cbd69000ecd14bb(request := request)
+
+# capi_76a7ef813c7b5a8c | sqlite3_vec_static_blobs_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_76a7ef813c7b5a8c:
+    private: @: context
+    private: @BridgeAbi\Pointer: arg_db
+    private: @BridgeAbi\Pointer: arg_pzErrMsg
+    private: @BridgeAbi\Pointer: arg_pApi
+    required: context arg_db arg_pzErrMsg arg_pApi
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        private: @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 3)
+        argumentsVector[0] := arg_db
+        argumentsVector[1] := arg_pzErrMsg
+        argumentsVector[2] := arg_pApi
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+        return: C99Calls_sqlite_vec_sqlite_vec\capi_76a7ef813c7b5a8c(request := request)

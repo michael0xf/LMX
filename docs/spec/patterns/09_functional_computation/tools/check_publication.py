@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check both full styles and canonical shared bodies; no language execution."""
 from pathlib import Path
-import json,re,sys
+import argparse,json,re,sys
+from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT.parent/'tools'))
 from lmx_style_variants import normalize,measure,validate_variants
@@ -9,6 +10,10 @@ from canonical_operations import definitions
 LANG={'LMX':('lmx','lm3','lmx'),'Haskell':('haskell','hs','haskell'),'Scala':('scala','scala','scala')}
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report-date',default='2026-11-26',type=date.fromisoformat,
+                        help='ISO date of this publication check; earlier receipts remain unchanged')
+    report_date=parser.parse_args().report_date.isoformat()
     data=json.loads((ROOT/'patterns.json').read_text());by={r['id']:r for r in data['patterns']};checks=[];errors=[]
     def check(condition,label):
         checks.append(label)
@@ -51,9 +56,27 @@ def main():
     check('catch: FxCallFailure (@: error)' in functional and 'sys\\assert' not in functional,'084 functional: closed callback-failure set without handwritten text comparison')
     for style in ['procedural','functional']:
         code=by[84]['lmx_variants'][style]['code']
-        check(code.count('Trace\\events := events * 10 + x')==1,'084/'+style+': one shared trace update')
+        check(code.count('Trace\\events := Trace\\events * 10 + x')==1,'084/'+style+': one shared trace update')
+        check('    lib:\n        int: x\n        int: failureMode\n' in code
+              and '            eval(x)\n' in code and 'if: Trace\\mode = failureMode' in code
+              and 'lib\\code(1; 2)' in code and 'lib\\code(2; 1)' in code and 'lib\\eval(3)' in code
+              and not re.search(r'\bint: x [123]\b',code),
+              '084/'+style+': explicit shared trace inputs and failure mode')
     check('while: n > 0' in by[83]['lmx_variants']['procedural']['code'],'083 procedural: actual iterative parity state')
     check(by[83]['lmx_variants']['functional']['code'].count('return: more(')==1,'083 functional: one shared step body')
+    trampoline=by[83]['lmx_variants']['functional']['code']
+    check('    lib:\n        int: x\n        f:\n' in trampoline
+          and 'return: lib\\f(1)' in trampoline and 'return: lib\\f(0)' in trampoline
+          and 'int: x 1' not in trampoline and 'int: x 0' not in trampoline,
+          '083 functional: declared x receives explicit arguments through lib/f')
+    check(trampoline.startswith('Trampoline:\n') and '    evenStep:\n' in trampoline
+          and '    oddStep:\n' in trampoline and '@: next oddStep' in trampoline
+          and '@: next evenStep' in trampoline and '\\trampoline(evenStep(n))' in trampoline
+          and not re.search(r'\b(?:even_step|odd_step|oddtep)\b',trampoline),
+          '083 functional: consistent declared step names and invocation')
+    check('Trampoline\\Throws' in (ROOT/'FAILURE_BOUNDARIES.md').read_text()
+          and 'Steps\\Throws' not in (ROOT/'FAILURE_BOUNDARIES.md').read_text(),
+          '083 failure boundary: current Trampoline namespace')
     check(' bind half bind half' in by[82]['lmx_variants']['functional']['code'],'082 functional: compact bind chain')
     check('if: result\\present = 0' in by[82]['lmx_variants']['procedural']['code'],'082 procedural: explicit absence branch')
     check('curry(Addition\\apply)' in by[85]['lmx_variants']['functional']['code'],'085 functional: common curry')
@@ -61,14 +84,15 @@ def main():
     cases=json.loads((ROOT/'acceptance_cases.json').read_text())['cases']
     check(all(c['status']=='NOT_RUN' for c in cases),'acceptance specifications do not claim LMX execution')
     report={'ok':not errors,'checks':len(checks),'errors':errors,'scope':'Dual-style source/JSON/MD integrity and exact common body checks, not parsing or execution.','client_style_pairs':4,'common_implementations':4,'compared_listings':28,'acceptance_cases_prepared':len(cases),'runtime_execution':'NOT_RUN'}
-    (ROOT/'validation_2026-11-26.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    (ROOT/'VALIDATION_2026-11-26.md').write_text(
-        '# Проверка функциональных сравнений — 26 ноября 2026\n\n'
+    (ROOT/f'validation_{report_date}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/f'VALIDATION_{report_date}.md').write_text(
+        '# Проверка функциональных сравнений — '+report_date+'\n\n'
         +f"Статус: **{'PASS' if not errors else 'FAIL'}**, {len(checks)} проверок. "
         +'Проверены четыре пары полных LMX-стилей, четыре общие реализации, '
         +'равенство исходников/JSON/Markdown и полные метрики. Контрольные Haskell/Scala-листинги сохранены.\n\n'
-        +'[Машинный отчёт](validation_2026-11-26.json). Это проверка публикации: '
+        +f'[Машинный отчёт](validation_{report_date}.json). Это проверка публикации: '
         +'production P0, транслятор и runtime LMX не запускались. Acceptance cases остаются NOT_RUN.\n'
+        +f'\nИз корня проекта: `python docs/spec/patterns/09_functional_computation/tools/check_publication.py --report-date {report_date}`.\n'
         + ('\nОшибки:\n\n'+'\n'.join('- '+x for x in errors)+'\n' if errors else ''))
     print(json.dumps(report,ensure_ascii=False));return bool(errors)
 if __name__=='__main__':raise SystemExit(main())

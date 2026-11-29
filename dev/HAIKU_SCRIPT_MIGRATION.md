@@ -57,6 +57,7 @@ Sonnet добавит их в эту таблицу, продолжит нуме
 | 2 | L2 | `690d4f8fd` | То же. [Расписка](application_sandboxes/static_check/README.md) |
 | 3 | L2 | `3c154a5f0` | То же. [Расписка](application_sandboxes/p0_host_oracle/README.md) |
 | 4 | L2 | `72d9a45dd` | То же. [Расписка](application_sandboxes/check_lmx_sources/README.md) |
+| 9 | L2 | `3b24a802b` | То же. [Расписка](application_sandboxes/register_expression_slices_examples/README.md) |
 
 | № | Команда эталона | Точки подмены | Что сравнить |
 | --- | --- | --- | --- |
@@ -108,7 +109,9 @@ Sonnet добавит их в эту таблицу, продолжит нуме
 Затем испорти `doc_examples/index.tsv` в указанных папках и сравни отказ
 `--check`. Сними `--check`, сравни восстановленный `index.tsv`, весь набор
 перегенерированных файлов и итог повторного `--check`. После подмены
-перегенерированный `doc_examples/README.md` должен вызывать LMX.
+перегенерированный `doc_examples/README.md` должен вызывать LMX. Подмена в
+`docs/spec` обновляет `docs/spec/ARCHIVE_MANIFEST.json`, получает запись в
+`steps/docs-edits-log.md` и проходит `docs/spec/tools/verify_documentation.py`.
 
 ## Шаблон одного переноса
 

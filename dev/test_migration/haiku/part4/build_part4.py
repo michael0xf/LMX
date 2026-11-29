@@ -13,6 +13,9 @@ import re
 import subprocess
 from collections import Counter
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rule43 import rule43_lines, rule43_note, write_tsv
 
 REPO = Path("C:/Nyasha_Planet/LMX")
 BASE = "2b3f59f0a"
@@ -56,6 +59,7 @@ def main():
     cards = []
     totals = Counter()
     file_rows = []
+    rule43_rows = []
     for path in files():
         data = gbytes(path)
         text = data.decode("utf-8", errors="replace")
@@ -64,6 +68,9 @@ def main():
             n = len(re.findall(pat, text, re.M))
             counts[name] = n
             totals[name] += n
+        r43 = rule43_lines(text.split(chr(10)))
+        for ln, name, typ, used in r43:
+            rule43_rows.append((path, ln, name, typ, used))
         present = [name for name, _p, _q in FORMS if counts[name]]
         qs = sorted({q for name, _p, q in FORMS if counts[name]})
         forms = "; ".join(f"{name} {counts[name]}" for name in present) or "—"
@@ -75,7 +82,7 @@ def main():
             "forms": forms,
             "class": "B",
             "area_names": "—",
-            "question": ", ".join(qs) if qs else "нет форм из списка",
+            "question": (", ".join(qs) if qs else "нет форм из списка") + rule43_note(r43),
             "batch": "p4",
         })
         file_rows.append((path, counts))
@@ -89,7 +96,8 @@ def main():
         fh.write("file\t" + "\t".join(names) + "\n")
         for path, counts in file_rows:
             fh.write(path + "\t" + "\t".join(str(counts[n]) for n in names) + "\n")
-    print("cards", len(cards))
+    write_tsv(rule43_rows, HERE / "rule43-typed-heads.tsv")
+    print("cards", len(cards), "rule43 lines", len(rule43_rows))
     for name, _p, q in FORMS:
         nfiles = sum(1 for _path, c in file_rows if c[name])
         print(f"{name}: lines {totals[name]} files {nfiles} ({q})")

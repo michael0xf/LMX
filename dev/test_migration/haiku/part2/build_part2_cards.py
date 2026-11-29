@@ -50,6 +50,16 @@ def main():
     rows = list(csv.DictReader((HERE / "evidence-parser.tsv").open(encoding="utf-8"), delimiter="\t"))
     exp = json.loads(gbytes("tests/parser/current/expectations.json").decode("utf-8"))
     exp_map = {e["path"]: e for e in exp}
+    # -26: rule 40 (current expectations still reference some previous-l1 goldens) and rule 41 (table for the 20 lowering controls)
+    referenced = {e["path"] for e in exp} | {str(e.get("stdout_file", "")).replace("\\", "/") for e in exp if e.get("stdout_file")}
+
+    def referenced_by_current(p):
+        rel = p.split("/", 3)[-1]
+        return p in referenced or any(s.endswith(rel) for s in referenced if s)
+
+    r41 = {row["path"]: row for row in csv.DictReader((HERE / "rule41-lowering.tsv").open(encoding="utf-8"), delimiter="	")}
+    VERDICT = {"R": "контракт в docs/spec есть, замена в DATA", "L": "контракт в docs/spec не найден после поиска",
+               "R+L": "часть с контрактом — замена в DATA, часть без контракта — места поиска"}
     manifest_names = {}
     prov = json.loads(gbytes("provenance/parser-tests.json").decode("utf-8"))
     man = [r for r in prov["files"] if any(o["stage"] == "03-l1" and o["path"] == "tests/l1/legacy_p0_manifest.txt" for o in r["origins"])]
@@ -103,6 +113,16 @@ def main():
                 question = "Q-P2-2: кандидат в историю; свидетельств чтения нет"
             expected = "—"
             area = "—"
+        if cls == "E":
+            question = ("правило 40: активная ссылка current — сохранить" if referenced_by_current(p) else
+                        "правило 40: история; профиль historical и previous-l1 не gate (gate — parser-suite и parser-bounds на current/expectations.json)")
+        elif cls == "D" and p in r41:
+            row41 = r41[p]
+            label = "замена в DATA" if row41["verdict"] in ("R", "R+L") else "места поиска"
+            question = ("правило 41: " + VERDICT[row41["verdict"]] + "; контракт: " + row41["contract"]
+                        + "; " + label + ": " + row41["record"])
+        elif cls == "D" and r["audit_category"] == "legacy_wrapper_parse_tree_positive":
+            question = "правило 41: историческое свидетельство (дерево снятой обёртки fn:); замена не нужна"
         forms = header_forms(text) if p.endswith((".lmx", ".lm2", ".lm1")) else "—"
         cards.append({
             "path": p,

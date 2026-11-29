@@ -65,7 +65,7 @@ python3 tools/build_c_catalog.py --catalog-root . --export-json /tmp/lmx-c-api.j
 python3 tools/build_c_catalog.py --catalog-root . --regenerate-projections
 ```
 
-Импортёр после записи заново читает LMX и сравнивает **каждый исходный JSON entry целиком**, включая signatures, параметры, все source positions, variants, notes, ABI rename и неизвестные дополнительные поля. Ошибка прекращает импорт. Это проверка сохранности данных. Отдельный `check_lmx_sources.py` проверяет лишь ограниченный синтаксический набор; C/LMX runtime acceptance в результате не повышается.
+Импортёр после записи заново читает LMX и сравнивает **каждый исходный JSON entry целиком**, включая signatures, параметры, все source positions, variants, notes, ABI rename и неизвестные дополнительные поля. Ошибка прекращает импорт. Это проверка сохранности данных. Отдельный `check_lmx_sources.lm2` проверяет лишь ограниченный синтаксический набор; C/LMX runtime acceptance в результате не повышается.
 
 Если native composition уже проверена, импорт или регенерация проекций принимает явный `--native-verification ../c99_archive/VERIFICATION_2026-11-26.json` из этой директории. Число компонентов должно совпасть; проверенные `catalog.combined_*` consumers, статус CTest, ссылка и SHA-256 отчёта записываются в `whole_collection_link`. Без такого входа поле остаётся `NOT_RUN`. Даже с этим свидетельством `lmx_runtime` и отдельный `native_whole_archive_link` остаются `NOT_RUN`: проверка выбранных consumers не запускает язык и не включает принудительно каждый объект каждого архива.
 

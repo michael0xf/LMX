@@ -54,14 +54,6 @@ EDITS = {
         (26, 'sendMessage: exit(exit_code: code; stdout: ""; stderr: "")',
          'send: exit(exit_code: code; stdout: ""; stderr: "")'),
     ],
-    "rr2/unit_rr2_qualified_merge_root.lm2": [
-        (21, "    code: 81", "    code := 81"),
-        (23, "    code: 82", "    code := 82"),
-        (25, "    code: 83", "    code := 83"),
-        (27, "    code: 84", "    code := 84"),
-        (28, 'sendMessage: exit(exit_code: code; stdout: ""; stderr: "")',
-         'send: exit(exit_code: code; stdout: ""; stderr: "")'),
-    ],
 }
 
 # Classes (RULES): A — text prepared; B0 — the area at the root of a file run as R0 code (rule 9, group B0);
@@ -72,7 +64,7 @@ BATCH = [
      "текст готов: sendMessage (26) → send; записи в объявленные места (10, 12, 14, 15, 17, 19, 20, 22) → :=; fn нет, структур нет",
      "Q2, Q3", "области нет"),
     ("rr2/unit_rr2_qualified_merge_root.lm2", "A",
-     "текст готов: sendMessage (28) → send; записи (21, 23, 25, 27) → :=; объявления структур в корне (8–18) — текущий синтаксис, не старая форма",
+     "Integer и Extra под const: (правило 22); результаты merge — явные ссылки @: a … @: e (правило 27), квалификаторы на тех же операндах; записи code → := (правило 11); sendMessage → send (правило 10); ожидание до прогона",
      "Q2, Q3", "области нет"),
     ("cdoor/c_call_one_actual.lm2", "A",
      "текст готов по правилу 9: область под const:, вход и колонка входа не меняются; записи (10–22) → := (правило 11); end: снят (правило 14); вызов области\\имя (правило 6)",
@@ -136,9 +128,19 @@ TYPE_RU = {"runs": "запуск", "refuses": "отказ", "links": "владе
 COMMENT_NOTES = {
     "cdoor/c_call_one_actual.lm2": "комментарии: цитаты снятой формы заменены (`p := c.strdup(s)`, `s := c.malloc(4U)`, `e := c.readdir(d)`), правило 15",
     "cdoor/c_call_one_actual_root.lm2": "комментарии: цитаты снятой формы заменены (`p := c.strdup(s)`, `q := c.malloc(4U)`, `s := c.malloc(4U)`), правило 15",
-    "os_twins/sub_call_unit.lm2": "node\\hits заменён на sub_call_state\\hits (правило 21): накопление состояния — явный путь (правило 16); send, := (правила 10, 11)",
-    "os/os_walk_values.lm2": "State: объявлен под const: (правило 22); node не используется; ветви twice_case объявлены перед mix_case (порядок изменён, иначе ссылка вперёд)",
+    "os_twins/sub_call_unit.lm2": "node\\hits заменён на sub_call_state\\hits (правило 21); смена места: корневое поле hits → sub_call_state (правило 25), наблюдение через count(); накопление — явный путь (правило 16); send, := (правила 10, 11)",
+    "os/os_walk_values.lm2": "State: объявлен под const: (правило 22); ветви twice_case объявлены перед mix_case (порядок изменён, иначе ссылка вперёд); const: внутри ветви os: — ожидание до прогона (Q10)",
+    "os/os_select_only.lm2": "const: внутри ветвей os: — ожидание до прогона (Q10)",
+    "rr2/unit_rr2_qualified_merge_root.lm2": "Integer и Extra под const: (правило 22), end: снят (правило 14); a–e — явные ссылки @: на merge с квалификаторами на тех же операндах (правило 27); ожидание до прогона",
 }
+
+
+COMMENT_NOTES.update({
+    "bits/bit_mixed_refused.lm2": "класс C, текст готов (make_c_texts.py); ожидание до прогона: подстрока «bit_mixed_refused.lm2:8:17: mixed numeric types (a conversion)» (было 5:9); вход в const:, правило 9",
+    "bits/bit_reference_refused.lm2": "класс C, текст готов (make_c_texts.py); ожидание до прогона: подстрока «bit_reference_refused.lm2:7:13: a reference where a number is asked» (было 3:5); вход в const:, правило 9",
+    "os/os_unknown_name_refused.lm2": "класс C, текст готов (make_c_texts.py); ожидание до прогона: подстрока «os_unknown_name_refused.lm2:9:29: unknown method» (было 6:21); const: в ветвях os: — Q10",
+    "os/os_branch_head_refused.lm2": "класс C, текст готов (make_c_texts.py); ожидание до прогона: подстрока «os_branch_head_refused.lm2:9:5: an os branch is win or default» (было 7:5); const: в ветвях os: — Q10",
+})
 
 
 def registry():
@@ -253,7 +255,7 @@ def main():
         })
     with (OUT / "cards.tsv").open("w", encoding="utf-8", newline="\n") as handle:
         writer = csv.DictWriter(handle, fieldnames=["path", "base_sha256", "registration", "expected", "forms", "class",
-                                                    "area_names", "question", "batch"], delimiter="\t")
+                                                    "area_names", "question", "batch"], delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(cards)
 
@@ -268,7 +270,9 @@ def main():
 
     # texts written by make_b0_texts.py (rule 9: area under const:), read back from the batch folder
     for path in ("cdoor/c_call_one_actual.lm2", "bits/bit_values.lm2", "os_twins/sub_call_unit.lm2",
-                 "os/os_select_only.lm2", "os/os_walk_values.lm2"):
+                 "os/os_select_only.lm2", "os/os_walk_values.lm2", "rr2/unit_rr2_qualified_merge_root.lm2",
+                 "bits/bit_mixed_refused.lm2", "bits/bit_reference_refused.lm2", "os/os_unknown_name_refused.lm2",
+                 "os/os_branch_head_refused.lm2"):
         data = show(f"{LIST_ROOT}/{path}")
         written = (OUT / "batches/01" / LIST_ROOT / path).read_bytes()
         batch_lines.append((f"{LIST_ROOT}/{path}", sha(data), sha(written), "правка по правилу 9 (make_b0_texts.py)"))
@@ -298,7 +302,8 @@ def main():
         receipt.append(f"| {path} | {base_hash} | {out_hash} | {n} |")
     receipt += ["", "## Пары части 6 (batches/06/selfbuild/tests/, сведённые пары)", "",
                 "| путь | SHA-256 текста |", "| --- | --- |"]
-    for sb in ("bits/bit_values.lm2", "cdoor/c_call_one_actual.lm2", "os/os_select_only.lm2", "os_twins/sub_call_unit.lm2"):
+    for sb in ("bits/bit_values.lm2", "cdoor/c_call_one_actual.lm2", "os/os_select_only.lm2", "os_twins/sub_call_unit.lm2",
+               "os/os_walk_values.lm2"):
         target = OUT / "batches/06/selfbuild/tests" / sb
         receipt.append(f"| selfbuild/tests/{sb} | {sha(target.read_bytes())} |")
     receipt += ["", "## Файлы расписки", ""]

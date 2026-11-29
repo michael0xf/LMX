@@ -5,17 +5,17 @@
 # `const` alone, each read; a later merge over the independent branch retains it, over the parented one copies it.
 # (A typed operand at the root is still a located limit, unit_rr2_merge_op_typed_root_limit.)  Exit 7; 81..84 name
 # the failing read.
-Integer:
-    int: value 7
-end: Integer
-Extra:
-    int: more 2
-end: Extra
-a: independent: const: immutable: merge(Integer)
-b: immutable: merge(Integer; Extra)
-c: const: merge(Extra)
-d: merge(a; Extra)
-e: merge(b; Extra)
+const:
+    Integer:
+        int: value 7
+const:
+    Extra:
+        int: more 2
+@: a (independent: const: immutable: merge(Integer))
+@: b (immutable: merge(Integer; Extra))
+@: c (const: merge(Extra))
+@: d merge(a; Extra)
+@: e merge(b; Extra)
 int: code 7
 if: a\value != 7
     code := 81

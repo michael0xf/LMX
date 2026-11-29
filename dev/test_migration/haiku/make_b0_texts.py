@@ -246,10 +246,40 @@ def os_os_walk_values():
     write("os/os_walk_values.lm2", head + body)
 
 
+
+def rr2_unit_qualified_merge_root():
+    head = base_lines("rr2/unit_rr2_qualified_merge_root.lm2")[:7]  # comment header, lines 1-7
+    body = [
+        "const:",
+        "    Integer:",
+        "        int: value 7",
+        "const:",
+        "    Extra:",
+        "        int: more 2",
+        "@: a (independent: const: immutable: merge(Integer))",
+        "@: b (immutable: merge(Integer; Extra))",
+        "@: c (const: merge(Extra))",
+        "@: d merge(a; Extra)",
+        "@: e merge(b; Extra)",
+        "int: code 7",
+        "if: a\\value != 7",
+        "    code := 81",
+        "if: b\\value * 10 + b\\more != 72 || c\\more != 2",
+        "    code := 82",
+        "if: d\\value * 10 + d\\more != 72",
+        "    code := 83",
+        "if: e\\value * 10 + e\\more != 72",
+        "    code := 84",
+        'send: exit(exit_code: code; stdout: ""; stderr: "")',
+        "return",
+    ]
+    write("rr2/unit_rr2_qualified_merge_root.lm2", head + body)
+
 if __name__ == "__main__":
     cdoor_c_call_one_actual()
     bits_bit_values()
     os_twins_sub_call_unit()
     os_os_select_only()
     os_os_walk_values()
+    rr2_unit_qualified_merge_root()
     print("written")

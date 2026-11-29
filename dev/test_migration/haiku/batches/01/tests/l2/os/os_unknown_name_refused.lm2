@@ -1,0 +1,18 @@
+# The selected branch names a method that is declared nowhere: the ordinary unknown-name refusal of its body (the
+# same in an unselected branch is never read: os_unselected_invalid.lm2).
+os:
+    win:
+        const:
+            os_one_case:
+                return: int
+                os_one:
+                    return: os_helper()
+    default:
+        const:
+            os_one_case:
+                return: int
+                os_one:
+                    return: 1
+end: os
+send: exit(exit_code: os_one_case\os_one(); stdout: ""; stderr: "")
+return

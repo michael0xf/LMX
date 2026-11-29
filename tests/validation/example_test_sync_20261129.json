@@ -26127,7 +26127,7 @@
     "parser_manifest": "tests/parser/current/dynamic_binding/pending.json",
     "parser_manifest_sha256": "2d6ba9b1ef5b99da5906004a898127bcab576b335c777604a7164ef81aec9a37",
     "expectations": "tests/l2/dynamic_binding/expectations.pending.json",
-    "expectations_sha256": "73a7e6289493ac76e15601efaee4c926672745fd60889187433eb32278b1c5d1",
+    "expectations_sha256": "42bf271b9db866ccd52bf66e78a42de15e9cb91e3a9bd2a6393f1fa02094db4f",
     "summary": {
       "exact_parser_input_mirrors": 10,
       "normative_observations": 18,
@@ -26795,7 +26795,7 @@
   },
   "spec_revision_examples": {
     "manifest": "tests/spec_revision_examples/manifest.json",
-    "manifest_sha256": "201f5bc3efae2489775e8ddafbab2d6f4473fcb6d4958684c8c22551de473447",
+    "manifest_sha256": "d903a4c38f7a583d467718a7d505e4f9f600770d109cabe2e3549bf3a3692882",
     "fixtures": [
       {
         "id": "GENERIC_EQUALITY.b01",
@@ -27532,7 +27532,7 @@
     "check": {
       "schema": "lmx-spec-revision-sync-check-v1",
       "status": "PASS",
-      "manifest_sha256": "201f5bc3efae2489775e8ddafbab2d6f4473fcb6d4958684c8c22551de473447",
+      "manifest_sha256": "d903a4c38f7a583d467718a7d505e4f9f600770d109cabe2e3549bf3a3692882",
       "source_read_only": true,
       "summary": {
         "fixtures": 23,
@@ -41959,10 +41959,10 @@
     "docs/spec/patterns/lmx_beauty.en.md": "a9e8f678679aba003dc3d06cfde223e9128bd5f518ea2fd74574f431cc55f52c",
     "docs/spec/patterns/lmx_beauty.ru.md": "8aa0d5997d580f2826d8592c4bf4367faf41b5c899a34f06b76feef19671770d",
     "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md": "1674b28a0e8b7b0c4af165527d2f5a6821b78f2b6416990c04888c76f15c0b42",
-    "tests/BINDING_REVISION_2026-11-29.md": "ce076ee9187da49d148f62ad804a15799575e8386109fe6df29648ca4ec0c1b5",
+    "tests/BINDING_REVISION_2026-11-29.md": "99a929733a54694d5c02b76b3d28c84b5a50aef9e41d5d26f1d66db11bc35462",
     "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json": "878104b30da2d29ec8f185810896bc27c9731c31054159dcec2d8d565cd8d2c9",
     "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.md": "364de1dff0aa7fe64fbeec3846135ef28675aef8709fdea776158a26c5b211b7",
-    "tests/binding_revision_2026-11-29.json": "9154a386c06e7b4289ab1a34eab15f9e6e0240db35b778f6b2960820412635e7",
+    "tests/binding_revision_2026-11-29.json": "afcde8ddbbf201aa17e095d2c51e626bd645e9ef0517a47ac839186c56bc842d",
     "tests/doc_examples/README.md": "9585ce763ff86b6d94b82b449499cb6f908e19e979086e40861d8fbb6a6c053c",
     "tests/doc_examples/index.tsv": "7b3833423ab12a6f587b632256270687a69b2bec5b21adc194417f80de6d0154",
     "tests/doc_examples/places.tsv": "c6164dce91dc241cc0cb23928b020d936113b9a26a231867dd2ddb62c282bd44",
@@ -42471,7 +42471,7 @@
     "tests/draft_examples/src/runtime_server/03_local_messages.lmx": "289d8a8042f6357cb8786771d0f6477ccd75eb6ccfb2fefa6abc6de8368c32ce",
     "tests/draft_examples/validation/sync_report.json": "f8b0b068cda1c1a65ccb3d4718be5a1371e51dcd124a8c0e1e840af021ba2b0a",
     "tests/l2/dynamic_binding/README.md": "17bc89648fd42b955df739df5fb62fa4c6aac40aefa370f7b7f49ec04d961aec",
-    "tests/l2/dynamic_binding/expectations.pending.json": "73a7e6289493ac76e15601efaee4c926672745fd60889187433eb32278b1c5d1",
+    "tests/l2/dynamic_binding/expectations.pending.json": "42bf271b9db866ccd52bf66e78a42de15e9cb91e3a9bd2a6393f1fa02094db4f",
     "tests/l2/history/binding_revision_2026-11-29/os/os_walk_values.lm2.before": "5f8684dd3623779db569dacfa4d0243b446c190118fc28f3d739fcb5fe4fd239",
     "tests/l2/history/binding_revision_2026-11-29/os/os_walk_values_const.lm2.before": "31397fd491a432cfcf63e68d072f9a849cb8c8a34fb75ecba2349dbeaef4d19e",
     "tests/l2/history/binding_revision_2026-11-29/os_twins/root_path_read_os.lm2.before": "a338d452b9f1bd113dc976f97e16379c7303fba8a280d181e6824a459462e886",
@@ -42494,7 +42494,7 @@
     "tests/parser/current/dynamic_binding/pending.json": "2d6ba9b1ef5b99da5906004a898127bcab576b335c777604a7164ef81aec9a37",
     "tests/spec_revision_examples/README.md": "459d92af770344d8a9dfcc3ae70fbde7168dbe76c6827923c3346b0d22566049",
     "tests/spec_revision_examples/check_sync.py": "cba74549bec9e791a55f5a56a29d1d34d4bc03be4c88a38c65a5bc591e354bab",
-    "tests/spec_revision_examples/manifest.json": "201f5bc3efae2489775e8ddafbab2d6f4473fcb6d4958684c8c22551de473447",
+    "tests/spec_revision_examples/manifest.json": "d903a4c38f7a583d467718a7d505e4f9f600770d109cabe2e3549bf3a3692882",
     "tests/spec_revision_examples/src/GENERIC_EQUALITY.b01.lm3": "44f50ee7d546c24011abb75cb018ad74c22198f4fe6b3f6040ca00fe6421a829",
     "tests/spec_revision_examples/src/GENERIC_EQUALITY.b02.lm3": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398",
     "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b01.lm3": "254b302257e73710084a814765f557331b9bd4c77f79c5bdb0498d884c73ce46",

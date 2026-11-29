@@ -1,4 +1,5 @@
 # Control for the until body locals probe: the same loop, but t is declared BEFORE the block, so the binding outlives every turn. n = 1.
+int: t 100
 @: PeekArea (
     return: int
     peek(
@@ -21,6 +22,5 @@
     )
 )
 
-int: t 100
 send: exit(exit_code: ProbeD4cArea\probe_d4c(); stdout: ""; stderr: "")
 return

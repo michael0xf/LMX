@@ -1,0 +1,81 @@
+# A unary call runs S over itself (call: held is call(S S)): the bare x of the run is the call's local, data\x writes S.
+# Caller working cells retain their snapshots after explicit external writes.
+@: NoData (
+    NoData(
+        node\signal := 7
+    )
+)
+@: FreeOnly (
+    FreeOnly(
+        quote := 9
+        node\signal := quote
+    )
+)
+@: S (
+    int: x 2
+    S(
+        x := 4
+        data\x := x
+    )
+)
+@: X (
+    int: x 0
+)
+@: held S
+@: TryCallArea (
+    return: int
+    try_call(
+        int: answer 81
+        call: held
+        catch: call ()
+            answer := 81
+        ---
+        if: S\x = 4
+            answer := 7
+        return: answer
+    )
+)
+@: ReadSignalArea (
+    return: int
+    read_signal(
+        return: node\signal
+    )
+)
+@: absent NoData 0
+@: TryNullArea (
+    return: int
+    try_null(
+        call(absent NoData)
+        catch: interpreter ()
+            return: 7
+        ---
+        return: 86
+    )
+)
+@: empty NoData
+@: local FreeOnly
+
+int: answer TryCallArea\try_call()
+if: TryNullArea\try_null() != 7
+    answer := 86
+if: S\[0]x != 4
+    answer := 82
+call: empty
+if: ReadSignalArea\read_signal() != 7 || signal != 0
+    answer := 83
+call: local
+if: ReadSignalArea\read_signal() != 9 || quote != 7 || signal != 0
+    answer := 84
+int: refused 0
+---
+    call(S held)
+    catch: call ()
+        refused := 1
+---
+if: refused != 0 || S\[0]x != 4
+    answer := 85
+call(X held)
+if: X\x != 4
+    answer := 85
+send: exit(exit_code: answer; stdout: ""; stderr: "")
+return

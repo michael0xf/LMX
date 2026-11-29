@@ -309,11 +309,11 @@ fn: dev_serve (char@: repo; char@: config) int
 end: dev_serve
 
 fn: dev_usage () int
-    c.fputs("usage: lmx-dev [--root DIR] [--config FILE] serve | status | spec TOPIC [--max-chars N] [--include-history]\n", c.stderr)
+    c.fputs("usage: lmx-dev [--root DIR] [--config FILE] COMMAND\n  serve | status | spec TOPIC [--max-chars N] [--include-history]\n  permit --seconds N --reason TEXT [--closure NAME ...]\n  close-window\n", c.stderr)
     return: 2
 end: dev_usage
 
-fn: main (int: argc; char@@: argv) int
+fn: dev_main (int: argc; char@@: argv) int
     c.DevHeap: heap
     char@: repo "."
     char@: config 0
@@ -347,6 +347,14 @@ fn: main (int: argc; char@@: argv) int
     config := dev_absolute(@ heap, config)
     if: txt_eq(command, "serve") && i = argc
         rc := dev_serve(repo, config)
+        dev_release(@ heap)
+        return: rc
+    ---
+    if: txt_eq(command, "permit") || txt_eq(command, "close-window")
+        rc := dev_window_cli(@ heap, command, config, argc, argv, i, @ answer)
+        if: rc = 2
+            rc := dev_usage()
+        ---
     else:
         if: txt_eq(command, "status") && i = argc
             answer := dev_status(@ heap, config)
@@ -380,4 +388,4 @@ fn: main (int: argc; char@@: argv) int
     ---
     dev_release(@ heap)
     return: rc
-end: main
+end: dev_main

@@ -123,28 +123,6 @@ sub: dev_failed (c.DevHeap@: heap; c.DevJson@: result; char@: reason; int: fault
     dev_pair(heap, result, "message", reason)
 end: dev_failed
 
-fn: dev_window (c.DevHeap@: heap; c.DevJson@: settings; char@: config_path; char@: config_hash; c.DevJson@@: out_permit) char@
-    char@: permit_path dev_prop(settings, "permit", 0)
-    out_permit[0] := 0
-    if: permit_path = 0
-        return: "'permit'"
-    char@: raw 0
-    size_t: count 0U
-    c.DevJson@: permit_json dev_load_json(heap, permit_path, @ raw, @ count)
-    if: raw = 0
-        return: "Compiler window is closed. The lead must grant a permit from CLI after freeing the pipeline."
-    if: dev_kind(permit_json) != 2
-        return: "Cannot read the compiler permit JSON."
-    out_permit[0] := permit_json
-    char@: key "configHash"
-    if: dev_truth(dev_get(permit_json, "closures"))
-        key := "scopedConfigHash"
-    char@: actual dev_file_digest(heap, config_path)
-    if: actual = 0 || txt_eq(dev_prop(permit_json, key, ""), config_hash) = 0 || txt_eq(actual, config_hash) = 0 || dev_number(dev_get(permit_json, "expires"), (cast: (double) 0)) <= c.devp_epoch()
-        return: "Compiler permit expired or belongs to a different producer configuration."
-    return: 0
-end: dev_window
-
 fn: dev_gate_run (c.DevHeap@: heap; c.DevRun@: job) char@
     c.DevJson@: permit_json 0
     char@: reason dev_window(heap, (cast: (c.DevJson@) job\config), (cast: (char@) job\config_path), (cast: (char@) job\config_hash), @ permit_json)
@@ -153,19 +131,6 @@ fn: dev_gate_run (c.DevHeap@: heap; c.DevRun@: job) char@
     c.DevEffective@: effective (cast: (c.DevEffective@) job\effective)
     return: dev_admission(heap, permit_json, (cast: (char@) effective\label), (cast: (char@) effective\digest))
 end: dev_gate_run
-
-fn: dev_markers_busy (c.DevJson@: settings) int
-    c.DevJson@: markers dev_get(settings, "busy_markers")
-    if: dev_kind(markers) != 3
-        return: 0
-    c.DevMember@: cell (cast: (c.DevMember@) markers\first)
-    while: cell != 0
-        if: os_path_kind(dev_string((cast: (c.DevJson@) cell\item), "")) > 0
-            return: 1
-        cell := (cast: (c.DevMember@) cell\next)
-    ---
-    return: 0
-end: dev_markers_busy
 
 fn: dev_load_run (c.DevHeap@: heap; c.DevRun@: job; char@: file; char@: requested) int
     c.DevJson@: result (cast: (c.DevJson@) job\result)
@@ -212,24 +177,8 @@ fn: dev_load_run (c.DevHeap@: heap; c.DevRun@: job; char@: file; char@: requeste
     char@: label requested
     if: label[0] = '\0'
         label := "accepted"
-    c.DevJson@: registered dev_get(settings, "closures")
-    c.DevJson@: closure 0
-    if: txt_eq(label, "accepted") = 0
-        closure := dev_get(registered, label)
-        if: closure = 0
-            char@: choices "accepted"
-            if: dev_kind(registered) = 2
-                c.DevMember@: cell (cast: (c.DevMember@) registered\first)
-                while: cell != 0
-                    choices := dev_cat(heap, dev_cat(heap, choices, ", "), (cast: (char@) cell\key))
-                    cell := (cast: (c.DevMember@) cell\next)
-                ---
-            dev_failed(heap, result, dev_cat(heap, dev_cat(heap, dev_cat(heap, "Unknown producer closure: ", dev_quote(heap, label)), ". Registered: "), choices), 0)
-            return: 1
-        ---
     c.DevEffective@: effective dev_alloc(heap, c.sizeof(c.DevEffective))
-    c.DevJson@: listed dev_closure(heap, settings, dev_checks(heap, operations), 0, label, closure, effective)
-    issue := dev_prop(listed, "problem", 0)
+    issue := dev_select_closure(heap, settings, label, effective)
     if: issue != 0
         dev_failed(heap, result, issue, 0)
         return: 1
@@ -808,46 +757,18 @@ fn: dev_run (c.DevHeap@: heap; char@: repo; char@: config_path; char@: operation
         dev_failed(heap, result, why, 0)
         return: result
     c.DevJson@: settings (cast: (c.DevJson@) job\config)
-    if: dev_markers_busy(settings)
-        dev_failed(heap, result, "The existing docs/timing pipeline marker is present.", 0)
-        return: result
     char@: lock dev_path_spelling(heap, dev_prop(settings, "lock", ""))
-    if: lock[0] = '\0' || c.devp_makedirs(dev_parent_path(heap, lock)) != 0
-        dev_failed(heap, result, "Cannot prepare the shared lock directory.", 1)
-        return: result
-    int: locked c.devp_mkdir(lock)
+    int: locked dev_pipeline_lock(heap, settings, lock, @ why)
     if: locked != 0
-        if: locked = 1
-            dev_failed(heap, result, dev_cat(heap, "Pipeline busy: ", lock), 0)
-        else:
-            dev_failed(heap, result, dev_cat(heap, "Cannot acquire the shared lock: ", lock), 1)
-        ---
+        dev_failed(heap, result, why, locked = 2)
         return: result
     ---
-    char@: owner dev_join_path(heap, lock, "lmx-dev-owner.json")
-    c.DevJson@: owner_info dev_new(heap, 2)
-    dev_add(heap, owner_info, "pid", dev_signed(heap, c.devp_pid()))
-    char@: epoch dev_alloc(heap, 64U)
-    c.snprintf(epoch, 64U, "%.6f", c.devp_epoch())
-    dev_add(heap, owner_info, "created", dev_constant(heap, epoch))
-    int: written dev_save(heap, owner, owner_info)
-    if: written != 0
-        dev_failed(heap, result, "Cannot record ownership of the shared lock.", 1)
-    else:
-        if: dev_markers_busy(settings)
-            dev_failed(heap, result, "Another pipeline marker appeared; no command was started.", 0)
-        else:
-            dev_locked_run(heap, job)
-        ---
-    ---
+    dev_locked_run(heap, job)
     char@: receipt dev_prop(result, "receipt", 0)
     if: receipt != 0 && dev_save(heap, receipt, result) != 0
         dev_failed(heap, result, "Cannot write the final producer receipt.", 1)
-    int: removed 0
-    if: written = 0
-        removed := c.devp_unlink(owner)
-    int: released c.devp_rmdir(lock)
-    if: removed != 0 || released != 0
-        dev_failed(heap, result, "Cannot release the shared lock. Inspect its owner before attempting a repair.", 1)
+    why := dev_pipeline_unlock(heap, lock)
+    if: why != 0
+        dev_failed(heap, result, why, 1)
     return: dev_public_result(heap, result)
 end: dev_run

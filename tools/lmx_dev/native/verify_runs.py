@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import time
@@ -133,6 +134,81 @@ def test_config(folder):
     }
 
 
+async def verify_permit_cli(python, native, left, right, path, settings):
+    permit = Path(settings["permit"])
+    lock = Path(settings["lock"])
+    marker = Path(settings["busy_markers"][0])
+    status = "tools/call", {"name": "service_status"}
+    reason = "Окно проверки Δ"
+    grant = ("permit", "--seconds", "120", "--reason", reason)
+
+    def cli(program, *args, code=0):
+        result = subprocess.run([*program, "--root", str(ROOT), "--config", str(path), *args],
+                                cwd=path.parent, capture_output=True, encoding="utf-8", timeout=15,
+                                env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        assert result.returncode == code, (args, result)
+        return json.loads(result.stdout)
+
+    async def agree():
+        old = (await left(*status))["structuredContent"]
+        new = native_payload(await right(*status))["structuredContent"]
+        assert old == new, (old, new)
+        return new
+
+    for options, names in (((), {"accepted"}),
+                           (("--closure", "fixture-candidate", "--closure", "fixture-candidate"),
+                            {"fixture-candidate"}),
+                           (("--closure", "accepted", "--closure", "fixture-candidate"),
+                            {"accepted", "fixture-candidate"})):
+        formats = []
+        for program in (python, native):
+            start = time.time()
+            output = cli(program, *grant, *options)
+            assert output == json.loads(permit.read_bytes()) and not lock.exists()
+            assert start + 120 <= output.pop("expires") <= time.time() + 120
+            assert output["reason"] == reason
+            formats.append(output)
+            state = await agree()
+            assert state["compilerWindow"] == "permitted"
+            assert {name for name, closure in state["closures"].items() if closure["admitted"]} == names
+        assert formats[0] == formats[1], formats
+
+    def refuse(*args):
+        before = permit.read_bytes()
+        assert cli(python, *args, code=1) == cli(native, *args, code=1)
+        assert permit.read_bytes() == before
+
+    refuse(*grant, "--closure", "missing-closure")
+    refuse("permit", "--seconds", "0", "--reason", reason)
+    refuse("permit", "--seconds", "86401", "--reason", reason)
+    refuse("permit", "--seconds", "120", "--reason", "\u2003\t")
+    marker.touch()
+    refuse(*grant)
+    marker.unlink()
+
+    lock.mkdir()
+    owner = lock / "lmx-dev-owner.json"
+    owner.write_text("owner", encoding="utf-8")
+    refuse(*grant)
+    expected = cli(native, "close-window")
+    assert cli(python, "close-window") == expected  # Already closed.
+    assert owner.read_text(encoding="utf-8") == "owner" and not permit.exists()
+    owner.unlink()
+    lock.rmdir()
+    cli(python, *grant)
+    assert cli(native, "close-window") == expected and not permit.exists()
+    assert (await agree())["compilerWindow"] == "closed"
+
+    save(path, {**settings, "permit": permit.name, "lock": lock.name})
+    try:
+        cli(native, *grant)
+        assert (await agree())["compilerWindow"] == "permitted" and not lock.exists()
+        assert cli(python, "close-window") == expected and not permit.exists()
+    finally:
+        save(path, settings)
+    print("Permit CLI parity: accepted and scoped grants, Unicode reasons, busy refusal and idempotent close.")
+
+
 async def wait_until(predicate, seconds=10):
     deadline = time.monotonic() + seconds
     while not predicate():
@@ -140,7 +216,7 @@ async def wait_until(predicate, seconds=10):
         await asyncio.sleep(.02)
 
 
-async def cancellation(left, right, settings, args, folder):
+async def cancellation(left, right, settings, args, folder, native, config):
     lock = Path(settings["lock"])
     runs = Path(settings["runs"])
     initial = set(runs.iterdir())
@@ -156,6 +232,12 @@ async def cancellation(left, right, settings, args, folder):
         assert lock.is_dir()
         busy, _ = await observe(left, "check_file", args)
         assert busy["answer"]["message"] == f"Pipeline busy: {lock}", busy
+        closed = subprocess.run([*native, "--config", str(config), "close-window"],
+                                capture_output=True, encoding="utf-8", timeout=15, check=True)
+        assert json.loads(closed.stdout)["compilerWindow"] == "closed"
+        assert lock.is_dir() and not Path(settings["permit"]).exists()
+        previous_write = artifact.stat().st_mtime_ns
+        await wait_until(lambda: artifact.stat().st_mtime_ns != previous_write)
         await right("notifications/cancelled", {"requestId": right.last_id}, notify=True)
         await wait_until(lambda: not lock.exists())
     finally:
@@ -207,6 +289,7 @@ async def run(binary):
 
         persist(False)
         async with session(python, path) as left, session(native, path) as right:
+            await verify_permit_cli(python, native, left, right, path, settings)
             await same(left, right, "bootstrap", {}, ("unavailable", "notRun"), "notRun")
             persist()
             lock.mkdir()
@@ -272,7 +355,7 @@ async def run(binary):
                 unexpected.unlink()
             settings["operations"]["check:syntax"] = op("tree", timeout=30)
             persist()
-            await cancellation(left, right, settings, args, folder)
+            await cancellation(left, right, settings, args, folder, native, path)
             assert not lock.exists()
         journal = (folder / "lmx-dev-errors.jsonl").read_text(encoding="utf-8")
         entries = [json.loads(line) for line in journal.splitlines()]

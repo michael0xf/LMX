@@ -301,14 +301,32 @@ fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.Dev
     return: item
 end: dev_closure
 
+fn: dev_select_closure (c.DevHeap@: heap; c.DevJson@: settings; char@: label; c.DevEffective@: effective) char@
+    c.DevJson@: registered dev_get(settings, "closures")
+    c.DevJson@: closure 0
+    if: txt_eq(label, "accepted") = 0
+        closure := dev_get(registered, label)
+        if: closure = 0
+            char@: choices "accepted"
+            if: dev_kind(registered) = 2
+                c.DevMember@: cell (cast: (c.DevMember@) registered\first)
+                while: cell != 0
+                    choices := dev_cat(heap, dev_cat(heap, choices, ", "), (cast: (char@) cell\key))
+                    cell := (cast: (c.DevMember@) cell\next)
+                ---
+            return: dev_cat(heap, dev_cat(heap, dev_cat(heap, "Unknown producer closure: ", dev_quote(heap, label)), ". Registered: "), choices)
+        ---
+    c.DevJson@: checks dev_checks(heap, dev_get(settings, "operations"))
+    c.DevJson@: selection dev_closure(heap, settings, checks, 0, label, closure, effective)
+    return: dev_prop(selection, "problem", 0)
+end: dev_select_closure
+
 fn: dev_status (c.DevHeap@: heap; char@: config_path) c.DevJson@
     c.DevJson@: result dev_new(heap, 2)
     c.DevJson@: operations dev_new(heap, 2)
     c.DevJson@: closures dev_new(heap, 2)
     size_t: count 0U
     char@: raw 0
-    char@: permit_raw 0
-    size_t: permit_count 0U
     c.DevJson@: config dev_load_json(heap, config_path, @ raw, @ count)
     c.DevJson@: permit_json 0
     char@: reason 0
@@ -322,28 +340,7 @@ fn: dev_status (c.DevHeap@: heap; char@: config_path) c.DevJson@
         ---
     ---
     if: reason = 0
-        char@: permit_path dev_prop(config, "permit", "")
-        if: permit_path[0] = '\0'
-            reason := "'permit'"
-        else:
-            permit_json := dev_load_json(heap, permit_path, @ permit_raw, @ permit_count)
-            if: permit_raw = 0
-                reason := "Compiler window is closed. The lead must grant a permit from CLI after freeing the pipeline."
-            else:
-                if: dev_kind(permit_json) != 2
-                    reason := "Cannot read the compiler permit JSON."
-                    permit_json := 0
-                else:
-                    char@: hash_key "configHash"
-                    if: dev_truth(dev_get(permit_json, "closures"))
-                        hash_key := "scopedConfigHash"
-                    c.DevJson@: expires dev_get(permit_json, "expires")
-                    if: txt_eq(dev_prop(permit_json, hash_key, ""), dev_hash(heap, raw, count)) = 0 || dev_kind(expires) != 4 || c.strtod((cast: (char@) expires\bytes), 0) <= (cast: (double) c.time(0))
-                        reason := "Compiler permit expired or belongs to a different producer configuration."
-                    ---
-                ---
-            ---
-        ---
+        reason := dev_window(heap, config, config_path, dev_hash(heap, raw, count), @ permit_json)
     else:
         config := 0
     ---

@@ -98,6 +98,24 @@ std::string suffix()
 }
 
 extern "C" void dev_serve_worker(char *record, size_t count, char *repo, char *config, void *ticket);
+extern "C" int dev_main(int argc, char **argv);
+
+#ifdef _WIN32
+int wmain(int argc, wchar_t **wide_args)
+{
+    // The permit reason and config paths use UTF-8 inside L2.
+    std::vector<std::string> arguments;
+    arguments.reserve(argc);
+    for (int i = 0; i < argc; ++i) arguments.push_back(utf8(wide_args[i]));
+    std::vector<char *> argv;
+    argv.reserve(static_cast<size_t>(argc) + 1);
+    for (auto &argument : arguments) argv.push_back(argument.data());
+    argv.push_back(nullptr);
+    return dev_main(argc, argv.data());
+}
+#else
+int main(int argc, char **argv) { return dev_main(argc, argv); }
+#endif
 
 int devp_mkdir(const char *path)
 {

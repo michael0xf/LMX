@@ -85,13 +85,13 @@ def run():
             unicode_part(unicode_source)
             l1 = temp / "lmx-dev.lm1"
             generated = temp / "lmx-dev.c"
-            app_parts = ("main.lm2", "data.lm2", "spec.lm2", "status.lm2",
+            app_parts = ("main.lm2", "data.lm2", "spec.lm2", "status.lm2", "pipeline.lm2",
                          "runner.lm2", "run_files.lm2", "diagnostics.lm2", "incidents.lm2")
             for name in app_parts:
                 shutil.copyfile(SOURCE / name, temp / name)
             subprocess.run([
                 str(args.frontend.resolve()), "0", "entry", "0", "--",
-                "--library", "--machine", "main", "--machine", "dev_serve_worker", "--header", str(header),
+                "--library", "--machine", "dev_main", "--machine", "dev_serve_worker", "--header", str(header),
                 *(str(temp / name) for name in app_parts),
                 *(str(TOOLS / name) for name in PARTS), str(unicode_source),
                 "l2src/convert.lm2", "l2src/primitive.lm2", str(l1),
@@ -109,7 +109,7 @@ def run():
             ], cwd=temp, check=True)
             subprocess.run([
                 args.cxx, "-std=c++17", "-O2", "-pthread",
-                *(["-static"] if os.name == "nt" else []),
+                *(["-static", "-municode"] if os.name == "nt" else []),
                 str(obj), str(SOURCE / "platform.cpp"), "-o", str(binary),
             ], cwd=temp, check=True)
             os.replace(binary, out)

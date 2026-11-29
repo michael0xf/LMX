@@ -1,0 +1,21 @@
+[coder] Mark the four binaries of the compact C99 bundle -text by exact path
+
+third_party/lmx_c99_compact (the author's commits 443350e0e and 538c7511d)
+brings four binaries that git reads as such by its own guess: libpq.dll and
+libpq.dll.a (extensions/postgresql/prebuilt/windows-x86_64), libwinpthread-1.dll
+(prebuilt/windows-x86_64/runtime) and win32.ico (vendor/postgresql/src/port).
+The docs check exempts a path by the explicit -text attribute and never by
+git's guess, so the line-ending rule was red on main by these four i/-text
+findings. Each is named by its exact path; the text files of the bundle stay
+under the ordinary rules. The blobs are unchanged.
+
+Checks: git check-attr (text: unset for the four); git ls-files --eol
+(i/-text w/-text attr/-text); the four blobs equal HEAD; the line-ending rule
+has no finding now (python tools/check_docs.py and the tool's docs check, index
+294). The control-byte rule of the same check reports 145 findings in 70
+vendored source files of the bundle (form feeds and escape bytes as their
+authors issued them); that is a separate question to Sol.
+
+Decision of Sol: CODER-THIRDPARTY-COMPACT-20261125-01-ANSWER.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

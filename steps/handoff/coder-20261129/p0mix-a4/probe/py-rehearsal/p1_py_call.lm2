@@ -1,0 +1,6 @@
+fn: run () int
+    x: py.abs(-7)
+    return: x
+end: run
+send: exit(exit_code: run(); stdout: ""; stderr: "")
+return

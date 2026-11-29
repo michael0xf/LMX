@@ -1,0 +1,32 @@
+[coder] Keep native descriptors outside the profile of an immutable value (d7)
+
+A cell reached through the native table is copied without the inherited
+destination profile: inside lmx_copy_native_finish both lmx_copy_value and
+lmx_copy_drain take a zero inherited profile and the real profile map. The
+profile of an immutable value (RR2a) stays with the value's own tree, and
+its coverage is exact again.
+
+Regression of the W4 component (plan 29.3, d7): immutable_formal and
+immutable_formal_cell of the full list and the three RR2 rows of the kernel
+smoke list answered 3 natively since W4. All five answer 7.
+
+- lmx_graph_copy_owned.lm2: lmx_copy_native_finish and
+  lmx_graph_copy_native_mapped lose the dead dst_profile; the comment stands
+  at the function.
+- lmx_merge_owned.lm2: the two calls.
+- tools/build.lm2: the generated declaration.
+- tests/dyn/native_descriptor_storage.lm2: nd_qualified_preflight (189 on
+  the former kernel, 0 now) and nd_qualified_alias (a control).
+- inputs.sha256: 1788 inputs.
+
+Checks: full list 234 rows, 52 failures (the former 48 and graph_call_frames,
+equal row for row to the wide check); kernel self-tests 15 rows (the four
+known graph_call_frames); regression list 272 rows identical on both sets
+(221 green, 51 red); docs check index 291 OK.
+
+Decision of Sol: CODER-D7-IMMUTABLE-NATIVE-QUESTION-20261125-01-ASTRA-ANSWER.
+Records: plan 29.3 and 29.5 (the author removed the C99 bundle in f91bd6089;
+decision CODER-THIRDPARTY-REMOVED-20261125-01-ANSWER), checklist, current,
+witness steps/witnesses/native-descriptor-outside-profile-20261125/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

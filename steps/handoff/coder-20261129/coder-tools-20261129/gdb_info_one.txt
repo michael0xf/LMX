@@ -1,0 +1,10 @@
+set pagination off
+set confirm off
+info functions lm_p0_count_line_breaks
+info functions lm_p0_single_line_from
+info functions lm_p0_body_spans_lines
+info functions lm_p0_find_matching_paren
+info functions lm_p0_find_matching_bracket
+info functions lm_p0_probe_group
+info functions lm_p0_probe_body
+quit

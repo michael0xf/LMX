@@ -1,0 +1,22 @@
+[coder] Update case 122 of the kernel self-test by the norm: a path write reaches the right-hand side of a retained declaration
+
+The program of case 122 of selfbuild/tests/dyn/graph_call_frames.lm2 declares cf_pending
+with the computed initializer bump() and writes `data[0][1] := @cf_five` before returning
+cf_pending. The former expectation (9, calls + 1) supposed the initializer to run. A
+trace on the debug interpreter of the accepted set shows: after the opening the work row
+holds the retained declaration P and its operand is the call record of bump(); the index
+write replaces the operand by the cell of cf_five while P keeps its identity; the read of
+the place goes through to the written operand -- the result is 5 and calls does not grow.
+The forecast of Sol and Astra (CODER-K2-S1-RESULT-20261125-01-ASTRA-ANSWER) holds: no
+defect, and the kernel is not changed for this number.
+
+- Case 122: result 5, calls 6 (were 9 and 7); case 123: result 5, calls 6 (were 5 and 7);
+  case 124: the counter by its own increment. The identity of P, the check of the
+  right-hand side and the repeated call are kept; the header of the file explains the case.
+- New row retained_declaration_rhs_write: the same program as a root description (r 5,
+  calls 0); the expectation was written from the forecast before the run.
+- Kernel self-tests: 16 rows, 0 failures (were 4). Full list: 235 rows, 48 failures (were
+  52) -- line by line equal to the S2 run except the four lines of graph_call_frames.
+  Manifest of 1868 files. Docs check 307.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

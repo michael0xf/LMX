@@ -1,0 +1,37 @@
+[coder] Read the heads `py.*` by the boundaries of `c.*` and refuse the empty tail (the slice P0/MIX A3)
+
+The common P0 reads `py.` by the same boundaries as `c.`: one surface, the
+scanners begin after the length of the prefix (2 or 3), nothing is told
+apart by the prefix beyond its spelling; the head keeps every dot of the
+target. The tail after the prefix is nonempty: the end of the source, a
+line break, a top boundary of the surface or an index bracket right after
+the prefix is one refusal for both prefixes, at the place after the prefix.
+With the sequential input of A2 a fragment that has not arrived gives
+`need more` first.
+
+- p0_scan.lm2: lm_p0_surface_prefix_length and lm_p0_surface_tail_is_empty;
+  the predicate and the two scanners of the surface know the two prefixes;
+  the predicate answers 0 at the end of the slice, as every scanner of the
+  module reads no byte beyond it.
+- p0_parser.lm2: lm_p0_surface_tail_refused (diagnostic 6, `surface head
+  without a name after its prefix`), asked where a surface head becomes a
+  node.
+- build.lm2: the two names of the scanner module in the header.
+- tests/parser: 21 sources `foreign_*`, 34 cases (13 of them read in
+  parts), 11 prints; the expectations hold 664 entries.
+- steps: the witness p0-foreign-heads-20261128 and the paragraph of
+  steps/current.md.
+
+Candidate coder-p0a303 against the base coder-p0a205: PARSER-SUITE 664/0
+(the base 630/0); PARSER-BOUNDS 507/545/0 both; the corpus by its cases
+(1833 readings), the sources under selfbuild and tests/parser (2057) and
+under docs (2702) read whole differ from the base only by the shifts of the
+slice named before the run (16 and 3); the paired control equals its
+expected output; the corpus in parts 0 differing; the probes, the ledgers
+and the 201 sources of the hosted sweep as the base. Two candidates were not
+published: the first was refused by its own suite before the predicate was
+corrected; the second passed the checks and was set aside when the bound of
+the predicate was restored. The hosted frontend refuses a `py.` head in its
+own lowering; the answers are recorded in the witness as they are.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

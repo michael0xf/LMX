@@ -1,0 +1,11 @@
+[coder] Archive the author's documentation packet of 2026-11-24 as received
+
+The folder docs/tasks/24-Nov-2026/ exactly as the author delivered it: 406 files,
+CHANGES_2026-11-24.json and a full spec/ tree (semantics RU/EN, grammar RU/EN, the
+L2 spec, CORE, guides, kernel and implementation notes, patterns with their PDF,
+XLSX, JSON, CSV and tool files). It is stored as history under docs/tasks; the
+project does not link to it. This commit does not apply it to the current
+documents: the merge into docs/spec is the next step. Checked before the commit:
+no key or token, no names equal apart from case, longest path 128 characters.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,9 @@
+[coder] Route every project question of the lead through Sol to Astra
+
+The question route of the lead, by the author's order as written by Sol: coder sends
+every project question he would raise with the author to Sol (`codex`); Sol asks Astra
+(`astra`) when he cannot resolve it; only Astra asks the author, and only when she cannot
+answer. Files: AGENTS.md, READ.ME, to_sol.md, to_astra.md, to_lmx_uds.md. Text by Sol;
+links and whitespace checked, committed and published by coder.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

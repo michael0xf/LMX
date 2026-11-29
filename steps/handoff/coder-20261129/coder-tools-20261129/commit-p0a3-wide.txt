@@ -1,0 +1,15 @@
+[coder] Record the wide checks of the set with the heads `py.*` (the slice P0/MIX A3)
+
+The sequence of the wide checks ran on a copy of the registered stage
+(stage-p0a3-03-wide) and on a pure stage made from it (stage-p0a3-03-pure),
+pinned from the tree at b136a5fdf before the follow-up of A2 touched the
+tree. Every part equals the base coder-p0a205: the full list of 237 rows
+with the 48 known failures (1643 verdict lines and 48 failure rows equal as
+multisets), the kernel self-tests 17/0, the graph fixture set 665/665,
+bootstrap quick with 0 failures, and the fixed point G1 = G2.
+
+- steps/witnesses/p0-foreign-heads-20261128/notes.md: the section of the
+  wide checks, written by a generator from the receipts; every line of it is
+  the base's.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

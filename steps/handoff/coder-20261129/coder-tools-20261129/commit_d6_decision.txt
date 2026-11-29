@@ -1,0 +1,13 @@
+[coder] Record the decisions on a reference without a named referent and on the full graph set
+
+Plan 29.3, current and the witness of the small fixes. k3_reference_places
+(a row red since the W3 set: the print stops at a named reference to data
+whose referent has no name) stays a separate known red row with the explicit
+diagnostic refusal (Sol and Astra, SOL-ASTRA-K3-UNNAMED-REFERENCE-DUMP-20261125-01).
+The declaration `@: typed int` builds an uninit reference of kind 5 by the
+source; the answer names kind 8. One full run of the 670 graph fixtures goes
+on the final set of the wide border with the method of Sol
+(CODER-SMALLFIX-12-DONE-20261125-01-WIDE). Docs check 283: 81 of 82 checks
+pass; line endings are red from third_party/lmx_c99_bundle only.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

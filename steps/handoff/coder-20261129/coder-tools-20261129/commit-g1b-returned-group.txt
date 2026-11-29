@@ -1,0 +1,32 @@
+[coder] Return the cursor from a round group on one line where its role is known
+
+A round group at a field start whose text is one physical line is read by return
+where its role is known before its body is read: inside an index, or with a
+conditional question open at the same level. In both places the old condition of
+the head of a colon Frame excludes a head, so the form is a value group. The group
+enters the stack of the loop of fields with the continuation
+LM_P0_FIELD_PARSE_LOOP_RETURNED_BODY, stops before its parenthesis and returns;
+the owner consumes it once. The tail of the return is one for four continuations
+and chooses by the kind of the node (the segments of a group, the head text of a
+Frame). An ordinary start of a round group (the head `(Model)@@: x` or a value
+group) and a start `[` keep their look for the closing delimiter: their
+classification is the next slice (the boundary by Sol and Astra, Request ID
+CODER-SOL-DESIGN-G1B-20261128-01).
+
+No answer changes. Checks on the candidate coder-g1b01, built from the coder-g1a03
+set: the component chain passes with the runtime objects equal to the base byte
+for byte; PARSER-SUITE 511 cases, 0 failed (9 new, their prints taken from the
+base before the run); PARSER-BOUNDS 446 cases, 486 rows, 0 failed; the corpus, the
+1922 own sources of the project and the 2603 sources under docs give the same
+trees as the base; the sweep of 1705 bracket-only bodies gives the same answers;
+the ledger changes only its label on the groups that now return (the colon after
+a group stays a slice separator inside an index and the colon of a conditional
+under an open question); the full list holds the 48 red rows of the accepted
+state and no other; the kernel self-tests pass 17 of 17; all 665 graph rows equal
+the verdicts of the base; `bootstrap quick` from the candidate set builds two
+whole generations with 0 failures that are a fixed point (5 files byte-equal, 3
+images equal apart from the linker stamps, 363 consumed inputs on both sides);
+lmx-dev check:syntax passed. The witness:
+steps/witnesses/p0-returned-group-20261128/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

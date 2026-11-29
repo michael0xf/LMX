@@ -1,0 +1,15 @@
+[coder] Record the wide checks of the set that holds the located `:=` refusal
+
+The wide checks of the set coder-assign02 (tool 99e77e46, frontend 92fc063f, Graph 8561bf68), run after the
+publication of bbad344aa on a copy of the stage, 10:31-11:39 SP:
+
+- the full list: 237 rows, 48 failures (EXIT 30, L2 16, RUN 2) -- the same 48 rows as the base set;
+- the kernel self-tests: 17 rows, 0 failures;
+- the graph fixture set: 665 verdicts equal to the base, 0 changed (502 green on both sides, 163 red);
+- bootstrap quick on a clean stage: two whole generations, 0 failures; the fixed point G1 = G2 (SAME x5,
+  EXE-SAME x3, 363 consumed inputs on both sides, equal manifests).
+
+A documentation commit: no source changes. The set itself was published by bbad344aa; the receipt of the
+slice is steps/witnesses/p0-hosted-assign-20261128/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,40 @@
+[coder] Merge the author's documentation supplement of 2026-11-25 and add the kernel operations to the plan
+
+The packet docs/tasks/25-Nov-2026 (archived as received, 5592fb6c1) is a changes-only
+supplement to the edition of 2026-11-24; its base is our tree byte for byte, so the merge
+is direct. By its journal: docs/spec - 486 modified, 199 added, 60 removed (comparison
+groups 100-108, the Haskell section in examples/haskell_comparision, the notes of the
+revision, ARROW_EXAMPLES.md, three bodies of the receivers package); tests/doc_examples -
+the catalogue merged by the author (479 texts, 911 places, 91 texts retired with their
+places and transitions). The packet changes no semantics and no generated document.
+
+Over the packet (records 19-26 of steps/docs-edits-log.md):
+- the author's notes to the specification are carried verbatim into
+  docs/spec/REVIEW_NOTES.md (#author-review-20261124); the link of patterns/VALIDATION.md
+  goes there; his note 1 (Repository JSON source) is verified in the tree and his note 2
+  is applied: the two sentences about a bare `S` in the chapter `construction` of
+  provenance/semantics-book.md are replaced by his text and both documents are rendered
+  by the accepted tool;
+- a broken link of INTEGRATION_REPORT.md is repaired for our layout;
+- the author's three catalogue tools are stored as issued under tests/doc_examples/tools/author;
+- the example S08 gets its cutter (`---`: a two-level decrease without one, grammar error 13)
+  in the three places of its code and in the catalogue text;
+- all 138 new catalogue texts are parsed by the accepted P0 through lmx-dev: 135 pass,
+  2 are the debt of step 21.12 (`:=` after a group), 1 is the fix above; the lead repeated
+  the parse of all 479 texts with the same answers;
+- a blank line at the end of 22 new Haskell comparison pages is removed; the four manifests
+  and the catalogue receipt are recomputed.
+
+The plan gets 28.7 (the supplement) and 28.8: the kernel is extended, not changed, by the
+operations `fill`, `lowerBound`, `last` (CORE_FUNCTIONS.md); their three bodies pass the
+accepted P0; their acceptance belongs to the acceptance of the receivers package. The
+author's audit_merged_catalogue.py does not run on our tree (three defects of the tool,
+described in the report for Sol); the catalogue is verified by his merge_doc_examples.py
+--check (PASS) and by independent comparison of all places.
+
+Verification: the tree equals the lead's own build "HEAD + journal" except the listed edits;
+docs render and docs verify semantics pass; docs check OK with every number equal to the
+previous run (38 chapters, 14 satisfies cases, 29 grammar sections, 40 source excerpts,
+615 imported files, links). PDF, XLSX, CSV and statistics were not reconciled.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

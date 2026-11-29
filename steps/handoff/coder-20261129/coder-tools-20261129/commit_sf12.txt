@@ -1,0 +1,46 @@
+[coder] Print a null reference to data and answer 3 for a named field without a formal
+
+Two small fixes of plan 29.3 (decisions of Sol of 2026-11-25,
+CODER-SMALLFIX-20261125-01-AND-K2-PRELIM).
+
+d1: the printer of the graph prints a named null reference to data (kind 5)
+as `@: q int 0`, as it prints a null reference to a Structure. The address
+itself is checked; a referent without a name stops the print as before. The
+expectation of checks_pointer_nulled_path changes in its AFTER block for q only.
+
+d2: a miss of the binding of the fields of the arguments Structure in
+lmx_graph_launch_value answers 3 when a named field names no formal of the
+data (the refusal of a requirement, as lmx_graph_work_require answers it);
+an extra position, a field supplied twice and a required formal not supplied
+answer 5 as before. The reason comes from the same walk
+(lmx_graph_bind_fields_mode); the selection of candidates is not changed.
+
+Three control rows: launch_extra_field_refused, launch_twice_field_refused
+and launch_required_missing_refused answer 5 before any effect.
+
+Evidence: both rows of the defects are green in three modes. Regression of
+272 rows (the K-list of 138, 79 rows of the families checks_*, declsel_*
+and declarg_*, a supplement of 52 -- every fixture with a reference to data
+and every fixture with a recorded expected answer 5 -- and the three control
+rows): 219 green on both sets, 49 red on both with the same verdicts, 2 red
+to green; in call_named and call_receivers the interpreter answers 3 instead
+of 5 at the same stopping launch (the named fields of the arguments have no
+formal in the data; the rows stay red, M11 5e). Six mutants: each of the
+three other misses reported as 3 is caught by its control row, and every
+miss reported as 3 by all three; no row reached these misses at the launch
+before. The printer that answers by the name of the referent is told from
+the fix by no green row. Kernel self-tests (15 rows): 86 PASS and the same
+four known failures of graph_call_frames. lmx-dev P0: lmx_graph.lm2
+20261125-045034-fadbe7fffc98, lmx_graph_run.lm2
+20261125-045036-1d5d93808695. Chain CF/coder-sf12-build-01: tool e56c24de,
+frontend ed352600, runtime fe093e74 (observe f7eb3de9), graph b332da11;
+manifest 1788 d9520981 verified against the tree and the stage. Docs check
+282: 81 of 82 checks pass; line endings are red from the author's
+third_party/lmx_c99_bundle only (281 findings; the bytes are restored by a
+separate commit).
+
+Found outside the slice: k3_reference_places is red since the W3 set (the
+print stops at a named reference to data whose referent has no name); it
+was green until 2026-11-23. The question is sent to Sol.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

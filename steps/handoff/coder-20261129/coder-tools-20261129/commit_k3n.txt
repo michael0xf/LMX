@@ -1,0 +1,35 @@
+[coder] Carry a structural call's result described by a block as the returned Structure
+
+Step 21.7 K3n, part 1 (the book #structure-result, #return-in-data). A call's result
+described in the data by a nested block of places (`return:` with `int: first`, `int:
+second`) is the Structure the body returns, by its identity: a write through the received
+reference changes the returned Structure. Before, such a call answered 5.
+
+Design by codex (CODER-K3-NESTED-DESIGN-20261124-01-ANSWER): the block is selected once,
+when the launch is prepared, and the frame keeps it in one new field
+`LmxGraphFrame.result_description` - no marker word, no re-reading of the data at the
+return. The field is pinned by an execution root until the frame is installed and is
+marked by lmx_gc_graph_frames. The returned Structure is checked against the selected
+block by the existing lmx_graph_source_interface: only its YES is a result; a number or a
+Structure without a described field is the unsuitable type (4); a bare return or the end
+of the body leaves no result (5 where the value is consumed). A statement call keeps its
+completion under the same contract. The form of the record decides: one place or several.
+
+The frame record is written by the tool, so the chain was rebuilt as a whole: tool,
+runtime, hosted frontend, runtime again (byte-equal to the first) and Graph. No export
+changed. Structural bodies keep running by the kernel's interpreter in every mode.
+
+Evidence (steps/witnesses/graph-structure-result-20261124/notes.md): 12 graph rows
+`sc_nested_*` in interp/native/forced; the kernel self-test graph_structure_result
+(the data's `return` edge is replaced and the next generation swept inside the body:
+the frame keeps the selected block; mutants A and BC are caught); the other kernel
+self-tests as on the accepted runtime; regression of 125 rows with no difference, the
+images of the old rows equal; lmx-dev P0 receipts of every changed source. Speed: inside a native unit the
+launch functions of the paths that did not change measure as on the accepted runtime; the new path costs
+56-63 us per call. A whole interpreted loop differs by 5-8 % between the two executables, which is the
+order of a control rebuild of HEAD's kernel (4-6 %); a pre-existing growth is recorded in the plan: the
+cost of a structural call grows with the number of calls.
+
+Open: part 2, the tail `return: 1 2 3`; one wide check G1/G2 at the border after it.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

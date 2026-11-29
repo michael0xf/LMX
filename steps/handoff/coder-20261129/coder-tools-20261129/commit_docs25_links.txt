@@ -1,0 +1,27 @@
+[coder] Repair the links of the author's supplement for the layout of the project
+
+After the merge 717cb32fd a check of every relative link of every Markdown
+document under docs/spec (9970 links in 453 documents) found four more
+documents of the packet with links written for the author's layout (spec/ and
+doc_examples/ as siblings, the review notes of the issue beside spec/): they led
+to paths that do not exist here.
+
+- patterns/EXPANSION_2026-11-24.md (to the review notes and to the catalogue),
+  patterns/README.md and patterns/VALIDATION.md (to the catalogue): the six
+  links now go to ../REVIEW_NOTES.md#author-review-20261124 and to
+  ../../../tests/doc_examples/README.md;
+- the generator template patterns/tools/refresh_validation_report.py gets the
+  same two links, so that a regenerated VALIDATION.md does not bring them back;
+- the manifests are recomputed by the packet generator (two change, two are
+  reproduced byte for byte); the author's merge_doc_examples.py --check passes
+  on the repository state; the catalogue is not changed by this commit.
+
+The link check of the docs tool and the check of the merge cover only part of
+the documents; the full check is recorded as record 27 of steps/docs-edits-log.md.
+Its remaining findings are syntax mentions (](name), ](T), ](int)), a quoted
+link in the log and one old fragment of ADAPTER_ACCEPTANCE.md that was present
+before this packet.
+
+Verification: docs check OK (run 279) with every number equal to run 278.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,10 @@
+A4-GRAPH files 3 | accepted by the builder whole 3 | refused 0
+A4-GRAPH by lines: readings -3 equal -6 differing 3
+A4-GRAPH as one chunk: readings -3 equal -6 differing 3
+DIFFERENT /coder-grammar-20261127/p0mix-a4/probe/graph-rehearsal/root/dyn/absent_head_definition.lm2 | lines | exit 1 | 
+DIFFERENT /coder-grammar-20261127/p0mix-a4/probe/graph-rehearsal/root/dyn/absent_head_definition.lm2 | chunk | exit 1 | 
+DIFFERENT r-grammar-20261127/p0mix-a4/probe/graph-rehearsal/root/dyn/absent_head_definition_part.lm2 | lines | exit 1 | 
+DIFFERENT r-grammar-20261127/p0mix-a4/probe/graph-rehearsal/root/dyn/absent_head_definition_part.lm2 | chunk | exit 1 | 
+DIFFERENT er-grammar-20261127/p0mix-a4/probe/graph-rehearsal/root/dyn/absent_head_return_refused.lm2 | lines | exit 1 | 
+DIFFERENT er-grammar-20261127/p0mix-a4/probe/graph-rehearsal/root/dyn/absent_head_return_refused.lm2 | chunk | exit 1 | 
+A4-GRAPH-END

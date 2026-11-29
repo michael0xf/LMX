@@ -1,0 +1,46 @@
+== graph_mix_nested.lmx: 37 bytes, 4 LF, 0 CR
+   lines                  exit 0 | reader: PARTS parts 4 need-more 4 readings 1 equal 1 moves 3
+                          model of the print: GRAPH-PARTS parts 4 need-more 4 readings 1 equal 1
+   bytes                  exit 0 | reader: PARTS parts 37 need-more 37 readings 1 equal 1 moves 7
+                          model of the print: GRAPH-PARTS parts 37 need-more 37 readings 1 equal 1
+   chunk                  exit 0 | reader: PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+                          model of the print: (no print prepared for this way)
+   each:offsets:14,28     exit 0 | reader: PARTS parts 4 need-more 2 readings 2 equal 2 moves 4
+                          model of the print: (no print prepared for this way)
+== graph_nested_l2.lm2: 44 bytes, 6 LF, 0 CR
+   lines                  exit 0 | reader: PARTS parts 6 need-more 6 readings 1 equal 1 moves 4
+                          model of the print: GRAPH-PARTS parts 6 need-more 6 readings 1 equal 1
+   bytes                  exit 0 | reader: PARTS parts 44 need-more 44 readings 1 equal 1 moves 7
+                          model of the print: GRAPH-PARTS parts 44 need-more 44 readings 1 equal 1
+   chunk                  exit 0 | reader: PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+                          model of the print: (no print prepared for this way)
+   each:offsets:14,28     exit 0 | reader: PARTS parts 4 need-more 2 readings 2 equal 2 moves 4
+                          model of the print: (no print prepared for this way)
+== graph_nested_square_call.lmx: 44 bytes, 6 LF, 0 CR
+   lines                  exit 0 | reader: PARTS parts 6 need-more 6 readings 1 equal 1 moves 4
+                          model of the print: GRAPH-PARTS parts 6 need-more 6 readings 1 equal 1
+   bytes                  exit 0 | reader: PARTS parts 44 need-more 44 readings 1 equal 1 moves 7
+                          model of the print: GRAPH-PARTS parts 44 need-more 44 readings 1 equal 1
+   chunk                  exit 0 | reader: PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+                          model of the print: GRAPH-PARTS parts 1 need-more 1 readings 1 equal 1
+   each:offsets:14,28     exit 0 | reader: PARTS parts 4 need-more 2 readings 2 equal 2 moves 4
+                          model of the print: GRAPH-PARTS parts 4 need-more 2 readings 2 equal 2
+== graph_square_lines.lmx: 51 bytes, 9 LF, 0 CR
+   lines                  exit 0 | reader: PARTS parts 9 need-more 9 readings 1 equal 1 moves 5
+                          model of the print: GRAPH-PARTS parts 9 need-more 9 readings 1 equal 1
+   bytes                  exit 0 | reader: PARTS parts 51 need-more 51 readings 1 equal 1 moves 7
+                          model of the print: GRAPH-PARTS parts 51 need-more 51 readings 1 equal 1
+   chunk                  exit 0 | reader: PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+                          model of the print: GRAPH-PARTS parts 1 need-more 1 readings 1 equal 1
+   each:offsets:14,28     exit 0 | reader: PARTS parts 4 need-more 2 readings 2 equal 2 moves 4
+                          model of the print: (no print prepared for this way)
+== graph_refused_unclosed.lmx: 17 bytes, 3 LF, 0 CR
+   lines                  exit 0 | reader: PARTS parts 3 need-more 3 readings 1 equal 1 moves 3
+                          model of the print: GRAPH-PARTS parts 3 need-more 3 readings 1 equal 1
+   bytes                  exit 0 | reader: PARTS parts 17 need-more 17 readings 1 equal 1 moves 6
+                          model of the print: (no print prepared for this way)
+   chunk                  exit 0 | reader: PARTS parts 1 need-more 1 readings 1 equal 1 moves 1
+                          model of the print: GRAPH-PARTS parts 1 need-more 1 readings 1 equal 1
+   each:offsets:14,28     exit 1 | reader: no PARTS line
+                          model of the print: (no print prepared for this way)
+A4-MODEL-CHECK-END

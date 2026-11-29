@@ -1,0 +1,22 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_cover_native
+run
+info args
+next
+next
+next
+print entries
+print *entries
+set $n = 0
+while $n < entries->len
+  printf "row %d code %p descriptor %p\n", $n, entries->rows[$n].code, entries->rows[$n].descriptor
+  set $n = $n + 1
+end
+break lmx_copy_stack_push
+continue
+echo \n=== first push after the native cover began\n
+bt 2
+info args
+kill

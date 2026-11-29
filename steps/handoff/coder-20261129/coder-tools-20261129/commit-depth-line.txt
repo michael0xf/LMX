@@ -1,0 +1,31 @@
+[coder] Read the single-line depth form `.(E)op` by return through the common stack of the P0
+
+When the text from the opening parenthesis on is one physical line -- the sign a call on
+one line goes by -- the depth E is read in a context of the loop of fields that stops
+before the closing parenthesis and leaves it to its owner (LM_P0_FIELD_PARSE_LOOP_RETURNED_BODY).
+No look for the parenthesis comes first; the designator is read once after the return.
+
+- p0_parser.lm2: the entry by return in the depth branch of the loop; the owner reads the
+  designator after the check of `)` and resumes at its end; lm_p0_probe_returned_open gets
+  the route (1 for a call or a group, 4 for the depth form) and lm_p0_probe_returned the
+  token pointer; a quiet nested parse that fails takes back the rows it wrote into the
+  observation. The multi-line form keeps its old path. No tree of an accepted source changes.
+- l2_graph_tool.lm2: `p0 FILE bounds` checks a depth form against its ready Frame (the dot
+  before the parenthesis, `)`, the designator between the closing parenthesis and the
+  continuation, the raw head equal to the written range, the canonical `:=` for a written `:`)
+  instead of walking the bytes of the designator; an exact name may hold spaces and brackets.
+- Parser suite, 603 cases: 6 cases with the trees of the base (the exact source of Sol, the
+  next-line control, two quiet controls), 4 refused cases. Diagnostics of doubly broken
+  sources follow the reading order: `x: a .(]` gives 33 on the bracket (column 8).
+
+Set coder-depthline03 (tool 0fde8305, frontend 8f61e683, Graph 09c7f6a6), built from
+coder-assign01: parser-suite 603/0, parser-bounds 507 cases 545 rows 0 failed, 32 probes as
+written before the run, own sources and docs without a changed tree, the counter under gdb
+one search for the parenthesis less per single-line form, lmx-dev check:syntax passed. The
+wide checks of this set follow on the set of the next slice, which contains this code.
+
+Design agreed with Sol before the code (DESIGN-DEPTH-LINE-1,
+SOL-CODER-V3-RESUME-20261129).
+Witness: steps/witnesses/p0-depth-line-20261128/notes.md
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

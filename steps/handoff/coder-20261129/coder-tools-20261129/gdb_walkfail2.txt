@@ -1,0 +1,10 @@
+set pagination off
+set confirm off
+break lmx_call_note_walk_fail
+run
+up
+echo \n=== CALLER\n
+info symbol $pc
+echo \n=== INSTRUCTIONS BEFORE THE RETURN POINT\n
+x/14i $pc-60
+kill

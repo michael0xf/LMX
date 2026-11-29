@@ -1,0 +1,37 @@
+set pagination off
+set confirm off
+set breakpoint pending on
+break cer_roots_check
+run
+break lmx_graph_launch_formals
+commands
+silent
+printf ">> launch_formals\n"
+finish
+end
+break lmx_graph_call_record_reading
+commands
+silent
+printf ">> call_record_reading\n"
+finish
+end
+break lmx_graph_eval_structural
+commands
+silent
+printf ">> eval_structural\n"
+finish
+end
+break lmx_graph_call_explicit
+commands
+silent
+printf ">> call_explicit\n"
+finish
+end
+break lmx_graph_launch_prepared
+commands
+silent
+printf ">> launch_prepared\n"
+finish
+end
+continue
+quit

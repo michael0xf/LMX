@@ -1,0 +1,11 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_copy_native_finish
+run
+echo \n=== native_finish call 1\n
+info args
+echo --- work stack:\n
+print *l2_p98_8_native_work
+finish
+kill

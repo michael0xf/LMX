@@ -1,0 +1,9 @@
+[coder] Record the full list and the kernel self-tests of the set of slice 1c after its publication
+
+The set coder-g1c01 got the two receipts the sets of slices 1a and 1b hold, run
+after the publication: the full list gives 237 rows with the 48 red rows of the
+accepted state and no other, and the kernel self-tests pass 17 of 17. The
+witness says which checks were taken before the publication and which after;
+the graph set was not run on this set.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

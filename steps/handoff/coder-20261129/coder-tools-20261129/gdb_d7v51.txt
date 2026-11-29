@@ -1,0 +1,41 @@
+set pagination off
+set confirm off
+set print address on
+define poolof
+  set $found = 0
+  set $pp = $arena->arrays
+  while $pp != 0 && $found == 0
+    set $cc = $pp->head
+    while $cc != 0 && $found == 0
+      set $base = (char *) $cc->cells.array.data
+      set $top = $base + $cc->cells.array.len
+      if (char *) $arg0 >= $base && (char *) $arg0 < $top
+        set $found = $pp
+      end
+      set $cc = $cc->next
+    end
+    set $pp = $pp->next
+  end
+end
+break lmx_qualify_profile_coverage
+run
+set $arena = l2_p51_0_arena
+set $root = l2_p51_1_root
+poolof $root
+set $sel = $found->profile
+set $n = 0
+set $bound = 0
+set $profiled = 0
+while $n < $arena->native_calls.len
+  set $row = &($arena->native_calls.rows[$n])
+  if $row->code != 0
+    set $bound = $bound + 1
+    poolof $row->code
+    if $found->profile == $sel
+      set $profiled = $profiled + 1
+    end
+  end
+  set $n = $n + 1
+end
+printf "AT COVERAGE: bound rows %d, of them with the selected profile %d (root %p == code of a row: see above)\n", $bound, $profiled, $root
+kill

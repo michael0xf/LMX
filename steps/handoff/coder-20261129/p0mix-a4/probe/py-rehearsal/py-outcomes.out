@@ -1,0 +1,73 @@
+form                   source                                       | P0 admission | type lowering | Graph build | hosted frontend
+h01_call-c             x: c.abs(-7)                                 | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.abs -7)
+h01_call-py            x: py.abs(-7)                                | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.abs -7)
+h02_dotted-c           x: c.math.factorial(6)                       | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.math.factorial 6)
+h02_dotted-py          x: py.math.factorial(6)                      | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.math.factorial 6)
+h03_user_target-c      x: c.score(21)                               | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.score 21)
+h03_user_target-py     x: py.score(21)                              | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.score 21)
+h04_open-c             x: c.open(path)                              | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.open path)
+h04_open-py            x: py.open(path)                             | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.open path)
+h05_two_dots-c         x: c.a.b(1)                                  | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.a.b 1)
+h05_two_dots-py        x: py.a.b(1)                                 | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.a.b 1)
+h06_bare-c             x: c.abs                                     | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: c.abs
+h06_bare-py            x: py.abs                                    | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: py.abs
+h07_head-c             c.abs: x 1                                   | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: c.abs: x 1
+h07_head-py            py.abs: x 1                                  | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: py.abs: x 1
+h08_square-c           x: c.abs[1 2]                                | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: c.abs[1 2]
+h08_square-py          x: py.abs[1 2]                               | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: py.abs[1 2]
+h09_in_args-c          x: f(c.abs(1))                               | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (f (c.abs 1))
+h09_in_args-py         x: f(py.abs(1))                              | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (f (py.abs 1))
+h10_space_after_prefix-c x: c. .abs(-7)                               | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h10_space_after_pr ; graph: build answered 2
+h10_space_after_prefix-py x: py. .abs(-7)                              | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h10_space_after_pr ; graph: build answered 2
+h11_space_before_group-c x: c.abs (1 2)                               | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: c.abs (1 2)
+h11_space_before_group-py x: py.abs (1 2)                              | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: py.abs (1 2)
+h12_dot_tail-c         x: c..                                       | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: c..
+h12_dot_tail-py        x: py..                                      | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: py..
+h13_dot_tail_paren-c   x: c..(1)                                    | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.. 1)
+h13_dot_tail_paren-py  x: py..(1)                                   | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.. 1)
+h14_in_run-c           x: a c.abs(-7) b                             | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: a (c.abs -7) b
+h14_in_run-py          x: a py.abs(-7) b                            | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: a (py.abs -7) b
+h15_at_postfix-c       c.FILE@: p                                   | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: c.FILE@: p
+h15_at_postfix-py      py.FILE@: p                                  | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: py.FILE@: p
+h16_path_step-c        y: c.\f(1)                                   | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: y: (c.\f 1)
+h16_path_step-py       y: py.\f(1)                                  | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: y: (py.\f 1)
+h17_dotted_long-c      x: c.os.path.join(1 2)                       | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.os.path.join 1 2)
+h17_dotted_long-py     x: py.os.path.join(1 2)                      | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.os.path.join 1 2)
+h18_bracket_inside-c   x: c.buf[i](1)                               | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.buf[i] 1)
+h18_bracket_inside-py  x: py.buf[i](1)                              | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.buf[i] 1)
+h19_comment_after-c    x: c.abs(1) # a comment                      | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.abs 1)
+h19_comment_after-py   x: py.abs(1) # a comment                     | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.abs 1)
+h20_sep_closed-c       x: (c.abs(1); c.abs(2))                      | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (((c.abs 1)) ((c.abs 2)))
+h20_sep_closed-py      x: (py.abs(1); py.abs(2))                    | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (((py.abs 1)) ((py.abs 2)))
+h21_empty_eof-c        x: c.                                        | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h21_empty_eof-c.lm ; graph: build answered 2
+h21_empty_eof-py       x: py.                                       | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h21_empty_eof-py.l ; graph: build answered 2
+h22_empty_paren-c      x: c.(1)                                     | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h22_empty_paren-c. ; graph: build answered 2
+h22_empty_paren-py     x: py.(1)                                    | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h22_empty_paren-py ; graph: build answered 2
+h23_empty_space-c      x: c. (1)                                    | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h23_empty_space-c. ; graph: build answered 2
+h23_empty_space-py     x: py. (1)                                   | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h23_empty_space-py ; graph: build answered 2
+h24_empty_semicolon-c  x: (c.; a)                                   | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h24_empty_semicolo ; graph: build answered 2
+h24_empty_semicolon-py x: (py.; a)                                  | exit 1 | P0 parse error 6 at 1:8: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:8: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h24_empty_semicolo ; graph: build answered 2
+h25_empty_colon-c      c.: x 1                                      | exit 1 | P0 parse error 6 at 1:3: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:3: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h25_empty_colon-c. ; graph: build answered 2
+h25_empty_colon-py     py.: x 1                                     | exit 1 | P0 parse error 6 at 1:4: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:4: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h25_empty_colon-py ; graph: build answered 2
+h26_empty_bracket-c    x: c.[1]                                     | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:6: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h26_empty_bracket- ; graph: build answered 2
+h26_empty_bracket-py   x: py.[1]                                    | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | P0 parse error 6 at 1:7: surface head without a name after its prefix | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\h26_empty_bracket- ; graph: build answered 2
+s01_exact_name         x: `py.abs`(-7)                              | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.abs -7)
+s02_ab                 x: a.b(1)                                    | exit 1 | P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth | exit 1 | P0 parse error 6 at 1:5: unexpected dot before a designator; write .(expression)op for depth | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\s02_ab.lmx:1:5: un ; graph: build answered 2
+s03_not_a_prefix       x: pyx.abs(1)                                | exit 1 | P0 parse error 6 at 1:7: unexpected dot before a designator; write .(expression)op for depth | exit 1 | P0 parse error 6 at 1:7: unexpected dot before a designator; write .(expression)op for depth | exit 1 | graph: C:/Nyasha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/pairs\s03_not_a_prefix.l ; graph: build answered 2
+s04_c_inside_py        x: py.c.f(1)                                 | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py.c.f 1)
+s05_py_inside_c        x: c.py.f(1)                                 | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (c.py.f 1)
+s06_nothing            x: py(1)                                     | exit 0 | accepted | exit 0 | accepted | exit 0 | graph: x: (py 1)
+
+The py form against the c form with the prefix replaced (pairs where both sides have the answer): tree 19 of 19 | lowered tree 19 of 19 | graph 26 of 26
+
+The hosted frontend (feh01) on the five programs of the probe of A3, base and candidate:
+p1_py_call     base: exit 1 | ld2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/p1_py_call.lm2:3:13: return value has incompatible type
+               cand: exit 1 | ld2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/p1_py_call.lm2:3:13: return value has incompatible type
+p2_py_dotted   base: exit 1 | sha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/p2_py_dotted.lm2:2:13: unknown method
+               cand: exit 1 | sha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/p2_py_dotted.lm2:2:13: unknown method
+p3_c_call      base: exit 0 | L1 906 lines
+               cand: exit 0 | L1 906 lines
+p4_py_bare     base: exit 1 | asha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/p4_py_bare.lm2:2:8: unsupported body
+               cand: exit 1 | asha_Planet/LMX/build2/coder-grammar-20261127/p0mix-a4/probe/py-rehearsal/p4_py_bare.lm2:2:8: unsupported body
+p5_py_empty    base: exit 1 | l2trans parse error 6 at 2:11: surface head without a name after its prefix
+               cand: exit 1 | l2trans parse error 6 at 2:11: surface head without a name after its prefix

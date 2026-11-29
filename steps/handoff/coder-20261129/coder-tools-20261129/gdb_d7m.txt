@@ -1,0 +1,18 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_copy_native_finish if l2_p96_8_dst_profile != 0
+break lmx_copy_native_finish
+run
+echo \n=== calls count and args of each native_finish\n
+set $n = 0
+while $n < 6
+  printf "call %d: dst_profile %p src_arena %p dst_arena %p map %p fresh %p\n", $n, l2_p96_8_dst_profile, l2_p96_0_src_arena, l2_p96_1_dst_arena, l2_p96_4_map, l2_p96_4_map->fresh
+  if l2_p96_8_dst_profile != 0
+    echo --- the work items (descriptions to copy):\n
+    print *l2_p96_7_native_work
+  end
+  set $n = $n + 1
+  continue
+end
+kill

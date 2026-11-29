@@ -1,0 +1,16 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_tree_preflight
+run
+echo \n=== inner preflight returns:\n
+finish
+break lmx_qualify_profile_coverage
+continue
+echo \n=== coverage returns:\n
+finish
+break lmx_call_note_walk_fail
+continue
+echo \n=== note:\n
+bt 3
+kill

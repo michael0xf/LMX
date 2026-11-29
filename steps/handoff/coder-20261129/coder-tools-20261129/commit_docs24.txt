@@ -1,0 +1,26 @@
+[coder] Merge the author's documentation edition of 2026-11-24 and extend the plan
+
+The packet docs/tasks/24-Nov-2026 (committed as issued, d65a7d26b) with its expression
+grouping patch (a4a960e78) is merged into the working documents: 388 modified, 17 added and
+2 deleted files, then the 13 files of the patch. The base of the packet is our tree without
+one difference, so the merge is direct. The generated documents go through their sources
+(provenance/semantics-book.md, provenance/grammar.json): the English ones equal the author's
+state byte for byte after rendering by the accepted tool.
+
+Over the packet: the Russian text follows the English norm in six places; four manifests are
+rebuilt by the packet's generator on the final tree; three examples refused by the parser (a
+decrease of two levels without a tail cutter) are fixed with one cutter line in every place,
+JSON copies included. The examples catalogue is rebuilt (839 places, 432 texts) and all 162
+texts marked "not checked" were parsed by the accepted P0 through lmx-dev: 157 pass, 3 are
+the fixed ones, 2 are the parser debt of plan step 21.12. PDF, XLSX and statistics were not
+reconciled.
+
+The port had rewritten every grammar example without its source range; the 40 verbatim
+excerpts got their range back, so the documentation check compares them with the snapshot
+again (40, as before). Edits log: records 11-18.
+
+Plan: step group 28 (signature constructor `->` instead of `to`, `::` consumes DATA, the
+Expression grouper, examples, acceptance) and the amendments of steps 21.12, 22.5 and 26.7.
+Verified: docs check OK by the accepted tool; catalogue consistency by the lead's own check.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

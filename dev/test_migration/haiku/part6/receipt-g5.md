@@ -7,17 +7,17 @@
 
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
-| reference_state_in_frame.lm3 | PASS | build 2 | нет .expected | B | правило 18 (путь data\ не определён) | строка 31: Observed\zero := build\data\h |
-| reference_work.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 4: main\data\pending := main\data\A |
-| requirement_at_use_ok.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x) |
-| requirement_at_use_refused.lm3 | run 4 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x) |
+| reference_state_in_frame.lm3 | PASS | build 2 | нет .expected | B | правило 9/22: прежние записи Box:, sub: build (корень) не переписаны; ответ build 2, база PASS (-59) | Box: в sub build |
+| reference_work.lm3 | run 3 | run 3 | нет .expected | B | правило 18: main\data\pending := main\data\A из sub reset (DATA main пишется извне); ответы совпадают (3), значения не сверяются (-59) | main\data\pending := main\data\A |
+| requirement_at_use_ok.lm3 | PASS | run 3 | нет .expected | B | правило 18: C(data\entered := 1; ...; data\x := x) — DATA вызова пишется из тела; база PASS, попытка 3 (-59) | data\entered := 1 |
+| requirement_at_use_refused.lm3 | run 4 | run 4 | нет .expected | B | правило 18: то же, DATA вызова пишется из тела; ответы совпадают (4) (-59) | data\x := x |
 | retained_declaration_rhs_write.lm3 | run 3 | run answered 3 | answer 3 unchanged after removing data line | B | rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing the data line keeps 3) | line of Main: record (unconverted) |
 | root_callable_before_line.lm3 | PASS | run 3 | нет .expected | B | раннее обращение из R0 (-51): P_case объявлен ниже вызова int: got P_case\P(); при переносе области выше вызова PASS (d53/root_callable_above.check.lm3) | int: got P_case\P() выше @: P_case |
 | root_closed_names.lm3 | PASS | PASS | значения совпали | A | - | - |
 | root_computed_early_refused.lm3 | run 3 | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 22: fn: Prepared |
-| root_computed_namespace.lm3 | PASS | PASS | значения совпали | B | правило 18 (путь data\ не определён) | строка 24: int: made_calls make\data\calls |
+| root_computed_namespace.lm3 | PASS | PASS | значения совпали | B | PASS и значения совпали с .expected, но старые формы остаются: name:, args:, data:, code:, make\data\calls — не A (правило 1–3, 18) (-59) | make\data\calls |
 | root_frame_snapshots.lm3 | PASS | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; code changed: base PASS, attempt run answered 3 | not localized after rule 16 |
-| root_occurrence_index.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 11: int: seen data\[1]x |
+| root_occurrence_index.lm3 | run 3 | run 3 | нет .expected | B | правило 18: @: shared data[0] и data\[1]x — индексированный DATA; база PASS, попытка 3, значения расходятся (-59) | int: seen data\[1]x |
 | root_repeat_refused.lm3 | PASS | PASS | значения совпали | A | rule 15: comment quoted node[0] and shared path replaced | - |
 | saved_address.lm3 | PASS | run 3 | нет .expected | B | ограничение: корневое объявление ссылочного места @int: p (с @i или 0) даёт 3; в записи R проходит (d53/ref_decl_record.min.lm3); база PASS со старой формой @: p int @i | @int: p 0 в корне (d53/ref_decl_root.min.lm3) |
 | sc_nested_emitted_body.lm3 | run 4 | run answered 4 | after rule 16: run answered 4 | B | rule 16 applied; правило 12 (@: имя Тип не переписан) | line 7: @: result 0 |
@@ -58,4 +58,4 @@
 - 1073a6d72e7beac394b1b266f185874f2268dab5e837e98e480d7e29a88188cd  part6/attempts/g5/scan_free_name_address_first_use.lm3  (класс B)
 - a684c27777e864b41bd12ee52afd4926e5105fcf45a364325ee97641465e3283  part6/attempts/g5/scan_free_name_held.lm3  (класс B)
 - 38a5eaddd4182b7f46cf6bd8de6363889ff68fc83b2d39156f7c1951e8c10271  part6/attempts/g5/scan_free_name_held_argument.lm3  (класс B)
-- c66e3cff583e372685fe60b2d258a7965669cdeb7ea398afc07eb9db07e48075  part6/attempts/g5/decision.tsv
+- 076c696d80a9f2048af1f873f63cae86d61923a5068cee8eb62a0a58e5af6ad5  part6/attempts/g5/decision.tsv

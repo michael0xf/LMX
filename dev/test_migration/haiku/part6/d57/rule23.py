@@ -59,8 +59,15 @@ def transform(text):
     top = 0
     while top < len(out) and out[top].lstrip().startswith("#"):
         top += 1
-    obs = ["@: Observed ("] + ["    int: " + n + " " + v for n, v in moved] + [")"]
-    out = out[:top] + obs + out[top:]
+    idx = next((i for i, l in enumerate(out) if l.rstrip() == "@: Observed ("), None)
+    if idx is not None:
+        end = next(i for i in range(idx + 1, len(out)) if out[i].rstrip() == ")")
+        present = {m.group(1) for m in (re.match(r"^\s*int: (" + WORD + ") ", out[i]) for i in range(idx + 1, end)) if m}
+        add = ["    int: " + n + " " + v for n, v in moved if n not in present]
+        out = out[:end] + add + out[end:]
+    else:
+        obs = ["@: Observed ("] + ["    int: " + n + " " + v for n, v in moved] + [")"]
+        out = out[:top] + obs + out[top:]
     return NL.join(out), names
 
 

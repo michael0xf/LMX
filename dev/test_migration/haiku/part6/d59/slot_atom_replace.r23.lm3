@@ -1,0 +1,26 @@
+# A slot that began as an atom keeps no receiving requirement after writes.
+@: Observed (
+    int: first 0
+    int: second 0
+    int: third 0
+)
+@: main_case (
+    A(int: value 1)
+    B(int: value 7)
+    C(int: value 9)
+    Slots(A)
+    int: j 41
+    main:
+        Slots[0] := B
+        Observed\first := Slots[0]\value
+        Slots[0] := @j
+        Observed\second := Slots\j
+        Slots[0] := C
+        Observed\third := Slots[0]\value
+    end: main
+)
+main_case\main()
+int: first Observed\first
+int: second Observed\second
+int: third Observed\third
+

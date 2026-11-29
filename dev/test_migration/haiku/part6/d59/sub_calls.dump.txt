@@ -1,0 +1,73 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/sub_calls.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+add_case:
+    int: delta 2
+    int: sum 0
+    add:
+        finally: (:= sum (sum + 10))
+        :=: sum (sum + delta)
+    end: add
+end: add_case
+add_case\add()
+add
+int: first ((add \ data) \ sum)
+add: 3
+int: second ((add \ data) \ sum)
+call: add
+int: third ((add \ data) \ sum)
+main_case:
+    Other:
+        int: sum 100
+    end: Other
+    main:
+        call: Other add
+    end: main
+end: main_case
+main_case\main()
+int: other_sum (((main \ data) \ Other) \ sum)
+int: own_sum ((add \ data) \ sum)
+early_case:
+    int: x
+    int: value 0
+    early:
+        finally: (:= value (value + 10))
+        :=: value x
+        if: (x > 0) ((return))
+        :=: value 99
+    end: early
+end: early_case
+early_case\early(5)
+int: early_value ((early \ data) \ value)
+normal_case:
+    normal:
+        :=: late 7
+        int: late
+        finally: (:= late (late + 1))
+    end: normal
+end: normal_case
+normal_case\normal()
+int: normal_value ((normal \ data) \ late)
+wrapper_case:
+    int: total 4
+    return: int
+    wrapper:
+        capture_case\capture()
+        capture_case:
+            int: seen 0
+            capture: (:= seen total) (:= total (total + 1))
+        end: capture_case
+        return: ((((capture \ data) \ seen) * 10) + total)
+    end: wrapper
+end: wrapper_case
+int: nested_value wrapper_case\wrapper()
+outer_case:
+    int: trace 0
+    outer:
+        finally: (:= trace (trace + 1))
+        finally: (return)
+        :=: trace 2
+    end: outer
+end: outer_case
+outer_case\outer()
+int: outer_trace ((outer \ data) \ trace)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2165

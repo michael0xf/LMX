@@ -1,0 +1,20 @@
+# Witness: one declaration with two formals; the second formal takes its default when one value is given
+# Перевод (правило 48, форма batch-20) (пин: seen 75).
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    int: a
+    int: b 5
+    return: int
+    f(
+        return: a * 10 + b
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := FArea\f(7)
+    end: main
+)
+main_case\main()

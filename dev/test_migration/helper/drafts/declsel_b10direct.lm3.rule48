@@ -1,0 +1,19 @@
+# Witness: fncall(Self\return; Self\code) calls the function Self through its own parts, its return and its code: the value is 7.
+# Norm: the book #call-receivers, #declaration-selection (its table), #admission; the plan #two-kinds-of-receivers-plan item 1; R65-R68, R71, R76; fable R101.
+# Перевод (правило 48): окружение — областями; конструкция fncall(…; …) через собственные части сохранена.
+@: Observed (
+    int: seen 0
+)
+@: SelfArea (
+    return: int
+    Self(
+        return: 7
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := fncall(SelfArea\Self\return; SelfArea\Self\code)
+    end: main
+)
+main_case\main()

@@ -1,0 +1,27 @@
+# Witness: one declaration with two formals; the Structure argument fits the first formal whole, its fields do not fit the formals
+# Перевод (правило 48, форма batch-20): A целым в @: v, n по умолчанию 3 (пин: seen 73).
+@: Observed (
+    int: seen 0
+)
+@: TwoArea (
+    @: v M
+    int: n 3
+    return: int
+    two(
+        return: v\x * 10 + n
+    )
+)
+@: main_case (
+    @: M (
+        int: x 0
+    )
+    @: A (
+        int: x 7
+        int: y 8
+    )
+    main:
+        int: k 0
+        Observed\seen := TwoArea\two(A)
+    end: main
+)
+main_case\main()

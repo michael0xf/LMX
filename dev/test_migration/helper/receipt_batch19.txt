@@ -1,34 +1,24 @@
-batch 19 receipt - helper - первые 14 файлов graph a-m: construction_shape_* (11), construction_paths_fn_data,
-construction_path_ambiguous, copy_ambiguous_refused
-(базы прогоны по всем; правило 47 — прямых имён вперёд в файлах нет; правило 48 применено: одна Observed,
-формалы-ссылки той же записью, main_case-пути не требовались)
+batch 19 receipt v2 - helper - поправки -50 применены
 
-A (8) — все базы ЖИВЫ (прежние тексты исполняются целиком, выход 0), переводы совпадают:
-- construction_shape_free: --exit 0 PASS (run-2057), Observed result 7.
-- construction_shape_missing: effects 0 (мёртвый вызов if: 0).
-- construction_shape_order: effects 0 (порядок фактических сохранён, правило 45).
-- construction_shape_presence: effects 0 (умолчание-вызов, const:, @: p 0 сохранены).
-- construction_shape_controls: exit 0 (run-2058); позиционный/именованный/whole вызовы; c.FILE (правило 33) мёртв в if: 0.
-- construction_shape_zero_word: формал @: p `0` сохранён.
-- construction_path_ambiguous (негативный): база 5 = черновик 5 (run-2063) — неоднозначность пути S\f отказывает одинаково;
-  наблюдение: повтор имён методов в области отказывает, не затеняет (уточнение правила 29).
-- copy_ambiguous_refused (негативный): база 3 = черновик 3 (run-2061); формы data:/return:/code: сохранены.
+1) construction_shape_controls — ИСПРАВЛЕН и A восстановлен: Observed дополнен int: effects 0; прежние записи
+sub main восстановлены явными записями из корня (значения корневых мест — места кадра, правила 16/26).
+RUN (run-2102) --exit 0 PASS: positional 7, named 7, whole 9, effects 0 — все прежние значения на месте.
 
-B (6):
-- construction_shape_path_group: база 0 (живая) -> черновик 5 (run-2058); правило 30 (call(Holder)) + whole-фактический. drafts/.
-- construction_paths_fn_data: база 0 -> черновик 3 (run-2058/2059, ДВЕ орфографии FArea\f\data и голое f\data); ссылки на
-  части fn из внешнего места — маршрут не решён. drafts/.
-- construction_shape_duplicate / unknown / nested / for_body: базы build 5 -> черновики 0 (run-2060) — отказы НЕ
-  воспроизведены в форме области; причины не установлены, наблюдения маршрутов записаны. drafts/.
+2) construction_path_ambiguous и copy_ambiguous_refused — ПЕРЕКЛАССИФИЦИРОВАНЫ в B (история) по правилу 45/29:
+прежний вердикт о неоднозначности после затенения не переносится; отказ принятого интерпретатора (5=5, 3=3) —
+старое поведение, правило из него не уточняется. Тексты в drafts/. Наблюдения сохранены в карточках.
 
-Остаток партии 19 (6 файлов, следующая очередь): construction_paths (15), construction_paths_owned_data (7),
-copy_binding_walk, copy_callable_current, copy_named_parts, copy_* refused-трио.
+3) МЕТОД ЗНАЧЕНИЙ изменён (-50): сравнение по ВСЕМ записям конечного графа, включая корневые числа
+(например int: done 1), а не только Observed; прогон с выходом 0 значений не доказывает. Внедрено в
+comparison-скрипты (разбор корневых int-строк конечного дампа вместе с Observed).
 
-Самопроверка: fn:/sub: — 0, CR/TAB — 0, байты <32 — нет (guard -48), значения/коды из логов тех же файлов
-(run-2057…2063). Инцидент черновой дописки с заглушками « сам» перехвачен guard'ом и переделан до отправки.
+CLASSES batch 19 v2 (14 файлов): A 6 / B 8.
+A: shape_free (7), shape_missing (effects 0), shape_order (0), shape_presence (0), shape_controls (7/7/9/0 — исправлен),
+shape_zero_word (формал @: p `0` сохранён).
+B: shape_path_group (0→5, правило 30), paths_fn_data (0→3, две орфографии, части fn), shape_duplicate/unknown/
+nested/for_body (build 5 → 0, отказы не воспроизведены), path_ambiguous + copy_ambiguous (история, -50).
 
-CLASSES batch 19: A 8 / B 6.
 Хэши (по буквам, после последней записи):
-cards.tsv 893d3070b91c0ff8e179005138173c9c0e81c97333b1f48256bae9f58f4ab7c4
+cards.tsv b72e68c1efee6d57af167ec4b6dc82965c0880c1107f356d4f01c05b4b5c0c78
 receipt_batch19.txt (после записи — в письме)
 questions.md f26dea49…, batch18 9d9e810c….

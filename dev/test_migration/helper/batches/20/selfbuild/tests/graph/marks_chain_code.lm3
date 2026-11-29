@@ -1,0 +1,15 @@
+# Witness: a chain of marks on one declaration gives the declared fields all of the chained marks; the sum is read.
+# Перевод (правило 48, -67): private снят (правило 13/20 — снятый ресивер); остальная цепь пометок — предмет; цепи из трёх и двух пометок сохранены.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    const: int: a 1
+    const: int: b 2
+    independent: const: immutable: int: c 3
+    main:
+        int: k 0
+        Observed\seen := a * 100 + b * 10 + c
+    end: main
+)
+main_case\main()

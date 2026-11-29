@@ -1,0 +1,25 @@
+# Witness: const fields written inside Data and launched by the path Data\Code(), over parent(Code) = Data (пин: seen 12345678).
+# Перевод (правило 48): Data — область с const-полями и Code; запуск по пути сохранён.
+@: Observed (
+    int: seen 0
+)
+@: Data (
+    immutable: int: a 1; int: b 2
+    immutable(int: c 3; int: d 4)
+    immutable:
+        int: e 5
+        int: f 6
+    immutable: int: g 7
+    immutable(int: h 8)
+    return: int
+    Code(
+        Observed\seen := a * 10000000 + b * 1000000 + c * 100000 + d * 10000 + e * 1000 + f * 100 + g * 10 + h
+    )
+)
+@: main_case (
+    main(
+        int: k 0
+        Data\Code()
+    )
+)
+main_case\main()

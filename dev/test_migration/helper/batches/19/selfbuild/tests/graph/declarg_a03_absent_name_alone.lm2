@@ -1,0 +1,15 @@
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: HArea (
+    @: it
+    int: y 6
+    return: int
+    h(
+        return: y
+    )
+)
+
+Observed\seen := HArea\h(int: item 5)
+

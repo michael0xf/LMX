@@ -1,0 +1,15 @@
+# CONTROL for declarg_a06: both actuals positional h(5; 4); the call passes: x 5, y 4, seen 54.
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: HArea (
+    int: x 3
+    int: y 6
+    return: int
+    h(
+        return: x * 10 + y
+    )
+)
+
+Observed\seen := HArea\h(5; 4)

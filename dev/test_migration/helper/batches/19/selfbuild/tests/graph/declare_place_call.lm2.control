@@ -1,0 +1,16 @@
+# CONTROL for declare_place_call: the colon form replaced by the write i := f(); the call passes:
+# calls 1 (f executed).
+@: Observed (
+    int: calls 0
+    int: after 0
+)
+@: FArea (
+    return: int
+    f(
+        Observed\calls := Observed\calls + 1
+        return: 7
+    )
+)
+
+int: i 1
+i := FArea\f()

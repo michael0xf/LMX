@@ -1,0 +1,16 @@
+# CONTROL for declarg_a01: the declaration actual replaced by the positional 5; the call passes:
+# a 5, b 2 (default), seen 52.
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: GArea (
+    int: a 1
+    int: b 2
+    return: int
+    g(
+        return: a * 10 + b
+    )
+)
+
+Observed\seen := GArea\g(5)

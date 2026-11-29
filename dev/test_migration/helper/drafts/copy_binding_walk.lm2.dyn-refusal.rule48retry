@@ -1,6 +1,6 @@
 # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
-# Правила 47/48 (-52): всё вложено в DATA кейса binding_case (порядок point_fields); пути от видимых имён
-# (LeafArea\leaf\data\count, held\data\count); main кейса пишет Observed напрямую.
+# Правило 48-расширение (-54): DATA прежней fn читается путём ОТ ИМЕНИ ОБЛАСТИ (LeafArea\data\count);
+# чтение через ссылку h — путь от h (held\data\count). Кейс-структура правила 48.
 @: Observed (
     int: source_call 0
     int: held_call 0
@@ -20,7 +20,7 @@
     main(
         Observed\source_call := LeafArea\leaf()
         Observed\held_call := held()
-        Observed\source_count := LeafArea\leaf\data\count
+        Observed\source_count := LeafArea\data\count
         Observed\held_count := held\data\count
     )
 )

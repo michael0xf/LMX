@@ -532,7 +532,7 @@ discover all nested DATA tests.
 
 Keep admission stages distinct. Construction establishes known interface facts
 without speculative user/default/test execution. Reached interpreter calls use
-standard `satisfies`, with admission facts scoped to their operation or reception. Reuse an established match within that scope. For `dynamic: x`, emit the outstanding type check before the native L3 operation. Native L2 needs no blanket runtime check. Explicit `satisfies` is executed in either
+standard `satisfies`, with admission facts scoped to their operation or reception. Reuse an established match within that scope. For `dynamic: x`, emit the outstanding type check before the native L3 operation. In both native levels, writing to `dynamic: x` and passing its value to another place use the same `satisfies` and `throws` as in the interpreter. Explicit `satisfies` is executed in either
 path. Required checks at an actual reception and actual-value conversion checks
 remain in force, without a blanket rerun after every write.
 

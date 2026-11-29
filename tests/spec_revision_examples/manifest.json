@@ -430,7 +430,7 @@
           "line": 2353,
           "open_line": 2352,
           "close_line": 2362,
-          "source_sha256": "9a131625a636dbc22b9e4152dd263cdac406dce9d6a46f555a48255a62314845",
+          "source_sha256": "c72bb5a41cc3c928d3dc0917edaa561da3e18110b4b4ac6e60fb1dc17f68ee99",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         },
         {
@@ -439,7 +439,7 @@
           "line": 2177,
           "open_line": 2176,
           "close_line": 2186,
-          "source_sha256": "3b5ffe93faae270983b95abe6ea3926090c964f925d07c0f77ef9a4705247e97",
+          "source_sha256": "228053420fd9ee5b3eedb771442932aa19fa635b8ab097e30b0b5740ce05115b",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         }
       ],
@@ -476,7 +476,7 @@
           "line": 2372,
           "open_line": 2371,
           "close_line": 2382,
-          "source_sha256": "9a131625a636dbc22b9e4152dd263cdac406dce9d6a46f555a48255a62314845",
+          "source_sha256": "c72bb5a41cc3c928d3dc0917edaa561da3e18110b4b4ac6e60fb1dc17f68ee99",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         },
         {
@@ -485,7 +485,7 @@
           "line": 2196,
           "open_line": 2195,
           "close_line": 2206,
-          "source_sha256": "3b5ffe93faae270983b95abe6ea3926090c964f925d07c0f77ef9a4705247e97",
+          "source_sha256": "228053420fd9ee5b3eedb771442932aa19fa635b8ab097e30b0b5740ce05115b",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         }
       ],
@@ -519,19 +519,19 @@
         {
           "doc": "docs/spec/LMX_semantics.en.md",
           "block": 22,
-          "line": 2425,
-          "open_line": 2424,
-          "close_line": 2440,
-          "source_sha256": "9a131625a636dbc22b9e4152dd263cdac406dce9d6a46f555a48255a62314845",
+          "line": 2427,
+          "open_line": 2426,
+          "close_line": 2442,
+          "source_sha256": "c72bb5a41cc3c928d3dc0917edaa561da3e18110b4b4ac6e60fb1dc17f68ee99",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
           "block": 22,
-          "line": 2249,
-          "open_line": 2248,
-          "close_line": 2264,
-          "source_sha256": "3b5ffe93faae270983b95abe6ea3926090c964f925d07c0f77ef9a4705247e97",
+          "line": 2251,
+          "open_line": 2250,
+          "close_line": 2266,
+          "source_sha256": "228053420fd9ee5b3eedb771442932aa19fa635b8ab097e30b0b5740ce05115b",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         }
       ],
@@ -720,7 +720,7 @@
           "line": 49,
           "open_line": 48,
           "close_line": 61,
-          "source_sha256": "609d33c86c0a079798ae9ba12e2ecf74089f97ea815d3ef0ba2e9f9efe6c8663",
+          "source_sha256": "44201ff0d2618b40503e399b90f6a1a8595721b4cd707eebc49cf97003705193",
           "normalized_code_sha256": "fe2f965e7b12eb08e2f652657810f77a66ff0ab22eae5e5a58daacd7551fad82"
         }
       ],

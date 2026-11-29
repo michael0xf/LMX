@@ -661,7 +661,7 @@ The receiver opts into contextual binding: **a visible `dynamic` declaration per
 
 `dynamic: x` has no separate non-dynamic counterpart with a computed type: type computation and receiving dynamic permission form one declaration. `dynamic: int: x` keeps dynamic permission and fixes int. This does not restrict computed values of explicitly typed variables or ordinary type expressions.
 
-For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
+For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. When writing to `dynamic: x` or passing its value to another place, native L2 and L3 use the same setters with `satisfies` and `throws` as the interpreter. This rule applies to the declaration with no written type. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
 <a id="binding-autofill"></a>
 **Own input/local.** Explicit actual → own ready value/initializer → caller filling only for a dynamic empty receiving declaration → ordinary uninitialized/unresolved state. A computed initializer is not absent because it has not run. Own places keep their own writes. An explicit actual and a default are not replaced by a same-named caller local. Input requiredness still participates in ordinary selection; hidden binding does not rescue a rejected call.
@@ -1005,7 +1005,7 @@ Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 
 - Clean-graph construction checks statically known interfaces without executing candidate bodies,
   computed initializers or `test`.
-- Native L2 does not add a blanket runtime `satisfies` check. In native L3 an outstanding requirement on a use of `dynamic: x` is checked against the actual type before the operation. An explicitly written `satisfies`
+- The setters for `dynamic: x` with no written type apply the common `satisfies` in the interpreter and in native L2 and L3. In native L3 an outstanding requirement on a use of `dynamic: x` is checked against the actual type before the operation. An explicitly written `satisfies`
   remains an ordinary reached operation.
 - The interpreter uses the standard `satisfies` automatically at reached calls. It neither runs
   a second validator nor pre-walks unused branches. Dynamic reception uses this same admission

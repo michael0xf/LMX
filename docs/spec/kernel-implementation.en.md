@@ -664,7 +664,7 @@ The receiver opts into contextual binding: **a visible `dynamic` declaration per
 
 `dynamic: x` has no separate non-dynamic counterpart with a computed type: type computation and receiving dynamic permission form one declaration. `dynamic: int: x` keeps dynamic permission and fixes int. This does not restrict computed values of explicitly typed variables or ordinary type expressions.
 
-For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
+For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. When writing to `dynamic: x` or passing its value to another place, native L2 and L3 use the same setters with `satisfies` and `throws` as the interpreter. This rule applies to the declaration with no written type. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
 <a id="binding-autofill"></a>
 **Own input/local.** Explicit actual → own ready value/initializer → caller filling only for a dynamic empty receiving declaration → ordinary uninitialized/unresolved state. A computed initializer is not absent because it has not run. Own places keep their own writes. An explicit actual and a default are not replaced by a same-named caller local. Input requiredness still participates in ordinary selection; hidden binding does not rescue a rejected call.
@@ -820,7 +820,7 @@ field requirement merely because that slot once contained a different value.
 `sys\check`, `sys\checkL3`, and `sys\translate` reuse the necessary common builder/checker parts.
 Checking executes neither arbitrary user initializers nor `test`. Construction establishes known
 candidate interface facts; reached interpreter calls invoke standard `satisfies`, including the
-required receiving checks and its scoped correspondence. A prepared call reuses an established match within its scope. At a use of `dynamic: x`, native L3 checks the operation's type requirement if it depends on the received value. Native L2 needs no blanket runtime check. An explicitly written `satisfies` executes in either path. Actual-value
+required receiving checks and its scoped correspondence. A prepared call reuses an established match within its scope. At a use of `dynamic: x`, native L3 checks the operation's type requirement if it depends on the received value. In both native levels, writing to `dynamic: x` and passing its value to another place use the same `satisfies` and `throws` as in the interpreter. An explicitly written `satisfies` executes in either path. Actual-value
 conversion/range checks remain in force. A separate build/test phase, run in interpretation mode on the graph being accepted after clean-graph construction and L1/C generation and before machine compilation, runs
 checks reached through ordinary build/test receiver contracts, without a recursive DATA-test scan.
 Neither phase introduces blanket rechecking after every primitive write or graph mutation.

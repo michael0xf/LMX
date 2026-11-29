@@ -385,7 +385,7 @@ counting, after which only named actuals are allowed.
 The common `satisfies` supplies structural/signature admission and the required
 behavioral checks. Construction checks a known candidate's interface without
 running its body, initializers, or `test`. The interpreter invokes standard
-`satisfies` at reached call admissions. Native code reuses valid proofs. Native L3 checks the type requirement at a use of `dynamic: x` when it depends on the actual value. Native L2 requires no blanket runtime check. An explicitly written
+`satisfies` at reached call admissions. Native code reuses valid proofs. Native L3 checks the type requirement at a use of `dynamic: x` when it depends on the actual value. In both native levels, writing to `dynamic: x` and passing its value to another place use the same `satisfies` and `throws` as in the interpreter. An explicitly written
 `satisfies` runs in either path. Reused admission facts belong to `satisfies`
 within the established operation/reception scope, not to a new persistent
 namespace or resolution store.

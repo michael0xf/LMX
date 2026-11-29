@@ -73,7 +73,7 @@ The flat formal `[]int: a` admits a `[2][3]int` matrix, and `length(a)` is 6. Se
 | Graph construction, known candidate | Applicable interface requirements are checked without executing the candidate body, initializers, or `test`. |
 | Build/test phase, interpreted on the graph being accepted, after the clean graph and L1/C and before machine compilation | Checks reached through the ordinary build/test receiver contracts execute; their checkers may call candidates. This is not recursive discovery of every nested DATA test. |
 | Reached interpreted call | The interpreter invokes standard `satisfies` for admission, including the checks required at that receiving site. Concrete field maps and value-dependent admission facts remain scoped to their operation/reception. |
-| Prepared native call | The prepared contract is used without an automatic runtime `satisfies` call. Required actual-value conversion checks retain their contract. |
+| Prepared native call | An established match is reused within its scope. For `dynamic: x`, native L3 checks a use's type requirement if it depends on the received value. Native L2 needs no blanket runtime check. Required actual-value conversion checks retain their contract. |
 | Explicit `satisfies` | The written operation executes in both native and interpreted code. |
 | First required check returns `0` | That admission stops immediately; its remaining checks do not execute. |
 
@@ -643,6 +643,8 @@ The receiver opts into contextual binding: **a visible `dynamic` declaration per
 `dynamic: int: x` combines dynamic permission with an ordinary explicitly typed declaration. `dynamic: x` is a full declaration with a computed type. In the actual DATA/parent either is an argument position; in CODE either is an ordinary own local. Reflection, signature matching and partial application retain that position and the written type computation. They must not omit it, pretend it is a free-name-only mark, or substitute universal `@`. Types are determined by the ordinary admitted actual/source rules, using the original declaration and its context.
 
 `dynamic: x` has no separate non-dynamic counterpart with a computed type: type computation and receiving dynamic permission form one declaration. `dynamic: int: x` keeps dynamic permission and fixes int. This does not restrict computed values of explicitly typed variables or ordinary type expressions.
+
+For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
 <a id="binding-autofill"></a>
 **Own input/local.** Explicit actual → own ready value/initializer → caller filling only for a dynamic empty receiving declaration → ordinary uninitialized/unresolved state. A computed initializer is not absent because it has not run. Own places keep their own writes. An explicit actual and a default are not replaced by a same-named caller local. Input requiredness still participates in ordinary selection; hidden binding does not rescue a rejected call.

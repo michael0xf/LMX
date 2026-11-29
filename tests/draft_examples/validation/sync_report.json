@@ -41,7 +41,7 @@
     "docs/runtime_server/examples/01_table_and_tree.lmx": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
     "docs/runtime_server/examples/02_user_ask.lmx": "39b4f8b94396f91aa92fd86486bfbd661a7be95928c7b8bbc77fd7ab29b0434b",
     "docs/runtime_server/examples/03_local_messages.lmx": "289d8a8042f6357cb8786771d0f6477ccd75eb6ccfb2fefa6abc6de8368c32ce",
-    "docs/spec/LMX_semantics.en.md": "0f10dcab0d2cab8745e0d9bcb7a2b202d9c2a6706caa30d72c642494ddc42c3a",
+    "docs/spec/LMX_semantics.en.md": "9a131625a636dbc22b9e4152dd263cdac406dce9d6a46f555a48255a62314845",
     "tests/draft_examples/README.md": "192202fc308079ce343b804d7372f4ed8f18a6149d976096af23d0796ad2ca50",
     "tests/draft_examples/cases.json": "bf2ac03f2b32f4fe44a5ace19d7e2ea4baf0d7fc4aa7aaa40c0802b4fd03aa13",
     "tests/draft_examples/check_sync.py": "d482df93e83b5802259f99b4833cac0f70ccb922e0d9ccd676e3d7ea08e5cdad",

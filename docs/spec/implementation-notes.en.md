@@ -141,8 +141,7 @@ context as another source, and separate operations do not share an implicit comb
 The interpreter consumes the current source graph under the ordinary role and namespace rules;
 it does not depend on saved translator preparation. Construction establishes known candidate
 interface facts without executing bodies, initializers, or `test`. Reached interpreted calls
-invoke standard `satisfies`; prepared native calls use their prepared contracts without an
-automatic runtime `satisfies`. An explicitly written `satisfies` executes in either path.
+invoke standard `satisfies`. Prepared machine code reuses established matches within their scope. For `dynamic: x`, native L3 checks a use's type requirement if it depends on the received value. Native L2 needs no blanket runtime check. An explicitly written `satisfies` executes in either path.
 Reused admission facts remain within their established operation/reception scope, not a second
 persistent namespace or admission store.
 Candidate selection does not speculatively run assignments/defaults/converters/tests once per

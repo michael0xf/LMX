@@ -263,8 +263,8 @@
     },
     {
       "path": "KERNEL_REQUIREMENTS.md",
-      "bytes": 41551,
-      "sha256": "03ede68410d12d85f280b76157ed40fc9687cb9aae1deefaad96daf09d4b865b"
+      "bytes": 41939,
+      "sha256": "2ea51b21f60549b658d3eae21874b31344a449f5ee1f37553441c14cafc4cd1b"
     },
     {
       "path": "LMX_Receivers.lmx",

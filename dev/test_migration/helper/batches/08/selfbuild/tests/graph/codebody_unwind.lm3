@@ -1,0 +1,16 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# п.3: накопление trace перенесено в shared\Observed\trace (явное место данных корня); порядок finally и значения прежние
+# Правило 44 (пересмотр -37): корневой результат пишется в Observed прямо из корня (релея main/observe больше не нужно —
+# он был обходом прежнего контракта публикации); порядок finally и значения прежние.
+@: Observed (int: result 0; int: trace 0)
+@: OrderedArea (
+    return: int
+    ordered(
+        finally: Observed\trace := Observed\trace * 10 + 1
+        finally: (Observed\trace := Observed\trace * 10 + 2)
+        finally: ((Observed\trace := Observed\trace * 10 + 3))
+        return: 9
+    )
+)
+
+Observed\result := OrderedArea\ordered()

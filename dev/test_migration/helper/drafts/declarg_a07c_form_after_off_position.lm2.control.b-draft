@@ -1,0 +1,23 @@
+# CONTROL for declarg_a07c: differs only in the offset — y named ON its own position (the form first,
+# y := 4 second); the counter stays on: seen 4, calls 0.
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: ProducerArea (
+    return: int
+    producer(
+        Observed\calls := Observed\calls + 1
+        return: 7
+    )
+)
+@: HArea (
+    @: it Any
+    int: y 0
+    return: int
+    h(
+        return: y
+    )
+)
+
+Observed\seen := HArea\h(int: item ProducerArea\producer(); y := 4)

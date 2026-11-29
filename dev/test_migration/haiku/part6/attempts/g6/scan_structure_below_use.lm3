@@ -1,0 +1,16 @@
+# The declaration of a Structure is visible in both directions too: `length(Pt)` stands above the declaration of Pt in the data part of the same body.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: seen 0
+    int: after 0
+)
+@: main_case (
+    Pt: a b c
+    main:
+        Observed\seen := 5
+        int: n length(Pt)
+        Observed\after := n
+    end: main
+)
+main_case\main()
+

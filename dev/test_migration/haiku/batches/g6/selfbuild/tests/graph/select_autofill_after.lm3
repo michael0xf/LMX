@@ -1,0 +1,21 @@
+# book #selection-examples: only f(int a; int b), the caller b = 6: f(5) is selected without b, then autofill may fill b
+# (the book, #declaration-selection, #binding-autofill).
+@: Observed (
+    int: seen 0
+)
+@: f_case (
+    int: a
+    int: b
+    return: int
+    f:
+        return: a * 10 + b
+    end: f
+)
+@: main_case (
+    int: b 6
+    main:
+        Observed\seen := f_case\f(5)
+    end: main
+)
+main_case\main()
+

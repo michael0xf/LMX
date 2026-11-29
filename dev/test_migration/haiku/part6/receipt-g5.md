@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g5 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 2, B 16, C 2; B без попытки: 0.
+Итог: A 2, B 18, C 0; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -11,7 +11,7 @@
 | reference_work.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 4: main\data\pending := main\data\A |
 | requirement_at_use_ok.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x) |
 | requirement_at_use_refused.lm3 | run 4 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x) |
-| retained_declaration_rhs_write.lm3 | run 3 | run answered 3 | after rule 16: run answered 3 | C | Observed path (rule 16); code equal to base, control not written (C open) | - |
+| retained_declaration_rhs_write.lm3 | run 3 | run answered 3 | answer 3 unchanged after removing data line | B | rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing the data line keeps 3) | line of Main: record (unconverted) |
 | root_callable_before_line.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
 | root_closed_names.lm3 | PASS | PASS | значения совпали | A | - | - |
 | root_computed_early_refused.lm3 | run 3 | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 22: fn: Prepared |
@@ -21,7 +21,7 @@
 | root_repeat_refused.lm3 | PASS | PASS | значения совпали | A | - | - |
 | saved_address.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
 | sc_nested_emitted_body.lm3 | run 4 | run answered 4 | after rule 16: run answered 4 | B | rule 16 applied; правило 12 (@: имя Тип не переписан) | line 7: @: result 0 |
-| sc_result_as_actual.lm3 | run 3 | run answered 3 | after rule 16: run answered 3 | C | Observed path (rule 16); code equal to base, control not written (C open) | - |
+| sc_result_as_actual.lm3 | run 3 | run answered 3 | answer 3 unchanged after removing separator | B | rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing separator keeps 3) | line of Main: record (unconverted) |
 | scan_callable_below_call.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
 | scan_free_name_address_assigned.lm3 | PASS | run 4 | нет .expected | B | код/фаза/значения: база PASS, попытка run 4; нет .expected | не локализован (старые формы не найдены) |
 | scan_free_name_address_first_use.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
@@ -44,7 +44,7 @@
 - a2111052d5d0c383a8788273e552b566748c4ec36c3ceb9a8a167d8b823b5328  part6/attempts/g5/reference_work.lm3  (класс B)
 - bf1f5043e7fc5d007c68ff0a2439c176f39dc9902781f066e74dba66c34754c5  part6/attempts/g5/requirement_at_use_ok.lm3  (класс B)
 - 21469e6d401f9e9f5e0195da77d7246917420f88e9f080208e19b313018adaf2  part6/attempts/g5/requirement_at_use_refused.lm3  (класс B)
-- 87b980f029f5ab06ebcccb2a04017facd00a83c5990c62413186dfa9dcb8bfea  part6/attempts/g5/retained_declaration_rhs_write.lm3  (класс C)
+- 87b980f029f5ab06ebcccb2a04017facd00a83c5990c62413186dfa9dcb8bfea  part6/attempts/g5/retained_declaration_rhs_write.lm3  (класс B)
 - 4133a2ad331e11f41426757d72f18360e14dbe89037712b138600f412b48cdda  part6/attempts/g5/root_callable_before_line.lm3  (класс B)
 - 0d557105a387d95766969aeff34da2875a226f4f008eb5d448e7beefd8cc4b83  part6/attempts/g5/root_closed_names.lm3  (класс A)
 - 92cbeb0790d5d5b4ce4dd0cd383b8cd1ab3d0c1b6a9c818ff879ba774e53308d  part6/attempts/g5/root_computed_early_refused.lm3  (класс B)
@@ -54,10 +54,10 @@
 - de9331115be15471de7e49e7014fd9b6984d4ad46ab942a535f88f2a9c0f75a9  part6/attempts/g5/root_repeat_refused.lm3  (класс A)
 - 5aba64d473fd5643730305967ac5dd317e81002d77eca014dbbb191914e292ad  part6/attempts/g5/saved_address.lm3  (класс B)
 - a2bb1706590fe93b5a42efb6357d50e009cd08984ace08b159d5dc30173c381c  part6/attempts/g5/sc_nested_emitted_body.lm3  (класс B)
-- 7474860d2b84759536ebc0a76c3100d1acace80504289624db3e12a2b609f1eb  part6/attempts/g5/sc_result_as_actual.lm3  (класс C)
+- 7474860d2b84759536ebc0a76c3100d1acace80504289624db3e12a2b609f1eb  part6/attempts/g5/sc_result_as_actual.lm3  (класс B)
 - 7a7fde9e89f31a92128cc875b4f8a1faf308fa9f269f5747f42c37bc738ed0ea  part6/attempts/g5/scan_callable_below_call.lm3  (класс B)
 - e8f9da399fbc897f6993ffa7a5d2a2d13be95901f269c3a28ef59be0a874fe8e  part6/attempts/g5/scan_free_name_address_assigned.lm3  (класс B)
 - 1073a6d72e7beac394b1b266f185874f2268dab5e837e98e480d7e29a88188cd  part6/attempts/g5/scan_free_name_address_first_use.lm3  (класс B)
 - a684c27777e864b41bd12ee52afd4926e5105fcf45a364325ee97641465e3283  part6/attempts/g5/scan_free_name_held.lm3  (класс B)
 - 38a5eaddd4182b7f46cf6bd8de6363889ff68fc83b2d39156f7c1951e8c10271  part6/attempts/g5/scan_free_name_held_argument.lm3  (класс B)
-- 0534e086a9a4ace0024140aa6cd261221ff1eb6607c76ed6da971eab2ef6cfb6  part6/attempts/g5/decision.tsv
+- ca7e1d6ec51b9871c585dc17f917805db4e072a81b510c52945c91f1fe1006c8  part6/attempts/g5/decision.tsv

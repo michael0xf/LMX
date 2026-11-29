@@ -1,0 +1,19 @@
+# book #selection-examples: h(int x), Arg holds int: x 9, the whole Arg does not fit: E with one field, h gets 9 (book #declaration-selection).
+@: Observed (
+    int: seen 0
+)
+@: h_case (
+    int: x
+    return: int
+    h:
+        return: x
+    end: h
+)
+@: main_case (
+    Arg(int: x 9)
+    main:
+        Observed\seen := h_case\h(Arg)
+    end: main
+)
+main_case\main()
+

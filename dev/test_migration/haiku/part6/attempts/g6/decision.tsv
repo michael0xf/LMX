@@ -1,0 +1,21 @@
+path	name	base	attempt	values	class	route	minimal_example
+selfbuild/tests/graph/scan_free_name_written.lm3	scan_free_name_written.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/scan_structure_below_use.lm3	scan_structure_below_use.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/scan_unknown_after_effect.lm3	scan_unknown_after_effect.lm3	run 3	run 3	нет .expected	C	-	-
+selfbuild/tests/graph/scan_unreached_branch_unknown.lm3	scan_unreached_branch_unknown.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/scan_variable_below_read.lm3	scan_variable_below_read.lm3	run 3	run 3	нет .expected	C	-	-
+selfbuild/tests/graph/select_autofill_after.lm3	select_autofill_after.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/select_both_one_decl.lm3	select_both_one_decl.lm3	run 3	run 5	нет .expected	B	код/фаза/значения: база run 3, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_both_one_field.lm3	select_both_one_field.lm3	run 3	run 5	нет .expected	B	код/фаза/значения: база run 3, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_computed_opened.lm3	select_computed_opened.lm3	run 4	run 4	нет .expected	C	-	-
+selfbuild/tests/graph/select_form_before_effect.lm3	select_form_before_effect.lm3	run 5	run 5	нет .expected	C	-	-
+selfbuild/tests/graph/select_group_receiver.lm3	select_group_receiver.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/select_named_reverse_effects.lm3	select_named_reverse_effects.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/select_named_whole.lm3	select_named_whole.lm3	PASS	run 4	нет .expected	B	код/фаза/значения: база PASS, попытка run 4; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_nested_carried.lm3	select_nested_carried.lm3	PASS	run 5	нет .expected	B	код/фаза/значения: база PASS, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_nested_inner_ambiguous.lm3	select_nested_inner_ambiguous.lm3	run 3	run 5	нет .expected	B	код/фаза/значения: база run 3, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_opened_name_field.lm3	select_opened_name_field.lm3	run 3	run 4	нет .expected	B	код/фаза/значения: база run 3, попытка run 4; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_opened_one.lm3	select_opened_one.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/select_opened_two.lm3	select_opened_two.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/select_opened_value_field.lm3	select_opened_value_field.lm3	PASS	run 4	нет .expected	B	код/фаза/значения: база PASS, попытка run 4; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_operator_long.lm3	select_operator_long.lm3	run 4	run 4	нет .expected	C	-	-

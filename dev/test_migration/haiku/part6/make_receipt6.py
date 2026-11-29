@@ -40,6 +40,10 @@ def main():
         lines.append(f"| {r['name']} | {r['base']} | {r['attempt']} | {r['values']} | {r['class']} | {r['route']} | {r['minimal_example']} |")
     lines += ["", "## Классы A в batches", ""]
     batch_dir = HAIKU / "batches" / batch
+    keep = {r["name"] for r in rows if r["class"] == "A"}
+    for stale in (batch_dir / "selfbuild/tests/graph").glob("*"):
+        if stale.is_file() and stale.name not in keep:
+            stale.unlink()
     for r in rows:
         if r["class"] == "A":
             src = att / r["name"]

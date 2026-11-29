@@ -1,0 +1,23 @@
+# book #selection-examples: W and E fit one declaration with one formal: a one-field S whose field is a Structure is two
+# candidates, ambiguity; opening is no longer only an attempt after W (the book, #declaration-selection, #selection-examples).
+@: Observed (
+    int: seen 0
+)
+@: Model ()
+@: f_case (
+    @Model: s
+    return: int
+    f:
+        Observed\seen := 1
+        return: 1
+    end: f
+)
+@: main_case (
+    A(int: x 1)
+    S(@: s A)
+    main:
+        f_case\f(S)
+    end: main
+)
+main_case\main()
+

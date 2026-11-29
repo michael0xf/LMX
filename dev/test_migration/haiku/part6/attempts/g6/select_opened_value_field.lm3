@@ -1,0 +1,30 @@
+# A Structure field of a value is a value when the value is opened, not an application judged by description: of
+# f(int: y; @: Inner Model) and f(int: y; int: Inner) only the first admits Holder opened (#declaration-selection), seen 21.
+@: Observed (
+    int: seen 0
+)
+@: Model ()
+@: f_case (
+    int: y
+    @Model: Inner
+    return: int
+    f:
+        return: y * 10 + length(Inner)
+    end: f
+)
+@: f_case (
+    int: y
+    int: Inner
+    return: int
+    f:
+        return: 99
+    end: f
+)
+@: main_case (
+    Holder(Inner(int: x 1); int: y 2)
+    main:
+        Observed\seen := f_case\f(Holder)
+    end: main
+)
+main_case\main()
+

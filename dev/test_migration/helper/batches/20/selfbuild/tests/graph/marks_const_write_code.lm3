@@ -1,0 +1,16 @@
+# Witness: a write to a constant field is refused, so seen is not written (пин: отказ 4).
+# Перевод (правило 48). Негативный; контроль — поле без const.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    const:
+        int: b 1
+    end: const
+    main:
+        int: k 0
+        b := 2
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

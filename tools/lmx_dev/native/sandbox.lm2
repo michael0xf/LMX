@@ -97,7 +97,9 @@ fn: dev_sandbox_cli (c.DevHeap@: heap; char@: config_path; int: argc; char@@: ar
         dev_failed(heap, result, issue, locked = 2)
         return: 1
     ---
-    int: rc dev_sandbox_process(heap, settings, work, argc - first - 3, argv + first + 3, result)
+    char@@: build_argv argv + first + 3
+    build_argv[0] := dev_path_spelling(heap, program)
+    int: rc dev_sandbox_process(heap, settings, work, argc - first - 3, build_argv, result)
     issue := dev_pipeline_unlock(heap, lock)
     if: issue != 0
         dev_failed(heap, result, issue, 1)

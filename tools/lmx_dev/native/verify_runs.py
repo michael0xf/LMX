@@ -269,6 +269,18 @@ async def verify_sandbox_build(native, path, settings):
         assert process.returncode == 2 and b"usage:" not in stderr, (output, stderr)
         assert json.loads(output)["exitCode"] == 2 and not application_lock.exists()
         assert core_lock.exists()
+
+        if os.name == "nt":
+            cmd = (Path(os.environ["SystemRoot"]) / "System32/cmd.exe").as_posix()
+            process = await asyncio.create_subprocess_exec(
+                *native, "--root", str(ROOT), "--config", str(path), "sandbox-build", "--cwd", str(left),
+                "--", cmd, "/d", "/c", "echo", "sandbox-cmd",
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            )
+            output, stderr = await asyncio.wait_for(process.communicate(), 12)
+            assert process.returncode == 0, (output, stderr)
+            assert Path(json.loads(output)["log"]).read_text(encoding="utf-8").strip() == "sandbox-cmd"
+            assert not application_lock.exists()
     finally:
         core_marker.unlink()
         core_lock.rmdir()

@@ -1,0 +1,11 @@
+# Slice 293 (FORMAL-DEFAULT): a literal written as a formal's default that is no value of the formal's type is refused
+# where the signature writes it, also when no call omits the formal.
+@: C1Area (
+    char: c 300
+    return: int
+    c1(
+        return: (cast: (int) c)
+    )
+)
+
+C1Area\c1('a')

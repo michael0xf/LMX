@@ -1,0 +1,31 @@
+batch 11 receipt - helper - 20 файлов dyn: colon_known_path_refused, comma_boundary, common_numeric_* (2),
+composed_* (3), copy_name_codes, data_field_top_and_nested_control, declaration_site + _part,
+declared_source_interface, entry_admission_order, exact_scalar_storage, execution_gc_* (2),
+formal_default_* (4), formal_defaults
+
+Указания -39 применены: карточки партии 10 дополнены («история: прежний лимит снят» у quoted_head;
+«нативная игла — маршрут недоступен, расхождение — наблюдение» у шести отказных), вопросы п.5/п.6 закрыты
+в questions.md. Разделение с haiku принято: я веду graph c-m и весь dyn (партия 11 целиком dyn).
+
+CHECKER: parsed 4 of 5 (check-64; formal_default_type_refused отказал на сборке — см. ниже). RUN (run-378…382):
+- formal_default_type_refused — отказ воспроизведён в моём маршруте на сборке: build answered 2 (--exit 2 PASS,
+  run-378; нативная игла full-suite:167 — маршрут нативного транслятора, недоступен; расхождение стадии/кода — наблюдение).
+- formal_default_form_refused — отказ НЕ воспроизведён: умолчание-выражение int: a (2 + 3) построено, выход 0
+  (run-382). История: прежний лимит снят (по образцу п.5, указание -39).
+- colon_known_path_refused — графовый ответ 8 (run-379); composed_known_refused — 8 (run-380);
+  composed_value_method_refused — 3 (run-381). Нативные иглы (252/270/267) — маршрут недоступен; наблюдения записаны.
+- Все пять черновиков в drafts/*.dyn-refusal; класс B у всех пяти.
+
+A (0).
+
+B (20): 5 с черновиками (см. выше) + 15 карточек без текста: машинный вход 7 (правило 22) — comma_boundary,
+common_numeric_array, composed_declares_structure, copy_name_codes, data_field_top_and_nested_control,
+declaration_site (+_part, парный файл), declared_source_interface, entry_admission_order, execution_gc_native,
+formal_default_none_refused (отказ отменён решением автора 2026-11-16, текст уже положительный), formal_defaults;
+machine-режим — common_numeric_value, exact_scalar_storage, execution_gc_roots (C-ABI ядра).
+
+Самопроверка: новых действующих текстов нет (черновики в drafts/), CR/TAB — 0, значения/коды из логов тех же файлов.
+
+CLASSES batch 11: A 0 / B 20.
+Хэши (по буквам, после последней записи): cards.tsv, receipt_batch11.txt — в письме; questions.md f26dea49….
+receipt_batch01..10 — без изменений (10: 41546a14…).

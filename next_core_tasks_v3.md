@@ -186,7 +186,7 @@ Sonnet распределяет партии между Haiku и Helper. Исп�
 Типовые правки объявлений, ссылок и вызовов можно готовить сразу,
 сохраняя порядок приёмки выше. Структуру брать из
 [SumContext](docs/spec/L2_spec_ru.md#fn-signature) и
-[паттерна с RxAdditionSample](docs/spec/patterns/LMX_Fn_Receivers/examples/structure_examples.lmx).
+[Data Mapper с общим родителем для load и save](docs/spec/patterns/03_domain_and_persistence/examples/lmx/018_data_mapper.lm3).
 Привязки сверять с
 [примерами dynamic](docs/spec/examples/dynamic_binding/README.md).
 

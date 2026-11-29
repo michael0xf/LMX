@@ -24,14 +24,21 @@
 
 ```sh
 python docs/com.mtk.map/validation/static_check.py
-python docs/com.mtk.map/validation/check_coverage.py
+docs/com.mtk.map/validation/check_coverage.exe
 python docs/com.mtk.map/validation/p0_host_oracle.py
 ```
 
-Скрипты перезаписывают только собственные JSON-отчёты. Первый не реализует
-грамматику P0 и не проверяет TYPE/effect admission. Второй сравнивает точные
-source/class/method/line ключи. Третий исполняет Python host oracle;
+Команды перезаписывают только собственные JSON-отчёты. Первая не реализует
+грамматику P0 и не проверяет TYPE/effect admission. Вторая сравнивает точные
+source/class/method/line ключи. Третья исполняет Python host oracle;
 его Unicode-проверки читают уже существующие parser fixtures.
+
+Вторую проверку выполняет программа для Windows, собранная из
+[check_coverage.lm2](check_coverage.lm2) (уровень L2; перенос на L3 остаётся
+открытым). Она читает три описи рядом с собой и пишет туда же
+`coverage_summary.json`. Прежний [check_coverage.py](check_coverage.py)
+сохранён как эталон сравнения до приёмки на L3.
+[Сборка, сравнение и отличия](../../../dev/application_sandboxes/check_coverage/README.md)
 
 [MapJavaInventory.java](MapJavaInventory.java) — исходник извлечения AST.
 Он вызывает `JavacTask.parse()` без подстановки отсутствующих внешних

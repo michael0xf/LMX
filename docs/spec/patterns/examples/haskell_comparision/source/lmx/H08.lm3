@@ -1,16 +1,18 @@
-Free:
-    step:
-        y += 3
-
-Own:
-    int: y
-    step:
-        Free\step()
+Context:
+    dynamic: int: y
+    Free:
+        step:
+            y += 3
+    ---
+    Own:
+        dynamic: int: y
+        step:
+            Free\step()
 
 StateProbe:
     @: action
     return: int
     run:
-        int: y 0
+        dynamic: int: y 0
         action()
         return: y

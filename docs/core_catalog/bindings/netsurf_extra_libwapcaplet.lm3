@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/netsurf_extra_libwapcaplet.lmx; CallRequest validation is per entry.
 C99Calls_netsurf_extra_libwapcaplet:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_6ed903f5d6d05d4f:
@@ -79,15 +79,15 @@ C99Calls_netsurf_extra_libwapcaplet:
 
 # capi_6ed903f5d6d05d4f | lwc_intern_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6ed903f5d6d05d4f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_s
-    private: size_t: arg_slen
-    private: @BridgeAbi\Pointer: arg_ret
+    @: context
+    @BridgeAbi\Pointer: arg_s
+    size_t: arg_slen
+    @BridgeAbi\Pointer: arg_ret
     required: context arg_s arg_slen arg_ret
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_s
         argumentsVector[1] := arg_slen
@@ -97,16 +97,16 @@ C99Typed_capi_6ed903f5d6d05d4f:
 
 # capi_6572edc5705ca087 | lwc_intern_substring | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6572edc5705ca087:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str
-    private: size_t: arg_ssoffset
-    private: size_t: arg_sslen
-    private: @BridgeAbi\Pointer: arg_ret
+    @: context
+    @BridgeAbi\Pointer: arg_str
+    size_t: arg_ssoffset
+    size_t: arg_sslen
+    @BridgeAbi\Pointer: arg_ret
     required: context arg_str arg_ssoffset arg_sslen arg_ret
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_str
         argumentsVector[1] := arg_ssoffset
@@ -117,14 +117,14 @@ C99Typed_capi_6572edc5705ca087:
 
 # capi_e1a5f51567a009c5 | lwc_iterate_strings | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e1a5f51567a009c5:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_cb
-    private: @BridgeAbi\Pointer: arg_pw
+    @: context
+    @BridgeAbi\Callback: arg_cb
+    @BridgeAbi\Pointer: arg_pw
     required: context arg_cb arg_pw
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_cb
         argumentsVector[1] := arg_pw
@@ -133,14 +133,14 @@ C99Typed_capi_e1a5f51567a009c5:
 
 # capi_7995c4ac604c4f7b | lwc_string_caseless_hash_value | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7995c4ac604c4f7b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str
-    private: @BridgeAbi\Pointer: arg_hash
+    @: context
+    @BridgeAbi\Pointer: arg_str
+    @BridgeAbi\Pointer: arg_hash
     required: context arg_str arg_hash
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_str
         argumentsVector[1] := arg_hash
@@ -149,15 +149,15 @@ C99Typed_capi_7995c4ac604c4f7b:
 
 # capi_f546403665630b2b | lwc_string_caseless_isequal | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f546403665630b2b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str1
-    private: @BridgeAbi\Pointer: arg_str2
-    private: @BridgeAbi\Pointer: arg_ret
+    @: context
+    @BridgeAbi\Pointer: arg_str1
+    @BridgeAbi\Pointer: arg_str2
+    @BridgeAbi\Pointer: arg_ret
     required: context arg_str1 arg_str2 arg_ret
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_str1
         argumentsVector[1] := arg_str2
@@ -167,13 +167,13 @@ C99Typed_capi_f546403665630b2b:
 
 # capi_5c3711198e4ab1eb | lwc_string_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5c3711198e4ab1eb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str
+    @: context
+    @BridgeAbi\Pointer: arg_str
     required: context arg_str
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_str
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -181,13 +181,13 @@ C99Typed_capi_5c3711198e4ab1eb:
 
 # capi_2f48884dda930af0 | lwc_string_ref | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2f48884dda930af0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str
+    @: context
+    @BridgeAbi\Pointer: arg_str
     required: context arg_str
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_str
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -195,14 +195,14 @@ C99Typed_capi_2f48884dda930af0:
 
 # capi_f0ca87d2c53bdd5c | lwc_string_tolower | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f0ca87d2c53bdd5c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str
-    private: @BridgeAbi\Pointer: arg_ret
+    @: context
+    @BridgeAbi\Pointer: arg_str
+    @BridgeAbi\Pointer: arg_ret
     required: context arg_str arg_ret
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_str
         argumentsVector[1] := arg_ret

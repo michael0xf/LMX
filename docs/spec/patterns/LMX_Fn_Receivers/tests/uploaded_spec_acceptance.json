@@ -1112,8 +1112,8 @@
         },
         {
           "id": "C08",
-          "case": "Callback использует permitted autofill; служебный helper имеет одноимённый local; отдельно принимающий input private.",
-          "expected": "Источник связывания определяется обычной цепочкой вызовов, а не контекстом создания фабрики или случайными service locals. Private действует в обе стороны неявного связывания. Никакого обещания пропустить промежуточный ordinary caller и сохранить alias к внешнему кадру нет.",
+          "case": "Callback объявляет dynamic вход; у обычного helper есть одноимённое поле; отдельно проверяется callback без dynamic. Вызывающие поля не помечены.",
+          "expected": "Динамическое заполнение разрешает только принимающее объявление. Источник выбирается по реальной цепочке обычных вызовов; native-локали не создают дополнительный language namespace. Без dynamic вход остаётся лексическим; существующие места/копии и границы вызовов сохраняются.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",
@@ -1800,7 +1800,7 @@
         {
           "id": "23",
           "case": "Caller имеет locals `left`, `right`, `name`, `captures`",
-          "expected": "У новых слов private исключает случайный autofill; captures не становятся caller-locals",
+          "expected": "Непомеченные принимающие поля не заполняются из одноимённых caller locals; captures остаются явно переданными данными. У вызывающего никаких модификаторов не требуется.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",

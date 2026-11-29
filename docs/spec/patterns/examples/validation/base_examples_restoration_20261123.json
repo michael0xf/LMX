@@ -529,7 +529,7 @@
   ],
   "semantic_notes": [
     "H09 generalized error-envelope adapter preserved separately, not claimed equivalent to original named propagation.",
-    "H08 entry points now use StateProbe\\run(Own\\step) and StateProbe\\run(Free\\step); 0/3 observations unchanged.",
+    "H08 entry points now use StateProbe\\run(Context\\Own\\step) and StateProbe\\run(Context\\Free\\step); 0/3 observations unchanged.",
     "V05 off cycle still executes after failed on observation; writes/reads=2/2 and trace1202 unchanged.",
     "All local helper definitions are included in primary-source metrics."
   ]

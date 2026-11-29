@@ -12,7 +12,7 @@
 
 ## Граница двух стилей
 
-Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\lib\f получает x явно: lib объявляет int: x, а evenStep и oddStep вызывают lib\f(1) и lib\f(0). Локальный next сохраняет обычное динамическое связывание.
+Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\lib\f получает x, n и next явно: evenStep и oddStep вызывают lib\f(1; n; oddStep) и lib\f(0; n; evenStep). Тело алгоритма по-прежнему одно.
 
 ## LMX — процедурный
 
@@ -40,6 +40,8 @@ Trampoline:
     Throws: copy(partial\throws) FxCallFailure
     lib:
         int: x
+        int: n
+        @: next
         f:
             throws: copy(Throws)
             if: n = 0
@@ -47,12 +49,10 @@ Trampoline:
             return: more(thunk := partial(next; (n - 1)))
     evenStep:
         throws: copy(Throws)
-        @: next oddStep
-        return: lib\f(1)
+        return: lib\f(1; n; oddStep)
     oddStep:
         throws: copy(Throws)
-        @: next evenStep
-        return: lib\f(0)
+        return: lib\f(0; n; evenStep)
     Example:
         int: n
         return: int
@@ -61,7 +61,7 @@ Trampoline:
             return: \trampoline(evenStep(n))
 ```
 
-[Полный исходник](examples/lmx/083_trampoline.lm3). 342 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/083_trampoline.lm3). 347 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 
 ## Haskell
@@ -108,7 +108,7 @@ object TrampolineExample {
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
 | LMX — процедурный | <span style="color:#176233"><u>82</u></span> | 10 |
-| LMX — функциональный | 342 | 25 |
+| LMX — функциональный | 347 | 25 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 

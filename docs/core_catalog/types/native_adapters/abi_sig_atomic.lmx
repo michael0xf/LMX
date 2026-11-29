@@ -6,7 +6,7 @@ L2:
     include: "\"abi_value_bridge.h\""
     include: "<stdlib.h>"
     BridgeAbiSigAtomicRead:
-        private: @BridgeAbi\Integer: source
+        @BridgeAbi\Integer: source
         required: source
         return: c.sig_atomic_t
         read:
@@ -21,7 +21,7 @@ L2:
             return: value
     ---
     BridgeAbiSigAtomicWrite:
-        private: c.sig_atomic_t: value
+        c.sig_atomic_t: value
         required: value
         return: @BridgeAbi\Integer
         write:

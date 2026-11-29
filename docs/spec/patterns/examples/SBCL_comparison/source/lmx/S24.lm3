@@ -3,6 +3,7 @@ ProducerMessage:
     @: worker
     @: collector
     Send:
+        @: worker
         int: state
         int: value
         return: int
@@ -14,8 +15,8 @@ ProducerMessage:
             return: state
     ---
     start:
-        throws: copy(foldl\throws) copy(record\throws)
-        (foldl items (0 record) Send\send)
+        throws: copy(foldl\throws) copy(record\throws) copy(partial\throws)
+        foldl(items; (0 record); partial(Send\send; (worker)))
         post:
             ask:
                 worker\Finish\finish()

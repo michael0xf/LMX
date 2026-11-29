@@ -13,6 +13,7 @@ Event:
             throw: ResourceFailure(phase)
 
 Work:
+    int: mode
     return: int
     use:
         throws: ResourceFailure
@@ -28,7 +29,7 @@ Example:
     return: @
     run:
         Event\events := 0
-        int: result Work\use()
+        int: result Work\use(mode)
         return: (result; Event\events)
         catch: ResourceFailure (int: phase)
             return: (-phase; Event\events)

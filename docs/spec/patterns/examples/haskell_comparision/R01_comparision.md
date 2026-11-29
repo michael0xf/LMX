@@ -24,7 +24,8 @@ MergeProbe:
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
-[Полный исходник](source/lmx/procedural/R01.lm3)
+[Полный исходник](source/lmx/procedural/R01.lm3). 184 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -43,7 +44,7 @@ MergeProbe:
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
-[Полный исходник](source/lmx/R01.lm3)
+[Полный исходник](source/lmx/R01.lm3). 183 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 

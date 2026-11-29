@@ -7,7 +7,7 @@
 # dense, maxLength. Types are canonical TypeRef references; maxLength bounds length AND byte size.
 
 FxSeqInfo:
-    private: @: source
+    @: source
     required: source
     return: @
     get:
@@ -15,9 +15,8 @@ FxSeqInfo:
         return: FxKernel\arrayInfo(source := source)
 
 FxSeqRead:
-    private:
-        @: source
-        int: index
+    @: source
+    int: index
     required: source index
     return: @
     read:
@@ -25,42 +24,40 @@ FxSeqRead:
         return: FxKernel\arrayRead(source := source; index := index)
 
 # The declaration head is an existing complete canonical TypeRef, resolved by the
-# common TYPE-role path. It is not a private sequence type constructor.
+# common TYPE-role path. It is not a separate sequence type constructor.
 # This empty-then-resize helper admits unconstrained linear Array types only.
 # Shaped tensor outputs use the prepared full-type allocation context instead.
 FxSeqAllocate:
-    private:
-        @: arrayType
-        int: count
+    @: arrayType
+    int: count
     required: arrayType count
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
         if: count < 0
             throw: SequenceSize()
-        private: @: out (arrayType: [])
-        private: @: info FxSeqInfo\get(out)
+        @: out (arrayType: [])
+        @: info FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
         sys\resize(out; count)
         return: out
 
 FxSeqEmpty:
-    private: @: source
+    @: source
     required: source
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
-        private: @: info FxSeqInfo\get(source)
+        @: info FxSeqInfo\get(source)
         return: FxSeqAllocate\make(info\arrayType; 0)
 
 # Check before adding. The limit is supplied by actual element layout; no
 # fixed native word size or fixed upper bound occurs in the algorithms.
 FxSeqSize:
-    private:
-        int: base
-        int: extra
-        int: limit
+    int: base
+    int: extra
+    int: limit
     required: base extra limit
     return: int
     sum:
@@ -72,10 +69,9 @@ FxSeqSize:
         return: base + extra
 
 FxSeqBounds:
-    private:
-        @: source
-        int: begin
-        int: end
+    @: source
+    int: begin
+    int: end
     required: source begin end
     return: int
     count:
@@ -90,9 +86,8 @@ FxSeqBounds:
 # stay in this preparation phase; the later prepared write cannot repeat them.
 # []@ accepts the direct value reference, independently of former slot content.
 FxSeqAdmit:
-    private:
-        @: target
-        @: value
+    @: target
+    @: value
     required: target value
     return: @
     admit:
@@ -100,28 +95,26 @@ FxSeqAdmit:
         return: FxKernel\arrayAdmit(target := target; value := value)
 
 FxSeqStore:
-    private:
-        @: target
-        int: index
-        @: value
+    @: target
+    int: index
+    @: value
     required: target index value
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
-        private: @: ready FxSeqAdmit\admit(target; value)
+        @: ready FxSeqAdmit\admit(target; value)
         FxKernel\arrayWrite(target := target; index := index; value := ready)
 
 FxSeqPush:
-    private:
-        @: target
-        @: value
+    @: target
+    @: value
     required: target value
     return: @
     append:
         throws: copy(FxThrows\mutation)
-        private: @: info FxSeqInfo\get(target)
-        private: @: ready FxSeqAdmit\admit(target; value)
-        private: int: oldSize length(target)
-        private: int: newSize FxSeqSize\sum(oldSize; 1; info\maxLength)
+        @: info FxSeqInfo\get(target)
+        @: ready FxSeqAdmit\admit(target; value)
+        int: oldSize length(target)
+        int: newSize FxSeqSize\sum(oldSize; 1; info\maxLength)
         sys\resize(target; newSize)
         FxKernel\arrayWrite(target := target; index := oldSize; value := ready)
         return: target
@@ -129,15 +122,15 @@ FxSeqPush:
 # Explicitly requested record vector / call transport. Collections themselves
 # read one element at a time and do not prebox the complete dense source.
 FxSeqRecords:
-    private: @: source
+    @: source
     required: source
     return: @
     make:
         throws: copy(FxThrows\sequence)
         FxSeqInfo\get(source)
-        private: int: count length(source)
-        private: @: out FxSeqAllocate\make([]@; count)
-        private: int: i 0
+        int: count length(source)
+        @: out FxSeqAllocate\make([]@; count)
+        int: i 0
         while: i < count
             out[i] := FxSeqRead\read(source; i)
             i += 1
@@ -146,24 +139,24 @@ FxSeqRecords:
 # Integer admission for masks/indices is exact: a nonzero machine address is
 # not a truth value. uninit:int is a different record and has no payload.
 FxSeqInteger:
-    private: @: value
+    @: value
     required: value
     return: int
     read:
         throws: SequenceElement
-        private: int: sample 0
+        int: sample 0
         if: sys\typeof(value) != sys\typeof(@sample)
             throw: SequenceElement()
         return: \value
 
 FxSeqPredicate:
-    private: @: value
+    @: value
     required: value
     return: int
     truth:
         throws: FxPredicate
-        private: int: sample 0
+        int: sample 0
         if: sys\typeof(value) != sys\typeof(@sample)
             throw: FxPredicate()
-        private: int: flag \value
+        int: flag \value
         return: flag != 0

@@ -43,7 +43,7 @@ MapLoadExample:
     return: int
     start:
         throws: copy(MapThrows)
-        private: @: cursor MapCursor\create(owner\document; MapTree\length(owner\document))
-        private: int: requestId MapTransfer\start(owner; fileOwner; cursor; path := path)
+        @: cursor MapCursor\create(owner\document; MapTree\length(owner\document))
+        int: requestId MapTransfer\start(owner; fileOwner; cursor; path := path)
         MapCursor\release(cursor)
         return: requestId

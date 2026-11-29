@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/media_jo_mp1.lmx; CallRequest validation is per entry.
 C99Calls_media_jo_mp1:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_dd7db9a5c2d6654c:
@@ -16,18 +16,18 @@ C99Calls_media_jo_mp1:
 
 # capi_dd7db9a5c2d6654c | jo_read_mp1 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dd7db9a5c2d6654c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_input
-    private: int: arg_inputSize
-    private: @BridgeAbi\Pointer: arg_output
-    private: @BridgeAbi\Pointer: arg_outputSize
-    private: @BridgeAbi\Pointer: arg_hz
-    private: @BridgeAbi\Pointer: arg_channels
+    @: context
+    @BridgeAbi\Pointer: arg_input
+    int: arg_inputSize
+    @BridgeAbi\Pointer: arg_output
+    @BridgeAbi\Pointer: arg_outputSize
+    @BridgeAbi\Pointer: arg_hz
+    @BridgeAbi\Pointer: arg_channels
     required: context arg_input arg_inputSize arg_output arg_outputSize arg_hz arg_channels
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_input
         argumentsVector[1] := arg_inputSize

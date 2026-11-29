@@ -6,20 +6,19 @@ FxOperationForms:
     @: operand 0
 
 FxForms:
-    private:
-        @: operation
-        int: priority
+    @: operation
+    int: priority
     required: operation priority
     return: @
     make:
         throws: copy(FxThrows\selection)
-        private: @: forms (copy(FxOperationForms))
+        @: forms (copy(FxOperationForms))
         forms\call := operation
         forms\operand := FxAsOperand\asOperand(operation; priority)
         return: forms
 
 FxValueType:
-    private: @: value
+    @: value
     required: value
     return: @
     type:

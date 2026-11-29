@@ -20,11 +20,11 @@ SelectiveMessage:
     int: mode
     @: selfAddress
     @: events
-    private: int: phase 0
-    private: int: head 0
-    private: int: count 0
-    private: []int: ids [0 0]
-    private: []int: values [0 0]
+    int: phase 0
+    int: head 0
+    int: count 0
+    []int: ids [0 0]
+    []int: values [0 0]
     work:
         if: node\phase = 2
             events\rejected(requestId; 2)
@@ -35,7 +35,7 @@ SelectiveMessage:
         if: node\count = 2
             events\rejected(requestId; 1)
             return
-        private: int: index (node\head + node\count) % 2
+        int: index (node\head + node\count) % 2
         node\ids[index] := requestId
         node\values[index] := value
         node\count += 1
@@ -54,8 +54,8 @@ SelectiveMessage:
     pump:
         if: node\phase != 1 || node\count = 0
             return
-        private: int: id node\ids[node\head]
-        private: int: nextValue node\values[node\head]
+        int: id node\ids[node\head]
+        int: nextValue node\values[node\head]
         node\head := (node\head + 1) % 2
         node\count -= 1
         events\finished(id; nextValue * 2)
@@ -72,7 +72,7 @@ SelectiveMessage:
             return
         node\phase := 2
         while: node\count > 0
-            private: int: id node\ids[node\head]
+            int: id node\ids[node\head]
             node\head := (node\head + 1) % 2
             node\count -= 1
             events\rejected(id; 2)
@@ -196,7 +196,7 @@ Go использует ограниченный slice и отдельный wak
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1144 | 64 |
+| LMX | 1072 | 64 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

@@ -18,7 +18,7 @@ The order follows the companion files and serves navigation, rather than ranking
 | 4 | [Adapter](#adapter) | Reconcile parameter order | 5 |
 | 5 | [Observer](#observer) | Notify two stored subscribers | 11 |
 | 6 | [Decorator](#decorator) | Compose a fixed wrapper chain | 63 |
-| 7 | [Command](#command) | Modify the caller's local state | 4 |
+| 7 | [Command](#command) | Modify explicitly supplied state | 4 |
 | 8 | [Template Method](#template-method) | Replace steps in a fixed sequence | 35 |
 | 9 | [Visitor](#visitor) | Obtain node actions from the caller's context | 12 |
 
@@ -28,9 +28,9 @@ The order follows the companion files and serves navigation, rather than ranking
 
 **References are ordinary values.** `@: selected twice` initializes a reference with the method value `twice`; it does not call it. `selected := thrice` changes that reference. Normal call admission and the selected method's DATA still govern invocation. `Name :: Data` remains available for an explicitly requested standalone signature requirement. None of these nine programs needs that additional contract.
 
-**Autofill and writable context serve different purposes.** A declared, uninitialized input can receive a copy of a same-named value from its immediate caller. A free name without its own declaration can identify an immediate caller's local place. An established alias can be forwarded without changing that place. The older transitive fallback must not be mistaken for such an alias; Command deliberately establishes the intermediary's connection before executing its action. A ready own default is retained unless explicitly replaced.
+**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the same write rules as access from a lexically nested method. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
-**Lexical access is explicit.** `node\` selects lexical binding; it is not a parent operator. The examples use it for state that must persist in the graph. Bare assignments act on the place selected for the current execution. `private` restricts implicit dynamic binding in both directions: private sources are not supplied, and private lexical declarations are not dynamically replaced. Explicit passing and ordinary lexical visibility retain their rules. [Binding rules](../LMX_semantics.en.md#binding-places)
+**Lexical access and ordinary places.** `node\` explicitly selects lexical binding; it is not a parent operator. Unmarked receiving names already follow ordinary lexical rules. The examples use `node\` for state that must persist in the graph. Bare assignments act on the place selected for the current execution; a newly declared local has its own place. [Binding rules](../LMX_semantics.en.md#binding-places)
 
 **Syntax preserves structure.** A blank physical line, including a whitespace-only line, ends the whole ordinary syntactic block at the virtual level −1 above root. Inner `---` remains useful for closing a nested structure while retaining its enclosing root; Visitor uses it. EOF closes the final ordinary block. Protected lexical forms retain their own rules. [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -96,7 +96,7 @@ strategy:
     thrice:
         return: value * 3
     apply:
-        return: operation()
+        return: operation(value)
     demo:
         @: selected twice
         int: first apply(5; selected)
@@ -107,7 +107,7 @@ strategy:
 
 The Python functions `twice`, `thrice`, `apply`, and `demo` become methods of one group. Its DATA describes the numeric input, the default operation reference, and the result.
 
-`@: selected twice` initializes the driver's reference. `apply(5; selected)` explicitly fills `value` and `operation`; `operation()` then invokes the chosen method. That method receives its own copy of `value` through autofill from `apply`.
+`@: selected twice` initializes the driver's reference. `apply(5; selected)` explicitly fills `value` and `operation`; `operation(value)` then passes the numeric input to the chosen method. Each invocation has its own ordinary input place.
 
 After `selected := thrice`, the second call returns 15 instead of 10, giving 25 overall. The ordinary default remains meaningful: `apply(5)` uses `twice`. A same-named local does not silently replace that ready default.
 
@@ -206,8 +206,8 @@ observer:
     accumulate:
         node\total += value
     notify:
-        first()
-        second()
+        first(value)
+        second(value)
     demo:
         node\last := 0
         node\total := 0
@@ -219,7 +219,7 @@ observer:
 
 The state, handlers, stored references, notifier, and demonstration form one `observer` group, following the Python scenario's two handlers over one state.
 
-`first` initially refers to `remember`; `second` refers to `accumulate`. Each `notify` receives an explicit event value, and its two calls autofill the handlers' own `value` places by copy. The handlers write persistent state through lexical `node\last` and `node\total`.
+`first` initially refers to `remember`; `second` refers to `accumulate`. Each `notify` receives an explicit event value and passes it explicitly to both handlers' own `value` places. The handlers write persistent state through lexical `node\last` and `node\total`.
 
 After event 3, both state fields are 3. After event 8, `last` is 8 and `total` is 11. `demo` resets them before the sequence, making another run repeatable. Notifications and handlers are effect-only calls; their results are not consumed.
 
@@ -238,17 +238,17 @@ transform:
     base:
         return: value * 2
     with_one:
-        return: base() + 1
+        return: base(value) + 1
     with_three:
-        return: with_one() * 3
+        return: with_one(value) * 3
     demo:
         return: with_three(10)
 ```
 **Call:** `transform\demo()`. **Expected result: 63.**
 
-This is the author's 128-character example. The methods share one declaration of `value` and the numeric result.
+The methods share one declaration of `value` and the numeric result. The published statistics count the current full listing, including explicit arguments.
 
-`demo` supplies 10 to `with_three`. The calls `with_one()` and `base()` autofill the next method's declared input from the immediate caller. Each activation has its own working value. Results return through the chain as 20, 21, and 63.
+`demo` supplies 10 to `with_three`. The calls `with_one(value)` and `base(value)` explicitly pass the next method's declared input. Each activation has its own working value. Results return through the chain as 20, 21, and 63.
 
 The wrappers genuinely delegate and extend the preceding result. No state is written to the graph. The outer call is direct, so neither a separate callable variable nor an additional signature is needed; the comparison makes the same simplification in the other languages.
 
@@ -258,34 +258,37 @@ The chain is fixed in these definitions. Building an arbitrary chain at runtime 
 
 <a id="command"></a>
 
-## 7. Command — actions on a caller-local place
+## 7. Command — actions on explicitly supplied state
 
 ```lmx
+CommandState:
+    int: value 0
+
 commands:
+    @: state
     @: command add_two
     return: int
     add_two:
-        value += 2
+        state\value += 2
     twice:
-        value *= 2
+        state\value *= 2
     invoke:
-        required: value
-        command()
+        command(state)
     demo:
-        int: value 0
-        invoke()
-        invoke(command := twice)
-        return: value
+        @: state (copy(CommandState))
+        invoke(state)
+        invoke(state; twice)
+        return: state\value
 ```
 **Call:** `commands\demo()`. **Expected result: 4.**
 
-The driver creates local `value = 0`. `invoke()` executes its default `add_two`, then an explicit command selects `twice`; both modify that same variable, producing 4.
+The driver copies CommandState with `value = 0`. `invoke(state)` executes its default `add_two`, then `invoke(state; twice)` chooses the second command; both change the same state's value, producing 4.
 
-`value` is declared in `demo`, not in the common DATA. It is therefore a free name in the intermediary and command bodies. `required: value` checks the visible place and establishes `invoke`'s connection to the immediate caller before `command()` runs. It does not declare another counter. The action receives that already established alias and retains the original place.
+`state` is an ordinary declared input of the command group. `invoke` calls `command(state)`, passing the same reference. Both commands address `state\value` explicitly; no intermediary needs to establish a dynamic alias. Every demo creates a fresh state object.
 
 This step matters: mere transitive reachability through the older fallback can supply a copy instead. Sharing a lexical group alone does not turn that copy into a writable alias.
 
-The example executes synchronously while the caller's context exists. The method reference does not itself own or extend the counter's lifetime. Queues, undo, and serialization are outside the scenario.
+The example executes synchronously and explicitly supplies its state reference. Queues, undo, and serialization are outside the scenario.
 
 [Eight-language comparison: 07_command_comparison.md](07_command_comparison.md).
 
@@ -296,6 +299,8 @@ The example executes synchronously while the caller's context exists. The method
 ```lmx
 pipeline:
     int: value
+    @: prepare
+    @: finish
     return: int
     increment:
         return: value + 1
@@ -304,24 +309,21 @@ pipeline:
     square:
         return: value * value
     execute:
-        value := prepare()
-        return: finish()
+        value := prepare(value)
+        return: finish(value)
     demo:
-        @: prepare increment
-        @: finish twice
-        int: first execute(4)
-        finish := square
-        return: first + execute(4)
+        int: first execute(4; increment; twice)
+        return: first + execute(4; increment; square)
 ```
 **Call:** `pipeline\demo()`. **Expected result: 35.**
 
-The arithmetic steps, `execute`, and `demo` share one group. The driver declares ordinary references `prepare` and `finish`, then changes only the latter between runs.
+The arithmetic steps, `execute`, and `demo` share one group. The driver passes `increment` and either `twice` or `square` as explicit step arguments.
 
-`execute(4)` has its own numeric place. Its free names `prepare` and `finish` obtain the references from the immediate caller's context. `prepare()` gives `increment` a copy of 4 through autofill and returns 5. The assignment updates the current `execute.value`; `finish()` receives its own copy of 5.
+`execute(4; increment; twice)` has its own numeric input and two explicit callable inputs. `prepare(value)` gives `increment` a copy of 4 and returns 5. The assignment updates the current `execute.value`; `finish(value)` receives its own copy of 5.
 
-With `twice`, the result is 10. After `finish := square`, the next run returns 25, making 35 overall. Each run begins with its explicit input 4, and the source graph's numeric field is unchanged.
+With `twice`, the result is 10. Passing `square` for the next run returns 25, making 35 overall. Each run begins with its explicit input 4, and the source graph's numeric field is unchanged.
 
-The sequence remains preparation followed by finishing. Context binding supplies the selected steps; autofill separately supplies their declared numeric inputs.
+The sequence remains preparation followed by finishing. Step references and numeric inputs are explicit arguments; ordinary binding gives each numeric input its own place.
 
 [Eight-language comparison: 08_template_method_comparison.md](08_template_method_comparison.md).
 
@@ -341,6 +343,7 @@ Nodes:
         return: int
         accept:
             throws: NoAction
+            dynamic: on_number
             return: on_number()
     ---
     Pair:
@@ -349,13 +352,16 @@ Nodes:
         return: int
         accept:
             throws: NoAction
+            dynamic: on_pair
             return: on_pair()
 
 Actions:
     return: int
     on_number:
+        dynamic: value
         return: value
     on_pair:
+        dynamic: left right
         return: left + right
     demo:
         int: result 0
@@ -369,7 +375,7 @@ Actions:
 
 `Actions` directly contains `on_number`, `on_pair`, and `demo`. The method names are available in the caller's root namespace; creating extra reference variables for them is unnecessary.
 
-`Number\accept` calls the external name `on_number`. The caller context selects `Actions\on_number`, which reads `value` from its immediate `accept` context and returns 3. `Pair\accept` similarly supplies `left = 4` and `right = 5` to the selected pair action, returning 9. The driver adds them to obtain 12.
+`Number\accept` declares `dynamic: on_number` in CODE and selects the unmarked `Actions\on_number` supplied by its caller context. That action declares `dynamic: value` in CODE, obtains a computed-type local from `accept`, and returns 3. `Pair\accept` and its action do the same for `on_pair`, `left = 4` and `right = 5`, returning 9. These own local declarations are read only and do not add formal inputs to the nullary callbacks. The driver adds the results to obtain 12.
 
 Fallback actions remain in `Nodes`, below caller-context selection in priority. Removing `Actions\on_pair` makes the lexical fallback raise `NoAction`; the driver's handler sets the result to −1.
 
@@ -396,7 +402,7 @@ These are expected behaviors for checking an implementation, not a report of LMX
 | Repeat Command demo | A new local counter produces 4 again |
 | Replace Template Method's finishing step | Sequence is unchanged; results are 10 and 25 |
 | Remove `Actions\on_pair` | Visitor fallback raises `NoAction`; result is −1 |
-| Private source or protected lexical declaration | Disallowed implicit dynamic binding does not occur |
+| Unmarked receiving declaration | Caller fields do not replace its ordinary lexical source or fill an omitted input |
 
 ## Complete source-length comparison
 
@@ -409,26 +415,26 @@ The following figures come from all 72 programs in the nine companion files. The
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Iterator | 285 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
-| Strategy | 201 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
+| Strategy | 206 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
 | Factory | 306 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
 | Adapter | 163 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
-| Observer | 220 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
-| Decorator | 128 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
-| Command | 152 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
-| Template Method | 228 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 398 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Total** | **2081** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Total / LMX** | 1.000× | 1.246× | 1.877× | 1.450× | 1.640× | 1.649× | 1.561× | 1.656× |
+| Observer | 230 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
+| Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
+| Command | 210 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
+| Template Method | 243 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
+| Visitor | 460 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Total** | **2241** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Total / LMX** | 1.000× | 1.157× | 1.743× | 1.347× | 1.523× | 1.531× | 1.450× | 1.538× |
 
 These numbers describe the displayed programs. Names are not normalized, Python omits optional annotations, and identical static guarantees are not claimed. The examples compare concrete scenarios: two Observer subscriptions, a fixed Decorator chain, two Visitor visits, and one numeric field in Factory products.
 
-Command's other versions use local callbacks or a local receiver; LMX obtains the caller's place through its context rules. This preserves the demonstrated effect while using a different representation of context. The shortened Adapter and Decorator omit their unused callable indirection in every language. Factory inlines the once-used second result in every language.
+Command's other versions use local callbacks or a local receiver; LMX explicitly supplies a state reference. All versions preserve the same sequence of state changes. The shortened Adapter and Decorator omit their unused callable indirection in every language. Factory inlines the once-used second result in every language.
 
 Foreign-language execution and static-review details are recorded in the individual comparisons. Source counting does not establish LMX execution or runtime performance.
 
 ## Sources and agreement
 
-- [Binding and structural calls](../LMX_semantics.en.md#structural-call): actual parent DATA, ordinary references, defaults, autofill, caller places, and two-way `private`.
+- [Binding and structural calls](../LMX_semantics.en.md#structural-call): actual parent DATA, ordinary references, defaults, receiver-side `dynamic`, and ordinary own/caller places.
 - [Supplied declarations](../LMX_semantics.en.md#declaration-arguments) and [import](../LMX_semantics.en.md#import-receiver): the declaration/body behavior of `iterate` and root const imports.
 - [Blank-line block termination](../LMX_grammar.en.md#levels): complete root termination and retained inner `---` boundaries.
 

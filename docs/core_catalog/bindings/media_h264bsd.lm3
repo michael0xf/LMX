@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/media_h264bsd.lmx; CallRequest validation is per entry.
 C99Calls_media_h264bsd:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_964cfbb9c1c94a4c:
@@ -1087,13 +1087,13 @@ C99Calls_media_h264bsd:
 
 # capi_964cfbb9c1c94a4c | abs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_964cfbb9c1c94a4c:
-    private: @: context
-    private: int: arg_a
+    @: context
+    int: arg_a
     required: context arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_a
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1101,15 +1101,15 @@ C99Typed_capi_964cfbb9c1c94a4c:
 
 # capi_cd69c1cba3d2e1c3 | clip | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cd69c1cba3d2e1c3:
-    private: @: context
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_z
+    @: context
+    int: arg_x
+    int: arg_y
+    int: arg_z
     required: context arg_x arg_y arg_z
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_y
@@ -1119,15 +1119,15 @@ C99Typed_capi_cd69c1cba3d2e1c3:
 
 # capi_30389ad9f77b4304 | h264bsdActivateParamSets | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_30389ad9f77b4304:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: unsigned: arg_ppsId
-    private: unsigned: arg_isIdr
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    unsigned: arg_ppsId
+    unsigned: arg_isIdr
     required: context arg_pStorage arg_ppsId arg_isIdr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_ppsId
@@ -1137,25 +1137,25 @@ C99Typed_capi_30389ad9f77b4304:
 
 # capi_5951aef988d939ad | h264bsdAlloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5951aef988d939ad:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_media_h264bsd\capi_5951aef988d939ad(request := request)
 
 # capi_c493a317820c48d2 | h264bsdAllocateDpbImage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c493a317820c48d2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
     required: context arg_dpb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dpb
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1163,16 +1163,16 @@ C99Typed_capi_c493a317820c48d2:
 
 # capi_579f9a88f15a1e05 | h264bsdCheckAccessUnitBoundary | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_579f9a88f15a1e05:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_strm
-    private: @BridgeAbi\Pointer: arg_nuNext
-    private: @BridgeAbi\Pointer: arg_storage
-    private: @BridgeAbi\Pointer: arg_accessUnitBoundaryFlag
+    @: context
+    @BridgeAbi\Pointer: arg_strm
+    @BridgeAbi\Pointer: arg_nuNext
+    @BridgeAbi\Pointer: arg_storage
+    @BridgeAbi\Pointer: arg_accessUnitBoundaryFlag
     required: context arg_strm arg_nuNext arg_storage arg_accessUnitBoundaryFlag
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_strm
         argumentsVector[1] := arg_nuNext
@@ -1183,17 +1183,17 @@ C99Typed_capi_579f9a88f15a1e05:
 
 # capi_0db8ed298694531d | h264bsdCheckDeltaPicOrderCnt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0db8ed298694531d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\NativeValue: arg_nalUnitType
-    private: unsigned: arg_picOrderPresentFlag
-    private: @BridgeAbi\Pointer: arg_deltaPicOrderCnt
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\NativeValue: arg_nalUnitType
+    unsigned: arg_picOrderPresentFlag
+    @BridgeAbi\Pointer: arg_deltaPicOrderCnt
     required: context arg_pStrmData arg_pSeqParamSet arg_nalUnitType arg_picOrderPresentFlag arg_deltaPicOrderCnt
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSeqParamSet
@@ -1205,16 +1205,16 @@ C99Typed_capi_0db8ed298694531d:
 
 # capi_1174148e5fbc6891 | h264bsdCheckDeltaPicOrderCntBottom | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1174148e5fbc6891:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\NativeValue: arg_nalUnitType
-    private: @BridgeAbi\Pointer: arg_deltaPicOrderCntBottom
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\NativeValue: arg_nalUnitType
+    @BridgeAbi\Pointer: arg_deltaPicOrderCntBottom
     required: context arg_pStrmData arg_pSeqParamSet arg_nalUnitType arg_deltaPicOrderCntBottom
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSeqParamSet
@@ -1225,15 +1225,15 @@ C99Typed_capi_1174148e5fbc6891:
 
 # capi_81591d8beefe24c3 | h264bsdCheckFrameNum | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_81591d8beefe24c3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: unsigned: arg_maxFrameNum
-    private: @BridgeAbi\Pointer: arg_frameNum
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    unsigned: arg_maxFrameNum
+    @BridgeAbi\Pointer: arg_frameNum
     required: context arg_pStrmData arg_maxFrameNum arg_frameNum
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_maxFrameNum
@@ -1243,16 +1243,16 @@ C99Typed_capi_81591d8beefe24c3:
 
 # capi_854002bebf34e96e | h264bsdCheckGapsInFrameNum | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_854002bebf34e96e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: unsigned: arg_frameNum
-    private: unsigned: arg_isRefPic
-    private: unsigned: arg_gapsAllowed
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
+    unsigned: arg_frameNum
+    unsigned: arg_isRefPic
+    unsigned: arg_gapsAllowed
     required: context arg_dpb arg_frameNum arg_isRefPic arg_gapsAllowed
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_dpb
         argumentsVector[1] := arg_frameNum
@@ -1263,16 +1263,16 @@ C99Typed_capi_854002bebf34e96e:
 
 # capi_6db9ea50442da3cf | h264bsdCheckIdrPicId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6db9ea50442da3cf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: unsigned: arg_maxFrameNum
-    private: @BridgeAbi\NativeValue: arg_nalUnitType
-    private: @BridgeAbi\Pointer: arg_idrPicId
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    unsigned: arg_maxFrameNum
+    @BridgeAbi\NativeValue: arg_nalUnitType
+    @BridgeAbi\Pointer: arg_idrPicId
     required: context arg_pStrmData arg_maxFrameNum arg_nalUnitType arg_idrPicId
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_maxFrameNum
@@ -1283,16 +1283,16 @@ C99Typed_capi_6db9ea50442da3cf:
 
 # capi_e9dd66b725dd4ab7 | h264bsdCheckPicOrderCntLsb | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e9dd66b725dd4ab7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\NativeValue: arg_nalUnitType
-    private: @BridgeAbi\Pointer: arg_picOrderCntLsb
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\NativeValue: arg_nalUnitType
+    @BridgeAbi\Pointer: arg_picOrderCntLsb
     required: context arg_pStrmData arg_pSeqParamSet arg_nalUnitType arg_picOrderCntLsb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSeqParamSet
@@ -1303,14 +1303,14 @@ C99Typed_capi_e9dd66b725dd4ab7:
 
 # capi_cf139f0a061b16fd | h264bsdCheckPpsId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cf139f0a061b16fd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_ppsId
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_ppsId
     required: context arg_pStrmData arg_ppsId
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_ppsId
@@ -1319,17 +1319,17 @@ C99Typed_capi_cf139f0a061b16fd:
 
 # capi_fefd7a42662d0e33 | h264bsdCheckPriorPicsFlag | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fefd7a42662d0e33:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_noOutputOfPriorPicsFlag
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\Pointer: arg_pPicParamSet
-    private: @BridgeAbi\NativeValue: arg_nalUnitType
+    @: context
+    @BridgeAbi\Pointer: arg_noOutputOfPriorPicsFlag
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\Pointer: arg_pPicParamSet
+    @BridgeAbi\NativeValue: arg_nalUnitType
     required: context arg_noOutputOfPriorPicsFlag arg_pStrmData arg_pSeqParamSet arg_pPicParamSet arg_nalUnitType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_noOutputOfPriorPicsFlag
         argumentsVector[1] := arg_pStrmData
@@ -1341,17 +1341,17 @@ C99Typed_capi_fefd7a42662d0e33:
 
 # capi_7b562c93a5e8138e | h264bsdCheckRedundantPicCnt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7b562c93a5e8138e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\Pointer: arg_pPicParamSet
-    private: @BridgeAbi\NativeValue: arg_nalUnitType
-    private: @BridgeAbi\Pointer: arg_redundantPicCnt
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\Pointer: arg_pPicParamSet
+    @BridgeAbi\NativeValue: arg_nalUnitType
+    @BridgeAbi\Pointer: arg_redundantPicCnt
     required: context arg_pStrmData arg_pSeqParamSet arg_pPicParamSet arg_nalUnitType arg_redundantPicCnt
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSeqParamSet
@@ -1363,13 +1363,13 @@ C99Typed_capi_7b562c93a5e8138e:
 
 # capi_90e7a9011b0c9f94 | h264bsdCheckValidParamSets | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_90e7a9011b0c9f94:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1377,14 +1377,14 @@ C99Typed_capi_90e7a9011b0c9f94:
 
 # capi_6088d056e53aaeea | h264bsdClearMbLayer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6088d056e53aaeea:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMbLayer
-    private: unsigned: arg_size
+    @: context
+    @BridgeAbi\Pointer: arg_pMbLayer
+    unsigned: arg_size
     required: context arg_pMbLayer arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pMbLayer
         argumentsVector[1] := arg_size
@@ -1393,14 +1393,14 @@ C99Typed_capi_6088d056e53aaeea:
 
 # capi_6bc174804c2ab2a4 | h264bsdCompareSeqParamSets | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6bc174804c2ab2a4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSps1
-    private: @BridgeAbi\Pointer: arg_pSps2
+    @: context
+    @BridgeAbi\Pointer: arg_pSps1
+    @BridgeAbi\Pointer: arg_pSps2
     required: context arg_pSps1 arg_pSps2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pSps1
         argumentsVector[1] := arg_pSps2
@@ -1409,14 +1409,14 @@ C99Typed_capi_6bc174804c2ab2a4:
 
 # capi_c7d4a661db36e98d | h264bsdComputeSliceGroupMap | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7d4a661db36e98d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: unsigned: arg_sliceGroupChangeCycle
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    unsigned: arg_sliceGroupChangeCycle
     required: context arg_pStorage arg_sliceGroupChangeCycle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_sliceGroupChangeCycle
@@ -1425,15 +1425,15 @@ C99Typed_capi_c7d4a661db36e98d:
 
 # capi_01075c0dd3ed3069 | h264bsdConceal | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_01075c0dd3ed3069:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_currImage
-    private: unsigned: arg_sliceType
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_currImage
+    unsigned: arg_sliceType
     required: context arg_pStorage arg_currImage arg_sliceType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_currImage
@@ -1443,16 +1443,16 @@ C99Typed_capi_01075c0dd3ed3069:
 
 # capi_98a5337727438e35 | h264bsdConvertToBGRA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_98a5337727438e35:
-    private: @: context
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_pOutput
+    @: context
+    unsigned: arg_width
+    unsigned: arg_height
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_pOutput
     required: context arg_width arg_height arg_data arg_pOutput
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_width
         argumentsVector[1] := arg_height
@@ -1463,16 +1463,16 @@ C99Typed_capi_98a5337727438e35:
 
 # capi_264231cb63c00539 | h264bsdConvertToRGBA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_264231cb63c00539:
-    private: @: context
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_pOutput
+    @: context
+    unsigned: arg_width
+    unsigned: arg_height
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_pOutput
     required: context arg_width arg_height arg_data arg_pOutput
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_width
         argumentsVector[1] := arg_height
@@ -1483,16 +1483,16 @@ C99Typed_capi_264231cb63c00539:
 
 # capi_29584b41e7b9e2a0 | h264bsdConvertToYCbCrA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_29584b41e7b9e2a0:
-    private: @: context
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_pOutput
+    @: context
+    unsigned: arg_width
+    unsigned: arg_height
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_pOutput
     required: context arg_width arg_height arg_data arg_pOutput
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_width
         argumentsVector[1] := arg_height
@@ -1503,14 +1503,14 @@ C99Typed_capi_29584b41e7b9e2a0:
 
 # capi_d95083c99fbd0633 | h264bsdCountLeadingZeros | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d95083c99fbd0633:
-    private: @: context
-    private: unsigned: arg_value
-    private: unsigned: arg_length
+    @: context
+    unsigned: arg_value
+    unsigned: arg_length
     required: context arg_value arg_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_value
         argumentsVector[1] := arg_length
@@ -1519,18 +1519,18 @@ C99Typed_capi_d95083c99fbd0633:
 
 # capi_439d7a02394763d4 | h264bsdCroppingParams | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_439d7a02394763d4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_croppingFlag
-    private: @BridgeAbi\Pointer: arg_left
-    private: @BridgeAbi\Pointer: arg_width
-    private: @BridgeAbi\Pointer: arg_top
-    private: @BridgeAbi\Pointer: arg_height
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_croppingFlag
+    @BridgeAbi\Pointer: arg_left
+    @BridgeAbi\Pointer: arg_width
+    @BridgeAbi\Pointer: arg_top
+    @BridgeAbi\Pointer: arg_height
     required: context arg_pStorage arg_croppingFlag arg_left arg_width arg_top arg_height
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_croppingFlag
@@ -1543,17 +1543,17 @@ C99Typed_capi_439d7a02394763d4:
 
 # capi_c1b625c2f0adf553 | h264bsdDecode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c1b625c2f0adf553:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_byteStrm
-    private: unsigned: arg_len
-    private: unsigned: arg_picId
-    private: @BridgeAbi\Pointer: arg_readBytes
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_byteStrm
+    unsigned: arg_len
+    unsigned: arg_picId
+    @BridgeAbi\Pointer: arg_readBytes
     required: context arg_pStorage arg_byteStrm arg_len arg_picId arg_readBytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_byteStrm
@@ -1565,15 +1565,15 @@ C99Typed_capi_c1b625c2f0adf553:
 
 # capi_178837f759e78f26 | h264bsdDecodeExpGolombMapped | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_178837f759e78f26:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_value
-    private: unsigned: arg_isIntra
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_value
+    unsigned: arg_isIntra
     required: context arg_pStrmData arg_value arg_isIntra
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_value
@@ -1583,14 +1583,14 @@ C99Typed_capi_178837f759e78f26:
 
 # capi_a0d615548b14b32e | h264bsdDecodeExpGolombSigned | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a0d615548b14b32e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pStrmData arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_value
@@ -1599,15 +1599,15 @@ C99Typed_capi_a0d615548b14b32e:
 
 # capi_79617c18407b9545 | h264bsdDecodeExpGolombTruncated | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_79617c18407b9545:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_value
-    private: unsigned: arg_greaterThanOne
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_value
+    unsigned: arg_greaterThanOne
     required: context arg_pStrmData arg_value arg_greaterThanOne
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_value
@@ -1617,14 +1617,14 @@ C99Typed_capi_79617c18407b9545:
 
 # capi_a886825cfffaf152 | h264bsdDecodeExpGolombUnsigned | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a886825cfffaf152:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pStrmData arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_value
@@ -1633,20 +1633,20 @@ C99Typed_capi_a886825cfffaf152:
 
 # capi_f127c7289ff61b3f | h264bsdDecodeMacroblock | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f127c7289ff61b3f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_pMbLayer
-    private: @BridgeAbi\Pointer: arg_currImage
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: @BridgeAbi\Pointer: arg_qpY
-    private: unsigned: arg_mbNum
-    private: unsigned: arg_constrainedIntraPredFlag
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_pMbLayer
+    @BridgeAbi\Pointer: arg_currImage
+    @BridgeAbi\Pointer: arg_dpb
+    @BridgeAbi\Pointer: arg_qpY
+    unsigned: arg_mbNum
+    unsigned: arg_constrainedIntraPredFlag
+    @BridgeAbi\Pointer: arg_data
     required: context arg_pMb arg_pMbLayer arg_currImage arg_dpb arg_qpY arg_mbNum arg_constrainedIntraPredFlag arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_pMbLayer
@@ -1661,17 +1661,17 @@ C99Typed_capi_f127c7289ff61b3f:
 
 # capi_1d8d36d391e6dd1d | h264bsdDecodeMacroblockLayer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1d8d36d391e6dd1d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pMbLayer
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: unsigned: arg_sliceType
-    private: unsigned: arg_numRefIdxActive
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pMbLayer
+    @BridgeAbi\Pointer: arg_pMb
+    unsigned: arg_sliceType
+    unsigned: arg_numRefIdxActive
     required: context arg_pStrmData arg_pMbLayer arg_pMb arg_sliceType arg_numRefIdxActive
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pMbLayer
@@ -1683,14 +1683,14 @@ C99Typed_capi_1d8d36d391e6dd1d:
 
 # capi_6f60c16618fc31a5 | h264bsdDecodeNalUnit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6f60c16618fc31a5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pNalUnit
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pNalUnit
     required: context arg_pStrmData arg_pNalUnit
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pNalUnit
@@ -1699,16 +1699,16 @@ C99Typed_capi_6f60c16618fc31a5:
 
 # capi_f39c65f309ebcf44 | h264bsdDecodePicOrderCnt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f39c65f309ebcf44:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_poc
-    private: @BridgeAbi\Pointer: arg_sps
-    private: @BridgeAbi\Pointer: arg_sliceHeader
-    private: @BridgeAbi\Pointer: arg_pNalUnit
+    @: context
+    @BridgeAbi\Pointer: arg_poc
+    @BridgeAbi\Pointer: arg_sps
+    @BridgeAbi\Pointer: arg_sliceHeader
+    @BridgeAbi\Pointer: arg_pNalUnit
     required: context arg_poc arg_sps arg_sliceHeader arg_pNalUnit
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_poc
         argumentsVector[1] := arg_sps
@@ -1719,14 +1719,14 @@ C99Typed_capi_f39c65f309ebcf44:
 
 # capi_be94eaeff1db64dd | h264bsdDecodePicParamSet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_be94eaeff1db64dd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pPicParamSet
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pPicParamSet
     required: context arg_pStrmData arg_pPicParamSet
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pPicParamSet
@@ -1735,16 +1735,16 @@ C99Typed_capi_be94eaeff1db64dd:
 
 # capi_020e9d6074e0b5d6 | h264bsdDecodeResidualBlockCavlc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_020e9d6074e0b5d6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_coeffLevel
-    private: int: arg_nc
-    private: unsigned: arg_maxNumCoeff
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_coeffLevel
+    int: arg_nc
+    unsigned: arg_maxNumCoeff
     required: context arg_pStrmData arg_coeffLevel arg_nc arg_maxNumCoeff
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_coeffLevel
@@ -1755,16 +1755,16 @@ C99Typed_capi_020e9d6074e0b5d6:
 
 # capi_797ef26fa893361f | h264bsdDecodeSeiMessage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_797ef26fa893361f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\Pointer: arg_pSeiMessage
-    private: unsigned: arg_numSliceGroups
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\Pointer: arg_pSeiMessage
+    unsigned: arg_numSliceGroups
     required: context arg_pStrmData arg_pSeqParamSet arg_pSeiMessage arg_numSliceGroups
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSeqParamSet
@@ -1775,14 +1775,14 @@ C99Typed_capi_797ef26fa893361f:
 
 # capi_e90b532a937a7790 | h264bsdDecodeSeqParamSet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e90b532a937a7790:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSeqParamSet
     required: context arg_pStrmData arg_pSeqParamSet
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSeqParamSet
@@ -1791,16 +1791,16 @@ C99Typed_capi_e90b532a937a7790:
 
 # capi_9ba2b212d6e708d9 | h264bsdDecodeSliceData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9ba2b212d6e708d9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_currImage
-    private: @BridgeAbi\Pointer: arg_pSliceHeader
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_currImage
+    @BridgeAbi\Pointer: arg_pSliceHeader
     required: context arg_pStrmData arg_pStorage arg_currImage arg_pSliceHeader
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pStorage
@@ -1811,17 +1811,17 @@ C99Typed_capi_9ba2b212d6e708d9:
 
 # capi_b543ee9a4291dc61 | h264bsdDecodeSliceGroupMap | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b543ee9a4291dc61:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_map
-    private: @BridgeAbi\Pointer: arg_pps
-    private: unsigned: arg_sliceGroupChangeCycle
-    private: unsigned: arg_picWidth
-    private: unsigned: arg_picHeight
+    @: context
+    @BridgeAbi\Pointer: arg_map
+    @BridgeAbi\Pointer: arg_pps
+    unsigned: arg_sliceGroupChangeCycle
+    unsigned: arg_picWidth
+    unsigned: arg_picHeight
     required: context arg_map arg_pps arg_sliceGroupChangeCycle arg_picWidth arg_picHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_map
         argumentsVector[1] := arg_pps
@@ -1833,17 +1833,17 @@ C99Typed_capi_b543ee9a4291dc61:
 
 # capi_c50b0b5fcf92f1b4 | h264bsdDecodeSliceHeader | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c50b0b5fcf92f1b4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pSliceHeader
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
-    private: @BridgeAbi\Pointer: arg_pPicParamSet
-    private: @BridgeAbi\Pointer: arg_pNalUnit
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pSliceHeader
+    @BridgeAbi\Pointer: arg_pSeqParamSet
+    @BridgeAbi\Pointer: arg_pPicParamSet
+    @BridgeAbi\Pointer: arg_pNalUnit
     required: context arg_pStrmData arg_pSliceHeader arg_pSeqParamSet arg_pPicParamSet arg_pNalUnit
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pSliceHeader
@@ -1855,14 +1855,14 @@ C99Typed_capi_c50b0b5fcf92f1b4:
 
 # capi_1617ef3ec9108f8f | h264bsdDecodeVuiParameters | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1617ef3ec9108f8f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_pVuiParameters
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_pVuiParameters
     required: context arg_pStrmData arg_pVuiParameters
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_pVuiParameters
@@ -1871,13 +1871,13 @@ C99Typed_capi_1617ef3ec9108f8f:
 
 # capi_56edf3d82b3b6999 | h264bsdDpbOutputPicture | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_56edf3d82b3b6999:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
     required: context arg_dpb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dpb
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1885,16 +1885,16 @@ C99Typed_capi_56edf3d82b3b6999:
 
 # capi_425f413b59555bf9 | h264bsdExtractNalUnit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_425f413b59555bf9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pByteStream
-    private: unsigned: arg_len
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: @BridgeAbi\Pointer: arg_readBytes
+    @: context
+    @BridgeAbi\Pointer: arg_pByteStream
+    unsigned: arg_len
+    @BridgeAbi\Pointer: arg_pStrmData
+    @BridgeAbi\Pointer: arg_readBytes
     required: context arg_pByteStream arg_len arg_pStrmData arg_readBytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pByteStream
         argumentsVector[1] := arg_len
@@ -1905,21 +1905,21 @@ C99Typed_capi_425f413b59555bf9:
 
 # capi_7a04e6c7054e3e58 | h264bsdFillBlock | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7a04e6c7054e3e58:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_fill
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_blockWidth
-    private: unsigned: arg_blockHeight
-    private: unsigned: arg_fillScanLength
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_fill
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_blockWidth
+    unsigned: arg_blockHeight
+    unsigned: arg_fillScanLength
     required: context arg_ref arg_fill arg_x0 arg_y0 arg_width arg_height arg_blockWidth arg_blockHeight arg_fillScanLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_fill
@@ -1935,17 +1935,17 @@ C99Typed_capi_7a04e6c7054e3e58:
 
 # capi_69a14b56f2011420 | h264bsdFillRow7 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_69a14b56f2011420:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_fill
-    private: int: arg_left
-    private: int: arg_center
-    private: int: arg_right
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_fill
+    int: arg_left
+    int: arg_center
+    int: arg_right
     required: context arg_ref arg_fill arg_left arg_center arg_right
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_fill
@@ -1957,14 +1957,14 @@ C99Typed_capi_69a14b56f2011420:
 
 # capi_dc57902dcaabb57f | h264bsdFilterPicture | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dc57902dcaabb57f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_image
-    private: @BridgeAbi\Pointer: arg_mb
+    @: context
+    @BridgeAbi\Pointer: arg_image
+    @BridgeAbi\Pointer: arg_mb
     required: context arg_image arg_mb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_image
         argumentsVector[1] := arg_mb
@@ -1973,14 +1973,14 @@ C99Typed_capi_dc57902dcaabb57f:
 
 # capi_8868a3288054e45a | h264bsdFlushBits | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8868a3288054e45a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: unsigned: arg_numBits
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    unsigned: arg_numBits
     required: context arg_pStrmData arg_numBits
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_numBits
@@ -1989,13 +1989,13 @@ C99Typed_capi_8868a3288054e45a:
 
 # capi_3f1b68bc2b3b62eb | h264bsdFlushBuffer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3f1b68bc2b3b62eb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2003,13 +2003,13 @@ C99Typed_capi_3f1b68bc2b3b62eb:
 
 # capi_acc63da2101fb572 | h264bsdFlushDpb | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_acc63da2101fb572:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
     required: context arg_dpb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dpb
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2017,13 +2017,13 @@ C99Typed_capi_acc63da2101fb572:
 
 # capi_c7c21b60f0282daa | h264bsdFree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7c21b60f0282daa:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2031,13 +2031,13 @@ C99Typed_capi_c7c21b60f0282daa:
 
 # capi_6c972a1f804afe88 | h264bsdFreeDpb | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6c972a1f804afe88:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
     required: context arg_dpb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dpb
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2045,14 +2045,14 @@ C99Typed_capi_6c972a1f804afe88:
 
 # capi_d9def4e63af4b46b | h264bsdGetBits | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d9def4e63af4b46b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
-    private: unsigned: arg_numBits
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
+    unsigned: arg_numBits
     required: context arg_pStrmData arg_numBits
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStrmData
         argumentsVector[1] := arg_numBits
@@ -2061,14 +2061,14 @@ C99Typed_capi_d9def4e63af4b46b:
 
 # capi_fdbe85514e459fad | h264bsdGetNeighbourMb | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fdbe85514e459fad:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\NativeValue: arg_neighbour
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\NativeValue: arg_neighbour
     required: context arg_pMb arg_neighbour
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_neighbour
@@ -2077,16 +2077,16 @@ C99Typed_capi_fdbe85514e459fad:
 
 # capi_687c36def289e346 | h264bsdGetNeighbourPels | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_687c36def289e346:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_image
-    private: @BridgeAbi\Pointer: arg_above
-    private: @BridgeAbi\Pointer: arg_left
-    private: unsigned: arg_mbNum
+    @: context
+    @BridgeAbi\Pointer: arg_image
+    @BridgeAbi\Pointer: arg_above
+    @BridgeAbi\Pointer: arg_left
+    unsigned: arg_mbNum
     required: context arg_image arg_above arg_left arg_mbNum
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_image
         argumentsVector[1] := arg_above
@@ -2097,14 +2097,14 @@ C99Typed_capi_687c36def289e346:
 
 # capi_dfcb44ba833de815 | h264bsdGetRefPicData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dfcb44ba833de815:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: unsigned: arg_index
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
+    unsigned: arg_index
     required: context arg_dpb arg_index
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dpb
         argumentsVector[1] := arg_index
@@ -2113,14 +2113,14 @@ C99Typed_capi_dfcb44ba833de815:
 
 # capi_e999410b22010c2b | h264bsdInit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e999410b22010c2b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: unsigned: arg_noOutputReordering
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    unsigned: arg_noOutputReordering
     required: context arg_pStorage arg_noOutputReordering
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_noOutputReordering
@@ -2129,18 +2129,18 @@ C99Typed_capi_e999410b22010c2b:
 
 # capi_ad7b814ea506c5d5 | h264bsdInitDpb | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ad7b814ea506c5d5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: unsigned: arg_picSizeInMbs
-    private: unsigned: arg_dpbSize
-    private: unsigned: arg_numRefFrames
-    private: unsigned: arg_maxFrameNum
-    private: unsigned: arg_noReordering
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
+    unsigned: arg_picSizeInMbs
+    unsigned: arg_dpbSize
+    unsigned: arg_numRefFrames
+    unsigned: arg_maxFrameNum
+    unsigned: arg_noReordering
     required: context arg_dpb arg_picSizeInMbs arg_dpbSize arg_numRefFrames arg_maxFrameNum arg_noReordering
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_dpb
         argumentsVector[1] := arg_picSizeInMbs
@@ -2153,15 +2153,15 @@ C99Typed_capi_ad7b814ea506c5d5:
 
 # capi_22238c7504f53c6d | h264bsdInitMbNeighbours | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_22238c7504f53c6d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMbStorage
-    private: unsigned: arg_picWidth
-    private: unsigned: arg_picSizeInMbs
+    @: context
+    @BridgeAbi\Pointer: arg_pMbStorage
+    unsigned: arg_picWidth
+    unsigned: arg_picSizeInMbs
     required: context arg_pMbStorage arg_picWidth arg_picSizeInMbs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMbStorage
         argumentsVector[1] := arg_picWidth
@@ -2171,13 +2171,13 @@ C99Typed_capi_22238c7504f53c6d:
 
 # capi_72a3187b4728ae36 | h264bsdInitRefPicList | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_72a3187b4728ae36:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
     required: context arg_dpb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dpb
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2185,13 +2185,13 @@ C99Typed_capi_72a3187b4728ae36:
 
 # capi_43ea02b036cd194e | h264bsdInitStorage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_43ea02b036cd194e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2199,18 +2199,18 @@ C99Typed_capi_43ea02b036cd194e:
 
 # capi_28e37bd1f0987b97 | h264bsdInterPrediction | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_28e37bd1f0987b97:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_pMbLayer
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: unsigned: arg_mbNum
-    private: @BridgeAbi\Pointer: arg_image
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_pMbLayer
+    @BridgeAbi\Pointer: arg_dpb
+    unsigned: arg_mbNum
+    @BridgeAbi\Pointer: arg_image
+    @BridgeAbi\Pointer: arg_data
     required: context arg_pMb arg_pMbLayer arg_dpb arg_mbNum arg_image arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_pMbLayer
@@ -2223,21 +2223,21 @@ C99Typed_capi_28e37bd1f0987b97:
 
 # capi_292820b9aef5ab22 | h264bsdInterpolateChromaHor | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_292820b9aef5ab22:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pRef
-    private: @BridgeAbi\Pointer: arg_predPartChroma
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_xFrac
-    private: unsigned: arg_chromaPartWidth
-    private: unsigned: arg_chromaPartHeight
+    @: context
+    @BridgeAbi\Pointer: arg_pRef
+    @BridgeAbi\Pointer: arg_predPartChroma
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_xFrac
+    unsigned: arg_chromaPartWidth
+    unsigned: arg_chromaPartHeight
     required: context arg_pRef arg_predPartChroma arg_x0 arg_y0 arg_width arg_height arg_xFrac arg_chromaPartWidth arg_chromaPartHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_pRef
         argumentsVector[1] := arg_predPartChroma
@@ -2253,22 +2253,22 @@ C99Typed_capi_292820b9aef5ab22:
 
 # capi_8a07b90eb85010f2 | h264bsdInterpolateChromaHorVer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8a07b90eb85010f2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_predPartChroma
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_xFrac
-    private: unsigned: arg_yFrac
-    private: unsigned: arg_chromaPartWidth
-    private: unsigned: arg_chromaPartHeight
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_predPartChroma
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_xFrac
+    unsigned: arg_yFrac
+    unsigned: arg_chromaPartWidth
+    unsigned: arg_chromaPartHeight
     required: context arg_ref arg_predPartChroma arg_x0 arg_y0 arg_width arg_height arg_xFrac arg_yFrac arg_chromaPartWidth arg_chromaPartHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_predPartChroma
@@ -2285,21 +2285,21 @@ C99Typed_capi_8a07b90eb85010f2:
 
 # capi_abc96977cdd27008 | h264bsdInterpolateChromaVer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_abc96977cdd27008:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pRef
-    private: @BridgeAbi\Pointer: arg_predPartChroma
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_yFrac
-    private: unsigned: arg_chromaPartWidth
-    private: unsigned: arg_chromaPartHeight
+    @: context
+    @BridgeAbi\Pointer: arg_pRef
+    @BridgeAbi\Pointer: arg_predPartChroma
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_yFrac
+    unsigned: arg_chromaPartWidth
+    unsigned: arg_chromaPartHeight
     required: context arg_pRef arg_predPartChroma arg_x0 arg_y0 arg_width arg_height arg_yFrac arg_chromaPartWidth arg_chromaPartHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_pRef
         argumentsVector[1] := arg_predPartChroma
@@ -2315,20 +2315,20 @@ C99Typed_capi_abc96977cdd27008:
 
 # capi_329ffed4f5c73b8b | h264bsdInterpolateHorHalf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_329ffed4f5c73b8b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2343,21 +2343,21 @@ C99Typed_capi_329ffed4f5c73b8b:
 
 # capi_df782ee064db3416 | h264bsdInterpolateHorQuarter | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_df782ee064db3416:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
-    private: unsigned: arg_horOffset
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
+    unsigned: arg_horOffset
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight arg_horOffset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2373,21 +2373,21 @@ C99Typed_capi_df782ee064db3416:
 
 # capi_c8d1cabd6db659b9 | h264bsdInterpolateHorVerQuarter | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8d1cabd6db659b9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
-    private: unsigned: arg_horVerOffset
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
+    unsigned: arg_horVerOffset
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight arg_horVerOffset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2403,20 +2403,20 @@ C99Typed_capi_c8d1cabd6db659b9:
 
 # capi_20e234fad4438fd9 | h264bsdInterpolateMidHalf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_20e234fad4438fd9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2431,21 +2431,21 @@ C99Typed_capi_20e234fad4438fd9:
 
 # capi_cfa505135aa089d3 | h264bsdInterpolateMidHorQuarter | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cfa505135aa089d3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
-    private: unsigned: arg_horOffset
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
+    unsigned: arg_horOffset
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight arg_horOffset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2461,21 +2461,21 @@ C99Typed_capi_cfa505135aa089d3:
 
 # capi_17d2cec8eb918880 | h264bsdInterpolateMidVerQuarter | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_17d2cec8eb918880:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
-    private: unsigned: arg_verOffset
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
+    unsigned: arg_verOffset
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight arg_verOffset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2491,20 +2491,20 @@ C99Typed_capi_17d2cec8eb918880:
 
 # capi_b712f13b26b16e2b | h264bsdInterpolateVerHalf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b712f13b26b16e2b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2519,21 +2519,21 @@ C99Typed_capi_b712f13b26b16e2b:
 
 # capi_ef7fc9fd00a72f6b | h264bsdInterpolateVerQuarter | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ef7fc9fd00a72f6b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ref
-    private: @BridgeAbi\Pointer: arg_mb
-    private: int: arg_x0
-    private: int: arg_y0
-    private: unsigned: arg_width
-    private: unsigned: arg_height
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
-    private: unsigned: arg_verOffset
+    @: context
+    @BridgeAbi\Pointer: arg_ref
+    @BridgeAbi\Pointer: arg_mb
+    int: arg_x0
+    int: arg_y0
+    unsigned: arg_width
+    unsigned: arg_height
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
+    unsigned: arg_verOffset
     required: context arg_ref arg_mb arg_x0 arg_y0 arg_width arg_height arg_partWidth arg_partHeight arg_verOffset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_ref
         argumentsVector[1] := arg_mb
@@ -2549,18 +2549,18 @@ C99Typed_capi_ef7fc9fd00a72f6b:
 
 # capi_446275260a8f3a01 | h264bsdIntra16x16Prediction | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_446275260a8f3a01:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeArray: arg_residual
-    private: @BridgeAbi\Pointer: arg_above
-    private: @BridgeAbi\Pointer: arg_left
-    private: unsigned: arg_constrainedIntraPred
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeArray: arg_residual
+    @BridgeAbi\Pointer: arg_above
+    @BridgeAbi\Pointer: arg_left
+    unsigned: arg_constrainedIntraPred
     required: context arg_pMb arg_data arg_residual arg_above arg_left arg_constrainedIntraPred
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_data
@@ -2573,18 +2573,18 @@ C99Typed_capi_446275260a8f3a01:
 
 # capi_3ba0fd1fdcdb8fbf | h264bsdIntra4x4Prediction | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3ba0fd1fdcdb8fbf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_mbLayer
-    private: @BridgeAbi\Pointer: arg_above
-    private: @BridgeAbi\Pointer: arg_left
-    private: unsigned: arg_constrainedIntraPred
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_mbLayer
+    @BridgeAbi\Pointer: arg_above
+    @BridgeAbi\Pointer: arg_left
+    unsigned: arg_constrainedIntraPred
     required: context arg_pMb arg_data arg_mbLayer arg_above arg_left arg_constrainedIntraPred
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_data
@@ -2597,19 +2597,19 @@ C99Typed_capi_3ba0fd1fdcdb8fbf:
 
 # capi_4b894d0350c67b9c | h264bsdIntraChromaPrediction | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4b894d0350c67b9c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeArray: arg_residual
-    private: @BridgeAbi\Pointer: arg_above
-    private: @BridgeAbi\Pointer: arg_left
-    private: unsigned: arg_predMode
-    private: unsigned: arg_constrainedIntraPred
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeArray: arg_residual
+    @BridgeAbi\Pointer: arg_above
+    @BridgeAbi\Pointer: arg_left
+    unsigned: arg_predMode
+    unsigned: arg_constrainedIntraPred
     required: context arg_pMb arg_data arg_residual arg_above arg_left arg_predMode arg_constrainedIntraPred
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_data
@@ -2623,18 +2623,18 @@ C99Typed_capi_4b894d0350c67b9c:
 
 # capi_d905bc8433842a0e | h264bsdIntraPrediction | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d905bc8433842a0e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_mbLayer
-    private: @BridgeAbi\Pointer: arg_image
-    private: unsigned: arg_mbNum
-    private: unsigned: arg_constrainedIntraPred
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_mbLayer
+    @BridgeAbi\Pointer: arg_image
+    unsigned: arg_mbNum
+    unsigned: arg_constrainedIntraPred
+    @BridgeAbi\Pointer: arg_data
     required: context arg_pMb arg_mbLayer arg_image arg_mbNum arg_constrainedIntraPred arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_mbLayer
@@ -2647,13 +2647,13 @@ C99Typed_capi_d905bc8433842a0e:
 
 # capi_9d64f73680fc2cfa | h264bsdIsByteAligned | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9d64f73680fc2cfa:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_arg1
+    @: context
+    @BridgeAbi\Pointer: arg_arg1
     required: context arg_arg1
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_arg1
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2661,13 +2661,13 @@ C99Typed_capi_9d64f73680fc2cfa:
 
 # capi_244dbf9ddb9f073f | h264bsdIsEndOfPicture | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_244dbf9ddb9f073f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2675,14 +2675,14 @@ C99Typed_capi_244dbf9ddb9f073f:
 
 # capi_4ca6aeee957e07bd | h264bsdIsNeighbourAvailable | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4ca6aeee957e07bd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMb
-    private: @BridgeAbi\Pointer: arg_pNeighbour
+    @: context
+    @BridgeAbi\Pointer: arg_pMb
+    @BridgeAbi\Pointer: arg_pNeighbour
     required: context arg_pMb arg_pNeighbour
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pMb
         argumentsVector[1] := arg_pNeighbour
@@ -2691,13 +2691,13 @@ C99Typed_capi_4ca6aeee957e07bd:
 
 # capi_4f267c23a1fa8cd7 | h264bsdIsStartOfPicture | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4f267c23a1fa8cd7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2705,20 +2705,20 @@ C99Typed_capi_4f267c23a1fa8cd7:
 
 # capi_d0a5348bd356ca82 | h264bsdMarkDecRefPic | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d0a5348bd356ca82:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: @BridgeAbi\Pointer: arg_mark
-    private: @BridgeAbi\Pointer: arg_image
-    private: unsigned: arg_frameNum
-    private: int: arg_picOrderCnt
-    private: unsigned: arg_isIdr
-    private: unsigned: arg_picId
-    private: unsigned: arg_numErrMbs
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
+    @BridgeAbi\Pointer: arg_mark
+    @BridgeAbi\Pointer: arg_image
+    unsigned: arg_frameNum
+    int: arg_picOrderCnt
+    unsigned: arg_isIdr
+    unsigned: arg_picId
+    unsigned: arg_numErrMbs
     required: context arg_dpb arg_mark arg_image arg_frameNum arg_picOrderCnt arg_isIdr arg_picId arg_numErrMbs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_dpb
         argumentsVector[1] := arg_mark
@@ -2733,14 +2733,14 @@ C99Typed_capi_d0a5348bd356ca82:
 
 # capi_4def623b1bb73491 | h264bsdMarkSliceCorrupted | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4def623b1bb73491:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: unsigned: arg_firstMbInSlice
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    unsigned: arg_firstMbInSlice
     required: context arg_pStorage arg_firstMbInSlice
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_firstMbInSlice
@@ -2749,13 +2749,13 @@ C99Typed_capi_4def623b1bb73491:
 
 # capi_18db15f107ca08ac | h264bsdMatrixCoefficients | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_18db15f107ca08ac:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2763,13 +2763,13 @@ C99Typed_capi_18db15f107ca08ac:
 
 # capi_a460881b55ccd7a0 | h264bsdMbPartPredMode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a460881b55ccd7a0:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_mbType
+    @: context
+    @BridgeAbi\NativeValue: arg_mbType
     required: context arg_mbType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_mbType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2777,13 +2777,13 @@ C99Typed_capi_a460881b55ccd7a0:
 
 # capi_2e010c3bc7e85ca7 | h264bsdMoreRbspData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e010c3bc7e85ca7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_strmData
+    @: context
+    @BridgeAbi\Pointer: arg_strmData
     required: context arg_strmData
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_strmData
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2791,13 +2791,13 @@ C99Typed_capi_2e010c3bc7e85ca7:
 
 # capi_7077fa7d821a036d | h264bsdNeighbour4x4BlockA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7077fa7d821a036d:
-    private: @: context
-    private: unsigned: arg_blockIndex
+    @: context
+    unsigned: arg_blockIndex
     required: context arg_blockIndex
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_blockIndex
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2805,13 +2805,13 @@ C99Typed_capi_7077fa7d821a036d:
 
 # capi_441e5a3b61c0859f | h264bsdNeighbour4x4BlockB | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_441e5a3b61c0859f:
-    private: @: context
-    private: unsigned: arg_blockIndex
+    @: context
+    unsigned: arg_blockIndex
     required: context arg_blockIndex
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_blockIndex
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2819,13 +2819,13 @@ C99Typed_capi_441e5a3b61c0859f:
 
 # capi_da7708e07403da08 | h264bsdNeighbour4x4BlockC | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_da7708e07403da08:
-    private: @: context
-    private: unsigned: arg_blockIndex
+    @: context
+    unsigned: arg_blockIndex
     required: context arg_blockIndex
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_blockIndex
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2833,13 +2833,13 @@ C99Typed_capi_da7708e07403da08:
 
 # capi_7d5e1c50547e4214 | h264bsdNeighbour4x4BlockD | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7d5e1c50547e4214:
-    private: @: context
-    private: unsigned: arg_blockIndex
+    @: context
+    unsigned: arg_blockIndex
     required: context arg_blockIndex
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_blockIndex
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2847,15 +2847,15 @@ C99Typed_capi_7d5e1c50547e4214:
 
 # capi_5126d8296006af97 | h264bsdNextMbAddress | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5126d8296006af97:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSliceGroupMap
-    private: unsigned: arg_picSizeInMbs
-    private: unsigned: arg_currMbAddr
+    @: context
+    @BridgeAbi\Pointer: arg_pSliceGroupMap
+    unsigned: arg_picSizeInMbs
+    unsigned: arg_currMbAddr
     required: context arg_pSliceGroupMap arg_picSizeInMbs arg_currMbAddr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pSliceGroupMap
         argumentsVector[1] := arg_picSizeInMbs
@@ -2865,16 +2865,16 @@ C99Typed_capi_5126d8296006af97:
 
 # capi_c063a63c80af8cae | h264bsdNextOutputPicture | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c063a63c80af8cae:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_picId
-    private: @BridgeAbi\Pointer: arg_isIdrPic
-    private: @BridgeAbi\Pointer: arg_numErrMbs
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_picId
+    @BridgeAbi\Pointer: arg_isIdrPic
+    @BridgeAbi\Pointer: arg_numErrMbs
     required: context arg_pStorage arg_picId arg_isIdrPic arg_numErrMbs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_picId
@@ -2885,16 +2885,16 @@ C99Typed_capi_c063a63c80af8cae:
 
 # capi_bf0a65bd2bc1c67e | h264bsdNextOutputPictureBGRA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bf0a65bd2bc1c67e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_picId
-    private: @BridgeAbi\Pointer: arg_isIdrPic
-    private: @BridgeAbi\Pointer: arg_numErrMbs
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_picId
+    @BridgeAbi\Pointer: arg_isIdrPic
+    @BridgeAbi\Pointer: arg_numErrMbs
     required: context arg_pStorage arg_picId arg_isIdrPic arg_numErrMbs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_picId
@@ -2905,16 +2905,16 @@ C99Typed_capi_bf0a65bd2bc1c67e:
 
 # capi_f7978bacba2f298c | h264bsdNextOutputPictureRGBA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f7978bacba2f298c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_picId
-    private: @BridgeAbi\Pointer: arg_isIdrPic
-    private: @BridgeAbi\Pointer: arg_numErrMbs
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_picId
+    @BridgeAbi\Pointer: arg_isIdrPic
+    @BridgeAbi\Pointer: arg_numErrMbs
     required: context arg_pStorage arg_picId arg_isIdrPic arg_numErrMbs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_picId
@@ -2925,16 +2925,16 @@ C99Typed_capi_f7978bacba2f298c:
 
 # capi_15de9c4d105ffd52 | h264bsdNextOutputPictureYCbCrA | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_15de9c4d105ffd52:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_picId
-    private: @BridgeAbi\Pointer: arg_isIdrPic
-    private: @BridgeAbi\Pointer: arg_numErrMbs
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_picId
+    @BridgeAbi\Pointer: arg_isIdrPic
+    @BridgeAbi\Pointer: arg_numErrMbs
     required: context arg_pStorage arg_picId arg_isIdrPic arg_numErrMbs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_picId
@@ -2945,13 +2945,13 @@ C99Typed_capi_15de9c4d105ffd52:
 
 # capi_8c122af9a1d95035 | h264bsdNumMbPart | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8c122af9a1d95035:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_mbType
+    @: context
+    @BridgeAbi\NativeValue: arg_mbType
     required: context arg_mbType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_mbType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2959,13 +2959,13 @@ C99Typed_capi_8c122af9a1d95035:
 
 # capi_4d9d9dcc53e87aab | h264bsdNumSubMbPart | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4d9d9dcc53e87aab:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_subMbType
+    @: context
+    @BridgeAbi\NativeValue: arg_subMbType
     required: context arg_subMbType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_subMbType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2973,13 +2973,13 @@ C99Typed_capi_4d9d9dcc53e87aab:
 
 # capi_286216f5492e4d39 | h264bsdPicHeight | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_286216f5492e4d39:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2987,13 +2987,13 @@ C99Typed_capi_286216f5492e4d39:
 
 # capi_6d5be7998ad2af01 | h264bsdPicWidth | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6d5be7998ad2af01:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3001,13 +3001,13 @@ C99Typed_capi_6d5be7998ad2af01:
 
 # capi_dc0ed52d2cdfae7c | h264bsdPredModeIntra16x16 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dc0ed52d2cdfae7c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_mbType
+    @: context
+    @BridgeAbi\NativeValue: arg_mbType
     required: context arg_mbType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_mbType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3015,21 +3015,21 @@ C99Typed_capi_dc0ed52d2cdfae7c:
 
 # capi_e25035e4e205a74f | h264bsdPredictSamples | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e25035e4e205a74f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_mv
-    private: @BridgeAbi\Pointer: arg_refPic
-    private: unsigned: arg_xA
-    private: unsigned: arg_yA
-    private: unsigned: arg_partX
-    private: unsigned: arg_partY
-    private: unsigned: arg_partWidth
-    private: unsigned: arg_partHeight
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_mv
+    @BridgeAbi\Pointer: arg_refPic
+    unsigned: arg_xA
+    unsigned: arg_yA
+    unsigned: arg_partX
+    unsigned: arg_partY
+    unsigned: arg_partWidth
+    unsigned: arg_partHeight
     required: context arg_data arg_mv arg_refPic arg_xA arg_yA arg_partX arg_partY arg_partWidth arg_partHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_mv
@@ -3045,16 +3045,16 @@ C99Typed_capi_e25035e4e205a74f:
 
 # capi_7601d609de7ec625 | h264bsdProcessBlock | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7601d609de7ec625:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: unsigned: arg_qp
-    private: unsigned: arg_skip
-    private: unsigned: arg_coeffMap
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    unsigned: arg_qp
+    unsigned: arg_skip
+    unsigned: arg_coeffMap
     required: context arg_data arg_qp arg_skip arg_coeffMap
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_qp
@@ -3065,14 +3065,14 @@ C99Typed_capi_7601d609de7ec625:
 
 # capi_3d41c472e7d9f2f5 | h264bsdProcessChromaDc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3d41c472e7d9f2f5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: unsigned: arg_qp
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    unsigned: arg_qp
     required: context arg_data arg_qp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_qp
@@ -3081,14 +3081,14 @@ C99Typed_capi_3d41c472e7d9f2f5:
 
 # capi_c41a555846e8967f | h264bsdProcessLumaDc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c41a555846e8967f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: unsigned: arg_qp
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    unsigned: arg_qp
     required: context arg_data arg_qp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_qp
@@ -3097,13 +3097,13 @@ C99Typed_capi_c41a555846e8967f:
 
 # capi_615725e872c3fa2a | h264bsdProfile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_615725e872c3fa2a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3111,13 +3111,13 @@ C99Typed_capi_615725e872c3fa2a:
 
 # capi_caa7d5da9a81d948 | h264bsdRbspTrailingBits | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_caa7d5da9a81d948:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_strmData
+    @: context
+    @BridgeAbi\Pointer: arg_strmData
     required: context arg_strmData
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_strmData
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3125,16 +3125,16 @@ C99Typed_capi_caa7d5da9a81d948:
 
 # capi_72f3c6d65475bb8e | h264bsdReorderRefPicList | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_72f3c6d65475bb8e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: @BridgeAbi\Pointer: arg_order
-    private: unsigned: arg_currFrameNum
-    private: unsigned: arg_numRefIdxActive
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
+    @BridgeAbi\Pointer: arg_order
+    unsigned: arg_currFrameNum
+    unsigned: arg_numRefIdxActive
     required: context arg_dpb arg_order arg_currFrameNum arg_numRefIdxActive
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_dpb
         argumentsVector[1] := arg_order
@@ -3145,18 +3145,18 @@ C99Typed_capi_72f3c6d65475bb8e:
 
 # capi_c1d16e32da79d3d5 | h264bsdResetDpb | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c1d16e32da79d3d5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dpb
-    private: unsigned: arg_picSizeInMbs
-    private: unsigned: arg_dpbSize
-    private: unsigned: arg_numRefFrames
-    private: unsigned: arg_maxFrameNum
-    private: unsigned: arg_noReordering
+    @: context
+    @BridgeAbi\Pointer: arg_dpb
+    unsigned: arg_picSizeInMbs
+    unsigned: arg_dpbSize
+    unsigned: arg_numRefFrames
+    unsigned: arg_maxFrameNum
+    unsigned: arg_noReordering
     required: context arg_dpb arg_picSizeInMbs arg_dpbSize arg_numRefFrames arg_maxFrameNum arg_noReordering
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_dpb
         argumentsVector[1] := arg_picSizeInMbs
@@ -3169,13 +3169,13 @@ C99Typed_capi_c1d16e32da79d3d5:
 
 # capi_6045a21513f85652 | h264bsdResetStorage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6045a21513f85652:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3183,15 +3183,15 @@ C99Typed_capi_6045a21513f85652:
 
 # capi_183b82f896aae20d | h264bsdSampleAspectRatio | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_183b82f896aae20d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_sarWidth
-    private: @BridgeAbi\Pointer: arg_sarHeight
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_sarWidth
+    @BridgeAbi\Pointer: arg_sarHeight
     required: context arg_pStorage arg_sarWidth arg_sarHeight
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_sarWidth
@@ -3201,14 +3201,14 @@ C99Typed_capi_183b82f896aae20d:
 
 # capi_01bb584f85f220df | h264bsdSetCurrImageMbPointers | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_01bb584f85f220df:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_image
-    private: unsigned: arg_mbNum
+    @: context
+    @BridgeAbi\Pointer: arg_image
+    unsigned: arg_mbNum
     required: context arg_image arg_mbNum
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_image
         argumentsVector[1] := arg_mbNum
@@ -3217,13 +3217,13 @@ C99Typed_capi_01bb584f85f220df:
 
 # capi_8e743eec98933d86 | h264bsdShowBits32 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8e743eec98933d86:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStrmData
+    @: context
+    @BridgeAbi\Pointer: arg_pStrmData
     required: context arg_pStrmData
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStrmData
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3231,13 +3231,13 @@ C99Typed_capi_8e743eec98933d86:
 
 # capi_f9ff8ff378b7025d | h264bsdShutdown | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f9ff8ff378b7025d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3245,14 +3245,14 @@ C99Typed_capi_f9ff8ff378b7025d:
 
 # capi_4c539e78770fd624 | h264bsdStorePicParamSet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4c539e78770fd624:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_pPicParamSet
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_pPicParamSet
     required: context arg_pStorage arg_pPicParamSet
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_pPicParamSet
@@ -3261,14 +3261,14 @@ C99Typed_capi_4c539e78770fd624:
 
 # capi_09fdf163378b50fa | h264bsdStoreSeqParamSet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_09fdf163378b50fa:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
-    private: @BridgeAbi\Pointer: arg_pSeqParamSet
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
+    @BridgeAbi\Pointer: arg_pSeqParamSet
     required: context arg_pStorage arg_pSeqParamSet
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pStorage
         argumentsVector[1] := arg_pSeqParamSet
@@ -3277,13 +3277,13 @@ C99Typed_capi_09fdf163378b50fa:
 
 # capi_e48290d94100ed56 | h264bsdSubMbPartMode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e48290d94100ed56:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_subMbType
+    @: context
+    @BridgeAbi\NativeValue: arg_subMbType
     required: context arg_subMbType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_subMbType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3291,13 +3291,13 @@ C99Typed_capi_e48290d94100ed56:
 
 # capi_88a711d626c8030a | h264bsdValidParamSets | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_88a711d626c8030a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3305,13 +3305,13 @@ C99Typed_capi_88a711d626c8030a:
 
 # capi_2dfffe7cd461e528 | h264bsdVideoRange | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2dfffe7cd461e528:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pStorage
+    @: context
+    @BridgeAbi\Pointer: arg_pStorage
     required: context arg_pStorage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pStorage
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3319,14 +3319,14 @@ C99Typed_capi_2dfffe7cd461e528:
 
 # capi_d31a2e527fceba26 | h264bsdWriteMacroblock | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d31a2e527fceba26:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_image
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_image
+    @BridgeAbi\Pointer: arg_data
     required: context arg_image arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_image
         argumentsVector[1] := arg_data
@@ -3335,16 +3335,16 @@ C99Typed_capi_d31a2e527fceba26:
 
 # capi_15865c2a605ca3ba | h264bsdWriteOutputBlocks | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_15865c2a605ca3ba:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_image
-    private: unsigned: arg_mbNum
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeArray: arg_residual
+    @: context
+    @BridgeAbi\Pointer: arg_image
+    unsigned: arg_mbNum
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeArray: arg_residual
     required: context arg_image arg_mbNum arg_data arg_residual
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_image
         argumentsVector[1] := arg_mbNum

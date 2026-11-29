@@ -18,19 +18,18 @@
 
 ```lmx
 FxFindFirst:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: @
     findFirst:
         throws: copy(FxThrows\predicate)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: value FxSeqRead\read(items; i)
-            private: @: accepted FxApply\apply(accepts; FxOne\make(value))
+            @: value FxSeqRead\read(items; i)
+            @: accepted FxApply\apply(accepts; FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -93,8 +92,8 @@ namespace ExampleLib {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 371 | 18 |
-| Python | <span style="color:#176233"><u>68</u></span> | 5 |
+| LMX | 331 | 17 |
+| Python | 68 | 5 |
 | C# | 266 | 13 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).

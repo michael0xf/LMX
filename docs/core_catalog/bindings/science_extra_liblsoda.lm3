@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/science_extra_liblsoda.lmx; CallRequest validation is per entry.
 C99Calls_science_extra_liblsoda:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_beaed5e4b0c57a46:
@@ -70,16 +70,16 @@ C99Calls_science_extra_liblsoda:
 
 # capi_beaed5e4b0c57a46 | lsoda | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_beaed5e4b0c57a46:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ctx
-    private: @BridgeAbi\Pointer: arg_y
-    private: @BridgeAbi\Pointer: arg_t
-    private: double: arg_tout
+    @: context
+    @BridgeAbi\Pointer: arg_ctx
+    @BridgeAbi\Pointer: arg_y
+    @BridgeAbi\Pointer: arg_t
+    double: arg_tout
     required: context arg_ctx arg_y arg_t arg_tout
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_ctx
         argumentsVector[1] := arg_y
@@ -90,37 +90,37 @@ C99Typed_capi_beaed5e4b0c57a46:
 
 # capi_186995b9895bbc05 | lsoda_create_ctx | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_186995b9895bbc05:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_science_extra_liblsoda\capi_186995b9895bbc05(request := request)
 
 # capi_989a0dc62724e5e0 | lsoda_create_opt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_989a0dc62724e5e0:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_science_extra_liblsoda\capi_989a0dc62724e5e0(request := request)
 
 # capi_fce998da4c5b1e9d | lsoda_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fce998da4c5b1e9d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ctx
+    @: context
+    @BridgeAbi\Pointer: arg_ctx
     required: context arg_ctx
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_ctx
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -128,13 +128,13 @@ C99Typed_capi_fce998da4c5b1e9d:
 
 # capi_8a5ab182ea4a8ad6 | lsoda_free_opt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8a5ab182ea4a8ad6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_opt
+    @: context
+    @BridgeAbi\Pointer: arg_opt
     required: context arg_opt
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_opt
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -142,14 +142,14 @@ C99Typed_capi_8a5ab182ea4a8ad6:
 
 # capi_a540549d3eed5b8a | lsoda_prepare | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a540549d3eed5b8a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ctx
-    private: @BridgeAbi\Pointer: arg_opt
+    @: context
+    @BridgeAbi\Pointer: arg_ctx
+    @BridgeAbi\Pointer: arg_opt
     required: context arg_ctx arg_opt
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_ctx
         argumentsVector[1] := arg_opt
@@ -158,13 +158,13 @@ C99Typed_capi_a540549d3eed5b8a:
 
 # capi_d9932705793db47b | lsoda_reset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d9932705793db47b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_ctx
+    @: context
+    @BridgeAbi\Pointer: arg_ctx
     required: context arg_ctx
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_ctx
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

@@ -22,21 +22,22 @@ Repository:
     int: id
     return: @
     Match:
+        int: id
         @: row
         return: int
         accepts:
             return: row\id = id
     ---
     find:
-        throws: copy(FxThrows\predicate)
-        @: found findFirst(rows; Match\accepts)
+        throws: copy(FxThrows\predicate) copy(partial\throws)
+        @: found findFirst(rows; partial(Match\accepts; (id)))
         if: found\present != 0
             return: \found\value
         @: missing 0
         return: missing
 ```
 
-findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. Свободный id берётся из действующего вызова Repository через обычную динамическую связь. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.
+findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.
 
 [Отдельный листинг](examples/lmx/016_repository.lm3)
 
@@ -77,7 +78,7 @@ public sealed class Repository(IReadOnlyList<Account> rows) {
 
 ## Разбор LMX
 
-findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. Свободный id берётся из действующего вызова Repository через обычную динамическую связь. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.
+findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.
 
 ## Сопоставление
 
@@ -87,8 +88,8 @@ findFirst выполняет единственный общий поиск; л�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 215 | 17 |
-| Python | <span style="color:#176233"><u>189</u></span> | 8 |
+| LMX | 255 | 18 |
+| Python | 189 | 8 |
 | C# | 227 | 7 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
@@ -105,7 +106,7 @@ Domain collection access hides retrieval details.
 
 **Expected observation.** Return the existing account 9, then absence; do not create a second instance.
 
-**LMX.** findFirst performs the shared search; local Match supplies only the domain id predicate. Its free id keeps the current Repository dynamic binding. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.
+**LMX.** findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.
 
 **Comparison.** The finite 22-Nov contract and short LMX client are restored. Controls retain the natural standard facilities from 23-Nov. The narrow LMX implementation is shown separately; the wider 23-Nov algorithm has its own contract. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
 
@@ -113,7 +114,7 @@ Domain collection access hides retrieval details.
 
 ### Dependencies and execution boundaries
 
-- **LMX:** findFirst performs the shared search; local Match supplies only the domain id predicate. Its free id keeps the current Repository dynamic binding. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.
+- **LMX:** findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.
 - **Python:** Uses real dataclass and next(generator, default); implementation094 is not imported.
 - **C#:** Real LINQ FirstOrDefault; Account retains both Id and Cents.
 

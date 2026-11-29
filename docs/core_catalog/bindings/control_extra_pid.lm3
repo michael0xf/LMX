@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/control_extra_pid.lmx; CallRequest validation is per entry.
 C99Calls_control_extra_pid:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_3b81ddd5a532c191:
@@ -25,13 +25,13 @@ C99Calls_control_extra_pid:
 
 # capi_3b81ddd5a532c191 | PIDController_Init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3b81ddd5a532c191:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pid
+    @: context
+    @BridgeAbi\Pointer: arg_pid
     required: context arg_pid
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pid
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -39,15 +39,15 @@ C99Typed_capi_3b81ddd5a532c191:
 
 # capi_939f3e869425716a | PIDController_Update | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_939f3e869425716a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pid
-    private: float: arg_setpoint
-    private: float: arg_measurement
+    @: context
+    @BridgeAbi\Pointer: arg_pid
+    float: arg_setpoint
+    float: arg_measurement
     required: context arg_pid arg_setpoint arg_measurement
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pid
         argumentsVector[1] := arg_setpoint

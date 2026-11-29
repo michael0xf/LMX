@@ -18,17 +18,16 @@
 
 ```lmx
 FxEquals:
-    private:
-        @: first
-        @: second
-        @: projection 0
-        @: same 0
+    @: first
+    @: second
+    @: projection 0
+    @: same 0
     required: first second
     return: int
     equals:
         throws: copy(FxThrows\predicate)
-        private: @: a FxProjectValue\get(first; projection)
-        private: @: b FxProjectValue\get(second; projection)
+        @: a FxProjectValue\get(first; projection)
+        @: b FxProjectValue\get(second; projection)
         return: FxValueSame\test(a; b; same)
 ```
 
@@ -91,7 +90,7 @@ Python использует базовый immutable tuple, запрещает i
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | <span style="color:#176233"><u>248</u></span> | 13 |
+| LMX | 224 | 12 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

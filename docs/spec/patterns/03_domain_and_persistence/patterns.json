@@ -20,8 +20,8 @@
       "scenario_en": "Use two materialized accounts (7,100) and (9,250); find 9 and then missing 10.",
       "expected_ru": "Первое обращение возвращает исходный объект id=9; второе — отсутствие. Сам поиск не создаёт новый экземпляр.",
       "expected_en": "Return the existing account 9, then absence; do not create a second instance.",
-      "lmx_notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. Свободный id берётся из действующего вызова Repository через обычную динамическую связь. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
-      "lmx_notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Its free id keeps the current Repository dynamic binding. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
+      "lmx_notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
+      "lmx_notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
       "comparison_ru": "Восстановлен исходный конечный договор 22-Nov и короткий LMX-клиент. Контрольные языки сохраняют естественные стандартные средства из 23-Nov. Узкая реализация LMX показана отдельно; более общий алгоритм 23-Nov имеет отдельный договор. Реализация LMX общая и обобщённая; контрольный клиент сохраняет оговорённый прикладной профиль. Это не утверждение равного полного охвата стандартных библиотек.",
       "comparison_en": "The finite 22-Nov contract and short LMX client are restored. Controls retain the natural standard facilities from 23-Nov. The narrow LMX implementation is shown separately; the wider 23-Nov algorithm has its own contract. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.",
       "limits_ru": "In-memory последовательность, совпадение по одному целочисленному id и первая запись при дубликатах. Возвращается исходный объект, не snapshot. Это не общий LINQ engine, не ORM и не индекс БД. Dataclass/record в клиенте описывает поля Account; алгоритм поиска реализован отдельно и полностью.",
@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Repository:\n    []@: rows\n    int: id\n    return: @\n    Match:\n        @: row\n        return: int\n        accepts:\n            return: row\\id = id\n    ---\n    find:\n        throws: copy(FxThrows\\predicate)\n        @: found findFirst(rows; Match\\accepts)\n        if: found\\present != 0\n            return: \\found\\value\n        @: missing 0\n        return: missing\n",
-          "notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. Свободный id берётся из действующего вызова Repository через обычную динамическую связь. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
-          "notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Its free id keeps the current Repository dynamic binding. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
+          "code": "Repository:\n    []@: rows\n    int: id\n    return: @\n    Match:\n        int: id\n        @: row\n        return: int\n        accepts:\n            return: row\\id = id\n    ---\n    find:\n        throws: copy(FxThrows\\predicate) copy(partial\\throws)\n        @: found findFirst(rows; partial(Match\\accepts; (id)))\n        if: found\\present != 0\n            return: \\found\\value\n        @: missing 0\n        return: missing\n",
+          "notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
+          "notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
           "metrics": {
-            "characters": 215,
-            "nonblank_lines": 17,
-            "utf8_bytes": 363,
-            "sha256": "5df0f931f803bec0a04391490dd699ae82089df1de3f42870c889a98eba8585d"
+            "characters": 255,
+            "nonblank_lines": 18,
+            "utf8_bytes": 415,
+            "sha256": "26596c033c6e4d0d10837eba044eacfe3b52a4cb340512b9fb90cc9d6c9a726c"
           }
         },
         {
@@ -115,14 +115,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxFindFirst:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @\n    findFirst:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(items)\n        private: int: count length(items)\n        private: int: i 0\n        while: i < count\n            private: @: value FxSeqRead\\read(items; i)\n            private: @: accepted FxApply\\apply(accepts; FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
+          "code": "FxFindFirst:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @\n    findFirst:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(items)\n        int: count length(items)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(items; i)\n            @: accepted FxApply\\apply(accepts; FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
           "notes_ru": "Точное текущее определение FxFindFirst извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxFindFirst definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 371,
-            "nonblank_lines": 18,
-            "utf8_bytes": 565,
-            "sha256": "741ee730c1940f0fd1e17d74de1312f39ec2c5aee70105582b30eeab577eb129"
+            "characters": 331,
+            "nonblank_lines": 17,
+            "utf8_bytes": 508,
+            "sha256": "135d9ad2dc3294829135d47950d0e77f8bba2ac0ae476c96dcce7d63c0514f39"
           }
         },
         {
@@ -703,14 +703,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Transfer:\n    @: db\n    int: fromId\n    int: toId\n    int: amount\n    body:\n        throws: Funds\n        int: a db\\readLocked(fromId)\n        int: b db\\readLocked(toId)\n        if: amount < 0 || fromId = toId || a < amount\n            throw: Funds()\n        db\\write(fromId; a - amount)\n        db\\write(toId; b + amount)\n    execute:\n        db\\atomic(body := body)\n",
+          "code": "Transfer:\n    @: db\n    int: fromId\n    int: toId\n    int: amount\n    body:\n        throws: Funds\n        int: a db\\readLocked(fromId)\n        int: b db\\readLocked(toId)\n        if: amount < 0 || fromId = toId || a < amount\n            throw: Funds()\n        db\\write(fromId; a - amount)\n        db\\write(toId; b + amount)\n    execute:\n        throws: copy(partial\\throws)\n        db\\atomic(body := partial(body; (db; fromId; toId; amount)))\n",
           "notes_ru": "db.atomic вызывает body синхронно; readLocked блокирует нужную строку до конца транзакции. В сценарии fromId < toId; для общего случая нужен единый порядок захвата. Все db-методы — порт адаптера. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явно именованная передача сохраняет callback/контейнер целиком и исключает неоднозначность W/E.",
           "notes_en": "db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit naming passes the whole callback/container and removes W/E ambiguity.",
           "metrics": {
-            "characters": 232,
-            "nonblank_lines": 15,
-            "utf8_bytes": 368,
-            "sha256": "cfda4ba228aa3c6ccabde42fd4c8fbe8069bc676a78c64168ec87cbfeffdb512"
+            "characters": 292,
+            "nonblank_lines": 16,
+            "utf8_bytes": 442,
+            "sha256": "1f56862e976daf4973e514d09637598e9e28fcdce155b1806b50afa83a780500"
           }
         },
         {
@@ -831,14 +831,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Checkout:\n    @: db\n    @: repository\n    int: accountId\n    int: amount\n    body:\n        @: account repository\\load(accountId)\n        account\\debit(amount := amount)\n        repository\\save(account := account)\n    execute:\n        db\\atomic(body := body)\n",
+          "code": "Checkout:\n    @: db\n    @: repository\n    int: accountId\n    int: amount\n    body:\n        @: account repository\\load(accountId)\n        account\\debit(amount := amount)\n        repository\\save(account := account)\n    execute:\n        throws: copy(partial\\throws)\n        db\\atomic(body := partial(body; (db; repository; accountId; amount)))\n",
           "notes_ru": "db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явно именованная передача сохраняет callback/контейнер целиком и исключает неоднозначность W/E.",
           "notes_en": "db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit naming passes the whole callback/container and removes W/E ambiguity.",
           "metrics": {
-            "characters": 179,
-            "nonblank_lines": 11,
-            "utf8_bytes": 258,
-            "sha256": "73eb117cdca509f4913e24fe5fa773e6681f8c3107879f4258510d060eefbb2a"
+            "characters": 248,
+            "nonblank_lines": 12,
+            "utf8_bytes": 341,
+            "sha256": "a7b237aecc8ec57d41b831975ac45a7562ccca10e3545b8a3a1940747901bcd0"
           }
         },
         {
@@ -1172,14 +1172,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxAllOfTypeToken:\n    integer:\n        int: value\n\nFxAllOfState:\n    @: predicates 0\n\nFxAllOfEngine:\n    private:\n        @: state\n        @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        private: int: i 0\n        while: i < length(state\\predicates)\n            private: @: predicate \\state\\predicates[i]\n            private: @: flag FxApplyPlaces\\apply(predicate; frame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n\nFxAllOf:\n    private:\n        @: predicates\n        @: contract 0\n    required: predicates\n    return: @\n    allOf:\n        throws: copy(FxThrows\\adapter)\n        private: @: values FxSeqRecords\\make(source := predicates)\n        private: @: selected contract\n        private: @: integerType FxKernel\\normalizeType(FxAllOfTypeToken\\integer[0])\n        private: @: policy 0\n        if: selected = 0\n            if: length(values) = 0\n                throw: FxArity()\n            private: @: first \\values[0]\n            private: @: info FxKernel\\signature(first)\n            selected := FxSignatures\\make(info\\inputTypes; integerType)\n            policy := FxFullPolicy\\make(first)\n        else:\n            policy := FxOwnPolicy\\make(selected)\n        private: @: shape FxKernel\\signature(selected)\n        if: shape\\hasResult = 0\n            throw: FxTypeToken()\n        if: \\shape\\resultType != \\integerType\n            throw: FxTypeToken()\n        private: @: failures (copy(()))\n        private: int: i 0\n        while: i < length(values)\n            private: @: operation \\values[i]\n            private: @: info FxKernel\\signature(operation)\n            if: info\\hasResult = 0 || length(info\\inputTypes) != length(shape\\inputTypes)\n                throw: FxTypeToken()\n            if: \\info\\resultType != \\integerType\n                throw: FxTypeToken()\n            private: int: position 0\n            while: position < length(shape\\inputTypes)\n                if: \\info\\inputTypes[position] != \\shape\\inputTypes[position]\n                    throw: FxTypeToken()\n                position += 1\n            failures := FxFailures\\union(failures; info\\throws)\n            i += 1\n        private: @: state (copy(FxAllOfState))\n        state\\predicates := values\n        return: FxWrap\\make(selected; FxAllOfEngine\\run; state; failures; policy)\n",
+          "code": "FxAllOfTypeToken:\n    integer:\n        int: value\n\nFxAllOfState:\n    @: predicates 0\n\nFxAllOfEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        int: i 0\n        while: i < length(state\\predicates)\n            @: predicate \\state\\predicates[i]\n            @: flag FxApplyPlaces\\apply(predicate; frame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n\nFxAllOf:\n    @: predicates\n    @: contract 0\n    required: predicates\n    return: @\n    allOf:\n        throws: copy(FxThrows\\adapter)\n        @: values FxSeqRecords\\make(source := predicates)\n        @: selected contract\n        @: integerType FxKernel\\normalizeType(FxAllOfTypeToken\\integer[0])\n        @: policy 0\n        if: selected = 0\n            if: length(values) = 0\n                throw: FxArity()\n            @: first \\values[0]\n            @: info FxKernel\\signature(first)\n            selected := FxSignatures\\make(info\\inputTypes; integerType)\n            policy := FxFullPolicy\\make(first)\n        else:\n            policy := FxOwnPolicy\\make(selected)\n        @: shape FxKernel\\signature(selected)\n        if: shape\\hasResult = 0\n            throw: FxTypeToken()\n        if: \\shape\\resultType != \\integerType\n            throw: FxTypeToken()\n        @: failures (copy(()))\n        int: i 0\n        while: i < length(values)\n            @: operation \\values[i]\n            @: info FxKernel\\signature(operation)\n            if: info\\hasResult = 0 || length(info\\inputTypes) != length(shape\\inputTypes)\n                throw: FxTypeToken()\n            if: \\info\\resultType != \\integerType\n                throw: FxTypeToken()\n            int: position 0\n            while: position < length(shape\\inputTypes)\n                if: \\info\\inputTypes[position] != \\shape\\inputTypes[position]\n                    throw: FxTypeToken()\n                position += 1\n            failures := FxFailures\\union(failures; info\\throws)\n            i += 1\n        @: state (copy(FxAllOfState))\n        state\\predicates := values\n        return: FxWrap\\make(selected; FxAllOfEngine\\run; state; failures; policy)\n",
           "notes_ru": "Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 1673,
-            "nonblank_lines": 65,
-            "utf8_bytes": 2472,
-            "sha256": "08e554b84ccf16464e44a58e725a36fcd1876d0f1b0cc328f2287a5693e41e13"
+            "characters": 1529,
+            "nonblank_lines": 63,
+            "utf8_bytes": 2286,
+            "sha256": "f42a9cd7baf5638862d5aa661f64954b68fcfcaaeb1da778b3591bfd9f958684"
           }
         },
         {
@@ -1357,14 +1357,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxEquals:\n    private:\n        @: first\n        @: second\n        @: projection 0\n        @: same 0\n    required: first second\n    return: int\n    equals:\n        throws: copy(FxThrows\\predicate)\n        private: @: a FxProjectValue\\get(first; projection)\n        private: @: b FxProjectValue\\get(second; projection)\n        return: FxValueSame\\test(a; b; same)\n",
+          "code": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    required: first second\n    return: int\n    equals:\n        throws: copy(FxThrows\\predicate)\n        @: a FxProjectValue\\get(first; projection)\n        @: b FxProjectValue\\get(second; projection)\n        return: FxValueSame\\test(a; b; same)\n",
           "notes_ru": "Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxEquals definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 248,
-            "nonblank_lines": 13,
-            "utf8_bytes": 362,
-            "sha256": "ad3cce9383d79bcf2ba56ed6efd8ff80b2b0c5e317cd3a076c7cef34d04a959a"
+            "characters": 224,
+            "nonblank_lines": 12,
+            "utf8_bytes": 315,
+            "sha256": "603847833c8241ff692c2c50b76dcc23dc1a6760afd96a236a80ee0381397cbb"
           }
         },
         {

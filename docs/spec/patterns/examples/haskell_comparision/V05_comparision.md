@@ -10,8 +10,6 @@
 
 Оба цикла set/observe должны выполняться безусловно, в том числе после неуспешного первого. Замена на короткое замыкание пропустила бы off. Общие mark/cycle и обязательные эффекты сохраняются.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Indicator:
     int: command
@@ -28,7 +26,7 @@ Indicator:
     set:
         node\commanded := command
         node\writes += 1
-        mark()
+        mark(command)
         if: node\fault = 0
             node\sensed := command
         if: node\fault = 1
@@ -50,12 +48,12 @@ Commissioning:
         int: seen candidate\observe()
         return: ack = 1 && seen = command
     check:
-        int: on cycle(command := 1)
-        int: off cycle(command := 0)
+        int: on cycle(candidate := candidate; command := 1)
+        int: off cycle(candidate := candidate; command := 0)
         return: on && off
 ```
 
-[Полный исходник](source/lmx/V05.lm3)
+[Общий исходник](source/lmx/V05.lm3). Обе формы используют этот текст. 596 непробельных символов; 39 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -124,6 +122,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | <span style="color:#176233"><u>547</u></span> | 39 |
-| LMX — функциональный | <span style="color:#176233"><u>547</u></span> | 39 |
+| LMX — процедурный | 596 | 39 |
+| LMX — функциональный | 596 | 39 |
 | Haskell | 885 | 31 |

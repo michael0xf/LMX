@@ -24,7 +24,7 @@ Python min и JavaScript Math.min не скрывают DP: все три кан
 
 Общий EditCell вычисляет единственную клетку. Процедурная форма использует два while и явное заполнение начальной строки; функциональная — вложенные foldl по range. Последняя сохраняет приватную текущую строку и записывает результат клетки, чтобы не копировать растущий префикс при каждом шаге. В коде нет ограничения токенов типом int и нет встроенного сравнения строк вместо переданного same.
 
-Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе, а динамически передаваемые рабочие переменные не помечены private.
+Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе. Рабочие данные передаются явными аргументами; callback получает ссылку на состояние через связанный префикс partial.
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
@@ -36,23 +36,44 @@ Python min и JavaScript Math.min не скрывают DP: все три кан
 [Исходник](examples/lmx/common/104_edit_distance.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
 
 ```lmx
+EditState:
+    @: left
+    @: right
+    @: same
+    @: previous
+    @: current
+    int: i 0
+
+EditPrepare:
+    @: left
+    @: right
+    @: same
+    return: @
+    make:
+        @: state (copy(EditState))
+        state\left := left
+        state\right := right
+        state\same := same
+        return: state
+
 EditCell:
+    @: state
     int: west
     int: j
     return: int
     value:
         throws: copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws) ReceiverIndex
-        @: first FxSeqRead\read(left; i - 1)
-        @: second FxSeqRead\read(right; j - 1)
-        @: flag FxApply\apply(same; FxTwo\make(first; second))
+        @: first FxSeqRead\read(state\left; state\i - 1)
+        @: second FxSeqRead\read(state\right; j - 1)
+        @: flag FxApply\apply(state\same; FxTwo\make(first; second))
         int: cost 1
         if: FxSeqPredicate\truth(flag) != 0
             cost := 0
-        int: best previous[j] + 1
+        int: best state\previous[j] + 1
         if: west + 1 < best
             best := west + 1
-        if: previous[j - 1] + cost < best
-            best := previous[j - 1] + cost
+        if: state\previous[j - 1] + cost < best
+            best := state\previous[j - 1] + cost
         return: best
 ```
 
@@ -68,23 +89,24 @@ EditDistance:
     return: int
     run:
         throws: copy(FxSeqAllocate\make\throws) copy(EditCell\value\throws)
+        @: state EditPrepare\make(left; right; same)
         int: m length(right)
-        @: previous FxSeqAllocate\make([]int; m + 1)
+        state\previous := FxSeqAllocate\make([]int; m + 1)
         int: j 0
         while: j <= m
-            previous[j] := j
+            state\previous[j] := j
             j += 1
-        int: i 1
-        while: i <= length(left)
-            @: current FxSeqAllocate\make([]int; m + 1)
-            current[0] := i
+        state\i := 1
+        while: state\i <= length(left)
+            state\current := FxSeqAllocate\make([]int; m + 1)
+            state\current[0] := state\i
             j := 1
             while: j <= m
-                current[j] := EditCell\value(current[j - 1]; j)
+                state\current[j] := EditCell\value(state; state\current[j - 1]; j)
                 j += 1
-            previous := current
-            i += 1
-        return: previous[m]
+            state\previous := state\current
+            state\i += 1
+        return: state\previous[m]
 ```
 
 ## LMX — функциональный
@@ -93,24 +115,28 @@ EditDistance:
 
 ```lmx
 EditWrite:
+    @: state
     int: west
     int: j
     return: int
     cell:
         throws: copy(EditCell\value\throws)
-        current[j] := EditCell\value(west; j)
-        return: current[j]
+        state\current[j] := EditCell\value(state; west; j)
+        return: state\current[j]
 
 EditRow:
+    @: state
     @: previous
     int: i
     return: @
     build:
-        throws: copy(FxSeqAllocate\make\throws) copy(range\throws) copy(foldl\throws) ReceiverIndex
-        @: current FxSeqAllocate\make([]int; length(right) + 1)
-        current[0] := i
-        foldl(range(1; length(right) + 1); (i record); EditWrite\cell)
-        return: current
+        throws: copy(FxSeqAllocate\make\throws) copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex
+        state\previous := previous
+        state\i := i
+        state\current := FxSeqAllocate\make([]int; length(state\right) + 1)
+        state\current[0] := i
+        foldl(range(1; length(state\right) + 1); (i record); partial(EditWrite\cell; (state)))
+        return: state\current
 
 EditDistance:
     @: left
@@ -118,9 +144,10 @@ EditDistance:
     @: same
     return: int
     run:
-        throws: copy(range\throws) copy(foldl\throws) ReceiverIndex
+        throws: copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex
+        @: state EditPrepare\make(left; right; same)
         @: initial range(0; length(right) + 1)
-        @: previous \foldl(range(1; length(left) + 1); (initial record); EditRow\build)
+        @: previous \foldl(range(1; length(left) + 1); (initial record); partial(EditRow\build; (state)))
         return: previous[length(right)]
 ```
 
@@ -188,8 +215,8 @@ module.exports = {editDistance};
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 793 | 42 |
-| LMX — функциональный | 1030 | 46 |
+| LMX — процедурный | 1148 | 62 |
+| LMX — функциональный | 1473 | 70 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 

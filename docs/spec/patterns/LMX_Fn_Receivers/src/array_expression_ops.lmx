@@ -16,23 +16,22 @@
 # One output loop for ordinary maps, explicit-depth maps, indexed maps/reductions,
 # and the supported fresh-result fuse plan. count counts output applications.
 FxArrayExpressionFill:
-    private:
-        @: context
-        @: target
-        @: cell
-        int: count
-        int: store 1
-        @: writer FxSeqStore\write
-        int: validate 1
+    @: context
+    @: target
+    @: cell
+    int: count
+    int: store 1
+    @: writer FxSeqStore\write
+    int: validate 1
     required: context target cell count
     return: @
     fill:
         throws: copy(FxThrows\sequencefixture)
         if: store != 0 && validate != 0
             FxSeqInfo\get(target)
-        private: int: i 0
+        int: i 0
         while: i < count
-            private: @: value FxApply\apply(cell; FxTwo\make(context; (i record)))
+            @: value FxApply\apply(cell; FxTwo\make(context; (i record)))
             if: store != 0
                 FxApply\apply(operation := writer; args := (target; (i record); value))
             i += 1
@@ -44,9 +43,8 @@ FxArrayExpressionFill:
 # layout describes actual result storage, never an invented row-object tree.
 # allocate is a real method in the ordinary context, not a runtime name lookup.
 FxArrayResultTree:
-    private:
-        @: context
-        @: layout
+    @: context
+    @: layout
     required: context layout
     return: @
     make:
@@ -54,33 +52,31 @@ FxArrayResultTree:
         return: FxApply\apply(operation := context\allocate; args := (context; layout))
 
 FxArrayBuild:
-    private:
-        @: context
-        @: cell
+    @: context
+    @: cell
     required: context cell
     return: @
     build:
         throws: copy(FxArrayResultTree\make\throws)
-        private: @: out FxArrayResultTree\make(context; context\layout)
+        @: out FxArrayResultTree\make(context; context\layout)
         return: FxArrayExpressionFill\fill(context := context; target := out; cell := cell; count := context\count; writer := context\write; validate := 0)
 
 # Each input describes iterated Array access or one original scalar/held value.
 # A held Array is passed whole; it does not join frame matching. read(map,index)
 # obtains a scalar or cell through actual storage/context without row copies.
 FxArrayInputsAt:
-    private:
-        @: context
-        int: index
-        @: reader FxSeqRead\read
+    @: context
+    int: index
+    @: reader FxSeqRead\read
     required: context index
     return: @
     at:
         throws: copy(FxThrows\sequencefixture)
-        private: @: values FxSeqAllocate\make([]@; length(context\inputs))
-        private: int: j 0
+        @: values FxSeqAllocate\make([]@; length(context\inputs))
+        int: j 0
         while: j < length(context\inputs)
-            private: @: input context\inputs[j]
-            private: @: value input\value
+            @: input context\inputs[j]
+            @: value input\value
             if: input\iterate != 0
                 value := FxApply\apply(reader; FxTwo\make(input\value; (index record)))
             values[j] := value
@@ -88,9 +84,8 @@ FxArrayInputsAt:
         return: values
 
 FxArrayElementCell:
-    private:
-        @: context
-        int: index
+    @: context
+    int: index
     required: context index
     return: @
     at:
@@ -98,7 +93,7 @@ FxArrayElementCell:
         return: FxApply\apply(context\kernel; FxArrayInputsAt\at(context; index; reader := context\read))
 
 FxArrayElementwise:
-    private: @: context
+    @: context
     required: context
     return: @
     apply:
@@ -114,9 +109,8 @@ FxArrayElementwise:
 # This affects this selected invocation; explicit calls inside the method retain
 # their own ordinary contracts. Whole [op] without a modifier remains whole.
 FxArrayDepthBase:
-    private:
-        @: context
-        @: inputs
+    @: context
+    @: inputs
     required: context inputs
     return: @
     apply:
@@ -127,26 +121,24 @@ FxArrayDepthBase:
         return: FxApply\apply(context\base; inputs)
 
 FxArrayDepthCell:
-    private:
-        @: context
-        int: index
+    @: context
+    int: index
     required: context index
     return: @
     at:
         throws: copy(FxThrows\sequencefixture)
-        private: @: inputs FxArrayInputsAt\at(context; index; reader := context\read)
+        @: inputs FxArrayInputsAt\at(context; index; reader := context\read)
         return: FxArrayDepthBase\apply(context\root; inputs)
 
 FxArrayDepth:
-    private:
-        @: context
-        int: depth
-        @: inputs
+    @: context
+    int: depth
+    @: inputs
     required: context depth inputs
     return: @
     apply:
         throws: copy(FxThrows\sequencefixture)
-        private: @: frame FxApply\apply(operation := context\frame; args := (context; (depth record); inputs))
+        @: frame FxApply\apply(operation := context\frame; args := (context; (depth record); inputs))
         if: frame\singleResult != 0
             return: FxArrayDepthBase\apply(context; FxArrayInputsAt\at(frame; 0; reader := frame\read))
         frame\root := context
@@ -167,24 +159,23 @@ FxArrayFoldState:
     @: value
 
 FxArrayIndexedCell:
-    private:
-        @: context
-        int: index
+    @: context
+    int: index
     required: context index
     return: @
     at:
         throws: copy(FxThrows\sequencefixture)
         if: context\hasReduction = 0
             return: FxApply\apply(operation := context\term; args := (context; (index record); (0 record)))
-        private: @: state FxApply\apply(operation := context\start; args := (context; (index record)))
-        private: int: k 0
+        @: state FxApply\apply(operation := context\start; args := (context; (index record)))
+        int: k 0
         while: k < context\reductionCount
             if: context\hasStop != 0
-                private: @: stopped FxApply\apply(context\stop; FxOne\make(state))
+                @: stopped FxApply\apply(context\stop; FxOne\make(state))
                 if: \stopped != 0
                     break
             ---
-            private: @: term FxApply\apply(operation := context\term; args := (context; (index record); (k record)))
+            @: term FxApply\apply(operation := context\term; args := (context; (index record); (k record)))
             if: state\present = 0
                 state\value := FxApply\apply(context\mapToState; FxOne\make(term))
                 state\present := 1
@@ -196,7 +187,7 @@ FxArrayIndexedCell:
         return: FxApply\apply(context\finish; FxOne\make(state\value))
 
 FxArrayIndexed:
-    private: @: context
+    @: context
     required: context
     return: @
     apply:
@@ -208,7 +199,7 @@ FxArrayIndexed:
 # Whole matmul prepares its automatic axis rules and then reuses this executor.
 # No hidden conjugation, singleton-axis broadcast, min/max or GF(2) inference.
 FxArrayProduct:
-    private: @: context
+    @: context
     required: context
     return: @
     multiply:
@@ -220,23 +211,21 @@ FxArrayProduct:
 # first starts absent and uses mapToState/admission Z->S on the first term.
 # identity/seed/factory all finish S->R even for an empty reduction domain.
 FxArrayFirstStart:
-    private:
-        @: context
-        int: index
+    @: context
+    int: index
     required: context index
     return: @
     make:
         return: (copy(FxArrayFoldState))
 
 FxArrayInitialStart:
-    private:
-        @: context
-        int: index
+    @: context
+    int: index
     required: context index
     return: @
     make:
         throws: copy(FxThrows\sequencefixture)
-        private: @: state (copy(FxArrayFoldState))
+        @: state (copy(FxArrayFoldState))
         state\value := FxApply\apply(context\cloneInitial; FxOne\make(context\initial))
         state\present := 1
         return: state
@@ -282,16 +271,16 @@ FxArrayGf2ProductProfile:
 # Capture values, not aliases to changing primitive places. Reference values
 # preserve targets. A prepared RHS occurrence is not reevaluated per target.
 FxArraySnapshot:
-    private: @: source
+    @: source
     required: source
     return: @
     capture:
         throws: copy(FxThrows\sequencefixture)
         FxSeqInfo\get(source)
-        private: @: out FxSeqAllocate\make([]@; length(source))
-        private: int: i 0
+        @: out FxSeqAllocate\make([]@; length(source))
+        int: i 0
         while: i < length(source)
-            private: @: value FxSeqRead\read(source; i)
+            @: value FxSeqRead\read(source; i)
             out[i] := FxCaptureOne\capture((sys\typeof(value) record); value)
             i += 1
         return: out
@@ -303,18 +292,17 @@ FxArraySnapshot:
 # before the first store. Aliases/permutations use this snapshot contract.
 # target places are real graph/binding/Array places, never copied variable values.
 FxArrayAssignPrepared:
-    private:
-        @: context
-        @: source
+    @: context
+    @: source
     required: context source
     return: @
     assign:
         throws: copy(FxArraySnapshot\capture\throws)
-        private: @: captured FxArraySnapshot\capture(source)
-        private: @: accepted FxSeqAllocate\make([]@; context\count)
-        private: int: i 0
+        @: captured FxArraySnapshot\capture(source)
+        @: accepted FxSeqAllocate\make([]@; context\count)
+        int: i 0
         while: i < context\count
-            private: @: value FxApply\apply(operation := context\readRhs; args := (context; captured; (i record)))
+            @: value FxApply\apply(operation := context\readRhs; args := (context; captured; (i record)))
             accepted[i] := FxApply\apply(operation := context\admit; args := (context; (i record); value))
             i += 1
         i := 0
@@ -332,7 +320,7 @@ FxArrayAssignPrepared:
 # Reduce, contraction, effects, callbacks and in-place stores require separately
 # implemented capabilities. No implicit streaming/partial-write entry exists.
 FxFusePrepared:
-    private: @: context
+    @: context
     required: context
     return: @
     run:
@@ -357,10 +345,9 @@ FxFusePrepared:
 # C99-profile int / 2 truncates toward zero, including negative odd values.
 # q is never negated and abs(MIN_INT) is never evaluated.
 FxMatrixPower:
-    private:
-        @: context
-        @: matrix
-        int: exponent
+    @: context
+    @: matrix
+    int: exponent
     required: context matrix exponent
     return: @
     power:
@@ -369,13 +356,13 @@ FxMatrixPower:
             return: FxApply\apply(operation := context\identity; args := (context; matrix))
         if: exponent = 1
             return: FxApply\apply(operation := context\copyValue; args := (context; matrix))
-        private: @: base matrix
+        @: base matrix
         if: exponent < 0
-            private: @: unit FxApply\apply(operation := context\identity; args := (context; matrix))
+            @: unit FxApply\apply(operation := context\identity; args := (context; matrix))
             base := FxApply\apply(operation := context\solve; args := (context; matrix; unit))
-        private: int: q exponent
-        private: int: present 0
-        private: @: result
+        int: q exponent
+        int: present 0
+        @: result
         while: q != 0
             if: q % 2 != 0
                 if: present = 0

@@ -9,9 +9,8 @@ FxLazyState:
     @: value 0
 
 FxLazyEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
@@ -19,13 +18,13 @@ FxLazyEngine:
             return: state\value
         if: state\status = 1
             throw: FxLazyCycle()
-        private: int: completed 0
+        int: completed 0
         finally:
             if: completed = 0
                 state\status := 0
         ---
         state\status := 1
-        private: @: result FxFrameApply\apply(frame)
+        @: result FxFrameApply\apply(frame)
         state\value := result
         state\status := 2
         completed := 1
@@ -35,67 +34,65 @@ FxLazyEngine:
 # Повторные actuals проходят обычную подготовку вызова, но F не выполняется.
 # Неуспех разрешает следующую попытку; не обещана exactly-once внешняя доставка.
 FxOnce:
-    private: @: operation
+    @: operation
     return: @
     once:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
-        private: @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        private: @: state (copy(FxLazyState))
+        @: info FxKernel\signature(subject := operation)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: state (copy(FxLazyState))
         state\operation := operation
-        private: @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
+        @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
         return: FxWrap\make(contract; FxLazyEngine\run; state; failures; FxFullPolicy\make(operation))
 
 # lazy получает thunk; partial(F;allArgs) превращает любой F в thunk.
 FxLazy:
-    private: @: operation
+    @: operation
     return: @
     lazy:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
+        @: info FxKernel\signature(subject := operation)
         if: length(info\inputTypes) != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
 
 FxForce:
-    private: @: thunk
+    @: thunk
     return: @
     force:
         throws: copy(FxThrows\call)
         return: FxApply\apply(thunk; (copy(())))
 
 FxRepeat:
-    private:
-        @: operation
-        int: count
-        @: args ()
+    @: operation
+    int: count
+    @: args ()
     return: @
     repeat:
         throws: copy(FxThrows\retry)
         if: count < 0
             throw: FxIndex()
-        private: @: captured FxArguments\capture(operation; args)
-        private: @: result (copy(()))
+        @: captured FxArguments\capture(operation; args)
+        @: result (copy(()))
         sys\resize(result; count)
-        private: int: i 0
+        int: i 0
         while: i < count
             result[i] := FxApply\apply(operation; captured)
             i += 1
         return: result
 
 FxUntil:
-    private:
-        @: step
-        @: finished
-        @: initial
+    @: step
+    @: finished
+    @: initial
     return: @
     runUntil:
         throws: copy(FxThrows\call)
-        private: @: current initial
+        @: current initial
         while: 1
             current := FxApply\apply(step; FxOne\make(current))
-            private: @: flagRecord FxApply\apply(finished; FxOne\make(current))
-            private: int: flag \flagRecord
+            @: flagRecord FxApply\apply(finished; FxOne\make(current))
+            int: flag \flagRecord
             if: flag != 0
                 return: current
 
@@ -103,18 +100,17 @@ FxUntil:
 # Перехватываются только объявленные recoverable throws вызываемого F.
 # Системные ошибки/abort не превращаются автоматически в Result.
 FxRetry:
-    private:
-        @: operation
-        int: attempts
-        @: args ()
+    @: operation
+    int: attempts
+    @: args ()
     return: @
     retryCall:
         throws: copy(FxThrows\retry)
         if: attempts < 1
             throw: FxIndex()
-        private: @: captured FxArguments\capture(operation; args)
-        private: @: last 0
-        private: int: i 0
+        @: captured FxArguments\capture(operation; args)
+        @: last 0
+        int: i 0
         while: i < attempts
             last := FxTry\attempt(operation; captured)
             if: last\ok != 0
@@ -137,15 +133,14 @@ FxRetry:
 # example. Provider return/lifetime rules add no atomic/mask primitive.
 # Abrupt host-process death cannot be repaired by a language cleanup handler.
 FxAround:
-    private:
-        @: acquire
-        @: release
-        @: action
-        @: arguments ()
+    @: acquire
+    @: release
+    @: action
+    @: arguments ()
     return: @
     around:
         throws: copy(FxThrows\traversal)
-        private: @: resourceArgs (copy(()))
+        @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
         resourceArgs[0] := FxApply\apply(acquire; ())
         finally:
@@ -157,17 +152,16 @@ FxRecoverState:
     @: handler 0
 
 FxRecoverEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\snapshot)
-        private: @: outcome FxFrameAttempt\attempt(frame)
+        @: outcome FxFrameAttempt\attempt(frame)
         if: outcome\ok != 0
             return: outcome\value
-        private: @: failureRecord (outcome\failure FxRecordOperands\record)
-        private: @: actuals FxTwo\make(failureRecord; outcome\payload)
+        @: failureRecord (outcome\failure FxRecordOperands\record)
+        @: actuals FxTwo\make(failureRecord; outcome\payload)
         actuals := FxAppend\append(actuals; FxOne\make(FxRecords\reference(FxFrameObserve\observe(frame))))
         return: FxApply\apply(state\handler; actuals)
 
@@ -177,16 +171,15 @@ FxRecoverEngine:
 # Payload принимается его действительным типом; можно ограничить набор ошибок
 # контрактом operation, а несоответствие handler отвергает обычное принятие.
 FxRecover:
-    private:
-        @: operation
-        @: handler
+    @: operation
+    @: handler
     return: @
     recover:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
-        private: @: handlerInfo FxKernel\signature(subject := handler)
-        private: @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        private: @: state (copy(FxRecoverState))
+        @: info FxKernel\signature(subject := operation)
+        @: handlerInfo FxKernel\signature(subject := handler)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: state (copy(FxRecoverState))
         state\operation := operation
         state\handler := handler
         return: FxWrap\make(contract; FxRecoverEngine\run; state; handlerInfo\throws; FxFullPolicy\make(operation))
@@ -202,15 +195,14 @@ FxTraceEvent:
     int: hasValue 0
 
 FxTraceEmit:
-    private:
-        @: sink
-        []char: phase
-        @: args
-        @: value
-        int: hasValue
+    @: sink
+    []char: phase
+    @: args
+    @: value
+    int: hasValue
     emit:
         throws: copy(FxThrows\recordcall)
-        private: @: event (copy(FxTraceEvent))
+        @: event (copy(FxTraceEvent))
         event\phase := phase
         event\args := args
         event\value := value
@@ -218,20 +210,19 @@ FxTraceEmit:
         FxApply\apply(sink; FxOne\make(FxRecords\reference(event)))
 
 FxTraceEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: FxCallFailure FxIndex FxKernelFailure FxRecordArity FxTypeToken
         FxTraceEmit\emit(state\sink; "enter"; FxFrameObserve\observe(frame); 0; 0)
-        private: int: succeeded 0
+        int: succeeded 0
         finally:
             if: succeeded = 0
                 FxTraceEmit\emit(state\sink; "leave-without-result"; FxFrameObserve\observe(frame); 0; 0)
         ---
-        private: @: value FxFrameApply\apply(frame)
-        private: @: info FxKernel\signature(subject := state\operation)
+        @: value FxFrameApply\apply(frame)
+        @: info FxKernel\signature(subject := state\operation)
         FxTraceEmit\emit(state\sink; "return"; FxFrameObserve\observe(frame); value; info\hasResult)
         succeeded := 1
         return: value
@@ -239,17 +230,16 @@ FxTraceEngine:
 # sink(event) — обычная функция; её эффекты и возможные ошибки не скрываются.
 # Для гарантии неперекрытия исходной ошибки sink должен быть nonthrowing.
 FxTrace:
-    private:
-        @: operation
-        @: sink
+    @: operation
+    @: sink
     return: @
     trace:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
-        private: @: sinkInfo FxKernel\signature(subject := sink)
-        private: @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        private: @: failures FxFailures\union(info\throws; sinkInfo\throws)
-        private: @: state (copy(FxTraceState))
+        @: info FxKernel\signature(subject := operation)
+        @: sinkInfo FxKernel\signature(subject := sink)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: failures FxFailures\union(info\throws; sinkInfo\throws)
+        @: state (copy(FxTraceState))
         state\operation := operation
         state\sink := sink
         return: FxWrap\make(contract; FxTraceEngine\run; state; failures; FxFullPolicy\make(operation))

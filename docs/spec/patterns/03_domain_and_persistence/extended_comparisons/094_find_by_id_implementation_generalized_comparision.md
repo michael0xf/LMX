@@ -14,19 +14,18 @@
 
 ```lmx
 FxFindFirst:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: @
     findFirst:
         throws: copy(FxThrows\predicate)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: value FxSeqRead\read(items; i)
-            private: @: accepted FxApply\apply(accepts; FxOne\make(value))
+            @: value FxSeqRead\read(items; i)
+            @: accepted FxApply\apply(accepts; FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -75,7 +74,7 @@ public static class FirstMatch {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 371 |
+| LMX | 331 |
 | Python | 153 |
 | C# | 336 |
 

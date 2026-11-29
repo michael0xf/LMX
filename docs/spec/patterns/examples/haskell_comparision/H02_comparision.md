@@ -27,7 +27,8 @@ SignatureProbe:
         return: first * 100 + second
 ```
 
-[Полный исходник](source/lmx/procedural/H02.lm3)
+[Полный исходник](source/lmx/procedural/H02.lm3). 245 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -47,7 +48,7 @@ SignatureProbe:
         return: selected(a := 2; b := 7) * 100 + Candidate\encode(a := 2; b := 7)
 ```
 
-[Полный исходник](source/lmx/H02.lm3)
+[Полный исходник](source/lmx/H02.lm3). 215 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 

@@ -35,7 +35,7 @@ def main():
         ('Array bind callback returns non-Array','Reject by ordinary Array admission; do not wrap singleton silently'),
         ('bind empty right chain','Reject FxArity rather than return fabricated unit'),
         ('constructor uninit/type-only/void','Do not read uninit payload or invent a value for void; TYPE and VALUE routes remain separate'),
-        ('constructor dynamic binding and mutable references','Ordinary parent/binding/lifetime behavior, one capture, no hidden environment'),
+        ('constructor receiving-dynamic declarations and mutable references','Ordinary parent/binding/lifetime behavior; receiving dynamic admits lookup, ordinary caller sources allow reads/autofill, and direct dynamic writes require source dynamic plus ordinary lexical write admissibility. Full computed-type DATA arguments are counted; one capture, no hidden environment or copy-back'),
         ('bind callback declared failure','Finite target failures propagate with original name and typed payload')]:add('MON',scenario,expected)
     for kind in ['[]int','[]double','[]char','mixed Structure','Structure []@ holding Array references','empty typed Array']:
         add('PAT','ArrayView of '+kind,'One Pattern engine over actual units; literal/element/class/choice/repetition/capture preserve unit and slice profile')

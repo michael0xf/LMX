@@ -8,7 +8,7 @@ P0MixReaderCreate:
     return: @
     create:
         throws: copy(P0MixThrows)
-        private: @: result (copy(P0MixReaderModel))
+        @: result (copy(P0MixReaderModel))
         result\document := document
         result\sourceBytes := sourceBytes
         result\cursor := MapCursor\create(document; 0; 0)
@@ -29,8 +29,8 @@ P0MixReaderLoadOne:
         throws: copy(P0MixThrows)
         if: reader\loading = 0 || reader\loaded >= length(reader\sourceBytes)
             throw: P0MixFailure("no pending source byte")
-        private: @: raw reader\sourceBytes[reader\loaded]
-        private: int: value \raw
+        @: raw reader\sourceBytes[reader\loaded]
+        int: value \raw
         if: value < 0 || value > 255
             throw: P0MixFailure("P0 source profile requires unsigned UTF-8 bytes")
         MapTree\insert(reader\document; reader\loaded; (value record))
@@ -55,8 +55,8 @@ P0MixReaderRead:
         if: offset != reader\nextOffset
             MapCursor\move(reader\cursor; offset)
             reader\jumps += 1
-        private: @: raw MapCursor\read(reader\cursor)
-        private: int: value \raw
+        @: raw MapCursor\read(reader\cursor)
+        int: value \raw
         if: value < 0 || value > 255
             throw: P0MixFailure("P0 source profile requires unsigned UTF-8 bytes")
         MapCursor\next(reader\cursor)
@@ -99,7 +99,7 @@ P0MixCheckpointMake:
     return: @
     make:
         throws: copy(P0MixThrows)
-        private: @: result (copy(P0MixCheckpoint))
+        @: result (copy(P0MixCheckpoint))
         result\cursor := P0MixBoundary\capture(cursor; 0)
         result\state := state
         result\ownerNode := ownerNode
@@ -127,13 +127,13 @@ P0MixNodeAttach:
     return: @
     onNode:
         throws: copy(P0MixThrows)
-        private: @: binding (copy(P0MixNodeBinding))
-        private: int: first beginPosition
-        private: int: last endPosition
+        @: binding (copy(P0MixNodeBinding))
+        int: first beginPosition
+        int: last endPosition
         if: first > last
             throw: P0MixFailure("inverted P0 source span")
-        private: @: key MapKeys\intern(session\document; "p0.source")
-        private: @: tag MapTag\createAt(session\document; key; first; last; syntaxNode; beginBias := 1; endBias := 0; origin := origin; beginCursor := begin; endCursor := end)
+        @: key MapKeys\intern(session\document; "p0.source")
+        @: tag MapTag\createAt(session\document; key; first; last; syntaxNode; beginBias := 1; endBias := 0; origin := origin; beginCursor := begin; endCursor := end)
         binding\syntaxNode := syntaxNode
         binding\sourceBegin := tag\cursor
         binding\sourceEnd := tag\tail
@@ -174,20 +174,20 @@ P0MixMarkAttach:
         throws: copy(P0MixThrows)
         if: rawBegin < 0 || rawEnd < rawBegin || rawEnd - rawBegin < 2
             throw: P0MixFailure("bounded MIX mark span")
-        private: @: head MapCursor\cloneAt(binding\sourceBegin; 0)
+        @: head MapCursor\cloneAt(binding\sourceBegin; 0)
         finally:
             MapCursor\release(head)
-        private: @: tail MapCursor\cloneAt(binding\sourceEnd; 1)
+        @: tail MapCursor\cloneAt(binding\sourceEnd; 1)
         finally:
             MapCursor\release(tail)
         if: MapCursor\next(head) = 0 || MapCursor\prev(tail) = 0
             throw: P0MixFailure("missing captured mark delimiters")
-        private: @: child MapSpan\createAt(head; tail)
+        @: child MapSpan\createAt(head; tail)
         binding\childDocument := child
         child\p0Root := localRoot
         child\checkpoints := localCheckpoints
         child\ownerBinding := binding
-        private: @: mark MapAnchors\create(session\document; rawBegin; role; headKey := headKey; closeKey := closeKey; payload := payload; childDocument := child; sourceOrdinal := sourceOrdinal; rawByteOffset := rawBegin; sourceTokenChar := sourceTokenChar; coordinateKind := coordinateKind; origin := origin; scope := parentScope; atCursor := binding\sourceBegin)
+        @: mark MapAnchors\create(session\document; rawBegin; role; headKey := headKey; closeKey := closeKey; payload := payload; childDocument := child; sourceOrdinal := sourceOrdinal; rawByteOffset := rawBegin; sourceTokenChar := sourceTokenChar; coordinateKind := coordinateKind; origin := origin; scope := parentScope; atCursor := binding\sourceBegin)
         child\anchor := mark
         child\parsedRevision := session\targetRevision
         binding\markAnchor := mark

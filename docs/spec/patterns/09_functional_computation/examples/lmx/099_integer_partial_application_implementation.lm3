@@ -1,17 +1,16 @@
 FxPartial:
-    private:
-        @: operation
-        @: prefix
+    @: operation
+    @: prefix
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        private: @: info FxKernel\signature(subject := operation)
-        private: int: n length(info\inputTypes)
-        private: int: k length(prefix)
+        @: info FxKernel\signature(subject := operation)
+        int: n length(info\inputTypes)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        private: @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        private: @: contract FxSignatures\make(remaining; info\resultType)
-        private: @: policy FxPrefixPolicy\make(operation; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
+        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
+        @: contract FxSignatures\make(remaining; info\resultType)
+        @: policy FxPrefixPolicy\make(operation; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)

@@ -50,10 +50,10 @@ MapSnapshotValue:
             return
         if: item\valueKind = 1
             row\value := MapVector\create()
-            private: int: i 0
+            int: i 0
             while: i < MapVector\size(item\value\steps)
-                private: @: original MapVector\get(item\value\steps; i)
-                private: @: step (copy(MapSavedLinkStep))
+                @: original MapVector\get(item\value\steps; i)
+                @: step (copy(MapSavedLinkStep))
                 step\mode := original\mode
                 step\name := original\key\text
                 MapVector\push(row\value; step)
@@ -69,7 +69,7 @@ MapSnapshotItem:
     return: @
     save:
         throws: copy(MapThrows)
-        private: @: row (copy(MapSavedItem))
+        @: row (copy(MapSavedItem))
         row\id := item\id
         row\ownerId := ownerId
         row\kind := item\kind
@@ -96,20 +96,20 @@ MapSnapshotExport:
         throws: copy(MapThrows)
         if: begin < 0 || end < begin || end > MapTree\length(document)
             throw: MapFailure("snapshot range")
-        private: @: result (copy(MapSavedDocument))
+        @: result (copy(MapSavedDocument))
         result\revision := document\revision
         result\body := MapVector\create()
         result\items := MapVector\create()
         result\scopes := MapVector\create()
         result\anchors := MapVector\create()
-        private: int: i begin
+        int: i begin
         while: i < end
             MapVector\push(result\body; MapTree\itemAt(document; i))
             i += 1
-        private: @: tags MapQuery\range(document; begin := begin; end := end)
+        @: tags MapQuery\range(document; begin := begin; end := end)
         i := 0
         while: i < MapVector\size(tags)
-            private: @: tag MapVector\get(tags; i)
+            @: tag MapVector\get(tags; i)
             if: tag\cursor\parserNode != MapNil || tag\tail\parserNode != MapNil
                 # Native P0 node/binding/context is owner state, not wire DATA.
                 # Bytes, semantic Tags and real Var/child scopes remain saved.
@@ -117,7 +117,7 @@ MapSnapshotExport:
                 continue
             MapSaveScope\add(result; tag\scope; begin; end)
             MapVector\push(result\items; MapSnapshotItem\save(tag; begin))
-            private: int: j 0
+            int: j 0
             while: j < MapVector\size(tag\attributes)
                 MapVector\push(result\items; MapSnapshotItem\save(MapVector\get(tag\attributes; j); begin; tag\id))
                 j += 1
@@ -139,11 +139,11 @@ MapSnapshotValidate:
         throws: copy(MapThrows)
         if: snapshot\format != 2
             throw: MapFailure("snapshot format")
-        private: @: ids MapTable\create()
-        private: @: kinds MapTable\create()
-        private: int: i 0
+        @: ids MapTable\create()
+        @: kinds MapTable\create()
+        int: i 0
         while: i < MapVector\size(snapshot\items)
-            private: @: row MapVector\get(snapshot\items; i)
+            @: row MapVector\get(snapshot\items; i)
             if: row\begin < 0 || row\end < row\begin || row\end > MapVector\size(snapshot\body)
                 throw: MapFailure("snapshot item range")
             if: row\id <= 0 || MapTable\getInt(ids; row\id) != MapNil
@@ -153,7 +153,7 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\scopes)
-            private: @: row MapVector\get(snapshot\scopes; i)
+            @: row MapVector\get(snapshot\scopes; i)
             if: row\begin < 0 || row\end < row\begin || row\end > MapVector\size(snapshot\body)
                 throw: MapFailure("snapshot scope range")
             if: row\id <= 0 || MapTable\getInt(ids; row\id) != MapNil
@@ -163,7 +163,7 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            private: @: row MapVector\get(snapshot\anchors; i)
+            @: row MapVector\get(snapshot\anchors; i)
             if: row\position < 0 || row\position > MapVector\size(snapshot\body) || row\role < 1 || row\role > 3
                 throw: MapFailure("snapshot anchor range/role")
             if: row\id <= 0 || MapTable\getInt(ids; row\id) != MapNil
@@ -173,7 +173,7 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            private: @: row MapVector\get(snapshot\anchors; i)
+            @: row MapVector\get(snapshot\anchors; i)
             if: row\scopeId != 0 && MapTable\getInt(ids; row\scopeId) = MapNil
                 throw: MapFailure("snapshot anchor scope")
             if: row\childId != 0 && MapTable\getInt(ids; row\childId) = MapNil
@@ -185,13 +185,13 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\scopes)
-            private: @: row MapVector\get(snapshot\scopes; i)
+            @: row MapVector\get(snapshot\scopes; i)
             if: row\anchorId != 0 && MapTable\getInt(ids; row\anchorId) = MapNil
                 throw: MapFailure("snapshot scope anchor")
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\items)
-            private: @: row MapVector\get(snapshot\items; i)
+            @: row MapVector\get(snapshot\items; i)
             if: row\scopeId != 0 && MapTable\getInt(ids; row\scopeId) = MapNil
                 throw: MapFailure("snapshot item scope")
             if: row\kind < 1 || row\kind > 4 || row\valueKind < 0 || row\valueKind > 2
@@ -205,40 +205,40 @@ MapSnapshotValidate:
         # Cross-reference categories are checked before any destination write.
         i := 0
         while: i < MapVector\size(snapshot\items)
-            private: @: row MapVector\get(snapshot\items; i)
+            @: row MapVector\get(snapshot\items; i)
             if: row\scopeId != 0
-                private: @: kind MapTable\getInt(kinds; row\scopeId)
+                @: kind MapTable\getInt(kinds; row\scopeId)
                 if: \kind != 2
                     throw: MapFailure("item scope is not a scope")
             if: row\kind != 1
-                private: @: owner MapTable\getInt(ids; row\ownerId)
-                private: @: category MapTable\getInt(kinds; row\ownerId)
+                @: owner MapTable\getInt(ids; row\ownerId)
+                @: category MapTable\getInt(kinds; row\ownerId)
                 if: \category != 1 || owner\kind != 1
                     throw: MapFailure("attribute owner is not a tag")
             if: row\valueKind = 2
-                private: @: category MapTable\getInt(kinds; row\targetId)
+                @: category MapTable\getInt(kinds; row\targetId)
                 if: category != MapNil && \category != 1
                     throw: MapFailure("Item reference targets non-Item")
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            private: @: row MapVector\get(snapshot\anchors; i)
+            @: row MapVector\get(snapshot\anchors; i)
             if: row\scopeId != 0
-                private: @: category MapTable\getInt(kinds; row\scopeId)
+                @: category MapTable\getInt(kinds; row\scopeId)
                 if: \category != 2
                     throw: MapFailure("anchor scope category")
             if: row\childId != 0
-                private: @: category MapTable\getInt(kinds; row\childId)
+                @: category MapTable\getInt(kinds; row\childId)
                 if: \category != 2
                     throw: MapFailure("anchor child category")
             if: row\spanId != 0
-                private: @: category MapTable\getInt(kinds; row\spanId)
-                private: @: span MapTable\getInt(ids; row\spanId)
+                @: category MapTable\getInt(kinds; row\spanId)
+                @: span MapTable\getInt(ids; row\spanId)
                 if: \category != 1 || span\kind != 1
                     throw: MapFailure("anchor span category")
             if: row\partnerId != 0
-                private: @: category MapTable\getInt(kinds; row\partnerId)
-                private: @: partner MapTable\getInt(ids; row\partnerId)
+                @: category MapTable\getInt(kinds; row\partnerId)
+                @: partner MapTable\getInt(ids; row\partnerId)
                 if: \category != 3 || partner\partnerId != row\id || partner\spanId != row\spanId || partner\scopeId != row\scopeId
                     throw: MapFailure("anchor pairing consistency")
             i += 1
@@ -257,19 +257,19 @@ MapSnapshotImport:
         if: position < 0 || position > MapTree\length(document)
             throw: MapFailure("snapshot destination")
         MapSize\sum(MapTree\length(document); MapVector\size(snapshot\body); document\scope\limit)
-        private: @: mapping MapTable\create()
+        @: mapping MapTable\create()
         if: externalItems != MapNil
-            private: int: e 0
+            int: e 0
             while: e < MapVector\size(externalItems\keys)
-                private: @: key MapVector\get(externalItems\keys; e)
-                private: @: item MapVector\get(externalItems\values; e)
+                @: key MapVector\get(externalItems\keys; e)
+                @: item MapVector\get(externalItems\values; e)
                 if: item\document != document || item\deleted != 0
                     throw: MapFailure("external clone reference must be live in the same document")
                 MapTable\putInt(mapping; \key; item)
                 e += 1
         ---
         MapTree\begin(document; 1)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(snapshot\body)
             MapTree\insert(document; position + i; MapVector\get(snapshot\body; i))
             i += 1
@@ -277,18 +277,18 @@ MapSnapshotImport:
         # First create every tag so arbitrary attribute order is harmless.
         i := 0
         while: i < MapVector\size(snapshot\items)
-            private: @: row MapVector\get(snapshot\items; i)
+            @: row MapVector\get(snapshot\items; i)
             if: row\kind = 1
-                private: @: tag MapTag\create(document; MapKeys\intern(document; row\name); position + row\begin; position + row\end; beginBias := row\beginBias; endBias := row\endBias)
+                @: tag MapTag\create(document; MapKeys\intern(document; row\name); position + row\begin; position + row\end; beginBias := row\beginBias; endBias := row\endBias)
                 tag\scope := MapTable\getInt(mapping; row\scopeId)
                 MapTable\putInt(mapping; row\id; tag)
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\items)
-            private: @: row MapVector\get(snapshot\items; i)
+            @: row MapVector\get(snapshot\items; i)
             if: row\kind != 1
-                private: @: owner MapTable\getInt(mapping; row\ownerId)
-                private: @: item MapItem\create(owner; MapKeys\intern(document; row\name); kind := row\kind; position := position + row\begin; local := row\local)
+                @: owner MapTable\getInt(mapping; row\ownerId)
+                @: item MapItem\create(owner; MapKeys\intern(document; row\name); kind := row\kind; position := position + row\begin; local := row\local)
                 if: row\end != row\begin
                     item\tail := MapCursor\create(document; position + row\end; 1)
                 MapTable\putInt(mapping; row\id; item)
@@ -297,9 +297,9 @@ MapSnapshotImport:
         # Reconnect Item references only after every identity has been mapped.
         i := 0
         while: i < MapVector\size(snapshot\items)
-            private: @: row MapVector\get(snapshot\items; i)
-            private: @: item MapTable\getInt(mapping; row\id)
-            private: @: value MapNil
+            @: row MapVector\get(snapshot\items; i)
+            @: item MapTable\getInt(mapping; row\id)
+            @: value MapNil
             if: row\valuePresent != 0
                 value := row\value
             if: row\valueKind = 2
@@ -307,10 +307,10 @@ MapSnapshotImport:
             if: row\valueKind = 1
                 value := (copy(MapLinkModel))
                 value\steps := MapVector\create()
-                private: int: j 0
+                int: j 0
                 while: j < MapVector\size(row\value)
-                    private: @: saved MapVector\get(row\value; j)
-                    private: @: step (copy(MapLinkStepModel))
+                    @: saved MapVector\get(row\value; j)
+                    @: step (copy(MapLinkStepModel))
                     step\mode := saved\mode
                     step\key := MapKeys\intern(document; saved\name)
                     MapVector\push(value\steps; step)
@@ -328,7 +328,7 @@ MapIOWrite:
     required: files document path
     write:
         throws: copy(MapThrows)
-        private: @: snapshot MapSnapshotExport\export(document; end := MapTree\length(document))
+        @: snapshot MapSnapshotExport\export(document; end := MapTree\length(document))
         files\writeText(path; sys\toLmx(snapshot))
 
 MapIORead:
@@ -340,7 +340,7 @@ MapIORead:
     return: @
     read:
         throws: copy(MapThrows)
-        private: @: snapshot sys\fromLmx(files\readText(path))
+        @: snapshot sys\fromLmx(files\readText(path))
         return: MapSnapshotImport\import(document; position; snapshot)
 
 MapLegacyReaderModel:
@@ -356,7 +356,7 @@ MapLegacyReaderStart:
     return: @
     start:
         throws: copy(MapThrows)
-        private: @: reader (copy(MapLegacyReaderModel))
+        @: reader (copy(MapLegacyReaderModel))
         reader\document := document
         reader\cursor := MapCursor\create(document; position; 1)
         reader\opened := MapVector\create()
@@ -370,13 +370,13 @@ MapLegacyReaderBegin:
     return: @
     begin:
         throws: copy(MapThrows)
-        private: int: position MapCursor\position(reader\cursor)
-        private: @: tag MapTag\create(reader\document; MapKeys\intern(reader\document; name); position; position; beginBias := 0)
+        int: position MapCursor\position(reader\cursor)
+        @: tag MapTag\create(reader\document; MapKeys\intern(reader\document; name); position; position; beginBias := 0)
         if: reader\root = MapNil
             reader\root := tag
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(attributes)
-            private: @: attribute MapVector\get(attributes; i)
+            @: attribute MapVector\get(attributes; i)
             MapTag\setAttribute(tag; MapKeys\intern(reader\document; attribute\name); attribute\value; attribute\local)
             i += 1
         MapVector\push(reader\opened; tag)
@@ -389,11 +389,11 @@ MapLegacyReaderEnd:
     return: @
     end:
         throws: copy(MapThrows)
-        private: @: key MapKeys\intern(reader\document; name)
-        private: int: i MapVector\size(reader\opened)
+        @: key MapKeys\intern(reader\document; name)
+        int: i MapVector\size(reader\opened)
         while: i > 0
             i -= 1
-            private: @: tag MapVector\get(reader\opened; i)
+            @: tag MapVector\get(reader\opened; i)
             if: tag\key = key
                 MapTag\resize(tag; MapCursor\position(tag\cursor); MapCursor\position(reader\cursor))
                 MapVector\remove(reader\opened; i)
@@ -409,7 +409,7 @@ MapLegacyReaderText:
     text:
         throws: copy(MapThrows)
         MapTree\begin(reader\document; 1)
-        private: int: i 0
+        int: i 0
         while: i < length(text)
             MapTree\insert(reader\document; MapCursor\position(reader\cursor); (text[i] record))
             i += 1
@@ -456,7 +456,7 @@ MapLegacyProperties:
     return: int
     read:
         throws: copy(MapThrows)
-        private: @: tag reader\root
+        @: tag reader\root
         if: MapVector\size(reader\opened) > 0
             tag := MapVector\get(reader\opened; MapVector\size(reader\opened) - 1)
         if: tag = MapNil
@@ -464,32 +464,32 @@ MapLegacyProperties:
         if: json != 0
             if: decodeJson = MapNil
                 throw: MapFailure("JSON decoder was not supplied")
-            private: @: value decodeJson(text)
+            @: value decodeJson(text)
             MapItem\create(tag; MapKeys\intern(reader\document; "JSON"); value; position := MapCursor\position(reader\cursor))
             return: 1
-        private: int: begin 0
-        private: int: i 0
-        private: int: count 0
+        int: begin 0
+        int: i 0
+        int: count 0
         MapTree\begin(reader\document; 1)
         while: i <= length(text)
             if: i = length(text) || text[i] = 10
-                private: int: left begin
-                private: int: right i
+                int: left begin
+                int: right i
                 while: left < right && (text[left] = 32 || text[left] = 9 || text[left] = 13)
                     left += 1
                 if: right > left && text[right - 1] = 13
                     right -= 1
                 if: left < right
-                    private: int: equals left
+                    int: equals left
                     while: equals < right && text[equals] != 61
                         equals += 1
                     if: equals < right
-                        private: @: value MapNil
+                        @: value MapNil
                         if: equals + 1 < right
                             value := MapText\slice(text; equals + 1; right)
-                        private: @: item MapItem\create(tag; MapKeys\intern(reader\document; MapText\slice(text; left; equals)); value; position := MapCursor\position(reader\cursor))
+                        @: item MapItem\create(tag; MapKeys\intern(reader\document; MapText\slice(text; left; equals)); value; position := MapCursor\position(reader\cursor))
                         if: value != MapNil
-                            private: @: link MapAccess\checkLink(reader\document; value)
+                            @: link MapAccess\checkLink(reader\document; value)
                             if: link != MapNil
                                 MapItem\setValue(item; link; 1)
                     ---
@@ -507,7 +507,7 @@ MapLegacyRename:
     return: @
     rename:
         throws: copy(MapThrows)
-        private: int: colon MapKeyIndex\find(tag\key; 58)
+        int: colon MapKeyIndex\find(tag\key; 58)
         if: colon > 0
             MapTag\rename(tag; MapKeySlice\subKey(tag\key; 0; colon))
         return: tag

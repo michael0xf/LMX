@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/text_hash_extra_libtess2.lmx; CallRequest validation is per entry.
 C99Calls_text_hash_extra_libtess2:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_978eb2430789b8f5:
@@ -106,17 +106,17 @@ C99Calls_text_hash_extra_libtess2:
 
 # capi_978eb2430789b8f5 | tessAddContour | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_978eb2430789b8f5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
-    private: int: arg_size
-    private: @BridgeAbi\Pointer: arg_pointer
-    private: int: arg_stride
-    private: int: arg_count
+    @: context
+    @BridgeAbi\Pointer: arg_tess
+    int: arg_size
+    @BridgeAbi\Pointer: arg_pointer
+    int: arg_stride
+    int: arg_count
     required: context arg_tess arg_size arg_pointer arg_stride arg_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_tess
         argumentsVector[1] := arg_size
@@ -128,13 +128,13 @@ C99Typed_capi_978eb2430789b8f5:
 
 # capi_5e43d201f0e80eea | tessDeleteTess | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5e43d201f0e80eea:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -142,13 +142,13 @@ C99Typed_capi_5e43d201f0e80eea:
 
 # capi_91d3e09bf582cb8b | tessGetElementCount | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_91d3e09bf582cb8b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -156,13 +156,13 @@ C99Typed_capi_91d3e09bf582cb8b:
 
 # capi_79947d17440aa25a | tessGetElements | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_79947d17440aa25a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -170,13 +170,13 @@ C99Typed_capi_79947d17440aa25a:
 
 # capi_491fe1e976dbd214 | tessGetStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_491fe1e976dbd214:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -184,13 +184,13 @@ C99Typed_capi_491fe1e976dbd214:
 
 # capi_26428dc780dcabde | tessGetVertexCount | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_26428dc780dcabde:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -198,13 +198,13 @@ C99Typed_capi_26428dc780dcabde:
 
 # capi_23b1ed6ae05fe9de | tessGetVertexIndices | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_23b1ed6ae05fe9de:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -212,13 +212,13 @@ C99Typed_capi_23b1ed6ae05fe9de:
 
 # capi_837d0492d29616a5 | tessGetVertices | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_837d0492d29616a5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
+    @: context
+    @BridgeAbi\Pointer: arg_tess
     required: context arg_tess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_tess
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -226,13 +226,13 @@ C99Typed_capi_837d0492d29616a5:
 
 # capi_0523c7767eee8e2b | tessNewTess | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0523c7767eee8e2b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_alloc
+    @: context
+    @BridgeAbi\Pointer: arg_alloc
     required: context arg_alloc
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_alloc
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -240,15 +240,15 @@ C99Typed_capi_0523c7767eee8e2b:
 
 # capi_62ed488404da0ee2 | tessSetOption | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_62ed488404da0ee2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
-    private: int: arg_option
-    private: int: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_tess
+    int: arg_option
+    int: arg_value
     required: context arg_tess arg_option arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_tess
         argumentsVector[1] := arg_option
@@ -258,18 +258,18 @@ C99Typed_capi_62ed488404da0ee2:
 
 # capi_c8e1f5868b0f5b0f | tessTesselate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8e1f5868b0f5b0f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_tess
-    private: int: arg_windingRule
-    private: int: arg_elementType
-    private: int: arg_polySize
-    private: int: arg_vertexSize
-    private: @BridgeAbi\Pointer: arg_normal
+    @: context
+    @BridgeAbi\Pointer: arg_tess
+    int: arg_windingRule
+    int: arg_elementType
+    int: arg_polySize
+    int: arg_vertexSize
+    @BridgeAbi\Pointer: arg_normal
     required: context arg_tess arg_windingRule arg_elementType arg_polySize arg_vertexSize arg_normal
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_tess
         argumentsVector[1] := arg_windingRule

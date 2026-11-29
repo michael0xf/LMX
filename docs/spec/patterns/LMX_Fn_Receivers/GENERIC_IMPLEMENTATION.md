@@ -30,20 +30,20 @@ Prefix type constructors return canonical TypeRef references to complete normali
 
 All receivers already enter Expression through P0. The translator supplies their existing semantic action under the original roles. Exact quoted names and ordinary spellings share identity; quoting does not select semantics. Built-in PLACE/control/type operations use the same role-aware path rather than the eager VALUE adapter. See [operation forms](../../OPERATION_FORMS.md) and [publication](PUBLICATION_CONTRACT.md).
 
-The ordinary `FxPreparedOperands` fragment supplies private `left`, optional `depth`, `right` and
+The ordinary `FxPreparedOperands` fragment supplies ordinary unmarked `left`, optional `depth`, `right` and
 ready prepared-value mode. Its consumers explicitly supply their own ready
 priority, input requiredness and result. No system template object or implicit
 priority is assumed; see [the exact declarations and priority table](PUBLICATION_CONTRACT.md#prepared-operand-data).
 
 ## Callable construction and call preservation
 
-`FxBuild` parses generated CODE once with the existing `sys\fromLmx` and calls the ordinary graph builder. Actual parent links are real. Explicit state is an ordinary private graph structure. No foreign native entry is reused and compilation remains explicit.
+`FxBuild` parses generated CODE once with the existing `sys\fromLmx` and calls the ordinary graph builder. Actual parent links are real. Explicit state is an ordinary graph structure. No foreign native entry is reused and compilation remains explicit.
 
-A type signature is not a substitute for a source declaration's call policy. `FxInputPolicy` keeps the actual source, public-to-source positions, captured ready values and future curry positions. Exact type identity still ignores names/defaults/required/private/throws. Own interfaces without a source use expressly chosen ordinary declarations.
+A type signature is not a substitute for a source declaration's call policy. `FxInputPolicy` keeps the actual source, public-to-source positions, captured ready values and future curry positions. Exact type identity still ignores names/defaults/required/dynamic/throws. Own interfaces without a source use expressly chosen ordinary declarations.
 
-`FxWrap` obtains the invocation's already prepared call frame and passes that borrowed handle to the selected engine. It never reads every pN into a vector. The engine can enter the selected source call, demand one input, create internal `place` transport entries for a predicate, or observe ready-state metadata. Place entries are distinct from explicit `actual` occurrences; their required demanded-read provider remains pending integration. Source defaults keep their original DATA/node and access to captured prefix places. Private service locals are never used as accidental target autofill.
+`FxWrap` obtains the invocation's already prepared call frame and passes that borrowed handle to the selected engine. It never reads every pN into a vector. The engine can enter the selected source call, demand one input, create internal `place` transport entries for a predicate, or observe ready-state metadata. Place entries are distinct from explicit `actual` occurrences; their required demanded-read provider remains pending integration. Source defaults keep their original DATA/node and access to captured prefix places. Source call preparation retains its real caller; internal native temporaries introduce no artificial language namespace. Ordinary unmarked inputs never autofill. When a selected place is a transparent caller place, dynamic writes require dynamic on that caller field under the same rules as lexical nested-method writes. Reading/autofill still accepts an unmarked caller source. Internal transport preserves these ordinary permissions and never adds writeback.
 
-The source call's binding point is preparation of the generated callable from its current caller. An engine's later predicate/sink/handler/outer/stage calls remain ordinary additional calls, with the normal forwarding/private rules. This does not skip arbitrary A→B→C chains or collect descendants' free names.
+The source call's binding point is preparation of the generated callable from its current caller. An engine's later predicate/sink/handler/outer/stage calls remain ordinary additional calls, with the normal forwarding and receiving-dynamic rules. This does not skip arbitrary A→B→C chains or collect descendants' free names.
 
 Full algorithms and the exact frame lifecycle are in [ADAPTER_IMPLEMENTATION.md](ADAPTER_IMPLEMENTATION.md); the narrow provider obligations are in [KERNEL_REQUIREMENTS.md](KERNEL_REQUIREMENTS.md).
 
@@ -87,7 +87,7 @@ Ready calls and frame entry return `FxOutcome` with the true result record or th
 
 The generic LMX layer transports a declared failure through `FxCallFailure`. Generated CODE catches that envelope and re-raises the original name within its computed finite outcome set. No `throws:*` or arbitrary root context is invented. A throwing logger or cleanup routine follows normal language exit precedence.
 
-A sequence callback receives its stated number of actuals; additional optional formals follow its own real defaults/private/required rules. Apply does not force a full-width vector. Repeat/retry snapshot only supplied ready actuals, preserving omitted tail positions on each call.
+A sequence callback receives its stated number of actuals; additional optional formals follow its own real defaults/dynamic/required rules. Apply does not force a full-width vector. Repeat/retry snapshot only supplied ready actuals, preserving omitted tail positions on each call.
 
 ## Ownership, native execution and current status
 

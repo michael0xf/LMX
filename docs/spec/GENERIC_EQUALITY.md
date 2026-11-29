@@ -43,21 +43,20 @@ FxEqualityTypes:
         []: value
 
 FxValueSame:
-    private:
-        @: first
-        @: second
-        @: same 0
+    @: first
+    @: second
+    @: same 0
     required: first second
     return: int
     test:
         throws: copy(FxThrows\predicate)
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same; FxTwo\make(first; second)))
-        private: int: firstArray FxKernel\acceptsRequirement(
+        int: firstArray FxKernel\acceptsRequirement(
             candidate := first;
             requirement := FxEqualityTypes\array[0]
         )
-        private: int: secondArray FxKernel\acceptsRequirement(
+        int: secondArray FxKernel\acceptsRequirement(
             candidate := second;
             requirement := FxEqualityTypes\array[0]
         )
@@ -90,24 +89,23 @@ FxValueSame:
 
 ```lmx
 FxUnique:
-    private:
-        @: items
-        @: same 0
+    @: items
+    @: same 0
     required: items
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        private: @: info FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make(info\arrayType; count)
-        private: int: used 0
-        private: int: i 0
+        @: info FxSeqInfo\get(items)
+        int: count length(items)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: int: duplicate 0
-            private: int: j 0
+            @: item FxSeqRead\read(items; i)
+            int: duplicate 0
+            int: j 0
             while: j < used
-                private: @: previous FxSeqRead\read(result; j)
+                @: previous FxSeqRead\read(result; j)
                 if: FxValueSame\test(previous; item; same) != 0
                     duplicate := 1
                     break

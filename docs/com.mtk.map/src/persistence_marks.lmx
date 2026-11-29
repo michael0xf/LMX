@@ -37,16 +37,16 @@ MapSaveScope:
         throws: copy(MapThrows)
         if: scope = MapNil
             return
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(snapshot\scopes)
             if: snapshot\scopes[i]\id = scope\id
                 return
             i += 1
-        private: int: a MapCursor\position(scope\head)
-        private: int: b MapCursor\position(scope\tail)
+        int: a MapCursor\position(scope\head)
+        int: b MapCursor\position(scope\tail)
         if: a < base || b > end
             throw: MapFailure("snapshot crosses a child MIX scope")
-        private: @: row (copy(MapSavedScope))
+        @: row (copy(MapSavedScope))
         row\id := scope\id
         row\begin := a - base
         row\end := b - base
@@ -62,12 +62,12 @@ MapSaveAnchors:
     required: document snapshot begin end
     save:
         throws: copy(MapThrows)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(document\entries)
-            private: @: mark MapVector\get(document\entries; i)
-            private: int: position MapCursor\position(mark\cursor)
+            @: mark MapVector\get(document\entries; i)
+            int: position MapCursor\position(mark\cursor)
             if: position >= begin && position <= end
-                private: @: row (copy(MapSavedAnchor))
+                @: row (copy(MapSavedAnchor))
                 row\id := mark\id
                 row\position := position - begin
                 row\role := mark\role
@@ -106,10 +106,10 @@ MapRestoreScopes:
     required: document snapshot position mapping
     restore:
         throws: copy(MapThrows)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(snapshot\scopes)
-            private: @: row MapVector\get(snapshot\scopes; i)
-            private: @: scope MapSpan\create(document; position + row\begin; position + row\end)
+            @: row MapVector\get(snapshot\scopes; i)
+            @: scope MapSpan\create(document; position + row\begin; position + row\end)
             MapTable\putInt(mapping; row\id; scope)
             i += 1
 
@@ -121,25 +121,25 @@ MapRestoreAnchors:
     required: document snapshot position mapping
     restore:
         throws: copy(MapThrows)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(snapshot\anchors)
-            private: @: row MapVector\get(snapshot\anchors; i)
-            private: @: head MapNil
-            private: @: close MapNil
-            private: @: payload MapNil
+            @: row MapVector\get(snapshot\anchors; i)
+            @: head MapNil
+            @: close MapNil
+            @: payload MapNil
             if: row\headPresent != 0
                 head := MapKeys\intern(document; row\head)
             if: row\closePresent != 0
                 close := MapKeys\intern(document; row\close)
             if: row\payloadPresent != 0
                 payload := row\payload
-            private: @: mark MapAnchors\create(document; position + row\position; row\role; headKey := head; closeKey := close; payload := payload; childDocument := MapTable\getInt(mapping; row\childId); sourceOrdinal := row\sourceOrdinal; explicitPairId := row\explicitPairId; rawByteOffset := row\rawByteOffset; sourceTokenChar := row\sourceTokenChar; coordinateKind := row\coordinateKind; scope := MapTable\getInt(mapping; row\scopeId))
+            @: mark MapAnchors\create(document; position + row\position; row\role; headKey := head; closeKey := close; payload := payload; childDocument := MapTable\getInt(mapping; row\childId); sourceOrdinal := row\sourceOrdinal; explicitPairId := row\explicitPairId; rawByteOffset := row\rawByteOffset; sourceTokenChar := row\sourceTokenChar; coordinateKind := row\coordinateKind; scope := MapTable\getInt(mapping; row\scopeId))
             MapTable\putInt(mapping; row\id; mark)
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            private: @: row MapVector\get(snapshot\anchors; i)
-            private: @: mark MapTable\getInt(mapping; row\id)
+            @: row MapVector\get(snapshot\anchors; i)
+            @: mark MapTable\getInt(mapping; row\id)
             mark\partner := MapTable\getInt(mapping; row\partnerId)
             mark\span := MapTable\getInt(mapping; row\spanId)
             if: mark\span != MapNil
@@ -152,7 +152,7 @@ MapRestoreAnchors:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\scopes)
-            private: @: row MapVector\get(snapshot\scopes; i)
-            private: @: scope MapTable\getInt(mapping; row\id)
+            @: row MapVector\get(snapshot\scopes; i)
+            @: scope MapTable\getInt(mapping; row\id)
             scope\anchor := MapTable\getInt(mapping; row\anchorId)
             i += 1

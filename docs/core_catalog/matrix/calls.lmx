@@ -11,9 +11,9 @@ MatrixBackendCall:
     return: @BridgeData\CallResult
     run:
         throws: copy(MatrixBackendThrows)
-        private: @MatrixPreparedCall: prepared port\prepare(profile := profile; operands := operands; context := context)
-        private: @MatrixNativeCallAPI: selected prepared\call
-        private: @BridgeData\CallResult: result selected(request := prepared\request)
+        @MatrixPreparedCall: prepared port\prepare(profile := profile; operands := operands; context := context)
+        @MatrixNativeCallAPI: selected prepared\call
+        @BridgeData\CallResult: result selected(request := prepared\request)
         return: port\finish(prepared := prepared; result := result)
 
 # The following named facade has no native algorithm or success stub.

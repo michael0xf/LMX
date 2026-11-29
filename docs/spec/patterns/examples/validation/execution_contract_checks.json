@@ -5,43 +5,43 @@
   "documents": [
     {
       "path": "examples/expected_results.json",
-      "sha256": "3f37c152ae5d3d204ac508cd4f8f2c571420ef75f87357e46c3fc2a0fde3c769"
+      "sha256": "16676029fc88c953aa0c43f3f3b9e7d16a8bc04bc81d5f22c3d16e6c4dbb19ee"
     },
     {
-      "path": "examples/haskell/comparison_index.json",
-      "sha256": "98eaf5b41c95620688c51126c0258ffbce544bf42cd5ea7959e8a06170b88947"
+      "path": "examples/haskell_comparision/comparison_index.json",
+      "sha256": "df53a58b81faa70482a36487c840c869976c95c4f5de05cc7295e2d86dd2c7ab"
     },
     {
       "path": "examples/variants.json",
-      "sha256": "25561c27da99e5b25f626361864c46ec98419d74ce0a79fe09a5554e36cbe2fb"
+      "sha256": "c9539af79664aea967c0a4c0e04e3a44ff793b36cc46fa088cc4c42e3268a0d9"
     },
     {
       "path": "examples/julia_comparison/examples.json",
-      "sha256": "0d145b5ebf8ce037128aeea617123620cd607b638dbb7833de4942588b1ce37e"
+      "sha256": "8ae4aacd1b2549b4d9af757ee647806f514e2906e2845e0f10a2e7b3c11dc6a0"
     },
     {
       "path": "examples/perl_comparison/examples.json",
-      "sha256": "48a2de1edf7299c324dbfd208882f6362eb369390bdce0522b790d5ddccb0d04"
+      "sha256": "07540fc6dd8efbca157768d0484f2132afefefc7e2a26191246b7c97f2c413d0"
     },
     {
       "path": "examples/SBCL_comparison/examples.json",
-      "sha256": "35848c55342ac205bb17293de03a55b68cb7fd3a7497fba44567155791030b1e"
+      "sha256": "22cd2172c93fb768e3171997860069aead57a6c4bdf228c5a5730abbed1ec53c"
     },
     {
       "path": "09_functional_computation/patterns.json",
-      "sha256": "ab75d81985f32a3b396ff35bfc7ef2b0cfeb1b0df2df08a8b3590918d2893f7c"
+      "sha256": "7631f29da0d505d0cff1fcfa5ee8b045125f01e6f55e3bf1c9b1abb50e6b03a2"
     },
     {
       "path": "examples/julia_comparison/validation/semantic_cases.json",
-      "sha256": "899e50dae85953ced4e0b46e6ebc2f1f284fd0c993e4823823f6a097e42a2619"
+      "sha256": "a342411826e5de720f4ab7ef784b8eb109e85ba8e83563d991730fc673b0e4f7"
     },
     {
       "path": "examples/perl_comparison/validation/lmx_acceptance_cases.json",
-      "sha256": "c98f637e70409e7efe99f7346d74827015bb7aa911f4f738d5a3e2bdbe760e9e"
+      "sha256": "dab276f38df44655e42839f00336b4569112d5ceceb436d221c4965ded9e93e6"
     },
     {
       "path": "examples/SBCL_comparison/validation/lmx_acceptance_cases.json",
-      "sha256": "723d07b651b971d48329d4cf06f4753656cbfaf7e1d5348d6bc91ada10c604a9"
+      "sha256": "f54e51adbeca8f8574a01af7088089513d237b409830ae5750a674c4396d799a"
     },
     {
       "path": "examples/validation/lazy_completeness_20261123.json",
@@ -56,6 +56,6 @@
       "sha256": "2b0fa4cc93db2dad34b40d596cd1ef2ce3817773ab6066d14a78557449b7e1df"
     }
   ],
-  "checks": 1319,
+  "checks": 1484,
   "failures": []
 }

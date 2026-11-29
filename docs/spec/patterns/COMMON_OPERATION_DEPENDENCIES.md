@@ -4,11 +4,11 @@
 
 | Пример | Общие определения | Размер первичного листинга, символы | Зависимости |
 | --- | --- | ---: | --- |
-| 093 | [FxPipe](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 399 | 48 определений |
-| 094 | [FxFindFirst](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 371 | 47 определений |
-| 095 | [FxAllOfTypeToken](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfState](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfEngine](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOf](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 1673 | 51 определений |
-| 096 | [FxEquals](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 248 | 45 определений |
-| 097 | [FxRetryValue](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 608 | 47 определений |
+| 093 | [FxPipe](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 359 | 48 определений |
+| 094 | [FxFindFirst](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 331 | 47 определений |
+| 095 | [FxAllOfTypeToken](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfState](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfEngine](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOf](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 1529 | 51 определений |
+| 096 | [FxEquals](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 224 | 45 определений |
+| 097 | [FxRetryValue](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 576 | 47 определений |
 
 Полные исходники и контрольные суммы зависимостей находятся в [машинном реестре](validation/common_operation_dependencies.json). Каждое определение считается один раз внутри выбранного компонента. Между компонентами зависимости пересекаются.
 

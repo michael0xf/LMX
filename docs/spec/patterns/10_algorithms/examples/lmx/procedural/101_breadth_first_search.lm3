@@ -1,15 +1,16 @@
 BfsProcedural:
+    @: state
     return: int
     run:
         throws: copy(BfsDiscover\run\throws)
-        while: head < tail
-            int: vertex queue[head]
-            head += 1
-            nextDistance := distance[vertex] + 1
-            @: row graph[vertex]
+        while: state\head < state\tail
+            int: vertex state\queue[state\head]
+            state\head += 1
+            state\nextDistance := state\distance[vertex] + 1
+            @: row state\graph[vertex]
             int: i 0
             while: i < length(row)
-                tail := BfsDiscover\run(tail; row[i])
+                state\tail := BfsDiscover\run(state; state\tail; row[i])
                 i += 1
         ---
         return: 0

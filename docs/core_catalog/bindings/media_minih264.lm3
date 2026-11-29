@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/media_minih264.lmx; CallRequest validation is per entry.
 C99Calls_media_minih264:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_dc0749b163baf200:
@@ -43,18 +43,18 @@ C99Calls_media_minih264:
 
 # capi_dc0749b163baf200 | H264E_encode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dc0749b163baf200:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_enc
-    private: @BridgeAbi\Pointer: arg_scratch
-    private: @BridgeAbi\Pointer: arg_run_param
-    private: @BridgeAbi\Pointer: arg_frame
-    private: @BridgeAbi\Pointer: arg_coded_data
-    private: @BridgeAbi\Pointer: arg_sizeof_coded_data
+    @: context
+    @BridgeAbi\Pointer: arg_enc
+    @BridgeAbi\Pointer: arg_scratch
+    @BridgeAbi\Pointer: arg_run_param
+    @BridgeAbi\Pointer: arg_frame
+    @BridgeAbi\Pointer: arg_coded_data
+    @BridgeAbi\Pointer: arg_sizeof_coded_data
     required: context arg_enc arg_scratch arg_run_param arg_frame arg_coded_data arg_sizeof_coded_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_enc
         argumentsVector[1] := arg_scratch
@@ -67,14 +67,14 @@ C99Typed_capi_dc0749b163baf200:
 
 # capi_2f2d699135e1cf63 | H264E_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2f2d699135e1cf63:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_enc
-    private: @BridgeAbi\Pointer: arg_param
+    @: context
+    @BridgeAbi\Pointer: arg_enc
+    @BridgeAbi\Pointer: arg_param
     required: context arg_enc arg_param
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_enc
         argumentsVector[1] := arg_param
@@ -83,15 +83,15 @@ C99Typed_capi_2f2d699135e1cf63:
 
 # capi_27a199f78f570bbc | H264E_set_vbv_state | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_27a199f78f570bbc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_enc
-    private: int: arg_vbv_size_bytes
-    private: int: arg_vbv_fullness_bytes
+    @: context
+    @BridgeAbi\Pointer: arg_enc
+    int: arg_vbv_size_bytes
+    int: arg_vbv_fullness_bytes
     required: context arg_enc arg_vbv_size_bytes arg_vbv_fullness_bytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_enc
         argumentsVector[1] := arg_vbv_size_bytes
@@ -101,15 +101,15 @@ C99Typed_capi_27a199f78f570bbc:
 
 # capi_456860c95259f83f | H264E_sizeof | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_456860c95259f83f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_param
-    private: @BridgeAbi\Pointer: arg_sizeof_persist
-    private: @BridgeAbi\Pointer: arg_sizeof_scratch
+    @: context
+    @BridgeAbi\Pointer: arg_param
+    @BridgeAbi\Pointer: arg_sizeof_persist
+    @BridgeAbi\Pointer: arg_sizeof_scratch
     required: context arg_param arg_sizeof_persist arg_sizeof_scratch
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_param
         argumentsVector[1] := arg_sizeof_persist

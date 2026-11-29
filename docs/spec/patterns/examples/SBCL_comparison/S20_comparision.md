@@ -44,8 +44,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 139 | 226 | 12 |
-| LMX — функциональный | 121 | 197 | 11 |
+| LMX — процедурный | 218 | 327 | 16 |
+| LMX — функциональный | 200 | 298 | 15 |
 | Common Lisp / SBCL | 169 | 215 | 6 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -53,41 +53,51 @@
 ## LMX — процедурный
 
 ```lmx
+Counter:
+    int: calls 0
+
 Producer:
+    @: counter
+    int: value
     return: int
     produce:
-        calls += 1
+        counter\calls += 1
         return: value
 
 Example:
     int: value
     return: @
     run:
-        int: calls 0
-        int: saved Producer\produce()
-        return: (saved + saved; calls)
+        @: counter (copy(Counter))
+        int: saved Producer\produce(counter; value)
+        return: (saved + saved; counter\calls)
 ```
 
-[Полный исходник](source/lmx/procedural/S20.lm3). 139 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S20.lm3). 218 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
+Counter:
+    int: calls 0
+
 Producer:
+    @: counter
+    int: value
     return: int
     produce:
-        calls += 1
+        counter\calls += 1
         return: value
 
 Example:
     int: value
     return: @
     run:
-        int: calls 0
-        return: (Producer\produce() * 2; calls)
+        @: counter (copy(Counter))
+        return: (Producer\produce(counter; value) * 2; counter\calls)
 ```
 
-[Полный исходник](source/lmx/S20.lm3). 121 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S20.lm3). 200 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 
@@ -107,9 +117,7 @@ Example:
 
 Один сохранённый результат, использованный дважды, и одно вычисление producer с умножением на 2 дают одинаковый int-результат и число вызовов на заявленном домене; произвольный macroexpand не сравнивается.
 
-WITH-VALUE — локально определённый макрос данного примера, не функция библиотеки Common Lisp. Его полное определение входит в сравнение.
-
-Producer читает value и изменяет calls из текущего Example по динамическому связыванию. Значение вычисляется один раз, сохранённое saved используется дважды; лишняя формальная передача value удалена.
+WITH-VALUE — локально определённый макрос данного примера, не функция библиотеки Common Lisp; его полное определение входит в сравнение. Producer получает value и ссылку counter явными аргументами. Counter создаётся отдельно для каждого запуска; запись counter\calls наблюдается вызывающим. Значение вычисляется один раз и используется дважды, результат сохраняет точное число вызовов.
 
 ## Общие операции и реализации
 

@@ -234,14 +234,10 @@ The binder resolves a name to a logical place:
 | Retained fallback, variant A | Own working value/description | Changes the fallback copy |
 
 For an own declared place, the order is explicit actual, own ready value or
-initializer description, permitted same-name caller autofill, then the normal
+initializer description, same-name caller autofill permitted by the receiving dynamic declaration, then the normal
 uninitialized state and requiredness checks.
 
-For a used external name without an active own declaration, a visible lexical
-`private` declaration first prevents dynamic replacement. Otherwise a permitted
-caller-local place supplies the transparent binding; the retained former
-binding remains the lower-priority fallback. That fallback keeps an own copy
-rather than becoming a hidden alias.
+For a used external name without an active own declaration, the visible receiving declaration controls whether the caller namespace participates. Unmarked receiving names stay lexical. A visible dynamic declaration in a lexical ancestor outside the current DATA/CODE permits the immediate caller-local place; retained fallback supplies an own working value where no such transparent place was selected. A dynamic declaration in current DATA or CODE is an own formal/local instead.
 
 `x` retains its LMX type T on every path. A hidden native `T*` used to transport
 a caller place does not require `\x` in source code or add a pointer level to
@@ -249,25 +245,22 @@ the user variable. `x`, `x := value`, and `@x` act on the selected logical
 place. A temporary plus copy-out is not an implementation of the transparent
 place contract.
 
-Reachability through A → B → C remains available even if B does not consume
+For a dynamically permitted receiving name, reachability through A → B → C remains available even if B does not consume
 the name. If B owns a copy, C can receive B's place; if B already denotes A's
 place, forwarding preserves that selected place. A new caller at `yield`
 resumption does not rebind the suspended invocation's dependencies.
 
-### 3.4 Two-way private and visibility
+### 3.4 Receiving dynamic and visibility
 
-`private` filters both sides of every implicit dynamic-binding path. A private
-caller place is not offered implicitly by value or by place. A really visible
-private lexical declaration in the callee is not dynamically overridden.
+The receiving declaration opts into dynamic lookup. An ordinary caller field needs no modifier for reading or own-place filling. A direct dynamic write to a selected caller place requires `dynamic` on that source field and the same conditions that permit the corresponding lexical write. Without a visible receiving `dynamic`, name resolution remains lexical and an ordinary empty input is not filled by a same-named caller field. The caller namespace overlays lexical sources only for admitted dynamic receiving names; the common resolver and ordinary place ownership remain unchanged.
 
-The ordinary `private` receiver remains in the clean graph and supplies this
-fact directly. Generated methods implement the binding rule; there is no marked
-copy of the program in the binary containing privacy or initialization flags.
+`dynamic: int: x` is an ordinary typed declaration permitting contextual binding. `dynamic: x` simultaneously declares a place with a computed type and permits dynamic binding; **there is no separate non-dynamic form of that computed-type declaration**. In the actual DATA/parent it contributes a formal argument position; in CODE it declares an own local place. Reflection, signature matching and partial retain that position, its source declaration and ordinary type computation from the admitted actual/selected source. They neither omit it nor silently substitute `@`. This is distinct from computing the value of an explicitly typed variable and from ordinary generic/type expressions.
 
-Explicit passing, explicitly filling a private receiving place, nested lexical
-visibility, explicit paths, and `node` remain available under the normal write
-restrictions. `private` is a filter on a selected place, not a permanent ban
-on a spelling or a new protection check on every explicit path.
+An own place uses explicit actual, then its own value/default, then permitted dynamic filling, then ordinary uninitialized-state checks. Filling an own typed or computed-type place does not make it an alias. A visible dynamic declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or retained fallback supplies its own working value. Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Dynamic lookup never extends a place's lifetime.
+
+Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
+
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 Variables and const declarations become visible sequentially. Named Structures
 and callables retain their bidirectional visibility. A nested declaration

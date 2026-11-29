@@ -284,7 +284,9 @@ def main():
                         source=str(source),sourceLine=source_line(project,source,variant['api']),
                         sourceSha256=hashlib.sha256((project/source).read_bytes()).hexdigest(),
                         sourceStatus=row['status'],status='PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN',
-                        declaredInputs=contract.get('declared_inputs',[]),result=contract.get('result_declaration',''),
+                        declaredInputs=contract.get('declared_inputs',[]),
+                        computedTypeInputs=contract.get('computed_type_inputs',[]),
+                        result=contract.get('result_declaration',''),
                         requiredInputs=contract.get('required',[]),declarationCopies=contract.get('declaration_copies',[]),
                         sourceDeclaration=contract.get('source_declaration',''),
                         declaredThrows=contract.get('declared_throws',[]),argumentRoles=variant.get('roles',[]),
@@ -336,10 +338,16 @@ def main():
            'historical_selfbuild_declarations':len(runtime),
            'language_form_families':len(forms),'planned_profile_role_groups':len(profiles),
            'packages':{k:len(v) for k,v in sorted(packages.items())},
+           'computed_type_input_declarations':sum(len(row['computedTypeInputs']) for row in records),
            'runtime_executed':False,'source_catalog_sha256':hashlib.sha256((project/LIB/'catalog.json').read_bytes()).hexdigest()}
+    stats['governing_inputs_sha256']={str(rel):hashlib.sha256((project/rel).read_bytes()).hexdigest()
+        for rel in (LIB/'catalog.json',LIB/'value_symbols.json',LIB/'src/kernel_contracts.lmx',
+                    Path('docs/spec/LMX_semantics.en.md'),Path('docs/spec/OPERATION_FORMS.md'),
+                    Path('docs/spec/L2_spec_en.md'))}
     (out/'summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
     md=['# Каталог функций ядра', '', '**Редакция 2026-11-27:** [единый тензорный договор](../../spec/TENSOR_EXPRESSIONS.md) разделяет обычные поэлементные операции, матричные/индексные `[op …]`, `:=` и присваивание срезу с транслированием `.:`. Depth 0 означает максимум, положительное N — N внешних осей без повторного автоматического Map; rank остаётся числом осей Array. Каталог C-функций — источник будущих адаптеров, наличие записи не подтверждает их подключение. Production-интеграция новых профилей — **NOT_RUN**.', '',
         'Исходная опись — [inventory.lmx](inventory.lmx); [JSON-проекция](inventory.json) удобна для инструментария и не вводит JSON в runtime языка.', '',
+        '`declaredInputs` сохраняет написанные объявления входов. `computedTypeInputs` выделяет среди них полные объявления `dynamic: name` с вычисляемым типом; они сохраняют обычные позиции DATA-формалов. У такой формы одновременно разрешено динамическое связывание на принимающей стороне: отдельного объявления с вычисляемым типом без этого разрешения нет. Отсутствующий написанный тип не заменяется на `@`. Входы с явным типом сохраняются без изменения. Обычное поле caller достаточно для чтения и автозаполнения. Непосредственная динамическая запись в выбранное caller-place дополнительно требует `dynamic` у source-поля и обычных условий лексической записи; это не новая форма экспорта. Собственные формалы и локали не становятся alias и не получают copy-back.', '',
         f'В исходном каноническом каталоге **{len(original)} имён и {len(records)} семантических вариантов**. Предложенная группировка сохраняет все тела, роли аргументов, сигнатуры и declared failures. Самосборщик не использовался как замена действующей спецификации.', '',
         '| Пакет | Канонических имён в пакете |', '|---|---:|']
     md.extend(f'| `{k}` | {len(v)} |' for k,v in sorted(packages.items()))

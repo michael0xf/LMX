@@ -28,7 +28,7 @@ Presentation:
     int: quantity
     return: int
     handle:
-        return: Application\total()
+        return: Application\total(quantity)
     demo:
         return: handle(3)
 ```
@@ -86,7 +86,7 @@ func demo() int { return presentationHandle(3) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | <span style="color:#176233"><u>187</u></span> | 16 |
+| LMX | 195 | 16 |
 | Java | 274 | 10 |
 | Go | 217 | 5 |
 

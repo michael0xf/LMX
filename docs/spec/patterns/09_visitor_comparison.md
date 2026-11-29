@@ -12,7 +12,7 @@ Actions непосредственно содержит методы on_number/o
 
 ## Архитектура LMX
 
-Общее тело отказа определено в on_number один раз; on_pair получает его обычным copy полей. Имена обработчиков различаются и динамическое переопределение Actions сохраняется.
+Общее тело отказа определено в on_number один раз; on_pair получает его обычным copy полей. accept объявляет dynamic: on_number либо dynamic: on_pair в CODE и получает обработчик из namespace вызывающего. Обработчики аналогично объявляют читаемые value/left/right в CODE; nullary-сигнатуры не меняются. В Actions модификаторов источника нет.
 
 Python отделяет Actions от NumberNode и PairNode. В LMX этому соответствуют Actions и два узла в Nodes. Методы действий уже доступны в контексте demo; дополнительные копии-ссылки и переименование полей узлов не нужны.
 
@@ -28,14 +28,14 @@ Python отделяет Actions от NumberNode и PairNode. В LMX этому �
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 398 | 692 | 34 | 1.00× |
-| Python | 482 | 673 | 33 | 1.21× |
-| Java | 717 | 1080 | 42 | 1.80× |
-| C++ | 627 | 883 | 43 | 1.58× |
-| C# | 597 | 957 | 41 | 1.50× |
-| TypeScript | 619 | 881 | 40 | 1.56× |
-| Go | 716 | 991 | 49 | 1.80× |
-| Rust | 713 | 965 | 43 | 1.79× |
+| LMX | 460 | 803 | 38 | 1.00× |
+| Python | 482 | 673 | 33 | 1.05× |
+| Java | 717 | 1080 | 42 | 1.56× |
+| C++ | 627 | 883 | 43 | 1.36× |
+| C# | 597 | 957 | 41 | 1.30× |
+| TypeScript | 619 | 881 | 40 | 1.35× |
+| Go | 716 | 991 | 49 | 1.56× |
+| Rust | 713 | 965 | 43 | 1.55× |
 
 Отношение больше 1 означает более длинный листинг по непробельным символам.
 
@@ -53,6 +53,7 @@ Nodes:
         return: int
         accept:
             throws: NoAction
+            dynamic: on_number
             return: on_number()
     ---
     Pair:
@@ -61,13 +62,16 @@ Nodes:
         return: int
         accept:
             throws: NoAction
+            dynamic: on_pair
             return: on_pair()
 
 Actions:
     return: int
     on_number:
+        dynamic: value
         return: value
     on_pair:
+        dynamic: left right
         return: left + right
     demo:
         int: result 0
@@ -79,7 +83,7 @@ Actions:
 ```
 Внешний вызов: `Actions\demo()`. Он не входит в подсчёт.
 
-Структурные/методные имена on_number и on_pair доступны в namespace Actions\demo при открытии. Свободное имя обработчика у accept сначала получает значение из доступного caller-context; Nodes fallback остаётся ниже по приоритету. Примитивные value/left/right являются объявленными входами DATA Number/Pair, поэтому обработчик получает их из контекста accept без дополнительных n/a/b. Записи в них не производятся. При удалении Actions\on_pair доступен Nodes\on_pair, который выдаёт NoAction; catch устанавливает -1.
+Имена on_number и on_pair доступны в namespace Actions\demo без модификаторов источника. Принимающее dynamic-объявление в CODE accept выбирает обработчик из caller-context; Nodes fallback остаётся ниже по приоритету. В CODE обработчика dynamic: value либо dynamic: left right создают собственные локальные значения с вычисляемыми типами из контекста accept. Эти объявления не входят в DATA callback и не меняют его nullary-сигнатуру; записи в контекст узла здесь нет. При удалении Actions\on_pair используется Nodes\on_pair, который выдаёт NoAction; catch устанавливает -1.
 
 Number передаёт через текущий контекст value = 3; Pair — left = 4 и right = 5. Обработчики возвращают 3 и 9. Если убрать Actions.on_pair, будет выбран Nodes.on_pair, возникнет NoAction и demo вернёт −1.
 

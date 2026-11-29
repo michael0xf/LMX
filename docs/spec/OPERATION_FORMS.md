@@ -13,7 +13,7 @@
 3. Не создавать вторые алгоритмы ради второй формы. Транслятор направляет обе записи в существующий обработчик операции. Готовый `asOperand` используется там, где действительно строится пользовательский callable; системным ресиверам отдельная callable-обёртка для Expression не требуется.
 4. Сохранить правило единых имён. Старые названия не остаются вызываемыми алиасами; кавычки тоже не создают alias.
 5. Вторая форма не делает операцию допустимой в любой роли. Процедура без результата не подставляет выдуманный `0` в выражение; L2-операция не становится L3-операцией; разделитель не становится callback.
-6. Сохранить фактические типы, named actuals, динамическое связывание, `private`, `required`, владельца и `throws`. Не заменять пользовательские данные на `int` или универсальную коробку.
+6. Сохранить фактические типы, named actuals, динамическое связывание, `dynamic`, `required`, владельца и `throws`. Не заменять пользовательские данные на `int` или универсальную коробку.
 7. `@` — существующий ресивер. `` `@name` `` — одно точное имя; его содержимое не разбирается как применение `@`.
 8. `++var`, `var++`, `--var`, `var--` — четыре имени двух форм для двух операций. У каждой формы ровно один PLACE-аргумент; `var` обозначает позицию аргумента, а не конкретную переменную.
 
@@ -123,7 +123,7 @@ Name :: (int: x; return: int)
 | Точный идентификатор | [Раздел 5](LMX_grammar.en.md#identifiers). Атомарность, удвоения, пустое имя и запрет NUL уже описаны. |
 | Операнд — обычный метод | [семантика](LMX_semantics.en.md#operand-receiver), [L2](L2_spec_en.md#operand-contract). Уже есть callable-путь с настоящими входами `left/depth/right`. |
 | Callable → operand | `FxAsOperand` в [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx). Режим 0, точный R/void и именованные ошибки. |
-| Policy и forwarding | `FxFullPolicy`, `FxForwardEngine` в [adapter_frames.lmx](patterns/LMX_Fn_Receivers/src/adapter_frames.lmx). Не копировать defaults/private/required вручную. |
+| Policy и forwarding | `FxFullPolicy`, `FxForwardEngine` в [adapter_frames.lmx](patterns/LMX_Fn_Receivers/src/adapter_frames.lmx). Не копировать defaults/dynamic/required вручную. |
 | Точное построение callable | `FxWrap` в [generic_runtime.lmx](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx). Сохранить результат и общий путь ошибок. |
 | RAW с исходным контекстом | [raw](LMX_semantics.en.md#raw-operands), [eval](LMX_semantics.en.md#expression-eval). Не подменять контекст пользовательского occurrence. |
 | Принятые DATA/BODY для callable-адаптации | AE01 в [KERNEL_REQUIREMENTS.md](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). Использовать общую границу `attemptAccepted` там, где нужен этот транспорт; прямое подключение существующего системного ресивера не должно ждать новой обёртки. |
@@ -162,7 +162,7 @@ Resize:
 
 | Семейство / операции | Договор второй формы |
 | --- | --- |
-| Обычные callable, библиотека, math/provider methods | VALUE/declaration actuals; точный R/void, defaults/private/required/throws. Использовать общий `asOperand` и общий вызов. |
+| Обычные callable, библиотека, math/provider methods | VALUE/declaration actuals; точный R/void, defaults/dynamic/required/throws. Использовать общий `asOperand` и общий вызов. |
 | `+ - * / % ** = != < <= > >= & \| ^ ~ ! << >>` и реальные расширения | Один исполнитель; numeric admission, Array-профили, установленная арность. Не вводить автоматический fold. |
 | `&&`, `\|\|` | RHS вычисляется только при необходимости и в ресиверной записи. |
 | `:=`, `+= -= *= /= %= <<= >>= &= ^= \|= **=` | PLACE слева, VALUE справа; цель один раз; named actual отличается существующей структурной ролью. |
@@ -177,7 +177,7 @@ Resize:
 | `finally` | Регистрация отложенного BODY в исходном cleanup scope. |
 | `throw`, `catch` | NAME ошибки, payload, DATA параметров, BODY handler и landing-pad. |
 | `throws` | Конечный список NAME/DATA и field streams; имена не вычисляются как значения. |
-| `required`, `private` | Admission/живое место и двусторонняя граница связывания; сохранить DATA/CODE-контекст. |
+| `required`, `dynamic` | Проверка инициализации и разрешение динамического связывания на принимающем объявлении; сохранить DATA/CODE-контекст. `dynamic: x` — полное объявление с вычисляемым типом, в DATA — позиция аргумента; отдельной нединамической формы такого объявления нет. У источника модификатор не требуется для чтения/заполнения; непосредственную динамическую запись в его место разрешает исходный dynamic вместе с обычными правилами лексической записи. |
 | `const`, `immutable`, `independent` как qualifications | Construction и полные требования до публикации; без раннего запуска initializer. |
 | `T:`, `@:`, `@T:`, `[]:`, `[]T:`, `[N]T:` | TYPE head, NAME места, VALUE/сохранённый initializer; declaration actual остаётся DATA. |
 | `@T`, `[]T`, `[N]T`, `nil: T` | TYPE → TYPE/typed absence. Не смешивать с адресацией и индексированием. |
@@ -238,7 +238,7 @@ Resize:
 
 Для обычного поэлементного `:=` left обозначает один пакет PLACE, RHS предоставляет текущий поток значений, в том числе от голого `copy`. При единственном готовом Array справа его непосредственные элементы выбирает сам последовательностный профиль операции; группировщик возвращённые значения не раскрывает. Три соседние RHS-группы дают три Structure, не рекурсивное уплощение. Целые TYPE/модели, скалярные места, DATA и RAW сохраняют собственные договоры; одна лишь форма left не задаёт неизвестному операнду последовательностного контракта.
 
-Отсутствующий `left` не кодируется значением `0`, `nil`, пустой Structure или дополнительным пользовательским флагом. Остаётся отсутствие actual; действуют настоящие defaults/required/private объявления. Пустой переданный `right` и отсутствие actual различаются.
+Отсутствующий `left` не кодируется значением `0`, `nil`, пустой Structure или дополнительным пользовательским флагом. Остаётся отсутствие actual; действуют настоящие defaults/required/dynamic объявления. Пустой переданный `right` и отсутствие actual различаются.
 
 Для named actuals сохранять **исходный порядок**. Написанное сначала выражение для `right` не переносится после `left` ради удобства адаптера. Ошибка при приёме текущего actual останавливает эффекты последующих.
 
@@ -354,7 +354,7 @@ return: bind(bind(some(x); half); half)
 
 Когда пользователь действительно строит операнд из готового callable, используется существующий `FxAsOperand` из [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx). Для необходимого построения callable уже есть `FxFullPolicy` / `FxForwardEngine` в [adapter_frames.lmx](patterns/LMX_Fn_Receivers/src/adapter_frames.lmx) и `FxWrap` в [generic_runtime.lmx](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx).
 
-При таком построении сохраняются точный R/void, defaults, `private/required`, реальные typed records и ошибки построителя. Эти библиотечные механизмы применяются по своему назначению; поддержка ресивера в Expression не требует обязательного вызова фабрики `asReceiver`.
+При таком построении сохраняются точный R/void, defaults, `dynamic/required`, реальные typed records и ошибки построителя. Эти библиотечные механизмы применяются по своему назначению; поддержка ресивера в Expression не требует обязательного вызова фабрики `asReceiver`.
 
 Свойства `PASS_ARGS_AS_IS` и `PRIORITY` остаются в настоящем DATA операции и готовы к соответствующей стадии группировки/исполнения. Нет второго графа реализации, отдельных алгоритмов для кавычек или скрытых переименований вроде `plusReceiver`.
 

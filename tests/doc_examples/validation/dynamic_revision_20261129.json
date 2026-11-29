@@ -1,0 +1,139 @@
+{
+  "schema": "lmx-doc-examples-dynamic-revision-static-check-v1",
+  "revision": "2026-11-29",
+  "status": "STATIC_CATALOGUE_PASS",
+  "scope": "all .lm3, non-package .lmx, and lmx-tagged Markdown fences under docs/spec/patterns, plus explicit docs/spec/ARROW_EXAMPLES.md",
+  "policy": "Receiving dynamic permits contextual lookup. An ordinary source permits reading/autofill; direct dynamic writes require source dynamic and ordinary lexical write conditions. Own formal/local storage has no copy-back. dynamic:x is a full computed-type declaration; DATA formal, CODE local, no separate nondynamic computed-type form. Calls, namespace, ownership and explicit references retain their existing contract.",
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "input_snapshot_sha256": "196c65c6f977844af06ebc068af8495705ad46987c8656b22f70c2cab968260f",
+  "current_input_hashes": {
+    "tests/doc_examples/tools/author/merge_doc_examples.py": "dc469c7b0cd2284073514f6c2b0037647baf19b6739d5a601b28093aeb52ff74",
+    "tests/doc_examples/tools/author/audit_merged_catalogue.py": "e7156d474d9b445fa5ab3df016620b34b14de6ec0379f7c88ff46070f2f84f62",
+    "tests/doc_examples/README.md": "9585ce763ff86b6d94b82b449499cb6f908e19e979086e40861d8fbb6a6c053c",
+    "tests/doc_examples/index.tsv": "7b3833423ab12a6f587b632256270687a69b2bec5b21adc194417f80de6d0154",
+    "tests/doc_examples/places.tsv": "c6164dce91dc241cc0cb23928b020d936113b9a26a231867dd2ddb62c282bd44",
+    "tests/doc_examples/retired.tsv": "df89cecac523fdb7092126925eb16d187313155af619ba1f211b314753368aa3",
+    "tests/doc_examples/retired_places.tsv": "9a0c56c1c3f2a9f785e8413f7482a4eeb5bfa45d1db580f24b1458b98eae76ca",
+    "tests/doc_examples/transitions.tsv": "f20fffc300cd6b6052dd410ab2ab53c22bea6f2744afc55b7c633dcdf583cbe6",
+    "tests/doc_examples/merge_receipt.json": "138b1690cf908753c656a5c6163f092567ffffdfc8be0c03e44240249393d9bb"
+  },
+  "merged_catalogue_summary": {
+    "active_texts": 491,
+    "active_places": 933,
+    "file_places": 355,
+    "block_places": 578,
+    "unchanged_baseline_texts": 360,
+    "new_active_texts_since_baseline": 131,
+    "retired_baseline_texts": 411,
+    "retired_texts_all_known_revisions": 411,
+    "new_ids_ever_allocated_since_baseline": 131,
+    "p0_recorded_not_rerun": {
+      "0": 221,
+      "-": 268,
+      "6": 2
+    },
+    "classes": {
+      "-": 211,
+      "не проверен": 268,
+      "parser-debt:21.9": 1,
+      "fixed": 2,
+      "parser-debt:21.5": 5,
+      "parser-debt:21.7": 1,
+      "parser-debt:21.14": 1,
+      "parser-debt:21.12": 2
+    },
+    "kinds": {
+      "fragment": 465,
+      "program": 26
+    },
+    "traceability_rows": 1348
+  },
+  "independent_audit": {
+    "status": "PASS",
+    "summary": {
+      "index_texts": 491,
+      "src_files": 491,
+      "distinct_src_texts": 491,
+      "places": 933,
+      "listed_place_kinds": {
+        "block": 578,
+        "file": 355
+      },
+      "discovered_lmx_fenced_blocks": 578,
+      "markdown_files_scanned": 423,
+      "all_lmx_source_files_under_spec": 613,
+      "discovered_in_scope_source_files": 355,
+      "excluded_package_lmx_files": 112,
+      "verified_places": 933,
+      "bytewise_matches_after_normalization": 933,
+      "issue_count": 0,
+      "issue_kinds": {}
+    },
+    "issues": [],
+    "full_audit_sha256": "96508576e5ef9e3fd71b61fe86ce4c18df1885e0dbeb9a9b875881eff132088f"
+  },
+  "history_preservation": {
+    "status": "PASS",
+    "errors": [],
+    "baseline_known_texts_preserved": 771,
+    "baseline_active_texts": 486,
+    "baseline_retired_texts": 285,
+    "new_texts_not_run": 131,
+    "active_private_occurrences": [],
+    "historical_receipt_path": "tests/doc_examples/history/merge_receipt_98aeb413406e9284.json",
+    "historical_receipt_sha256": "98aeb413406e92847d4fad370ab2d0c561b1730aa49232731c03c826c3e4dce4"
+  },
+  "idempotence": {
+    "status": "PASS",
+    "files_compared": 913,
+    "changed_files": [],
+    "added_files": [],
+    "removed_files": [],
+    "new_ids_allocated_this_run": 0
+  },
+  "inherited_baseline_drift": {
+    "archive_name": "LMX.TAR(3).GZ",
+    "archive_sha256": "1430cb4c152c2890b8aa3a360e6f3d8224a7020af11599fa9c7d354d68f90346",
+    "independent_uploaded_baseline_audit_summary": {
+      "index_texts": 486,
+      "src_files": 486,
+      "distinct_src_texts": 486,
+      "places": 924,
+      "listed_place_kinds": {
+        "block": 573,
+        "file": 351
+      },
+      "discovered_lmx_fenced_blocks": 578,
+      "markdown_files_scanned": 423,
+      "all_lmx_source_files_under_spec": 599,
+      "discovered_in_scope_source_files": 355,
+      "excluded_package_lmx_files": 112,
+      "verified_places": 887,
+      "bytewise_matches_after_normalization": 877,
+      "issue_count": 130,
+      "issue_kinds": {
+        "place_content_mismatch": 10,
+        "block_content_start_line_mismatch": 37,
+        "document_example_missing_from_places": 46,
+        "place_outside_discovered_scope": 37
+      }
+    },
+    "unanchored_baseline_places": 10,
+    "untrusted_historical_anchors": 51,
+    "historical_receipt_path": "history/merge_receipt_98aeb413406e9284.json",
+    "interpretation": "Inherited stale place metadata is retained as history, excluded from trusted links, and not presented as current parser evidence."
+  },
+  "outside_collection_scope": {
+    "path": "docs/spec/examples/dynamic_binding",
+    "sources": 7,
+    "observations": 11,
+    "note": "Local semantic examples have their own index; not silently included in patterns/ARROW counters."
+  },
+  "reproduction": [
+    "python3 -B tests/doc_examples/tools/author/merge_doc_examples.py . --baseline BASELINE_LMX --revision 2026-11-29 --check",
+    "python3 -B tests/doc_examples/tools/author/audit_merged_catalogue.py . --output ABSOLUTE_PATH_OUTSIDE_LMX/audit.json",
+    "A same-input merge with --baseline BASELINE_LMX --revision 2026-11-29 must change no catalogue bytes or IDs."
+  ]
+}

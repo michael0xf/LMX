@@ -24,7 +24,7 @@ C++ vector(n,value) и Java Arrays.fill задают исходные значе
 
 Само локальное сжатие пути и объединение — одно общее изменяемое тело. Процедурная форма содержит циклы инициализации, объединений и выдачи результата; функциональная выражает эти проходы через map/foldl/map. Это максимальное использование имеющихся общих проходов при сохранении данного алгоритма; превращение рабочего леса в persistent-значение изменило бы договор представления и стоимость, поэтому здесь такого утверждения нет.
 
-Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе, а динамически передаваемые рабочие переменные не помечены private.
+Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе. Рабочие данные передаются явными аргументами; callback получает ссылку на состояние через связанный префикс partial.
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
@@ -38,6 +38,13 @@ C++ vector(n,value) и Java Arrays.fill задают исходные значе
 [Исходник](examples/lmx/common/103_union_find.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
 
 ```lmx
+DsuState:
+    int: n
+    @: pairs
+    @: parent
+    @: size
+    @: labels
+
 UnionFind:
     int: n
     @: pairs
@@ -45,53 +52,60 @@ UnionFind:
     return: @
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws)
-        @: parent FxSeqAllocate\make([]int; n)
-        @: size AlgorithmArray\make([]int; n; (1 record))
-        @: labels FxSeqAllocate\make([]int; n)
-        FxApply\apply(traverse; ())
-        return: labels
+        @: state (copy(DsuState))
+        state\n := n
+        state\pairs := pairs
+        state\parent := FxSeqAllocate\make([]int; n)
+        state\size := AlgorithmArray\make([]int; n; (1 record))
+        state\labels := FxSeqAllocate\make([]int; n)
+        FxApply\apply(traverse; FxOne\make(state))
+        return: state\labels
 
 DsuInitialize:
+    @: state
     int: vertex
     return: int
     run:
         throws: ReceiverIndex
-        parent[vertex] := vertex
+        state\parent[vertex] := vertex
         return: vertex
 
 DsuRoot:
+    @: state
     int: vertex
     return: int
     run:
         throws: ReceiverIndex
-        while: parent[vertex] != vertex
-            parent[vertex] := parent[parent[vertex]]
-            vertex := parent[vertex]
+        while: state\parent[vertex] != vertex
+            state\parent[vertex] := state\parent[state\parent[vertex]]
+            vertex := state\parent[vertex]
         return: vertex
 
 DsuJoin:
+    @: state
     int: count
     @: pair
     return: int
     run:
         throws: copy(DsuRoot\run\throws)
-        int: a DsuRoot\run(pair[0])
-        int: b DsuRoot\run(pair[1])
+        int: a DsuRoot\run(state; pair[0])
+        int: b DsuRoot\run(state; pair[1])
         if: a = b
             return: count
-        if: size[a] < size[b]
+        if: state\size[a] < state\size[b]
             (a b) := (b a)
-        parent[b] := a
-        size[a] += size[b]
+        state\parent[b] := a
+        state\size[a] += state\size[b]
         return: count - 1
 
 DsuEmit:
+    @: state
     int: vertex
     return: int
     run:
         throws: copy(DsuRoot\run\throws)
-        labels[vertex] := DsuRoot\run(vertex)
-        return: labels[vertex]
+        state\labels[vertex] := DsuRoot\run(state; vertex)
+        return: state\labels[vertex]
 ```
 
 ## LMX — процедурный
@@ -100,21 +114,22 @@ DsuEmit:
 
 ```lmx
 DsuProcedural:
+    @: state
     return: int
     run:
         throws: copy(DsuInitialize\run\throws) copy(DsuJoin\run\throws) copy(DsuEmit\run\throws)
         int: vertex 0
-        while: vertex < n
-            DsuInitialize\run(vertex)
+        while: vertex < state\n
+            DsuInitialize\run(state; vertex)
             vertex += 1
-        int: count n
+        int: count state\n
         int: i 0
-        while: i < length(pairs)
-            count := DsuJoin\run(count; pairs[i])
+        while: i < length(state\pairs)
+            count := DsuJoin\run(state; count; state\pairs[i])
             i += 1
         vertex := 0
-        while: vertex < n
-            DsuEmit\run(vertex)
+        while: vertex < state\n
+            DsuEmit\run(state; vertex)
             vertex += 1
         return: count
 ```
@@ -125,13 +140,14 @@ DsuProcedural:
 
 ```lmx
 DsuFunctional:
+    @: state
     return: int
     run:
-        throws: copy(range\throws) copy(map\throws) copy(foldl\throws)
-        @: vertices range(0; n)
-        map(vertices; DsuInitialize\run)
-        int: count \foldl(pairs; (n record); DsuJoin\run)
-        map(vertices; DsuEmit\run)
+        throws: copy(range\throws) copy(map\throws) copy(foldl\throws) copy(partial\throws)
+        @: vertices range(0; state\n)
+        map(vertices; partial(DsuInitialize\run; (state)))
+        int: count \foldl(state\pairs; (state\n record); partial(DsuJoin\run; (state)))
+        map(vertices; partial(DsuEmit\run; (state)))
         return: count
 ```
 
@@ -223,8 +239,8 @@ final class UnionFindExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1368 | 77 |
-| LMX — функциональный | 1277 | 68 |
+| LMX — процедурный | 1680 | 91 |
+| LMX — функциональный | 1630 | 82 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 

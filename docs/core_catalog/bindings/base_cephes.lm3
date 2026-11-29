@@ -4,7 +4,7 @@ L2:
     include: "\"lmx_cephes.h\""
 
 C99Calls_base_cephes:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_4471672649e43562:
@@ -314,7 +314,7 @@ C99Calls_base_cephes:
             return: BridgeLower\finish(f, s)
 
 C99Direct_capi_d0f76abc823ccaa5:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -322,7 +322,7 @@ C99Direct_capi_d0f76abc823ccaa5:
             return: c.lmx_cephes_acos(x)
 
 C99Direct_capi_35a9f3429093c77c:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -330,7 +330,7 @@ C99Direct_capi_35a9f3429093c77c:
             return: c.lmx_cephes_acosh(x)
 
 C99Direct_capi_23f162730a07fe23:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -338,7 +338,7 @@ C99Direct_capi_23f162730a07fe23:
             return: c.lmx_cephes_asin(x)
 
 C99Direct_capi_4145cc15c4127cb7:
-    private: double: xx
+    double: xx
     required: xx
     return: double
     invoke:
@@ -346,7 +346,7 @@ C99Direct_capi_4145cc15c4127cb7:
             return: c.lmx_cephes_asinh(xx)
 
 C99Direct_capi_a40fe436376db8ab:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -354,8 +354,8 @@ C99Direct_capi_a40fe436376db8ab:
             return: c.lmx_cephes_atan(x)
 
 C99Direct_capi_24adec162d878b0d:
-    private: double: y
-    private: double: x
+    double: y
+    double: x
     required: y x
     return: double
     invoke:
@@ -363,7 +363,7 @@ C99Direct_capi_24adec162d878b0d:
             return: c.lmx_cephes_atan2(y, x)
 
 C99Direct_capi_978f960de1e59f21:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -371,9 +371,9 @@ C99Direct_capi_978f960de1e59f21:
             return: c.lmx_cephes_atanh(x)
 
 C99Direct_capi_944098d887a1b712:
-    private: int: k
-    private: int: n
-    private: double: p
+    int: k
+    int: n
+    double: p
     required: k n p
     return: double
     invoke:
@@ -381,9 +381,9 @@ C99Direct_capi_944098d887a1b712:
             return: c.lmx_cephes_bdtr(k, n, p)
 
 C99Direct_capi_cade60fb8ada0294:
-    private: int: k
-    private: int: n
-    private: double: p
+    int: k
+    int: n
+    double: p
     required: k n p
     return: double
     invoke:
@@ -391,9 +391,9 @@ C99Direct_capi_cade60fb8ada0294:
             return: c.lmx_cephes_bdtrc(k, n, p)
 
 C99Direct_capi_b89a6ce7ab3a785c:
-    private: int: k
-    private: int: n
-    private: double: y
+    int: k
+    int: n
+    double: y
     required: k n y
     return: double
     invoke:
@@ -401,8 +401,8 @@ C99Direct_capi_b89a6ce7ab3a785c:
             return: c.lmx_cephes_bdtri(k, n, y)
 
 C99Direct_capi_3d4cb6851988156f:
-    private: double: a
-    private: double: b
+    double: a
+    double: b
     required: a b
     return: double
     invoke:
@@ -410,9 +410,9 @@ C99Direct_capi_3d4cb6851988156f:
             return: c.lmx_cephes_beta(a, b)
 
 C99Direct_capi_97ca91320d4524d0:
-    private: double: a
-    private: double: b
-    private: double: x
+    double: a
+    double: b
+    double: x
     required: a b x
     return: double
     invoke:
@@ -420,7 +420,7 @@ C99Direct_capi_97ca91320d4524d0:
             return: c.lmx_cephes_btdtr(a, b, x)
 
 C99Direct_capi_86d2aa733a3ead84:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -428,7 +428,7 @@ C99Direct_capi_86d2aa733a3ead84:
             return: c.lmx_cephes_cbrt(x)
 
 C99Direct_capi_33f193c05b17ea37:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -436,8 +436,8 @@ C99Direct_capi_33f193c05b17ea37:
             return: c.lmx_cephes_ceil(x)
 
 C99Direct_capi_4b624741c193ecc4:
-    private: double: df
-    private: double: x
+    double: df
+    double: x
     required: df x
     return: double
     invoke:
@@ -445,8 +445,8 @@ C99Direct_capi_4b624741c193ecc4:
             return: c.lmx_cephes_chdtr(df, x)
 
 C99Direct_capi_7bd4717bd33137aa:
-    private: double: df
-    private: double: x
+    double: df
+    double: x
     required: df x
     return: double
     invoke:
@@ -454,8 +454,8 @@ C99Direct_capi_7bd4717bd33137aa:
             return: c.lmx_cephes_chdtrc(df, x)
 
 C99Direct_capi_604d86165337f9ca:
-    private: double: df
-    private: double: y
+    double: df
+    double: y
     required: df y
     return: double
     invoke:
@@ -463,7 +463,7 @@ C99Direct_capi_604d86165337f9ca:
             return: c.lmx_cephes_chdtri(df, y)
 
 C99Direct_capi_103ea02e017b27e8:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -471,7 +471,7 @@ C99Direct_capi_103ea02e017b27e8:
             return: c.lmx_cephes_cos(x)
 
 C99Direct_capi_3b1a44b875dcf302:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -479,7 +479,7 @@ C99Direct_capi_3b1a44b875dcf302:
             return: c.lmx_cephes_cosdg(x)
 
 C99Direct_capi_762e6f1f1531a4a1:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -487,7 +487,7 @@ C99Direct_capi_762e6f1f1531a4a1:
             return: c.lmx_cephes_cosh(x)
 
 C99Direct_capi_800edf20ab65f556:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -495,7 +495,7 @@ C99Direct_capi_800edf20ab65f556:
             return: c.lmx_cephes_cosm1(x)
 
 C99Direct_capi_20613088699937fa:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -503,7 +503,7 @@ C99Direct_capi_20613088699937fa:
             return: c.lmx_cephes_cot(x)
 
 C99Direct_capi_ac1e6f999e920703:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -511,7 +511,7 @@ C99Direct_capi_ac1e6f999e920703:
             return: c.lmx_cephes_cotdg(x)
 
 C99Direct_capi_24f08cafb8396540:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -519,7 +519,7 @@ C99Direct_capi_24f08cafb8396540:
             return: c.lmx_cephes_erf(x)
 
 C99Direct_capi_2244a9b566f386bc:
-    private: double: a
+    double: a
     required: a
     return: double
     invoke:
@@ -527,7 +527,7 @@ C99Direct_capi_2244a9b566f386bc:
             return: c.lmx_cephes_erfc(a)
 
 C99Direct_capi_3a27dd670e4aa6a9:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -535,7 +535,7 @@ C99Direct_capi_3a27dd670e4aa6a9:
             return: c.lmx_cephes_exp(x)
 
 C99Direct_capi_97202826a3bde671:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -543,7 +543,7 @@ C99Direct_capi_97202826a3bde671:
             return: c.lmx_cephes_exp10(x)
 
 C99Direct_capi_c88e9af4ff5e26f6:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -551,7 +551,7 @@ C99Direct_capi_c88e9af4ff5e26f6:
             return: c.lmx_cephes_exp2(x)
 
 C99Direct_capi_967acf6696dc27a8:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -559,8 +559,8 @@ C99Direct_capi_967acf6696dc27a8:
             return: c.lmx_cephes_expm1(x)
 
 C99Direct_capi_0bbde0c5eb7d50c6:
-    private: double: x
-    private: int: sign
+    double: x
+    int: sign
     required: x sign
     return: double
     invoke:
@@ -568,7 +568,7 @@ C99Direct_capi_0bbde0c5eb7d50c6:
             return: c.lmx_cephes_expx2(x, sign)
 
 C99Direct_capi_2603c5b1ed9f2fc2:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -576,9 +576,9 @@ C99Direct_capi_2603c5b1ed9f2fc2:
             return: c.lmx_cephes_fabs(x)
 
 C99Direct_capi_c453e31f54c0feda:
-    private: int: ia
-    private: int: ib
-    private: double: x
+    int: ia
+    int: ib
+    double: x
     required: ia ib x
     return: double
     invoke:
@@ -586,9 +586,9 @@ C99Direct_capi_c453e31f54c0feda:
             return: c.lmx_cephes_fdtr(ia, ib, x)
 
 C99Direct_capi_996fbef5919c8956:
-    private: int: ia
-    private: int: ib
-    private: double: x
+    int: ia
+    int: ib
+    double: x
     required: ia ib x
     return: double
     invoke:
@@ -596,9 +596,9 @@ C99Direct_capi_996fbef5919c8956:
             return: c.lmx_cephes_fdtrc(ia, ib, x)
 
 C99Direct_capi_dcae7805832092b5:
-    private: int: ia
-    private: int: ib
-    private: double: y
+    int: ia
+    int: ib
+    double: y
     required: ia ib y
     return: double
     invoke:
@@ -606,7 +606,7 @@ C99Direct_capi_dcae7805832092b5:
             return: c.lmx_cephes_fdtri(ia, ib, y)
 
 C99Direct_capi_4865d2fab3cdfd57:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -614,7 +614,7 @@ C99Direct_capi_4865d2fab3cdfd57:
             return: c.lmx_cephes_floor(x)
 
 C99Direct_capi_6bf54a6c5d8fab87:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -622,9 +622,9 @@ C99Direct_capi_6bf54a6c5d8fab87:
             return: c.lmx_cephes_gamma(x)
 
 C99Direct_capi_41ebe945bc9f9968:
-    private: double: a
-    private: double: b
-    private: double: x
+    double: a
+    double: b
+    double: x
     required: a b x
     return: double
     invoke:
@@ -632,9 +632,9 @@ C99Direct_capi_41ebe945bc9f9968:
             return: c.lmx_cephes_gdtr(a, b, x)
 
 C99Direct_capi_566a23eb87d7595d:
-    private: double: a
-    private: double: b
-    private: double: x
+    double: a
+    double: b
+    double: x
     required: a b x
     return: double
     invoke:
@@ -642,10 +642,10 @@ C99Direct_capi_566a23eb87d7595d:
             return: c.lmx_cephes_gdtrc(a, b, x)
 
 C99Direct_capi_50287f84c7eb321c:
-    private: double: a
-    private: double: b
-    private: double: c
-    private: double: x
+    double: a
+    double: b
+    double: c
+    double: x
     required: a b c x
     return: double
     invoke:
@@ -653,9 +653,9 @@ C99Direct_capi_50287f84c7eb321c:
             return: c.lmx_cephes_hyp2f1(a, b, c, x)
 
 C99Direct_capi_2ab82dd99bb7d232:
-    private: double: a
-    private: double: b
-    private: double: x
+    double: a
+    double: b
+    double: x
     required: a b x
     return: double
     invoke:
@@ -663,8 +663,8 @@ C99Direct_capi_2ab82dd99bb7d232:
             return: c.lmx_cephes_hyperg(a, b, x)
 
 C99Direct_capi_20a89ab2d387434d:
-    private: double: x
-    private: double: y
+    double: x
+    double: y
     required: x y
     return: double
     invoke:
@@ -672,7 +672,7 @@ C99Direct_capi_20a89ab2d387434d:
             return: c.lmx_cephes_hypot(x, y)
 
 C99Direct_capi_7b69cf027ab912fc:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -680,7 +680,7 @@ C99Direct_capi_7b69cf027ab912fc:
             return: c.lmx_cephes_i0(x)
 
 C99Direct_capi_59ef14d2fa826279:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -688,7 +688,7 @@ C99Direct_capi_59ef14d2fa826279:
             return: c.lmx_cephes_i0e(x)
 
 C99Direct_capi_b394033154b56874:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -696,7 +696,7 @@ C99Direct_capi_b394033154b56874:
             return: c.lmx_cephes_i1(x)
 
 C99Direct_capi_f40f329e00ddff66:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -704,8 +704,8 @@ C99Direct_capi_f40f329e00ddff66:
             return: c.lmx_cephes_i1e(x)
 
 C99Direct_capi_ed9f71827176b4eb:
-    private: double: a
-    private: double: x
+    double: a
+    double: x
     required: a x
     return: double
     invoke:
@@ -713,8 +713,8 @@ C99Direct_capi_ed9f71827176b4eb:
             return: c.lmx_cephes_igam(a, x)
 
 C99Direct_capi_ff5664c65ac90418:
-    private: double: a
-    private: double: x
+    double: a
+    double: x
     required: a x
     return: double
     invoke:
@@ -722,8 +722,8 @@ C99Direct_capi_ff5664c65ac90418:
             return: c.lmx_cephes_igamc(a, x)
 
 C99Direct_capi_30214e8682b4a6d1:
-    private: double: a
-    private: double: y0
+    double: a
+    double: y0
     required: a y0
     return: double
     invoke:
@@ -731,9 +731,9 @@ C99Direct_capi_30214e8682b4a6d1:
             return: c.lmx_cephes_igami(a, y0)
 
 C99Direct_capi_be93f7badc87f7dd:
-    private: double: aa
-    private: double: bb
-    private: double: xx
+    double: aa
+    double: bb
+    double: xx
     required: aa bb xx
     return: double
     invoke:
@@ -741,9 +741,9 @@ C99Direct_capi_be93f7badc87f7dd:
             return: c.lmx_cephes_incbet(aa, bb, xx)
 
 C99Direct_capi_58112c544d8114ce:
-    private: double: aa
-    private: double: bb
-    private: double: yy0
+    double: aa
+    double: bb
+    double: yy0
     required: aa bb yy0
     return: double
     invoke:
@@ -751,7 +751,7 @@ C99Direct_capi_58112c544d8114ce:
             return: c.lmx_cephes_incbi(aa, bb, yy0)
 
 C99Direct_capi_df723c3806466f09:
-    private: double: x
+    double: x
     required: x
     return: int
     invoke:
@@ -759,7 +759,7 @@ C99Direct_capi_df723c3806466f09:
             return: c.lmx_cephes_isfinite(x)
 
 C99Direct_capi_fb1d2f31c3d08586:
-    private: double: x
+    double: x
     required: x
     return: int
     invoke:
@@ -767,8 +767,8 @@ C99Direct_capi_fb1d2f31c3d08586:
             return: c.lmx_cephes_isnan(x)
 
 C99Direct_capi_4c2d3f6dc47dd96f:
-    private: double: v
-    private: double: x
+    double: v
+    double: x
     required: v x
     return: double
     invoke:
@@ -776,7 +776,7 @@ C99Direct_capi_4c2d3f6dc47dd96f:
             return: c.lmx_cephes_iv(v, x)
 
 C99Direct_capi_616cc384f435c862:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -784,7 +784,7 @@ C99Direct_capi_616cc384f435c862:
             return: c.lmx_cephes_j0(x)
 
 C99Direct_capi_fde57f70be327a65:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -792,8 +792,8 @@ C99Direct_capi_fde57f70be327a65:
             return: c.lmx_cephes_j1(x)
 
 C99Direct_capi_017328047092df67:
-    private: int: n
-    private: double: x
+    int: n
+    double: x
     required: n x
     return: double
     invoke:
@@ -801,8 +801,8 @@ C99Direct_capi_017328047092df67:
             return: c.lmx_cephes_jn(n, x)
 
 C99Direct_capi_fbe34eb57b8fec77:
-    private: double: n
-    private: double: x
+    double: n
+    double: x
     required: n x
     return: double
     invoke:
@@ -810,7 +810,7 @@ C99Direct_capi_fbe34eb57b8fec77:
             return: c.lmx_cephes_jv(n, x)
 
 C99Direct_capi_8a8f219dc59e0f23:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -818,7 +818,7 @@ C99Direct_capi_8a8f219dc59e0f23:
             return: c.lmx_cephes_k0(x)
 
 C99Direct_capi_7783b2f99901ada6:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -826,7 +826,7 @@ C99Direct_capi_7783b2f99901ada6:
             return: c.lmx_cephes_k0e(x)
 
 C99Direct_capi_082329147ff27dab:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -834,7 +834,7 @@ C99Direct_capi_082329147ff27dab:
             return: c.lmx_cephes_k1(x)
 
 C99Direct_capi_fe3606bfbf803200:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -842,8 +842,8 @@ C99Direct_capi_fe3606bfbf803200:
             return: c.lmx_cephes_k1e(x)
 
 C99Direct_capi_1f8627eb51453e62:
-    private: int: nn
-    private: double: x
+    int: nn
+    double: x
     required: nn x
     return: double
     invoke:
@@ -851,7 +851,7 @@ C99Direct_capi_1f8627eb51453e62:
             return: c.lmx_cephes_kn(nn, x)
 
 C99Direct_capi_8d0c572c6f8a0a5f:
-    private: double: p
+    double: p
     required: p
     return: double
     invoke:
@@ -859,7 +859,7 @@ C99Direct_capi_8d0c572c6f8a0a5f:
             return: c.lmx_cephes_kolmogi(p)
 
 C99Direct_capi_352d21b2df962a7b:
-    private: double: y
+    double: y
     required: y
     return: double
     invoke:
@@ -867,8 +867,8 @@ C99Direct_capi_352d21b2df962a7b:
             return: c.lmx_cephes_kolmogorov(y)
 
 C99Direct_capi_c9fb036b4deff8fa:
-    private: double: a
-    private: double: b
+    double: a
+    double: b
     required: a b
     return: double
     invoke:
@@ -876,8 +876,8 @@ C99Direct_capi_c9fb036b4deff8fa:
             return: c.lmx_cephes_lbeta(a, b)
 
 C99Direct_capi_5a478906bb005183:
-    private: double: x
-    private: int: pw2
+    double: x
+    int: pw2
     required: x pw2
     return: double
     invoke:
@@ -885,7 +885,7 @@ C99Direct_capi_5a478906bb005183:
             return: c.lmx_cephes_ldexp(x, pw2)
 
 C99Direct_capi_80a79e8e9c782b07:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -893,7 +893,7 @@ C99Direct_capi_80a79e8e9c782b07:
             return: c.lmx_cephes_lgam(x)
 
 C99Direct_capi_b3a357fa97b30a34:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -901,7 +901,7 @@ C99Direct_capi_b3a357fa97b30a34:
             return: c.lmx_cephes_log(x)
 
 C99Direct_capi_edf5bff2e4c2e8d0:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -909,7 +909,7 @@ C99Direct_capi_edf5bff2e4c2e8d0:
             return: c.lmx_cephes_log10(x)
 
 C99Direct_capi_ac06760dd65e0edb:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -917,7 +917,7 @@ C99Direct_capi_ac06760dd65e0edb:
             return: c.lmx_cephes_log1p(x)
 
 C99Direct_capi_8e816e1b7f7cfe00:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -925,9 +925,9 @@ C99Direct_capi_8e816e1b7f7cfe00:
             return: c.lmx_cephes_log2(x)
 
 C99Direct_capi_ea507ad91d925964:
-    private: int: k
-    private: int: n
-    private: double: p
+    int: k
+    int: n
+    double: p
     required: k n p
     return: double
     invoke:
@@ -935,9 +935,9 @@ C99Direct_capi_ea507ad91d925964:
             return: c.lmx_cephes_nbdtr(k, n, p)
 
 C99Direct_capi_7807d590b7e6205e:
-    private: int: k
-    private: int: n
-    private: double: p
+    int: k
+    int: n
+    double: p
     required: k n p
     return: double
     invoke:
@@ -945,9 +945,9 @@ C99Direct_capi_7807d590b7e6205e:
             return: c.lmx_cephes_nbdtrc(k, n, p)
 
 C99Direct_capi_b073c73baa3ee385:
-    private: int: k
-    private: int: n
-    private: double: p
+    int: k
+    int: n
+    double: p
     required: k n p
     return: double
     invoke:
@@ -955,7 +955,7 @@ C99Direct_capi_b073c73baa3ee385:
             return: c.lmx_cephes_nbdtri(k, n, p)
 
 C99Direct_capi_b6c2d7ef91645c69:
-    private: double: a
+    double: a
     required: a
     return: double
     invoke:
@@ -963,7 +963,7 @@ C99Direct_capi_b6c2d7ef91645c69:
             return: c.lmx_cephes_ndtr(a)
 
 C99Direct_capi_f95e398fdfa64a9a:
-    private: double: y0
+    double: y0
     required: y0
     return: double
     invoke:
@@ -971,8 +971,8 @@ C99Direct_capi_f95e398fdfa64a9a:
             return: c.lmx_cephes_ndtri(y0)
 
 C99Direct_capi_16fdb4ea79d2f459:
-    private: int: k
-    private: double: m
+    int: k
+    double: m
     required: k m
     return: double
     invoke:
@@ -980,8 +980,8 @@ C99Direct_capi_16fdb4ea79d2f459:
             return: c.lmx_cephes_pdtr(k, m)
 
 C99Direct_capi_091c70c14424b659:
-    private: int: k
-    private: double: m
+    int: k
+    double: m
     required: k m
     return: double
     invoke:
@@ -989,8 +989,8 @@ C99Direct_capi_091c70c14424b659:
             return: c.lmx_cephes_pdtrc(k, m)
 
 C99Direct_capi_a5ad1332305dd793:
-    private: int: k
-    private: double: y
+    int: k
+    double: y
     required: k y
     return: double
     invoke:
@@ -998,8 +998,8 @@ C99Direct_capi_a5ad1332305dd793:
             return: c.lmx_cephes_pdtri(k, y)
 
 C99Direct_capi_e6847b79377ea5d9:
-    private: double: x
-    private: double: y
+    double: x
+    double: y
     required: x y
     return: double
     invoke:
@@ -1007,8 +1007,8 @@ C99Direct_capi_e6847b79377ea5d9:
             return: c.lmx_cephes_pow(x, y)
 
 C99Direct_capi_3e15da4c096424a9:
-    private: double: x
-    private: int: nn
+    double: x
+    int: nn
     required: x nn
     return: double
     invoke:
@@ -1016,7 +1016,7 @@ C99Direct_capi_3e15da4c096424a9:
             return: c.lmx_cephes_powi(x, nn)
 
 C99Direct_capi_9c1524978f2145f9:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1024,9 +1024,9 @@ C99Direct_capi_9c1524978f2145f9:
             return: c.lmx_cephes_psi(x)
 
 C99Direct_capi_b34f901217b6203d:
-    private: double: d
-    private: double: m
-    private: double: s
+    double: d
+    double: m
+    double: s
     required: d m s
     return: double
     invoke:
@@ -1034,7 +1034,7 @@ C99Direct_capi_b34f901217b6203d:
             return: c.lmx_cephes_radian(d, m, s)
 
 C99Direct_capi_3290dcc3350c1ec6:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1042,7 +1042,7 @@ C99Direct_capi_3290dcc3350c1ec6:
             return: c.lmx_cephes_round(x)
 
 C99Direct_capi_48b8519ef3f82eda:
-    private: double: x
+    double: x
     required: x
     return: int
     invoke:
@@ -1050,7 +1050,7 @@ C99Direct_capi_48b8519ef3f82eda:
             return: c.lmx_cephes_signbit(x)
 
 C99Direct_capi_094c01a96c8b3ba0:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1058,7 +1058,7 @@ C99Direct_capi_094c01a96c8b3ba0:
             return: c.lmx_cephes_sin(x)
 
 C99Direct_capi_e5fb67267e74e3fb:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1066,7 +1066,7 @@ C99Direct_capi_e5fb67267e74e3fb:
             return: c.lmx_cephes_sindg(x)
 
 C99Direct_capi_e158425d03ad201f:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1074,8 +1074,8 @@ C99Direct_capi_e158425d03ad201f:
             return: c.lmx_cephes_sinh(x)
 
 C99Direct_capi_a81ee6f87fe5c0a3:
-    private: int: n
-    private: double: e
+    int: n
+    double: e
     required: n e
     return: double
     invoke:
@@ -1083,8 +1083,8 @@ C99Direct_capi_a81ee6f87fe5c0a3:
             return: c.lmx_cephes_smirnov(n, e)
 
 C99Direct_capi_63f7fc0bed4fb38b:
-    private: int: n
-    private: double: p
+    int: n
+    double: p
     required: n p
     return: double
     invoke:
@@ -1092,7 +1092,7 @@ C99Direct_capi_63f7fc0bed4fb38b:
             return: c.lmx_cephes_smirnovi(n, p)
 
 C99Direct_capi_ea061486af6a4996:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1100,8 +1100,8 @@ C99Direct_capi_ea061486af6a4996:
             return: c.lmx_cephes_sqrt(x)
 
 C99Direct_capi_bf6f05ddc57f5e64:
-    private: int: k
-    private: double: t
+    int: k
+    double: t
     required: k t
     return: double
     invoke:
@@ -1109,8 +1109,8 @@ C99Direct_capi_bf6f05ddc57f5e64:
             return: c.lmx_cephes_stdtr(k, t)
 
 C99Direct_capi_e26c6f443f5d18d0:
-    private: int: k
-    private: double: p
+    int: k
+    double: p
     required: k p
     return: double
     invoke:
@@ -1118,8 +1118,8 @@ C99Direct_capi_e26c6f443f5d18d0:
             return: c.lmx_cephes_stdtri(k, p)
 
 C99Direct_capi_e6aa6da07e327a33:
-    private: double: v
-    private: double: x
+    double: v
+    double: x
     required: v x
     return: double
     invoke:
@@ -1127,7 +1127,7 @@ C99Direct_capi_e6aa6da07e327a33:
             return: c.lmx_cephes_struve(v, x)
 
 C99Direct_capi_3ae68267f3453f3f:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1135,7 +1135,7 @@ C99Direct_capi_3ae68267f3453f3f:
             return: c.lmx_cephes_tan(x)
 
 C99Direct_capi_7997c922227d0171:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1143,7 +1143,7 @@ C99Direct_capi_7997c922227d0171:
             return: c.lmx_cephes_tandg(x)
 
 C99Direct_capi_3f7b99dcac384602:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1151,7 +1151,7 @@ C99Direct_capi_3f7b99dcac384602:
             return: c.lmx_cephes_tanh(x)
 
 C99Direct_capi_85e7ada6e657044e:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1159,7 +1159,7 @@ C99Direct_capi_85e7ada6e657044e:
             return: c.lmx_cephes_y0(x)
 
 C99Direct_capi_978dd0d6fe5fa5f7:
-    private: double: x
+    double: x
     required: x
     return: double
     invoke:
@@ -1167,8 +1167,8 @@ C99Direct_capi_978dd0d6fe5fa5f7:
             return: c.lmx_cephes_y1(x)
 
 C99Direct_capi_a8eb03180ce9191b:
-    private: int: n
-    private: double: x
+    int: n
+    double: x
     required: n x
     return: double
     invoke:
@@ -1176,8 +1176,8 @@ C99Direct_capi_a8eb03180ce9191b:
             return: c.lmx_cephes_yn(n, x)
 
 C99Direct_capi_8c7bbe4f67ddc74f:
-    private: double: v
-    private: double: x
+    double: v
+    double: x
     required: v x
     return: double
     invoke:
@@ -1187,17 +1187,17 @@ C99Direct_capi_8c7bbe4f67ddc74f:
 
 # capi_4471672649e43562 | lmx_cephes_airy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4471672649e43562:
-    private: @: context
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_ai
-    private: @BridgeAbi\Pointer: arg_aip
-    private: @BridgeAbi\Pointer: arg_bi
-    private: @BridgeAbi\Pointer: arg_bip
+    @: context
+    double: arg_x
+    @BridgeAbi\Pointer: arg_ai
+    @BridgeAbi\Pointer: arg_aip
+    @BridgeAbi\Pointer: arg_bi
+    @BridgeAbi\Pointer: arg_bip
     required: context arg_x arg_ai arg_aip arg_bi arg_bip
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_ai
@@ -1209,13 +1209,13 @@ C99Typed_capi_4471672649e43562:
 
 # capi_c97bb84f7b8a882e | lmx_cephes_cabs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c97bb84f7b8a882e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
+    @: context
+    @BridgeAbi\Pointer: arg_z
     required: context arg_z
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_z
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1223,14 +1223,14 @@ C99Typed_capi_c97bb84f7b8a882e:
 
 # capi_4b1dc55e36f737b4 | lmx_cephes_cacos | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4b1dc55e36f737b4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1239,14 +1239,14 @@ C99Typed_capi_4b1dc55e36f737b4:
 
 # capi_039f19eaace562ba | lmx_cephes_cacosh | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_039f19eaace562ba:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1255,15 +1255,15 @@ C99Typed_capi_039f19eaace562ba:
 
 # capi_1891ff982e551417 | lmx_cephes_cadd | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1891ff982e551417:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_b
-    private: @BridgeAbi\Pointer: arg_c
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_b
+    @BridgeAbi\Pointer: arg_c
     required: context arg_a arg_b arg_c
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1273,14 +1273,14 @@ C99Typed_capi_1891ff982e551417:
 
 # capi_a4023a9b571e4acf | lmx_cephes_casin | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a4023a9b571e4acf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1289,14 +1289,14 @@ C99Typed_capi_a4023a9b571e4acf:
 
 # capi_8db993ade65f90c8 | lmx_cephes_casinh | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8db993ade65f90c8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1305,14 +1305,14 @@ C99Typed_capi_8db993ade65f90c8:
 
 # capi_780145de0f7f77a2 | lmx_cephes_catan | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_780145de0f7f77a2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1321,14 +1321,14 @@ C99Typed_capi_780145de0f7f77a2:
 
 # capi_9d6ff6c332ef7299 | lmx_cephes_catanh | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9d6ff6c332ef7299:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1337,14 +1337,14 @@ C99Typed_capi_9d6ff6c332ef7299:
 
 # capi_9f23fa66d705619d | lmx_cephes_ccos | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9f23fa66d705619d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1353,14 +1353,14 @@ C99Typed_capi_9f23fa66d705619d:
 
 # capi_f4edcf6aa4e1abbb | lmx_cephes_ccosh | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f4edcf6aa4e1abbb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1369,14 +1369,14 @@ C99Typed_capi_f4edcf6aa4e1abbb:
 
 # capi_21d837b2e725e75e | lmx_cephes_ccot | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_21d837b2e725e75e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1385,15 +1385,15 @@ C99Typed_capi_21d837b2e725e75e:
 
 # capi_849cbfc54ee1a1ad | lmx_cephes_cdiv | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_849cbfc54ee1a1ad:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_b
-    private: @BridgeAbi\Pointer: arg_c
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_b
+    @BridgeAbi\Pointer: arg_c
     required: context arg_a arg_b arg_c
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1403,14 +1403,14 @@ C99Typed_capi_849cbfc54ee1a1ad:
 
 # capi_64ce623adcbb719c | lmx_cephes_cexp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_64ce623adcbb719c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1419,15 +1419,15 @@ C99Typed_capi_64ce623adcbb719c:
 
 # capi_66074631b0733a60 | lmx_cephes_chbevl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_66074631b0733a60:
-    private: @: context
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_array
-    private: int: arg_n
+    @: context
+    double: arg_x
+    @BridgeAbi\Pointer: arg_array
+    int: arg_n
     required: context arg_x arg_array arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_array
@@ -1437,14 +1437,14 @@ C99Typed_capi_66074631b0733a60:
 
 # capi_1bd2a7b9cb6cd14d | lmx_cephes_clog | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1bd2a7b9cb6cd14d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1453,14 +1453,14 @@ C99Typed_capi_1bd2a7b9cb6cd14d:
 
 # capi_b0d7f99d1ecf9620 | lmx_cephes_cmov | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b0d7f99d1ecf9620:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_b
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_b
     required: context arg_a arg_b
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1469,15 +1469,15 @@ C99Typed_capi_b0d7f99d1ecf9620:
 
 # capi_4a7215282768c204 | lmx_cephes_cmul | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4a7215282768c204:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_b
-    private: @BridgeAbi\Pointer: arg_c
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_b
+    @BridgeAbi\Pointer: arg_c
     required: context arg_a arg_b arg_c
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1487,13 +1487,13 @@ C99Typed_capi_4a7215282768c204:
 
 # capi_38193f032414c977 | lmx_cephes_cneg | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_38193f032414c977:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
+    @: context
+    @BridgeAbi\Pointer: arg_a
     required: context arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_a
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1501,15 +1501,15 @@ C99Typed_capi_38193f032414c977:
 
 # capi_2cdb10261f5d1854 | lmx_cephes_cpow | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2cdb10261f5d1854:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_a arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_z
@@ -1519,14 +1519,14 @@ C99Typed_capi_2cdb10261f5d1854:
 
 # capi_27e9f2e9c2935760 | lmx_cephes_csin | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_27e9f2e9c2935760:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1535,14 +1535,14 @@ C99Typed_capi_27e9f2e9c2935760:
 
 # capi_87b33880182eb270 | lmx_cephes_csinh | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_87b33880182eb270:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1551,14 +1551,14 @@ C99Typed_capi_87b33880182eb270:
 
 # capi_fa5883bd46bf232c | lmx_cephes_csqrt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fa5883bd46bf232c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1567,15 +1567,15 @@ C99Typed_capi_fa5883bd46bf232c:
 
 # capi_476aee6ffab92ca6 | lmx_cephes_csub | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_476aee6ffab92ca6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_b
-    private: @BridgeAbi\Pointer: arg_c
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_b
+    @BridgeAbi\Pointer: arg_c
     required: context arg_a arg_b arg_c
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1585,14 +1585,14 @@ C99Typed_capi_476aee6ffab92ca6:
 
 # capi_a0e696bf7526bb41 | lmx_cephes_ctan | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a0e696bf7526bb41:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1601,14 +1601,14 @@ C99Typed_capi_a0e696bf7526bb41:
 
 # capi_d851703cf6a9eb23 | lmx_cephes_ctanh | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d851703cf6a9eb23:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_z
-    private: @BridgeAbi\Pointer: arg_w
+    @: context
+    @BridgeAbi\Pointer: arg_z
+    @BridgeAbi\Pointer: arg_w
     required: context arg_z arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_z
         argumentsVector[1] := arg_w
@@ -1617,13 +1617,13 @@ C99Typed_capi_d851703cf6a9eb23:
 
 # capi_abc34594e0e81356 | lmx_cephes_drand | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_abc34594e0e81356:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
+    @: context
+    @BridgeAbi\Pointer: arg_a
     required: context arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_a
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1631,14 +1631,14 @@ C99Typed_capi_abc34594e0e81356:
 
 # capi_0fe0ddce9b8a55e6 | lmx_cephes_frexp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0fe0ddce9b8a55e6:
-    private: @: context
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_pw2
+    @: context
+    double: arg_x
+    @BridgeAbi\Pointer: arg_pw2
     required: context arg_x arg_pw2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_pw2
@@ -1647,17 +1647,17 @@ C99Typed_capi_0fe0ddce9b8a55e6:
 
 # capi_c15fae9fbbe95bd2 | lmx_cephes_hyp2f0 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c15fae9fbbe95bd2:
-    private: @: context
-    private: double: arg_a
-    private: double: arg_b
-    private: double: arg_x
-    private: int: arg_type
-    private: @BridgeAbi\Pointer: arg_err
+    @: context
+    double: arg_a
+    double: arg_b
+    double: arg_x
+    int: arg_type
+    @BridgeAbi\Pointer: arg_err
     required: context arg_a arg_b arg_x arg_type arg_err
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1669,14 +1669,14 @@ C99Typed_capi_c15fae9fbbe95bd2:
 
 # capi_2a187df77e099022 | lmx_cephes_mtherr | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2a187df77e099022:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_name
-    private: int: arg_code
+    @: context
+    @BridgeAbi\Pointer: arg_name
+    int: arg_code
     required: context arg_name arg_code
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_name
         argumentsVector[1] := arg_code
@@ -1685,17 +1685,17 @@ C99Typed_capi_2a187df77e099022:
 
 # capi_3887f01ee3306290 | lmx_cephes_onef2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3887f01ee3306290:
-    private: @: context
-    private: double: arg_a
-    private: double: arg_b
-    private: double: arg_c
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_err
+    @: context
+    double: arg_a
+    double: arg_b
+    double: arg_c
+    double: arg_x
+    @BridgeAbi\Pointer: arg_err
     required: context arg_a arg_b arg_c arg_x arg_err
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1707,15 +1707,15 @@ C99Typed_capi_3887f01ee3306290:
 
 # capi_a055bd6490b30c33 | lmx_cephes_p1evl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a055bd6490b30c33:
-    private: @: context
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_coef
-    private: int: arg_N
+    @: context
+    double: arg_x
+    @BridgeAbi\Pointer: arg_coef
+    int: arg_N
     required: context arg_x arg_coef arg_N
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_coef
@@ -1725,15 +1725,15 @@ C99Typed_capi_a055bd6490b30c33:
 
 # capi_36c7d9582c3b9667 | lmx_cephes_polevl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_36c7d9582c3b9667:
-    private: @: context
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_coef
-    private: int: arg_N
+    @: context
+    double: arg_x
+    @BridgeAbi\Pointer: arg_coef
+    int: arg_N
     required: context arg_x arg_coef arg_N
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_coef
@@ -1743,17 +1743,17 @@ C99Typed_capi_36c7d9582c3b9667:
 
 # capi_b682b2a0c3c3a97c | lmx_cephes_threef0 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b682b2a0c3c3a97c:
-    private: @: context
-    private: double: arg_a
-    private: double: arg_b
-    private: double: arg_c
-    private: double: arg_x
-    private: @BridgeAbi\Pointer: arg_err
+    @: context
+    double: arg_a
+    double: arg_b
+    double: arg_c
+    double: arg_x
+    @BridgeAbi\Pointer: arg_err
     required: context arg_a arg_b arg_c arg_x arg_err
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b

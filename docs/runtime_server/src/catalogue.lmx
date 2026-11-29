@@ -46,7 +46,7 @@ LmxCatalogueProblemMake:
     required: reason limit detail
     return: @LmxCatalogueProblem
     make:
-        private: @: problem (copy(LmxCatalogueProblem))
+        @: problem (copy(LmxCatalogueProblem))
         problem\reason := reason
         problem\limit := limit
         problem\detail := detail
@@ -55,6 +55,18 @@ LmxCatalogueProblemMake:
 # openFacts consumes the owner-selected input graph and its observation basis before translation.
 # It does not compile, run initializers/tests, or analyse a second source graph.
 # Resolution facts may later be attached by the compiler for this exact input.
+# Preserve a receiving declaration's dynamic marker separately from its type.
+# An untyped dynamic declaration is a complete field with a computed type:
+# a parent DATA formal or a CODE local, never an invented @ declaration.
+# This same declaration also enables dynamic binding; there is no separate
+# computed-type declaration form without that receiving-side eligibility.
+# Record written type absence; attach any inferred type only with its actual
+# preparation evidence. Ordinary caller fields can supply reads/autofill.
+# A direct dynamic write additionally requires dynamic on the selected source
+# declaration and the same write conditions as a lexically nested method.
+# Record that actual permission; do not infer it from read eligibility. Own
+# formals/locals are values, without copy-back; explicit references keep their
+# ordinary contract. No new export protocol or namespace is introduced.
 LmxCatalogueOpenFactsAPI :: (@: scope; @: observation; return: @LmxCatalogueCursor; throws: copy(LmxServerPortThrows))
 LmxCatalogueNextFactAPI :: (@LmxCatalogueCursor: cursor; return: @LmxCatalogueNext; throws: copy(LmxServerPortThrows))
 LmxCatalogueCloseFactsAPI :: (@LmxCatalogueCursor: cursor)
@@ -124,17 +136,17 @@ LmxCatalogueDrain:
     return: @LmxServerStage
     collect:
         throws: copy(LmxServerPortThrows)
-        private: @: batch port\begin(scope := scope; basis := cursor\basis)
-        private: int: transferred 0
+        @: batch port\begin(scope := scope; basis := cursor\basis)
+        int: transferred 0
         finally:
             if: transferred = 0
                 port\discard(batch := batch)
         ---
-        private: int: count 0
+        int: count 0
         while: 1
-            private: @LmxCatalogueNext: next port\nextFact(cursor := cursor)
+            @LmxCatalogueNext: next port\nextFact(cursor := cursor)
             if: next\hasValue = 0
-                private: @LmxServerStage: prepared port\finishPrepared(batch := batch)
+                @LmxServerStage: prepared port\finishPrepared(batch := batch)
                 if: prepared\ready = 1
                     transferred := 1
                     return: prepared
@@ -159,7 +171,7 @@ LmxCataloguePrepare:
         throws: copy(LmxServerPortThrows)
         if: maxFacts < 0
             throw: LmxServerPortFailure(LmxCatalogueProblemMake\make(reason := "invalid-fact-budget"; limit := maxFacts; detail := observation))
-        private: @LmxCatalogueCursor: cursor port\openFacts(scope := scope; observation := observation)
+        @LmxCatalogueCursor: cursor port\openFacts(scope := scope; observation := observation)
         finally:
             port\closeFacts(cursor := cursor)
         return: LmxCatalogueDrain\collect(port := port; scope := scope; cursor := cursor; maxFacts := maxFacts)

@@ -586,7 +586,7 @@ def binding_text(component):
     if headers: lines += ["L2:"] + ["    include: " + q('"' + h + '"') for h in headers] + [""]
     if shims:
         root = "C99Catalog_" + component.ci
-        lines += ["C99Calls_" + component.ci + ":", "    private: @BridgeData\\CallRequest: request",
+        lines += ["C99Calls_" + component.ci + ":", "    @BridgeData\\CallRequest: request",
                   "    required: request", "    return: @BridgeData\\CallResult"]
         for e in shims:
             lines += ["    " + e["id"] + ":", "        throws: BridgeLowerError", "        L2:",
@@ -598,7 +598,7 @@ def binding_text(component):
     for e in direct:
         names = param_names(e)
         lines += ["C99Direct_" + e["id"] + ":"]
-        for p, name in zip(e.get("parameters", []), names): lines.append("    private: " + SCALAR[base_type(p["c_type"])] + ": " + name)
+        for p, name in zip(e.get("parameters", []), names): lines.append("    " + SCALAR[base_type(p["c_type"])] + ": " + name)
         if names: lines.append("    required: " + " ".join(names))
         ret = base_type(e.get("return_type"))
         if ret != "void": lines.append("    return: " + SCALAR[ret])

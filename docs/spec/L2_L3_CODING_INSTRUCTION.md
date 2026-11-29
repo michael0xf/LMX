@@ -328,47 +328,20 @@ The complete examples and named-order cases are in the
 [declaration arguments](LMX_semantics.en.md#declaration-arguments) and the
 [required observations](LMX_semantics.en.md#declaration-observations).
 
-## 8. Binding places and two-way private
+## 8. Binding places and receiving dynamic
 
-For an own declared place, use the order: explicit actual; its own ready value
-or initializer description; allowed same-name caller autofill; ordinary
-uninitialized state and requiredness.
+The receiving declaration opts into dynamic lookup. An ordinary caller field needs no modifier for reading or own-place filling. A direct dynamic write to a selected caller place requires `dynamic` on that source field and the same conditions that permit the corresponding lexical write. Without a visible receiving `dynamic`, name resolution remains lexical and an ordinary empty input is not filled by a same-named caller field. The caller namespace overlays lexical sources only for admitted dynamic receiving names; the common resolver and ordinary place ownership remain unchanged.
 
-Autofill gives an own place. Writing that own copy does not write the caller.
-A supplied zero is supplied material, not an omitted argument.
+`dynamic: int: x` is an ordinary typed declaration permitting contextual binding. `dynamic: x` simultaneously declares a place with a computed type and permits dynamic binding; **there is no separate non-dynamic form of that computed-type declaration**. In the actual DATA/parent it contributes a formal argument position; in CODE it declares an own local place. Reflection, signature matching and partial retain that position, its source declaration and ordinary type computation from the admitted actual/selected source. They neither omit it nor silently substitute `@`. This is distinct from computing the value of an explicitly typed variable and from ordinary generic/type expressions.
 
-For a used external name without an active own declaration, protect any really
-visible private lexical declaration from dynamic replacement. Otherwise select
-the permitted caller-local place transparently; if it is unavailable, retain
-the former binding as lower-priority fallback with its own working
-value/description.
+An own place uses explicit actual, then its own value/default, then permitted dynamic filling, then ordinary uninitialized-state checks. Filling an own typed or computed-type place does not make it an alias. A visible dynamic declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or retained fallback supplies its own working value. Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Dynamic lookup never extends a place's lifetime.
 
-A transparent place uses the caller's actual cell. Writes are immediate and
-update its initialization state where applicable. It is not copy-in/copy-out.
-The fallback is an own copy and is not changed into an alias.
+Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
-A hidden native pointer does not change the LMX variable type. Plain reads,
-assignments, and `@x` act on the selected logical place. For a reference variable,
-the native transport address does not add a visible source-level reference depth.
 
-`private` applies in both directions on all implicit dynamic routes. Private
-caller places are not offered; private visible lexical recipients are not
-overridden. Explicit passing, explicit paths, nested lexical access, and node
-remain possible under normal const/immutable restrictions.
+A transparent place uses the caller's actual cell; admitted writes and initialization changes are immediate. Direct dynamic writing requires source dynamic and ordinary lexical write conditions. Retained fallback remains an own working value. A hidden native transport pointer does not change the LMX type or add a visible reference level. Reachability through A → B → C needs no forwarding-only declarations and no static transitive requirement union. Each receiving declaration independently permits contextual lookup. A suspended producer does not rebind dependencies to a later next-caller.
 
-Read the existing `private` receiver from the same clean graph. Do not serialize
-a second privacy/initialization-marked graph into the binary or materialize one
-in the namespace. Generated methods reflect the binding decision; ordinary
-temporary facts and frame values do not justify a second program representation.
-
-Filter concrete places, not all uses of a spelling. A skipped private source
-does not hide every other admissible source of that name. New inner declarations
-can shadow outer ones under the ordinary scope rule.
-
-Reachability through A → B → C is preserved without static accumulation of all
-transitive requirements. Forwarding a B-owned copy gives B's place; forwarding
-an existing transparent link retains its original target. A suspended producer
-does not rebind its captured places to a later next-caller.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 ## 9. Visibility and evaluation timing
 
@@ -378,7 +351,7 @@ future CODE locals or walk unentered branches.
 
 A nested declaration shadows the outer same-name declaration and may have a
 different type. A same-level repeat uses the existing place. Leaving the nested
-scope restores the earlier visible binding and its write/private properties.
+scope restores the earlier visible binding and its write and receiving-binding properties.
 
 Before an own declaration begins, a use can resolve by the ordinary outer path.
 Do not pre-scan the entire body and suppress that use because a later declaration
@@ -597,7 +570,7 @@ A minimal acceptance set covers:
 | --- | --- |
 | Parser | Written groups, blank-line/root closure, paired delimiters, preserved source forms |
 | Selection | W/E ambiguity, named cursor, no speculative effects, no hidden-input selection |
-| Binding | Own values, transparent cells, fallback copies, both sides of private, lifetimes |
+| Binding | Own values, transparent cells, fallback copies, receiving dynamic opt-in and unmarked lexical controls, lifetimes |
 | Declaration actuals | Retained DATA form without eager execution; positional supply even when the inner name matches an input; explicit outer named supply; ordinary admission; repeated step; body sees the receiving item and live source-context total |
 | Signatures | Positional types, public fn names, candidate names/defaults, whole-tree templates |
 | Streams | Input count versus output count, grouping, empty output, no destination model |

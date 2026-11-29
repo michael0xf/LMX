@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/embeddings_static_embeddings.lmx; CallRequest validation is per entry.
 C99Calls_embeddings_static_embeddings:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_2d81a5a9e0f0d3cc:
@@ -25,13 +25,13 @@ C99Calls_embeddings_static_embeddings:
 
 # capi_2d81a5a9e0f0d3cc | lmx_embedding_status_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2d81a5a9e0f0d3cc:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_status
+    @: context
+    @BridgeAbi\NativeValue: arg_status
     required: context arg_status
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_status
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -39,18 +39,18 @@ C99Typed_capi_2d81a5a9e0f0d3cc:
 
 # capi_1366d11eaa6d7b12 | lmx_static_embeddings_encode_ids | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1366d11eaa6d7b12:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_table
-    private: @BridgeAbi\Pointer: arg_ids
-    private: size_t: arg_token_count
-    private: int: arg_normalize
-    private: @BridgeAbi\Pointer: arg_output
-    private: size_t: arg_output_count
+    @: context
+    @BridgeAbi\Pointer: arg_table
+    @BridgeAbi\Pointer: arg_ids
+    size_t: arg_token_count
+    int: arg_normalize
+    @BridgeAbi\Pointer: arg_output
+    size_t: arg_output_count
     required: context arg_table arg_ids arg_token_count arg_normalize arg_output arg_output_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_table
         argumentsVector[1] := arg_ids

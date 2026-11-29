@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/media_jo_mpeg.lmx; CallRequest validation is per entry.
 C99Calls_media_jo_mpeg:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_4b1df25f0240a045:
@@ -16,17 +16,17 @@ C99Calls_media_jo_mpeg:
 
 # capi_4b1df25f0240a045 | jo_write_mpeg | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4b1df25f0240a045:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_fp
-    private: @BridgeAbi\Pointer: arg_rgbx
-    private: int: arg_width
-    private: int: arg_height
-    private: int: arg_fps
+    @: context
+    @BridgeAbi\Pointer: arg_fp
+    @BridgeAbi\Pointer: arg_rgbx
+    int: arg_width
+    int: arg_height
+    int: arg_fps
     required: context arg_fp arg_rgbx arg_width arg_height arg_fps
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_fp
         argumentsVector[1] := arg_rgbx

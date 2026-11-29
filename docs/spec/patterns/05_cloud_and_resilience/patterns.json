@@ -96,14 +96,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "RetryMessage:\n    @: request\n    @: delay\n    return: int\n    Wait:\n        int: attempt\n        pause:\n            delay(1 << (attempt - 1))\n    ---\n    run:\n        throws: copy(FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(request; Http503\\retryOn; 3; delay := Wait\\pause)\n",
+          "code": "RetryMessage:\n    @: request\n    @: delay\n    return: int\n    Wait:\n        @: delay\n        int: attempt\n        pause:\n            delay(1 << (attempt - 1))\n    ---\n    run:\n        throws: copy(FxThrows\\call) copy(partial\\throws) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(request; Http503\\retryOn; 3; delay := partial(Wait\\pause; (delay)))\n",
           "notes_ru": "Общий retry принимает callback, предикат повторения, предел и необязательную задержку. Http503 задаёт только доменное условие status = 503; Wait переводит номер завершённой попытки в прежние интервалы 1, 2. Проход, сохранение фактического результата и остановка находятся в ядре. request/read/delay не выполняются при передаче ссылок. Синхронный provider вызывается в отдельном Message и не ждёт собственного mailbox. Это тот же профиль идемпотентного HTTP-чтения, не новая гарантия таймера или scheduler.",
           "notes_en": "Generic retry takes an operation, a retry predicate, a limit and an optional delay. Http503 supplies only status = 503; Wait maps the completed attempt number to the original delays 1 and 2. Traversal, exact result handling and termination belong to the core. Passing callbacks does not execute them. The synchronous provider operates in a separate Message without waiting on its own mailbox; the HTTP idempotent-read boundary is unchanged.",
           "metrics": {
-            "characters": 216,
-            "nonblank_lines": 12,
-            "utf8_bytes": 315,
-            "sha256": "95b2389ab6eb42556d34727c9f95bdd317a0e1924ee3c28794d22540df880a43"
+            "characters": 260,
+            "nonblank_lines": 13,
+            "utf8_bytes": 371,
+            "sha256": "996002d74bd04b5f53cb4f745e5f896eb0d9dcf060c8175aeb4ff77f8376d5ca"
           }
         },
         {
@@ -177,14 +177,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxRetryValue:\n    private:\n        @: operation\n        @: retryOn\n        int: limit\n        @: delay 0\n        @: arguments ()\n    required: operation retryOn limit\n    return: @\n    retry:\n        throws: copy(FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        if: limit < 1\n            throw: FxArity()\n        private: int: attempt 1\n        while: 1\n            private: @: result FxApply\\apply(operation; arguments)\n            if: attempt = limit\n                return: result\n            private: @: retryArgs FxTwo\\make(result; (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(retryOn; retryArgs)) = 0\n                return: result\n            if: delay != 0\n                FxApply\\apply(delay; FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n\nHttp503:\n    int: status\n    int: attempt\n    return: int\n    retryOn:\n        return: status = 503\n",
+          "code": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    required: operation retryOn limit\n    return: @\n    retry:\n        throws: copy(FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        if: limit < 1\n            throw: FxArity()\n        int: attempt 1\n        while: 1\n            @: result FxApply\\apply(operation; arguments)\n            if: attempt = limit\n                return: result\n            @: retryArgs FxTwo\\make(result; (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(retryOn; retryArgs)) = 0\n                return: result\n            if: delay != 0\n                FxApply\\apply(delay; FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n\nHttp503:\n    int: status\n    int: attempt\n    return: int\n    retryOn:\n        return: status = 503\n",
           "notes_ru": "Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status; attempt), а не второй цикл повторения.",
           "notes_en": "The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status; attempt) profile, not a second retry loop.",
           "metrics": {
-            "characters": 608,
-            "nonblank_lines": 30,
-            "utf8_bytes": 938,
-            "sha256": "47cfe244671051d86cbb72ffbb74423b8d26d18a56ab8db919ca9b37284d2359"
+            "characters": 576,
+            "nonblank_lines": 29,
+            "utf8_bytes": 878,
+            "sha256": "3ae2ac31b51fd11a02f57b6cd16b976ff7405d0335d385a142f71edea47f01c8"
           }
         },
         {

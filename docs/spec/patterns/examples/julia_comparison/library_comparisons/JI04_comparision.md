@@ -12,45 +12,44 @@
 
 ```lmx
 FxSort:
-    private:
-        @: items
-        @: compare
+    @: items
+    @: compare
     required: items compare
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
-        private: @: info FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: current FxSeqSlice\slice(items; 0; count)
+        @: info FxSeqInfo\get(items)
+        int: count length(items)
+        @: current FxSeqSlice\slice(items; 0; count)
         if: count < 2
             return: current
-        private: @: scratch FxSeqAllocate\make(info\arrayType; count)
-        private: int: width 1
+        @: scratch FxSeqAllocate\make(info\arrayType; count)
+        int: width 1
         while: width < count
-            private: int: start 0
+            int: start 0
             while: start < count
-                private: int: middle count
+                int: middle count
                 if: width < count - start
                     middle := start + width
-                private: int: end count
+                int: end count
                 if: width < count - middle
                     end := middle + width
-                private: int: left start
-                private: int: right middle
-                private: int: at start
+                int: left start
+                int: right middle
+                int: at start
                 while: at < end
-                    private: int: takeLeft 0
+                    int: takeLeft 0
                     if: right = end
                         takeLeft := 1
                     else:
                         if: left < middle
-                            private: @: a FxSeqRead\read(current; left)
-                            private: @: b FxSeqRead\read(current; right)
-                            private: @: answer FxApply\apply(compare; FxTwo\make(a; b))
-                            private: int: order FxSeqInteger\read(answer)
+                            @: a FxSeqRead\read(current; left)
+                            @: b FxSeqRead\read(current; right)
+                            @: answer FxApply\apply(compare; FxTwo\make(a; b))
+                            int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
-                    private: @: selected 0
+                    @: selected 0
                     if: takeLeft != 0
                         selected := FxSeqRead\read(current; left)
                         left += 1
@@ -60,7 +59,7 @@ FxSort:
                     FxSeqStore\write(scratch; at; selected)
                     at += 1
                 start := end
-            private: @: previous current
+            @: previous current
             current := scratch
             scratch := previous
             # Guard before doubling: count bounds the array length and bytes.
@@ -72,24 +71,23 @@ FxSort:
         return: current
 
 FxUnique:
-    private:
-        @: items
-        @: same 0
+    @: items
+    @: same 0
     required: items
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        private: @: info FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make(info\arrayType; count)
-        private: int: used 0
-        private: int: i 0
+        @: info FxSeqInfo\get(items)
+        int: count length(items)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: int: duplicate 0
-            private: int: j 0
+            @: item FxSeqRead\read(items; i)
+            int: duplicate 0
+            int: j 0
             while: j < used
-                private: @: previous FxSeqRead\read(result; j)
+                @: previous FxSeqRead\read(result; j)
                 if: FxValueSame\test(previous; item; same) != 0
                     duplicate := 1
                     break
@@ -106,26 +104,25 @@ FxGroup:
     @: items 0
 
 FxGroupBy:
-    private:
-        @: items
-        @: keyOf 0
-        @: sameKey 0
+    @: items
+    @: keyOf 0
+    @: sameKey 0
     required: items
     return: @
     groupBy:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make([]@; 0)
-        private: int: i 0
+        int: count length(items)
+        @: result FxSeqAllocate\make([]@; 0)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: key FxProjectValue\get(item; keyOf)
-            private: @: group 0
-            private: int: j 0
+            @: item FxSeqRead\read(items; i)
+            @: key FxProjectValue\get(item; keyOf)
+            @: group 0
+            int: j 0
             while: j < length(result)
-                private: @FxGroup: candidate result[j]
-                private: int: flag FxValueSame\test(candidate\key; key; sameKey)
+                @FxGroup: candidate result[j]
+                int: flag FxValueSame\test(candidate\key; key; sameKey)
                 if: flag != 0
                     group := candidate
                     break
@@ -236,7 +233,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2493 | 4480 | 124 |
+| LMX | 2181 | 4089 | 121 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

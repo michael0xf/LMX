@@ -2,11 +2,13 @@
   "edition": "2026-11-29",
   "engine": "@oai/artifact-tool",
   "source": "PUBLICATION_DATA.json",
-  "source_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a",
+  "source_sha256": "0742e66fc3c0aa2e5c841144c6e8a477f240108f5eeda3a69e12db78f127b67c",
   "files": [
     {
       "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
-      "sha256": "384ba606155e8cc591dd39db7c22dcf669e40925579b360f5ed75033005bc3b6",
+      "sha256": "176ea80e089301e0216a88262067e83bc44c94f4ba3eb6cdbf3d62e58a7cc9b6",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 42,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -211,13 +213,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
-      "sha256": "b711fc9e751dde72e6a735bd8d17af771b282294b6c48cc4a6d1ab793bed11f4",
+      "sha256": "436d0509162c69a9da0c5e3c476f6e49bab1ede78b91c61e914431bc9ab9f1d2",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 72,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -557,13 +559,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
-      "sha256": "6bc48ba76b9e9a0eb57b5c5d40d0b5398c28eb4c3ba7953b5bb51429bc9d33c5",
+      "sha256": "5f5a40e27d248f27441567311b934f5fbe70fd01c5538b21404005dd9d2ff46c",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 132,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -1173,13 +1175,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
-      "sha256": "775392c58dc42ec5cec96438c903d84c1e84c73e0ad3de11b245878ff0a786ae",
+      "sha256": "fbf2241deeb1c0422f98acf4d704fc93c914bee5fd4f7858334d750765b62c1a",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 54,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -1438,13 +1440,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
-      "sha256": "d740c87e70f0453d63121734687667c55a68142d60aa0864ccd6560e892ca250",
+      "sha256": "a206462a20473ce63da115921f8263259bac3a3a995eddd8b1faa24220e87014",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 84,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -1838,13 +1840,440 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
+      "sha256": "5c11d7a1f7dcd1cdbdeae38336b308349d0cdd1dfdfc06e29f674a85cc598485",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "checked_cells": 90,
+      "formula_totals": 0,
+      "recalculation_change_restore": true,
+      "formula_errors": 0,
+      "sheets": [
+        "Сравнение"
       ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      "renders": [
+        {
+          "sheet": "Сравнение",
+          "range": "A1:F39",
+          "file": "06_async_and_messages__LMX_Comparison_06_async_and_messages_Сравнение.png"
+        }
+      ],
+      "comparison_groups": [
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7",
+            "E7"
+          ],
+          "expected_winners": [
+            "C7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "E7",
+              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8",
+            "E8"
+          ],
+          "expected_winners": [
+            "D8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8))"
+            },
+            {
+              "cell": "E8",
+              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9",
+            "E9"
+          ],
+          "expected_winners": [
+            "C9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "E9",
+              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10",
+            "E10"
+          ],
+          "expected_winners": [
+            "C10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "E10",
+              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11",
+            "E11"
+          ],
+          "expected_winners": [
+            "C11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11))"
+            },
+            {
+              "cell": "E11",
+              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12",
+            "E12"
+          ],
+          "expected_winners": [
+            "E12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "E12",
+              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 13,
+          "cells": [
+            "C13",
+            "D13",
+            "E13"
+          ],
+          "expected_winners": [
+            "D13"
+          ],
+          "rules": [
+            {
+              "cell": "C13",
+              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13,$E$13))"
+            },
+            {
+              "cell": "D13",
+              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13,$E$13))"
+            },
+            {
+              "cell": "E13",
+              "formula": "=AND(ISNUMBER(E13),E13=MIN($C$13,$D$13,$E$13))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 14,
+          "cells": [
+            "C14",
+            "D14",
+            "E14"
+          ],
+          "expected_winners": [
+            "C14"
+          ],
+          "rules": [
+            {
+              "cell": "C14",
+              "formula": "=AND(ISNUMBER(C14),C14=MIN($C$14,$D$14,$E$14))"
+            },
+            {
+              "cell": "D14",
+              "formula": "=AND(ISNUMBER(D14),D14=MIN($C$14,$D$14,$E$14))"
+            },
+            {
+              "cell": "E14",
+              "formula": "=AND(ISNUMBER(E14),E14=MIN($C$14,$D$14,$E$14))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 15,
+          "cells": [
+            "C15",
+            "D15",
+            "E15"
+          ],
+          "expected_winners": [
+            "C15"
+          ],
+          "rules": [
+            {
+              "cell": "C15",
+              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "D15",
+              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "E15",
+              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 16,
+          "cells": [
+            "C16",
+            "D16",
+            "E16"
+          ],
+          "expected_winners": [
+            "D16"
+          ],
+          "rules": [
+            {
+              "cell": "C16",
+              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "D16",
+              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "E16",
+              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 17,
+          "cells": [
+            "C17",
+            "D17",
+            "E17"
+          ],
+          "expected_winners": [
+            "C17"
+          ],
+          "rules": [
+            {
+              "cell": "C17",
+              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "D17",
+              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "E17",
+              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 18,
+          "cells": [
+            "C18",
+            "D18",
+            "E18"
+          ],
+          "expected_winners": [
+            "D18"
+          ],
+          "rules": [
+            {
+              "cell": "C18",
+              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "D18",
+              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "E18",
+              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 19,
+          "cells": [
+            "C19",
+            "D19",
+            "E19"
+          ],
+          "expected_winners": [
+            "D19"
+          ],
+          "rules": [
+            {
+              "cell": "C19",
+              "formula": "=AND(ISNUMBER(C19),C19=MIN($C$19,$D$19,$E$19))"
+            },
+            {
+              "cell": "D19",
+              "formula": "=AND(ISNUMBER(D19),D19=MIN($C$19,$D$19,$E$19))"
+            },
+            {
+              "cell": "E19",
+              "formula": "=AND(ISNUMBER(E19),E19=MIN($C$19,$D$19,$E$19))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 20,
+          "cells": [
+            "C20",
+            "D20",
+            "E20"
+          ],
+          "expected_winners": [
+            "D20"
+          ],
+          "rules": [
+            {
+              "cell": "C20",
+              "formula": "=AND(ISNUMBER(C20),C20=MIN($C$20,$D$20,$E$20))"
+            },
+            {
+              "cell": "D20",
+              "formula": "=AND(ISNUMBER(D20),D20=MIN($C$20,$D$20,$E$20))"
+            },
+            {
+              "cell": "E20",
+              "formula": "=AND(ISNUMBER(E20),E20=MIN($C$20,$D$20,$E$20))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Сравнения",
+          "row": 21,
+          "cells": [
+            "C21",
+            "D21",
+            "E21"
+          ],
+          "expected_winners": [
+            "C21"
+          ],
+          "rules": [
+            {
+              "cell": "C21",
+              "formula": "=AND(ISNUMBER(C21),C21=MIN($C$21,$D$21,$E$21))"
+            },
+            {
+              "cell": "D21",
+              "formula": "=AND(ISNUMBER(D21),D21=MIN($C$21,$D$21,$E$21))"
+            },
+            {
+              "cell": "E21",
+              "formula": "=AND(ISNUMBER(E21),E21=MIN($C$21,$D$21,$E$21))"
+            }
+          ]
+        }
+      ]
     },
     {
       "file": "07_state_coordination/LMX_Comparison_07_state_coordination.xlsx",
-      "sha256": "afcb9d95a817f0421ae7bfe0b2207f1ed82717c4c2b0d9ceb92259be806c03ea",
+      "sha256": "92f5600928235f76384681b879f12fcbffbc4d732cb1fbf7fc10ef7129268141",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 36,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -2022,13 +2451,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
-      "sha256": "f06af51b9eb51ab96689bb0d08b9ff0157baeff93beb40bf529291f3e38889d9",
+      "sha256": "e3c47b3411a0bdf9ce65185afe787c604690afcbac2cae3369809ac71f733048",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 60,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -2314,13 +2743,517 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sha256": "f22846528bd594b6485a48f710a1740a2ef9e093c6827c2e7b8f266e27971a21",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "checked_cells": 50,
+      "formula_totals": 4,
+      "recalculation_change_restore": true,
+      "formula_errors": 0,
+      "sheets": [
+        "Сравнение"
       ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      "renders": [
+        {
+          "sheet": "Сравнение",
+          "range": "A1:F41",
+          "file": "09_functional_computation__LMX_Comparison_09_functional_computation_Сравнение.png"
+        }
+      ],
+      "comparison_groups": [
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX: один договор",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7",
+            "E7",
+            "F7"
+          ],
+          "expected_winners": [
+            "E7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7,$F$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7,$F$7))"
+            },
+            {
+              "cell": "E7",
+              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7,$F$7))"
+            },
+            {
+              "cell": "F7",
+              "formula": "=AND(ISNUMBER(F7),F7=MIN($C$7,$D$7,$E$7,$F$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX: один договор",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8",
+            "E8",
+            "F8"
+          ],
+          "expected_winners": [
+            "C8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8,$F$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8,$F$8))"
+            },
+            {
+              "cell": "E8",
+              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8,$F$8))"
+            },
+            {
+              "cell": "F8",
+              "formula": "=AND(ISNUMBER(F8),F8=MIN($C$8,$D$8,$E$8,$F$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX: один договор",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9",
+            "E9",
+            "F9"
+          ],
+          "expected_winners": [
+            "F9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9,$F$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9,$F$9))"
+            },
+            {
+              "cell": "E9",
+              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9,$F$9))"
+            },
+            {
+              "cell": "F9",
+              "formula": "=AND(ISNUMBER(F9),F9=MIN($C$9,$D$9,$E$9,$F$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX: один договор",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10",
+            "E10",
+            "F10"
+          ],
+          "expected_winners": [
+            "E10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10,$F$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10,$F$10))"
+            },
+            {
+              "cell": "E10",
+              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10,$F$10))"
+            },
+            {
+              "cell": "F10",
+              "formula": "=AND(ISNUMBER(F10),F10=MIN($C$10,$D$10,$E$10,$F$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX: один договор",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11",
+            "E11",
+            "F11"
+          ],
+          "expected_winners": [
+            "F11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11,$F$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11,$F$11))"
+            },
+            {
+              "cell": "E11",
+              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11,$F$11))"
+            },
+            {
+              "cell": "F11",
+              "formula": "=AND(ISNUMBER(F11),F11=MIN($C$11,$D$11,$E$11,$F$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Общие реализации библиотеки",
+          "row": 15,
+          "cells": [
+            "C15",
+            "D15",
+            "E15"
+          ],
+          "expected_winners": [
+            "E15"
+          ],
+          "rules": [
+            {
+              "cell": "C15",
+              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "D15",
+              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "E15",
+              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Общие реализации библиотеки",
+          "row": 16,
+          "cells": [
+            "C16",
+            "D16",
+            "E16"
+          ],
+          "expected_winners": [
+            "D16"
+          ],
+          "rules": [
+            {
+              "cell": "C16",
+              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "D16",
+              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "E16",
+              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Общие реализации библиотеки",
+          "row": 17,
+          "cells": [
+            "C17",
+            "D17",
+            "E17"
+          ],
+          "expected_winners": [
+            "C17"
+          ],
+          "rules": [
+            {
+              "cell": "C17",
+              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "D17",
+              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "E17",
+              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Общие реализации библиотеки",
+          "row": 18,
+          "cells": [
+            "C18",
+            "D18",
+            "E18"
+          ],
+          "expected_winners": [
+            "E18"
+          ],
+          "rules": [
+            {
+              "cell": "C18",
+              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "D18",
+              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "E18",
+              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
+      "sha256": "c18415023cbd5ed6e40ba22e0390888670f21c10a71ba558ab3cde2b8506d3bd",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "checked_cells": 48,
+      "formula_totals": 0,
+      "recalculation_change_restore": true,
+      "formula_errors": 0,
+      "sheets": [
+        "Сравнение"
+      ],
+      "renders": [
+        {
+          "sheet": "Сравнение",
+          "range": "A1:H33",
+          "file": "10_algorithms__LMX_Comparison_10_algorithms_Сравнение.png"
+        }
+      ],
+      "comparison_groups": [
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX и пара языков для каждого сценария",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7",
+            "F7",
+            "H7"
+          ],
+          "expected_winners": [
+            "F7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$F$7,$H$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$F$7,$H$7))"
+            },
+            {
+              "cell": "F7",
+              "formula": "=AND(ISNUMBER(F7),F7=MIN($C$7,$D$7,$F$7,$H$7))"
+            },
+            {
+              "cell": "H7",
+              "formula": "=AND(ISNUMBER(H7),H7=MIN($C$7,$D$7,$F$7,$H$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX и пара языков для каждого сценария",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8",
+            "F8",
+            "H8"
+          ],
+          "expected_winners": [
+            "F8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$F$8,$H$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$F$8,$H$8))"
+            },
+            {
+              "cell": "F8",
+              "formula": "=AND(ISNUMBER(F8),F8=MIN($C$8,$D$8,$F$8,$H$8))"
+            },
+            {
+              "cell": "H8",
+              "formula": "=AND(ISNUMBER(H8),H8=MIN($C$8,$D$8,$F$8,$H$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX и пара языков для каждого сценария",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9",
+            "F9",
+            "H9"
+          ],
+          "expected_winners": [
+            "F9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$F$9,$H$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$F$9,$H$9))"
+            },
+            {
+              "cell": "F9",
+              "formula": "=AND(ISNUMBER(F9),F9=MIN($C$9,$D$9,$F$9,$H$9))"
+            },
+            {
+              "cell": "H9",
+              "formula": "=AND(ISNUMBER(H9),H9=MIN($C$9,$D$9,$F$9,$H$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX и пара языков для каждого сценария",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10",
+            "F10",
+            "H10"
+          ],
+          "expected_winners": [
+            "F10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$F$10,$H$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$F$10,$H$10))"
+            },
+            {
+              "cell": "F10",
+              "formula": "=AND(ISNUMBER(F10),F10=MIN($C$10,$D$10,$F$10,$H$10))"
+            },
+            {
+              "cell": "H10",
+              "formula": "=AND(ISNUMBER(H10),H10=MIN($C$10,$D$10,$F$10,$H$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX и пара языков для каждого сценария",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11",
+            "F11",
+            "H11"
+          ],
+          "expected_winners": [
+            "F11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$F$11,$H$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$F$11,$H$11))"
+            },
+            {
+              "cell": "F11",
+              "formula": "=AND(ISNUMBER(F11),F11=MIN($C$11,$D$11,$F$11,$H$11))"
+            },
+            {
+              "cell": "H11",
+              "formula": "=AND(ISNUMBER(H11),H11=MIN($C$11,$D$11,$F$11,$H$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнение",
+          "table": "Два стиля LMX и пара языков для каждого сценария",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12",
+            "F12",
+            "H12"
+          ],
+          "expected_winners": [
+            "F12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$F$12,$H$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$F$12,$H$12))"
+            },
+            {
+              "cell": "F12",
+              "formula": "=AND(ISNUMBER(F12),F12=MIN($C$12,$D$12,$F$12,$H$12))"
+            },
+            {
+              "cell": "H12",
+              "formula": "=AND(ISNUMBER(H12),H12=MIN($C$12,$D$12,$F$12,$H$12))"
+            }
+          ]
+        }
+      ]
     },
     {
       "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
-      "sha256": "c23b466c1714aeb4f47b0898a076d0c24f69c40253f5196e83f5f28e8f9dd6fb",
+      "sha256": "50fa696c575901486beeec390168d5f540b089d66e01e44c49fcc0717863c1ea",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 24,
       "formula_totals": 0,
       "recalculation_change_restore": true,
@@ -2432,13 +3365,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "LMX_Comparison_2026-11-20.xlsx",
-      "sha256": "ef1a3298f52fb2d20317b724830286f3a562c38d85686c0c824e1c87d896159d",
+      "sha256": "ae3334c733d371b224b15f5d495d2059061783a501d50165839e7d40a667cd98",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 100,
       "formula_totals": 8,
       "recalculation_change_restore": true,
@@ -2521,7 +3454,7 @@
             "J8"
           ],
           "expected_winners": [
-            "C8"
+            "D8"
           ],
           "rules": [
             {
@@ -2781,7 +3714,7 @@
             "J13"
           ],
           "expected_winners": [
-            "C13"
+            "D13"
           ],
           "rules": [
             {
@@ -2974,13 +3907,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "LMX_Comparison_10-18.xlsx",
-      "sha256": "32d4528a1873cf5dec546e027cc93606828638a7c644db06a024f5c50578de2e",
+      "sha256": "e9b1bcab5118418b940bb0112550cdefd52ddbd26843685963f477ff28fe4911",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 100,
       "formula_totals": 8,
       "recalculation_change_restore": true,
@@ -3011,7 +3944,7 @@
             "J7"
           ],
           "expected_winners": [
-            "C7"
+            "D7"
           ],
           "rules": [
             {
@@ -3063,7 +3996,7 @@
             "J8"
           ],
           "expected_winners": [
-            "C8"
+            "D8"
           ],
           "rules": [
             {
@@ -3219,7 +4152,7 @@
             "J11"
           ],
           "expected_winners": [
-            "C11"
+            "D11"
           ],
           "rules": [
             {
@@ -3516,13 +4449,13 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
+      ]
     },
     {
       "file": "LMX_Comparison_19-23.xlsx",
-      "sha256": "942b95b97842a25923963fe279f0bbe3de33e9520db4309ade2485a72c31de1b",
+      "sha256": "e1737c1652f7115c7d778887413c5a4ce244149004560a16d1ac6f020fce8a5d",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
       "checked_cells": 60,
       "formula_totals": 8,
       "recalculation_change_restore": true,
@@ -3850,2654 +4783,11 @@
             }
           ]
         }
-      ],
-      "generation_receipt": "validation/workbook_publication_20261123.json",
-      "generation_edition": "2026-11-24"
-    },
-    {
-      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
-      "sha256": "98ce951f40aa81ae6cb01484569afadfe7c6db8914f079d8c72bf85a490a8050",
-      "generation_receipt": "validation/workbook_publication_20261126.json",
-      "generation_edition": "2026-11-26",
-      "checked_cells": 174,
-      "formula_totals": 3,
-      "recalculation_change_restore": true,
-      "formula_errors": 0,
-      "sheets": [
-        "Сравнения",
-        "Реализации"
-      ],
-      "renders": [
-        {
-          "sheet": "Сравнения",
-          "range": "A1:F49",
-          "file": "examples__SBCL_comparison__LMX_Comparison_SBCL_Сравнения.png"
-        },
-        {
-          "sheet": "Реализации",
-          "range": "A1:D25",
-          "file": "examples__SBCL_comparison__LMX_Comparison_SBCL_Реализации.png"
-        }
-      ],
-      "comparison_groups": [
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7",
-            "E7"
-          ],
-          "expected_winners": [
-            "D7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "E7",
-              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8",
-            "E8"
-          ],
-          "expected_winners": [
-            "E8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8))"
-            },
-            {
-              "cell": "E8",
-              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9",
-            "E9"
-          ],
-          "expected_winners": [
-            "C9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "E9",
-              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10",
-            "E10"
-          ],
-          "expected_winners": [
-            "E10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "E10",
-              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11",
-            "E11"
-          ],
-          "expected_winners": [
-            "E11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11))"
-            },
-            {
-              "cell": "E11",
-              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12",
-            "E12"
-          ],
-          "expected_winners": [
-            "E12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "E12",
-              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 13,
-          "cells": [
-            "C13",
-            "D13",
-            "E13"
-          ],
-          "expected_winners": [
-            "E13"
-          ],
-          "rules": [
-            {
-              "cell": "C13",
-              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13,$E$13))"
-            },
-            {
-              "cell": "D13",
-              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13,$E$13))"
-            },
-            {
-              "cell": "E13",
-              "formula": "=AND(ISNUMBER(E13),E13=MIN($C$13,$D$13,$E$13))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 14,
-          "cells": [
-            "C14",
-            "D14",
-            "E14"
-          ],
-          "expected_winners": [
-            "E14"
-          ],
-          "rules": [
-            {
-              "cell": "C14",
-              "formula": "=AND(ISNUMBER(C14),C14=MIN($C$14,$D$14,$E$14))"
-            },
-            {
-              "cell": "D14",
-              "formula": "=AND(ISNUMBER(D14),D14=MIN($C$14,$D$14,$E$14))"
-            },
-            {
-              "cell": "E14",
-              "formula": "=AND(ISNUMBER(E14),E14=MIN($C$14,$D$14,$E$14))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 15,
-          "cells": [
-            "C15",
-            "D15",
-            "E15"
-          ],
-          "expected_winners": [
-            "E15"
-          ],
-          "rules": [
-            {
-              "cell": "C15",
-              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "D15",
-              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "E15",
-              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 16,
-          "cells": [
-            "C16",
-            "D16",
-            "E16"
-          ],
-          "expected_winners": [
-            "E16"
-          ],
-          "rules": [
-            {
-              "cell": "C16",
-              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "D16",
-              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "E16",
-              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 17,
-          "cells": [
-            "C17",
-            "D17",
-            "E17"
-          ],
-          "expected_winners": [
-            "E17"
-          ],
-          "rules": [
-            {
-              "cell": "C17",
-              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "D17",
-              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "E17",
-              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 18,
-          "cells": [
-            "C18",
-            "D18",
-            "E18"
-          ],
-          "expected_winners": [
-            "E18"
-          ],
-          "rules": [
-            {
-              "cell": "C18",
-              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "D18",
-              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "E18",
-              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 19,
-          "cells": [
-            "C19",
-            "D19",
-            "E19"
-          ],
-          "expected_winners": [
-            "E19"
-          ],
-          "rules": [
-            {
-              "cell": "C19",
-              "formula": "=AND(ISNUMBER(C19),C19=MIN($C$19,$D$19,$E$19))"
-            },
-            {
-              "cell": "D19",
-              "formula": "=AND(ISNUMBER(D19),D19=MIN($C$19,$D$19,$E$19))"
-            },
-            {
-              "cell": "E19",
-              "formula": "=AND(ISNUMBER(E19),E19=MIN($C$19,$D$19,$E$19))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 20,
-          "cells": [
-            "C20",
-            "D20",
-            "E20"
-          ],
-          "expected_winners": [
-            "E20"
-          ],
-          "rules": [
-            {
-              "cell": "C20",
-              "formula": "=AND(ISNUMBER(C20),C20=MIN($C$20,$D$20,$E$20))"
-            },
-            {
-              "cell": "D20",
-              "formula": "=AND(ISNUMBER(D20),D20=MIN($C$20,$D$20,$E$20))"
-            },
-            {
-              "cell": "E20",
-              "formula": "=AND(ISNUMBER(E20),E20=MIN($C$20,$D$20,$E$20))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 21,
-          "cells": [
-            "C21",
-            "D21",
-            "E21"
-          ],
-          "expected_winners": [
-            "D21"
-          ],
-          "rules": [
-            {
-              "cell": "C21",
-              "formula": "=AND(ISNUMBER(C21),C21=MIN($C$21,$D$21,$E$21))"
-            },
-            {
-              "cell": "D21",
-              "formula": "=AND(ISNUMBER(D21),D21=MIN($C$21,$D$21,$E$21))"
-            },
-            {
-              "cell": "E21",
-              "formula": "=AND(ISNUMBER(E21),E21=MIN($C$21,$D$21,$E$21))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 22,
-          "cells": [
-            "C22",
-            "D22",
-            "E22"
-          ],
-          "expected_winners": [
-            "E22"
-          ],
-          "rules": [
-            {
-              "cell": "C22",
-              "formula": "=AND(ISNUMBER(C22),C22=MIN($C$22,$D$22,$E$22))"
-            },
-            {
-              "cell": "D22",
-              "formula": "=AND(ISNUMBER(D22),D22=MIN($C$22,$D$22,$E$22))"
-            },
-            {
-              "cell": "E22",
-              "formula": "=AND(ISNUMBER(E22),E22=MIN($C$22,$D$22,$E$22))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 23,
-          "cells": [
-            "C23",
-            "D23",
-            "E23"
-          ],
-          "expected_winners": [
-            "E23"
-          ],
-          "rules": [
-            {
-              "cell": "C23",
-              "formula": "=AND(ISNUMBER(C23),C23=MIN($C$23,$D$23,$E$23))"
-            },
-            {
-              "cell": "D23",
-              "formula": "=AND(ISNUMBER(D23),D23=MIN($C$23,$D$23,$E$23))"
-            },
-            {
-              "cell": "E23",
-              "formula": "=AND(ISNUMBER(E23),E23=MIN($C$23,$D$23,$E$23))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 24,
-          "cells": [
-            "C24",
-            "D24",
-            "E24"
-          ],
-          "expected_winners": [
-            "C24",
-            "D24"
-          ],
-          "rules": [
-            {
-              "cell": "C24",
-              "formula": "=AND(ISNUMBER(C24),C24=MIN($C$24,$D$24,$E$24))"
-            },
-            {
-              "cell": "D24",
-              "formula": "=AND(ISNUMBER(D24),D24=MIN($C$24,$D$24,$E$24))"
-            },
-            {
-              "cell": "E24",
-              "formula": "=AND(ISNUMBER(E24),E24=MIN($C$24,$D$24,$E$24))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 25,
-          "cells": [
-            "C25",
-            "D25",
-            "E25"
-          ],
-          "expected_winners": [
-            "E25"
-          ],
-          "rules": [
-            {
-              "cell": "C25",
-              "formula": "=AND(ISNUMBER(C25),C25=MIN($C$25,$D$25,$E$25))"
-            },
-            {
-              "cell": "D25",
-              "formula": "=AND(ISNUMBER(D25),D25=MIN($C$25,$D$25,$E$25))"
-            },
-            {
-              "cell": "E25",
-              "formula": "=AND(ISNUMBER(E25),E25=MIN($C$25,$D$25,$E$25))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 26,
-          "cells": [
-            "C26",
-            "D26",
-            "E26"
-          ],
-          "expected_winners": [
-            "D26"
-          ],
-          "rules": [
-            {
-              "cell": "C26",
-              "formula": "=AND(ISNUMBER(C26),C26=MIN($C$26,$D$26,$E$26))"
-            },
-            {
-              "cell": "D26",
-              "formula": "=AND(ISNUMBER(D26),D26=MIN($C$26,$D$26,$E$26))"
-            },
-            {
-              "cell": "E26",
-              "formula": "=AND(ISNUMBER(E26),E26=MIN($C$26,$D$26,$E$26))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 27,
-          "cells": [
-            "C27",
-            "D27",
-            "E27"
-          ],
-          "expected_winners": [
-            "E27"
-          ],
-          "rules": [
-            {
-              "cell": "C27",
-              "formula": "=AND(ISNUMBER(C27),C27=MIN($C$27,$D$27,$E$27))"
-            },
-            {
-              "cell": "D27",
-              "formula": "=AND(ISNUMBER(D27),D27=MIN($C$27,$D$27,$E$27))"
-            },
-            {
-              "cell": "E27",
-              "formula": "=AND(ISNUMBER(E27),E27=MIN($C$27,$D$27,$E$27))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 28,
-          "cells": [
-            "C28",
-            "D28",
-            "E28"
-          ],
-          "expected_winners": [
-            "C28"
-          ],
-          "rules": [
-            {
-              "cell": "C28",
-              "formula": "=AND(ISNUMBER(C28),C28=MIN($C$28,$D$28,$E$28))"
-            },
-            {
-              "cell": "D28",
-              "formula": "=AND(ISNUMBER(D28),D28=MIN($C$28,$D$28,$E$28))"
-            },
-            {
-              "cell": "E28",
-              "formula": "=AND(ISNUMBER(E28),E28=MIN($C$28,$D$28,$E$28))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 29,
-          "cells": [
-            "C29",
-            "D29",
-            "E29"
-          ],
-          "expected_winners": [
-            "D29"
-          ],
-          "rules": [
-            {
-              "cell": "C29",
-              "formula": "=AND(ISNUMBER(C29),C29=MIN($C$29,$D$29,$E$29))"
-            },
-            {
-              "cell": "D29",
-              "formula": "=AND(ISNUMBER(D29),D29=MIN($C$29,$D$29,$E$29))"
-            },
-            {
-              "cell": "E29",
-              "formula": "=AND(ISNUMBER(E29),E29=MIN($C$29,$D$29,$E$29))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнения",
-          "table": "Прикладные сценарии",
-          "row": 31,
-          "cells": [
-            "C31",
-            "D31",
-            "E31"
-          ],
-          "expected_winners": [
-            "E31"
-          ],
-          "rules": [
-            {
-              "cell": "C31",
-              "formula": "=AND(ISNUMBER(C31),C31=MIN($C$31,$D$31,$E$31))"
-            },
-            {
-              "cell": "D31",
-              "formula": "=AND(ISNUMBER(D31),D31=MIN($C$31,$D$31,$E$31))"
-            },
-            {
-              "cell": "E31",
-              "formula": "=AND(ISNUMBER(E31),E31=MIN($C$31,$D$31,$E$31))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7"
-          ],
-          "expected_winners": [
-            "D7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8"
-          ],
-          "expected_winners": [
-            "D8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9"
-          ],
-          "expected_winners": [
-            "D9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10"
-          ],
-          "expected_winners": [
-            "D10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11"
-          ],
-          "expected_winners": [
-            "D11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12"
-          ],
-          "expected_winners": [
-            "D12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12))"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
-      "sha256": "22126ef83d4e709edb760641b03d45fb8f8d69d6a6141b56ec86d8f625247ea4",
-      "generation_receipt": "validation/workbook_publication_20261127.json",
-      "generation_edition": "2026-11-27",
-      "checked_cells": 48,
-      "formula_totals": 0,
-      "recalculation_change_restore": true,
-      "formula_errors": 0,
-      "sheets": [
-        "Сравнение"
-      ],
-      "renders": [
-        {
-          "sheet": "Сравнение",
-          "range": "A1:H33",
-          "file": "10_algorithms__LMX_Comparison_10_algorithms_Сравнение.png"
-        }
-      ],
-      "comparison_groups": [
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX и пара языков для каждого сценария",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7",
-            "F7",
-            "H7"
-          ],
-          "expected_winners": [
-            "F7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$F$7,$H$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$F$7,$H$7))"
-            },
-            {
-              "cell": "F7",
-              "formula": "=AND(ISNUMBER(F7),F7=MIN($C$7,$D$7,$F$7,$H$7))"
-            },
-            {
-              "cell": "H7",
-              "formula": "=AND(ISNUMBER(H7),H7=MIN($C$7,$D$7,$F$7,$H$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX и пара языков для каждого сценария",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8",
-            "F8",
-            "H8"
-          ],
-          "expected_winners": [
-            "F8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$F$8,$H$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$F$8,$H$8))"
-            },
-            {
-              "cell": "F8",
-              "formula": "=AND(ISNUMBER(F8),F8=MIN($C$8,$D$8,$F$8,$H$8))"
-            },
-            {
-              "cell": "H8",
-              "formula": "=AND(ISNUMBER(H8),H8=MIN($C$8,$D$8,$F$8,$H$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX и пара языков для каждого сценария",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9",
-            "F9",
-            "H9"
-          ],
-          "expected_winners": [
-            "F9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$F$9,$H$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$F$9,$H$9))"
-            },
-            {
-              "cell": "F9",
-              "formula": "=AND(ISNUMBER(F9),F9=MIN($C$9,$D$9,$F$9,$H$9))"
-            },
-            {
-              "cell": "H9",
-              "formula": "=AND(ISNUMBER(H9),H9=MIN($C$9,$D$9,$F$9,$H$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX и пара языков для каждого сценария",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10",
-            "F10",
-            "H10"
-          ],
-          "expected_winners": [
-            "F10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$F$10,$H$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$F$10,$H$10))"
-            },
-            {
-              "cell": "F10",
-              "formula": "=AND(ISNUMBER(F10),F10=MIN($C$10,$D$10,$F$10,$H$10))"
-            },
-            {
-              "cell": "H10",
-              "formula": "=AND(ISNUMBER(H10),H10=MIN($C$10,$D$10,$F$10,$H$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX и пара языков для каждого сценария",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11",
-            "F11",
-            "H11"
-          ],
-          "expected_winners": [
-            "F11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$F$11,$H$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$F$11,$H$11))"
-            },
-            {
-              "cell": "F11",
-              "formula": "=AND(ISNUMBER(F11),F11=MIN($C$11,$D$11,$F$11,$H$11))"
-            },
-            {
-              "cell": "H11",
-              "formula": "=AND(ISNUMBER(H11),H11=MIN($C$11,$D$11,$F$11,$H$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX и пара языков для каждого сценария",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12",
-            "F12",
-            "H12"
-          ],
-          "expected_winners": [
-            "F12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$F$12,$H$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$F$12,$H$12))"
-            },
-            {
-              "cell": "F12",
-              "formula": "=AND(ISNUMBER(F12),F12=MIN($C$12,$D$12,$F$12,$H$12))"
-            },
-            {
-              "cell": "H12",
-              "formula": "=AND(ISNUMBER(H12),H12=MIN($C$12,$D$12,$F$12,$H$12))"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
-      "sha256": "8ae01667afe03a863eb9a2278a6891b001fba28a98f892dfd92ea32c90c7e6be",
-      "generation_receipt": "validation/workbook_publication_20261127.json",
-      "generation_edition": "2026-11-27",
-      "checked_cells": 178,
-      "formula_totals": 3,
-      "recalculation_change_restore": true,
-      "formula_errors": 0,
-      "sheets": [
-        "Примеры",
-        "Реализации"
-      ],
-      "renders": [
-        {
-          "sheet": "Примеры",
-          "range": "A1:F49",
-          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Примеры.png"
-        },
-        {
-          "sheet": "Реализации",
-          "range": "A1:D26",
-          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Реализации.png"
-        }
-      ],
-      "comparison_groups": [
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7",
-            "E7"
-          ],
-          "expected_winners": [
-            "C7",
-            "D7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "E7",
-              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9",
-            "E9"
-          ],
-          "expected_winners": [
-            "E9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "E9",
-              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10",
-            "E10"
-          ],
-          "expected_winners": [
-            "E10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "E10",
-              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12",
-            "E12"
-          ],
-          "expected_winners": [
-            "E12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "E12",
-              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 25,
-          "cells": [
-            "C25",
-            "D25",
-            "E25"
-          ],
-          "expected_winners": [
-            "E25"
-          ],
-          "rules": [
-            {
-              "cell": "C25",
-              "formula": "=AND(ISNUMBER(C25),C25=MIN($C$25,$D$25,$E$25))"
-            },
-            {
-              "cell": "D25",
-              "formula": "=AND(ISNUMBER(D25),D25=MIN($C$25,$D$25,$E$25))"
-            },
-            {
-              "cell": "E25",
-              "formula": "=AND(ISNUMBER(E25),E25=MIN($C$25,$D$25,$E$25))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 26,
-          "cells": [
-            "C26",
-            "D26",
-            "E26"
-          ],
-          "expected_winners": [
-            "D26"
-          ],
-          "rules": [
-            {
-              "cell": "C26",
-              "formula": "=AND(ISNUMBER(C26),C26=MIN($C$26,$D$26,$E$26))"
-            },
-            {
-              "cell": "D26",
-              "formula": "=AND(ISNUMBER(D26),D26=MIN($C$26,$D$26,$E$26))"
-            },
-            {
-              "cell": "E26",
-              "formula": "=AND(ISNUMBER(E26),E26=MIN($C$26,$D$26,$E$26))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 27,
-          "cells": [
-            "C27",
-            "D27",
-            "E27"
-          ],
-          "expected_winners": [
-            "C27",
-            "D27"
-          ],
-          "rules": [
-            {
-              "cell": "C27",
-              "formula": "=AND(ISNUMBER(C27),C27=MIN($C$27,$D$27,$E$27))"
-            },
-            {
-              "cell": "D27",
-              "formula": "=AND(ISNUMBER(D27),D27=MIN($C$27,$D$27,$E$27))"
-            },
-            {
-              "cell": "E27",
-              "formula": "=AND(ISNUMBER(E27),E27=MIN($C$27,$D$27,$E$27))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 28,
-          "cells": [
-            "C28",
-            "D28",
-            "E28"
-          ],
-          "expected_winners": [
-            "C28",
-            "D28"
-          ],
-          "rules": [
-            {
-              "cell": "C28",
-              "formula": "=AND(ISNUMBER(C28),C28=MIN($C$28,$D$28,$E$28))"
-            },
-            {
-              "cell": "D28",
-              "formula": "=AND(ISNUMBER(D28),D28=MIN($C$28,$D$28,$E$28))"
-            },
-            {
-              "cell": "E28",
-              "formula": "=AND(ISNUMBER(E28),E28=MIN($C$28,$D$28,$E$28))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 29,
-          "cells": [
-            "C29",
-            "D29",
-            "E29"
-          ],
-          "expected_winners": [
-            "C29",
-            "D29"
-          ],
-          "rules": [
-            {
-              "cell": "C29",
-              "formula": "=AND(ISNUMBER(C29),C29=MIN($C$29,$D$29,$E$29))"
-            },
-            {
-              "cell": "D29",
-              "formula": "=AND(ISNUMBER(D29),D29=MIN($C$29,$D$29,$E$29))"
-            },
-            {
-              "cell": "E29",
-              "formula": "=AND(ISNUMBER(E29),E29=MIN($C$29,$D$29,$E$29))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 31,
-          "cells": [
-            "C31",
-            "D31",
-            "E31"
-          ],
-          "expected_winners": [
-            "D31"
-          ],
-          "rules": [
-            {
-              "cell": "C31",
-              "formula": "=AND(ISNUMBER(C31),C31=MIN($C$31,$D$31,$E$31))"
-            },
-            {
-              "cell": "D31",
-              "formula": "=AND(ISNUMBER(D31),D31=MIN($C$31,$D$31,$E$31))"
-            },
-            {
-              "cell": "E31",
-              "formula": "=AND(ISNUMBER(E31),E31=MIN($C$31,$D$31,$E$31))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7"
-          ],
-          "expected_winners": [
-            "D7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8"
-          ],
-          "expected_winners": [
-            "D8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9"
-          ],
-          "expected_winners": [
-            "D9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10"
-          ],
-          "expected_winners": [
-            "D10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11"
-          ],
-          "expected_winners": [
-            "C11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12"
-          ],
-          "expected_winners": [
-            "C12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 13,
-          "cells": [
-            "C13",
-            "D13"
-          ],
-          "expected_winners": [
-            "C13"
-          ],
-          "rules": [
-            {
-              "cell": "C13",
-              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13))"
-            },
-            {
-              "cell": "D13",
-              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13))"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
-      "sha256": "b09c023bb5d19ff983771a12b7d8a6cd5f2739c01c073ff609dbcc9163f18113",
-      "generation_receipt": "validation/workbook_publication_20261127.json",
-      "generation_edition": "2026-11-27",
-      "checked_cells": 184,
-      "formula_totals": 3,
-      "recalculation_change_restore": true,
-      "formula_errors": 0,
-      "sheets": [
-        "Примеры",
-        "Реализации"
-      ],
-      "renders": [
-        {
-          "sheet": "Примеры",
-          "range": "A1:F52",
-          "file": "examples__julia_comparison__LMX_Comparison_Julia_Примеры.png"
-        },
-        {
-          "sheet": "Реализации",
-          "range": "A1:D23",
-          "file": "examples__julia_comparison__LMX_Comparison_Julia_Реализации.png"
-        }
-      ],
-      "comparison_groups": [
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7",
-            "E7"
-          ],
-          "expected_winners": [
-            "E7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "E7",
-              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8",
-            "E8"
-          ],
-          "expected_winners": [
-            "D8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8))"
-            },
-            {
-              "cell": "E8",
-              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9",
-            "E9"
-          ],
-          "expected_winners": [
-            "E9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "E9",
-              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10",
-            "E10"
-          ],
-          "expected_winners": [
-            "D10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "E10",
-              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11",
-            "E11"
-          ],
-          "expected_winners": [
-            "E11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11))"
-            },
-            {
-              "cell": "E11",
-              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12",
-            "E12"
-          ],
-          "expected_winners": [
-            "E12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "E12",
-              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 13,
-          "cells": [
-            "C13",
-            "D13",
-            "E13"
-          ],
-          "expected_winners": [
-            "E13"
-          ],
-          "rules": [
-            {
-              "cell": "C13",
-              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13,$E$13))"
-            },
-            {
-              "cell": "D13",
-              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13,$E$13))"
-            },
-            {
-              "cell": "E13",
-              "formula": "=AND(ISNUMBER(E13),E13=MIN($C$13,$D$13,$E$13))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 14,
-          "cells": [
-            "C14",
-            "D14",
-            "E14"
-          ],
-          "expected_winners": [
-            "E14"
-          ],
-          "rules": [
-            {
-              "cell": "C14",
-              "formula": "=AND(ISNUMBER(C14),C14=MIN($C$14,$D$14,$E$14))"
-            },
-            {
-              "cell": "D14",
-              "formula": "=AND(ISNUMBER(D14),D14=MIN($C$14,$D$14,$E$14))"
-            },
-            {
-              "cell": "E14",
-              "formula": "=AND(ISNUMBER(E14),E14=MIN($C$14,$D$14,$E$14))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 15,
-          "cells": [
-            "C15",
-            "D15",
-            "E15"
-          ],
-          "expected_winners": [
-            "E15"
-          ],
-          "rules": [
-            {
-              "cell": "C15",
-              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "D15",
-              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "E15",
-              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 16,
-          "cells": [
-            "C16",
-            "D16",
-            "E16"
-          ],
-          "expected_winners": [
-            "E16"
-          ],
-          "rules": [
-            {
-              "cell": "C16",
-              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "D16",
-              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "E16",
-              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 17,
-          "cells": [
-            "C17",
-            "D17",
-            "E17"
-          ],
-          "expected_winners": [
-            "E17"
-          ],
-          "rules": [
-            {
-              "cell": "C17",
-              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "D17",
-              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "E17",
-              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 18,
-          "cells": [
-            "C18",
-            "D18",
-            "E18"
-          ],
-          "expected_winners": [
-            "E18"
-          ],
-          "rules": [
-            {
-              "cell": "C18",
-              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "D18",
-              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "E18",
-              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 19,
-          "cells": [
-            "C19",
-            "D19",
-            "E19"
-          ],
-          "expected_winners": [
-            "E19"
-          ],
-          "rules": [
-            {
-              "cell": "C19",
-              "formula": "=AND(ISNUMBER(C19),C19=MIN($C$19,$D$19,$E$19))"
-            },
-            {
-              "cell": "D19",
-              "formula": "=AND(ISNUMBER(D19),D19=MIN($C$19,$D$19,$E$19))"
-            },
-            {
-              "cell": "E19",
-              "formula": "=AND(ISNUMBER(E19),E19=MIN($C$19,$D$19,$E$19))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 20,
-          "cells": [
-            "C20",
-            "D20",
-            "E20"
-          ],
-          "expected_winners": [
-            "E20"
-          ],
-          "rules": [
-            {
-              "cell": "C20",
-              "formula": "=AND(ISNUMBER(C20),C20=MIN($C$20,$D$20,$E$20))"
-            },
-            {
-              "cell": "D20",
-              "formula": "=AND(ISNUMBER(D20),D20=MIN($C$20,$D$20,$E$20))"
-            },
-            {
-              "cell": "E20",
-              "formula": "=AND(ISNUMBER(E20),E20=MIN($C$20,$D$20,$E$20))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 21,
-          "cells": [
-            "C21",
-            "D21",
-            "E21"
-          ],
-          "expected_winners": [
-            "E21"
-          ],
-          "rules": [
-            {
-              "cell": "C21",
-              "formula": "=AND(ISNUMBER(C21),C21=MIN($C$21,$D$21,$E$21))"
-            },
-            {
-              "cell": "D21",
-              "formula": "=AND(ISNUMBER(D21),D21=MIN($C$21,$D$21,$E$21))"
-            },
-            {
-              "cell": "E21",
-              "formula": "=AND(ISNUMBER(E21),E21=MIN($C$21,$D$21,$E$21))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 22,
-          "cells": [
-            "C22",
-            "D22",
-            "E22"
-          ],
-          "expected_winners": [
-            "E22"
-          ],
-          "rules": [
-            {
-              "cell": "C22",
-              "formula": "=AND(ISNUMBER(C22),C22=MIN($C$22,$D$22,$E$22))"
-            },
-            {
-              "cell": "D22",
-              "formula": "=AND(ISNUMBER(D22),D22=MIN($C$22,$D$22,$E$22))"
-            },
-            {
-              "cell": "E22",
-              "formula": "=AND(ISNUMBER(E22),E22=MIN($C$22,$D$22,$E$22))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 23,
-          "cells": [
-            "C23",
-            "D23",
-            "E23"
-          ],
-          "expected_winners": [
-            "E23"
-          ],
-          "rules": [
-            {
-              "cell": "C23",
-              "formula": "=AND(ISNUMBER(C23),C23=MIN($C$23,$D$23,$E$23))"
-            },
-            {
-              "cell": "D23",
-              "formula": "=AND(ISNUMBER(D23),D23=MIN($C$23,$D$23,$E$23))"
-            },
-            {
-              "cell": "E23",
-              "formula": "=AND(ISNUMBER(E23),E23=MIN($C$23,$D$23,$E$23))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 24,
-          "cells": [
-            "C24",
-            "D24",
-            "E24"
-          ],
-          "expected_winners": [
-            "D24"
-          ],
-          "rules": [
-            {
-              "cell": "C24",
-              "formula": "=AND(ISNUMBER(C24),C24=MIN($C$24,$D$24,$E$24))"
-            },
-            {
-              "cell": "D24",
-              "formula": "=AND(ISNUMBER(D24),D24=MIN($C$24,$D$24,$E$24))"
-            },
-            {
-              "cell": "E24",
-              "formula": "=AND(ISNUMBER(E24),E24=MIN($C$24,$D$24,$E$24))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 25,
-          "cells": [
-            "C25",
-            "D25",
-            "E25"
-          ],
-          "expected_winners": [
-            "E25"
-          ],
-          "rules": [
-            {
-              "cell": "C25",
-              "formula": "=AND(ISNUMBER(C25),C25=MIN($C$25,$D$25,$E$25))"
-            },
-            {
-              "cell": "D25",
-              "formula": "=AND(ISNUMBER(D25),D25=MIN($C$25,$D$25,$E$25))"
-            },
-            {
-              "cell": "E25",
-              "formula": "=AND(ISNUMBER(E25),E25=MIN($C$25,$D$25,$E$25))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 26,
-          "cells": [
-            "C26",
-            "D26",
-            "E26"
-          ],
-          "expected_winners": [
-            "E26"
-          ],
-          "rules": [
-            {
-              "cell": "C26",
-              "formula": "=AND(ISNUMBER(C26),C26=MIN($C$26,$D$26,$E$26))"
-            },
-            {
-              "cell": "D26",
-              "formula": "=AND(ISNUMBER(D26),D26=MIN($C$26,$D$26,$E$26))"
-            },
-            {
-              "cell": "E26",
-              "formula": "=AND(ISNUMBER(E26),E26=MIN($C$26,$D$26,$E$26))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 27,
-          "cells": [
-            "C27",
-            "D27",
-            "E27"
-          ],
-          "expected_winners": [
-            "E27"
-          ],
-          "rules": [
-            {
-              "cell": "C27",
-              "formula": "=AND(ISNUMBER(C27),C27=MIN($C$27,$D$27,$E$27))"
-            },
-            {
-              "cell": "D27",
-              "formula": "=AND(ISNUMBER(D27),D27=MIN($C$27,$D$27,$E$27))"
-            },
-            {
-              "cell": "E27",
-              "formula": "=AND(ISNUMBER(E27),E27=MIN($C$27,$D$27,$E$27))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 28,
-          "cells": [
-            "C28",
-            "D28",
-            "E28"
-          ],
-          "expected_winners": [
-            "E28"
-          ],
-          "rules": [
-            {
-              "cell": "C28",
-              "formula": "=AND(ISNUMBER(C28),C28=MIN($C$28,$D$28,$E$28))"
-            },
-            {
-              "cell": "D28",
-              "formula": "=AND(ISNUMBER(D28),D28=MIN($C$28,$D$28,$E$28))"
-            },
-            {
-              "cell": "E28",
-              "formula": "=AND(ISNUMBER(E28),E28=MIN($C$28,$D$28,$E$28))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 29,
-          "cells": [
-            "C29",
-            "D29",
-            "E29"
-          ],
-          "expected_winners": [
-            "E29"
-          ],
-          "rules": [
-            {
-              "cell": "C29",
-              "formula": "=AND(ISNUMBER(C29),C29=MIN($C$29,$D$29,$E$29))"
-            },
-            {
-              "cell": "D29",
-              "formula": "=AND(ISNUMBER(D29),D29=MIN($C$29,$D$29,$E$29))"
-            },
-            {
-              "cell": "E29",
-              "formula": "=AND(ISNUMBER(E29),E29=MIN($C$29,$D$29,$E$29))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 30,
-          "cells": [
-            "C30",
-            "D30",
-            "E30"
-          ],
-          "expected_winners": [
-            "E30"
-          ],
-          "rules": [
-            {
-              "cell": "C30",
-              "formula": "=AND(ISNUMBER(C30),C30=MIN($C$30,$D$30,$E$30))"
-            },
-            {
-              "cell": "D30",
-              "formula": "=AND(ISNUMBER(D30),D30=MIN($C$30,$D$30,$E$30))"
-            },
-            {
-              "cell": "E30",
-              "formula": "=AND(ISNUMBER(E30),E30=MIN($C$30,$D$30,$E$30))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 31,
-          "cells": [
-            "C31",
-            "D31",
-            "E31"
-          ],
-          "expected_winners": [
-            "E31"
-          ],
-          "rules": [
-            {
-              "cell": "C31",
-              "formula": "=AND(ISNUMBER(C31),C31=MIN($C$31,$D$31,$E$31))"
-            },
-            {
-              "cell": "D31",
-              "formula": "=AND(ISNUMBER(D31),D31=MIN($C$31,$D$31,$E$31))"
-            },
-            {
-              "cell": "E31",
-              "formula": "=AND(ISNUMBER(E31),E31=MIN($C$31,$D$31,$E$31))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 32,
-          "cells": [
-            "C32",
-            "D32",
-            "E32"
-          ],
-          "expected_winners": [
-            "E32"
-          ],
-          "rules": [
-            {
-              "cell": "C32",
-              "formula": "=AND(ISNUMBER(C32),C32=MIN($C$32,$D$32,$E$32))"
-            },
-            {
-              "cell": "D32",
-              "formula": "=AND(ISNUMBER(D32),D32=MIN($C$32,$D$32,$E$32))"
-            },
-            {
-              "cell": "E32",
-              "formula": "=AND(ISNUMBER(E32),E32=MIN($C$32,$D$32,$E$32))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 33,
-          "cells": [
-            "C33",
-            "D33",
-            "E33"
-          ],
-          "expected_winners": [
-            "E33"
-          ],
-          "rules": [
-            {
-              "cell": "C33",
-              "formula": "=AND(ISNUMBER(C33),C33=MIN($C$33,$D$33,$E$33))"
-            },
-            {
-              "cell": "D33",
-              "formula": "=AND(ISNUMBER(D33),D33=MIN($C$33,$D$33,$E$33))"
-            },
-            {
-              "cell": "E33",
-              "formula": "=AND(ISNUMBER(E33),E33=MIN($C$33,$D$33,$E$33))"
-            }
-          ]
-        },
-        {
-          "sheet": "Примеры",
-          "table": "Прикладные сценарии",
-          "row": 34,
-          "cells": [
-            "C34",
-            "D34",
-            "E34"
-          ],
-          "expected_winners": [
-            "E34"
-          ],
-          "rules": [
-            {
-              "cell": "C34",
-              "formula": "=AND(ISNUMBER(C34),C34=MIN($C$34,$D$34,$E$34))"
-            },
-            {
-              "cell": "D34",
-              "formula": "=AND(ISNUMBER(D34),D34=MIN($C$34,$D$34,$E$34))"
-            },
-            {
-              "cell": "E34",
-              "formula": "=AND(ISNUMBER(E34),E34=MIN($C$34,$D$34,$E$34))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7"
-          ],
-          "expected_winners": [
-            "D7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8"
-          ],
-          "expected_winners": [
-            "D8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9"
-          ],
-          "expected_winners": [
-            "D9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Реализации",
-          "table": "Общие реализации библиотеки",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10"
-          ],
-          "expected_winners": [
-            "D10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10))"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
-      "sha256": "e710a7e89bb40824c1d6afb1ef3cb0b525f0f924f9dd667885dde7016a050e2c",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
-      "checked_cells": 50,
-      "formula_totals": 4,
-      "recalculation_change_restore": true,
-      "formula_errors": 0,
-      "sheets": [
-        "Сравнение"
-      ],
-      "renders": [
-        {
-          "sheet": "Сравнение",
-          "range": "A1:F41",
-          "file": "09_functional_computation__LMX_Comparison_09_functional_computation_Сравнение.png"
-        }
-      ],
-      "comparison_groups": [
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX: один договор",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7",
-            "E7",
-            "F7"
-          ],
-          "expected_winners": [
-            "E7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7,$F$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7,$F$7))"
-            },
-            {
-              "cell": "E7",
-              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7,$F$7))"
-            },
-            {
-              "cell": "F7",
-              "formula": "=AND(ISNUMBER(F7),F7=MIN($C$7,$D$7,$E$7,$F$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX: один договор",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8",
-            "E8",
-            "F8"
-          ],
-          "expected_winners": [
-            "C8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8,$F$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8,$F$8))"
-            },
-            {
-              "cell": "E8",
-              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8,$F$8))"
-            },
-            {
-              "cell": "F8",
-              "formula": "=AND(ISNUMBER(F8),F8=MIN($C$8,$D$8,$E$8,$F$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX: один договор",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9",
-            "E9",
-            "F9"
-          ],
-          "expected_winners": [
-            "F9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9,$F$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9,$F$9))"
-            },
-            {
-              "cell": "E9",
-              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9,$F$9))"
-            },
-            {
-              "cell": "F9",
-              "formula": "=AND(ISNUMBER(F9),F9=MIN($C$9,$D$9,$E$9,$F$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX: один договор",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10",
-            "E10",
-            "F10"
-          ],
-          "expected_winners": [
-            "E10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10,$F$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10,$F$10))"
-            },
-            {
-              "cell": "E10",
-              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10,$F$10))"
-            },
-            {
-              "cell": "F10",
-              "formula": "=AND(ISNUMBER(F10),F10=MIN($C$10,$D$10,$E$10,$F$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Два стиля LMX: один договор",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11",
-            "E11",
-            "F11"
-          ],
-          "expected_winners": [
-            "F11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11,$F$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11,$F$11))"
-            },
-            {
-              "cell": "E11",
-              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11,$F$11))"
-            },
-            {
-              "cell": "F11",
-              "formula": "=AND(ISNUMBER(F11),F11=MIN($C$11,$D$11,$E$11,$F$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Общие реализации библиотеки",
-          "row": 15,
-          "cells": [
-            "C15",
-            "D15",
-            "E15"
-          ],
-          "expected_winners": [
-            "E15"
-          ],
-          "rules": [
-            {
-              "cell": "C15",
-              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "D15",
-              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "E15",
-              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Общие реализации библиотеки",
-          "row": 16,
-          "cells": [
-            "C16",
-            "D16",
-            "E16"
-          ],
-          "expected_winners": [
-            "D16"
-          ],
-          "rules": [
-            {
-              "cell": "C16",
-              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "D16",
-              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "E16",
-              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Общие реализации библиотеки",
-          "row": 17,
-          "cells": [
-            "C17",
-            "D17",
-            "E17"
-          ],
-          "expected_winners": [
-            "C17"
-          ],
-          "rules": [
-            {
-              "cell": "C17",
-              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "D17",
-              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "E17",
-              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Общие реализации библиотеки",
-          "row": 18,
-          "cells": [
-            "C18",
-            "D18",
-            "E18"
-          ],
-          "expected_winners": [
-            "E18"
-          ],
-          "rules": [
-            {
-              "cell": "C18",
-              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "D18",
-              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "E18",
-              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
-            }
-          ]
-        }
       ]
     },
     {
       "file": "examples/STATISTICS.xlsx",
-      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sha256": "e929471e58712b2bbacdb4f8d94a691ce4b5b5162927b005bdcac47e8cbb3981",
       "generation_receipt": "validation/workbook_publication_20261129.json",
       "generation_edition": "2026-11-29",
       "checked_cells": 738,
@@ -9411,7 +7701,7 @@
             "E26"
           ],
           "expected_winners": [
-            "D26"
+            "E26"
           ],
           "rules": [
             {
@@ -9539,8 +7829,1336 @@
       ]
     },
     {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "sha256": "3e82bb30b57fa5e5a2824efb02f1ec7b8316146ec70c69500953b6c6db05b79d",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "checked_cells": 178,
+      "formula_totals": 3,
+      "recalculation_change_restore": true,
+      "formula_errors": 0,
+      "sheets": [
+        "Примеры",
+        "Реализации"
+      ],
+      "renders": [
+        {
+          "sheet": "Примеры",
+          "range": "A1:F49",
+          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Примеры.png"
+        },
+        {
+          "sheet": "Реализации",
+          "range": "A1:D26",
+          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Реализации.png"
+        }
+      ],
+      "comparison_groups": [
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7",
+            "E7"
+          ],
+          "expected_winners": [
+            "C7",
+            "D7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "E7",
+              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9",
+            "E9"
+          ],
+          "expected_winners": [
+            "E9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "E9",
+              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10",
+            "E10"
+          ],
+          "expected_winners": [
+            "E10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "E10",
+              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12",
+            "E12"
+          ],
+          "expected_winners": [
+            "E12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "E12",
+              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 25,
+          "cells": [
+            "C25",
+            "D25",
+            "E25"
+          ],
+          "expected_winners": [
+            "E25"
+          ],
+          "rules": [
+            {
+              "cell": "C25",
+              "formula": "=AND(ISNUMBER(C25),C25=MIN($C$25,$D$25,$E$25))"
+            },
+            {
+              "cell": "D25",
+              "formula": "=AND(ISNUMBER(D25),D25=MIN($C$25,$D$25,$E$25))"
+            },
+            {
+              "cell": "E25",
+              "formula": "=AND(ISNUMBER(E25),E25=MIN($C$25,$D$25,$E$25))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 26,
+          "cells": [
+            "C26",
+            "D26",
+            "E26"
+          ],
+          "expected_winners": [
+            "D26"
+          ],
+          "rules": [
+            {
+              "cell": "C26",
+              "formula": "=AND(ISNUMBER(C26),C26=MIN($C$26,$D$26,$E$26))"
+            },
+            {
+              "cell": "D26",
+              "formula": "=AND(ISNUMBER(D26),D26=MIN($C$26,$D$26,$E$26))"
+            },
+            {
+              "cell": "E26",
+              "formula": "=AND(ISNUMBER(E26),E26=MIN($C$26,$D$26,$E$26))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 27,
+          "cells": [
+            "C27",
+            "D27",
+            "E27"
+          ],
+          "expected_winners": [
+            "C27",
+            "D27"
+          ],
+          "rules": [
+            {
+              "cell": "C27",
+              "formula": "=AND(ISNUMBER(C27),C27=MIN($C$27,$D$27,$E$27))"
+            },
+            {
+              "cell": "D27",
+              "formula": "=AND(ISNUMBER(D27),D27=MIN($C$27,$D$27,$E$27))"
+            },
+            {
+              "cell": "E27",
+              "formula": "=AND(ISNUMBER(E27),E27=MIN($C$27,$D$27,$E$27))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 28,
+          "cells": [
+            "C28",
+            "D28",
+            "E28"
+          ],
+          "expected_winners": [
+            "C28",
+            "D28"
+          ],
+          "rules": [
+            {
+              "cell": "C28",
+              "formula": "=AND(ISNUMBER(C28),C28=MIN($C$28,$D$28,$E$28))"
+            },
+            {
+              "cell": "D28",
+              "formula": "=AND(ISNUMBER(D28),D28=MIN($C$28,$D$28,$E$28))"
+            },
+            {
+              "cell": "E28",
+              "formula": "=AND(ISNUMBER(E28),E28=MIN($C$28,$D$28,$E$28))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 29,
+          "cells": [
+            "C29",
+            "D29",
+            "E29"
+          ],
+          "expected_winners": [
+            "C29",
+            "D29"
+          ],
+          "rules": [
+            {
+              "cell": "C29",
+              "formula": "=AND(ISNUMBER(C29),C29=MIN($C$29,$D$29,$E$29))"
+            },
+            {
+              "cell": "D29",
+              "formula": "=AND(ISNUMBER(D29),D29=MIN($C$29,$D$29,$E$29))"
+            },
+            {
+              "cell": "E29",
+              "formula": "=AND(ISNUMBER(E29),E29=MIN($C$29,$D$29,$E$29))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 31,
+          "cells": [
+            "C31",
+            "D31",
+            "E31"
+          ],
+          "expected_winners": [
+            "D31"
+          ],
+          "rules": [
+            {
+              "cell": "C31",
+              "formula": "=AND(ISNUMBER(C31),C31=MIN($C$31,$D$31,$E$31))"
+            },
+            {
+              "cell": "D31",
+              "formula": "=AND(ISNUMBER(D31),D31=MIN($C$31,$D$31,$E$31))"
+            },
+            {
+              "cell": "E31",
+              "formula": "=AND(ISNUMBER(E31),E31=MIN($C$31,$D$31,$E$31))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7"
+          ],
+          "expected_winners": [
+            "D7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8"
+          ],
+          "expected_winners": [
+            "D8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9"
+          ],
+          "expected_winners": [
+            "D9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10"
+          ],
+          "expected_winners": [
+            "D10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11"
+          ],
+          "expected_winners": [
+            "C11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12"
+          ],
+          "expected_winners": [
+            "C12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 13,
+          "cells": [
+            "C13",
+            "D13"
+          ],
+          "expected_winners": [
+            "C13"
+          ],
+          "rules": [
+            {
+              "cell": "C13",
+              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13))"
+            },
+            {
+              "cell": "D13",
+              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
+      "sha256": "76520b3a8d6c7f63b0b1fc589ffb92ebe210b1dcdceba41626c5b5854e974a86",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "checked_cells": 184,
+      "formula_totals": 3,
+      "recalculation_change_restore": true,
+      "formula_errors": 0,
+      "sheets": [
+        "Примеры",
+        "Реализации"
+      ],
+      "renders": [
+        {
+          "sheet": "Примеры",
+          "range": "A1:F52",
+          "file": "examples__julia_comparison__LMX_Comparison_Julia_Примеры.png"
+        },
+        {
+          "sheet": "Реализации",
+          "range": "A1:D23",
+          "file": "examples__julia_comparison__LMX_Comparison_Julia_Реализации.png"
+        }
+      ],
+      "comparison_groups": [
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7",
+            "E7"
+          ],
+          "expected_winners": [
+            "E7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "E7",
+              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8",
+            "E8"
+          ],
+          "expected_winners": [
+            "D8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8))"
+            },
+            {
+              "cell": "E8",
+              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9",
+            "E9"
+          ],
+          "expected_winners": [
+            "E9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "E9",
+              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10",
+            "E10"
+          ],
+          "expected_winners": [
+            "D10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "E10",
+              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11",
+            "E11"
+          ],
+          "expected_winners": [
+            "E11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11))"
+            },
+            {
+              "cell": "E11",
+              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12",
+            "E12"
+          ],
+          "expected_winners": [
+            "E12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "E12",
+              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 13,
+          "cells": [
+            "C13",
+            "D13",
+            "E13"
+          ],
+          "expected_winners": [
+            "E13"
+          ],
+          "rules": [
+            {
+              "cell": "C13",
+              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13,$E$13))"
+            },
+            {
+              "cell": "D13",
+              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13,$E$13))"
+            },
+            {
+              "cell": "E13",
+              "formula": "=AND(ISNUMBER(E13),E13=MIN($C$13,$D$13,$E$13))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 14,
+          "cells": [
+            "C14",
+            "D14",
+            "E14"
+          ],
+          "expected_winners": [
+            "E14"
+          ],
+          "rules": [
+            {
+              "cell": "C14",
+              "formula": "=AND(ISNUMBER(C14),C14=MIN($C$14,$D$14,$E$14))"
+            },
+            {
+              "cell": "D14",
+              "formula": "=AND(ISNUMBER(D14),D14=MIN($C$14,$D$14,$E$14))"
+            },
+            {
+              "cell": "E14",
+              "formula": "=AND(ISNUMBER(E14),E14=MIN($C$14,$D$14,$E$14))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 15,
+          "cells": [
+            "C15",
+            "D15",
+            "E15"
+          ],
+          "expected_winners": [
+            "E15"
+          ],
+          "rules": [
+            {
+              "cell": "C15",
+              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "D15",
+              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "E15",
+              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 16,
+          "cells": [
+            "C16",
+            "D16",
+            "E16"
+          ],
+          "expected_winners": [
+            "E16"
+          ],
+          "rules": [
+            {
+              "cell": "C16",
+              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "D16",
+              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "E16",
+              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 17,
+          "cells": [
+            "C17",
+            "D17",
+            "E17"
+          ],
+          "expected_winners": [
+            "E17"
+          ],
+          "rules": [
+            {
+              "cell": "C17",
+              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "D17",
+              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "E17",
+              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 18,
+          "cells": [
+            "C18",
+            "D18",
+            "E18"
+          ],
+          "expected_winners": [
+            "E18"
+          ],
+          "rules": [
+            {
+              "cell": "C18",
+              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "D18",
+              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "E18",
+              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 19,
+          "cells": [
+            "C19",
+            "D19",
+            "E19"
+          ],
+          "expected_winners": [
+            "E19"
+          ],
+          "rules": [
+            {
+              "cell": "C19",
+              "formula": "=AND(ISNUMBER(C19),C19=MIN($C$19,$D$19,$E$19))"
+            },
+            {
+              "cell": "D19",
+              "formula": "=AND(ISNUMBER(D19),D19=MIN($C$19,$D$19,$E$19))"
+            },
+            {
+              "cell": "E19",
+              "formula": "=AND(ISNUMBER(E19),E19=MIN($C$19,$D$19,$E$19))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 20,
+          "cells": [
+            "C20",
+            "D20",
+            "E20"
+          ],
+          "expected_winners": [
+            "E20"
+          ],
+          "rules": [
+            {
+              "cell": "C20",
+              "formula": "=AND(ISNUMBER(C20),C20=MIN($C$20,$D$20,$E$20))"
+            },
+            {
+              "cell": "D20",
+              "formula": "=AND(ISNUMBER(D20),D20=MIN($C$20,$D$20,$E$20))"
+            },
+            {
+              "cell": "E20",
+              "formula": "=AND(ISNUMBER(E20),E20=MIN($C$20,$D$20,$E$20))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 21,
+          "cells": [
+            "C21",
+            "D21",
+            "E21"
+          ],
+          "expected_winners": [
+            "E21"
+          ],
+          "rules": [
+            {
+              "cell": "C21",
+              "formula": "=AND(ISNUMBER(C21),C21=MIN($C$21,$D$21,$E$21))"
+            },
+            {
+              "cell": "D21",
+              "formula": "=AND(ISNUMBER(D21),D21=MIN($C$21,$D$21,$E$21))"
+            },
+            {
+              "cell": "E21",
+              "formula": "=AND(ISNUMBER(E21),E21=MIN($C$21,$D$21,$E$21))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 22,
+          "cells": [
+            "C22",
+            "D22",
+            "E22"
+          ],
+          "expected_winners": [
+            "E22"
+          ],
+          "rules": [
+            {
+              "cell": "C22",
+              "formula": "=AND(ISNUMBER(C22),C22=MIN($C$22,$D$22,$E$22))"
+            },
+            {
+              "cell": "D22",
+              "formula": "=AND(ISNUMBER(D22),D22=MIN($C$22,$D$22,$E$22))"
+            },
+            {
+              "cell": "E22",
+              "formula": "=AND(ISNUMBER(E22),E22=MIN($C$22,$D$22,$E$22))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 23,
+          "cells": [
+            "C23",
+            "D23",
+            "E23"
+          ],
+          "expected_winners": [
+            "E23"
+          ],
+          "rules": [
+            {
+              "cell": "C23",
+              "formula": "=AND(ISNUMBER(C23),C23=MIN($C$23,$D$23,$E$23))"
+            },
+            {
+              "cell": "D23",
+              "formula": "=AND(ISNUMBER(D23),D23=MIN($C$23,$D$23,$E$23))"
+            },
+            {
+              "cell": "E23",
+              "formula": "=AND(ISNUMBER(E23),E23=MIN($C$23,$D$23,$E$23))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 24,
+          "cells": [
+            "C24",
+            "D24",
+            "E24"
+          ],
+          "expected_winners": [
+            "D24"
+          ],
+          "rules": [
+            {
+              "cell": "C24",
+              "formula": "=AND(ISNUMBER(C24),C24=MIN($C$24,$D$24,$E$24))"
+            },
+            {
+              "cell": "D24",
+              "formula": "=AND(ISNUMBER(D24),D24=MIN($C$24,$D$24,$E$24))"
+            },
+            {
+              "cell": "E24",
+              "formula": "=AND(ISNUMBER(E24),E24=MIN($C$24,$D$24,$E$24))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 25,
+          "cells": [
+            "C25",
+            "D25",
+            "E25"
+          ],
+          "expected_winners": [
+            "E25"
+          ],
+          "rules": [
+            {
+              "cell": "C25",
+              "formula": "=AND(ISNUMBER(C25),C25=MIN($C$25,$D$25,$E$25))"
+            },
+            {
+              "cell": "D25",
+              "formula": "=AND(ISNUMBER(D25),D25=MIN($C$25,$D$25,$E$25))"
+            },
+            {
+              "cell": "E25",
+              "formula": "=AND(ISNUMBER(E25),E25=MIN($C$25,$D$25,$E$25))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 26,
+          "cells": [
+            "C26",
+            "D26",
+            "E26"
+          ],
+          "expected_winners": [
+            "E26"
+          ],
+          "rules": [
+            {
+              "cell": "C26",
+              "formula": "=AND(ISNUMBER(C26),C26=MIN($C$26,$D$26,$E$26))"
+            },
+            {
+              "cell": "D26",
+              "formula": "=AND(ISNUMBER(D26),D26=MIN($C$26,$D$26,$E$26))"
+            },
+            {
+              "cell": "E26",
+              "formula": "=AND(ISNUMBER(E26),E26=MIN($C$26,$D$26,$E$26))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 27,
+          "cells": [
+            "C27",
+            "D27",
+            "E27"
+          ],
+          "expected_winners": [
+            "E27"
+          ],
+          "rules": [
+            {
+              "cell": "C27",
+              "formula": "=AND(ISNUMBER(C27),C27=MIN($C$27,$D$27,$E$27))"
+            },
+            {
+              "cell": "D27",
+              "formula": "=AND(ISNUMBER(D27),D27=MIN($C$27,$D$27,$E$27))"
+            },
+            {
+              "cell": "E27",
+              "formula": "=AND(ISNUMBER(E27),E27=MIN($C$27,$D$27,$E$27))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 28,
+          "cells": [
+            "C28",
+            "D28",
+            "E28"
+          ],
+          "expected_winners": [
+            "E28"
+          ],
+          "rules": [
+            {
+              "cell": "C28",
+              "formula": "=AND(ISNUMBER(C28),C28=MIN($C$28,$D$28,$E$28))"
+            },
+            {
+              "cell": "D28",
+              "formula": "=AND(ISNUMBER(D28),D28=MIN($C$28,$D$28,$E$28))"
+            },
+            {
+              "cell": "E28",
+              "formula": "=AND(ISNUMBER(E28),E28=MIN($C$28,$D$28,$E$28))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 29,
+          "cells": [
+            "C29",
+            "D29",
+            "E29"
+          ],
+          "expected_winners": [
+            "E29"
+          ],
+          "rules": [
+            {
+              "cell": "C29",
+              "formula": "=AND(ISNUMBER(C29),C29=MIN($C$29,$D$29,$E$29))"
+            },
+            {
+              "cell": "D29",
+              "formula": "=AND(ISNUMBER(D29),D29=MIN($C$29,$D$29,$E$29))"
+            },
+            {
+              "cell": "E29",
+              "formula": "=AND(ISNUMBER(E29),E29=MIN($C$29,$D$29,$E$29))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 30,
+          "cells": [
+            "C30",
+            "D30",
+            "E30"
+          ],
+          "expected_winners": [
+            "E30"
+          ],
+          "rules": [
+            {
+              "cell": "C30",
+              "formula": "=AND(ISNUMBER(C30),C30=MIN($C$30,$D$30,$E$30))"
+            },
+            {
+              "cell": "D30",
+              "formula": "=AND(ISNUMBER(D30),D30=MIN($C$30,$D$30,$E$30))"
+            },
+            {
+              "cell": "E30",
+              "formula": "=AND(ISNUMBER(E30),E30=MIN($C$30,$D$30,$E$30))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 31,
+          "cells": [
+            "C31",
+            "D31",
+            "E31"
+          ],
+          "expected_winners": [
+            "E31"
+          ],
+          "rules": [
+            {
+              "cell": "C31",
+              "formula": "=AND(ISNUMBER(C31),C31=MIN($C$31,$D$31,$E$31))"
+            },
+            {
+              "cell": "D31",
+              "formula": "=AND(ISNUMBER(D31),D31=MIN($C$31,$D$31,$E$31))"
+            },
+            {
+              "cell": "E31",
+              "formula": "=AND(ISNUMBER(E31),E31=MIN($C$31,$D$31,$E$31))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 32,
+          "cells": [
+            "C32",
+            "D32",
+            "E32"
+          ],
+          "expected_winners": [
+            "E32"
+          ],
+          "rules": [
+            {
+              "cell": "C32",
+              "formula": "=AND(ISNUMBER(C32),C32=MIN($C$32,$D$32,$E$32))"
+            },
+            {
+              "cell": "D32",
+              "formula": "=AND(ISNUMBER(D32),D32=MIN($C$32,$D$32,$E$32))"
+            },
+            {
+              "cell": "E32",
+              "formula": "=AND(ISNUMBER(E32),E32=MIN($C$32,$D$32,$E$32))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 33,
+          "cells": [
+            "C33",
+            "D33",
+            "E33"
+          ],
+          "expected_winners": [
+            "E33"
+          ],
+          "rules": [
+            {
+              "cell": "C33",
+              "formula": "=AND(ISNUMBER(C33),C33=MIN($C$33,$D$33,$E$33))"
+            },
+            {
+              "cell": "D33",
+              "formula": "=AND(ISNUMBER(D33),D33=MIN($C$33,$D$33,$E$33))"
+            },
+            {
+              "cell": "E33",
+              "formula": "=AND(ISNUMBER(E33),E33=MIN($C$33,$D$33,$E$33))"
+            }
+          ]
+        },
+        {
+          "sheet": "Примеры",
+          "table": "Прикладные сценарии",
+          "row": 34,
+          "cells": [
+            "C34",
+            "D34",
+            "E34"
+          ],
+          "expected_winners": [
+            "E34"
+          ],
+          "rules": [
+            {
+              "cell": "C34",
+              "formula": "=AND(ISNUMBER(C34),C34=MIN($C$34,$D$34,$E$34))"
+            },
+            {
+              "cell": "D34",
+              "formula": "=AND(ISNUMBER(D34),D34=MIN($C$34,$D$34,$E$34))"
+            },
+            {
+              "cell": "E34",
+              "formula": "=AND(ISNUMBER(E34),E34=MIN($C$34,$D$34,$E$34))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7"
+          ],
+          "expected_winners": [
+            "D7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8"
+          ],
+          "expected_winners": [
+            "D8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9"
+          ],
+          "expected_winners": [
+            "D9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10"
+          ],
+          "expected_winners": [
+            "D10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10))"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
-      "sha256": "a8ebd8f42f6654dee7a23cd5df35160498c9d447fb6d2bd2cc8687502bafd8b0",
+      "sha256": "3161f902f8cce50ed51e6516675cb06c4783d4bed546a9eb3584687ad5103813",
       "generation_receipt": "validation/workbook_publication_20261129.json",
       "generation_edition": "2026-11-29",
       "checked_cells": 178,
@@ -10397,8 +10015,817 @@
       ]
     },
     {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "sha256": "1342da095d524b15a1e860a17019fa30edf354c7ab0b4326f4a45646d9d7d2f6",
+      "generation_receipt": "validation/workbook_publication_20261129.json",
+      "generation_edition": "2026-11-29",
+      "checked_cells": 174,
+      "formula_totals": 3,
+      "recalculation_change_restore": true,
+      "formula_errors": 0,
+      "sheets": [
+        "Сравнения",
+        "Реализации"
+      ],
+      "renders": [
+        {
+          "sheet": "Сравнения",
+          "range": "A1:F49",
+          "file": "examples__SBCL_comparison__LMX_Comparison_SBCL_Сравнения.png"
+        },
+        {
+          "sheet": "Реализации",
+          "range": "A1:D25",
+          "file": "examples__SBCL_comparison__LMX_Comparison_SBCL_Реализации.png"
+        }
+      ],
+      "comparison_groups": [
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7",
+            "E7"
+          ],
+          "expected_winners": [
+            "D7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
+            },
+            {
+              "cell": "E7",
+              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8",
+            "E8"
+          ],
+          "expected_winners": [
+            "E8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8))"
+            },
+            {
+              "cell": "E8",
+              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9",
+            "E9"
+          ],
+          "expected_winners": [
+            "C9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
+            },
+            {
+              "cell": "E9",
+              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10",
+            "E10"
+          ],
+          "expected_winners": [
+            "E10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
+            },
+            {
+              "cell": "E10",
+              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11",
+            "E11"
+          ],
+          "expected_winners": [
+            "E11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11))"
+            },
+            {
+              "cell": "E11",
+              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12",
+            "E12"
+          ],
+          "expected_winners": [
+            "E12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
+            },
+            {
+              "cell": "E12",
+              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 13,
+          "cells": [
+            "C13",
+            "D13",
+            "E13"
+          ],
+          "expected_winners": [
+            "E13"
+          ],
+          "rules": [
+            {
+              "cell": "C13",
+              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13,$E$13))"
+            },
+            {
+              "cell": "D13",
+              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13,$E$13))"
+            },
+            {
+              "cell": "E13",
+              "formula": "=AND(ISNUMBER(E13),E13=MIN($C$13,$D$13,$E$13))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 14,
+          "cells": [
+            "C14",
+            "D14",
+            "E14"
+          ],
+          "expected_winners": [
+            "E14"
+          ],
+          "rules": [
+            {
+              "cell": "C14",
+              "formula": "=AND(ISNUMBER(C14),C14=MIN($C$14,$D$14,$E$14))"
+            },
+            {
+              "cell": "D14",
+              "formula": "=AND(ISNUMBER(D14),D14=MIN($C$14,$D$14,$E$14))"
+            },
+            {
+              "cell": "E14",
+              "formula": "=AND(ISNUMBER(E14),E14=MIN($C$14,$D$14,$E$14))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 15,
+          "cells": [
+            "C15",
+            "D15",
+            "E15"
+          ],
+          "expected_winners": [
+            "E15"
+          ],
+          "rules": [
+            {
+              "cell": "C15",
+              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "D15",
+              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
+            },
+            {
+              "cell": "E15",
+              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 16,
+          "cells": [
+            "C16",
+            "D16",
+            "E16"
+          ],
+          "expected_winners": [
+            "E16"
+          ],
+          "rules": [
+            {
+              "cell": "C16",
+              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "D16",
+              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
+            },
+            {
+              "cell": "E16",
+              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 17,
+          "cells": [
+            "C17",
+            "D17",
+            "E17"
+          ],
+          "expected_winners": [
+            "E17"
+          ],
+          "rules": [
+            {
+              "cell": "C17",
+              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "D17",
+              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
+            },
+            {
+              "cell": "E17",
+              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 18,
+          "cells": [
+            "C18",
+            "D18",
+            "E18"
+          ],
+          "expected_winners": [
+            "E18"
+          ],
+          "rules": [
+            {
+              "cell": "C18",
+              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "D18",
+              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
+            },
+            {
+              "cell": "E18",
+              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 19,
+          "cells": [
+            "C19",
+            "D19",
+            "E19"
+          ],
+          "expected_winners": [
+            "E19"
+          ],
+          "rules": [
+            {
+              "cell": "C19",
+              "formula": "=AND(ISNUMBER(C19),C19=MIN($C$19,$D$19,$E$19))"
+            },
+            {
+              "cell": "D19",
+              "formula": "=AND(ISNUMBER(D19),D19=MIN($C$19,$D$19,$E$19))"
+            },
+            {
+              "cell": "E19",
+              "formula": "=AND(ISNUMBER(E19),E19=MIN($C$19,$D$19,$E$19))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 20,
+          "cells": [
+            "C20",
+            "D20",
+            "E20"
+          ],
+          "expected_winners": [
+            "E20"
+          ],
+          "rules": [
+            {
+              "cell": "C20",
+              "formula": "=AND(ISNUMBER(C20),C20=MIN($C$20,$D$20,$E$20))"
+            },
+            {
+              "cell": "D20",
+              "formula": "=AND(ISNUMBER(D20),D20=MIN($C$20,$D$20,$E$20))"
+            },
+            {
+              "cell": "E20",
+              "formula": "=AND(ISNUMBER(E20),E20=MIN($C$20,$D$20,$E$20))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 21,
+          "cells": [
+            "C21",
+            "D21",
+            "E21"
+          ],
+          "expected_winners": [
+            "D21"
+          ],
+          "rules": [
+            {
+              "cell": "C21",
+              "formula": "=AND(ISNUMBER(C21),C21=MIN($C$21,$D$21,$E$21))"
+            },
+            {
+              "cell": "D21",
+              "formula": "=AND(ISNUMBER(D21),D21=MIN($C$21,$D$21,$E$21))"
+            },
+            {
+              "cell": "E21",
+              "formula": "=AND(ISNUMBER(E21),E21=MIN($C$21,$D$21,$E$21))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 22,
+          "cells": [
+            "C22",
+            "D22",
+            "E22"
+          ],
+          "expected_winners": [
+            "E22"
+          ],
+          "rules": [
+            {
+              "cell": "C22",
+              "formula": "=AND(ISNUMBER(C22),C22=MIN($C$22,$D$22,$E$22))"
+            },
+            {
+              "cell": "D22",
+              "formula": "=AND(ISNUMBER(D22),D22=MIN($C$22,$D$22,$E$22))"
+            },
+            {
+              "cell": "E22",
+              "formula": "=AND(ISNUMBER(E22),E22=MIN($C$22,$D$22,$E$22))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 23,
+          "cells": [
+            "C23",
+            "D23",
+            "E23"
+          ],
+          "expected_winners": [
+            "E23"
+          ],
+          "rules": [
+            {
+              "cell": "C23",
+              "formula": "=AND(ISNUMBER(C23),C23=MIN($C$23,$D$23,$E$23))"
+            },
+            {
+              "cell": "D23",
+              "formula": "=AND(ISNUMBER(D23),D23=MIN($C$23,$D$23,$E$23))"
+            },
+            {
+              "cell": "E23",
+              "formula": "=AND(ISNUMBER(E23),E23=MIN($C$23,$D$23,$E$23))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 24,
+          "cells": [
+            "C24",
+            "D24",
+            "E24"
+          ],
+          "expected_winners": [
+            "C24",
+            "D24"
+          ],
+          "rules": [
+            {
+              "cell": "C24",
+              "formula": "=AND(ISNUMBER(C24),C24=MIN($C$24,$D$24,$E$24))"
+            },
+            {
+              "cell": "D24",
+              "formula": "=AND(ISNUMBER(D24),D24=MIN($C$24,$D$24,$E$24))"
+            },
+            {
+              "cell": "E24",
+              "formula": "=AND(ISNUMBER(E24),E24=MIN($C$24,$D$24,$E$24))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 25,
+          "cells": [
+            "C25",
+            "D25",
+            "E25"
+          ],
+          "expected_winners": [
+            "E25"
+          ],
+          "rules": [
+            {
+              "cell": "C25",
+              "formula": "=AND(ISNUMBER(C25),C25=MIN($C$25,$D$25,$E$25))"
+            },
+            {
+              "cell": "D25",
+              "formula": "=AND(ISNUMBER(D25),D25=MIN($C$25,$D$25,$E$25))"
+            },
+            {
+              "cell": "E25",
+              "formula": "=AND(ISNUMBER(E25),E25=MIN($C$25,$D$25,$E$25))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 26,
+          "cells": [
+            "C26",
+            "D26",
+            "E26"
+          ],
+          "expected_winners": [
+            "E26"
+          ],
+          "rules": [
+            {
+              "cell": "C26",
+              "formula": "=AND(ISNUMBER(C26),C26=MIN($C$26,$D$26,$E$26))"
+            },
+            {
+              "cell": "D26",
+              "formula": "=AND(ISNUMBER(D26),D26=MIN($C$26,$D$26,$E$26))"
+            },
+            {
+              "cell": "E26",
+              "formula": "=AND(ISNUMBER(E26),E26=MIN($C$26,$D$26,$E$26))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 27,
+          "cells": [
+            "C27",
+            "D27",
+            "E27"
+          ],
+          "expected_winners": [
+            "E27"
+          ],
+          "rules": [
+            {
+              "cell": "C27",
+              "formula": "=AND(ISNUMBER(C27),C27=MIN($C$27,$D$27,$E$27))"
+            },
+            {
+              "cell": "D27",
+              "formula": "=AND(ISNUMBER(D27),D27=MIN($C$27,$D$27,$E$27))"
+            },
+            {
+              "cell": "E27",
+              "formula": "=AND(ISNUMBER(E27),E27=MIN($C$27,$D$27,$E$27))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 28,
+          "cells": [
+            "C28",
+            "D28",
+            "E28"
+          ],
+          "expected_winners": [
+            "C28"
+          ],
+          "rules": [
+            {
+              "cell": "C28",
+              "formula": "=AND(ISNUMBER(C28),C28=MIN($C$28,$D$28,$E$28))"
+            },
+            {
+              "cell": "D28",
+              "formula": "=AND(ISNUMBER(D28),D28=MIN($C$28,$D$28,$E$28))"
+            },
+            {
+              "cell": "E28",
+              "formula": "=AND(ISNUMBER(E28),E28=MIN($C$28,$D$28,$E$28))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 29,
+          "cells": [
+            "C29",
+            "D29",
+            "E29"
+          ],
+          "expected_winners": [
+            "D29"
+          ],
+          "rules": [
+            {
+              "cell": "C29",
+              "formula": "=AND(ISNUMBER(C29),C29=MIN($C$29,$D$29,$E$29))"
+            },
+            {
+              "cell": "D29",
+              "formula": "=AND(ISNUMBER(D29),D29=MIN($C$29,$D$29,$E$29))"
+            },
+            {
+              "cell": "E29",
+              "formula": "=AND(ISNUMBER(E29),E29=MIN($C$29,$D$29,$E$29))"
+            }
+          ]
+        },
+        {
+          "sheet": "Сравнения",
+          "table": "Прикладные сценарии",
+          "row": 31,
+          "cells": [
+            "C31",
+            "D31",
+            "E31"
+          ],
+          "expected_winners": [
+            "E31"
+          ],
+          "rules": [
+            {
+              "cell": "C31",
+              "formula": "=AND(ISNUMBER(C31),C31=MIN($C$31,$D$31,$E$31))"
+            },
+            {
+              "cell": "D31",
+              "formula": "=AND(ISNUMBER(D31),D31=MIN($C$31,$D$31,$E$31))"
+            },
+            {
+              "cell": "E31",
+              "formula": "=AND(ISNUMBER(E31),E31=MIN($C$31,$D$31,$E$31))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 7,
+          "cells": [
+            "C7",
+            "D7"
+          ],
+          "expected_winners": [
+            "D7"
+          ],
+          "rules": [
+            {
+              "cell": "C7",
+              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7))"
+            },
+            {
+              "cell": "D7",
+              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 8,
+          "cells": [
+            "C8",
+            "D8"
+          ],
+          "expected_winners": [
+            "D8"
+          ],
+          "rules": [
+            {
+              "cell": "C8",
+              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8))"
+            },
+            {
+              "cell": "D8",
+              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 9,
+          "cells": [
+            "C9",
+            "D9"
+          ],
+          "expected_winners": [
+            "D9"
+          ],
+          "rules": [
+            {
+              "cell": "C9",
+              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9))"
+            },
+            {
+              "cell": "D9",
+              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 10,
+          "cells": [
+            "C10",
+            "D10"
+          ],
+          "expected_winners": [
+            "D10"
+          ],
+          "rules": [
+            {
+              "cell": "C10",
+              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10))"
+            },
+            {
+              "cell": "D10",
+              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 11,
+          "cells": [
+            "C11",
+            "D11"
+          ],
+          "expected_winners": [
+            "D11"
+          ],
+          "rules": [
+            {
+              "cell": "C11",
+              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11))"
+            },
+            {
+              "cell": "D11",
+              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11))"
+            }
+          ]
+        },
+        {
+          "sheet": "Реализации",
+          "table": "Общие реализации библиотеки",
+          "row": 12,
+          "cells": [
+            "C12",
+            "D12"
+          ],
+          "expected_winners": [
+            "D12"
+          ],
+          "rules": [
+            {
+              "cell": "C12",
+              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12))"
+            },
+            {
+              "cell": "D12",
+              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12))"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "file": "STATISTICS_2026-11-22.xlsx",
-      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "sha256": "90b0864df496cb5cf8ffacbedf32f0e44f68aea70080b3723d0df0f21317c6ad",
       "generation_receipt": "validation/workbook_publication_20261129.json",
       "generation_edition": "2026-11-29",
       "checked_cells": 520,
@@ -10471,7 +10898,7 @@
             "J8"
           ],
           "expected_winners": [
-            "D8"
+            "J8"
           ],
           "rules": [
             {
@@ -12146,7 +12573,7 @@
     },
     {
       "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
-      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sha256": "e929471e58712b2bbacdb4f8d94a691ce4b5b5162927b005bdcac47e8cbb3981",
       "generation_receipt": "validation/workbook_publication_20261129.json",
       "generation_edition": "2026-11-29",
       "checked_cells": 738,
@@ -15060,7 +15487,7 @@
             "E26"
           ],
           "expected_winners": [
-            "D26"
+            "E26"
           ],
           "rules": [
             {
@@ -15187,433 +15614,6 @@
         }
       ],
       "byte_identical_to": "examples/STATISTICS.xlsx"
-    },
-    {
-      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
-      "sha256": "e133521f6994a37bcd0b10e71effdd7087b77ead8de468a8be67b0dd6f475987",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
-      "checked_cells": 90,
-      "formula_totals": 0,
-      "recalculation_change_restore": true,
-      "formula_errors": 0,
-      "sheets": [
-        "Сравнение"
-      ],
-      "renders": [
-        {
-          "sheet": "Сравнение",
-          "range": "A1:F39",
-          "file": "06_async_and_messages__LMX_Comparison_06_async_and_messages_Сравнение.png"
-        }
-      ],
-      "comparison_groups": [
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 7,
-          "cells": [
-            "C7",
-            "D7",
-            "E7"
-          ],
-          "expected_winners": [
-            "C7"
-          ],
-          "rules": [
-            {
-              "cell": "C7",
-              "formula": "=AND(ISNUMBER(C7),C7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "D7",
-              "formula": "=AND(ISNUMBER(D7),D7=MIN($C$7,$D$7,$E$7))"
-            },
-            {
-              "cell": "E7",
-              "formula": "=AND(ISNUMBER(E7),E7=MIN($C$7,$D$7,$E$7))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 8,
-          "cells": [
-            "C8",
-            "D8",
-            "E8"
-          ],
-          "expected_winners": [
-            "D8"
-          ],
-          "rules": [
-            {
-              "cell": "C8",
-              "formula": "=AND(ISNUMBER(C8),C8=MIN($C$8,$D$8,$E$8))"
-            },
-            {
-              "cell": "D8",
-              "formula": "=AND(ISNUMBER(D8),D8=MIN($C$8,$D$8,$E$8))"
-            },
-            {
-              "cell": "E8",
-              "formula": "=AND(ISNUMBER(E8),E8=MIN($C$8,$D$8,$E$8))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 9,
-          "cells": [
-            "C9",
-            "D9",
-            "E9"
-          ],
-          "expected_winners": [
-            "C9"
-          ],
-          "rules": [
-            {
-              "cell": "C9",
-              "formula": "=AND(ISNUMBER(C9),C9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "D9",
-              "formula": "=AND(ISNUMBER(D9),D9=MIN($C$9,$D$9,$E$9))"
-            },
-            {
-              "cell": "E9",
-              "formula": "=AND(ISNUMBER(E9),E9=MIN($C$9,$D$9,$E$9))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 10,
-          "cells": [
-            "C10",
-            "D10",
-            "E10"
-          ],
-          "expected_winners": [
-            "C10"
-          ],
-          "rules": [
-            {
-              "cell": "C10",
-              "formula": "=AND(ISNUMBER(C10),C10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "D10",
-              "formula": "=AND(ISNUMBER(D10),D10=MIN($C$10,$D$10,$E$10))"
-            },
-            {
-              "cell": "E10",
-              "formula": "=AND(ISNUMBER(E10),E10=MIN($C$10,$D$10,$E$10))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 11,
-          "cells": [
-            "C11",
-            "D11",
-            "E11"
-          ],
-          "expected_winners": [
-            "C11"
-          ],
-          "rules": [
-            {
-              "cell": "C11",
-              "formula": "=AND(ISNUMBER(C11),C11=MIN($C$11,$D$11,$E$11))"
-            },
-            {
-              "cell": "D11",
-              "formula": "=AND(ISNUMBER(D11),D11=MIN($C$11,$D$11,$E$11))"
-            },
-            {
-              "cell": "E11",
-              "formula": "=AND(ISNUMBER(E11),E11=MIN($C$11,$D$11,$E$11))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 12,
-          "cells": [
-            "C12",
-            "D12",
-            "E12"
-          ],
-          "expected_winners": [
-            "E12"
-          ],
-          "rules": [
-            {
-              "cell": "C12",
-              "formula": "=AND(ISNUMBER(C12),C12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "D12",
-              "formula": "=AND(ISNUMBER(D12),D12=MIN($C$12,$D$12,$E$12))"
-            },
-            {
-              "cell": "E12",
-              "formula": "=AND(ISNUMBER(E12),E12=MIN($C$12,$D$12,$E$12))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 13,
-          "cells": [
-            "C13",
-            "D13",
-            "E13"
-          ],
-          "expected_winners": [
-            "D13"
-          ],
-          "rules": [
-            {
-              "cell": "C13",
-              "formula": "=AND(ISNUMBER(C13),C13=MIN($C$13,$D$13,$E$13))"
-            },
-            {
-              "cell": "D13",
-              "formula": "=AND(ISNUMBER(D13),D13=MIN($C$13,$D$13,$E$13))"
-            },
-            {
-              "cell": "E13",
-              "formula": "=AND(ISNUMBER(E13),E13=MIN($C$13,$D$13,$E$13))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 14,
-          "cells": [
-            "C14",
-            "D14",
-            "E14"
-          ],
-          "expected_winners": [
-            "C14"
-          ],
-          "rules": [
-            {
-              "cell": "C14",
-              "formula": "=AND(ISNUMBER(C14),C14=MIN($C$14,$D$14,$E$14))"
-            },
-            {
-              "cell": "D14",
-              "formula": "=AND(ISNUMBER(D14),D14=MIN($C$14,$D$14,$E$14))"
-            },
-            {
-              "cell": "E14",
-              "formula": "=AND(ISNUMBER(E14),E14=MIN($C$14,$D$14,$E$14))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 15,
-          "cells": [
-            "C15",
-            "D15",
-            "E15"
-          ],
-          "expected_winners": [
-            "C15"
-          ],
-          "rules": [
-            {
-              "cell": "C15",
-              "formula": "=AND(ISNUMBER(C15),C15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "D15",
-              "formula": "=AND(ISNUMBER(D15),D15=MIN($C$15,$D$15,$E$15))"
-            },
-            {
-              "cell": "E15",
-              "formula": "=AND(ISNUMBER(E15),E15=MIN($C$15,$D$15,$E$15))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 16,
-          "cells": [
-            "C16",
-            "D16",
-            "E16"
-          ],
-          "expected_winners": [
-            "D16"
-          ],
-          "rules": [
-            {
-              "cell": "C16",
-              "formula": "=AND(ISNUMBER(C16),C16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "D16",
-              "formula": "=AND(ISNUMBER(D16),D16=MIN($C$16,$D$16,$E$16))"
-            },
-            {
-              "cell": "E16",
-              "formula": "=AND(ISNUMBER(E16),E16=MIN($C$16,$D$16,$E$16))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 17,
-          "cells": [
-            "C17",
-            "D17",
-            "E17"
-          ],
-          "expected_winners": [
-            "C17"
-          ],
-          "rules": [
-            {
-              "cell": "C17",
-              "formula": "=AND(ISNUMBER(C17),C17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "D17",
-              "formula": "=AND(ISNUMBER(D17),D17=MIN($C$17,$D$17,$E$17))"
-            },
-            {
-              "cell": "E17",
-              "formula": "=AND(ISNUMBER(E17),E17=MIN($C$17,$D$17,$E$17))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 18,
-          "cells": [
-            "C18",
-            "D18",
-            "E18"
-          ],
-          "expected_winners": [
-            "D18"
-          ],
-          "rules": [
-            {
-              "cell": "C18",
-              "formula": "=AND(ISNUMBER(C18),C18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "D18",
-              "formula": "=AND(ISNUMBER(D18),D18=MIN($C$18,$D$18,$E$18))"
-            },
-            {
-              "cell": "E18",
-              "formula": "=AND(ISNUMBER(E18),E18=MIN($C$18,$D$18,$E$18))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 19,
-          "cells": [
-            "C19",
-            "D19",
-            "E19"
-          ],
-          "expected_winners": [
-            "D19"
-          ],
-          "rules": [
-            {
-              "cell": "C19",
-              "formula": "=AND(ISNUMBER(C19),C19=MIN($C$19,$D$19,$E$19))"
-            },
-            {
-              "cell": "D19",
-              "formula": "=AND(ISNUMBER(D19),D19=MIN($C$19,$D$19,$E$19))"
-            },
-            {
-              "cell": "E19",
-              "formula": "=AND(ISNUMBER(E19),E19=MIN($C$19,$D$19,$E$19))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 20,
-          "cells": [
-            "C20",
-            "D20",
-            "E20"
-          ],
-          "expected_winners": [
-            "D20"
-          ],
-          "rules": [
-            {
-              "cell": "C20",
-              "formula": "=AND(ISNUMBER(C20),C20=MIN($C$20,$D$20,$E$20))"
-            },
-            {
-              "cell": "D20",
-              "formula": "=AND(ISNUMBER(D20),D20=MIN($C$20,$D$20,$E$20))"
-            },
-            {
-              "cell": "E20",
-              "formula": "=AND(ISNUMBER(E20),E20=MIN($C$20,$D$20,$E$20))"
-            }
-          ]
-        },
-        {
-          "sheet": "Сравнение",
-          "table": "Сравнения",
-          "row": 21,
-          "cells": [
-            "C21",
-            "D21",
-            "E21"
-          ],
-          "expected_winners": [
-            "C21"
-          ],
-          "rules": [
-            {
-              "cell": "C21",
-              "formula": "=AND(ISNUMBER(C21),C21=MIN($C$21,$D$21,$E$21))"
-            },
-            {
-              "cell": "D21",
-              "formula": "=AND(ISNUMBER(D21),D21=MIN($C$21,$D$21,$E$21))"
-            },
-            {
-              "cell": "E21",
-              "formula": "=AND(ISNUMBER(E21),E21=MIN($C$21,$D$21,$E$21))"
-            }
-          ]
-        }
-      ]
     }
   ],
   "visual_review": "separate rendered-sheet inspection",

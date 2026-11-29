@@ -15,8 +15,7 @@ Router:
             return: Backends\modern(route)
         return: Backends\legacy(route)
     demo:
-        int: route 1
         node\migrated := 0
-        int: before handle()
+        int: before handle(route := 1)
         node\migrated := 1
-        return: before + handle() + handle(route := 2)
+        return: before + handle(route := 1) + handle(route := 2)

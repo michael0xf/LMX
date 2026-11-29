@@ -18,19 +18,18 @@
 
 ```lmx
 FxPipe:
-    private:
-        @: value
-        @: stages
+    @: value
+    @: stages
     required: value stages
     return: @
     pipe:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
         FxSeqInfo\get(stages)
-        private: @: current value
-        private: int: i 0
+        @: current value
+        int: i 0
         while: i < length(stages)
-            private: @: stage \FxSeqRead\read(stages; i)
-            private: @: shape FxKernel\signature(stage)
+            @: stage \FxSeqRead\read(stages; i)
+            @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
             current := FxApply\apply(stage; FxOne\make(current))
@@ -89,9 +88,9 @@ func Apply(value int, stages ...func(int) int) int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 399 | 19 |
+| LMX | 359 | 18 |
 | Java | 215 | 8 |
-| Go | <span style="color:#176233"><u>111</u></span> | 5 |
+| Go | 111 | 5 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
 

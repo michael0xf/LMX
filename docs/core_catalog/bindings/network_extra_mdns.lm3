@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/network_extra_mdns.lmx; CallRequest validation is per entry.
 C99Calls_network_extra_mdns:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_a84d9e26160c5561:
@@ -403,20 +403,20 @@ C99Calls_network_extra_mdns:
 
 # capi_a84d9e26160c5561 | mdns_announce_multicast | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a84d9e26160c5561:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\NativeValue: arg_answer
-    private: @BridgeAbi\Pointer: arg_authority
-    private: size_t: arg_authority_count
-    private: @BridgeAbi\Pointer: arg_additional
-    private: size_t: arg_additional_count
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\NativeValue: arg_answer
+    @BridgeAbi\Pointer: arg_authority
+    size_t: arg_authority_count
+    @BridgeAbi\Pointer: arg_additional
+    size_t: arg_additional_count
     required: context arg_sock arg_buffer arg_capacity arg_answer arg_authority arg_authority_count arg_additional arg_additional_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -431,19 +431,19 @@ C99Typed_capi_a84d9e26160c5561:
 
 # capi_ec2f65bceca4d6f8 | mdns_answer_add_question_unicast | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ec2f65bceca4d6f8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeValue: arg_record_type
-    private: @BridgeAbi\Pointer: arg_name
-    private: size_t: arg_name_length
-    private: @BridgeAbi\Pointer: arg_string_table
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeValue: arg_record_type
+    @BridgeAbi\Pointer: arg_name
+    size_t: arg_name_length
+    @BridgeAbi\Pointer: arg_string_table
     required: context arg_buffer arg_capacity arg_data arg_record_type arg_name arg_name_length arg_string_table
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_capacity
@@ -457,17 +457,17 @@ C99Typed_capi_ec2f65bceca4d6f8:
 
 # capi_efea4498a780a29f | mdns_answer_add_record | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_efea4498a780a29f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeValue: arg_record
-    private: @BridgeAbi\Pointer: arg_string_table
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeValue: arg_record
+    @BridgeAbi\Pointer: arg_string_table
     required: context arg_buffer arg_capacity arg_data arg_record arg_string_table
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_capacity
@@ -479,17 +479,17 @@ C99Typed_capi_efea4498a780a29f:
 
 # capi_b05b0d71f487e44f | mdns_answer_add_record_header | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b05b0d71f487e44f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeValue: arg_record
-    private: @BridgeAbi\Pointer: arg_string_table
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeValue: arg_record
+    @BridgeAbi\Pointer: arg_string_table
     required: context arg_buffer arg_capacity arg_data arg_record arg_string_table
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_capacity
@@ -501,20 +501,20 @@ C99Typed_capi_b05b0d71f487e44f:
 
 # capi_d7ade5cc4a9564e6 | mdns_answer_add_txt_record | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d7ade5cc4a9564e6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_records
-    private: size_t: arg_record_count
-    private: u16: arg_rclass
-    private: u32: arg_ttl
-    private: @BridgeAbi\Pointer: arg_string_table
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_records
+    size_t: arg_record_count
+    u16: arg_rclass
+    u32: arg_ttl
+    @BridgeAbi\Pointer: arg_string_table
     required: context arg_buffer arg_capacity arg_data arg_records arg_record_count arg_rclass arg_ttl arg_string_table
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_capacity
@@ -529,14 +529,14 @@ C99Typed_capi_d7ade5cc4a9564e6:
 
 # capi_bc5da6d05ca907af | mdns_answer_get_record_count | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bc5da6d05ca907af:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_records
-    private: size_t: arg_record_count
+    @: context
+    @BridgeAbi\Pointer: arg_records
+    size_t: arg_record_count
     required: context arg_records arg_record_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_records
         argumentsVector[1] := arg_record_count
@@ -545,22 +545,22 @@ C99Typed_capi_bc5da6d05ca907af:
 
 # capi_0ab316597d6a7642 | mdns_answer_multicast_rclass_ttl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0ab316597d6a7642:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\NativeValue: arg_answer
-    private: @BridgeAbi\Pointer: arg_authority
-    private: size_t: arg_authority_count
-    private: @BridgeAbi\Pointer: arg_additional
-    private: size_t: arg_additional_count
-    private: u16: arg_rclass
-    private: u32: arg_ttl
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\NativeValue: arg_answer
+    @BridgeAbi\Pointer: arg_authority
+    size_t: arg_authority_count
+    @BridgeAbi\Pointer: arg_additional
+    size_t: arg_additional_count
+    u16: arg_rclass
+    u32: arg_ttl
     required: context arg_sock arg_buffer arg_capacity arg_answer arg_authority arg_authority_count arg_additional arg_additional_count arg_rclass arg_ttl
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -577,17 +577,17 @@ C99Typed_capi_0ab316597d6a7642:
 
 # capi_da7693767397058a | mdns_discovery_recv | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_da7693767397058a:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Callback: arg_callback
-    private: @BridgeAbi\Pointer: arg_user_data
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Callback: arg_callback
+    @BridgeAbi\Pointer: arg_user_data
     required: context arg_sock arg_buffer arg_capacity arg_callback arg_user_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -599,13 +599,13 @@ C99Typed_capi_da7693767397058a:
 
 # capi_1a17c528ee5ca7a0 | mdns_discovery_send | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a17c528ee5ca7a0:
-    private: @: context
-    private: int: arg_sock
+    @: context
+    int: arg_sock
     required: context arg_sock
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sock
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -613,15 +613,15 @@ C99Typed_capi_1a17c528ee5ca7a0:
 
 # capi_2c56395c37e49ceb | mdns_get_next_substring | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2c56395c37e49ceb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_rawdata
-    private: size_t: arg_size
-    private: size_t: arg_offset
+    @: context
+    @BridgeAbi\Pointer: arg_rawdata
+    size_t: arg_size
+    size_t: arg_offset
     required: context arg_rawdata arg_size arg_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_rawdata
         argumentsVector[1] := arg_size
@@ -631,20 +631,20 @@ C99Typed_capi_2c56395c37e49ceb:
 
 # capi_7d9b2d5a0eda1c06 | mdns_goodbye_multicast | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7d9b2d5a0eda1c06:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\NativeValue: arg_answer
-    private: @BridgeAbi\Pointer: arg_authority
-    private: size_t: arg_authority_count
-    private: @BridgeAbi\Pointer: arg_additional
-    private: size_t: arg_additional_count
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\NativeValue: arg_answer
+    @BridgeAbi\Pointer: arg_authority
+    size_t: arg_authority_count
+    @BridgeAbi\Pointer: arg_additional
+    size_t: arg_additional_count
     required: context arg_sock arg_buffer arg_capacity arg_answer arg_authority arg_authority_count arg_additional arg_additional_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -659,14 +659,14 @@ C99Typed_capi_7d9b2d5a0eda1c06:
 
 # capi_bc9e0d8a3104f2cc | mdns_htonl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bc9e0d8a3104f2cc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: u32: arg_val
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    u32: arg_val
     required: context arg_data arg_val
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_val
@@ -675,14 +675,14 @@ C99Typed_capi_bc9e0d8a3104f2cc:
 
 # capi_d424090b5ccc1ee0 | mdns_htons | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d424090b5ccc1ee0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: u16: arg_val
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    u16: arg_val
     required: context arg_data arg_val
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_val
@@ -691,13 +691,13 @@ C99Typed_capi_d424090b5ccc1ee0:
 
 # capi_86bb8d8fb1a9f919 | mdns_is_string_ref | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_86bb8d8fb1a9f919:
-    private: @: context
-    private: u8: arg_val
+    @: context
+    u8: arg_val
     required: context arg_val
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_val
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -705,15 +705,15 @@ C99Typed_capi_86bb8d8fb1a9f919:
 
 # capi_ea92f8e9c5dd89c4 | mdns_multicast_send | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ea92f8e9c5dd89c4:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
     required: context arg_sock arg_buffer arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -723,18 +723,18 @@ C99Typed_capi_ea92f8e9c5dd89c4:
 
 # capi_5571ffa97b189815 | mdns_multiquery_send | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5571ffa97b189815:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_query
-    private: size_t: arg_count
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: u16: arg_query_id
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_query
+    size_t: arg_count
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    u16: arg_query_id
     required: context arg_sock arg_query arg_count arg_buffer arg_capacity arg_query_id
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_query
@@ -747,13 +747,13 @@ C99Typed_capi_5571ffa97b189815:
 
 # capi_378426872175fead | mdns_ntohl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_378426872175fead:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_data
     required: context arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_data
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -761,13 +761,13 @@ C99Typed_capi_378426872175fead:
 
 # capi_37a84d2fbf02d1ca | mdns_ntohs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_37a84d2fbf02d1ca:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_data
     required: context arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_data
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -775,20 +775,20 @@ C99Typed_capi_37a84d2fbf02d1ca:
 
 # capi_981c2be807c5abac | mdns_query_answer_multicast | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_981c2be807c5abac:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\NativeValue: arg_answer
-    private: @BridgeAbi\Pointer: arg_authority
-    private: size_t: arg_authority_count
-    private: @BridgeAbi\Pointer: arg_additional
-    private: size_t: arg_additional_count
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\NativeValue: arg_answer
+    @BridgeAbi\Pointer: arg_authority
+    size_t: arg_authority_count
+    @BridgeAbi\Pointer: arg_additional
+    size_t: arg_additional_count
     required: context arg_sock arg_buffer arg_capacity arg_answer arg_authority arg_authority_count arg_additional arg_additional_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -803,26 +803,26 @@ C99Typed_capi_981c2be807c5abac:
 
 # capi_2cc0bd03e586fe76 | mdns_query_answer_unicast | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2cc0bd03e586fe76:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_address
-    private: size_t: arg_address_size
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: u16: arg_query_id
-    private: @BridgeAbi\NativeValue: arg_record_type
-    private: @BridgeAbi\Pointer: arg_name
-    private: size_t: arg_name_length
-    private: @BridgeAbi\NativeValue: arg_answer
-    private: @BridgeAbi\Pointer: arg_authority
-    private: size_t: arg_authority_count
-    private: @BridgeAbi\Pointer: arg_additional
-    private: size_t: arg_additional_count
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_address
+    size_t: arg_address_size
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    u16: arg_query_id
+    @BridgeAbi\NativeValue: arg_record_type
+    @BridgeAbi\Pointer: arg_name
+    size_t: arg_name_length
+    @BridgeAbi\NativeValue: arg_answer
+    @BridgeAbi\Pointer: arg_authority
+    size_t: arg_authority_count
+    @BridgeAbi\Pointer: arg_additional
+    size_t: arg_additional_count
     required: context arg_sock arg_address arg_address_size arg_buffer arg_capacity arg_query_id arg_record_type arg_name arg_name_length arg_answer arg_authority arg_authority_count arg_additional arg_additional_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 14)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_address
@@ -843,18 +843,18 @@ C99Typed_capi_2cc0bd03e586fe76:
 
 # capi_72f6900ad2547067 | mdns_query_recv | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_72f6900ad2547067:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Callback: arg_callback
-    private: @BridgeAbi\Pointer: arg_user_data
-    private: int: arg_query_id
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Callback: arg_callback
+    @BridgeAbi\Pointer: arg_user_data
+    int: arg_query_id
     required: context arg_sock arg_buffer arg_capacity arg_callback arg_user_data arg_query_id
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -867,19 +867,19 @@ C99Typed_capi_72f6900ad2547067:
 
 # capi_780cb7c04ca944dc | mdns_query_send | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_780cb7c04ca944dc:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\NativeValue: arg_type
-    private: @BridgeAbi\Pointer: arg_name
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: u16: arg_query_id
+    @: context
+    int: arg_sock
+    @BridgeAbi\NativeValue: arg_type
+    @BridgeAbi\Pointer: arg_name
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    u16: arg_query_id
     required: context arg_sock arg_type arg_name arg_length arg_buffer arg_capacity arg_query_id
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_type
@@ -893,17 +893,17 @@ C99Typed_capi_780cb7c04ca944dc:
 
 # capi_a74f2a5478d19ca2 | mdns_record_parse_a | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a74f2a5478d19ca2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: size_t: arg_offset
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_addr
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    size_t: arg_offset
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_addr
     required: context arg_buffer arg_size arg_offset arg_length arg_addr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -915,17 +915,17 @@ C99Typed_capi_a74f2a5478d19ca2:
 
 # capi_200d23e2526dfe95 | mdns_record_parse_aaaa | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_200d23e2526dfe95:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: size_t: arg_offset
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_addr
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    size_t: arg_offset
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_addr
     required: context arg_buffer arg_size arg_offset arg_length arg_addr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -937,18 +937,18 @@ C99Typed_capi_200d23e2526dfe95:
 
 # capi_f136557c653d82f0 | mdns_record_parse_ptr | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f136557c653d82f0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: size_t: arg_offset
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_strbuffer
-    private: size_t: arg_capacity
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    size_t: arg_offset
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_strbuffer
+    size_t: arg_capacity
     required: context arg_buffer arg_size arg_offset arg_length arg_strbuffer arg_capacity
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -961,18 +961,18 @@ C99Typed_capi_f136557c653d82f0:
 
 # capi_3863965362d81c3a | mdns_record_parse_srv | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3863965362d81c3a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: size_t: arg_offset
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_strbuffer
-    private: size_t: arg_capacity
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    size_t: arg_offset
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_strbuffer
+    size_t: arg_capacity
     required: context arg_buffer arg_size arg_offset arg_length arg_strbuffer arg_capacity
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -985,18 +985,18 @@ C99Typed_capi_3863965362d81c3a:
 
 # capi_d68661b4cf425fb7 | mdns_record_parse_txt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d68661b4cf425fb7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: size_t: arg_offset
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_records
-    private: size_t: arg_capacity
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    size_t: arg_offset
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_records
+    size_t: arg_capacity
     required: context arg_buffer arg_size arg_offset arg_length arg_records arg_capacity
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -1009,15 +1009,15 @@ C99Typed_capi_d68661b4cf425fb7:
 
 # capi_bc34ebced1b41a21 | mdns_record_update_rclass_ttl | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bc34ebced1b41a21:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_record
-    private: u16: arg_rclass
-    private: u32: arg_ttl
+    @: context
+    @BridgeAbi\Pointer: arg_record
+    u16: arg_rclass
+    u32: arg_ttl
     required: context arg_record arg_rclass arg_ttl
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_record
         argumentsVector[1] := arg_rclass
@@ -1027,23 +1027,23 @@ C99Typed_capi_bc34ebced1b41a21:
 
 # capi_899e7ffb87dd17c0 | mdns_records_parse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_899e7ffb87dd17c0:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_from
-    private: size_t: arg_addrlen
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: @BridgeAbi\Pointer: arg_offset
-    private: @BridgeAbi\NativeValue: arg_type
-    private: u16: arg_query_id
-    private: size_t: arg_records
-    private: @BridgeAbi\Callback: arg_callback
-    private: @BridgeAbi\Pointer: arg_user_data
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_from
+    size_t: arg_addrlen
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    @BridgeAbi\Pointer: arg_offset
+    @BridgeAbi\NativeValue: arg_type
+    u16: arg_query_id
+    size_t: arg_records
+    @BridgeAbi\Callback: arg_callback
+    @BridgeAbi\Pointer: arg_user_data
     required: context arg_sock arg_from arg_addrlen arg_buffer arg_size arg_offset arg_type arg_query_id arg_records arg_callback arg_user_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 11)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_from
@@ -1061,13 +1061,13 @@ C99Typed_capi_899e7ffb87dd17c0:
 
 # capi_3fddaf01b5767298 | mdns_socket_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3fddaf01b5767298:
-    private: @: context
-    private: int: arg_sock
+    @: context
+    int: arg_sock
     required: context arg_sock
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sock
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1075,17 +1075,17 @@ C99Typed_capi_3fddaf01b5767298:
 
 # capi_46072de6decf85ed | mdns_socket_listen | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_46072de6decf85ed:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Callback: arg_callback
-    private: @BridgeAbi\Pointer: arg_user_data
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Callback: arg_callback
+    @BridgeAbi\Pointer: arg_user_data
     required: context arg_sock arg_buffer arg_capacity arg_callback arg_user_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_buffer
@@ -1097,13 +1097,13 @@ C99Typed_capi_46072de6decf85ed:
 
 # capi_1f6234831ce23796 | mdns_socket_open_ipv4 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1f6234831ce23796:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_saddr
+    @: context
+    @BridgeAbi\Pointer: arg_saddr
     required: context arg_saddr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_saddr
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1111,13 +1111,13 @@ C99Typed_capi_1f6234831ce23796:
 
 # capi_8717cb23910b640f | mdns_socket_open_ipv6 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8717cb23910b640f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_saddr
+    @: context
+    @BridgeAbi\Pointer: arg_saddr
     required: context arg_saddr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_saddr
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1125,14 +1125,14 @@ C99Typed_capi_8717cb23910b640f:
 
 # capi_f95f9e332768de1b | mdns_socket_setup_ipv4 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f95f9e332768de1b:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_saddr
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_saddr
     required: context arg_sock arg_saddr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_saddr
@@ -1141,14 +1141,14 @@ C99Typed_capi_f95f9e332768de1b:
 
 # capi_33d90b6d763b00af | mdns_socket_setup_ipv6 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33d90b6d763b00af:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_saddr
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_saddr
     required: context arg_sock arg_saddr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_saddr
@@ -1157,18 +1157,18 @@ C99Typed_capi_33d90b6d763b00af:
 
 # capi_8e59e636acd9c41b | mdns_string_equal | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8e59e636acd9c41b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer_lhs
-    private: size_t: arg_size_lhs
-    private: @BridgeAbi\Pointer: arg_ofs_lhs
-    private: @BridgeAbi\Pointer: arg_buffer_rhs
-    private: size_t: arg_size_rhs
-    private: @BridgeAbi\Pointer: arg_ofs_rhs
+    @: context
+    @BridgeAbi\Pointer: arg_buffer_lhs
+    size_t: arg_size_lhs
+    @BridgeAbi\Pointer: arg_ofs_lhs
+    @BridgeAbi\Pointer: arg_buffer_rhs
+    size_t: arg_size_rhs
+    @BridgeAbi\Pointer: arg_ofs_rhs
     required: context arg_buffer_lhs arg_size_lhs arg_ofs_lhs arg_buffer_rhs arg_size_rhs arg_ofs_rhs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_buffer_lhs
         argumentsVector[1] := arg_size_lhs
@@ -1181,17 +1181,17 @@ C99Typed_capi_8e59e636acd9c41b:
 
 # capi_642a96e44e5c447d | mdns_string_extract | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_642a96e44e5c447d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: @BridgeAbi\Pointer: arg_offset
-    private: @BridgeAbi\Pointer: arg_str
-    private: size_t: arg_capacity
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    @BridgeAbi\Pointer: arg_offset
+    @BridgeAbi\Pointer: arg_str
+    size_t: arg_capacity
     required: context arg_buffer arg_size arg_offset arg_str arg_capacity
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -1203,16 +1203,16 @@ C99Typed_capi_642a96e44e5c447d:
 
 # capi_884a7667dd951244 | mdns_string_find | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_884a7667dd951244:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_str
-    private: size_t: arg_length
-    private: char: arg_c
-    private: size_t: arg_offset
+    @: context
+    @BridgeAbi\Pointer: arg_str
+    size_t: arg_length
+    char: arg_c
+    size_t: arg_offset
     required: context arg_str arg_length arg_c arg_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_str
         argumentsVector[1] := arg_length
@@ -1223,18 +1223,18 @@ C99Typed_capi_884a7667dd951244:
 
 # capi_b09883d699f0366e | mdns_string_make | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b09883d699f0366e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\Pointer: arg_name
-    private: size_t: arg_length
-    private: @BridgeAbi\Pointer: arg_string_table
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\Pointer: arg_name
+    size_t: arg_length
+    @BridgeAbi\Pointer: arg_string_table
     required: context arg_buffer arg_capacity arg_data arg_name arg_length arg_string_table
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_capacity
@@ -1247,15 +1247,15 @@ C99Typed_capi_b09883d699f0366e:
 
 # capi_bed42eb848210876 | mdns_string_make_ref | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bed42eb848210876:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_capacity
-    private: size_t: arg_ref_offset
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_capacity
+    size_t: arg_ref_offset
     required: context arg_data arg_capacity arg_ref_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_capacity
@@ -1265,15 +1265,15 @@ C99Typed_capi_bed42eb848210876:
 
 # capi_32f779f0e904eadb | mdns_string_skip | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_32f779f0e904eadb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
-    private: @BridgeAbi\Pointer: arg_offset
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
+    @BridgeAbi\Pointer: arg_offset
     required: context arg_buffer arg_size arg_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_size
@@ -1283,14 +1283,14 @@ C99Typed_capi_32f779f0e904eadb:
 
 # capi_402df844843cc741 | mdns_string_table_add | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_402df844843cc741:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_string_table
-    private: size_t: arg_offset
+    @: context
+    @BridgeAbi\Pointer: arg_string_table
+    size_t: arg_offset
     required: context arg_string_table arg_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_string_table
         argumentsVector[1] := arg_offset
@@ -1299,18 +1299,18 @@ C99Typed_capi_402df844843cc741:
 
 # capi_86c71b9670a73bb6 | mdns_string_table_find | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_86c71b9670a73bb6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_string_table
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_capacity
-    private: @BridgeAbi\Pointer: arg_str
-    private: size_t: arg_first_length
-    private: size_t: arg_total_length
+    @: context
+    @BridgeAbi\Pointer: arg_string_table
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_capacity
+    @BridgeAbi\Pointer: arg_str
+    size_t: arg_first_length
+    size_t: arg_total_length
     required: context arg_string_table arg_buffer arg_capacity arg_str arg_first_length arg_total_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_string_table
         argumentsVector[1] := arg_buffer
@@ -1323,17 +1323,17 @@ C99Typed_capi_86c71b9670a73bb6:
 
 # capi_934c8b2d08754182 | mdns_unicast_send | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_934c8b2d08754182:
-    private: @: context
-    private: int: arg_sock
-    private: @BridgeAbi\Pointer: arg_address
-    private: size_t: arg_address_size
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_size
+    @: context
+    int: arg_sock
+    @BridgeAbi\Pointer: arg_address
+    size_t: arg_address_size
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_size
     required: context arg_sock arg_address arg_address_size arg_buffer arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_sock
         argumentsVector[1] := arg_address

@@ -1,6 +1,6 @@
 # Prefix types, declarations and square initializers
 
-The complete type requirement is written **before the colon**. A typed reference
+For an explicitly typed declaration, the complete type requirement is written **before the colon**. A typed reference
 uses `@T: name`; an array uses `[]T: name` or the sized form `[N]T: name`.
 Consecutive empty or sized square prefixes specify its logical axes. The array receiver also accepts a
 square initializer without a declaration name: `[]T: [elements]`. These are
@@ -40,6 +40,25 @@ conditions for all source carriers. It supplements the
 [worked guide](LMX_semantics_guide.en.md#receiver-arities), and
 [complete type contract](CORE_SEQUENCES_REGEX.en.md#types). Runtime acceptance of
 these newly collected fixtures remains **NOT_RUN** in this package.
+
+<a id="dynamic-computed-type"></a>
+## Receiving dynamic and computed-type declarations
+
+`dynamic: int: x` composes an ordinary explicit int declaration with receiving permission for contextual binding. `dynamic: x` is a full declaration with a computed type and the same permission. **There is no separate non-dynamic form of that computed-type declaration.** The caller needs no modifier for reading or own-place filling; a direct dynamic write to its selected place additionally requires source `dynamic` and the ordinary lexical write rules. This is not a universal type named dynamic and is not the universal-reference declaration `@: x`.
+
+Both forms follow ordinary placement rules. In the actual DATA/parent of a callable they contribute formal argument positions; in reached CODE they declare own local places. A visible declaration at a more distant lexical ancestor may instead be external to the current DATA/CODE and permit a caller-place binding. Explicit versus computed type does not decide ownership. Own values filled from a caller remain own values.
+
+The real type of `dynamic: x` is computed by ordinary declaration/admission from the admitted actual or selected source, using its source context. Signatures, reflection and partial retain its position and declaration rather than silently dropping it or substituting `@`. Computed values of explicitly typed variables and general type expressions are unaffected. Actual/default priority and the ordinary selection rule remain in force; a dynamic source cannot rescue a rejected required candidate.
+
+```lmx
+ComputedInput:
+    dynamic: x
+    return: int
+    read:
+        return: x + 1
+```
+
+`ComputedInput\read(7)` supplies one explicit int actual and returns 8. The formal x has computed int type; the caller supplies no binding modifier. An omitted actual can be filled only under the receiving dynamic contract. The example is a normative draft and has not been run against a runtime implementing this new receiver. See [the common binding contract](LMX_semantics.en.md#dynamic-binding) and [standalone examples](examples/dynamic_binding/README.md).
 
 <a id="1-eight-author-approved-forms"></a>
 ## 1. Eight author-approved forms

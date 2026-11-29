@@ -14,15 +14,14 @@
 
 ```lmx
 FxAround:
-    private:
-        @: acquire
-        @: release
-        @: action
-        @: arguments ()
+    @: acquire
+    @: release
+    @: action
+    @: arguments ()
     return: @
     around:
         throws: copy(FxThrows\traversal)
-        private: @: resourceArgs (copy(()))
+        @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
         resourceArgs[0] := FxApply\apply(acquire; ())
         finally:
@@ -105,7 +104,7 @@ object Around {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | <span style="color:#176233"><u>313</u></span> | 15 |
+| LMX — общая реализация | <span style="color:#176233"><u>297</u></span> | 14 |
 | Haskell | 390 | 11 |
 | Scala | 836 | 36 |
 

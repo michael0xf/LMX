@@ -21,14 +21,14 @@ Span:
     @: source
     int: begin
     int: end
-    private: @RxPreparedSource: prepared
+    @RxPreparedSource: prepared
 
 Match:
     @: source
     int: begin
     int: end
     @: captures
-    private: @RxPreparedSource: prepared
+    @RxPreparedSource: prepared
 
 Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
 
@@ -62,12 +62,11 @@ RxCandidate:
     @: captures 0
 
 RxCandidateMake:
-    private:
-        int: position
-        @: captures
+    int: position
+    @: captures
     return: @
     make:
-        private: @: out (copy(RxCandidate))
+        @: out (copy(RxCandidate))
         out\position := position
         out\captures := captures
         return: out
@@ -81,14 +80,13 @@ RxCaptureEntry:
     int: end 0
 
 RxCaptureAdd:
-    private:
-        @: previous
-        []char: name
-        int: begin
-        int: end
+    @: previous
+    []char: name
+    int: begin
+    int: end
     return: @
     add:
-        private: @: out (copy(RxCaptureEntry))
+        @: out (copy(RxCaptureEntry))
         out\previous := previous
         out\name := name
         out\begin := begin
@@ -96,12 +94,11 @@ RxCaptureAdd:
         return: out
 
 RxCaptureLatest:
-    private:
-        @: captures
-        []char: name
+    @: captures
+    []char: name
     return: @
     find:
-        private: @: cursor captures
+        @: cursor captures
         while: cursor != 0
             if: FxEqualFields\equalFields(cursor\name; name) != 0
                 return: FxSome\some(value := cursor)
@@ -111,59 +108,54 @@ RxCaptureLatest:
 # A real owner -> Call DATA -> open CODE. The configuration is an ordinary
 # enclosing Structure, not an argument of Pattern or a copied native local.
 RxPatternOwner:
-    private:
-        @: engine 0
-        @: config 0
+    @: engine 0
+    @: config 0
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
-            private: @: owner parent()
-            private: @: engine owner\private\engine
-            return: engine(config := owner\private\config; source := source; position := position; captures := captures)
+            @: owner parent()
+            @: engine owner\engine
+            return: engine(config := owner\config; source := source; position := position; captures := captures)
 
 RxPatternFactory:
-    private:
-        @: engine
-        @: config
+    @: engine
+    @: config
     return: @
     make:
-        private: @: owner (copy(RxPatternOwner))
-        owner\private\engine := engine
-        owner\private\config := config
+        @: owner (copy(RxPatternOwner))
+        owner\engine := engine
+        owner\config := config
         return: owner\Call\open
 
 # Cursor state is owned by a freshly copied object. Calling its nullary next
 # advances this cursor only. It yields Maybe<Candidate> internally, so a genuine
 # empty match is Some with equal positions and exhaustion alone is None.
 RxCursorOwner:
-    private:
-        @: engine 0
-        @: state 0
+    @: engine 0
+    @: state 0
     Next:
         return: @
         next:
-            private: @: owner parent()
-            private: @: engine owner\private\engine
-            return: engine(state := owner\private\state)
+            @: owner parent()
+            @: engine owner\engine
+            return: engine(state := owner\state)
 
 RxCursorFactory:
-    private:
-        @: engine
-        @: state
+    @: engine
+    @: state
     return: @
     make:
-        private: @: owner (copy(RxCursorOwner))
-        owner\private\engine := engine
-        owner\private\state := state
+        @: owner (copy(RxCursorOwner))
+        owner\engine := engine
+        owner\state := state
         return: owner\Next\next
 
 RxIsPattern:
-    private: @: value
+    @: value
     return: int
     test:
         throws: copy(FxThrows\pattern)
@@ -172,7 +164,7 @@ RxIsPattern:
         return: FxKernel\acceptsRequirement(candidate := value; requirement := Pattern)
 
 RxNormalize:
-    private: @: value
+    @: value
     required: value
     return: @
     make:
@@ -182,11 +174,10 @@ RxNormalize:
         return: RxLiteral\literal(value := value)
 
 RxOpen:
-    private:
-        @Pattern: pattern
-        @RxPreparedSource: source
-        int: position
-        @: captures
+    @Pattern: pattern
+    @RxPreparedSource: source
+    int: position
+    @: captures
     return: @
     open:
         throws: copy(FxThrows\pattern)
@@ -196,29 +187,27 @@ RxOpen:
         return: pattern(source := source; position := position; captures := captures)
 
 RxSpanMake:
-    private:
-        @RxPreparedSource: source
-        int: begin
-        int: end
+    @RxPreparedSource: source
+    int: begin
+    int: end
     return: @
     make:
-        private: @: out (copy(Span))
+        @: out (copy(Span))
         out\source := source\view
-        out\private\prepared := source
+        out\prepared := source
         out\begin := begin
         out\end := end
         return: out
 
 RxMatchMake:
-    private:
-        @RxPreparedSource: source
-        int: begin
-        @: candidate
+    @RxPreparedSource: source
+    int: begin
+    @: candidate
     return: @
     make:
-        private: @: out (copy(Match))
+        @: out (copy(Match))
         out\source := source\view
-        out\private\prepared := source
+        out\prepared := source
         out\begin := begin
         out\end := candidate\position
         out\captures := candidate\captures

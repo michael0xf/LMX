@@ -65,13 +65,13 @@ def main():
     check('while: n > 0' in by[83]['lmx_variants']['procedural']['code'],'083 procedural: actual iterative parity state')
     check(by[83]['lmx_variants']['functional']['code'].count('return: more(')==1,'083 functional: one shared step body')
     trampoline=by[83]['lmx_variants']['functional']['code']
-    check('    lib:\n        int: x\n        f:\n' in trampoline
-          and 'return: lib\\f(1)' in trampoline and 'return: lib\\f(0)' in trampoline
+    check('    lib:\n        int: x\n        int: n\n        @: next\n        f:\n' in trampoline
+          and 'return: lib\\f(1; n; oddStep)' in trampoline and 'return: lib\\f(0; n; evenStep)' in trampoline
           and 'int: x 1' not in trampoline and 'int: x 0' not in trampoline,
-          '083 functional: declared x receives explicit arguments through lib/f')
+          '083 functional: x, n and next are explicit arguments to the single shared lib/f body')
     check(trampoline.startswith('Trampoline:\n') and '    evenStep:\n' in trampoline
-          and '    oddStep:\n' in trampoline and '@: next oddStep' in trampoline
-          and '@: next evenStep' in trampoline and '\\trampoline(evenStep(n))' in trampoline
+          and '    oddStep:\n' in trampoline and '@: next oddStep' not in trampoline
+          and '@: next evenStep' not in trampoline and '\\trampoline(evenStep(n))' in trampoline
           and not re.search(r'\b(?:even_step|odd_step|oddtep)\b',trampoline),
           '083 functional: consistent declared step names and invocation')
     check('Trampoline\\Throws' in (ROOT/'FAILURE_BOUNDARIES.md').read_text()

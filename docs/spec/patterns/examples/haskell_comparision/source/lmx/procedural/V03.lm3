@@ -5,10 +5,10 @@ Measurement:
     sample:
         return: read() * gain
     biased:
-        return: sample() + 1
+        return: sample(gain; read) + 1
     readsTwice:
         int: discarded read()
-        return: sample()
+        return: sample(gain; read)
 
 SamplingCheck:
     @: candidate
@@ -19,8 +19,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        @: read fixedRead
-        int: result candidate(gain := 4)
+        int: result candidate(gain := 4; read := fixedRead)
         if: result != 28
             return: 0
         return: node\calls = 1

@@ -1,4 +1,5 @@
 ChannelTotal:
+    int: baseline
     @: column
     return: int
     value:
@@ -10,5 +11,5 @@ Example:
     int: baseline
     return: @
     run:
-        throws: copy(transpose\throws) copy(map\throws) copy(ChannelTotal\value\throws)
-        return: map(transpose(rows); ChannelTotal\value)
+        throws: copy(partial\throws) copy(transpose\throws) copy(map\throws) copy(ChannelTotal\value\throws)
+        return: map(transpose(rows); partial(ChannelTotal\value; (baseline)))

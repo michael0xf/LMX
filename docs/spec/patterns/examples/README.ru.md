@@ -16,7 +16,7 @@
 | [H05.lm3](haskell_comparision/source/lmx/H05.lm3) | `BindingProbe\run()` |
 | [H06.lm3](haskell_comparision/source/lmx/H06.lm3) | `CompositionProbe\run()` |
 | [H07.lm3](haskell_comparision/source/lmx/H07.lm3) | `Evaluation\prepared(), Evaluation\prepared()`; `Evaluation\raw(), Evaluation\raw()` |
-| [H08.lm3](haskell_comparision/source/lmx/H08.lm3) | `StateProbe\run(Own\step)`; `StateProbe\run(Free\step)` |
+| [H08.lm3](haskell_comparision/source/lmx/H08.lm3) | `StateProbe\run(Context\Own\step)`; `StateProbe\run(Context\Free\step)` |
 | [H09.lm3](haskell_comparision/source/lmx/H09.lm3) | `Numbers\demo()` |
 | [R01.lm3](haskell_comparision/source/lmx/R01.lm3) | `MergeProbe\run()` |
 | [R02.lm3](haskell_comparision/source/lmx/R02.lm3) | `StreamProbe\run()` |

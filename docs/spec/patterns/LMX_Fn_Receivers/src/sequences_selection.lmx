@@ -1,24 +1,23 @@
 # Selection and list construction share the universal array access layer.
-# The private index vector is only a checked snapshot of explicit indices.
+# The internal index vector is only a checked snapshot of explicit indices.
 # It is not a second graph, an environment copy, or a user-visible container.
 
 FxSeqIndices:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     check:
         throws: copy(FxThrows\sequence)
         FxSeqInfo\get(source)
         FxSeqInfo\get(indices)
-        private: int: total length(source)
-        private: int: count length(indices)
-        private: @: checked FxSeqAllocate\make([]int; count)
-        private: int: i 0
+        int: total length(source)
+        int: count length(indices)
+        @: checked FxSeqAllocate\make([]int; count)
+        int: i 0
         while: i < count
-            private: @: value FxSeqRead\read(indices; i)
-            private: int: at \value
+            @: value FxSeqRead\read(indices; i)
+            int: at \value
             if: at < 0 || at >= total
                 throw: ReceiverIndex()
             checked[i] := at
@@ -28,47 +27,44 @@ FxSeqIndices:
 # positions has already been checked in full. All new slots use the source's
 # actual profile; a chosen dense primitive is copied, not exposed as a view.
 FxSeqSelection:
-    private:
-        @: source
-        []int: positions
+    @: source
+    []int: positions
     required: source positions
     return: @
     copySelected:
         throws: copy(FxThrows\sequence)
-        private: @: info FxSeqInfo\get(source)
-        private: int: count length(positions)
-        private: @: out FxSeqAllocate\make(info\arrayType; count)
-        private: int: i 0
+        @: info FxSeqInfo\get(source)
+        int: count length(positions)
+        @: out FxSeqAllocate\make(info\arrayType; count)
+        int: i 0
         while: i < count
-            private: @: value FxSeqRead\read(source; positions[i])
+            @: value FxSeqRead\read(source; positions[i])
             FxKernel\arrayWrite(target := out; index := i; value := value)
             i += 1
         return: out
 
 FxSeqSelect:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     select:
         throws: copy(FxThrows\sequence)
-        private: @: positions FxSeqIndices\check(source; indices)
+        @: positions FxSeqIndices\check(source; indices)
         return: FxSeqSelection\copySelected(source; positions)
 
 FxSeqOmit:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     omit:
         throws: copy(FxThrows\sequence)
-        private: @: positions FxSeqIndices\check(source; indices)
-        private: @: info FxSeqInfo\get(source)
-        private: int: count length(source)
-        private: @: excluded FxSeqAllocate\make([]int; count)
-        private: int: i 0
+        @: positions FxSeqIndices\check(source; indices)
+        @: info FxSeqInfo\get(source)
+        int: count length(source)
+        @: excluded FxSeqAllocate\make([]int; count)
+        int: i 0
         while: i < count
             excluded[i] := 0
             i += 1
@@ -76,12 +72,12 @@ FxSeqOmit:
         while: i < length(positions)
             excluded[positions[i]] := 1
             i += 1
-        private: @: out FxSeqAllocate\make(info\arrayType; count)
-        private: int: used 0
+        @: out FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
         i := 0
         while: i < count
             if: excluded[i] = 0
-                private: @: value FxSeqRead\read(source; i)
+                @: value FxSeqRead\read(source; i)
                 FxKernel\arrayWrite(target := out; index := used; value := value)
                 used += 1
             i += 1
@@ -89,27 +85,26 @@ FxSeqOmit:
         return: out
 
 FxSeqReorder:
-    private:
-        @: source
-        @: permutation
+    @: source
+    @: permutation
     required: source permutation
     return: @
     reorder:
         throws: copy(FxThrows\reorder)
         FxSeqInfo\get(source)
         FxSeqInfo\get(permutation)
-        private: int: count length(source)
+        int: count length(source)
         if: length(permutation) != count
             throw: ReceiverPermutation()
-        private: @: positions FxSeqIndices\check(source; permutation)
-        private: @: seen FxSeqAllocate\make([]int; count)
-        private: int: i 0
+        @: positions FxSeqIndices\check(source; permutation)
+        @: seen FxSeqAllocate\make([]int; count)
+        int: i 0
         while: i < count
             seen[i] := 0
             i += 1
         i := 0
         while: i < count
-            private: int: at positions[i]
+            int: at positions[i]
             if: seen[at] != 0
                 throw: ReceiverPermutation()
             seen[at] := 1
@@ -117,19 +112,18 @@ FxSeqReorder:
         return: FxSeqSelection\copySelected(source; positions)
 
 FxSeqProject:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     project:
         throws: copy(FxThrows\sequence)
-        private: @: selected FxSeqSelect\select(source; indices)
+        @: selected FxSeqSelect\select(source; indices)
         # One ordinary copy map, including repeated targets, cycles and owners.
         return: (copy(selected))
 
 FxSeqList:
-    private: @: values
+    @: values
     required: values
     return: @
     list:
@@ -137,27 +131,26 @@ FxSeqList:
         return: FxSeqRecords\make(values)
 
 FxSeqBind:
-    private:
-        @: items
-        @: next
+    @: items
+    @: next
     required: items next
     return: @
     bind:
         throws: copy(FxThrows\traversal)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: out FxSeqAllocate\make([]@; 0)
-        private: @: info FxSeqInfo\get(out)
-        private: int: i 0
+        int: count length(items)
+        @: out FxSeqAllocate\make([]@; 0)
+        @: info FxSeqInfo\get(out)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: part FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: part FxApply\apply(next; FxOne\make(item))
             FxSeqInfo\get(part)
-            private: int: before length(out)
-            private: int: added length(part)
-            private: int: after FxSeqSize\sum(before; added; info\maxLength)
+            int: before length(out)
+            int: added length(part)
+            int: after FxSeqSize\sum(before; added; info\maxLength)
             sys\resize(out; after)
-            private: int: j 0
+            int: j 0
             while: j < added
                 out[before + j] := FxSeqRead\read(part; j)
                 j += 1

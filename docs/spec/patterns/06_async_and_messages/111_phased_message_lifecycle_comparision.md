@@ -22,13 +22,13 @@ PhasedParentMessage:
     @: second
     @: lifecycle
     @: events
-    private: i64: generation 1
-    private: int: phase 0
-    private: int: failed 0
-    private: int: pendingDrain 2
-    private: int: pendingStop 2
-    private: []int: drainedSeen [0 0]
-    private: []int: stoppedSeen [0 0]
+    i64: generation 1
+    int: phase 0
+    int: failed 0
+    int: pendingDrain 2
+    int: pendingStop 2
+    []int: drainedSeen [0 0]
+    []int: stoppedSeen [0 0]
     beginStop:
         if: node\phase != 0
             return
@@ -71,9 +71,9 @@ PhasedChildMessage:
     @: selfAddress
     @: native
     @: events
-    private: int: childId
-    private: i64: generation 1
-    private: int: phase 0
+    int: childId
+    i64: generation 1
+    int: phase 0
     work:
         if: node\phase != 0
             events\rejected()
@@ -241,7 +241,7 @@ Parent и children — отдельные процессы. Parent исполь�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1562 | 80 |
+| LMX | 1482 | 80 |
 | Go | 1233 | 55 |
 | Erlang | 1858 | 52 |
 

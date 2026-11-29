@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/systems_jsmn.lmx; CallRequest validation is per entry.
 C99Calls_systems_jsmn:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_9ce7ca0b18ad1db1:
@@ -25,13 +25,13 @@ C99Calls_systems_jsmn:
 
 # capi_9ce7ca0b18ad1db1 | jsmn_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9ce7ca0b18ad1db1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -39,17 +39,17 @@ C99Typed_capi_9ce7ca0b18ad1db1:
 
 # capi_b68087f984a35ebb | jsmn_parse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b68087f984a35ebb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\Pointer: arg_js
-    private: size_t: arg_len
-    private: @BridgeAbi\Pointer: arg_tokens
-    private: unsigned: arg_num_tokens
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\Pointer: arg_js
+    size_t: arg_len
+    @BridgeAbi\Pointer: arg_tokens
+    unsigned: arg_num_tokens
     required: context arg_parser arg_js arg_len arg_tokens arg_num_tokens
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_js

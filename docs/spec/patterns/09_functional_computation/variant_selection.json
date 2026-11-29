@@ -14,14 +14,14 @@
           "characters_with_whitespace": 321,
           "nonblank_lines": 14,
           "utf8_bytes": 321,
-          "sha256": "0f77fd004e82a25de7d3891be3eeec3fb9ddb7d564d9e0fdac9c45c27447105a"
+          "sha256": "6c7fb3432f7151d782da817357f06003ed6d4344af9db84689a69c67c1ed5754"
         },
         "functional": {
           "characters": 180,
           "characters_with_whitespace": 278,
           "nonblank_lines": 11,
           "utf8_bytes": 278,
-          "sha256": "452b560694a28dfd08c7896d930a74a4d55dbc2f146e38b837bbfa39637d8fd8"
+          "sha256": "52489d8dc04eb07fc65a4b5af011734da5226e2d3a4cf9b8b8d16890746244ec"
         }
       },
       "selection": "both full styles; no shortest-only selection"
@@ -57,11 +57,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 444,
-        "characters_with_whitespace": 668,
-        "nonblank_lines": 29,
-        "utf8_bytes": 668,
-        "sha256": "33056ce1a7d4963ace179f2bb0295a0dbf61ed25dfd72e63622f48984bbb00d0"
+        "characters": 404,
+        "characters_with_whitespace": 611,
+        "nonblank_lines": 28,
+        "utf8_bytes": 611,
+        "sha256": "067a67d3f663528b25f8a9116557d7419b3ed565e060321ed40e7ca9dc5e1d9e"
       },
       "selection": "one canonical implementation"
     },
@@ -107,11 +107,11 @@
           "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec"
         },
         "functional": {
-          "characters": 342,
-          "characters_with_whitespace": 587,
+          "characters": 347,
+          "characters_with_whitespace": 594,
           "nonblank_lines": 25,
-          "utf8_bytes": 587,
-          "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
+          "utf8_bytes": 594,
+          "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432"
         }
       },
       "selection": "both full styles; no shortest-only selection"
@@ -147,11 +147,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 613,
-        "characters_with_whitespace": 906,
+        "characters": 549,
+        "characters_with_whitespace": 834,
         "nonblank_lines": 34,
-        "utf8_bytes": 906,
-        "sha256": "b697ec1e7b4e46e5c83f1d89183b718038d2997bb10fd391ac2c1c2c1b9afb75"
+        "utf8_bytes": 834,
+        "sha256": "623a9b65837f77a03e94e5eea97a1d707716ebb7ed12abc20aba4790604cbe75"
       },
       "selection": "one canonical implementation"
     },
@@ -237,11 +237,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 316,
-        "characters_with_whitespace": 462,
-        "nonblank_lines": 16,
-        "utf8_bytes": 462,
-        "sha256": "bd73137544899883a0c80263b63a33dc43ae37490f4c2b695ba4bf93f1139f6b"
+        "characters": 297,
+        "characters_with_whitespace": 412,
+        "nonblank_lines": 14,
+        "utf8_bytes": 412,
+        "sha256": "c328499140f86d23b1a6b6ed67cebf257115fbe245f7aa4d46eb979538c0cdb7"
       },
       "selection": "one canonical implementation"
     },
@@ -327,11 +327,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 533,
-        "characters_with_whitespace": 713,
-        "nonblank_lines": 17,
-        "utf8_bytes": 713,
-        "sha256": "58c4cd4bf7bb30af5409b9db5f537331645a3c1b58db50af5c603d0fb69bad4e"
+        "characters": 469,
+        "characters_with_whitespace": 629,
+        "nonblank_lines": 16,
+        "utf8_bytes": 629,
+        "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506"
       },
       "selection": "one canonical implementation"
     },

@@ -1,9 +1,14 @@
+ReplacementState:
+    []char: replacement
+    int: changed 0
+
 CountedReplacement:
+    @: state
     @Match: matched
     return: []char
     make:
-        changed += 1
-        return: replacement
+        state\changed += 1
+        return: state\replacement
 
 Example:
     []char: text
@@ -11,7 +16,8 @@ Example:
     []char: replacement
     return: @
     run:
-        throws: copy(byteText\throws) copy(replace\throws)
-        int: changed 0
-        []char: out replace(byteText(text); needle; CountedReplacement\make)
-        return: (out; changed)
+        throws: copy(byteText\throws) copy(replace\throws) copy(partial\throws)
+        @: state (copy(ReplacementState))
+        state\replacement := replacement
+        []char: out replace(byteText(text); needle; partial(CountedReplacement\make; (state)))
+        return: (out; state\changed)

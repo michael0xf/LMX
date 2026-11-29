@@ -4,7 +4,7 @@ L2:
     include: "\"libssh2.h\""
 
 C99Calls_systems_libssh2:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_f4a34fad7704030c:
@@ -1237,7 +1237,7 @@ C99Direct_capi_1b35217636878d6a:
             c.libssh2_exit()
 
 C99Direct_capi_d2e2a72555aba9ee:
-    private: int: flags
+    int: flags
     required: flags
     return: int
     invoke:
@@ -1247,13 +1247,13 @@ C99Direct_capi_d2e2a72555aba9ee:
 
 # capi_f4a34fad7704030c | libssh2_agent_connect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f4a34fad7704030c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
+    @: context
+    @BridgeAbi\Pointer: arg_agent
     required: context arg_agent
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_agent
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1261,13 +1261,13 @@ C99Typed_capi_f4a34fad7704030c:
 
 # capi_1ecb223bb7401e6e | libssh2_agent_disconnect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1ecb223bb7401e6e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
+    @: context
+    @BridgeAbi\Pointer: arg_agent
     required: context arg_agent
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_agent
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1275,13 +1275,13 @@ C99Typed_capi_1ecb223bb7401e6e:
 
 # capi_a612651f2d8bd1a7 | libssh2_agent_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a612651f2d8bd1a7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
+    @: context
+    @BridgeAbi\Pointer: arg_agent
     required: context arg_agent
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_agent
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1289,15 +1289,15 @@ C99Typed_capi_a612651f2d8bd1a7:
 
 # capi_c8fb2fa8cd8e04e5 | libssh2_agent_get_identity | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8fb2fa8cd8e04e5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
-    private: @BridgeAbi\Pointer: arg_store
-    private: @BridgeAbi\Pointer: arg_prev
+    @: context
+    @BridgeAbi\Pointer: arg_agent
+    @BridgeAbi\Pointer: arg_store
+    @BridgeAbi\Pointer: arg_prev
     required: context arg_agent arg_store arg_prev
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_agent
         argumentsVector[1] := arg_store
@@ -1307,13 +1307,13 @@ C99Typed_capi_c8fb2fa8cd8e04e5:
 
 # capi_6278d81e00628fa5 | libssh2_agent_get_identity_path | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6278d81e00628fa5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
+    @: context
+    @BridgeAbi\Pointer: arg_agent
     required: context arg_agent
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_agent
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1321,13 +1321,13 @@ C99Typed_capi_6278d81e00628fa5:
 
 # capi_227f387c01fc0796 | libssh2_agent_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_227f387c01fc0796:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1335,13 +1335,13 @@ C99Typed_capi_227f387c01fc0796:
 
 # capi_3b175b5881bd333f | libssh2_agent_list_identities | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3b175b5881bd333f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
+    @: context
+    @BridgeAbi\Pointer: arg_agent
     required: context arg_agent
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_agent
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1349,14 +1349,14 @@ C99Typed_capi_3b175b5881bd333f:
 
 # capi_ac1ee00684dbfb77 | libssh2_agent_set_identity_path | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ac1ee00684dbfb77:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
-    private: @BridgeAbi\Pointer: arg_path
+    @: context
+    @BridgeAbi\Pointer: arg_agent
+    @BridgeAbi\Pointer: arg_path
     required: context arg_agent arg_path
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_agent
         argumentsVector[1] := arg_path
@@ -1365,20 +1365,20 @@ C99Typed_capi_ac1ee00684dbfb77:
 
 # capi_c14b67e02db40f2d | libssh2_agent_sign | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c14b67e02db40f2d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
-    private: @BridgeAbi\Pointer: arg_identity
-    private: @BridgeAbi\Pointer: arg_sig
-    private: @BridgeAbi\Pointer: arg_s_len
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_d_len
-    private: @BridgeAbi\Pointer: arg_method
-    private: unsigned: arg_method_len
+    @: context
+    @BridgeAbi\Pointer: arg_agent
+    @BridgeAbi\Pointer: arg_identity
+    @BridgeAbi\Pointer: arg_sig
+    @BridgeAbi\Pointer: arg_s_len
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_d_len
+    @BridgeAbi\Pointer: arg_method
+    unsigned: arg_method_len
     required: context arg_agent arg_identity arg_sig arg_s_len arg_data arg_d_len arg_method arg_method_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_agent
         argumentsVector[1] := arg_identity
@@ -1393,15 +1393,15 @@ C99Typed_capi_c14b67e02db40f2d:
 
 # capi_cef5e4bd797a009c | libssh2_agent_userauth | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cef5e4bd797a009c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_agent
-    private: @BridgeAbi\Pointer: arg_username
-    private: @BridgeAbi\Pointer: arg_identity
+    @: context
+    @BridgeAbi\Pointer: arg_agent
+    @BridgeAbi\Pointer: arg_username
+    @BridgeAbi\Pointer: arg_identity
     required: context arg_agent arg_username arg_identity
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_agent
         argumentsVector[1] := arg_username
@@ -1411,14 +1411,14 @@ C99Typed_capi_cef5e4bd797a009c:
 
 # capi_cdf0133956abeb3e | libssh2_banner_set | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cdf0133956abeb3e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_banner
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_banner
     required: context arg_session arg_banner
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_banner
@@ -1427,17 +1427,17 @@ C99Typed_capi_cdf0133956abeb3e:
 
 # capi_cf3ddf31bace3461 | libssh2_base64_decode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cf3ddf31bace3461:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_dest
-    private: @BridgeAbi\Pointer: arg_dest_len
-    private: @BridgeAbi\Pointer: arg_src
-    private: unsigned: arg_src_len
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_dest
+    @BridgeAbi\Pointer: arg_dest_len
+    @BridgeAbi\Pointer: arg_src
+    unsigned: arg_src_len
     required: context arg_session arg_dest arg_dest_len arg_src arg_src_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_dest
@@ -1449,13 +1449,13 @@ C99Typed_capi_cf3ddf31bace3461:
 
 # capi_29cb60341dd84180 | libssh2_channel_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_29cb60341dd84180:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1463,16 +1463,16 @@ C99Typed_capi_29cb60341dd84180:
 
 # capi_5b4de338abe80f04 | libssh2_channel_direct_streamlocal_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5b4de338abe80f04:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_socket_path
-    private: @BridgeAbi\Pointer: arg_shost
-    private: int: arg_sport
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_socket_path
+    @BridgeAbi\Pointer: arg_shost
+    int: arg_sport
     required: context arg_session arg_socket_path arg_shost arg_sport
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_socket_path
@@ -1483,17 +1483,17 @@ C99Typed_capi_5b4de338abe80f04:
 
 # capi_0d07ae9c9df07499 | libssh2_channel_direct_tcpip_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0d07ae9c9df07499:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_host
-    private: int: arg_port
-    private: @BridgeAbi\Pointer: arg_shost
-    private: int: arg_sport
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_host
+    int: arg_port
+    @BridgeAbi\Pointer: arg_shost
+    int: arg_sport
     required: context arg_session arg_host arg_port arg_shost arg_sport
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_host
@@ -1505,13 +1505,13 @@ C99Typed_capi_0d07ae9c9df07499:
 
 # capi_4bbed693c5d12453 | libssh2_channel_eof | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4bbed693c5d12453:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1519,14 +1519,14 @@ C99Typed_capi_4bbed693c5d12453:
 
 # capi_c7a3771913413b26 | libssh2_channel_flush_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7a3771913413b26:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_streamid
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_streamid
     required: context arg_channel arg_streamid
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_streamid
@@ -1535,13 +1535,13 @@ C99Typed_capi_c7a3771913413b26:
 
 # capi_a7569e0363015ed4 | libssh2_channel_forward_accept | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a7569e0363015ed4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_listener
+    @: context
+    @BridgeAbi\Pointer: arg_listener
     required: context arg_listener
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_listener
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1549,13 +1549,13 @@ C99Typed_capi_a7569e0363015ed4:
 
 # capi_84ab3728bf1adf4e | libssh2_channel_forward_cancel | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_84ab3728bf1adf4e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_listener
+    @: context
+    @BridgeAbi\Pointer: arg_listener
     required: context arg_listener
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_listener
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1563,17 +1563,17 @@ C99Typed_capi_84ab3728bf1adf4e:
 
 # capi_646dc8de5f49b8cb | libssh2_channel_forward_listen_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_646dc8de5f49b8cb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_host
-    private: int: arg_port
-    private: @BridgeAbi\Pointer: arg_bound_port
-    private: int: arg_queue_maxsize
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_host
+    int: arg_port
+    @BridgeAbi\Pointer: arg_bound_port
+    int: arg_queue_maxsize
     required: context arg_session arg_host arg_port arg_bound_port arg_queue_maxsize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_host
@@ -1585,13 +1585,13 @@ C99Typed_capi_646dc8de5f49b8cb:
 
 # capi_f1699f30b1988a24 | libssh2_channel_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f1699f30b1988a24:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1599,19 +1599,19 @@ C99Typed_capi_f1699f30b1988a24:
 
 # capi_c869d83719fe01ea | libssh2_channel_get_exit_signal | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c869d83719fe01ea:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_exitsignal
-    private: @BridgeAbi\Pointer: arg_exitsignal_len
-    private: @BridgeAbi\Pointer: arg_errmsg
-    private: @BridgeAbi\Pointer: arg_errmsg_len
-    private: @BridgeAbi\Pointer: arg_langtag
-    private: @BridgeAbi\Pointer: arg_langtag_len
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_exitsignal
+    @BridgeAbi\Pointer: arg_exitsignal_len
+    @BridgeAbi\Pointer: arg_errmsg
+    @BridgeAbi\Pointer: arg_errmsg_len
+    @BridgeAbi\Pointer: arg_langtag
+    @BridgeAbi\Pointer: arg_langtag_len
     required: context arg_channel arg_exitsignal arg_exitsignal_len arg_errmsg arg_errmsg_len arg_langtag arg_langtag_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_exitsignal
@@ -1625,13 +1625,13 @@ C99Typed_capi_c869d83719fe01ea:
 
 # capi_8c6a767239004f0c | libssh2_channel_get_exit_status | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8c6a767239004f0c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1639,14 +1639,14 @@ C99Typed_capi_8c6a767239004f0c:
 
 # capi_a327227147429239 | libssh2_channel_handle_extended_data | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a327227147429239:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_ignore_mode
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_ignore_mode
     required: context arg_channel arg_ignore_mode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_ignore_mode
@@ -1655,14 +1655,14 @@ C99Typed_capi_a327227147429239:
 
 # capi_efdfa59577d4b8a1 | libssh2_channel_handle_extended_data2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_efdfa59577d4b8a1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_ignore_mode
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_ignore_mode
     required: context arg_channel arg_ignore_mode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_ignore_mode
@@ -1671,19 +1671,19 @@ C99Typed_capi_efdfa59577d4b8a1:
 
 # capi_8795cf0e3701a886 | libssh2_channel_open_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8795cf0e3701a886:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_channel_type
-    private: unsigned: arg_channel_type_len
-    private: unsigned: arg_window_size
-    private: unsigned: arg_packet_size
-    private: @BridgeAbi\Pointer: arg_message
-    private: unsigned: arg_message_len
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_channel_type
+    unsigned: arg_channel_type_len
+    unsigned: arg_window_size
+    unsigned: arg_packet_size
+    @BridgeAbi\Pointer: arg_message
+    unsigned: arg_message_len
     required: context arg_session arg_channel_type arg_channel_type_len arg_window_size arg_packet_size arg_message arg_message_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_channel_type
@@ -1697,17 +1697,17 @@ C99Typed_capi_8795cf0e3701a886:
 
 # capi_ae41489e08b6da18 | libssh2_channel_process_startup | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ae41489e08b6da18:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_request
-    private: unsigned: arg_request_len
-    private: @BridgeAbi\Pointer: arg_message
-    private: unsigned: arg_message_len
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_request
+    unsigned: arg_request_len
+    @BridgeAbi\Pointer: arg_message
+    unsigned: arg_message_len
     required: context arg_channel arg_request arg_request_len arg_message arg_message_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_request
@@ -1719,16 +1719,16 @@ C99Typed_capi_ae41489e08b6da18:
 
 # capi_201906a64d697ce9 | libssh2_channel_read_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_201906a64d697ce9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_stream_id
-    private: @BridgeAbi\Pointer: arg_buf
-    private: size_t: arg_buflen
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_stream_id
+    @BridgeAbi\Pointer: arg_buf
+    size_t: arg_buflen
     required: context arg_channel arg_stream_id arg_buf arg_buflen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_stream_id
@@ -1739,15 +1739,15 @@ C99Typed_capi_201906a64d697ce9:
 
 # capi_6aca0076577e2710 | libssh2_channel_receive_window_adjust | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6aca0076577e2710:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: ulong: arg_adjustment
-    private: uchar: arg_force
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    ulong: arg_adjustment
+    uchar: arg_force
     required: context arg_channel arg_adjustment arg_force
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_adjustment
@@ -1757,16 +1757,16 @@ C99Typed_capi_6aca0076577e2710:
 
 # capi_557b5bc57d5cd720 | libssh2_channel_receive_window_adjust2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_557b5bc57d5cd720:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: ulong: arg_adjustment
-    private: uchar: arg_force
-    private: @BridgeAbi\Pointer: arg_storewindow
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    ulong: arg_adjustment
+    uchar: arg_force
+    @BridgeAbi\Pointer: arg_storewindow
     required: context arg_channel arg_adjustment arg_force arg_storewindow
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_adjustment
@@ -1777,13 +1777,13 @@ C99Typed_capi_557b5bc57d5cd720:
 
 # capi_1a92a97867dee381 | libssh2_channel_request_auth_agent | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a92a97867dee381:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1791,21 +1791,21 @@ C99Typed_capi_1a92a97867dee381:
 
 # capi_d46838c0bd6285d1 | libssh2_channel_request_pty_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d46838c0bd6285d1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_term
-    private: unsigned: arg_term_len
-    private: @BridgeAbi\Pointer: arg_modes
-    private: unsigned: arg_modes_len
-    private: int: arg_width
-    private: int: arg_height
-    private: int: arg_width_px
-    private: int: arg_height_px
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_term
+    unsigned: arg_term_len
+    @BridgeAbi\Pointer: arg_modes
+    unsigned: arg_modes_len
+    int: arg_width
+    int: arg_height
+    int: arg_width_px
+    int: arg_height_px
     required: context arg_channel arg_term arg_term_len arg_modes arg_modes_len arg_width arg_height arg_width_px arg_height_px
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_term
@@ -1821,17 +1821,17 @@ C99Typed_capi_d46838c0bd6285d1:
 
 # capi_b28aafd557264b20 | libssh2_channel_request_pty_size_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b28aafd557264b20:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_width
-    private: int: arg_height
-    private: int: arg_width_px
-    private: int: arg_height_px
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_width
+    int: arg_height
+    int: arg_width_px
+    int: arg_height_px
     required: context arg_channel arg_width arg_height arg_width_px arg_height_px
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_width
@@ -1843,13 +1843,13 @@ C99Typed_capi_b28aafd557264b20:
 
 # capi_c7dea1e9c895aacf | libssh2_channel_send_eof | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7dea1e9c895aacf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1857,14 +1857,14 @@ C99Typed_capi_c7dea1e9c895aacf:
 
 # capi_076f159eff9774af | libssh2_channel_set_blocking | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_076f159eff9774af:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_blocking
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_blocking
     required: context arg_channel arg_blocking
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_blocking
@@ -1873,17 +1873,17 @@ C99Typed_capi_076f159eff9774af:
 
 # capi_a893b43d8abf410e | libssh2_channel_setenv_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a893b43d8abf410e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_varname
-    private: unsigned: arg_varname_len
-    private: @BridgeAbi\Pointer: arg_value
-    private: unsigned: arg_value_len
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_varname
+    unsigned: arg_varname_len
+    @BridgeAbi\Pointer: arg_value
+    unsigned: arg_value_len
     required: context arg_channel arg_varname arg_varname_len arg_value arg_value_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_varname
@@ -1895,15 +1895,15 @@ C99Typed_capi_a893b43d8abf410e:
 
 # capi_617e229cdc8a9574 | libssh2_channel_signal_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_617e229cdc8a9574:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_signame
-    private: size_t: arg_signame_len
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_signame
+    size_t: arg_signame_len
     required: context arg_channel arg_signame arg_signame_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_signame
@@ -1913,13 +1913,13 @@ C99Typed_capi_617e229cdc8a9574:
 
 # capi_bc98da778b57d7d3 | libssh2_channel_wait_closed | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bc98da778b57d7d3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1927,13 +1927,13 @@ C99Typed_capi_bc98da778b57d7d3:
 
 # capi_f4f7fb14a0a26456 | libssh2_channel_wait_eof | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f4f7fb14a0a26456:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
+    @: context
+    @BridgeAbi\Pointer: arg_channel
     required: context arg_channel
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_channel
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1941,15 +1941,15 @@ C99Typed_capi_f4f7fb14a0a26456:
 
 # capi_00a091b3db677d48 | libssh2_channel_window_read_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_00a091b3db677d48:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_read_avail
-    private: @BridgeAbi\Pointer: arg_window_size_initial
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_read_avail
+    @BridgeAbi\Pointer: arg_window_size_initial
     required: context arg_channel arg_read_avail arg_window_size_initial
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_read_avail
@@ -1959,14 +1959,14 @@ C99Typed_capi_00a091b3db677d48:
 
 # capi_98c75183f8d2440e | libssh2_channel_window_write_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_98c75183f8d2440e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: @BridgeAbi\Pointer: arg_window_size_initial
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    @BridgeAbi\Pointer: arg_window_size_initial
     required: context arg_channel arg_window_size_initial
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_window_size_initial
@@ -1975,16 +1975,16 @@ C99Typed_capi_98c75183f8d2440e:
 
 # capi_33ed26c8697e55d6 | libssh2_channel_write_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33ed26c8697e55d6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_stream_id
-    private: @BridgeAbi\Pointer: arg_buf
-    private: size_t: arg_buflen
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_stream_id
+    @BridgeAbi\Pointer: arg_buf
+    size_t: arg_buflen
     required: context arg_channel arg_stream_id arg_buf arg_buflen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_stream_id
@@ -1995,17 +1995,17 @@ C99Typed_capi_33ed26c8697e55d6:
 
 # capi_313bc317232d20b7 | libssh2_channel_x11_req_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_313bc317232d20b7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_single_connection
-    private: @BridgeAbi\Pointer: arg_auth_proto
-    private: @BridgeAbi\Pointer: arg_auth_cookie
-    private: int: arg_screen_number
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_single_connection
+    @BridgeAbi\Pointer: arg_auth_proto
+    @BridgeAbi\Pointer: arg_auth_cookie
+    int: arg_screen_number
     required: context arg_channel arg_single_connection arg_auth_proto arg_auth_cookie arg_screen_number
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_single_connection
@@ -2017,26 +2017,26 @@ C99Typed_capi_313bc317232d20b7:
 
 # capi_d2ae6c00b02086bd | libssh2_crypto_engine | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d2ae6c00b02086bd:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_systems_libssh2\capi_d2ae6c00b02086bd(request := request)
 
 # capi_09cc2e799c91c792 | libssh2_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_09cc2e799c91c792:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_ptr
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_ptr
     required: context arg_session arg_ptr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_ptr
@@ -2045,14 +2045,14 @@ C99Typed_capi_09cc2e799c91c792:
 
 # capi_b29d195275c1b6a0 | libssh2_hostkey_hash | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b29d195275c1b6a0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_hash_type
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_hash_type
     required: context arg_session arg_hash_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_hash_type
@@ -2061,15 +2061,15 @@ C99Typed_capi_b29d195275c1b6a0:
 
 # capi_922b44198dec93cf | libssh2_keepalive_config | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_922b44198dec93cf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_want_reply
-    private: unsigned: arg_interval
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_want_reply
+    unsigned: arg_interval
     required: context arg_session arg_want_reply arg_interval
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_want_reply
@@ -2079,14 +2079,14 @@ C99Typed_capi_922b44198dec93cf:
 
 # capi_b3e06160e6e38e7b | libssh2_keepalive_send | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b3e06160e6e38e7b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_seconds_to_next
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_seconds_to_next
     required: context arg_session arg_seconds_to_next
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_seconds_to_next
@@ -2095,19 +2095,19 @@ C99Typed_capi_b3e06160e6e38e7b:
 
 # capi_25c6910a61a3edcb | libssh2_knownhost_add | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_25c6910a61a3edcb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_host
-    private: @BridgeAbi\Pointer: arg_salt
-    private: @BridgeAbi\Pointer: arg_key
-    private: size_t: arg_keylen
-    private: int: arg_typemask
-    private: @BridgeAbi\Pointer: arg_store
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_host
+    @BridgeAbi\Pointer: arg_salt
+    @BridgeAbi\Pointer: arg_key
+    size_t: arg_keylen
+    int: arg_typemask
+    @BridgeAbi\Pointer: arg_store
     required: context arg_hosts arg_host arg_salt arg_key arg_keylen arg_typemask arg_store
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_host
@@ -2121,21 +2121,21 @@ C99Typed_capi_25c6910a61a3edcb:
 
 # capi_b36be01363a6c0ad | libssh2_knownhost_addc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b36be01363a6c0ad:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_host
-    private: @BridgeAbi\Pointer: arg_salt
-    private: @BridgeAbi\Pointer: arg_key
-    private: size_t: arg_keylen
-    private: @BridgeAbi\Pointer: arg_comment
-    private: size_t: arg_commentlen
-    private: int: arg_typemask
-    private: @BridgeAbi\Pointer: arg_store
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_host
+    @BridgeAbi\Pointer: arg_salt
+    @BridgeAbi\Pointer: arg_key
+    size_t: arg_keylen
+    @BridgeAbi\Pointer: arg_comment
+    size_t: arg_commentlen
+    int: arg_typemask
+    @BridgeAbi\Pointer: arg_store
     required: context arg_hosts arg_host arg_salt arg_key arg_keylen arg_comment arg_commentlen arg_typemask arg_store
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_host
@@ -2151,18 +2151,18 @@ C99Typed_capi_b36be01363a6c0ad:
 
 # capi_7dabfdfc1ca7606c | libssh2_knownhost_check | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7dabfdfc1ca7606c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_host
-    private: @BridgeAbi\Pointer: arg_key
-    private: size_t: arg_keylen
-    private: int: arg_typemask
-    private: @BridgeAbi\Pointer: arg_knownhost
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_host
+    @BridgeAbi\Pointer: arg_key
+    size_t: arg_keylen
+    int: arg_typemask
+    @BridgeAbi\Pointer: arg_knownhost
     required: context arg_hosts arg_host arg_key arg_keylen arg_typemask arg_knownhost
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_host
@@ -2175,19 +2175,19 @@ C99Typed_capi_7dabfdfc1ca7606c:
 
 # capi_4bf9e2b984771692 | libssh2_knownhost_checkp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4bf9e2b984771692:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_host
-    private: int: arg_port
-    private: @BridgeAbi\Pointer: arg_key
-    private: size_t: arg_keylen
-    private: int: arg_typemask
-    private: @BridgeAbi\Pointer: arg_knownhost
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_host
+    int: arg_port
+    @BridgeAbi\Pointer: arg_key
+    size_t: arg_keylen
+    int: arg_typemask
+    @BridgeAbi\Pointer: arg_knownhost
     required: context arg_hosts arg_host arg_port arg_key arg_keylen arg_typemask arg_knownhost
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_host
@@ -2201,14 +2201,14 @@ C99Typed_capi_4bf9e2b984771692:
 
 # capi_2bfbf83ba1fdf475 | libssh2_knownhost_del | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2bfbf83ba1fdf475:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_entry
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_entry
     required: context arg_hosts arg_entry
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_entry
@@ -2217,13 +2217,13 @@ C99Typed_capi_2bfbf83ba1fdf475:
 
 # capi_16a9392296e547b5 | libssh2_knownhost_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_16a9392296e547b5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
     required: context arg_hosts
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hosts
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2231,15 +2231,15 @@ C99Typed_capi_16a9392296e547b5:
 
 # capi_df235e6d19d02f1c | libssh2_knownhost_get | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_df235e6d19d02f1c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_store
-    private: @BridgeAbi\Pointer: arg_prev
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_store
+    @BridgeAbi\Pointer: arg_prev
     required: context arg_hosts arg_store arg_prev
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_store
@@ -2249,13 +2249,13 @@ C99Typed_capi_df235e6d19d02f1c:
 
 # capi_6c838e22d303555a | libssh2_knownhost_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6c838e22d303555a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2263,15 +2263,15 @@ C99Typed_capi_6c838e22d303555a:
 
 # capi_fb03d0be8dc139a2 | libssh2_knownhost_readfile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fb03d0be8dc139a2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_filename
-    private: int: arg_type
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_filename
+    int: arg_type
     required: context arg_hosts arg_filename arg_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_filename
@@ -2281,16 +2281,16 @@ C99Typed_capi_fb03d0be8dc139a2:
 
 # capi_3d2af56b34609659 | libssh2_knownhost_readline | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3d2af56b34609659:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_line
-    private: size_t: arg_len
-    private: int: arg_type
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_line
+    size_t: arg_len
+    int: arg_type
     required: context arg_hosts arg_line arg_len arg_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_line
@@ -2301,15 +2301,15 @@ C99Typed_capi_3d2af56b34609659:
 
 # capi_2c138bfd0cd9a675 | libssh2_knownhost_writefile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2c138bfd0cd9a675:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_filename
-    private: int: arg_type
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_filename
+    int: arg_type
     required: context arg_hosts arg_filename arg_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_filename
@@ -2319,18 +2319,18 @@ C99Typed_capi_2c138bfd0cd9a675:
 
 # capi_959f615e4685c70b | libssh2_knownhost_writeline | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_959f615e4685c70b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hosts
-    private: @BridgeAbi\Pointer: arg_known
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_buflen
-    private: @BridgeAbi\Pointer: arg_outlen
-    private: int: arg_type
+    @: context
+    @BridgeAbi\Pointer: arg_hosts
+    @BridgeAbi\Pointer: arg_known
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_buflen
+    @BridgeAbi\Pointer: arg_outlen
+    int: arg_type
     required: context arg_hosts arg_known arg_buffer arg_buflen arg_outlen arg_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_hosts
         argumentsVector[1] := arg_known
@@ -2343,15 +2343,15 @@ C99Typed_capi_959f615e4685c70b:
 
 # capi_11a50de4e7a9fece | libssh2_poll | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_11a50de4e7a9fece:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_fds
-    private: unsigned: arg_nfds
-    private: long: arg_timeout
+    @: context
+    @BridgeAbi\Pointer: arg_fds
+    unsigned: arg_nfds
+    long: arg_timeout
     required: context arg_fds arg_nfds arg_timeout
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_fds
         argumentsVector[1] := arg_nfds
@@ -2361,14 +2361,14 @@ C99Typed_capi_11a50de4e7a9fece:
 
 # capi_ced40319b1b973c0 | libssh2_poll_channel_read | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ced40319b1b973c0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_channel
-    private: int: arg_extended
+    @: context
+    @BridgeAbi\Pointer: arg_channel
+    int: arg_extended
     required: context arg_channel arg_extended
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_channel
         argumentsVector[1] := arg_extended
@@ -2377,20 +2377,20 @@ C99Typed_capi_ced40319b1b973c0:
 
 # capi_c8fc0a4d736106dd | libssh2_publickey_add_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8fc0a4d736106dd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pkey
-    private: @BridgeAbi\Pointer: arg_name
-    private: ulong: arg_name_len
-    private: @BridgeAbi\Pointer: arg_blob
-    private: ulong: arg_blob_len
-    private: char: arg_overwrite
-    private: ulong: arg_num_attrs
-    private: @BridgeAbi\NativeArray: arg_attrs
+    @: context
+    @BridgeAbi\Pointer: arg_pkey
+    @BridgeAbi\Pointer: arg_name
+    ulong: arg_name_len
+    @BridgeAbi\Pointer: arg_blob
+    ulong: arg_blob_len
+    char: arg_overwrite
+    ulong: arg_num_attrs
+    @BridgeAbi\NativeArray: arg_attrs
     required: context arg_pkey arg_name arg_name_len arg_blob arg_blob_len arg_overwrite arg_num_attrs arg_attrs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_pkey
         argumentsVector[1] := arg_name
@@ -2405,13 +2405,13 @@ C99Typed_capi_c8fc0a4d736106dd:
 
 # capi_46bcbc15085bfab4 | libssh2_publickey_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_46bcbc15085bfab4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2419,15 +2419,15 @@ C99Typed_capi_46bcbc15085bfab4:
 
 # capi_b5dba35622047202 | libssh2_publickey_list_fetch | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b5dba35622047202:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pkey
-    private: @BridgeAbi\Pointer: arg_num_keys
-    private: @BridgeAbi\Pointer: arg_pkey_list
+    @: context
+    @BridgeAbi\Pointer: arg_pkey
+    @BridgeAbi\Pointer: arg_num_keys
+    @BridgeAbi\Pointer: arg_pkey_list
     required: context arg_pkey arg_num_keys arg_pkey_list
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pkey
         argumentsVector[1] := arg_num_keys
@@ -2437,14 +2437,14 @@ C99Typed_capi_b5dba35622047202:
 
 # capi_12c83ff6bd789d63 | libssh2_publickey_list_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_12c83ff6bd789d63:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pkey
-    private: @BridgeAbi\Pointer: arg_pkey_list
+    @: context
+    @BridgeAbi\Pointer: arg_pkey
+    @BridgeAbi\Pointer: arg_pkey_list
     required: context arg_pkey arg_pkey_list
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pkey
         argumentsVector[1] := arg_pkey_list
@@ -2453,17 +2453,17 @@ C99Typed_capi_12c83ff6bd789d63:
 
 # capi_787cf16e0a8d3973 | libssh2_publickey_remove_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_787cf16e0a8d3973:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pkey
-    private: @BridgeAbi\Pointer: arg_name
-    private: ulong: arg_name_len
-    private: @BridgeAbi\Pointer: arg_blob
-    private: ulong: arg_blob_len
+    @: context
+    @BridgeAbi\Pointer: arg_pkey
+    @BridgeAbi\Pointer: arg_name
+    ulong: arg_name_len
+    @BridgeAbi\Pointer: arg_blob
+    ulong: arg_blob_len
     required: context arg_pkey arg_name arg_name_len arg_blob arg_blob_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pkey
         argumentsVector[1] := arg_name
@@ -2475,13 +2475,13 @@ C99Typed_capi_787cf16e0a8d3973:
 
 # capi_4a312f4dbe0b3300 | libssh2_publickey_shutdown | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4a312f4dbe0b3300:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pkey
+    @: context
+    @BridgeAbi\Pointer: arg_pkey
     required: context arg_pkey
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pkey
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2489,15 +2489,15 @@ C99Typed_capi_4a312f4dbe0b3300:
 
 # capi_f28f18025ebd8d5b | libssh2_scp_recv | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f28f18025ebd8d5b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_path
-    private: @BridgeAbi\Pointer: arg_sb
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_path
+    @BridgeAbi\Pointer: arg_sb
     required: context arg_session arg_path arg_sb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_path
@@ -2507,15 +2507,15 @@ C99Typed_capi_f28f18025ebd8d5b:
 
 # capi_10b582d6f0c5d488 | libssh2_scp_recv2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_10b582d6f0c5d488:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_path
-    private: @BridgeAbi\Pointer: arg_sb
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_path
+    @BridgeAbi\Pointer: arg_sb
     required: context arg_session arg_path arg_sb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_path
@@ -2525,18 +2525,18 @@ C99Typed_capi_10b582d6f0c5d488:
 
 # capi_f7c5ff43bfaa6a6e | libssh2_scp_send64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f7c5ff43bfaa6a6e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_path
-    private: int: arg_mode
-    private: @BridgeAbi\NativeValue: arg_size
-    private: @BridgeAbi\Scalar: arg_mtime
-    private: @BridgeAbi\Scalar: arg_atime
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_path
+    int: arg_mode
+    @BridgeAbi\NativeValue: arg_size
+    @BridgeAbi\Scalar: arg_mtime
+    @BridgeAbi\Scalar: arg_atime
     required: context arg_session arg_path arg_mode arg_size arg_mtime arg_atime
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_path
@@ -2549,18 +2549,18 @@ C99Typed_capi_f7c5ff43bfaa6a6e:
 
 # capi_bdd56adb547cf008 | libssh2_scp_send_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bdd56adb547cf008:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_path
-    private: int: arg_mode
-    private: size_t: arg_size
-    private: long: arg_mtime
-    private: long: arg_atime
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_path
+    int: arg_mode
+    size_t: arg_size
+    long: arg_mtime
+    long: arg_atime
     required: context arg_session arg_path arg_mode arg_size arg_mtime arg_atime
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_path
@@ -2573,13 +2573,13 @@ C99Typed_capi_bdd56adb547cf008:
 
 # capi_47aa38ff0fa10c0f | libssh2_session_abstract | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_47aa38ff0fa10c0f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2587,13 +2587,13 @@ C99Typed_capi_47aa38ff0fa10c0f:
 
 # capi_6e6338cbe1ee54d4 | libssh2_session_banner_get | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6e6338cbe1ee54d4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2601,14 +2601,14 @@ C99Typed_capi_6e6338cbe1ee54d4:
 
 # capi_d49326b6895bfa61 | libssh2_session_banner_set | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d49326b6895bfa61:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_banner
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_banner
     required: context arg_session arg_banner
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_banner
@@ -2617,13 +2617,13 @@ C99Typed_capi_d49326b6895bfa61:
 
 # capi_155648a6f97585a5 | libssh2_session_block_directions | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_155648a6f97585a5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2631,15 +2631,15 @@ C99Typed_capi_155648a6f97585a5:
 
 # capi_d434939f4decbffd | libssh2_session_callback_set | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d434939f4decbffd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_cbtype
-    private: @BridgeAbi\Pointer: arg_callback
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_cbtype
+    @BridgeAbi\Pointer: arg_callback
     required: context arg_session arg_cbtype arg_callback
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_cbtype
@@ -2649,15 +2649,15 @@ C99Typed_capi_d434939f4decbffd:
 
 # capi_41d2708655d39350 | libssh2_session_callback_set2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_41d2708655d39350:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_cbtype
-    private: @BridgeAbi\Callback: arg_callback
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_cbtype
+    @BridgeAbi\Callback: arg_callback
     required: context arg_session arg_cbtype arg_callback
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_cbtype
@@ -2667,16 +2667,16 @@ C99Typed_capi_41d2708655d39350:
 
 # capi_b2a6c5a7294a0702 | libssh2_session_disconnect_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b2a6c5a7294a0702:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_reason
-    private: @BridgeAbi\Pointer: arg_description
-    private: @BridgeAbi\Pointer: arg_lang
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_reason
+    @BridgeAbi\Pointer: arg_description
+    @BridgeAbi\Pointer: arg_lang
     required: context arg_session arg_reason arg_description arg_lang
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_reason
@@ -2687,15 +2687,15 @@ C99Typed_capi_b2a6c5a7294a0702:
 
 # capi_b1ea56fab3b87cda | libssh2_session_flag | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b1ea56fab3b87cda:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_flag
-    private: int: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_flag
+    int: arg_value
     required: context arg_session arg_flag arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_flag
@@ -2705,13 +2705,13 @@ C99Typed_capi_b1ea56fab3b87cda:
 
 # capi_b648ae195fcbd073 | libssh2_session_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b648ae195fcbd073:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2719,13 +2719,13 @@ C99Typed_capi_b648ae195fcbd073:
 
 # capi_a6a231b558cfc21e | libssh2_session_get_blocking | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a6a231b558cfc21e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2733,13 +2733,13 @@ C99Typed_capi_a6a231b558cfc21e:
 
 # capi_4b844768fb82112d | libssh2_session_get_read_timeout | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4b844768fb82112d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2747,13 +2747,13 @@ C99Typed_capi_4b844768fb82112d:
 
 # capi_9804452fd85ac2ba | libssh2_session_get_timeout | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9804452fd85ac2ba:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2761,14 +2761,14 @@ C99Typed_capi_9804452fd85ac2ba:
 
 # capi_0f77e79cdd32c328 | libssh2_session_handshake | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0f77e79cdd32c328:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\NativeValue: arg_sock
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\NativeValue: arg_sock
     required: context arg_session arg_sock
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_sock
@@ -2777,15 +2777,15 @@ C99Typed_capi_0f77e79cdd32c328:
 
 # capi_1ca62bf4663872fe | libssh2_session_hostkey | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1ca62bf4663872fe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_len
-    private: @BridgeAbi\Pointer: arg_type
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_len
+    @BridgeAbi\Pointer: arg_type
     required: context arg_session arg_len arg_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_len
@@ -2795,16 +2795,16 @@ C99Typed_capi_1ca62bf4663872fe:
 
 # capi_1db83bfcf9a7d16e | libssh2_session_init_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1db83bfcf9a7d16e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_my_alloc
-    private: @BridgeAbi\NativeValue: arg_my_free
-    private: @BridgeAbi\NativeValue: arg_my_realloc
-    private: @BridgeAbi\Pointer: arg_abstract
+    @: context
+    @BridgeAbi\NativeValue: arg_my_alloc
+    @BridgeAbi\NativeValue: arg_my_free
+    @BridgeAbi\NativeValue: arg_my_realloc
+    @BridgeAbi\Pointer: arg_abstract
     required: context arg_my_alloc arg_my_free arg_my_realloc arg_abstract
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_my_alloc
         argumentsVector[1] := arg_my_free
@@ -2815,13 +2815,13 @@ C99Typed_capi_1db83bfcf9a7d16e:
 
 # capi_3ec512da8f82916d | libssh2_session_last_errno | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3ec512da8f82916d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2829,16 +2829,16 @@ C99Typed_capi_3ec512da8f82916d:
 
 # capi_0ce0e800cd9a0091 | libssh2_session_last_error | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0ce0e800cd9a0091:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_errmsg
-    private: @BridgeAbi\Pointer: arg_errmsg_len
-    private: int: arg_want_buf
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_errmsg
+    @BridgeAbi\Pointer: arg_errmsg_len
+    int: arg_want_buf
     required: context arg_session arg_errmsg arg_errmsg_len arg_want_buf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_errmsg
@@ -2849,15 +2849,15 @@ C99Typed_capi_0ce0e800cd9a0091:
 
 # capi_719b0229e833d928 | libssh2_session_method_pref | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_719b0229e833d928:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_method_type
-    private: @BridgeAbi\Pointer: arg_prefs
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_method_type
+    @BridgeAbi\Pointer: arg_prefs
     required: context arg_session arg_method_type arg_prefs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_method_type
@@ -2867,14 +2867,14 @@ C99Typed_capi_719b0229e833d928:
 
 # capi_acda8a99e838a70d | libssh2_session_methods | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_acda8a99e838a70d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_method_type
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_method_type
     required: context arg_session arg_method_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_method_type
@@ -2883,14 +2883,14 @@ C99Typed_capi_acda8a99e838a70d:
 
 # capi_dec40dc1cf20fe86 | libssh2_session_set_blocking | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dec40dc1cf20fe86:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_blocking
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_blocking
     required: context arg_session arg_blocking
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_blocking
@@ -2899,15 +2899,15 @@ C99Typed_capi_dec40dc1cf20fe86:
 
 # capi_08db38349e9ff476 | libssh2_session_set_last_error | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_08db38349e9ff476:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_errcode
-    private: @BridgeAbi\Pointer: arg_errmsg
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_errcode
+    @BridgeAbi\Pointer: arg_errmsg
     required: context arg_session arg_errcode arg_errmsg
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_errcode
@@ -2917,14 +2917,14 @@ C99Typed_capi_08db38349e9ff476:
 
 # capi_206ddc39c1b4d003 | libssh2_session_set_read_timeout | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_206ddc39c1b4d003:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: long: arg_timeout
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    long: arg_timeout
     required: context arg_session arg_timeout
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_timeout
@@ -2933,14 +2933,14 @@ C99Typed_capi_206ddc39c1b4d003:
 
 # capi_3c73ef10426fa31a | libssh2_session_set_timeout | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3c73ef10426fa31a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: long: arg_timeout
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    long: arg_timeout
     required: context arg_session arg_timeout
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_timeout
@@ -2949,14 +2949,14 @@ C99Typed_capi_3c73ef10426fa31a:
 
 # capi_2e7e2cc2bee2615a | libssh2_session_startup | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e7e2cc2bee2615a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_sock
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_sock
     required: context arg_session arg_sock
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_sock
@@ -2965,15 +2965,15 @@ C99Typed_capi_2e7e2cc2bee2615a:
 
 # capi_cfa87105ea531c6e | libssh2_session_supported_algs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cfa87105ea531c6e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_method_type
-    private: @BridgeAbi\Pointer: arg_algs
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_method_type
+    @BridgeAbi\Pointer: arg_algs
     required: context arg_session arg_method_type arg_algs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_method_type
@@ -2983,13 +2983,13 @@ C99Typed_capi_cfa87105ea531c6e:
 
 # capi_e16496f5ee64722b | libssh2_sftp_close_handle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e16496f5ee64722b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
+    @: context
+    @BridgeAbi\Pointer: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2997,15 +2997,15 @@ C99Typed_capi_e16496f5ee64722b:
 
 # capi_bcd4fd3e5b3d0d83 | libssh2_sftp_fstat_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bcd4fd3e5b3d0d83:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_attrs
-    private: int: arg_setstat
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_attrs
+    int: arg_setstat
     required: context arg_handle arg_attrs arg_setstat
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_attrs
@@ -3015,14 +3015,14 @@ C99Typed_capi_bcd4fd3e5b3d0d83:
 
 # capi_4271df1d8bf7937a | libssh2_sftp_fstatvfs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4271df1d8bf7937a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_st
     required: context arg_handle arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_st
@@ -3031,13 +3031,13 @@ C99Typed_capi_4271df1d8bf7937a:
 
 # capi_e5b955b2b6204c5a | libssh2_sftp_fsync | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e5b955b2b6204c5a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
+    @: context
+    @BridgeAbi\Pointer: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3045,13 +3045,13 @@ C99Typed_capi_e5b955b2b6204c5a:
 
 # capi_1f9eb3e647267e4f | libssh2_sftp_get_channel | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1f9eb3e647267e4f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
     required: context arg_sftp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sftp
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3059,13 +3059,13 @@ C99Typed_capi_1f9eb3e647267e4f:
 
 # capi_dcb0478dd26d6763 | libssh2_sftp_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dcb0478dd26d6763:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3073,13 +3073,13 @@ C99Typed_capi_dcb0478dd26d6763:
 
 # capi_2179e8f3ca5e952b | libssh2_sftp_last_error | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2179e8f3ca5e952b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
     required: context arg_sftp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sftp
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3087,16 +3087,16 @@ C99Typed_capi_2179e8f3ca5e952b:
 
 # capi_4b193c5b48d3f857 | libssh2_sftp_mkdir_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4b193c5b48d3f857:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_path
-    private: unsigned: arg_path_len
-    private: long: arg_mode
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_path
+    unsigned: arg_path_len
+    long: arg_mode
     required: context arg_sftp arg_path arg_path_len arg_mode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_path
@@ -3107,18 +3107,18 @@ C99Typed_capi_4b193c5b48d3f857:
 
 # capi_447cc4fe1e29752f | libssh2_sftp_open_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_447cc4fe1e29752f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_filename
-    private: unsigned: arg_filename_len
-    private: ulong: arg_flags
-    private: long: arg_mode
-    private: int: arg_open_type
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_filename
+    unsigned: arg_filename_len
+    ulong: arg_flags
+    long: arg_mode
+    int: arg_open_type
     required: context arg_sftp arg_filename arg_filename_len arg_flags arg_mode arg_open_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_filename
@@ -3131,19 +3131,19 @@ C99Typed_capi_447cc4fe1e29752f:
 
 # capi_85130bc48d4a9b2e | libssh2_sftp_open_ex_r | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_85130bc48d4a9b2e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_filename
-    private: size_t: arg_filename_len
-    private: ulong: arg_flags
-    private: long: arg_mode
-    private: int: arg_open_type
-    private: @BridgeAbi\Pointer: arg_attrs
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_filename
+    size_t: arg_filename_len
+    ulong: arg_flags
+    long: arg_mode
+    int: arg_open_type
+    @BridgeAbi\Pointer: arg_attrs
     required: context arg_sftp arg_filename arg_filename_len arg_flags arg_mode arg_open_type arg_attrs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_filename
@@ -3157,17 +3157,17 @@ C99Typed_capi_85130bc48d4a9b2e:
 
 # capi_825dc0350b0b3808 | libssh2_sftp_posix_rename_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_825dc0350b0b3808:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_source_filename
-    private: size_t: arg_srouce_filename_len
-    private: @BridgeAbi\Pointer: arg_dest_filename
-    private: size_t: arg_dest_filename_len
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_source_filename
+    size_t: arg_srouce_filename_len
+    @BridgeAbi\Pointer: arg_dest_filename
+    size_t: arg_dest_filename_len
     required: context arg_sftp arg_source_filename arg_srouce_filename_len arg_dest_filename arg_dest_filename_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_source_filename
@@ -3179,15 +3179,15 @@ C99Typed_capi_825dc0350b0b3808:
 
 # capi_93a9ba4deae5aca9 | libssh2_sftp_read | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_93a9ba4deae5aca9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_buffer_maxlen
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_buffer_maxlen
     required: context arg_handle arg_buffer arg_buffer_maxlen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_buffer
@@ -3197,18 +3197,18 @@ C99Typed_capi_93a9ba4deae5aca9:
 
 # capi_57278a8942ada1d9 | libssh2_sftp_readdir_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_57278a8942ada1d9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_buffer_maxlen
-    private: @BridgeAbi\Pointer: arg_longentry
-    private: size_t: arg_longentry_maxlen
-    private: @BridgeAbi\Pointer: arg_attrs
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_buffer_maxlen
+    @BridgeAbi\Pointer: arg_longentry
+    size_t: arg_longentry_maxlen
+    @BridgeAbi\Pointer: arg_attrs
     required: context arg_handle arg_buffer arg_buffer_maxlen arg_longentry arg_longentry_maxlen arg_attrs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_buffer
@@ -3221,18 +3221,18 @@ C99Typed_capi_57278a8942ada1d9:
 
 # capi_0a968e5e684d38e2 | libssh2_sftp_rename_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0a968e5e684d38e2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_source_filename
-    private: unsigned: arg_srouce_filename_len
-    private: @BridgeAbi\Pointer: arg_dest_filename
-    private: unsigned: arg_dest_filename_len
-    private: long: arg_flags
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_source_filename
+    unsigned: arg_srouce_filename_len
+    @BridgeAbi\Pointer: arg_dest_filename
+    unsigned: arg_dest_filename_len
+    long: arg_flags
     required: context arg_sftp arg_source_filename arg_srouce_filename_len arg_dest_filename arg_dest_filename_len arg_flags
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_source_filename
@@ -3245,15 +3245,15 @@ C99Typed_capi_0a968e5e684d38e2:
 
 # capi_4ad12504d74337fe | libssh2_sftp_rmdir_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4ad12504d74337fe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_path
-    private: unsigned: arg_path_len
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_path
+    unsigned: arg_path_len
     required: context arg_sftp arg_path arg_path_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_path
@@ -3263,14 +3263,14 @@ C99Typed_capi_4ad12504d74337fe:
 
 # capi_b6a32bd3b0c4746a | libssh2_sftp_seek | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b6a32bd3b0c4746a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: size_t: arg_offset
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    size_t: arg_offset
     required: context arg_handle arg_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_offset
@@ -3279,14 +3279,14 @@ C99Typed_capi_b6a32bd3b0c4746a:
 
 # capi_5d90aa1cc207e87c | libssh2_sftp_seek64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5d90aa1cc207e87c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\NativeValue: arg_offset
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\NativeValue: arg_offset
     required: context arg_handle arg_offset
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_offset
@@ -3295,13 +3295,13 @@ C99Typed_capi_5d90aa1cc207e87c:
 
 # capi_366f8f706ec4ad61 | libssh2_sftp_shutdown | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_366f8f706ec4ad61:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
     required: context arg_sftp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sftp
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3309,17 +3309,17 @@ C99Typed_capi_366f8f706ec4ad61:
 
 # capi_5ba3b6e6b339c446 | libssh2_sftp_stat_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5ba3b6e6b339c446:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_path
-    private: unsigned: arg_path_len
-    private: int: arg_stat_type
-    private: @BridgeAbi\Pointer: arg_attrs
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_path
+    unsigned: arg_path_len
+    int: arg_stat_type
+    @BridgeAbi\Pointer: arg_attrs
     required: context arg_sftp arg_path arg_path_len arg_stat_type arg_attrs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_path
@@ -3331,16 +3331,16 @@ C99Typed_capi_5ba3b6e6b339c446:
 
 # capi_84afa6da9808c7ce | libssh2_sftp_statvfs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_84afa6da9808c7ce:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_path
-    private: size_t: arg_path_len
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_path
+    size_t: arg_path_len
+    @BridgeAbi\Pointer: arg_st
     required: context arg_sftp arg_path arg_path_len arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_path
@@ -3351,18 +3351,18 @@ C99Typed_capi_84afa6da9808c7ce:
 
 # capi_a3007cba8463940d | libssh2_sftp_symlink_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a3007cba8463940d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_path
-    private: unsigned: arg_path_len
-    private: @BridgeAbi\Pointer: arg_target
-    private: unsigned: arg_target_len
-    private: int: arg_link_type
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_path
+    unsigned: arg_path_len
+    @BridgeAbi\Pointer: arg_target
+    unsigned: arg_target_len
+    int: arg_link_type
     required: context arg_sftp arg_path arg_path_len arg_target arg_target_len arg_link_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_path
@@ -3375,13 +3375,13 @@ C99Typed_capi_a3007cba8463940d:
 
 # capi_94d3e65703ee3026 | libssh2_sftp_tell | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_94d3e65703ee3026:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
+    @: context
+    @BridgeAbi\Pointer: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3389,13 +3389,13 @@ C99Typed_capi_94d3e65703ee3026:
 
 # capi_b507f35658462b24 | libssh2_sftp_tell64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b507f35658462b24:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
+    @: context
+    @BridgeAbi\Pointer: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3403,15 +3403,15 @@ C99Typed_capi_b507f35658462b24:
 
 # capi_c5b364146b72541b | libssh2_sftp_unlink_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c5b364146b72541b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_sftp
-    private: @BridgeAbi\Pointer: arg_filename
-    private: unsigned: arg_filename_len
+    @: context
+    @BridgeAbi\Pointer: arg_sftp
+    @BridgeAbi\Pointer: arg_filename
+    unsigned: arg_filename_len
     required: context arg_sftp arg_filename arg_filename_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_sftp
         argumentsVector[1] := arg_filename
@@ -3421,15 +3421,15 @@ C99Typed_capi_c5b364146b72541b:
 
 # capi_f73e2d46aa018fb8 | libssh2_sftp_write | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f73e2d46aa018fb8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_count
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_count
     required: context arg_handle arg_buffer arg_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_buffer
@@ -3439,18 +3439,18 @@ C99Typed_capi_f73e2d46aa018fb8:
 
 # capi_bab9f4e3f5f3c953 | libssh2_sign_sk | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bab9f4e3f5f3c953:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_sig
-    private: @BridgeAbi\Pointer: arg_sig_len
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_data_len
-    private: @BridgeAbi\Pointer: arg_abstract
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_sig
+    @BridgeAbi\Pointer: arg_sig_len
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_data_len
+    @BridgeAbi\Pointer: arg_abstract
     required: context arg_session arg_sig arg_sig_len arg_data arg_data_len arg_abstract
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_sig
@@ -3463,14 +3463,14 @@ C99Typed_capi_bab9f4e3f5f3c953:
 
 # capi_b2920da4f2ecf27d | libssh2_trace | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b2920da4f2ecf27d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: int: arg_bitmask
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    int: arg_bitmask
     required: context arg_session arg_bitmask
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_bitmask
@@ -3479,15 +3479,15 @@ C99Typed_capi_b2920da4f2ecf27d:
 
 # capi_d3d7d932e64b5a15 | libssh2_trace_sethandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d3d7d932e64b5a15:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_context
-    private: @BridgeAbi\Callback: arg_callback
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_context
+    @BridgeAbi\Callback: arg_callback
     required: context arg_session arg_context arg_callback
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_context
@@ -3497,13 +3497,13 @@ C99Typed_capi_d3d7d932e64b5a15:
 
 # capi_dcbe8b7dab6343f5 | libssh2_userauth_authenticated | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dcbe8b7dab6343f5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
+    @: context
+    @BridgeAbi\Pointer: arg_session
     required: context arg_session
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_session
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3511,14 +3511,14 @@ C99Typed_capi_dcbe8b7dab6343f5:
 
 # capi_2f63f6fe3c1e96a0 | libssh2_userauth_banner | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2f63f6fe3c1e96a0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_banner
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_banner
     required: context arg_session arg_banner
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_banner
@@ -3527,22 +3527,22 @@ C99Typed_capi_2f63f6fe3c1e96a0:
 
 # capi_7f2103dcb411aac4 | libssh2_userauth_hostbased_fromfile_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7f2103dcb411aac4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: unsigned: arg_username_len
-    private: @BridgeAbi\Pointer: arg_publickey
-    private: @BridgeAbi\Pointer: arg_privatekey
-    private: @BridgeAbi\Pointer: arg_passphrase
-    private: @BridgeAbi\Pointer: arg_hostname
-    private: unsigned: arg_hostname_len
-    private: @BridgeAbi\Pointer: arg_local_username
-    private: unsigned: arg_local_username_len
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    unsigned: arg_username_len
+    @BridgeAbi\Pointer: arg_publickey
+    @BridgeAbi\Pointer: arg_privatekey
+    @BridgeAbi\Pointer: arg_passphrase
+    @BridgeAbi\Pointer: arg_hostname
+    unsigned: arg_hostname_len
+    @BridgeAbi\Pointer: arg_local_username
+    unsigned: arg_local_username_len
     required: context arg_session arg_username arg_username_len arg_publickey arg_privatekey arg_passphrase arg_hostname arg_hostname_len arg_local_username arg_local_username_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3559,16 +3559,16 @@ C99Typed_capi_7f2103dcb411aac4:
 
 # capi_5c25bd71c5fa0b69 | libssh2_userauth_keyboard_interactive_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5c25bd71c5fa0b69:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: unsigned: arg_username_len
-    private: @BridgeAbi\NativeValue: arg_response_callback
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    unsigned: arg_username_len
+    @BridgeAbi\NativeValue: arg_response_callback
     required: context arg_session arg_username arg_username_len arg_response_callback
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3579,15 +3579,15 @@ C99Typed_capi_5c25bd71c5fa0b69:
 
 # capi_39c7acb5656ff490 | libssh2_userauth_list | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_39c7acb5656ff490:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: unsigned: arg_username_len
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    unsigned: arg_username_len
     required: context arg_session arg_username arg_username_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3597,18 +3597,18 @@ C99Typed_capi_39c7acb5656ff490:
 
 # capi_6d47999b1b28d253 | libssh2_userauth_password_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6d47999b1b28d253:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: unsigned: arg_username_len
-    private: @BridgeAbi\Pointer: arg_password
-    private: unsigned: arg_password_len
-    private: @BridgeAbi\NativeValue: arg_passwd_change_cb
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    unsigned: arg_username_len
+    @BridgeAbi\Pointer: arg_password
+    unsigned: arg_password_len
+    @BridgeAbi\NativeValue: arg_passwd_change_cb
     required: context arg_session arg_username arg_username_len arg_password arg_password_len arg_passwd_change_cb
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3621,18 +3621,18 @@ C99Typed_capi_6d47999b1b28d253:
 
 # capi_80c74a563918c3b1 | libssh2_userauth_publickey | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_80c74a563918c3b1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: @BridgeAbi\Pointer: arg_pubkeydata
-    private: size_t: arg_pubkeydata_len
-    private: @BridgeAbi\NativeValue: arg_sign_callback
-    private: @BridgeAbi\Pointer: arg_abstract
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    @BridgeAbi\Pointer: arg_pubkeydata
+    size_t: arg_pubkeydata_len
+    @BridgeAbi\NativeValue: arg_sign_callback
+    @BridgeAbi\Pointer: arg_abstract
     required: context arg_session arg_username arg_pubkeydata arg_pubkeydata_len arg_sign_callback arg_abstract
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3645,18 +3645,18 @@ C99Typed_capi_80c74a563918c3b1:
 
 # capi_4c6e8a25c016e258 | libssh2_userauth_publickey_fromfile_ex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4c6e8a25c016e258:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: unsigned: arg_username_len
-    private: @BridgeAbi\Pointer: arg_publickey
-    private: @BridgeAbi\Pointer: arg_privatekey
-    private: @BridgeAbi\Pointer: arg_passphrase
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    unsigned: arg_username_len
+    @BridgeAbi\Pointer: arg_publickey
+    @BridgeAbi\Pointer: arg_privatekey
+    @BridgeAbi\Pointer: arg_passphrase
     required: context arg_session arg_username arg_username_len arg_publickey arg_privatekey arg_passphrase
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3669,20 +3669,20 @@ C99Typed_capi_4c6e8a25c016e258:
 
 # capi_53d7382f4479ca49 | libssh2_userauth_publickey_frommemory | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_53d7382f4479ca49:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: size_t: arg_username_len
-    private: @BridgeAbi\Pointer: arg_publickeyfiledata
-    private: size_t: arg_publickeyfiledata_len
-    private: @BridgeAbi\Pointer: arg_privatekeyfiledata
-    private: size_t: arg_privatekeyfiledata_len
-    private: @BridgeAbi\Pointer: arg_passphrase
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    size_t: arg_username_len
+    @BridgeAbi\Pointer: arg_publickeyfiledata
+    size_t: arg_publickeyfiledata_len
+    @BridgeAbi\Pointer: arg_privatekeyfiledata
+    size_t: arg_privatekeyfiledata_len
+    @BridgeAbi\Pointer: arg_passphrase
     required: context arg_session arg_username arg_username_len arg_publickeyfiledata arg_publickeyfiledata_len arg_privatekeyfiledata arg_privatekeyfiledata_len arg_passphrase
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3697,22 +3697,22 @@ C99Typed_capi_53d7382f4479ca49:
 
 # capi_440751f915e4f005 | libssh2_userauth_publickey_sk | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_440751f915e4f005:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_session
-    private: @BridgeAbi\Pointer: arg_username
-    private: size_t: arg_username_len
-    private: @BridgeAbi\Pointer: arg_pubkeydata
-    private: size_t: arg_pubkeydata_len
-    private: @BridgeAbi\Pointer: arg_privatekeydata
-    private: size_t: arg_privatekeydata_len
-    private: @BridgeAbi\Pointer: arg_passphrase
-    private: @BridgeAbi\NativeValue: arg_sign_callback
-    private: @BridgeAbi\Pointer: arg_abstract
+    @: context
+    @BridgeAbi\Pointer: arg_session
+    @BridgeAbi\Pointer: arg_username
+    size_t: arg_username_len
+    @BridgeAbi\Pointer: arg_pubkeydata
+    size_t: arg_pubkeydata_len
+    @BridgeAbi\Pointer: arg_privatekeydata
+    size_t: arg_privatekeydata_len
+    @BridgeAbi\Pointer: arg_passphrase
+    @BridgeAbi\NativeValue: arg_sign_callback
+    @BridgeAbi\Pointer: arg_abstract
     required: context arg_session arg_username arg_username_len arg_pubkeydata arg_pubkeydata_len arg_privatekeydata arg_privatekeydata_len arg_passphrase arg_sign_callback arg_abstract
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_session
         argumentsVector[1] := arg_username
@@ -3729,13 +3729,13 @@ C99Typed_capi_440751f915e4f005:
 
 # capi_9de08b4af9d25c94 | libssh2_version | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9de08b4af9d25c94:
-    private: @: context
-    private: int: arg_req_version_num
+    @: context
+    int: arg_req_version_num
     required: context arg_req_version_num
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_req_version_num
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

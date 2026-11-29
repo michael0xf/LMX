@@ -64,47 +64,45 @@ FxRecordAdapterState:
     @FxRecordConstructor: constructor
 
 FxRecordAdapter:
-    private:
-        @: typeToken
-        @FxRecordConstructor: constructor 0
+    @: typeToken
+    @FxRecordConstructor: constructor 0
     required: typeToken
     return: @
     make:
         throws: copy(FxThrows\selection)
-        private: @: inputType FxKernel\normalizeType(typeToken)
-        private: @: noResult FxKernel\normalizeType(void)
-        private: @: inputs FxKernel\signatureData(
+        @: inputType FxKernel\normalizeType(typeToken)
+        @: noResult FxKernel\normalizeType(void)
+        @: inputs FxKernel\signatureData(
             FxOne\make(inputType);
             noResult;
             FxLabels\labels(1)
         )
-        private: @: state (copy(FxRecordAdapterState))
+        @: state (copy(FxRecordAdapterState))
         state\record := FxRecordOperands\record
-        private: @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
-        private: @: failures FxCaptureFailures\names()
-        private: []char: body "return: (p0 node\\private\\state\\record)\n"
+        @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
+        @: failures FxCaptureFailures\names()
+        []char: body "return: (p0 node\\\state\\record)\n"
         if: constructor != 0
             state\constructor := constructor
-            private: @: shape FxKernel\signature(constructor)
+            @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\private\\state\\constructor((p0 node\\private\\state\\record))\n"
-        private: @: outputs FxKernel\signatureData((); resultType; ())
+            body := "return: node\\\state\\constructor((p0 node\\\state\\record))\n"
+        @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
-            private: copy(inputs)
+            copy(inputs)
             required: p0
             copy(outputs)
         )
         return: FxBuild\make(Captured; body; state; failures)
 
 FxCaptureOne:
-    private:
-        @: requirement
-        @: sourceRecord
+    @: requirement
+    @: sourceRecord
     return: @
     capture:
         throws: copy(FxThrows\selection) FxRecordArity
-        private: @: receiver FxRecordAdapter\make(requirement)
+        @: receiver FxRecordAdapter\make(requirement)
         return: receiver(p0 := \sourceRecord)
 ```
 
@@ -152,7 +150,7 @@ FxCaptureOne:
 | `FxSome`, `FxNone`, `FxBind` | `return: @FxMaybe` |
 | `FxOk`, `FxErr`, `FxBindResult` | `return: @FxResult` |
 
-При приёме типизированной записи результата `FxApply` в этих двух bind-телах использовать соответственно `private: @FxMaybe: result \record` и `private: @FxResult: result \record`. Это одна обычная загрузка настоящего результата `R`: для ссылочного `R` получается ссылочное значение, для структурного `R` — целая Structure, принимаемая по её дескриптору. Ни рекурсивного раскрытия, ни нового `unwrap` не требуется. Такой же приём применён в существующем [FxWrap](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), формирующем `return: \fx_answer` для точного результата.
+При приёме типизированной записи результата `FxApply` в этих двух bind-телах использовать соответственно `@FxMaybe: result \record` и `@FxResult: result \record`. Это одна обычная загрузка настоящего результата `R`: для ссылочного `R` получается ссылочное значение, для структурного `R` — целая Structure, принимаемая по её дескриптору. Ни рекурсивного раскрытия, ни нового `unwrap` не требуется. Такой же приём применён в существующем [FxWrap](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), формирующем `return: \fx_answer` для точного результата.
 
 ### 4.2. Полный код операторных форм
 
@@ -160,32 +158,31 @@ FxCaptureOne:
 
 ```lmx
 FxMaybeActive:
-    private: @FxMaybe: input
+    @FxMaybe: input
     required: input
     return: int
     active:
         return: input\present
 
 FxResultActive:
-    private: @FxResult: input
+    @FxResult: input
     required: input
     return: int
     active:
         return: input\ok
 
 FxBindChain:
-    private:
-        @: current
-        []@: steps
-        @: step
-        @: active
+    @: current
+    []@: steps
+    @: step
+    @: active
     required: current steps step active
     return: @
     run:
         throws: copy(FxThrows\call) FxArity
         if: length(steps) = 0
             throw: FxArity()
-        private: int: i 0
+        int: i 0
         while: i < length(steps)
             if: active(input := current) = 0
                 return: current
@@ -194,13 +191,13 @@ FxBindChain:
         return: current
 
 FxBindOperandTail:
-    private: []@: right
+    []@: right
     required: right
     const: int: PASS_ARGS_AS_IS 0
     const: int: PRIORITY sys\priority("+")
 
 FxMaybeBindOperand:
-    private: @@FxMaybe: left
+    @@FxMaybe: left
     copy: FxBindOperandTail
     required: left
     return: @FxMaybe
@@ -209,7 +206,7 @@ FxMaybeBindOperand:
         return: FxBindChain\run(\left; right; FxBind\bind; FxMaybeActive\active)
 
 FxResultBindOperand:
-    private: @@FxResult: left
+    @@FxResult: left
     copy: FxBindOperandTail
     required: left
     return: @FxResult
@@ -260,14 +257,13 @@ MonadBindings:
 
 ```lmx
 FxListBind:
-    private:
-        []: input
-        @: next
+    []: input
+    @: next
     required: input next
     return: []@
     bind:
         throws: copy(FxThrows\traversal)
-        private: @: result FxSeqBind\bind(items := input; next := next)
+        @: result FxSeqBind\bind(items := input; next := next)
         return: \result
 
 ArrayBinding:
@@ -355,7 +351,7 @@ Example:
 | Ссылки | Сохраняется цель ссылочного значения; нет двойной упаковки готовой записи во внутреннем API и нет висячей ссылки на native-кадр. |
 | Цепочка | Левый порядок, правильное число вызовов, остановка на None/Err, сохранение первого терминального контейнера. |
 | Контракты | Продолжение получает фактический payload; несовместимый аргумент или результат другого семейства отвергается обычным принятием. |
-| Динамическое связывание | Свободные имена продолжения доступны через действующую цепочку вызовов; библиотечные `private`-поля не захватывают пользовательские имена. |
+| Динамическое связывание | Только принимающие имена с видимым dynamic-объявлением используют действующую цепочку вызовов; остальные остаются лексическими. Служебные зависимости библиотеки задаются обычными лексическими объявлениями и явными аргументами/путями; модификатор источника не требуется для чтения/заполнения; прямую динамическую запись в source-place разрешает его dynamic при обычных лексических условиях. |
 | Ошибки | Callback-ошибка не становится None/Err; исходное имя и payload не теряются; декларации адаптера и построенного узла соответствуют действительным путям. |
 | Операнд | Одинаковый результат для цепочки и допустимых форм общего `left/right`; свойства режима и приоритета готовы до вычисления аргументов. |
 | Перегрузки | Обе формы `bind` выбирают одно объявление в явном семантическом семействе; реальные пересечения Maybe/Result/Array дают обычную неоднозначность. Старые callable-имена отсутствуют. `then` не получает монадической ветви. |

@@ -119,8 +119,8 @@
     },
     {
       "id": "A09",
-      "scenario": "private separately on the source, on the receiving declaration, on both; then explicit passing",
-      "expected": "Both sides of the filter and the admissibility of explicit passing are kept; service locals do not become sources",
+      "scenario": "Receiving dynamic enabled or absent; ordinary and dynamic caller sources; reads, own filling, direct external writes, explicit actuals and a computed-type DATA declaration",
+      "expected": "The receiving declaration enables caller namespace lookup. An ordinary caller source supplies reads/autofill; direct dynamic writes additionally require dynamic on the selected source and ordinary lexical write admissibility. An own formal remains its own place. Unmarked receiving inputs remain lexical; explicit actuals remain valid. dynamic:x in DATA is a full formal with a computed type, not an erased argument.",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": "adapter_semantics.lmx",
       "fixture_coverage": "partial_source_probe",
@@ -134,7 +134,7 @@
     {
       "id": "A10",
       "scenario": "An own input obtained by autofill and changed; separately a transparent binding is chosen; separately a forwarding chain",
-      "expected": "An own input does not change the caller; an actually chosen transparent link keeps the immediate write without copy-out; the ordinary fallback does not turn into an alias. For an empty identical partial the reference is the direct F, for other wrappers their explicitly described binding point",
+      "expected": "An own input does not change the caller. An actually selected external caller place permits an immediate dynamic write only when that source field is dynamic and the ordinary lexical write rules admit it; otherwise the write is rejected at the selected place, without a farther-source search, copy-out or an implicit copy. The ordinary fallback does not become an alias. For an empty identical partial the reference is the direct F, for other wrappers their explicitly described binding point",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": null,
       "fixture_coverage": "scenario_to_instantiate_in_kernel_harness",
@@ -414,7 +414,7 @@
     {
       "id": "B10",
       "scenario": "A chain from `curry` and an independent user chain",
-      "expected": "Both use one ordinary mechanism; no private mark \"created by our library\" is needed",
+      "expected": "Both use one ordinary mechanism; receiving dynamic is preserved only where declared, and reading/autofill needs no caller modifier; dynamic writing into a selected caller place requires that caller field's dynamic permission and ordinary lexical write conditions, with no copy-back",
       "source": "../../../LMX_semantics.en.md#uncurry-observations",
       "fixture": null,
       "fixture_coverage": "scenario_to_instantiate_in_kernel_harness",

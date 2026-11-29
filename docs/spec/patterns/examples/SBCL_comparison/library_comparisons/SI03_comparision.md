@@ -14,45 +14,44 @@ Generic unique линейно ищет в уже принятой части и 
 
 ```lmx
 FxSort:
-    private:
-        @: items
-        @: compare
+    @: items
+    @: compare
     required: items compare
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
-        private: @: info FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: current FxSeqSlice\slice(items; 0; count)
+        @: info FxSeqInfo\get(items)
+        int: count length(items)
+        @: current FxSeqSlice\slice(items; 0; count)
         if: count < 2
             return: current
-        private: @: scratch FxSeqAllocate\make(info\arrayType; count)
-        private: int: width 1
+        @: scratch FxSeqAllocate\make(info\arrayType; count)
+        int: width 1
         while: width < count
-            private: int: start 0
+            int: start 0
             while: start < count
-                private: int: middle count
+                int: middle count
                 if: width < count - start
                     middle := start + width
-                private: int: end count
+                int: end count
                 if: width < count - middle
                     end := middle + width
-                private: int: left start
-                private: int: right middle
-                private: int: at start
+                int: left start
+                int: right middle
+                int: at start
                 while: at < end
-                    private: int: takeLeft 0
+                    int: takeLeft 0
                     if: right = end
                         takeLeft := 1
                     else:
                         if: left < middle
-                            private: @: a FxSeqRead\read(current; left)
-                            private: @: b FxSeqRead\read(current; right)
-                            private: @: answer FxApply\apply(compare; FxTwo\make(a; b))
-                            private: int: order FxSeqInteger\read(answer)
+                            @: a FxSeqRead\read(current; left)
+                            @: b FxSeqRead\read(current; right)
+                            @: answer FxApply\apply(compare; FxTwo\make(a; b))
+                            int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
-                    private: @: selected 0
+                    @: selected 0
                     if: takeLeft != 0
                         selected := FxSeqRead\read(current; left)
                         left += 1
@@ -62,7 +61,7 @@ FxSort:
                     FxSeqStore\write(scratch; at; selected)
                     at += 1
                 start := end
-            private: @: previous current
+            @: previous current
             current := scratch
             scratch := previous
             # Guard before doubling: count bounds the array length and bytes.
@@ -74,24 +73,23 @@ FxSort:
         return: current
 
 FxUnique:
-    private:
-        @: items
-        @: same 0
+    @: items
+    @: same 0
     required: items
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        private: @: info FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make(info\arrayType; count)
-        private: int: used 0
-        private: int: i 0
+        @: info FxSeqInfo\get(items)
+        int: count length(items)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: int: duplicate 0
-            private: int: j 0
+            @: item FxSeqRead\read(items; i)
+            int: duplicate 0
+            int: j 0
             while: j < used
-                private: @: previous FxSeqRead\read(result; j)
+                @: previous FxSeqRead\read(result; j)
                 if: FxValueSame\test(previous; item; same) != 0
                     duplicate := 1
                     break
@@ -158,7 +156,7 @@ FxUnique:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1796 | 88 | 3303 |
+| LMX | 1564 | 86 | 3018 |
 | Common Lisp | 1218 | 43 | 1845 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -169,8 +167,8 @@ FxUnique:
 
 ## Происхождение LMX
 
-- `FxSort` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `b61240a2385cf999a9d6291f6e87892cf19be32f1aeebbae7d3c6d8e6fb1e837`.
-- `FxUnique` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `8d4a6d2ed83e3d0ba9c278a36b58bfde1d88cf0083756099a9d7da24b7283cb8`.
+- `FxSort` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `99939ac3c9337c4f7ffcd9412c1081e0f633393c0220187b34950dbdd25b23fc`.
+- `FxUnique` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398`.
 
 ## Первичные источники Common Lisp
 

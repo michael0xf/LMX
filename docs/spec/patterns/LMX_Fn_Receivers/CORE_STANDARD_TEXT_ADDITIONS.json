@@ -10,8 +10,8 @@
       "arguments": "text; part; start=0; same=0",
       "scope": "First literal byte-substring index at or after clamped start; -1 absent. Empty part matches the chosen valid boundary.",
       "definition": "FxIndexOf",
-      "characters": 167,
-      "sha256": "6478fcbdca44340b082409da3a2e48d12e1e8c44291472c5b9a24bb058b61fde",
+      "characters": 159,
+      "sha256": "b88b32210a5a0d30c44682668ad554237505e73d9adf8dcbb9f3485181ccdb4b",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -43,6 +43,7 @@
           "int: start 0",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "text part"
@@ -56,7 +57,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxIndexOf:\n    private:\n        @: text\n        @: part\n        int: start 0\n        @: same 0\n    required: text part\n    return: int"
+        "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start 0\n    @: same 0\n    required: text part\n    return: int"
       }
     },
     {
@@ -66,8 +67,8 @@
       "arguments": "text; part; start=length(text); same=0",
       "scope": "Last literal byte-substring index at or before clamped start; overlapping candidates are tested, -1 absent.",
       "definition": "FxLastIndexOf",
-      "characters": 186,
-      "sha256": "7f0530ae8d47d69d00ea3db9316f4046f66b0b14ad21a375fa57d1188888c941",
+      "characters": 178,
+      "sha256": "6b2c2705e9bf40ff682954a086d171f5d8fcab173fd485c4134637f3f2a25950",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -99,6 +100,7 @@
           "int: start length(text)",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "text part"
@@ -112,7 +114,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxLastIndexOf:\n    private:\n        @: text\n        @: part\n        int: start length(text)\n        @: same 0\n    required: text part\n    return: int"
+        "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start length(text)\n    @: same 0\n    required: text part\n    return: int"
       }
     },
     {
@@ -122,8 +124,8 @@
       "arguments": "first; second; order=0",
       "scope": "Unsigned-octet lexicographic order -1/0/1; exact case-sensitive content, length breaks an equal-prefix tie.",
       "definition": "FxCompare",
-      "characters": 531,
-      "sha256": "a04d0e58383ec04b88ad613f1fd6af113b11c050ea7572d136560ac5f3122bbe",
+      "characters": 483,
+      "sha256": "e8743baf96f05856e019be2bfd96c98bc0122c2f072c867acfd47ce3e3c5b99c",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -154,6 +156,7 @@
           "@: second",
           "@: order 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second"
@@ -167,7 +170,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxCompare:\n    private:\n        @: first\n        @: second\n        @: order 0\n    required: first second\n    return: int"
+        "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order 0\n    required: first second\n    return: int"
       }
     },
     {
@@ -205,6 +208,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxTrimInputs"
         ],
@@ -258,6 +262,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxTrimInputs"
         ],
@@ -311,6 +316,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxTrimInputs"
         ],
@@ -336,8 +342,8 @@
       "arguments": "items; count; rejectNegative=0",
       "scope": "Required finite repetition count; nonpositive count gives empty; preflight result size.",
       "definition": "FxTextCycle",
-      "characters": 180,
-      "sha256": "3e6587d5216025704201bb17943cf7458786dd3e91c85c4a033a33b7e0e65b12",
+      "characters": 172,
+      "sha256": "d296187748b2b79e82c2648ea750826dd70eb2150d49d978c17920c35892b7fd",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -368,6 +374,7 @@
           "int: count",
           "int: rejectNegative 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items count"
@@ -380,7 +387,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTextCycle:\n    private:\n        []char: items\n        int: count\n        int: rejectNegative 0\n    required: items count\n    return: []char"
+        "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative 0\n    required: items count\n    return: []char"
       }
     },
     {
@@ -418,6 +425,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxPadInputs"
         ],
@@ -468,6 +476,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxPadInputs"
         ],
@@ -490,8 +499,8 @@
       "arguments": "text; from; to; same=0",
       "scope": "Simultaneous literal byte substitution, equal-size alphabets, first duplicate source entry wins, unknown bytes retained.",
       "definition": "FxTranslate",
-      "characters": 470,
-      "sha256": "8801db626c0aed84b70b6c463a9e54d9da7e54e959eaeb494a9321bd0138f94c",
+      "characters": 438,
+      "sha256": "a4d09cb6d9b5e602faeb1251290a0feae1e67e0e6fd7931531e2992d2a4a7c17",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -523,6 +532,7 @@
           "@: to",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "text from to"
@@ -539,7 +549,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTranslate:\n    private:\n        @: text\n        @: from\n        @: to\n        @: same 0\n    required: text from to\n    return: @"
+        "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same 0\n    required: text from to\n    return: @"
       }
     },
     {
@@ -549,8 +559,8 @@
       "arguments": "parts; separator",
       "scope": "Separate sequence parts and concatenate; empty parts returns a fresh empty sequence of separator profile.",
       "definition": "FxTextJoin",
-      "characters": 145,
-      "sha256": "14066199b2264ceee7c2ae22eb4b78c3894d5383cc989d7356bf80c839102c50",
+      "characters": 137,
+      "sha256": "3f6a4fdf7f634b556393322caa374cc8ed72b089c0bb5dce299ab1c246c1719d",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -580,6 +590,7 @@
           "@: parts",
           "[]char: separator \"\""
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "parts"
@@ -593,7 +604,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTextJoin:\n    private:\n        @: parts\n        []char: separator \"\"\n    required: parts\n    return: []char"
+        "source_declaration": "FxTextJoin:\n    @: parts\n    []char: separator \"\"\n    required: parts\n    return: []char"
       }
     },
     {
@@ -603,8 +614,8 @@
       "arguments": "value; base=10) / format(value; profile; arguments=()",
       "scope": "Exact signed bigint to lowercase digits in radix 2..36; shared with the internal nonnegative decimal name builder.",
       "definition": "FxFormat",
-      "characters": 589,
-      "sha256": "7c6a18c9d1cb4cb8d0835e9b952e2d983228f1ec2e7c0bbf0c72078101418a37",
+      "characters": 525,
+      "sha256": "865c0a82f5667d38965f37f63a5cb5b28034277dcfb4473d80c6ff91822dca72",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -634,6 +645,7 @@
           "bigint: value",
           "int: base 10"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [],
         "result_declaration": "[]char",
@@ -645,7 +657,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFormat:\n    private:\n        bigint: value\n        int: base 10\n    return: []char"
+        "source_declaration": "FxFormat:\n    bigint: value\n    int: base 10\n    return: []char"
       }
     },
     {
@@ -655,8 +667,8 @@
       "arguments": "text; base=10) / parse(source; profile; arguments=()",
       "scope": "Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text.",
       "definition": "FxParse",
-      "characters": 663,
-      "sha256": "21b925b4387a90c0d636a5a34abc4dbf6aae4d608213aa5bfa9d2b794782e27f",
+      "characters": 607,
+      "sha256": "8caea1b6a4e71efdfe634f7e33e5f5e5741da448b9de8524c9b322dfb06419b5",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -686,6 +698,7 @@
           "[]char: text",
           "int: base 10"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [],
         "result_declaration": "bigint",
@@ -700,7 +713,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxParse:\n    private:\n        []char: text\n        int: base 10\n    return: bigint"
+        "source_declaration": "FxParse:\n    []char: text\n    int: base 10\n    return: bigint"
       }
     },
     {
@@ -738,6 +751,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxAffixInputs"
         ],
@@ -790,6 +804,7 @@
       "implementation_contract": {
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [],
+        "computed_type_inputs": [],
         "declaration_copies": [
           "copy: FxAffixInputs"
         ],
@@ -810,7 +825,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_executed": false,
-  "source_sha256": "b1147da168620ad23d18f1fdf046854e38ac3a1194ce383d778165d230b4617d",
+  "source_sha256": "c17a2679c0a9182d9f5fa00d1bd2c40b0915d24ebbe429273ac2274cfe506bca",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

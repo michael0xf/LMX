@@ -23,45 +23,43 @@ FxMemoState:
     @: entries 0
 
 FxMemoEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\snapshot) FxPredicate
-        private: @: key FxFrameSnapshot\snapshot(frame)
-        private: int: i 0
+        @: key FxFrameSnapshot\snapshot(frame)
+        int: i 0
         while: i < length(state\entries)
-            private: @FxMemoEntry: entry state\entries[i]
+            @FxMemoEntry: entry state\entries[i]
             if: FxValueSame\test(entry\key; key; state\sameKey) != 0
                 return: entry\value
             i += 1
-        private: @: value FxFrameApply\apply(frame)
-        private: @: entry (copy(FxMemoEntry))
+        @: value FxFrameApply\apply(frame)
+        @: entry (copy(FxMemoEntry))
         entry\key := key
         entry\value := value
-        private: int: count length(state\entries)
+        int: count length(state\entries)
         sys\resize(state\entries; count + 1)
         state\entries[count] := entry
         return: value
 
 FxMemo:
-    private:
-        @: operation
-        @: sameKey 0
+    @: operation
+    @: sameKey 0
     required: operation
     return: @
     memo:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
-        private: @: state (copy(FxMemoState))
+        @: info FxKernel\signature(subject := operation)
+        @: state (copy(FxMemoState))
         state\operation := operation
         state\sameKey := sameKey
         state\entries := (copy(()))
-        private: @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        private: @: failures info\throws
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: failures info\throws
         if: sameKey != 0
-            private: @: equality FxKernel\signature(subject := sameKey)
+            @: equality FxKernel\signature(subject := sameKey)
             failures := FxFailures\union(failures; equality\throws)
         return: FxWrap\make(contract; FxMemoEngine\run; state; failures; FxFullPolicy\make(operation))
 ```
@@ -91,7 +89,7 @@ FxMemo:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1136 | 48 | 1616 |
+| LMX | 1032 | 46 | 1475 |
 | Common Lisp | 508 | 15 | 680 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -104,8 +102,8 @@ FxMemo:
 
 - `FxMemoEntry` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a02ea4be4da7690ed48b6aeebca2fa34f7d189fe1f09a6faf72168429884773f`.
 - `FxMemoState` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `b3c19624a4ad39492e9235a8a5ef0b0664d18ab16eac71b83a37417c0a48f10e`.
-- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `fba941b0c71b2b4b5c050123b37b07dd899271fa16ce17af7c44bb52c43c5169`.
-- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `dc6b312c30db379b2bcf5e45a723e7b66cd5aaf36bbfbf194af57abe4b442083`.
+- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `0cd4d7684ddd10597044867c1597353417e467b8898753b9a5b498ce0591a0cd`.
+- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `6d452f8cb07839abb4953071d7f349a1499396cb3b5e8ed5740552e3a74ec7cb`.
 
 ## Первичные источники Common Lisp
 

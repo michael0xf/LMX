@@ -18,31 +18,29 @@ FxCompositionState:
     @: inner 0
 
 FxCompositionEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\call)
-        private: @: middle FxFrameApply\apply(frame)
+        @: middle FxFrameApply\apply(frame)
         return: FxApply\apply(state\outer; FxOne\make(middle))
 
 FxCompose:
-    private:
-        @: outer
-        @: inner
+    @: outer
+    @: inner
     return: @
     compose:
         throws: copy(FxThrows\adapter)
-        private: @: a FxKernel\signature(subject := outer)
-        private: @: b FxKernel\signature(subject := inner)
+        @: a FxKernel\signature(subject := outer)
+        @: b FxKernel\signature(subject := inner)
         if: length(a\inputTypes) != 1 || b\hasResult = 0
             throw: FxArity()
-        private: @: contract FxSignatures\make(b\inputTypes; a\resultType)
-        private: @: state (copy(FxCompositionState))
+        @: contract FxSignatures\make(b\inputTypes; a\resultType)
+        @: state (copy(FxCompositionState))
         state\outer := outer
         state\inner := inner
-        private: @: failures FxFailures\union(a\throws; b\throws)
+        @: failures FxFailures\union(a\throws; b\throws)
         return: FxWrap\make(contract; FxCompositionEngine\run; state; failures; FxFullPolicy\make(inner))
 ```
 
@@ -88,7 +86,7 @@ func Pipe[A,B,C any](first func(A) B, second func(B) C) func(A) C {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 715 |
+| LMX | 651 |
 | Java | 308 |
 | Go | 178 |
 

@@ -24,7 +24,7 @@ C++ представляет generic algorithms и явный comparator; Python
 
 Обе формы выбирают один и тот же middle и дают одинаковую последовательность вызовов less. Процедурный канонический исходник размещён в общем ядре как FxLowerBound; файл в procedural — только fixture-alias, он не заменяет тело при измерении. Функциональная форма показывает самостоятельную рекурсивную реализацию без while.
 
-Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе, а динамически передаваемые рабочие переменные не помечены private.
+Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе. Рабочие данные передаются явными аргументами; callback получает ссылку на состояние через связанный префикс partial.
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
@@ -37,10 +37,9 @@ C++ представляет generic algorithms и явный comparator; Python
 
 ```lmx
 FxLowerBound:
-    private:
-        @: items
-        @: needle
-        @: less
+    @: items
+    @: needle
+    @: less
     required: items needle less
     return: int
     lowerBound:
@@ -66,6 +65,9 @@ FxLowerBound:
 
 ```lmx
 LowerBoundStep:
+    @: items
+    @: needle
+    @: less
     int: low
     int: high
     return: int
@@ -77,8 +79,8 @@ LowerBoundStep:
         @: item FxSeqRead\read(items; middle)
         @: flag FxApply\apply(less; FxTwo\make(item; needle))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(middle + 1; high)
-        return: search(low; middle)
+            return: search(items; needle; less; middle + 1; high)
+        return: search(items; needle; less; low; middle)
 
 LowerBound:
     @: items
@@ -88,7 +90,7 @@ LowerBound:
     run:
         throws: copy(FxSeqInfo\get\throws) copy(LowerBoundStep\search\throws)
         FxSeqInfo\get(items)
-        return: LowerBoundStep\search(0; length(items))
+        return: LowerBoundStep\search(items; needle; less; 0; length(items))
 ```
 
 ## Python
@@ -153,8 +155,8 @@ std::size_t lowerBound(const std::vector<T>& items, const U& needle, Less less =
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 453 | 22 |
-| LMX — функциональный | 534 | 23 |
+| LMX — процедурный | 445 | 21 |
+| LMX — функциональный | 609 | 26 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 

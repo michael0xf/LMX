@@ -12,7 +12,10 @@ Usage:
 
 Optional --path-map JSON maps root-relative old file paths to current file paths.
 The default map, when present, is the Haskell migration from this editing run.
-All project writes are strictly under ROOT/doc_examples. No spec file is edited.
+ROOT is the LMX project root: docs/spec and tests/doc_examples are siblings
+under their respective directories. All project writes are strictly under
+ROOT/tests/doc_examples. No spec file is edited. README prose is retained; only
+its generated counts are refreshed.
 """
 from __future__ import annotations
 
@@ -33,7 +36,8 @@ HISTORIC_PLACE_FIELDS = PLACE_FIELDS + ['revision', 'validity']
 TRANSITION_FIELDS = ['old_id', 'old_sha256', 'new_id', 'new_sha256', 'evidence',
                      'prior_doc', 'prior_kind', 'prior_block', 'prior_line', 'prior_revision',
                      'current_doc', 'current_kind', 'current_block', 'current_line']
-EXTRA_MARKDOWN = ('spec/ARROW_EXAMPLES.md',)
+EXTRA_MARKDOWN = ('docs/spec/ARROW_EXAMPLES.md',)
+CATALOGUE = Path('tests/doc_examples')
 
 
 def normalized(data: bytes) -> bytes:
@@ -69,6 +73,36 @@ def write_if_changed(path: Path, data: bytes):
         temporary = Path(stream.name)
         stream.write(data)
     temporary.replace(path)
+
+
+def refreshed_readme(path: Path, summary, revision):
+    """Replace generated statistics while preserving authored language rules."""
+    text = path.read_text(encoding='utf-8')
+    start = '<!-- doc-examples-generated-summary:start -->'
+    end = '<!-- doc-examples-generated-summary:end -->'
+    counts = ', '.join(str(value)+' с p0='+key for key, value
+                       in sorted(summary['p0_recorded_not_rerun'].items()))
+    generated = '\n'.join((start,
+        f"В активном каталоге **{summary['active_texts']} различных текстов** и **{summary['active_places']} действующих мест**: {summary['file_places']} файловых и {summary['block_places']} блочных. По сравнению с переданным baseline {summary['unchanged_baseline_texts']} текстов сохраняют исходные байты и идентификаторы, {summary['new_active_texts_since_baseline']} активных текстов новые. Всего в истории сохранено {summary['retired_texts_all_known_revisions']} текстов без действующего места.",
+        '', 'Исторические P0-колонки активного индекса: '+counts+'. Нового запуска parser/build/runtime не было.', end))
+    if start in text or end in text:
+        if text.count(start) != 1 or text.count(end) != 1 or text.index(end) < text.index(start):
+            raise ValueError('Invalid generated README summary markers')
+        begin, finish = text.index(start), text.index(end) + len(end)
+        text = text[:begin] + generated + text[finish:]
+    else:
+        # One-time adoption of an existing README, without replacing its
+        # independently maintained normative or acceptance sections.
+        text, count = re.subn(r'^В активном каталоге \*\*[^\n]*$',
+                              lambda _: generated, text, count=1, flags=re.M)
+        if count != 1:
+            raise ValueError('README needs one current numerical summary or generated markers')
+    text = re.sub(r'^## Состояние редакции [^\n]+$',
+                  lambda _: '## Состояние редакции '+revision, text, count=1, flags=re.M)
+    text = re.sub(r' В активном индексе сейчас: [^\n]+\.', '', text)
+    text = re.sub(r'(`retired\.tsv` и `retired/src` содержат \*\*)\d+(\*\*)',
+                  lambda m: m[1]+str(summary['retired_texts_all_known_revisions'])+m[2], text)
+    return text
 
 
 def heading_key(text: str) -> str:
@@ -117,7 +151,7 @@ def scan_markdown(path: Path, root: Path, data: bytes):
                     section = tuple(active['heading_path'])
                     section_counts[section] += 1
                     code = normalized(b''.join(active['body']))
-                    places.append({'doc': 'docs/' + path.relative_to(root).as_posix(),
+                    places.append({'doc': path.relative_to(root).as_posix(),
                                    'kind': 'block', 'block': str(ordinal),
                                    'line': str(active['line']), 'data': code,
                                    'sha256': sha(code), 'heading_path': list(section),
@@ -140,7 +174,7 @@ def in_scope(path: Path, patterns: Path):
 
 
 def input_paths(root: Path):
-    patterns = root / 'spec/patterns'
+    patterns = root / 'docs/spec/patterns'
     paths = {path for path in patterns.rglob('*')
              if path.is_file() and in_scope(path, patterns)}
     paths.update(root/relative for relative in EXTRA_MARKDOWN if (root/relative).is_file())
@@ -160,7 +194,7 @@ def discover(root: Path):
         else:
             input_hashes[path.relative_to(root).as_posix()] = sha(raw)
             code = normalized(raw)
-            observations.append({'doc': 'docs/' + path.relative_to(root).as_posix(),
+            observations.append({'doc': path.relative_to(root).as_posix(),
                                  'kind': 'file', 'block': '-', 'line': '1',
                                  'data': code, 'sha256': sha(code),
                                  'heading_path': [], 'section_ordinal': 0, 'section_count': 1})
@@ -176,23 +210,25 @@ def place_key(place):
     return place['doc'], place['kind'], str(place['block'])
 
 
-def strip_docs(path):
-    return path.removeprefix('docs/')
+def project_doc(path):
+    # Explicit older path maps were relative to docs/. Accept them without
+    # changing the canonical project-relative locations stored in places.tsv.
+    return 'docs/'+path if path.startswith('spec/') else path
 
 
 def load_path_map(path: Path | None):
     if path is None or not path.exists():
         return {}
-    return json.loads(path.read_text(encoding='utf-8'))
+    mapping = json.loads(path.read_text(encoding='utf-8'))
+    return {project_doc(old): project_doc(new) for old, new in mapping.items()}
 
 
 def remapped_doc(doc, mapping):
-    relative = strip_docs(doc)
-    return 'docs/' + mapping.get(relative, relative)
+    return mapping.get(doc, doc)
 
 
 def load_catalogue(root: Path):
-    directory = root / 'doc_examples'
+    directory = root / CATALOGUE
     metadata = []
     texts = {}
     for row in tsv_rows(directory / 'index.tsv'):
@@ -251,15 +287,20 @@ def new_id(occurrences, reserved):
     return f'{prefix}.v{number:02}', extension
 
 
-def historic_observations(root, places, observation_map, revision):
+def historic_observations(texts, places, observation_map, revision):
     observations = []
+    unavailable = []
     for place in places:
         observed = observation_map.get(place_key(place))
-        if not observed:
+        expected = texts.get(place['id'])
+        if not observed or not expected or observed['data'] != expected['data']:
+            unavailable.append(dict(place, reason='no_exact_baseline_occurrence',
+                                    stored_sha256=sha(expected['data']) if expected else None,
+                                    observed_sha256=observed['sha256'] if observed else None))
             continue
         observations.append({key: value for key, value in observed.items() if key != 'data'}
                             | {'id': place['id'], 'revision': revision})
-    return observations
+    return observations, unavailable
 
 
 def transition_rows(prior, current, path_map):
@@ -302,7 +343,7 @@ def transition_rows(prior, current, path_map):
 
 def check(root: Path, baseline: Path):
     observations, hashes = discover(root)
-    directory = root/'doc_examples'
+    directory = root/CATALOGUE
     texts, metadata, active_places, receipt = load_catalogue(root)
     index = [r for r in tsv_rows(directory/'index.tsv') if not r['id'].startswith('#')]
     active = {r['id']: r for r in index}
@@ -353,9 +394,10 @@ def check(root: Path, baseline: Path):
     for identifier, entry in baseline_texts.items():
         if identifier not in texts or texts[identifier]['data'] != entry['data']:
             errors.append('baseline ID/text was lost or reused '+identifier)
-        if identifier in active:
+        preserved = active.get(identifier) or retired.get(identifier)
+        if preserved:
             for field in ('p0','build','run','class','step_or_fix','note','kind'):
-                if active[identifier][field] != entry['row'][field]:
+                if preserved[field] != entry['row'][field]:
                     errors.append('historical field changed for identical text '+identifier+'/'+field)
     if receipt.get('input_snapshot_sha256') != snapshot_digest(hashes):
         errors.append('source snapshot changed since merge')
@@ -369,9 +411,9 @@ def check(root: Path, baseline: Path):
 
 
 def merge(root: Path, baseline: Path, path_map, revision):
-    directory = root/'doc_examples'
+    directory = root/CATALOGUE
     observations, input_hashes = discover(root)
-    baseline_observations, _ = discover(baseline)
+    baseline_observations, baseline_hashes = discover(baseline)
     baseline_map = {place_key(p): p for p in baseline_observations}
     baseline_texts, base_metadata, baseline_places, _ = load_catalogue(baseline)
     current_texts, current_metadata, previous_places, previous_receipt = load_catalogue(root)
@@ -425,16 +467,31 @@ def merge(root: Path, baseline: Path, path_map, revision):
         for place in places:
             place['id'] = identifier
 
-    prior = historic_observations(baseline, baseline_places, baseline_map, 'baseline:2026-11-24')
+    baseline_revision = 'baseline:'+snapshot_digest(baseline_hashes)[:16]
+    prior, unavailable_baseline_places = historic_observations(
+        baseline_texts, baseline_places, baseline_map, baseline_revision)
     # Previous merge anchors were recorded when those exact documents were current.
     prior.extend(previous_receipt.get('active_place_anchors', []))
     # Stable historical transitions keep their original prior-side observations.
     prior.extend(previous_receipt.get('retired_place_anchors', []))
+    prior.extend(previous_receipt.get('historical_place_anchors', []))
+    untrusted_prior = [p for p in prior if p['id'] not in known
+                       or p['sha256'] != sha(known[p['id']]['data'])]
+    # Rejected anchors remain an explicit historical diagnostic. They must not
+    # disappear on the next no-op merge just because they were already removed
+    # from the trusted anchor sets in the preceding receipt.
+    untrusted_prior.extend(previous_receipt.get('untrusted_historical_anchors', []))
+    untrusted_by_content = {
+        json.dumps(p, ensure_ascii=False, sort_keys=True): p for p in untrusted_prior
+    }
+    untrusted_prior = [untrusted_by_content[key] for key in sorted(untrusted_by_content)]
+    prior = [p for p in prior if p['id'] in known
+             and p['sha256'] == sha(known[p['id']]['data'])]
     unique_prior = {}
     for place in prior:
         key = (place['id'],place['doc'],place['kind'],str(place['block']),str(place['line']),place['revision'])
         unique_prior[key] = place
-    prior = list(unique_prior.values())
+    prior = [unique_prior[key] for key in sorted(unique_prior)]
     transitions = transition_rows(prior, observations, path_map)
     successors = collections.defaultdict(set)
     for row in transitions:
@@ -456,6 +513,13 @@ def merge(root: Path, baseline: Path, path_map, revision):
     current_digest = snapshot_digest(input_hashes)
     anchors = [{key:value for key,value in place.items() if key!='data'} |
                {'revision':revision+':'+current_digest[:16]} for place in observations]
+    def anchor_position(place):
+        return (place['id'], place['doc'], place['kind'], str(place['block']),
+                str(place['line']), place['sha256'])
+    current_positions = {anchor_position(place) for place in anchors}
+    # A changed occurrence can belong to a text still active elsewhere. Keep
+    # its old anchor too; retiring only whole-text IDs would lose that history.
+    historical_anchors = [p for p in prior if anchor_position(p) not in current_positions]
     baseline_ids = set(baseline_texts)
     summary = {'active_texts':len(active),'active_places':len(observations),
                'file_places':sum(p['kind']=='file' for p in observations),
@@ -469,62 +533,33 @@ def merge(root: Path, baseline: Path, path_map, revision):
                'classes':dict(collections.Counter(row['class'] for row in active.values())),
                'kinds':dict(collections.Counter(row['kind'] for row in active.values())),
                'traceability_rows':len(transitions)}
-    receipt = {'format':'doc-examples-merge-v1','revision':revision,
+    prior_receipt_bytes = (directory/'merge_receipt.json').read_bytes() if previous_receipt else None
+    prior_receipt_path = previous_receipt.get('previous_receipt')
+    if (previous_receipt and (previous_receipt.get('input_snapshot_sha256') != current_digest
+            or previous_receipt.get('revision') != revision
+            or previous_receipt.get('format') != 'doc-examples-merge-v2')):
+        prior_receipt_path = 'history/merge_receipt_'+sha(prior_receipt_bytes)[:16]+'.json'
+    receipt = {'format':'doc-examples-merge-v2','revision':revision,
+               'project_layout':'LMX/docs/spec and LMX/tests/doc_examples; ROOT is LMX',
                'normalization':'CRLF/CR to LF; exactly one final LF; all other bytes, spaces and indentation preserved',
-               'scope':'all .lm3, non-package .lmx, and lmx-tagged Markdown fences under spec/patterns, plus explicit spec/ARROW_EXAMPLES.md',
+               'scope':'all .lm3, non-package .lmx, and lmx-tagged Markdown fences under docs/spec/patterns, plus explicit docs/spec/ARROW_EXAMPLES.md',
                'explicit_additional_markdown':list(EXTRA_MARKDOWN),
                'parser_execution':'NOT_RUN','build_execution':'NOT_RUN','runtime_execution':'NOT_RUN',
                'unverified_p0_representation':"index.tsv p0='-' and class='не проверен'; note and receipt explicitly say NOT_RUN",
                'input_snapshot_sha256':current_digest,'input_hashes':input_hashes,
-               'baseline_index_sha256':sha((baseline/'doc_examples/index.tsv').read_bytes()),
+               'baseline_index_sha256':sha((baseline/CATALOGUE/'index.tsv').read_bytes()),
+               'baseline_source_snapshot_sha256':snapshot_digest(baseline_hashes),
+               'unanchored_baseline_places':unavailable_baseline_places,
+               'untrusted_historical_anchors':untrusted_prior,
+               'previous_receipt':prior_receipt_path,
                'summary':summary,'allocated_ids_since_baseline':sorted(set(known)-baseline_ids),
                'active_place_anchors':anchors,
+               'historical_place_anchors':historical_anchors,
                'retired_place_anchors':[p for p in prior if p['id'] in retired_ids],
                'transition_policy':'Exact file path (including explicit migration map), or same Markdown heading path with equal block-slot counts. This records changed occurrence slots, not inferred semantic equivalence. No fuzzy matching.',
                'file_version_policy':'A changed file-only text whose path-derived ID is already reserved receives .v02, .v03, etc. Old IDs never change their code.'}
 
-    readme = f'''# Примеры документации как программы
-
-Каталог объединяет LMX-примеры из `spec/patterns` в принятом формате: исходные `.lm3`, блоки Markdown с меткой `lmx` и `.lmx` вне пакета `LMX_Fn_Receivers`. По отдельному указанию автора включён также **`spec/ARROW_EXAMPLES.md`**, в том числе самостоятельный пример с `@Binary: add`. В `places.tsv` сохранены проектные пути: `docs/spec/patterns/...` и дополнительный `docs/spec/ARROW_EXAMPLES.md`; в этом архиве им соответствуют `spec/patterns/...` и `spec/ARROW_EXAMPLES.md` рядом с `doc_examples`. Один различный текст хранится один раз; все его действующие места перечислены отдельно.
-
-Исходные `.lmx` самого пакета `LMX_Fn_Receivers` не включаются: у них остаётся собственная приёмка ядра. Его Markdown-блоки включаются как обычные примеры документации. Код Haskell, Julia, Scala, Perl и других языков не добавляется в LMX-каталог. Вне `spec/patterns` включён только явно названный `ARROW_EXAMPLES.md`; массовый сбор остальных документов `spec` не выполняется. Табличные объявления стрелки отдельно покрывает исходник `patterns/examples/signatures/arrow_signatures.lm3`, но он не заменяет самостоятельные блоки этого документа.
-
-## Состояние редакции {revision}
-
-В активном каталоге **{summary['active_texts']} различных текстов** и **{summary['active_places']} действующих мест**: {summary['file_places']} файловых и {summary['block_places']} блочных. По сравнению с базовым каталогом {summary['unchanged_baseline_texts']} текстов сохранили исходные байты и идентификаторы, {summary['new_active_texts_since_baseline']} активных текстов новые, {summary['retired_baseline_texts']} прежних текстов больше не встречаются в текущей документации.
-
-**Новый production P0/parser, сборка Graph и интерпретатор здесь не запускались.** Для нового или изменённого текста в прежнем TSV-формате стоит `p0=-`, класс `не проверен`, `build/run=-`; в примечании и JSON receipt это состояние явно названо **NOT_RUN**. Знак `-` не является кодом успешного разбора. Прежние `p0`, `build`, `run`, класс, вид и примечание сохранены только для точно того же текста после описанной ниже нормализации. Это исторические результаты, а не подтверждение исполнения этой редакции. В активном индексе сейчас: {', '.join(str(value)+' с p0='+key for key,value in sorted(summary['p0_recorded_not_rerun'].items()))}.
-
-Исходная редакция 2026-11-24 содержала 432 текста и 839 мест. Её P0-приёмка через lmx-dev (`hosted-static-21-7`, Graph `dfa3bc9a`) и более ранние пометки остаются в соответствующих строках только при неизменном коде. Известный долг группового `:=` не исправляется добавлением скобок и не объявляется прошедшим разбором. Строка `#graph` по-прежнему описывает историческую Graph-сборку колонок build/run.
-
-## Формат и идентичность текста
-
-- `src/<id>.lm3` или `src/<id>.lmx` — единственный активный экземпляр текста. Нормализация **только** заменяет CRLF/CR на LF и оставляет ровно один завершающий LF. Пробелы, отступы, начальные и внутренние пустые строки не удаляются; `.strip()` к коду не применяется.
-- `places.tsv` содержит прежние колонки `id`, `doc`, `kind`, `block`, `line`. Для файла `kind=file`, `block=-`, `line=1`. Для Markdown `block` — действующий номер LMX-блока в документе, `line` — первая строка его содержимого. Эти координаты вычислены по текущим исходникам.
-- `index.tsv` сохраняет прежние девять колонок и строку `#graph`. `places` — текущее количество мест. `p0=0` означает ранее зафиксированный успешный разбор; `p0=-` с классом `не проверен` означает **NOT_RUN**, то есть разбор нового текста не выполнялся. В колонку с результатом P0 не добавляется новый словесный код. Знак `-` в build/run также означает отсутствие соответствующего исполнения.
-- Идентификатор `.bNN` — устойчивый ключ текста, а не текущий порядковый номер блока. Неизменный код сохраняет ID даже после переноса документа. Для нового текста берётся свободный номер документа; IDs активных и уже снятых текстов зарезервированы.
-- Собственные новые блоки дополнительного документа получают ключи `ARROW_EXAMPLES.bNN`. Его канонический путь в places — `docs/spec/ARROW_EXAMPLES.md`; обходы через `../` для прохождения старой проверки префикса не используются.
-- Идентификатор файлового текста строится из пути от `spec/patterns`, без расширения, с `__` вместо `/`. Если изменённый текст есть также в Markdown, используется новый `.bNN`. Для **file-only** версии, чей прежний path-ID уже занят другими байтами, добавляется `.v02`, `.v03` и далее. Это различает версии без переиспользования старого ID и переноса чужого P0.
-- Новые тексты временно имеют справочный вид `fragment`; классификацию `program` для полного runtime-прогона определяет исполнитель. Вид ранее существовавшего неизменного текста сохранён.
-
-## Снятые тексты и происхождение изменений
-
-`retired.tsv` и `retired/src` содержат **{summary['retired_texts_all_known_revisions']}** прежних текстов, которых сейчас нет в области обхода. Их исходные ID, байты, SHA-256 и исторические результаты сохранены. Они исключены из активных `src`, `index.tsv` и `places.tsv`; одинаковый текст не хранится одновременно в active и retired.
-
-`retired_places.tsv` — исторические координаты, явно помеченные `historical_not_active`. Они не выдаются за действующие ссылки. `transitions.tsv` связывает изменившееся место с текущим ID только по проверяемому совпадению файлового пути, явному переносу пути или устойчивому разделу Markdown. Это запись о смене текста в месте, не утверждение семантической эквивалентности. Там, где однозначного соответствия нет, successor не выдумывается. Возврат ранее снятого неизменного текста активирует прежний ID.
-
-`merge_receipt.json` сохраняет хэши входных документов, точный снимок обнаруженных мест и итог сверки. Поля `parser_execution`, `build_execution` и `runtime_execution` равны `NOT_RUN`; статическая сверка каталога не является parser receipt.
-
-## Классы
-
-Классы прежнего формата сохранены: `fixed`, `parser-debt:<шаг>`, `refused`, `doubt`, `не проверен`, `-`. Класс задаётся нормой и историей приёмки, а не автоматически объявляется успешным по совпадению файлов. Новый текст получает `не проверен` до реального разбора.
-
-## Повторная сборка и сверка
-
-Внешний скрипт `merge_doc_examples.py ROOT --baseline BASELINE` повторно читает текущие документы, дедуплицирует нормализованный текст и обновляет координаты. Его режим `--check` проверяет активные места, исходники, хэши, отсутствие дублей и сохранение исходных ID/результатов. Скрипт не изменяет `spec` и не запускает production parser. После любой правки Markdown его следует повторить, чтобы номера строк снова соответствовали текущему дереву.
-
-Независимая scope-aware копия `audit_merged_catalogue.py` исходного аудитора сверяет активный каталог с документацией и единственным явно добавленным `ARROW_EXAMPLES.md`. Старый `audit_catalogue.py` знает только прежнюю область patterns. Файлы retired не являются текущими примерами и не должны попадать в обычный активный прогон.
-'''
+    readme = refreshed_readme(directory/'README.md', summary, revision)
 
     # If another agent regenerated a source while discovery/planning ran, do not
     # publish a mixed snapshot. Rerunning after that writer finishes is sufficient.
@@ -532,6 +567,8 @@ def merge(root: Path, baseline: Path, path_map, revision):
     if fresh_hashes != input_hashes:
         raise RuntimeError('Documentation changed during discovery; no catalogue files written. Rerun merge.')
 
+    if prior_receipt_bytes and prior_receipt_path != previous_receipt.get('previous_receipt'):
+        write_if_changed(directory/prior_receipt_path, prior_receipt_bytes)
     for identifier, row in active.items():
         item = known[identifier]
         write_if_changed(directory/'src'/(identifier+item['extension']), item['data'])
@@ -565,7 +602,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument('--baseline', type=Path, required=True)
-    parser.add_argument('--revision', default='2026-11-24')
+    parser.add_argument('--revision', default='2026-11-29')
     parser.add_argument('--path-map', type=Path,
                         default=Path(__file__).parent/'haskell/path_mapping.json')
     parser.add_argument('--check', action='store_true')
@@ -573,6 +610,9 @@ def main():
     root, baseline = args.root.resolve(), args.baseline.resolve()
     if root == baseline:
         parser.error('The immutable baseline must not be the writable working root')
+    for candidate in (root, baseline):
+        if not (candidate/'docs/spec/patterns').is_dir() or not (candidate/CATALOGUE/'index.tsv').is_file():
+            parser.error('Expected LMX project root with docs/spec/patterns and tests/doc_examples/index.tsv: '+str(candidate))
     if args.check:
         result = check(root, baseline)
         print(json.dumps(result, ensure_ascii=False, indent=2))

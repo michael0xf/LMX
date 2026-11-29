@@ -6,10 +6,9 @@ RxReadyEmptyPatternConfig:
 
 RxReadyEmptyPattern:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -23,10 +22,9 @@ RxReadyNeverPatternConfig:
 
 RxReadyNeverPattern:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -40,10 +38,9 @@ RxReadyAnyElementConfig:
 
 RxReadyAnyElement:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -57,10 +54,9 @@ RxReadyLineCharConfig:
 
 RxReadyLineChar:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -74,10 +70,9 @@ RxReadyLineBreakConfig:
 
 RxReadyLineBreak:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -91,10 +86,9 @@ RxReadyStartConfig:
 
 RxReadyStart:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -108,10 +102,9 @@ RxReadyEndConfig:
 
 RxReadyEnd:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -125,10 +118,9 @@ RxReadyLineStartConfig:
 
 RxReadyLineStart:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -142,10 +134,9 @@ RxReadyLineEndConfig:
 
 RxReadyLineEnd:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -159,10 +150,9 @@ RxReadyAsciiDigitConfig:
 
 RxReadyAsciiDigit:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -176,10 +166,9 @@ RxReadyAsciiLetterConfig:
 
 RxReadyAsciiLetter:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -193,10 +182,9 @@ RxReadyAsciiWordConfig:
 
 RxReadyAsciiWord:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -210,10 +198,9 @@ RxReadyAsciiSpaceConfig:
 
 RxReadyAsciiSpace:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:
@@ -227,10 +214,9 @@ RxReadyWordBoundaryConfig:
 
 RxReadyWordBoundary:
     Call:
-        private:
-            @RxPreparedSource: source
-            int: position
-            @: captures
+        @RxPreparedSource: source
+        int: position
+        @: captures
         required: source position captures
         return: @
         open:

@@ -71,7 +71,10 @@
             "nonblank_lines": 14,
             "utf8_bytes": 298,
             "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
-          }
+          },
+          "source_sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Arithmetic:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    plusOne:\n        return: value + 1\n\nApplyProbe:\n    return: int\n    run:\n        @: chosen Arithmetic\\twice\n        int: first chosen(7)\n        chosen := Arithmetic\\plusOne\n        return: first * 100 + chosen(7)\n",
@@ -84,7 +87,10 @@
             "nonblank_lines": 14,
             "utf8_bytes": 298,
             "sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061"
-          }
+          },
+          "source_sha256": "5c9e0e0175c28a8002667ba607c18ef246b4de250362328ac0605a907a762061",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -168,7 +174,10 @@
             "nonblank_lines": 14,
             "utf8_bytes": 362,
             "sha256": "9809f081a0f5bde159b0a944d03cfa30275a5667d3ef8341323183ccee166702"
-          }
+          },
+          "source_sha256": "9809f081a0f5bde159b0a944d03cfa30275a5667d3ef8341323183ccee166702",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "PairOperation :: (int: a; int: b; return: int)\n\nCandidate:\n    int: b\n    int: a\n    return: int\n    encode:\n        return: b * 10 + a\n\nSignatureProbe:\n    return: int\n    run:\n        @PairOperation: selected Candidate\\encode\n        return: selected(a := 2; b := 7) * 100 + Candidate\\encode(a := 2; b := 7)\n",
@@ -181,7 +190,10 @@
             "nonblank_lines": 12,
             "utf8_bytes": 310,
             "sha256": "6e3810038be0f44f703144ed2effb616174b3e1223a4b4d28da5532f91460e22"
-          }
+          },
+          "source_sha256": "6e3810038be0f44f703144ed2effb616174b3e1223a4b4d28da5532f91460e22",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -297,7 +309,10 @@
             "nonblank_lines": 31,
             "utf8_bytes": 741,
             "sha256": "6505baaf9fa1353319900de9484fd8dff8d5e85d4800c6596537df59f905a8d1"
-          }
+          },
+          "source_sha256": "6505baaf9fa1353319900de9484fd8dff8d5e85d4800c6596537df59f905a8d1",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Addition:\n    int: first\n    int: second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(partial\\throws)\n        @: add5 partial(Addition\\add; (5))\n        @: add100 partial(Addition\\add; (100))\n        int: saved 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
@@ -310,7 +325,10 @@
             "nonblank_lines": 14,
             "utf8_bytes": 351,
             "sha256": "29df456d160dbebb7f55cdc14c13dac04a0ff1918f2d84d9370fb7efb4afba33"
-          }
+          },
+          "source_sha256": "29df456d160dbebb7f55cdc14c13dac04a0ff1918f2d84d9370fb7efb4afba33",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -408,7 +426,10 @@
             "nonblank_lines": 17,
             "utf8_bytes": 422,
             "sha256": "f95caed4e498307ca0786adc291705127094c7a6cf9a52950360d0cb29d5661c"
-          }
+          },
+          "source_sha256": "f95caed4e498307ca0786adc291705127094c7a6cf9a52950360d0cb29d5661c",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Addition:\n    int: x\n    int: y\n    return: int\n    add:\n        return: x + y\n\nDefaultProbe:\n    return: int\n    run:\n        int: y 100\n        @: fiveContext (merge(Addition; (int: y 5)))\n        @: add5 fiveContext\\add\n        return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)\n",
@@ -421,7 +442,10 @@
             "nonblank_lines": 13,
             "utf8_bytes": 318,
             "sha256": "8df2b2495dbe10e31c0230e9f3b0b5a66dfb4d70a636be3d735e0e64a46c1234"
-          }
+          },
+          "source_sha256": "8df2b2495dbe10e31c0230e9f3b0b5a66dfb4d70a636be3d735e0e64a46c1234",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -450,13 +474,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Source:\n    int: y 5\n    methods:\n        int: x\n        return: int\n        dynamic:\n            return: x + y\n        lexical:\n            return: x + node\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\y := 8\n        int: y 25\n        int: a copied\\methods\\dynamic(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\dynamic\\y := 8\n        int: y 25\n        int: a copied\\methods\\contextual(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
           "metrics": {
-            "characters": 218,
-            "characters_with_whitespace": 383,
-            "nonblank_lines": 18,
-            "utf8_bytes": 383,
-            "sha256": "b745ff9743cb9c72924a2c3f1bbe749a66388083b9df8d6ead457fa1e3577dde"
+            "characters": 264,
+            "characters_with_whitespace": 445,
+            "nonblank_lines": 19,
+            "utf8_bytes": 445,
+            "sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -473,13 +497,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Source:\n    int: y 5\n    methods:\n        int: x\n        return: int\n        dynamic:\n            return: x + y\n        lexical:\n            return: x + node\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\y := 8\n        int: y 25\n        return: copied\\methods\\dynamic(1) * 100 + copied\\methods\\lexical(1)\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\dynamic\\y := 8\n        int: y 25\n        return: copied\\methods\\contextual(1) * 100 + copied\\methods\\lexical(1)\n",
           "metrics": {
-            "characters": 206,
-            "characters_with_whitespace": 349,
-            "nonblank_lines": 16,
-            "utf8_bytes": 349,
-            "sha256": "1efa0aab92f30b89bcf2ae9740f60b482101d12c1e9767c13d10298100c2d34d"
+            "characters": 252,
+            "characters_with_whitespace": 411,
+            "nonblank_lines": 17,
+            "utf8_bytes": 411,
+            "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -496,30 +520,36 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Source:\n    int: y 5\n    methods:\n        int: x\n        return: int\n        dynamic:\n            return: x + y\n        lexical:\n            return: x + node\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\y := 8\n        int: y 25\n        int: a copied\\methods\\dynamic(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\dynamic\\y := 8\n        int: y 25\n        int: a copied\\methods\\contextual(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 218,
-            "characters_with_whitespace": 383,
-            "nonblank_lines": 18,
-            "utf8_bytes": 383,
-            "sha256": "b745ff9743cb9c72924a2c3f1bbe749a66388083b9df8d6ead457fa1e3577dde"
-          }
+            "characters": 264,
+            "characters_with_whitespace": 445,
+            "nonblank_lines": 19,
+            "utf8_bytes": 445,
+            "sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b"
+          },
+          "source_sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Source:\n    int: y 5\n    methods:\n        int: x\n        return: int\n        dynamic:\n            return: x + y\n        lexical:\n            return: x + node\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\y := 8\n        int: y 25\n        return: copied\\methods\\dynamic(1) * 100 + copied\\methods\\lexical(1)\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\dynamic\\y := 8\n        int: y 25\n        return: copied\\methods\\contextual(1) * 100 + copied\\methods\\lexical(1)\n",
           "source_file": "haskell_comparision/source/lmx/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 206,
-            "characters_with_whitespace": 349,
-            "nonblank_lines": 16,
-            "utf8_bytes": 349,
-            "sha256": "1efa0aab92f30b89bcf2ae9740f60b482101d12c1e9767c13d10298100c2d34d"
-          }
+            "characters": 252,
+            "characters_with_whitespace": 411,
+            "nonblank_lines": 17,
+            "utf8_bytes": 411,
+            "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
+          },
+          "source_sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -611,7 +641,10 @@
             "nonblank_lines": 15,
             "utf8_bytes": 341,
             "sha256": "f6742f1da51a267be70b3ec7a51b150f6eed38242e9c75e1f5c301aa725501c2"
-          }
+          },
+          "source_sha256": "f6742f1da51a267be70b3ec7a51b150f6eed38242e9c75e1f5c301aa725501c2",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Functions:\n    int: x\n    return: int\n    twice:\n        return: x * 2\n    next:\n        return: x + 1\n\nCompositionProbe:\n    return: int\n    run:\n        return: Functions\\next(Functions\\twice(4)) * 100 + Functions\\twice(Functions\\next(4))\n",
@@ -624,7 +657,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 241,
             "sha256": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d"
-          }
+          },
+          "source_sha256": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -748,7 +784,10 @@
             "nonblank_lines": 22,
             "utf8_bytes": 502,
             "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
-          }
+          },
+          "source_sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "PreparedOps:\n    copy: sys\\OPERANDS_TEMPLATE\n    return: int\n    twice:\n        return: \\left + \\left\n\nRawOps:\n    merge: sys\\OPERANDS_TEMPLATE (const: int: PASS_ARGS_AS_IS 1)\n    return: int\n    twice:\n        return: sys\\eval(left) + sys\\eval(left)\n\nMeter:\n    int: calls 0\n    return: int\n    next:\n        node\\calls += 1\n        return: node\\calls\n\nEvaluation:\n    return: int\n    prepared:\n        return: (Meter\\next() PreparedOps\\twice 0)\n    raw:\n        return: (Meter\\next() RawOps\\twice 0)\n",
@@ -761,7 +800,10 @@
             "nonblank_lines": 22,
             "utf8_bytes": 502,
             "sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225"
-          }
+          },
+          "source_sha256": "37c80f57054abb22f7bdea1153c9b0f319d3db236466e4994df220c7a09bd225",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -790,22 +832,22 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Free:\n    step:\n        y += 3\n\nOwn:\n    int: y\n    step:\n        Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        int: y 0\n        action()\n        return: y\n",
+          "code": "Context:\n    dynamic: int: y\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        dynamic: int: y\n        step:\n            Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        dynamic: int: y 0\n        action()\n        return: y\n",
           "metrics": {
-            "characters": 94,
-            "characters_with_whitespace": 182,
-            "nonblank_lines": 14,
-            "utf8_bytes": 182,
-            "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
           },
           "correct_for_scenario": true,
           "cases": [
             {
-              "invoke": "StateProbe\\run(Own\\step)",
+              "invoke": "StateProbe\\run(Context\\Own\\step)",
               "expected": 0
             },
             {
-              "invoke": "StateProbe\\run(Free\\step)",
+              "invoke": "StateProbe\\run(Context\\Free\\step)",
               "expected": 3
             }
           ],
@@ -815,22 +857,22 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Free:\n    step:\n        y += 3\n\nOwn:\n    int: y\n    step:\n        Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        int: y 0\n        action()\n        return: y\n",
+          "code": "Context:\n    dynamic: int: y\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        dynamic: int: y\n        step:\n            Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        dynamic: int: y 0\n        action()\n        return: y\n",
           "metrics": {
-            "characters": 94,
-            "characters_with_whitespace": 182,
-            "nonblank_lines": 14,
-            "utf8_bytes": 182,
-            "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
           },
           "correct_for_scenario": true,
           "cases": [
             {
-              "invoke": "StateProbe\\run(Own\\step)",
+              "invoke": "StateProbe\\run(Context\\Own\\step)",
               "expected": 0
             },
             {
-              "invoke": "StateProbe\\run(Free\\step)",
+              "invoke": "StateProbe\\run(Context\\Free\\step)",
               "expected": 3
             }
           ],
@@ -840,30 +882,36 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Free:\n    step:\n        y += 3\n\nOwn:\n    int: y\n    step:\n        Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        int: y 0\n        action()\n        return: y\n",
+          "code": "Context:\n    dynamic: int: y\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        dynamic: int: y\n        step:\n            Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        dynamic: int: y 0\n        action()\n        return: y\n",
           "source_file": "haskell_comparision/source/lmx/H08.lm3",
           "contract_id": "root/H08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 94,
-            "characters_with_whitespace": 182,
-            "nonblank_lines": 14,
-            "utf8_bytes": 182,
-            "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
-          }
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
+          },
+          "source_sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Free:\n    step:\n        y += 3\n\nOwn:\n    int: y\n    step:\n        Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        int: y 0\n        action()\n        return: y\n",
+          "code": "Context:\n    dynamic: int: y\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        dynamic: int: y\n        step:\n            Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        dynamic: int: y 0\n        action()\n        return: y\n",
           "source_file": "haskell_comparision/source/lmx/H08.lm3",
           "contract_id": "root/H08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 94,
-            "characters_with_whitespace": 182,
-            "nonblank_lines": 14,
-            "utf8_bytes": 182,
-            "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
-          }
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
+          },
+          "source_sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -876,7 +924,8 @@
       "lmx_operation_phase": "after_root_startup",
       "comparison_status": "related_analogy",
       "foreign_source": "haskell_comparision/source/haskell/H08.hs",
-      "measurement_status": "CURRENT_FULL_SOURCE"
+      "measurement_status": "CURRENT_FULL_SOURCE",
+      "expected_ru": "StateProbe\\run(Context\\Own\\step) → 0; StateProbe\\run(Context\\Free\\step) → 3."
     },
     {
       "id": "H09",
@@ -948,7 +997,10 @@
             "nonblank_lines": 25,
             "utf8_bytes": 527,
             "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
-          }
+          },
+          "source_sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch: Stop ()\n                break\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
@@ -961,7 +1013,10 @@
             "nonblank_lines": 25,
             "utf8_bytes": 527,
             "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
-          }
+          },
+          "source_sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1058,7 +1113,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 258,
             "sha256": "44ab8ad94a93860b38f084465e82020ab6ee52f28d043d576acb698ea93867bc"
-          }
+          },
+          "source_sha256": "44ab8ad94a93860b38f084465e82020ab6ee52f28d043d576acb698ea93867bc",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "RecordModel:\n    int: width 2\n    int: height 3\n\nRecordPatch:\n    int: height 5\n    int: depth 7\n\nMergeProbe:\n    return: int\n    run:\n        @: result derive(RecordModel; RecordPatch)\n        return: result\\width * 100 + result\\height * 10 + result\\depth\n",
@@ -1071,7 +1129,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 257,
             "sha256": "7c9c547785d0630e2a6e524650ad4be5a2ab3b0bb99cdcca99f53e0dba75dd4f"
-          }
+          },
+          "source_sha256": "7c9c547785d0630e2a6e524650ad4be5a2ab3b0bb99cdcca99f53e0dba75dd4f",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1160,7 +1221,10 @@
             "nonblank_lines": 10,
             "utf8_bytes": 169,
             "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
-          }
+          },
+          "source_sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Pair:\n    int: first 2\n    int: second 7\n\nStreamProbe:\n    return: int\n    run:\n        int: a 0\n        int: b 0\n        (a b) := copy(Pair)\n        return: a * 10 + b\n",
@@ -1173,7 +1237,10 @@
             "nonblank_lines": 10,
             "utf8_bytes": 169,
             "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
-          }
+          },
+          "source_sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1260,7 +1327,10 @@
             "nonblank_lines": 15,
             "utf8_bytes": 347,
             "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
-          }
+          },
+          "source_sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Provider:\n    int: value 7\n    return: int\n    read:\n        return: value\n\nImportProbe:\n    return: int\n    run:\n        import: Provider\n        int: value 99\n        int: original read()\n        @: copied (copy(Provider))\n        @: copiedOwner parent(copied\\read)\n        copiedOwner\\value := 12\n        return: original * 100 + copied\\read()\n",
@@ -1273,7 +1343,10 @@
             "nonblank_lines": 15,
             "utf8_bytes": 347,
             "sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa"
-          }
+          },
+          "source_sha256": "8a0f6994503baba726d5244625f31cfd5edc48111741b22d6af0ba37aa2d99fa",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1366,7 +1439,10 @@
             "nonblank_lines": 26,
             "utf8_bytes": 595,
             "sha256": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed"
-          }
+          },
+          "source_sha256": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "ReadSource:\n    int: calls 0\n    return: int\n    next:\n        node\\calls += 1\n        return: 40 + node\\calls\n\nComputedInput:\n    int: value ReadSource\\next()\n    return: int\n    changeLocal:\n        int: seen value\n        value := 99\n        return: seen\n\nLocalProbe:\n    return: int\n    run:\n        ReadSource\\calls := 0\n        int: first ComputedInput\\changeLocal()\n        int: second ComputedInput\\changeLocal()\n        return: first * 100 + second\n    explicitInitialization:\n        ReadSource\\calls := 0\n        int: i\n        i := ReadSource\\next()\n        i += 3\n        return: i\n",
@@ -1379,7 +1455,10 @@
             "nonblank_lines": 26,
             "utf8_bytes": 595,
             "sha256": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed"
-          }
+          },
+          "source_sha256": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1462,7 +1541,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 262,
             "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
-          }
+          },
+          "source_sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "SharedValue:\n    int: value 7\n\nSharedPair:\n    @: left SharedValue\n    @: right SharedValue\n\nSharingProbe:\n    return: int\n    run:\n        @: copied (copy(SharedPair))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n",
@@ -1475,7 +1557,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 262,
             "sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf"
-          }
+          },
+          "source_sha256": "89651e6ebb49598ba2835aa155dc1ada59ad18b3bfea79ad3f47d844e66f2ecf",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1562,7 +1647,10 @@
             "nonblank_lines": 10,
             "utf8_bytes": 213,
             "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
-          }
+          },
+          "source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
@@ -1575,7 +1663,10 @@
             "nonblank_lines": 10,
             "utf8_bytes": 213,
             "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
-          }
+          },
+          "source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1664,7 +1755,10 @@
             "nonblank_lines": 12,
             "utf8_bytes": 266,
             "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
-          }
+          },
+          "source_sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Operands:\n    copy: sys\\OPERANDS_TEMPLATE\n    return: int\n    add:\n        return: \\left + \\right[0]\n    Example:\n        int: n\n        return: int\n        calculate:\n            return: (n add 3) add n\n        demo:\n            return: calculate(2) + calculate(5)\n",
@@ -1677,7 +1771,10 @@
             "nonblank_lines": 12,
             "utf8_bytes": 266,
             "sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb"
-          }
+          },
+          "source_sha256": "c217ade3cd30247ba7e03c5435d98caf05aa146218c86715089ebd074506f9cb",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1794,7 +1891,10 @@
             "nonblank_lines": 13,
             "utf8_bytes": 276,
             "sha256": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73"
-          }
+          },
+          "source_sha256": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "UninitializedGraph:\n    int: number\n    @: reference\n    return: int\n    localWrite:\n        number := 5\n        return: number\n    graphWrite:\n        UninitializedGraph\\number := 5\n        return: UninitializedGraph\\number\n\nReadyValues:\n    int: number 0\n    @: reference 0\n",
@@ -1807,7 +1907,10 @@
             "nonblank_lines": 13,
             "utf8_bytes": 276,
             "sha256": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73"
-          }
+          },
+          "source_sha256": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -1892,7 +1995,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 199,
             "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
-          }
+          },
+          "source_sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Slots:\n    int: x 1\n    int: y 2\n\nReplacement:\n    int: z 9\n\nSlotProbe:\n    return: int\n    run:\n        @: same Slots\n        same[1] := Replacement[0]\n        return: length(Slots) * 100 + Slots\\z\n",
@@ -1905,7 +2011,10 @@
             "nonblank_lines": 11,
             "utf8_bytes": 199,
             "sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86"
-          }
+          },
+          "source_sha256": "fe7e44ff9bf3a9188a9da359003f633d5b6c9167128420f73f5223be1a044b86",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -2088,7 +2197,10 @@
             "nonblank_lines": 19,
             "utf8_bytes": 503,
             "sha256": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce"
-          }
+          },
+          "source_sha256": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": false
         },
         "functional": {
           "code": "TicketCode:\n    []char: candidate\n    return: int\n    accepts:\n        throws: copy(matches\\throws)\n        return: matches(byteText(candidate); (within(\"A\"; \"Z\") times 2) then \"-\" then (asciiDigit times 2))\n",
@@ -2101,7 +2213,10 @@
             "nonblank_lines": 6,
             "utf8_bytes": 208,
             "sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd"
-          }
+          },
+          "source_sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -2119,7 +2234,7 @@
     {
       "original_source_sha256_at_import": "43af40df4f2b527213801e904efbdc223c8afcc927d06cbc6f17b2df5b28d972",
       "expected_ru": "sample даёт вердикт 1 при одном чтении; biased — 0 при одном чтении; readsTwice — 0 при двух чтениях. Повторная проверка сбрасывает счётчик.",
-      "retained_explanation_ru": "| Вызов | Вердикт | Число чтений |\n| --- | ---: | ---: |\n| `SamplingCheck\\check(candidate := Measurement\\sample)` | 1 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\biased)` | 0 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\readsTwice)` | 0 | 2 |\n\nВыполняется настоящий кандидат. Подменена его зависимость `read`, а не весь проверяемый алгоритм. Собственное незаполненное `read` кандидата получает обычную локальную ссылку checker через autofill; `gain` передан явно. Счётчик mock расположен в явно доступном лексическом состоянии.\n\nПоследний кандидат специально возвращает правильное число `28`, но делает два чтения. Проверка только результата пропустила бы дефект. Haskell-аналог — параметр `readSample :: IO Int` у `sample`, с тестовым действием, которое возвращает `7` и увеличивает `IORef`. Подмена зависимости не требует отдельного языка тестов ни в одном варианте.\n\nКонтрольный повтор первого вызова опять даёт `1` и ровно одно чтение: checker явно сбрасывает свой счётчик. [Основание](../LMX_semantics.en.md#binding-autofill); V02 английского корпуса.",
+      "retained_explanation_ru": "| Вызов | Вердикт | Число чтений |\n| --- | ---: | ---: |\n| `SamplingCheck\\check(candidate := Measurement\\sample)` | 1 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\biased)` | 0 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\readsTwice)` | 0 | 2 |\n\nВыполняется настоящий кандидат. Подменена его зависимость `read`, а не весь проверяемый алгоритм. Checker явно передаёт `gain := 4` и `read := fixedRead`; biased и readsTwice передают оба аргумента общему sample. Счётчик mock расположен в явно доступном лексическом состоянии.\n\nПоследний кандидат специально возвращает правильное число `28`, но делает два чтения. Проверка только результата пропустила бы дефект. Haskell-аналог — параметр `readSample :: IO Int` у `sample`, с тестовым действием, которое возвращает `7` и увеличивает `IORef`. Подмена зависимости не требует отдельного языка тестов ни в одном варианте.\n\nКонтрольный повтор первого вызова опять даёт `1` и ровно одно чтение: checker явно сбрасывает свой счётчик. [Основание](../LMX_semantics.en.md#binding-places); V02 английского корпуса.",
       "id": "V03",
       "title_ru": "Inject a read dependency and check interaction counts",
       "selected": "functional",
@@ -2133,13 +2248,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        @: read fixedRead\n        int: result candidate(gain := 4)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "metrics": {
-            "characters": 308,
-            "characters_with_whitespace": 512,
-            "nonblank_lines": 25,
-            "utf8_bytes": 512,
-            "sha256": "2516827ee9c9814de3719020a767a480226e2d6ac40f6d6d47a7ca63ffb52a32"
+            "characters": 327,
+            "characters_with_whitespace": 525,
+            "nonblank_lines": 24,
+            "utf8_bytes": 525,
+            "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2165,13 +2280,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        @: read fixedRead\n        int: result candidate(gain := 4)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "metrics": {
-            "characters": 298,
-            "characters_with_whitespace": 480,
-            "nonblank_lines": 23,
-            "utf8_bytes": 480,
-            "sha256": "b4c730a3673836c65edd4bc0801136145c55e1dfc0f9620b2e4ecba3ede626f7"
+            "characters": 317,
+            "characters_with_whitespace": 493,
+            "nonblank_lines": 22,
+            "utf8_bytes": 493,
+            "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2197,30 +2312,36 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        @: read fixedRead\n        int: result candidate(gain := 4)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/procedural/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 308,
-            "characters_with_whitespace": 512,
-            "nonblank_lines": 25,
-            "utf8_bytes": 512,
-            "sha256": "2516827ee9c9814de3719020a767a480226e2d6ac40f6d6d47a7ca63ffb52a32"
-          }
+            "characters": 327,
+            "characters_with_whitespace": 525,
+            "nonblank_lines": 24,
+            "utf8_bytes": 525,
+            "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+          },
+          "source_sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        @: read fixedRead\n        int: result candidate(gain := 4)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 298,
-            "characters_with_whitespace": 480,
-            "nonblank_lines": 23,
-            "utf8_bytes": 480,
-            "sha256": "b4c730a3673836c65edd4bc0801136145c55e1dfc0f9620b2e4ecba3ede626f7"
-          }
+            "characters": 317,
+            "characters_with_whitespace": 493,
+            "nonblank_lines": 22,
+            "utf8_bytes": 493,
+            "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+          },
+          "source_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -2309,7 +2430,10 @@
             "nonblank_lines": 15,
             "utf8_bytes": 270,
             "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
-          }
+          },
+          "source_sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch: NoSample ()\n            return: 1\n",
@@ -2322,7 +2446,10 @@
             "nonblank_lines": 15,
             "utf8_bytes": 270,
             "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
-          }
+          },
+          "source_sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -2351,13 +2478,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark()\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(command := 1)\n        int: off cycle(command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
           "metrics": {
-            "characters": 547,
-            "characters_with_whitespace": 902,
+            "characters": 596,
+            "characters_with_whitespace": 957,
             "nonblank_lines": 39,
-            "utf8_bytes": 902,
-            "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
+            "utf8_bytes": 957,
+            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2401,13 +2528,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark()\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(command := 1)\n        int: off cycle(command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
           "metrics": {
-            "characters": 547,
-            "characters_with_whitespace": 902,
+            "characters": 596,
+            "characters_with_whitespace": 957,
             "nonblank_lines": 39,
-            "utf8_bytes": 902,
-            "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
+            "utf8_bytes": 957,
+            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2451,30 +2578,36 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark()\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(command := 1)\n        int: off cycle(command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
           "source_file": "haskell_comparision/source/lmx/V05.lm3",
           "contract_id": "root/V05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 547,
-            "characters_with_whitespace": 902,
+            "characters": 596,
+            "characters_with_whitespace": 957,
             "nonblank_lines": 39,
-            "utf8_bytes": 902,
-            "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
-          }
+            "utf8_bytes": 957,
+            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+          },
+          "source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark()\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(command := 1)\n        int: off cycle(command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
           "source_file": "haskell_comparision/source/lmx/V05.lm3",
           "contract_id": "root/V05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 547,
-            "characters_with_whitespace": 902,
+            "characters": 596,
+            "characters_with_whitespace": 957,
             "nonblank_lines": 39,
-            "utf8_bytes": 902,
-            "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
-          }
+            "utf8_bytes": 957,
+            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
+          },
+          "source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -2569,7 +2702,10 @@
             "nonblank_lines": 9,
             "utf8_bytes": 154,
             "sha256": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2"
-          }
+          },
+          "source_sha256": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Counter:\n    int: value 0\n    int: delta\n    return: int\n    add:\n        node\\value += delta\n        return: read()\n    read:\n        return: node\\value\n",
@@ -2582,7 +2718,10 @@
             "nonblank_lines": 9,
             "utf8_bytes": 154,
             "sha256": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2"
-          }
+          },
+          "source_sha256": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [
@@ -2669,7 +2808,10 @@
             "nonblank_lines": 5,
             "utf8_bytes": 79,
             "sha256": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb"
-          }
+          },
+          "source_sha256": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         },
         "functional": {
           "code": "Lamp:\n    int: state 0\n    int: command\n    set:\n        node\\state := command\n",
@@ -2682,7 +2824,10 @@
             "nonblank_lines": 5,
             "utf8_bytes": 79,
             "sha256": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb"
-          }
+          },
+          "source_sha256": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb",
+          "measurement_status": "CURRENT_FULL_SOURCE",
+          "published_metrics_match_source_hash": true
         }
       },
       "lmx_comparison_variants": [

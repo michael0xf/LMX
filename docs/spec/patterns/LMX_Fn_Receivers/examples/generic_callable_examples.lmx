@@ -5,18 +5,17 @@ FxGenericCounter:
     int: calls 0
 
 FxMixedTarget:
-    private:
-        int: number
-        double: scale
-        []char: text
+    int: number
+    double: scale
+    []char: text
     return: double
     evaluate:
         throws: copy(FxThrows\fixture)
         FxGenericCounter\calls += 1
         # В этом тесте number >= 0. Смешанная сигнатура не подразумевает
         # неоговорённое автоматическое int -> double promotion в арифметике.
-        private: double: total 0.0
-        private: int: i 0
+        double: total 0.0
+        int: i 0
         while: i < number
             total += scale
             i += 1
@@ -27,9 +26,8 @@ FxMixedTarget:
         return: total
 
 FxProcedureTarget:
-    private:
-        int: count
-        []char: label
+    int: count
+    []char: label
     run:
         throws: copy(FxThrows\fixture)
         FxGenericCounter\calls += count + length(label)
@@ -42,9 +40,8 @@ FxNullaryTarget:
         return: 2.5
 
 FxPairTarget:
-    private:
-        int: count
-        []char: label
+    int: count
+    []char: label
     return:
         int: number
         []char: text
@@ -53,16 +50,15 @@ FxPairTarget:
         return: count label
 
 FxReturnedCallable:
-    private: int: value
+    int: value
     return: int
     increment:
         throws: copy(FxThrows\fixture)
         return: value + 1
 
 FxCallableResultTarget:
-    private:
-        int: first
-        double: second
+    int: first
+    double: second
     return: @
     choose:
         throws: copy(FxThrows\fixture)

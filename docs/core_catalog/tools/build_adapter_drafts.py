@@ -363,17 +363,17 @@ def typed_facades(plans):
         while vector in occupied:
             vector += "_"
         lines += ["", "# " + p["id"] + " | " + p["symbol"] + " | " + p["status"], "C99Typed_" + p["id"] + ":",
-                  "    private: @: context"]
+                  "    @: context"]
         for arg in p["parameters"]:
             typ = arg["lmx_type"]
             # Missing/unspecified C return types never become an invented void
             # parameter. Their unresolved descriptor retains the source text.
             if typ == "void":
                 typ = "@BridgeAbi\\NativeValue"
-            lines += ["    private: " + typ + ": " + arg["lmx_name"]]
+            lines += ["    " + typ + ": " + arg["lmx_name"]]
         lines += ["    required: " + " ".join(["context"] + names), "    return: @BridgeData\\CallResult", "    invoke:",
                   "        throws: BridgeLowerError",
-                  "        private: @: " + vector + " (copy(()))",
+                  "        @: " + vector + " (copy(()))",
                   "        sys\\resize(" + vector + "; " + str(len(names)) + ")"]
         lines += ["        " + vector + "[" + str(i) + "] := " + name for i, name in enumerate(names)]
         lines += ["        @: request BridgeDraftRequest\\make(context := context; arguments := " + vector + "; expectedArity := " + str(len(names)) + ")",
@@ -385,9 +385,9 @@ REQUEST_LMX = r'''# Ordinary LMX CODE shared by every generated typed facade.
 # Native materialisation, pinning and release stay in BridgeLower; no raw pointer
 # is accepted here and no live Resource/Callback graph is deep-copied.
 BridgeDraftRequest:
-    private: @: context
-    private: []@: arguments
-    private: size_t: expectedArity
+    @: context
+    []@: arguments
+    size_t: expectedArity
     required: context arguments expectedArity
     return: @BridgeData\CallRequest
     make:
@@ -404,6 +404,14 @@ BridgeDraftRequest:
 
 def generate(root, project):
     components, _ = catalog.read_catalog(root)
+    missing_headers = sorted({name for c in components for name in c.info.get("headers", ())
+                              if not (project / name).is_file()})
+    if missing_headers:
+        raise FileNotFoundError(
+            "Full plan generation needs every pinned source header; "
+            + str(len(missing_headers)) + " are absent. Restore the matching third_party tree "
+            "or use --bindings-only to preserve existing typed plans. First missing: "
+            + missing_headers[0])
     counts = Counter()
     abi_counts, statuses, parameter_contracts, scalar_alias_count = Counter(), Counter(), Counter(), 0
     component_reports, all_ids, callable_ids, gate_names, binding_paths = [], set(), set(), set(), set()
@@ -489,11 +497,109 @@ def generate(root, project):
     return report
 
 
+def generate_bindings_only(root):
+    """Re-emit CODE from unchanged canonical facts and typed LMX plans.
+
+    Documentation snapshots can omit third_party. Reconstructing plans there
+    would erase source-local typedef evidence; this mode never reclassifies a
+    type or writes a plan. Every plan must match the current C census first.
+    """
+    components, _ = catalog.read_catalog(root)
+    expected_paths = {root / "adapter_plans" / (c.ci + ".lmx") for c in components}
+    actual_paths = set((root / "adapter_plans").glob("*.lmx"))
+    if actual_paths != expected_paths:
+        raise ValueError("Typed plan component set differs from the C census")
+    counts, reports, outputs, seen = Counter(), [], [], set()
+    input_hashes = dict(IMPORTED_INPUT_HASHES)
+    normalizer = Path(catalog.__file__).resolve().parents[2] / "tools/normalize_lmx_closers.py"
+    input_hashes[normalizer] = hashlib.sha256(normalizer.read_bytes()).hexdigest()
+    schema = root / "catalog/schema.lmx"
+    input_hashes[schema] = hashlib.sha256(schema.read_bytes()).hexdigest()
+    for component in components:
+        plan_path = root / "adapter_plans" / (component.ci + ".lmx")
+        census_path = root / "catalog" / (component.ci + ".lmx")
+        for path in (plan_path, census_path):
+            input_hashes[path] = hashlib.sha256(path.read_bytes()).hexdigest()
+        plans = list(_read_component(plan_path))
+        if [p["id"] for p in plans] != list(component.entries):
+            raise ValueError("Typed plan identities or order differ: " + component.cid)
+        for plan in plans:
+            eid = plan["id"]
+            if eid in seen:
+                raise ValueError("Duplicate typed plan identity: " + eid)
+            seen.add(eid)
+            source, _ = component.decode_entry(eid, component.entries[eid])
+            for key, source_key in (("symbol", "name"), ("signature", "signature"),
+                                    ("source", "source"), ("component", "component")):
+                if plan[key] != source.get(source_key, ""):
+                    raise ValueError(eid + ": plan/census mismatch in " + key)
+            source_parameters = source.get("parameters", [])
+            if (plan["callable"] != catalog.is_callable(source)
+                    or plan["return"]["c_type"] != source.get("return_type")
+                    or len(plan["parameters"]) != len(source_parameters)
+                    or any(p["c_type"] != s.get("c_type")
+                           or p["declaration"] != s.get("declaration", "")
+                           for p, s in zip(plan["parameters"], source_parameters))):
+                raise ValueError(eid + ": plan/census declaration mismatch")
+        target = root / "bindings" / (component.ci + ".lm3")
+        text = catalog.binding_text(component) + typed_facades(plans)
+        outputs.append((target, text))
+        counts.update(entries=len(plans), callable=sum(p["callable"] for p in plans),
+                      parameters=sum(len(p["parameters"]) for p in plans),
+                      typed_facades=sum(p["adapter_mode"] == "typed_prepared_gate" for p in plans),
+                      direct_scalar=sum(p["adapter_mode"] == "direct_scalar" for p in plans))
+        reports.append({"component": component.cid, "entries": len(plans),
+                        "plan_file": plan_path.relative_to(root).as_posix(),
+                        "catalog_file": census_path.relative_to(root).as_posix(),
+                        "binding_file": target.relative_to(root).as_posix(),
+                        "plan_sha256": input_hashes[plan_path],
+                        "catalog_sha256": input_hashes[census_path]})
+    # Finish all input checks before replacing any output. The receipt records
+    # the exact retained facts, not an unperformed scan of missing headers.
+    changed_inputs = [str(p) for p, digest in input_hashes.items()
+                      if hashlib.sha256(p.read_bytes()).hexdigest() != digest]
+    if changed_inputs:
+        raise RuntimeError("Generation input changed: " + repr(changed_inputs))
+    for (target, text), row in zip(outputs, reports):
+        catalog.write(target, text)
+        # write() runs the shared closer normalizer; fingerprint the actual
+        # output, not the unnormalized in-memory template.
+        row["binding_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
+    request = root / "bridge/typed_request.lmx"
+    catalog.write(request, REQUEST_LMX)
+    changed_inputs = [str(p) for p, digest in input_hashes.items()
+                      if hashlib.sha256(p.read_bytes()).hexdigest() != digest]
+    if changed_inputs:
+        raise RuntimeError("Generation input changed before receipt: " + repr(changed_inputs))
+    report_name = "validation/binding_sources_dynamic_20261129.json"
+    report = {"format": FORMAT, "status": "BINDINGS_REEMITTED_FROM_PRESERVED_PLANS",
+              "mode": "bindings-only", "components": len(components), "counts": dict(counts),
+              "component_reports": reports,
+              "generator_inputs": {p.relative_to(root).as_posix(): digest
+                                   for p, digest in IMPORTED_INPUT_HASHES.items()},
+              "closer_normalizer": {"file": "../tools/normalize_lmx_closers.py", "sha256": input_hashes[normalizer]},
+              "schema_sha256": input_hashes[schema],
+              "typed_request_sha256": hashlib.sha256(request.read_bytes()).hexdigest(),
+              "typed_plans": "PRESERVED_BYTE_FOR_BYTE", "source_header_scan": "NOT_RUN",
+              "runtime": "NOT_RUN", "native_abi_coverage": "NOT_PROVED_BY_METADATA"}
+    catalog.write(root / report_name, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    summary_path = root / "catalog_summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["generated_bytes"]["bindings"] = sum(p.stat().st_size for p in (root / "bindings").glob("*.lm3"))
+    summary["binding_source_revision"] = {"mode": "bindings-only", "report": report_name,
+        "typed_plans": "PRESERVED_BYTE_FOR_BYTE", "runtime": "NOT_RUN"}
+    catalog.write(summary_path, json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    return report
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--catalog-root", type=Path, required=True)
     ap.add_argument("--project", type=Path)
-    ap.add_argument("--generate", action="store_true")
+    generation = ap.add_mutually_exclusive_group()
+    generation.add_argument("--generate", action="store_true")
+    generation.add_argument("--bindings-only", action="store_true",
+                            help="re-emit CODE using retained typed plans; never rescan headers")
     ap.add_argument("--export-json", type=Path)
     args = ap.parse_args()
     root = args.catalog_root.resolve()
@@ -501,11 +607,14 @@ def main():
         project = args.project.resolve() if args.project else root.parents[1]
         report = generate(root, project)
         print(json.dumps({k: report[k] for k in ("status", "components", "counts", "status_counts", "source_scalar_aliases")}, ensure_ascii=False))
+    if args.bindings_only:
+        report = generate_bindings_only(root)
+        print(json.dumps({k: report[k] for k in ("status", "components", "counts", "typed_plans")}, ensure_ascii=False))
     if args.export_json:
         result = {"format": FORMAT, "primary": "adapter_plans/*.lmx", "runtime": "NOT_RUN", "plans": list(iterate_adapter_plans(root))}
         args.export_json.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n")
-    if not args.generate and not args.export_json:
-        ap.error("choose --generate or --export-json")
+    if not args.generate and not args.bindings_only and not args.export_json:
+        ap.error("choose --generate, --bindings-only or --export-json")
 
 
 if __name__ == "__main__":

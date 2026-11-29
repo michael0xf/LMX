@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Data:\n    return: int\n    price:\n        return: 10\n\nApplication:\n    int: quantity\n    return: int\n    total:\n        return: quantity * Data\\price()\n\nPresentation:\n    int: quantity\n    return: int\n    handle:\n        return: Application\\total()\n    demo:\n        return: handle(3)\n",
+          "code": "Data:\n    return: int\n    price:\n        return: 10\n\nApplication:\n    int: quantity\n    return: int\n    total:\n        return: quantity * Data\\price()\n\nPresentation:\n    int: quantity\n    return: int\n    handle:\n        return: Application\\total(quantity)\n    demo:\n        return: handle(3)\n",
           "notes_ru": "Вызов Presentation\\demo(). Структуры задают слои и явные зависимости вниз. Сокращение 23-Nov: Same-named quantity uses ordinary autofill across the layer call.",
           "notes_en": "Call Presentation\\demo(). Structures represent layers and explicit downward dependencies.",
           "metrics": {
-            "characters": 187,
+            "characters": 195,
             "nonblank_lines": 16,
-            "utf8_bytes": 284,
-            "sha256": "39f7c5e5a4ff42658bc59a39629cab07be3e96f7ae5e0f2e15eff0bc8743c0a7"
+            "utf8_bytes": 292,
+            "sha256": "19a5fbe2bb17a46ade1444b16ced3de0c12cfc760fcfd47e8a2d61231af4f508"
           }
         },
         {
@@ -162,14 +162,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible())\n    demo:\n        return: execute(100; 60; Presenter\\render)\n",
+          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income; expense))\n    demo:\n        return: execute(100; 60; Presenter\\render)\n",
           "notes_ru": "Вызов UseCase\\demo(). output(decision:int)→int — внешний порт отображения; бизнес-правило не читает HTTP-профиль или GUI. Сокращение 23-Nov: income/expense use ordinary autofill; the predicate still sees both actual values.",
           "notes_en": "Call UseCase\\demo(). output(decision:int)→int is an outer presentation port; the business rule does not read an HTTP profile or GUI.",
           "metrics": {
-            "characters": 286,
+            "characters": 300,
             "nonblank_lines": 22,
-            "utf8_bytes": 439,
-            "sha256": "d7daf87c4a1a840c0534aa17d932a4715a63afd465709ecb1d4e7419a6df0066"
+            "utf8_bytes": 454,
+            "sha256": "710cd6d04052c4f7ffceab1d91e8f3135066d85c668b2f126029f9d22adb856c"
           }
         },
         {
@@ -228,14 +228,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save()\n        return: order\\total()\n    demo:\n        return: submit(Order; Repository\\save)\n",
+          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(Order; Repository\\save)\n",
           "notes_ru": "Вызов Application\\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.",
           "notes_en": "Call Application\\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.",
           "metrics": {
-            "characters": 222,
+            "characters": 234,
             "nonblank_lines": 20,
-            "utf8_bytes": 351,
-            "sha256": "e7778603e3ee6372d82b00ff6cadcb87448c8b21db6cec50285ead96d91dd662"
+            "utf8_bytes": 365,
+            "sha256": "90c338235424274aea2ddc4cd640b46f8f5a60e263e47bef8bc714dd2ee92360"
           }
         },
         {
@@ -505,14 +505,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPipe:\n    private:\n        @: value\n        @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        FxSeqInfo\\get(stages)\n        private: @: current value\n        private: int: i 0\n        while: i < length(stages)\n            private: @: stage \\FxSeqRead\\read(stages; i)\n            private: @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "code": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        FxSeqInfo\\get(stages)\n        @: current value\n        int: i 0\n        while: i < length(stages)\n            @: stage \\FxSeqRead\\read(stages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
           "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 399,
-            "nonblank_lines": 19,
-            "utf8_bytes": 612,
-            "sha256": "e03ebf492b3987bc9e878af5e47541b3d1c0e17facd426f8571430cc795b0fd7"
+            "characters": 359,
+            "nonblank_lines": 18,
+            "utf8_bytes": 555,
+            "sha256": "ad0ac0a874de09135b91b129eb398364d577bdeaa9cc01f0b7979a0ed51e3fb3"
           }
         },
         {
@@ -657,14 +657,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        int: value 5\n        install(implementation := Plugins\\twice)\n        int: first execute()\n        install(implementation := Plugins\\thrice)\n        return: first + execute()\n",
+          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := Plugins\\twice)\n        int: first execute(value := 5)\n        install(implementation := Plugins\\thrice)\n        return: first + execute(value := 5)\n",
           "notes_ru": "Вызов Kernel\\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.",
           "notes_en": "Call Kernel\\demo(). extension changes to an existing method. This neither edits a method body nor triggers hidden compilation.",
           "metrics": {
-            "characters": 355,
-            "nonblank_lines": 23,
-            "utf8_bytes": 533,
-            "sha256": "43d60f407c3034e194ae82a75abb97641d9818b9b4edfa59a4ccf5f3e0ee8edb"
+            "characters": 361,
+            "nonblank_lines": 22,
+            "utf8_bytes": 532,
+            "sha256": "a869197c1ac32a32b91bdc23c1e2ac9e2e4b695da622c7fa9f7d5266203d766c"
           }
         },
         {
@@ -789,14 +789,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        int: route 1\n        node\\migrated := 0\n        int: before handle()\n        node\\migrated := 1\n        return: before + handle() + handle(route := 2)\n",
+          "code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        node\\migrated := 0\n        int: before handle(route := 1)\n        node\\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
           "notes_ru": "Вызов Router\\demo(). В HTTP-профиле Router — владелец явной маршрутной Table; изменения принимает своим Message turn. Листинг показывает решение о маршруте после decoder/admission.",
           "notes_en": "Call Router\\demo(). In the HTTP profile Router owns an explicit route Table and changes it on its Message turn. The listing shows routing after decoding/admission.",
           "metrics": {
-            "characters": 310,
-            "nonblank_lines": 21,
-            "utf8_bytes": 488,
-            "sha256": "bc1d5c3e79fc9589075cbae4fa351dacc540775a241f821446ed426666676042"
+            "characters": 316,
+            "nonblank_lines": 20,
+            "utf8_bytes": 487,
+            "sha256": "fb5763600fc354c158c70840d134732aa5b7fbf837366260119aee6ed3d8d95f"
           }
         },
         {

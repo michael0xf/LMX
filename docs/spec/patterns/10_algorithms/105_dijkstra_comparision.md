@@ -24,7 +24,7 @@ heapq и priority_queue не подключены и не заменены не�
 
 DijkstraPick и DijkstraRelax общие. Процедурная форма содержит явные проходы по шагам, вершинам и рёбрам. Функциональная использует foldl для выбора и релаксации, collect — для последовательности settled-вершин до Stop. Sentinel -1 не смешивается с достижимым нулевым расстоянием. bigint в LMX исключает искусственное сужение его арифметики ради контрольного C++-типа.
 
-Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе, а динамически передаваемые рабочие переменные не помечены private.
+Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе. Рабочие данные передаются явными аргументами; callback получает ссылку на состояние через связанный префикс partial.
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
@@ -38,6 +38,13 @@ DijkstraPick и DijkstraRelax общие. Процедурная форма со
 [Исходник](examples/lmx/common/105_dijkstra.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
 
 ```lmx
+DijkstraState:
+    @: graph
+    int: n
+    @: distance
+    @: settled
+    int: best -1
+
 Dijkstra:
     @: graph
     int: start
@@ -45,40 +52,43 @@ Dijkstra:
     return: @
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxApply\apply\throws) ReceiverIndex
-        int: n length(graph)
-        @: distance AlgorithmArray\make([]bigint; n; (-1 record))
-        @: settled AlgorithmArray\make([]int; n; (0 record))
-        if: n = 0
-            return: distance
-        distance[start] := 0
-        int: best -1
-        FxApply\apply(traverse; ())
-        return: distance
+        @: state (copy(DijkstraState))
+        state\graph := graph
+        state\n := length(graph)
+        state\distance := AlgorithmArray\make([]bigint; state\n; (-1 record))
+        state\settled := AlgorithmArray\make([]int; state\n; (0 record))
+        if: state\n = 0
+            return: state\distance
+        state\distance[start] := 0
+        FxApply\apply(traverse; FxOne\make(state))
+        return: state\distance
 
 DijkstraPick:
+    @: state
     int: chosen
     int: vertex
     return: int
     run:
         throws: ReceiverIndex
-        if: settled[vertex] = 0 && distance[vertex] >= 0
+        if: state\settled[vertex] = 0 && state\distance[vertex] >= 0
             if: chosen = -1
                 return: vertex
-            if: distance[vertex] < distance[chosen]
+            if: state\distance[vertex] < state\distance[chosen]
                 return: vertex
         ---
         return: chosen
 
 DijkstraRelax:
+    @: state
     int: ignored
     @: edge
     return: int
     run:
         throws: ReceiverIndex
         int: vertex edge[0]
-        bigint: candidate distance[best] + edge[1]
-        if: distance[vertex] = -1 || candidate < distance[vertex]
-            distance[vertex] := candidate
+        bigint: candidate state\distance[state\best] + edge[1]
+        if: state\distance[vertex] = -1 || candidate < state\distance[vertex]
+            state\distance[vertex] := candidate
         return: 0
 ```
 
@@ -88,23 +98,24 @@ DijkstraRelax:
 
 ```lmx
 DijkstraProcedural:
+    @: state
     return: int
     run:
         throws: copy(DijkstraPick\run\throws) copy(DijkstraRelax\run\throws)
         int: step 0
-        while: step < n
-            best := -1
+        while: step < state\n
+            state\best := -1
             int: vertex 0
-            while: vertex < n
-                best := DijkstraPick\run(best; vertex)
+            while: vertex < state\n
+                state\best := DijkstraPick\run(state; state\best; vertex)
                 vertex += 1
-            if: best = -1
+            if: state\best = -1
                 return: 0
-            settled[best] := 1
-            @: row graph[best]
+            state\settled[state\best] := 1
+            @: row state\graph[state\best]
             int: i 0
             while: i < length(row)
-                DijkstraRelax\run(0; row[i])
+                DijkstraRelax\run(state; 0; row[i])
                 i += 1
             step += 1
         return: 0
@@ -116,21 +127,23 @@ DijkstraProcedural:
 
 ```lmx
 DijkstraStep:
+    @: state
     return: int
     next:
-        throws: copy(range\throws) copy(foldl\throws) ReceiverIndex Stop
-        best := \foldl(range(0; n); (-1 record); DijkstraPick\run)
-        if: best = -1
+        throws: copy(range\throws) copy(foldl\throws) copy(partial\throws) ReceiverIndex Stop
+        state\best := \foldl(range(0; state\n); (-1 record); partial(DijkstraPick\run; (state)))
+        if: state\best = -1
             throw: Stop()
-        settled[best] := 1
-        foldl(graph[best]; (0 record); DijkstraRelax\run)
-        return: best
+        state\settled[state\best] := 1
+        foldl(state\graph[state\best]; (0 record); partial(DijkstraRelax\run; (state)))
+        return: state\best
 
 DijkstraFunctional:
+    @: state
     return: int
     run:
-        throws: copy(collect\throws)
-        collect(DijkstraStep\next)
+        throws: copy(collect\throws) copy(partial\throws)
+        collect(partial(DijkstraStep\next; (state)))
         return: 0
 ```
 
@@ -215,8 +228,8 @@ std::vector<std::int64_t> dijkstra(
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1247 | 70 |
-| LMX — функциональный | 1258 | 65 |
+| LMX — процедурный | 1552 | 80 |
+| LMX — функциональный | 1637 | 76 |
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 

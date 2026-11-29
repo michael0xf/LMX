@@ -10,7 +10,7 @@ Each pattern has a common scenario in LMX, Python, Java, C++, C#, TypeScript, Go
 
 Each example is an independent program. A callable's DATA is its actual parent. A method need not use every field of the group's DATA. `@: selected method` stores a method reference; `selected()` invokes it. A separate `fn` contract is needed only when a separately declared signature is part of the task.
 
-An uninitialized declared input may receive a same-named value from the immediate caller. A free name with no own declaration may refer to a writable place in that caller. Autofill does not replace an existing default. Passing an established alias preserves its original place; the older transitive fallback does not turn a copy into an alias. `private` blocks implicit dynamic binding in both directions, not all explicit access.
+**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the same write rules as access from a lexically nested method. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
 `node\` selects lexical stored data; it is not a parent operator. Explicit paths are used for state that must survive separate calls. `copy` and `merge` copy source graph material under their respective contracts. A local working value and stored graph data are distinct. Data overlays provide the settings of the copy. Activation-local values do not enter the copy automatically.
 
@@ -28,14 +28,14 @@ The main metric counts non-whitespace characters in each main application progra
 
 | Language | Total non-whitespace characters, 19–23 | Relative to LMX |
 | --- | ---: | ---: |
-| LMX | 1345 | 1.00× |
-| Python | 1627 | 1.21× |
-| Java | 1970 | 1.46× |
-| C++ | 1778 | 1.32× |
-| C# | 2144 | 1.59× |
-| TypeScript | 1957 | 1.46× |
-| Go | 1848 | 1.37× |
-| Rust | 2165 | 1.61× |
+| LMX | 1359 | 1.00× |
+| Python | 1627 | 1.20× |
+| Java | 1970 | 1.45× |
+| C++ | 1778 | 1.31× |
+| C# | 2144 | 1.58× |
+| TypeScript | 1957 | 1.44× |
+| Go | 1848 | 1.36× |
+| Rust | 2165 | 1.59× |
 
 ## 19. Singleton
 
@@ -101,7 +101,7 @@ Client:
     render:
         @: button factory\button()
         @: frame factory\frame()
-        return: frame\render()
+        return: frame\render(button := button)
     demo:
         return: render(factory := Light) + render(factory := Dark)
 ```
@@ -113,7 +113,7 @@ Client\render(factory := Light) obtains button 1 and frame 10; Frame.render call
 
 Two configuration families and two product roles; the selected factory and the consumer’s workflow keep the family consistent. Products share a representation and differ in configuration, so this scenario needs no LightButton/DarkButton subclasses. No language here forbids a caller from deliberately mixing families. This does not compare GUI libraries or automatic proofs of compatibility. C++ expresses the factory interface with two function pointers, preserving the same runtime choice of family.
 
-**LMX: 414** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
+**LMX: 428** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 

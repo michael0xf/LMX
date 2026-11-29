@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/media_dr_mp3.lmx; CallRequest validation is per entry.
 C99Calls_media_dr_mp3:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_ffb82c47e638cc0a:
@@ -268,15 +268,15 @@ C99Calls_media_dr_mp3:
 
 # capi_ffb82c47e638cc0a | drmp3_bind_seek_table | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ffb82c47e638cc0a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: unsigned: arg_seekPointCount
-    private: @BridgeAbi\Pointer: arg_pSeekPoints
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    unsigned: arg_seekPointCount
+    @BridgeAbi\Pointer: arg_pSeekPoints
     required: context arg_pMP3 arg_seekPointCount arg_pSeekPoints
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_seekPointCount
@@ -286,15 +286,15 @@ C99Typed_capi_ffb82c47e638cc0a:
 
 # capi_02b6cd57bf5d28c2 | drmp3_calculate_seek_points | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_02b6cd57bf5d28c2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pSeekPointCount
-    private: @BridgeAbi\Pointer: arg_pSeekPoints
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pSeekPointCount
+    @BridgeAbi\Pointer: arg_pSeekPoints
     required: context arg_pMP3 arg_pSeekPointCount arg_pSeekPoints
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pSeekPointCount
@@ -304,14 +304,14 @@ C99Typed_capi_02b6cd57bf5d28c2:
 
 # capi_dca02f86a9ac18f9 | drmp3_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dca02f86a9ac18f9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_p
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_p
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_p arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_p
         argumentsVector[1] := arg_pAllocationCallbacks
@@ -320,15 +320,15 @@ C99Typed_capi_dca02f86a9ac18f9:
 
 # capi_5b23779478a1ccfb | drmp3_get_mp3_and_pcm_frame_count | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5b23779478a1ccfb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pMP3FrameCount
-    private: @BridgeAbi\Pointer: arg_pPCMFrameCount
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pMP3FrameCount
+    @BridgeAbi\Pointer: arg_pPCMFrameCount
     required: context arg_pMP3 arg_pMP3FrameCount arg_pPCMFrameCount
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pMP3FrameCount
@@ -338,13 +338,13 @@ C99Typed_capi_5b23779478a1ccfb:
 
 # capi_3af2fcdadc405762 | drmp3_get_mp3_frame_count | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3af2fcdadc405762:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
     required: context arg_pMP3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pMP3
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -352,13 +352,13 @@ C99Typed_capi_3af2fcdadc405762:
 
 # capi_d184673810071299 | drmp3_get_pcm_frame_count | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d184673810071299:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
     required: context arg_pMP3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pMP3
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -366,19 +366,19 @@ C99Typed_capi_d184673810071299:
 
 # capi_e085bfdfad662f72 | drmp3_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e085bfdfad662f72:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Callback: arg_onRead
-    private: @BridgeAbi\Callback: arg_onSeek
-    private: @BridgeAbi\Callback: arg_onTell
-    private: @BridgeAbi\Callback: arg_onMeta
-    private: @BridgeAbi\Pointer: arg_pUserData
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Callback: arg_onRead
+    @BridgeAbi\Callback: arg_onSeek
+    @BridgeAbi\Callback: arg_onTell
+    @BridgeAbi\Callback: arg_onMeta
+    @BridgeAbi\Pointer: arg_pUserData
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_onRead arg_onSeek arg_onTell arg_onMeta arg_pUserData arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_onRead
@@ -392,15 +392,15 @@ C99Typed_capi_e085bfdfad662f72:
 
 # capi_4e5b4cd0e49f2b71 | drmp3_init_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4e5b4cd0e49f2b71:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pFilePath
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pFilePath
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_pFilePath arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pFilePath
@@ -410,15 +410,15 @@ C99Typed_capi_4e5b4cd0e49f2b71:
 
 # capi_e2badf4fd026a58a | drmp3_init_file_w | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e2badf4fd026a58a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pFilePath
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pFilePath
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_pFilePath arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pFilePath
@@ -428,17 +428,17 @@ C99Typed_capi_e2badf4fd026a58a:
 
 # capi_3c59bd94c51fe71e | drmp3_init_file_with_metadata | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3c59bd94c51fe71e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pFilePath
-    private: @BridgeAbi\Callback: arg_onMeta
-    private: @BridgeAbi\Pointer: arg_pUserDataMeta
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pFilePath
+    @BridgeAbi\Callback: arg_onMeta
+    @BridgeAbi\Pointer: arg_pUserDataMeta
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_pFilePath arg_onMeta arg_pUserDataMeta arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pFilePath
@@ -450,17 +450,17 @@ C99Typed_capi_3c59bd94c51fe71e:
 
 # capi_f2e026c539af0c54 | drmp3_init_file_with_metadata_w | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f2e026c539af0c54:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pFilePath
-    private: @BridgeAbi\Callback: arg_onMeta
-    private: @BridgeAbi\Pointer: arg_pUserDataMeta
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pFilePath
+    @BridgeAbi\Callback: arg_onMeta
+    @BridgeAbi\Pointer: arg_pUserDataMeta
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_pFilePath arg_onMeta arg_pUserDataMeta arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pFilePath
@@ -472,16 +472,16 @@ C99Typed_capi_f2e026c539af0c54:
 
 # capi_71510c3f6821670c | drmp3_init_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_71510c3f6821670c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pData
-    private: size_t: arg_dataSize
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pData
+    size_t: arg_dataSize
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_pData arg_dataSize arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pData
@@ -492,18 +492,18 @@ C99Typed_capi_71510c3f6821670c:
 
 # capi_dbbf5f7627f74072 | drmp3_init_memory_with_metadata | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dbbf5f7627f74072:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\Pointer: arg_pData
-    private: size_t: arg_dataSize
-    private: @BridgeAbi\Callback: arg_onMeta
-    private: @BridgeAbi\Pointer: arg_pUserDataMeta
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\Pointer: arg_pData
+    size_t: arg_dataSize
+    @BridgeAbi\Callback: arg_onMeta
+    @BridgeAbi\Pointer: arg_pUserDataMeta
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pMP3 arg_pData arg_dataSize arg_onMeta arg_pUserDataMeta arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_pData
@@ -516,14 +516,14 @@ C99Typed_capi_dbbf5f7627f74072:
 
 # capi_72b8288581f542a9 | drmp3_malloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_72b8288581f542a9:
-    private: @: context
-    private: size_t: arg_sz
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    size_t: arg_sz
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_sz arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sz
         argumentsVector[1] := arg_pAllocationCallbacks
@@ -532,19 +532,19 @@ C99Typed_capi_72b8288581f542a9:
 
 # capi_a73287fd983ed9d4 | drmp3_open_and_read_pcm_frames_f32 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a73287fd983ed9d4:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_onRead
-    private: @BridgeAbi\Callback: arg_onSeek
-    private: @BridgeAbi\Callback: arg_onTell
-    private: @BridgeAbi\Pointer: arg_pUserData
-    private: @BridgeAbi\Pointer: arg_pConfig
-    private: @BridgeAbi\Pointer: arg_pTotalFrameCount
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Callback: arg_onRead
+    @BridgeAbi\Callback: arg_onSeek
+    @BridgeAbi\Callback: arg_onTell
+    @BridgeAbi\Pointer: arg_pUserData
+    @BridgeAbi\Pointer: arg_pConfig
+    @BridgeAbi\Pointer: arg_pTotalFrameCount
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_onRead arg_onSeek arg_onTell arg_pUserData arg_pConfig arg_pTotalFrameCount arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_onRead
         argumentsVector[1] := arg_onSeek
@@ -558,19 +558,19 @@ C99Typed_capi_a73287fd983ed9d4:
 
 # capi_467d2b60e547912c | drmp3_open_and_read_pcm_frames_s16 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_467d2b60e547912c:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_onRead
-    private: @BridgeAbi\Callback: arg_onSeek
-    private: @BridgeAbi\Callback: arg_onTell
-    private: @BridgeAbi\Pointer: arg_pUserData
-    private: @BridgeAbi\Pointer: arg_pConfig
-    private: @BridgeAbi\Pointer: arg_pTotalFrameCount
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Callback: arg_onRead
+    @BridgeAbi\Callback: arg_onSeek
+    @BridgeAbi\Callback: arg_onTell
+    @BridgeAbi\Pointer: arg_pUserData
+    @BridgeAbi\Pointer: arg_pConfig
+    @BridgeAbi\Pointer: arg_pTotalFrameCount
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_onRead arg_onSeek arg_onTell arg_pUserData arg_pConfig arg_pTotalFrameCount arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_onRead
         argumentsVector[1] := arg_onSeek
@@ -584,16 +584,16 @@ C99Typed_capi_467d2b60e547912c:
 
 # capi_3b890ca4e6169b3e | drmp3_open_file_and_read_pcm_frames_f32 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3b890ca4e6169b3e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filePath
-    private: @BridgeAbi\Pointer: arg_pConfig
-    private: @BridgeAbi\Pointer: arg_pTotalFrameCount
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_filePath
+    @BridgeAbi\Pointer: arg_pConfig
+    @BridgeAbi\Pointer: arg_pTotalFrameCount
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_filePath arg_pConfig arg_pTotalFrameCount arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_filePath
         argumentsVector[1] := arg_pConfig
@@ -604,16 +604,16 @@ C99Typed_capi_3b890ca4e6169b3e:
 
 # capi_fb5ea65dcbaa74b6 | drmp3_open_file_and_read_pcm_frames_s16 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fb5ea65dcbaa74b6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filePath
-    private: @BridgeAbi\Pointer: arg_pConfig
-    private: @BridgeAbi\Pointer: arg_pTotalFrameCount
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_filePath
+    @BridgeAbi\Pointer: arg_pConfig
+    @BridgeAbi\Pointer: arg_pTotalFrameCount
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_filePath arg_pConfig arg_pTotalFrameCount arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_filePath
         argumentsVector[1] := arg_pConfig
@@ -624,17 +624,17 @@ C99Typed_capi_fb5ea65dcbaa74b6:
 
 # capi_96123dd58c6e46f8 | drmp3_open_memory_and_read_pcm_frames_f32 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_96123dd58c6e46f8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pData
-    private: size_t: arg_dataSize
-    private: @BridgeAbi\Pointer: arg_pConfig
-    private: @BridgeAbi\Pointer: arg_pTotalFrameCount
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pData
+    size_t: arg_dataSize
+    @BridgeAbi\Pointer: arg_pConfig
+    @BridgeAbi\Pointer: arg_pTotalFrameCount
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pData arg_dataSize arg_pConfig arg_pTotalFrameCount arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pData
         argumentsVector[1] := arg_dataSize
@@ -646,17 +646,17 @@ C99Typed_capi_96123dd58c6e46f8:
 
 # capi_6f5de296d84f8864 | drmp3_open_memory_and_read_pcm_frames_s16 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6f5de296d84f8864:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pData
-    private: size_t: arg_dataSize
-    private: @BridgeAbi\Pointer: arg_pConfig
-    private: @BridgeAbi\Pointer: arg_pTotalFrameCount
-    private: @BridgeAbi\Pointer: arg_pAllocationCallbacks
+    @: context
+    @BridgeAbi\Pointer: arg_pData
+    size_t: arg_dataSize
+    @BridgeAbi\Pointer: arg_pConfig
+    @BridgeAbi\Pointer: arg_pTotalFrameCount
+    @BridgeAbi\Pointer: arg_pAllocationCallbacks
     required: context arg_pData arg_dataSize arg_pConfig arg_pTotalFrameCount arg_pAllocationCallbacks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pData
         argumentsVector[1] := arg_dataSize
@@ -668,15 +668,15 @@ C99Typed_capi_6f5de296d84f8864:
 
 # capi_fceecda4040169b4 | drmp3_read_pcm_frames_f32 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fceecda4040169b4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\NativeValue: arg_framesToRead
-    private: @BridgeAbi\Pointer: arg_pBufferOut
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\NativeValue: arg_framesToRead
+    @BridgeAbi\Pointer: arg_pBufferOut
     required: context arg_pMP3 arg_framesToRead arg_pBufferOut
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_framesToRead
@@ -686,15 +686,15 @@ C99Typed_capi_fceecda4040169b4:
 
 # capi_3ebdcf0c906fed1a | drmp3_read_pcm_frames_s16 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3ebdcf0c906fed1a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\NativeValue: arg_framesToRead
-    private: @BridgeAbi\Pointer: arg_pBufferOut
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\NativeValue: arg_framesToRead
+    @BridgeAbi\Pointer: arg_pBufferOut
     required: context arg_pMP3 arg_framesToRead arg_pBufferOut
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_framesToRead
@@ -704,14 +704,14 @@ C99Typed_capi_3ebdcf0c906fed1a:
 
 # capi_1b35f3dee35d54f1 | drmp3_seek_to_pcm_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1b35f3dee35d54f1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
-    private: @BridgeAbi\NativeValue: arg_frameIndex
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
+    @BridgeAbi\NativeValue: arg_frameIndex
     required: context arg_pMP3 arg_frameIndex
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pMP3
         argumentsVector[1] := arg_frameIndex
@@ -720,13 +720,13 @@ C99Typed_capi_1b35f3dee35d54f1:
 
 # capi_a101fa4df106c49e | drmp3_uninit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a101fa4df106c49e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMP3
+    @: context
+    @BridgeAbi\Pointer: arg_pMP3
     required: context arg_pMP3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pMP3
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -734,15 +734,15 @@ C99Typed_capi_a101fa4df106c49e:
 
 # capi_9d5683221e476793 | drmp3_version | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9d5683221e476793:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMajor
-    private: @BridgeAbi\Pointer: arg_pMinor
-    private: @BridgeAbi\Pointer: arg_pRevision
+    @: context
+    @BridgeAbi\Pointer: arg_pMajor
+    @BridgeAbi\Pointer: arg_pMinor
+    @BridgeAbi\Pointer: arg_pRevision
     required: context arg_pMajor arg_pMinor arg_pRevision
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMajor
         argumentsVector[1] := arg_pMinor
@@ -752,29 +752,29 @@ C99Typed_capi_9d5683221e476793:
 
 # capi_03e76879a2152b91 | drmp3_version_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_03e76879a2152b91:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_media_dr_mp3\capi_03e76879a2152b91(request := request)
 
 # capi_decf731eafcbadf0 | drmp3dec_decode_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_decf731eafcbadf0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dec
-    private: @BridgeAbi\Pointer: arg_mp3
-    private: int: arg_mp3_bytes
-    private: @BridgeAbi\Pointer: arg_pcm
-    private: @BridgeAbi\Pointer: arg_info
+    @: context
+    @BridgeAbi\Pointer: arg_dec
+    @BridgeAbi\Pointer: arg_mp3
+    int: arg_mp3_bytes
+    @BridgeAbi\Pointer: arg_pcm
+    @BridgeAbi\Pointer: arg_info
     required: context arg_dec arg_mp3 arg_mp3_bytes arg_pcm arg_info
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_dec
         argumentsVector[1] := arg_mp3
@@ -786,15 +786,15 @@ C99Typed_capi_decf731eafcbadf0:
 
 # capi_bca8f284b0f812cd | drmp3dec_f32_to_s16 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bca8f284b0f812cd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_in
-    private: @BridgeAbi\Pointer: arg_out
-    private: size_t: arg_num_samples
+    @: context
+    @BridgeAbi\Pointer: arg_in
+    @BridgeAbi\Pointer: arg_out
+    size_t: arg_num_samples
     required: context arg_in arg_out arg_num_samples
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_in
         argumentsVector[1] := arg_out
@@ -804,13 +804,13 @@ C99Typed_capi_bca8f284b0f812cd:
 
 # capi_bd4b77ae672c761d | drmp3dec_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bd4b77ae672c761d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dec
+    @: context
+    @BridgeAbi\Pointer: arg_dec
     required: context arg_dec
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dec
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

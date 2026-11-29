@@ -6,7 +6,7 @@ L2:
     include: "\"abi_value_bridge.h\""
     include: "<stdlib.h>"
     BridgeAbiUleast64Read:
-        private: @BridgeAbi\Integer: source
+        @BridgeAbi\Integer: source
         required: source
         return: c.uint_least64_t
         read:
@@ -21,7 +21,7 @@ L2:
             return: value
     ---
     BridgeAbiUleast64Write:
-        private: c.uint_least64_t: value
+        c.uint_least64_t: value
         required: value
         return: @BridgeAbi\Integer
         write:

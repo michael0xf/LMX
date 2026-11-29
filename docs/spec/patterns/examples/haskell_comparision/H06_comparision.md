@@ -27,7 +27,8 @@ CompositionProbe:
         return: first * 100 + second
 ```
 
-[Полный исходник](source/lmx/procedural/H06.lm3)
+[Полный исходник](source/lmx/procedural/H06.lm3). 223 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -45,7 +46,7 @@ CompositionProbe:
         return: Functions\next(Functions\twice(4)) * 100 + Functions\twice(Functions\next(4))
 ```
 
-[Полный исходник](source/lmx/H06.lm3)
+[Полный исходник](source/lmx/H06.lm3). 167 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -84,4 +85,4 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | --- | ---: | ---: |
 | LMX — процедурный | 223 | 15 |
 | LMX — функциональный | 167 | 11 |
-| Haskell | <span style="color:#176233"><u>67</u></span> | 3 |
+| Haskell | 67 | 3 |

@@ -28,19 +28,19 @@ P0MixDirtyRange:
     return: @
     collect:
         throws: copy(P0MixThrows)
-        private: @: result (copy(P0MixRange))
+        @: result (copy(P0MixRange))
         result\beforeRevision := baseRevision
         result\revision := baseRevision
-        private: int: expected baseRevision
-        private: int: i 0
+        int: expected baseRevision
+        int: i 0
         while: i < MapVector\size(changes)
-            private: @: change MapVector\get(changes; i)
+            @: change MapVector\get(changes; i)
             if: change\revision > baseRevision && change\revision <= targetRevision
                 if: change\beforeRevision != expected
                     throw: P0MixFailure("missing or out-of-order document revision")
-                private: int: j 0
+                int: j 0
                 while: j < MapVector\size(change\edits)
-                    private: @: edit MapVector\get(change\edits; j)
+                    @: edit MapVector\get(change\edits; j)
                     if: edit\kind = 1 || edit\kind = 3
                         if: result\present != 0
                             result\begin := P0MixShiftBoundary\shift(result\begin; edit; 0)
@@ -74,12 +74,12 @@ P0MixSelectCheckpoint:
     return: @
     select:
         throws: copy(P0MixThrows)
-        private: int: low 0
-        private: int: high MapVector\size(session\checkpoints)
+        int: low 0
+        int: high MapVector\size(session\checkpoints)
         while: low < high
-            private: int: middle low + (high - low) / 2
-            private: @: candidate MapVector\get(session\checkpoints; middle)
-            private: int: position MapCursor\position(candidate\cursor)
+            int: middle low + (high - low) / 2
+            @: candidate MapVector\get(session\checkpoints; middle)
+            int: position MapCursor\position(candidate\cursor)
             if: position < before || (candidate\rootBoundary != 0 && position = 0)
                 low := middle + 1
             else:
@@ -89,7 +89,7 @@ P0MixSelectCheckpoint:
         ---
         while: low > 0
             low -= 1
-            private: @: candidate MapVector\get(session\checkpoints; low)
+            @: candidate MapVector\get(session\checkpoints; low)
             if: candidate\valid != 0
                 return: candidate
         ---
@@ -101,7 +101,7 @@ P0MixCandidate:
     return: @
     create:
         throws: copy(P0MixThrows)
-        private: @: result (copy(P0MixSessionModel))
+        @: result (copy(P0MixSessionModel))
         result\document := session\document
         result\engine := session\engine
         result\engineContext := session\engineContext
@@ -146,9 +146,9 @@ P0MixAbandon:
     return: int
     discard:
         throws: copy(P0MixThrows)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(candidate\bindings)
-            private: @: binding MapVector\get(candidate\bindings; i)
+            @: binding MapVector\get(candidate\bindings; i)
             if: binding\markAnchor != MapNil
                 MapAnchors\remove(binding\markAnchor; 2)
             if: binding\childDocument != MapNil
@@ -162,7 +162,7 @@ P0MixAbandon:
             i += 1
         i := 0
         while: i < MapVector\size(candidate\checkpoints)
-            private: @: checkpoint MapVector\get(candidate\checkpoints; i)
+            @: checkpoint MapVector\get(candidate\checkpoints; i)
             checkpoint\valid := 0
             MapCursor\release(checkpoint\cursor)
             i += 1
@@ -201,10 +201,10 @@ P0MixRevisionChanges:
     return: @
     select:
         throws: copy(P0MixThrows)
-        private: @: result MapVector\create()
-        private: int: i 0
+        @: result MapVector\create()
+        int: i 0
         while: i < MapVector\size(changes)
-            private: @: event MapVector\get(changes; i)
+            @: event MapVector\get(changes; i)
             if: event\revision > after && event\revision <= through
                 MapVector\push(result; event)
             i += 1
@@ -224,15 +224,15 @@ P0MixApply:
     changed:
         throws: copy(P0MixThrows)
         P0MixDrain\complete(session)
-        private: int: target session\document\revision
+        int: target session\document\revision
         if: P0MixStatus\ready(session)
             P0MixAcknowledge\acknowledge(session; target)
             return: session
         if: session\stale != 0 && session\observedRevision = target
             return: session
-        private: @: changes MapTree\takeChanges(session\document)
-        private: @: dirty P0MixDirtyRange\collect(changes; session\parsedRevision; target)
-        private: @: semantic MapNil
+        @: changes MapTree\takeChanges(session\document)
+        @: dirty P0MixDirtyRange\collect(changes; session\parsedRevision; target)
+        @: semantic MapNil
         if: dirty\metadataChanged != 0
             semantic := P0MixRevisionChanges\select(changes; session\semanticRevision; target)
         if: dirty\sourceChanged = 0
@@ -247,10 +247,10 @@ P0MixApply:
             P0MixDrain\complete(session)
             P0MixAcknowledge\acknowledge(session; target)
             return: session
-        private: @: checkpoint P0MixSelectCheckpoint\select(session; dirty\begin)
-        private: @: candidate P0MixCandidate\create(session)
-        private: @: prepared MapNil
-        private: int: published 0
+        @: checkpoint P0MixSelectCheckpoint\select(session; dirty\begin)
+        @: candidate P0MixCandidate\create(session)
+        @: prepared MapNil
+        int: published 0
         session\pendingRejected := candidate
         finally:
             if: published = 0
@@ -272,11 +272,11 @@ P0MixApply:
             # Keep old parsedRevision and all edits. A later edit is rebased
             # from the last accepted tree, including this invalid interval.
             return: session
-        private: @: retired P0MixCandidate\create(session)
+        @: retired P0MixCandidate\create(session)
         retired\bindings := prepared\retiredBindings
         retired\checkpoints := prepared\retiredCheckpoints
         # Allocate the cleanup envelope before the visible native splice.
-        private: @: root session\engine\publish(session\engineContext; session; prepared)
+        @: root session\engine\publish(session\engineContext; session; prepared)
         session\root := root
         session\checkpoints := prepared\checkpoints
         session\bindings := prepared\bindings

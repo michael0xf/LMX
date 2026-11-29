@@ -43,7 +43,7 @@ def argument_vector_fixtures():
         text = typed_facades([plan])
         expected = ["        " + vector + "[" + str(i) + "] := " + formal for i, formal in enumerate(names)]
         writes = [line for line in text.splitlines() if vector + "[" in line]
-        valid = ("private: @: " + vector + " (copy(()))" in text
+        valid = ("@: " + vector + " (copy(()))" in text
                  and vector not in names
                  and "sys\\resize(" + vector + "; " + str(len(types)) + ")" in text
                  and writes == expected
@@ -119,13 +119,13 @@ def main():
             names = []
             for p in plan["parameters"]:
                 typ = p["lmx_type"] if p["lmx_type"] != "void" else "@BridgeAbi\\NativeValue"
-                declaration = "    private: " + typ + ": " + p["lmx_name"]
+                declaration = "    " + typ + ": " + p["lmx_name"]
                 if declaration not in facade.splitlines():
                     errors.append(eid + ": missing typed formal " + p["lmx_name"])
                 names.append(p["lmx_name"])
             if len(names) != len(set(names)):
                 errors.append(eid + ": duplicate formal name")
-            declared_vectors = re.findall(r"^        private: @: ([A-Za-z_]\w*) \(copy\(\(\)\)\)$", facade, re.MULTILINE)
+            declared_vectors = re.findall(r"^        @: ([A-Za-z_]\w*) \(copy\(\(\)\)\)$", facade, re.MULTILINE)
             vector = declared_vectors[0] if len(declared_vectors) == 1 else "INVALID_VECTOR"
             actual_writes = [line.strip() for line in facade.splitlines() if vector + "[" in line]
             expected_writes = [vector + "[" + str(i) + "] := " + name for i, name in enumerate(names)]

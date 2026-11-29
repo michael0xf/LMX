@@ -88,7 +88,7 @@ evaluation retains its written form; typed-leaf representation does not authoriz
 A primitive cell needs no extra leaf wrapper. Names reside in the common canonical
 string-address table, not in Lmx. The selected Structure performs the code role, and its actual parent performs the data role ([§11](#call-receivers)).
 A direct DATA pass obtains root declarations under their ordinary receiver contracts. The modifiers
-`private`, `required`, `const`, `immutable`, and `independent` act in that pass, and their declared
+`dynamic`, `required`, `const`, `immutable`, and `independent` act in that pass, and their declared
 variables count as root-level ones. Explicit import/copy/merge operations supply additional fields
 through the same namespace consumer as described below; this does not make every nested receiver
 or arbitrary DATA field executable ([semantics](LMX_semantics.en.md#data-root-declaration-execution)).
@@ -613,7 +613,7 @@ The common `satisfies` has a distinct rule for a resolved signature requirement:
 and ordered LMX types of explicit inputs, and the presence and type of the result, against the
 candidate's contract derived from its actual `parent(C)`. Parameter names, default values, and the
 body tree are not comparison keys. Optional inputs still occupy positions; hidden native parameters,
-code locals, and dynamically bound external names do not add explicit positions. Equal C sizes or
+code locals, and names external to actual DATA/CODE do not add explicit positions. A `dynamic: x` declaration in actual DATA does contribute its ordinary formal position and source type computation; it is not replaced by `@`. Equal C sizes or
 raw reference tags are not a substitute for LMX type compatibility.
 
 A call through a signature-constrained reference matches explicit names against the public names of the
@@ -653,81 +653,34 @@ creates no candidate, does not rescue a rejected one and does not restart select
 [the table of mandatory examples](LMX_semantics.en.md#selection-examples).
 
 <a id="binding-places"></a>
-### Binding: own place and caller's place
+<a id="dynamic-binding"></a>
+### Receiving `dynamic` and ordinary logical places
 
-The result of name resolution determines the source and the logical place. **Own place:** an explicit actual,
-autofill or the former binding puts a value or a description into the place of the current activation.
-**Caller's place:** the name denotes an already existing local variable of the caller, without an intermediate
-working copy. In both cases the variable `x` remains in the language an ordinary variable of its type `T`: a native
-`T*` is an implementation detail ([§11, executors](#binding-executors)); it does not make `x` a pointer and does not require
-writing `\x` instead of `x`. Ordinary `x`, `x := value`, expressions with `x` and `@x` act on the selected logical
-place. For a used external name without an own active declaration: if the really visible lexical
-source is `private`, the lexical link applies; otherwise the transparent caller place; otherwise the former
-binding. The former binding (fallback) is kept together with `node` and its context of lexical
-and dynamic lookup and ranks below the two new paths (decisions [R01 and R08](LMX_semantics.en.md#binding-decisions)).
+The receiver opts into contextual binding: **a visible `dynamic` declaration permits fields of the caller namespace to override same-named lexical sources. The caller needs no modifier for reading or own-place filling; a direct dynamic write to its selected place additionally requires source `dynamic` and the ordinary lexical write rules.** Unmarked receiving names are lexical; an ordinary omitted input is not auto-filled merely because the caller has the same name. This is the existing common resolver and the ordinary declaration/place model. [Full contract](LMX_semantics.en.md#dynamic-binding).
+
+`dynamic: int: x` combines dynamic permission with an ordinary explicitly typed declaration. `dynamic: x` is a full declaration with a computed type. In the actual DATA/parent either is an argument position; in CODE either is an ordinary own local. Reflection, signature matching and partial application retain that position and the written type computation. They must not omit it, pretend it is a free-name-only mark, or substitute universal `@`. Types are determined by the ordinary admitted actual/source rules, using the original declaration and its context.
+
+`dynamic: x` has no separate non-dynamic counterpart with a computed type: type computation and receiving dynamic permission form one declaration. `dynamic: int: x` keeps dynamic permission and fixes int. This does not restrict computed values of explicitly typed variables or ordinary type expressions.
 
 <a id="binding-autofill"></a>
-**An own declared place and autofill.** A value reaches the own place in this order:
-an explicit actual (determined by the fact of supply, not by the value: `0` is not an omission; the absence of an argument
-and an explicit `nil` differ; `private` does not cancel an explicit pass) → the own ready value or the description of
-the initializer (a ready value is not automatically replaced by a same-named local; a computed initializer
-is not considered absent merely because it has not run yet) → **autofill**, that is, the value of the
-same-named local place of the caller (an own cell, not an alias: with `x = 5` in the caller
-and a write `x := 9` in the callee, the caller keeps 5; forbidden when the receiving place is `private` or the selected
-automatic source is `private`) → the ordinary uninitialized `uninit:T`, without an implicit `0`, and the existing
-`required` checks. Autofill takes no part in declaration selection ([selection](#declaration-selection)).
-Keeping the former binding at the lowest priority does not extend it to omitted formal inputs.
+**Own input/local.** Explicit actual → own ready value/initializer → caller filling only for a dynamic empty receiving declaration → ordinary uninitialized/unresolved state. A computed initializer is not absent because it has not run. Own places keep their own writes. An explicit actual and a default are not replaced by a same-named caller local. Input requiredness still participates in ordinary selection; hidden binding does not rescue a rejected call.
 
 <a id="binding-caller-place"></a>
-**The transparent caller place.** A used external name without an own active declaration: if the really
-visible lexical source is `private`, there is no dynamic substitution and the lexical link applies; otherwise a
-suitable accessible local place of the caller becomes transparent. A read gives its value,
-a permitted write `x := v` changes it, and `@x` addresses the caller's real place. The write is immediate, without a copy
-“on exit”; taking the address is not a write and does not extend lifetime. If the caller's place was `uninit:T`,
-the write changes its initialization state too, observable through the ordinary `nil` and `required` checks. For a
-reference variable the ordinary type remains its reference type: reassigning a reference needs the address of its cell,
-not only a pointer to the shared object, but this transport level is not added to the language type. Write restrictions
-(`const`, `immutable`, types) act under the contract of the real target.
+**External place.** A dynamic declaration in a more distant lexical ancestor can be external to the current call's own DATA/CODE. Its reached use may bind to the immediate caller's place; then an admitted direct dynamic write acts on that cell, and `@x` addresses that cell. The direct write requires dynamic on the source declaration as well as ordinary lexical write rules. A declaration inserted in the current CODE is instead own, even when written without a type. Type spelling does not decide ownership. The target's admission and const/immutable contracts remain in force; address-taking extends no lifetime.
 
 <a id="binding-fallback"></a>
-**The former binding (fallback).** It keeps its former semantics of an own value or description
-in the frame (variant A): the callee has its own working copy, a bare assignment changes it and not the source
-place; for a reference value the reference is copied, not the object, and operations through it follow the ordinary rules.
-The copy never becomes an alias of the source. Two substitutions are forbidden: the transparent caller place may not be
-replaced by a temporary copy with copy-out on exit, and the fallback copy may not be replaced by the address of the source under the pretext of
-optimization; the number read may coincide, but the place of writing would differ. A selected binding is held within its ordinary
-scope: a new read does not choose another source because values around have changed. The start of a nested declaration is
-a separate shadowing event, not a new attempt to find the source of the former binding.
+**Retained value.** A dynamically enabled external name without a selected immediate caller place follows the available caller chain, then lexical lookup. A retained fallback value is an own working value, not an alias. For reference values the reference is retained, not a deep copy of the referent. Unmarked receiving names do not search the caller chain.
 
 <a id="binding-chain"></a>
-**The chain A → B → C.** If A has `x`, B does not use `x` itself and C does, reachability is kept:
-B need not introduce an explicit argument, a dummy local or a transitive list of its descendants' needs,
-and there is no static transitive accumulation of hidden requirements. If the former binding applied, C gets
-an own value, not an alias. If B has its own copy of `x`, the place `B.x` passed to C changes `B.x` but not the
-original `A.x`; if B has a transparent link to `A.x`, passing the place `B.x` keeps the address `A.x`. The origin of a
-copy cannot be “unwound” back into the original alias.
+**A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
+
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
-### Receiver private: two-way `private`
+<a id="private-examples"></a>
+**Removed receiver.** The former `private` receiver is removed; these anchors remain only for old links. The current default is lexical receiving, with explicit `dynamic` opt-in. Do not replace the old modifier mechanically with dynamic. Removing its wrapper also changes source-graph paths; new dynamic wrapper records retain their ordinary written paths such as `S\dynamic\x`.
 
-`private:` marks a specific declaration and the corresponding place and excludes them from all implicit
-dynamic binding in both directions. (Source) A `private` place of the caller is not implicitly offered --
-neither as a value nor as a place. (Receiver) A really visible `private` declaration in the callee's lexical context
-is not overridden by a value or a place from the dynamic context. The rule applies to autofill,
-the transparent caller place and the dynamic part of the former binding, alike for every form of `call`,
-`C(args)`, ordinary calls, the interpreter and native execution. Therefore, before an external dynamic binding is accepted,
-it is determined which lexical declaration is really visible and whether it is protected by `private`; checking
-the source alone is not enough. `private` is a filter of a specific place, not a name barrier and not access protection:
-a `private` source is skipped and the permitted lookup goes on, and a `private x` of an ancestor does not close a new
-inner unmarked `x`. Not forbidden: explicit passing (including one's own `private` value),
-explicitly filling a receiving `private` place with an actual, nested lexical visibility, explicit
-paths and `node`, and shadowing an outer `private` by a new inner declaration. `private` does not replace
-write restrictions (`const`, `immutable`). An explicitly passed value does not carry the `private` history to its copies;
-the graph record `S\private\field` is not flattened into `S\field`. Use the common binder without a separate registry
-or checks on direct reads. The walker reads the original `private` receiver in the clean graph;
-the compiler emits the appropriate binding/hidden-argument logic from that same source. A second
-graph of private marks or access flags in the binary is forbidden, including one presented as a
-prepared runtime representation. [Full contract](LMX_semantics.en.md#private-binding).
+Source lookup does not merge namespaces or modify the lexical graph. Explicit paths retain their targets, and actual parent links are unchanged. Interpreter and native use the same declaration, source and place rules; native bridge locals do not become an extra language caller.
 
 <a id="call-frame-20261115"></a>
 ### Call frame
@@ -803,7 +756,7 @@ without writing `Text` into the outer `int` cell. At the same level there is not
 place is used: a repeated `int: x bump()` retains evaluation, admission, and assignment to the existing x under the receiver contract --
 the new right part is evaluated and assigned, the absence of a right part does not zero the value, and there is no second cell;
 only the repeated C declaration is omitted. After exit from the inner scope the outer declaration is visible again, with its place,
-write mode and `private`. A use before a later own declaration is resolved in the ordinary way
+write mode and receiving binding policy. A use before a later own declaration is resolved in the ordinary way
 through the accessible outer context: the future declaration does not block the whole body. Physical repeated
 fields remain and are selected by `S\[n]x`. An explicit path is not restricted by the declaration
 order of a bare name. A read through a path executes nothing; the RHS is executed when its code statement is reached.
@@ -849,7 +802,7 @@ Autofill is lowered as a parameter of the same `T` as an explicit actual; the tr
 as a hidden address of the caller's cell; the former binding (fallback) gives an own place.
 A common C body may be shared between modes through adapters, and an adapter must preserve the owner of the record
 and the behaviour of `@`. With identical explicit actuals the mode of a particular hidden input may differ
-because of the caller's context and `private`: an existing native entry must match the real contract
+because of the caller's context and the receiving dynamic declaration: an existing native entry must match the real contract
 or receive a correct description of the place. One code may have several actual signatures, including a single
 explicit contract with different place modes (own copy, caller's place). The adapter uses the existing ABI and place descriptors to preserve that distinction; no new user
 pointer types are introduced. Service C functions, the bridge and the `call` dispatcher do not replace the caller's context with their own
@@ -867,7 +820,7 @@ Load-dirty, flush, publication of local frames and copy-back on exits are not br
 alias is not turned into a snapshot without proof that the observable behaviour under nested calls is kept.
 Explicit compilation, the existing native/walker choice and the endturn boundary are kept; the absence of a suitable
 native entry does not start hidden compilation; there are no permanent caches of all environments and no automatic
-graph invalidation. `restrict` is not applied merely because a pointer is passed hidden or because of `private`: such a C contract needs
+graph invalidation. `restrict` is not applied merely because a pointer is passed hidden or because of dynamic binding: such a C contract needs
 a separate proof that no forbidden overlaps exist.
 
 A transparent link does not extend lifetime; the address of a temporary C local does not become a portable structural reference,
@@ -880,7 +833,7 @@ caller: resumption uses the state of the saved activation and the ordinary lifet
 
 `catch` is brought to the common model of data and call while keeping the semantics of the handler. The payload is the explicitly
 supplied values, accepted under the common rules; the handler's other permitted dependencies follow binding
-and `private`; the inputs are described by the data, taking into account the actual `parent` link of the handler code with its data.
+and receiving `dynamic` permission; the inputs are described by the data, taking into account the actual `parent` link of the handler code with its data.
 Kept: the choice of the handler by the name of the failure and the scope, non-execution of its body on the initial direct pass,
 the distinction between nested and neighbouring scopes, no two competing same-named `catch` at one level,
 continuation after the handler, a repeated call, `throws` and cleanup. `catch` does not disappear together with `sub`
@@ -1266,8 +1219,8 @@ and two invocations repeat the effects. Dereferencing the fragment is not evalua
 Transport retains the occurrence's original active context through existing frames and hidden
 parameters, including when a helper receives it. Names in the operand implementation cannot
 capture names of the source expression. Embedded writes retain the original receiving-DATA rule,
-and `private` retains its ordinary source-context effect; the operator does not gain unrestricted
-implicit access. A source-graph address alone cannot identify different activations. This transport
+and receiving dynamic permission retains its original declaration/context; transport does not create
+a new caller namespace for the source occurrence. A source-graph address alone cannot identify different activations. This transport
 neither extends an activation's lifetime nor revives an ended call; it creates no permanent
 context registry or cached result in the source graph. Known fragments may use prepared native
 execution through the same mechanism.

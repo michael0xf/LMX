@@ -1,8 +1,7 @@
 FxLowerBound:
-    private:
-        @: items
-        @: needle
-        @: less
+    @: items
+    @: needle
+    @: less
     required: items needle less
     return: int
     lowerBound:

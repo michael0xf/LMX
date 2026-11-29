@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/micro_mlp_tinn.lmx; CallRequest validation is per entry.
 C99Calls_micro_mlp_tinn:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_dc5efa89fe030619:
@@ -70,15 +70,15 @@ C99Calls_micro_mlp_tinn:
 
 # capi_dc5efa89fe030619 | xtbuild | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dc5efa89fe030619:
-    private: @: context
-    private: int: arg_nips
-    private: int: arg_nhid
-    private: int: arg_nops
+    @: context
+    int: arg_nips
+    int: arg_nhid
+    int: arg_nops
     required: context arg_nips arg_nhid arg_nops
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_nips
         argumentsVector[1] := arg_nhid
@@ -88,13 +88,13 @@ C99Typed_capi_dc5efa89fe030619:
 
 # capi_d55539903135f7aa | xtfree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d55539903135f7aa:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_arg1
+    @: context
+    @BridgeAbi\NativeValue: arg_arg1
     required: context arg_arg1
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_arg1
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -102,13 +102,13 @@ C99Typed_capi_d55539903135f7aa:
 
 # capi_eca9a9b4dece9642 | xtload | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_eca9a9b4dece9642:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_path
+    @: context
+    @BridgeAbi\Pointer: arg_path
     required: context arg_path
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_path
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -116,14 +116,14 @@ C99Typed_capi_eca9a9b4dece9642:
 
 # capi_443aee4db27f1894 | xtpredict | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_443aee4db27f1894:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_arg1
-    private: @BridgeAbi\Pointer: arg_in
+    @: context
+    @BridgeAbi\NativeValue: arg_arg1
+    @BridgeAbi\Pointer: arg_in
     required: context arg_arg1 arg_in
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_arg1
         argumentsVector[1] := arg_in
@@ -132,14 +132,14 @@ C99Typed_capi_443aee4db27f1894:
 
 # capi_6e5e534ece637e10 | xtprint | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6e5e534ece637e10:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_arr
-    private: int: arg_size
+    @: context
+    @BridgeAbi\Pointer: arg_arr
+    int: arg_size
     required: context arg_arr arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_arr
         argumentsVector[1] := arg_size
@@ -148,14 +148,14 @@ C99Typed_capi_6e5e534ece637e10:
 
 # capi_9fbc28e9544b86e3 | xtsave | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9fbc28e9544b86e3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_arg1
-    private: @BridgeAbi\Pointer: arg_path
+    @: context
+    @BridgeAbi\NativeValue: arg_arg1
+    @BridgeAbi\Pointer: arg_path
     required: context arg_arg1 arg_path
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_arg1
         argumentsVector[1] := arg_path
@@ -164,16 +164,16 @@ C99Typed_capi_9fbc28e9544b86e3:
 
 # capi_4fb2d4d5251fa733 | xttrain | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4fb2d4d5251fa733:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_arg1
-    private: @BridgeAbi\Pointer: arg_in
-    private: @BridgeAbi\Pointer: arg_tg
-    private: float: arg_rate
+    @: context
+    @BridgeAbi\NativeValue: arg_arg1
+    @BridgeAbi\Pointer: arg_in
+    @BridgeAbi\Pointer: arg_tg
+    float: arg_rate
     required: context arg_arg1 arg_in arg_tg arg_rate
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_arg1
         argumentsVector[1] := arg_in

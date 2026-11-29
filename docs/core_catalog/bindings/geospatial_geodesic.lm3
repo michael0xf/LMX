@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/geospatial_geodesic.lmx; CallRequest validation is per entry.
 C99Calls_geospatial_geodesic:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_0c21c2a7b33f129b:
@@ -196,20 +196,20 @@ C99Calls_geospatial_geodesic:
 
 # capi_0c21c2a7b33f129b | geod_direct | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0c21c2a7b33f129b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_azi1
-    private: double: arg_s12
-    private: @BridgeAbi\Pointer: arg_plat2
-    private: @BridgeAbi\Pointer: arg_plon2
-    private: @BridgeAbi\Pointer: arg_pazi2
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_azi1
+    double: arg_s12
+    @BridgeAbi\Pointer: arg_plat2
+    @BridgeAbi\Pointer: arg_plon2
+    @BridgeAbi\Pointer: arg_pazi2
     required: context arg_g arg_lat1 arg_lon1 arg_azi1 arg_s12 arg_plat2 arg_plon2 arg_pazi2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_lat1
@@ -224,19 +224,19 @@ C99Typed_capi_0c21c2a7b33f129b:
 
 # capi_56093e955659ac4e | geod_directline | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_56093e955659ac4e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_azi1
-    private: double: arg_s12
-    private: unsigned: arg_caps
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_azi1
+    double: arg_s12
+    unsigned: arg_caps
     required: context arg_l arg_g arg_lat1 arg_lon1 arg_azi1 arg_s12 arg_caps
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_g
@@ -250,26 +250,26 @@ C99Typed_capi_56093e955659ac4e:
 
 # capi_ff5d23aa23cd4fa2 | geod_gendirect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ff5d23aa23cd4fa2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_azi1
-    private: unsigned: arg_flags
-    private: double: arg_s12_a12
-    private: @BridgeAbi\Pointer: arg_plat2
-    private: @BridgeAbi\Pointer: arg_plon2
-    private: @BridgeAbi\Pointer: arg_pazi2
-    private: @BridgeAbi\Pointer: arg_ps12
-    private: @BridgeAbi\Pointer: arg_pm12
-    private: @BridgeAbi\Pointer: arg_pM12
-    private: @BridgeAbi\Pointer: arg_pM21
-    private: @BridgeAbi\Pointer: arg_pS12
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_azi1
+    unsigned: arg_flags
+    double: arg_s12_a12
+    @BridgeAbi\Pointer: arg_plat2
+    @BridgeAbi\Pointer: arg_plon2
+    @BridgeAbi\Pointer: arg_pazi2
+    @BridgeAbi\Pointer: arg_ps12
+    @BridgeAbi\Pointer: arg_pm12
+    @BridgeAbi\Pointer: arg_pM12
+    @BridgeAbi\Pointer: arg_pM21
+    @BridgeAbi\Pointer: arg_pS12
     required: context arg_g arg_lat1 arg_lon1 arg_azi1 arg_flags arg_s12_a12 arg_plat2 arg_plon2 arg_pazi2 arg_ps12 arg_pm12 arg_pM12 arg_pM21 arg_pS12
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 14)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_lat1
@@ -290,20 +290,20 @@ C99Typed_capi_ff5d23aa23cd4fa2:
 
 # capi_a095513452939bb2 | geod_gendirectline | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a095513452939bb2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_azi1
-    private: unsigned: arg_flags
-    private: double: arg_s12_a12
-    private: unsigned: arg_caps
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_azi1
+    unsigned: arg_flags
+    double: arg_s12_a12
+    unsigned: arg_caps
     required: context arg_l arg_g arg_lat1 arg_lon1 arg_azi1 arg_flags arg_s12_a12 arg_caps
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_g
@@ -318,24 +318,24 @@ C99Typed_capi_a095513452939bb2:
 
 # capi_526003efb9fc7595 | geod_geninverse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_526003efb9fc7595:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_lat2
-    private: double: arg_lon2
-    private: @BridgeAbi\Pointer: arg_ps12
-    private: @BridgeAbi\Pointer: arg_pazi1
-    private: @BridgeAbi\Pointer: arg_pazi2
-    private: @BridgeAbi\Pointer: arg_pm12
-    private: @BridgeAbi\Pointer: arg_pM12
-    private: @BridgeAbi\Pointer: arg_pM21
-    private: @BridgeAbi\Pointer: arg_pS12
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_lat2
+    double: arg_lon2
+    @BridgeAbi\Pointer: arg_ps12
+    @BridgeAbi\Pointer: arg_pazi1
+    @BridgeAbi\Pointer: arg_pazi2
+    @BridgeAbi\Pointer: arg_pm12
+    @BridgeAbi\Pointer: arg_pM12
+    @BridgeAbi\Pointer: arg_pM21
+    @BridgeAbi\Pointer: arg_pS12
     required: context arg_g arg_lat1 arg_lon1 arg_lat2 arg_lon2 arg_ps12 arg_pazi1 arg_pazi2 arg_pm12 arg_pM12 arg_pM21 arg_pS12
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 12)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_lat1
@@ -354,23 +354,23 @@ C99Typed_capi_526003efb9fc7595:
 
 # capi_d523970b980f6516 | geod_genposition | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d523970b980f6516:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: unsigned: arg_flags
-    private: double: arg_s12_a12
-    private: @BridgeAbi\Pointer: arg_plat2
-    private: @BridgeAbi\Pointer: arg_plon2
-    private: @BridgeAbi\Pointer: arg_pazi2
-    private: @BridgeAbi\Pointer: arg_ps12
-    private: @BridgeAbi\Pointer: arg_pm12
-    private: @BridgeAbi\Pointer: arg_pM12
-    private: @BridgeAbi\Pointer: arg_pM21
-    private: @BridgeAbi\Pointer: arg_pS12
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    unsigned: arg_flags
+    double: arg_s12_a12
+    @BridgeAbi\Pointer: arg_plat2
+    @BridgeAbi\Pointer: arg_plon2
+    @BridgeAbi\Pointer: arg_pazi2
+    @BridgeAbi\Pointer: arg_ps12
+    @BridgeAbi\Pointer: arg_pm12
+    @BridgeAbi\Pointer: arg_pM12
+    @BridgeAbi\Pointer: arg_pM21
+    @BridgeAbi\Pointer: arg_pS12
     required: context arg_l arg_flags arg_s12_a12 arg_plat2 arg_plon2 arg_pazi2 arg_ps12 arg_pm12 arg_pM12 arg_pM21 arg_pS12
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 11)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_flags
@@ -388,15 +388,15 @@ C99Typed_capi_d523970b980f6516:
 
 # capi_6d51b443b7581cfe | geod_gensetdistance | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6d51b443b7581cfe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: unsigned: arg_flags
-    private: double: arg_s13_a13
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    unsigned: arg_flags
+    double: arg_s13_a13
     required: context arg_l arg_flags arg_s13_a13
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_flags
@@ -406,15 +406,15 @@ C99Typed_capi_6d51b443b7581cfe:
 
 # capi_aa25a8704ef3bb24 | geod_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_aa25a8704ef3bb24:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_a
-    private: double: arg_f
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    double: arg_a
+    double: arg_f
     required: context arg_g arg_a arg_f
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_a
@@ -424,20 +424,20 @@ C99Typed_capi_aa25a8704ef3bb24:
 
 # capi_1ddf2392ac9cac68 | geod_inverse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1ddf2392ac9cac68:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_lat2
-    private: double: arg_lon2
-    private: @BridgeAbi\Pointer: arg_ps12
-    private: @BridgeAbi\Pointer: arg_pazi1
-    private: @BridgeAbi\Pointer: arg_pazi2
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_lat2
+    double: arg_lon2
+    @BridgeAbi\Pointer: arg_ps12
+    @BridgeAbi\Pointer: arg_pazi1
+    @BridgeAbi\Pointer: arg_pazi2
     required: context arg_g arg_lat1 arg_lon1 arg_lat2 arg_lon2 arg_ps12 arg_pazi1 arg_pazi2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_lat1
@@ -452,19 +452,19 @@ C99Typed_capi_1ddf2392ac9cac68:
 
 # capi_ca37107106eb5591 | geod_inverseline | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ca37107106eb5591:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_lat2
-    private: double: arg_lon2
-    private: unsigned: arg_caps
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_lat2
+    double: arg_lon2
+    unsigned: arg_caps
     required: context arg_l arg_g arg_lat1 arg_lon1 arg_lat2 arg_lon2 arg_caps
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_g
@@ -478,18 +478,18 @@ C99Typed_capi_ca37107106eb5591:
 
 # capi_7596259e58406e18 | geod_lineinit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7596259e58406e18:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: @BridgeAbi\Pointer: arg_g
-    private: double: arg_lat1
-    private: double: arg_lon1
-    private: double: arg_azi1
-    private: unsigned: arg_caps
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    @BridgeAbi\Pointer: arg_g
+    double: arg_lat1
+    double: arg_lon1
+    double: arg_azi1
+    unsigned: arg_caps
     required: context arg_l arg_g arg_lat1 arg_lon1 arg_azi1 arg_caps
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_g
@@ -502,16 +502,16 @@ C99Typed_capi_7596259e58406e18:
 
 # capi_27244952222eeab7 | geod_polygon_addedge | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_27244952222eeab7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: @BridgeAbi\Pointer: arg_p
-    private: double: arg_azi
-    private: double: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    @BridgeAbi\Pointer: arg_p
+    double: arg_azi
+    double: arg_s
     required: context arg_g arg_p arg_azi arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_p
@@ -522,16 +522,16 @@ C99Typed_capi_27244952222eeab7:
 
 # capi_80429e3911b491b0 | geod_polygon_addpoint | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_80429e3911b491b0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: @BridgeAbi\Pointer: arg_p
-    private: double: arg_lat
-    private: double: arg_lon
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    @BridgeAbi\Pointer: arg_p
+    double: arg_lat
+    double: arg_lon
     required: context arg_g arg_p arg_lat arg_lon
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_p
@@ -542,13 +542,13 @@ C99Typed_capi_80429e3911b491b0:
 
 # capi_d7459d3e8916986e | geod_polygon_clear | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d7459d3e8916986e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_p
+    @: context
+    @BridgeAbi\Pointer: arg_p
     required: context arg_p
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_p
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -556,18 +556,18 @@ C99Typed_capi_d7459d3e8916986e:
 
 # capi_3b3aaeb3065dffda | geod_polygon_compute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3b3aaeb3065dffda:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: @BridgeAbi\Pointer: arg_p
-    private: int: arg_reverse
-    private: int: arg_sign
-    private: @BridgeAbi\Pointer: arg_pA
-    private: @BridgeAbi\Pointer: arg_pP
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    @BridgeAbi\Pointer: arg_p
+    int: arg_reverse
+    int: arg_sign
+    @BridgeAbi\Pointer: arg_pA
+    @BridgeAbi\Pointer: arg_pP
     required: context arg_g arg_p arg_reverse arg_sign arg_pA arg_pP
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_p
@@ -580,14 +580,14 @@ C99Typed_capi_3b3aaeb3065dffda:
 
 # capi_8080e962e56ab2a9 | geod_polygon_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8080e962e56ab2a9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_p
-    private: int: arg_polylinep
+    @: context
+    @BridgeAbi\Pointer: arg_p
+    int: arg_polylinep
     required: context arg_p arg_polylinep
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_p
         argumentsVector[1] := arg_polylinep
@@ -596,20 +596,20 @@ C99Typed_capi_8080e962e56ab2a9:
 
 # capi_9f42006a5ac78ac8 | geod_polygon_testedge | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9f42006a5ac78ac8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: @BridgeAbi\Pointer: arg_p
-    private: double: arg_azi
-    private: double: arg_s
-    private: int: arg_reverse
-    private: int: arg_sign
-    private: @BridgeAbi\Pointer: arg_pA
-    private: @BridgeAbi\Pointer: arg_pP
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    @BridgeAbi\Pointer: arg_p
+    double: arg_azi
+    double: arg_s
+    int: arg_reverse
+    int: arg_sign
+    @BridgeAbi\Pointer: arg_pA
+    @BridgeAbi\Pointer: arg_pP
     required: context arg_g arg_p arg_azi arg_s arg_reverse arg_sign arg_pA arg_pP
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_p
@@ -624,20 +624,20 @@ C99Typed_capi_9f42006a5ac78ac8:
 
 # capi_b1ad9400e99ac427 | geod_polygon_testpoint | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b1ad9400e99ac427:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: @BridgeAbi\Pointer: arg_p
-    private: double: arg_lat
-    private: double: arg_lon
-    private: int: arg_reverse
-    private: int: arg_sign
-    private: @BridgeAbi\Pointer: arg_pA
-    private: @BridgeAbi\Pointer: arg_pP
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    @BridgeAbi\Pointer: arg_p
+    double: arg_lat
+    double: arg_lon
+    int: arg_reverse
+    int: arg_sign
+    @BridgeAbi\Pointer: arg_pA
+    @BridgeAbi\Pointer: arg_pP
     required: context arg_g arg_p arg_lat arg_lon arg_reverse arg_sign arg_pA arg_pP
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_p
@@ -652,18 +652,18 @@ C99Typed_capi_b1ad9400e99ac427:
 
 # capi_5d48fa951877e053 | geod_polygonarea | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5d48fa951877e053:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_g
-    private: @BridgeAbi\NativeArray: arg_lats
-    private: @BridgeAbi\NativeArray: arg_lons
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_pA
-    private: @BridgeAbi\Pointer: arg_pP
+    @: context
+    @BridgeAbi\Pointer: arg_g
+    @BridgeAbi\NativeArray: arg_lats
+    @BridgeAbi\NativeArray: arg_lons
+    int: arg_n
+    @BridgeAbi\Pointer: arg_pA
+    @BridgeAbi\Pointer: arg_pP
     required: context arg_g arg_lats arg_lons arg_n arg_pA arg_pP
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_g
         argumentsVector[1] := arg_lats
@@ -676,17 +676,17 @@ C99Typed_capi_5d48fa951877e053:
 
 # capi_d166686d72f355ea | geod_position | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d166686d72f355ea:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: double: arg_s12
-    private: @BridgeAbi\Pointer: arg_plat2
-    private: @BridgeAbi\Pointer: arg_plon2
-    private: @BridgeAbi\Pointer: arg_pazi2
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    double: arg_s12
+    @BridgeAbi\Pointer: arg_plat2
+    @BridgeAbi\Pointer: arg_plon2
+    @BridgeAbi\Pointer: arg_pazi2
     required: context arg_l arg_s12 arg_plat2 arg_plon2 arg_pazi2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_s12
@@ -698,14 +698,14 @@ C99Typed_capi_d166686d72f355ea:
 
 # capi_9ede2e257a1b2a28 | geod_setdistance | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9ede2e257a1b2a28:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_l
-    private: double: arg_s13
+    @: context
+    @BridgeAbi\Pointer: arg_l
+    double: arg_s13
     required: context arg_l arg_s13
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_l
         argumentsVector[1] := arg_s13

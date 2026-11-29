@@ -1,7 +1,6 @@
 FxSeqLast:
-    private:
-        @: items
-        int: count
+    @: items
+    int: count
     required: items count
     return: @
     last:

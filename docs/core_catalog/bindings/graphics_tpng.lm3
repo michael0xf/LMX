@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/graphics_tpng.lmx; CallRequest validation is per entry.
 C99Calls_graphics_tpng:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_fccffc9fb2add23b:
@@ -16,16 +16,16 @@ C99Calls_graphics_tpng:
 
 # capi_fccffc9fb2add23b | tpng_get_rgba | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fccffc9fb2add23b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_rawData
-    private: u32: arg_rawSize
-    private: @BridgeAbi\Pointer: arg_w
-    private: @BridgeAbi\Pointer: arg_h
+    @: context
+    @BridgeAbi\Pointer: arg_rawData
+    u32: arg_rawSize
+    @BridgeAbi\Pointer: arg_w
+    @BridgeAbi\Pointer: arg_h
     required: context arg_rawData arg_rawSize arg_w arg_h
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_rawData
         argumentsVector[1] := arg_rawSize

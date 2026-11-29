@@ -26,12 +26,12 @@ LmxServerDispatch:
     execute:
         throws: copy(LmxServerPortThrows)
         if: sourceKind = 0
-            private: @LmxServerStage: stage runtime\prepareText(source := \source; scope := scope)
+            @LmxServerStage: stage runtime\prepareText(source := \source; scope := scope)
             return: LmxServerApply\apply(runtime := runtime; stage := stage)
         if: sourceKind = 1
-            private: @LmxServerStage: stage runtime\prepareGraph(graph := source; scope := scope)
+            @LmxServerStage: stage runtime\prepareGraph(graph := source; scope := scope)
             return: LmxServerApply\apply(runtime := runtime; stage := stage)
-        private: @: diagnostic (copy(LmxServerSourceDiagnostic))
+        @: diagnostic (copy(LmxServerSourceDiagnostic))
         diagnostic\sourceKind := sourceKind
         diagnostic\source := source
         throw: LmxServerPortFailure(diagnostic)
@@ -51,17 +51,17 @@ LmxServerService:
     submitText:
         throws: copy(LmxServerPortThrows)
         required: source
-        private: @LmxServerHandlerAPI: selected node\handler
+        @LmxServerHandlerAPI: selected node\handler
         return: selected(runtime := node\runtime; scope := node\scope; sourceKind := 0; source := source)
     submitGraph:
         throws: copy(LmxServerPortThrows)
         required: graph
-        private: @LmxServerHandlerAPI: selected node\handler
+        @LmxServerHandlerAPI: selected node\handler
         return: selected(runtime := node\runtime; scope := node\scope; sourceKind := 1; source := graph)
     replaceHandler:
         throws: copy(LmxServerPortThrows)
         required: replacement
-        private: @LmxServerHandlerAPI: admitted node\runtime\admitHandler(candidate := replacement; scope := node\scope)
+        @LmxServerHandlerAPI: admitted node\runtime\admitHandler(candidate := replacement; scope := node\scope)
         node\handler := admitted
         return: LmxServerReceiptMake\make(ok := 1; payload := node\handler)
 
@@ -72,7 +72,7 @@ LmxServerCreate:
     return: @LmxServerService
     create:
         throws: copy(LmxServerPortThrows)
-        private: @: service (copy(LmxServerService))
+        @: service (copy(LmxServerService))
         service\runtime := runtime
         service\scope := scope
         service\handler := runtime\admitHandler(candidate := LmxServerDispatch\execute; scope := scope)

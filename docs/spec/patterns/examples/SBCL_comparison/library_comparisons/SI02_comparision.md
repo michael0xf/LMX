@@ -14,57 +14,54 @@ any/all прекращают обход сразу после определяю
 
 ```lmx
 FxSeqAny:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: int
     any:
         throws: copy(FxThrows\predicate)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: value FxApply\apply(accepts; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
         return: 0
 
 FxSeqAll:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: int
     all:
         throws: copy(FxThrows\predicate)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: value FxApply\apply(accepts; FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
         return: 1
 
 FxSeqIndex:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: value FxApply\apply(accepts; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: FxSome\some(value := (i FxRecordOperands\record))
             i += 1
@@ -86,11 +83,11 @@ FxMaybe:
     @: value 0
 
 FxSome:
-    private: @: value
+    @: value
     required: value
     return: @FxMaybe
     some:
-        private: @: result (copy(FxMaybe))
+        @: result (copy(FxMaybe))
         result\present := 1
         result\value := value
         return: result
@@ -138,7 +135,7 @@ FxNone:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1462 | 80 | 2237 |
+| LMX | 1326 | 77 | 2048 |
 | Common Lisp | 674 | 24 | 843 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -149,12 +146,12 @@ FxNone:
 
 ## Происхождение LMX
 
-- `FxSeqAny` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `278519a8df43775d8d50fe278ac4ffeef91d96d6745e19734a9ada8ed0312a9b`.
-- `FxSeqAll` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `6ea407232d91cd061f26a24cf4b233c9d00c9c8735ce78449bf9527ced5cff6c`.
-- `FxSeqIndex` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `22227604f0bf6fc90aff292e178e982ca54056678eea94ef212ee58ca841b1dd`.
+- `FxSeqAny` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `31809068c0569236e045377c095bb54d17d28a2d9f123adac5c3ff35c8bc4b0c`.
+- `FxSeqAll` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `76366279103db732274f63409611710c0a9f607830c4f6fb78661c19d6e1fc90`.
+- `FxSeqIndex` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `b890042303af6c7c7acb01682a85b119eda1718c640fe11f99ff1c2420483f53`.
 - `FxRecordOperands` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `bc9eea7b1ed13fbf19ba9dab65a8d66ba156fb32509a24c21eacc0144df7a51a`.
 - `FxMaybe` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `664720047844572e08d51e3c2c789c38ae145175e1ebefa63cc034bdecf2f2b5`.
-- `FxSome` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `84bc6fe73bd29e188ba084f94cf685602a130e0a169f3112991d428b85133c9d`.
+- `FxSome` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `e5bbcdc321dd21e5aeb68734681bf49e28d97c00599334cf960b025942f70b5f`.
 - `FxNone` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `db7c7b45b474d620f5b8e32ff269e9cf7ff095fba9849bec92af3d18ef09a3cd`.
 
 ## Первичные источники Common Lisp

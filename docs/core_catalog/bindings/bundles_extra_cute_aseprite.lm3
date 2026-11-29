@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/bundles_extra_cute_aseprite.lmx; CallRequest validation is per entry.
 C99Calls_bundles_extra_cute_aseprite:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_eb71cc28916198ee:
@@ -34,13 +34,13 @@ C99Calls_bundles_extra_cute_aseprite:
 
 # capi_eb71cc28916198ee | cute_aseprite_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_eb71cc28916198ee:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_aseprite
+    @: context
+    @BridgeAbi\Pointer: arg_aseprite
     required: context arg_aseprite
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_aseprite
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -48,14 +48,14 @@ C99Typed_capi_eb71cc28916198ee:
 
 # capi_b2567857a78fadec | cute_aseprite_load_from_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b2567857a78fadec:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_path
-    private: @BridgeAbi\Pointer: arg_mem_ctx
+    @: context
+    @BridgeAbi\Pointer: arg_path
+    @BridgeAbi\Pointer: arg_mem_ctx
     required: context arg_path arg_mem_ctx
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_path
         argumentsVector[1] := arg_mem_ctx
@@ -64,15 +64,15 @@ C99Typed_capi_b2567857a78fadec:
 
 # capi_99b452c5565428c3 | cute_aseprite_load_from_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_99b452c5565428c3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_memory
-    private: int: arg_size
-    private: @BridgeAbi\Pointer: arg_mem_ctx
+    @: context
+    @BridgeAbi\Pointer: arg_memory
+    int: arg_size
+    @BridgeAbi\Pointer: arg_mem_ctx
     required: context arg_memory arg_size arg_mem_ctx
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_memory
         argumentsVector[1] := arg_size

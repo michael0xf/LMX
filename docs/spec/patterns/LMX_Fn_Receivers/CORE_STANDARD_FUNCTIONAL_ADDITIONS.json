@@ -28,8 +28,8 @@
         "SF_take_large"
       ],
       "definition": "FxStdCut",
-      "characters": 364,
-      "sha256": "714a6a1e768cc7cdc279d0d83775ed44d8b2f195352c17dbb27a7d471267865e",
+      "characters": 356,
+      "sha256": "746513ffed9c9e2bb66818852e300be9228484e21ae7d980132183c4c1a0264e",
       "family": "default",
       "call": {
         "target": "FxStdCut\\take",
@@ -52,6 +52,7 @@
           "@: items",
           "int: count"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items count"
@@ -64,7 +65,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCut:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+        "source_declaration": "FxStdCut:\n    @: items\n    int: count\n    required: items count\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -93,8 +94,8 @@
         "SF_drop_large"
       ],
       "definition": "FxStdCut",
-      "characters": 364,
-      "sha256": "714a6a1e768cc7cdc279d0d83775ed44d8b2f195352c17dbb27a7d471267865e",
+      "characters": 356,
+      "sha256": "746513ffed9c9e2bb66818852e300be9228484e21ae7d980132183c4c1a0264e",
       "family": "default",
       "call": {
         "target": "FxStdCut\\drop",
@@ -117,6 +118,7 @@
           "@: items",
           "int: count"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items count"
@@ -129,7 +131,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCut:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+        "source_declaration": "FxStdCut:\n    @: items\n    int: count\n    required: items count\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -157,8 +159,8 @@
         "SF_splitAt_middle"
       ],
       "definition": "FxStdCut",
-      "characters": 364,
-      "sha256": "714a6a1e768cc7cdc279d0d83775ed44d8b2f195352c17dbb27a7d471267865e",
+      "characters": 356,
+      "sha256": "746513ffed9c9e2bb66818852e300be9228484e21ae7d980132183c4c1a0264e",
       "family": "default",
       "call": {
         "target": "FxStdCut\\splitAt",
@@ -181,6 +183,7 @@
           "@: items",
           "int: count"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items count"
@@ -193,7 +196,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCut:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+        "source_declaration": "FxStdCut:\n    @: items\n    int: count\n    required: items count\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -222,8 +225,8 @@
         "SF_takeWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 411,
-      "sha256": "b39809b6b27d3ad680674b9fc1f44ccfde5821b4d329356d70cb0682c74a6d45",
+      "characters": 403,
+      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\takeWhile",
@@ -246,6 +249,7 @@
           "@: items",
           "@: accepts"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items accepts"
@@ -260,7 +264,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdPrefix:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+        "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -289,8 +293,8 @@
         "SF_dropWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 411,
-      "sha256": "b39809b6b27d3ad680674b9fc1f44ccfde5821b4d329356d70cb0682c74a6d45",
+      "characters": 403,
+      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\dropWhile",
@@ -313,6 +317,7 @@
           "@: items",
           "@: accepts"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items accepts"
@@ -327,7 +332,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdPrefix:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+        "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -355,8 +360,8 @@
         "SF_span_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 411,
-      "sha256": "b39809b6b27d3ad680674b9fc1f44ccfde5821b4d329356d70cb0682c74a6d45",
+      "characters": 403,
+      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\span",
@@ -379,6 +384,7 @@
           "@: items",
           "@: accepts"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items accepts"
@@ -393,7 +399,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdPrefix:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+        "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -423,8 +429,8 @@
         "SF_partition_typedEmpty"
       ],
       "definition": "FxStdPartition",
-      "characters": 441,
-      "sha256": "12d6d0e2223be33d0a24503e0b4ddad1f7dcee791b86226e2e45f6e07f3c5e27",
+      "characters": 385,
+      "sha256": "2192c9644884ac20fc6fb66d6e6e212f3aa98d5df30001fb4bc61fc726cfe55c",
       "family": "default",
       "call": {
         "target": "FxStdPartition\\partition",
@@ -447,6 +453,7 @@
           "@: items",
           "@: accepts"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items accepts"
@@ -468,7 +475,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdPartition:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+        "source_declaration": "FxStdPartition:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -497,8 +504,8 @@
         "SF_enumerate_overflow"
       ],
       "definition": "FxStdEnumerate",
-      "characters": 438,
-      "sha256": "4adadac1d39cd2588d84a9ed8b52918e1fe7d558ea9582fe25897d95f9435bdd",
+      "characters": 398,
+      "sha256": "542e94ba3cdee8332e733012968d26ce92841cd3a9047bd423cac0e4ccb0cdd5",
       "family": "default",
       "call": {
         "target": "FxStdEnumerate\\enumerate",
@@ -521,6 +528,7 @@
           "@: items",
           "int: start 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items"
@@ -542,7 +550,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdEnumerate:\n    private:\n        @: items\n        int: start 0\n    required: items\n    return: @"
+        "source_declaration": "FxStdEnumerate:\n    @: items\n    int: start 0\n    required: items\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -574,8 +582,8 @@
         "SF_windows_zeroWidth"
       ],
       "definition": "FxStdWindows",
-      "characters": 509,
-      "sha256": "953e892486d03486fe13a73ce1f9d3b206267d5d2a4894c3516b255022d3b66c",
+      "characters": 461,
+      "sha256": "658696091dc14152baceecffca7cb9644d45da4968b3fc5d4ec2845fa4e0f8f3",
       "family": "default",
       "call": {
         "target": "FxStdWindows\\windows",
@@ -600,6 +608,7 @@
           "int: step 1",
           "int: partial 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items"
@@ -614,7 +623,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdWindows:\n    private:\n        @: items\n        int: width 2\n        int: step 1\n        int: partial 0\n    required: items\n    return: @"
+        "source_declaration": "FxStdWindows:\n    @: items\n    int: width 2\n    int: step 1\n    int: partial 0\n    required: items\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -645,8 +654,8 @@
         "SF_chunks_zeroSize"
       ],
       "definition": "FxStdChunks",
-      "characters": 274,
-      "sha256": "ee131c9f97bf91660167d0540ed09db6fc55e3fd308698757f6974253909cece",
+      "characters": 266,
+      "sha256": "fbbb3a2de0f269fe4b00c5a804ef6a48841970ff33044aebab0ac772ac5437e9",
       "family": "default",
       "call": {
         "target": "FxStdChunks\\chunks",
@@ -670,6 +679,7 @@
           "int: size",
           "int: strict 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items size"
@@ -685,7 +695,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdChunks:\n    private:\n        @: items\n        int: size\n        int: strict 0\n    required: items size\n    return: @"
+        "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict 0\n    required: items size\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -714,8 +724,8 @@
         "SF_intersperse_singleton"
       ],
       "definition": "FxStdIntersperse",
-      "characters": 621,
-      "sha256": "c061a7ed9c9a65d54796de2b66a79cdf1303db197effb47ac63b08d339d7ef90",
+      "characters": 557,
+      "sha256": "93e6dade19433056453c00c59165bd5feb1d3c1eb60f207300bc2d0ddb4834ff",
       "family": "default",
       "call": {
         "target": "FxStdIntersperse\\intersperse",
@@ -738,6 +748,7 @@
           "@: items",
           "@: separator"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items separator"
@@ -751,7 +762,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdIntersperse:\n    private:\n        @: items\n        @: separator\n    required: items separator\n    return: @"
+        "source_declaration": "FxStdIntersperse:\n    @: items\n    @: separator\n    required: items separator\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -779,8 +790,8 @@
         "SF_intercalate_empty"
       ],
       "definition": "FxStdJoin",
-      "characters": 288,
-      "sha256": "c500423c2781d4ef77a3d19000f95691ea13f6a991632d4484181fed99201f1c",
+      "characters": 280,
+      "sha256": "15e3748303fcbd42b5db66c89c7dc49e492111cdc5199a80766349ef6003e2cf",
       "family": "Array",
       "call": {
         "target": "FxStdJoin\\join",
@@ -803,6 +814,7 @@
           "@: parts",
           "@: separator"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "parts separator"
@@ -816,7 +828,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdJoin:\n    private:\n        @: parts\n        @: separator\n    required: parts separator\n    return: @"
+        "source_declaration": "FxStdJoin:\n    @: parts\n    @: separator\n    required: parts separator\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -845,8 +857,8 @@
         "SF_unzip_empty"
       ],
       "definition": "FxStdUnzip",
-      "characters": 368,
-      "sha256": "15444f76ae9a0ca2d38186656e8bc00c8c2ddccbda3672ce3d0051b43acca04b",
+      "characters": 328,
+      "sha256": "74d62759551ef95a4ce564f61b7a900d503d79a6d4b998fc1b6ab029cdba9e33",
       "family": "default",
       "call": {
         "target": "FxStdUnzip\\unzip",
@@ -866,8 +878,9 @@
       "implementation_contract": {
         "source": "src/coreStandardFunctional.lmx",
         "declared_inputs": [
-          "private: @: pairs"
+          "@: pairs"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "pairs"
@@ -880,7 +893,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdUnzip:\n    private: @: pairs\n    required: pairs\n    return: @"
+        "source_declaration": "FxStdUnzip:\n    @: pairs\n    required: pairs\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -909,8 +922,8 @@
         "SF_foldr_empty"
       ],
       "definition": "FxStdRightFold",
-      "characters": 320,
-      "sha256": "12b8e9df9aa33923ef30cc7f0f232e28980ff058eb9f3b8091d9db9d017b288a",
+      "characters": 312,
+      "sha256": "384c47c28b320d75c12a867e170acee147a4210fdfbf491f1c24bf5b0d2c3aa8",
       "family": "default",
       "call": {
         "target": "FxStdRightFold\\foldr",
@@ -934,6 +947,7 @@
           "@: seed",
           "@: step"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items seed step"
@@ -955,7 +969,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdRightFold:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+        "source_declaration": "FxStdRightFold:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -984,8 +998,8 @@
         "SF_scanr_empty"
       ],
       "definition": "FxStdRightFold",
-      "characters": 320,
-      "sha256": "12b8e9df9aa33923ef30cc7f0f232e28980ff058eb9f3b8091d9db9d017b288a",
+      "characters": 312,
+      "sha256": "384c47c28b320d75c12a867e170acee147a4210fdfbf491f1c24bf5b0d2c3aa8",
       "family": "default",
       "call": {
         "target": "FxStdRightFold\\scanr",
@@ -1009,6 +1023,7 @@
           "@: seed",
           "@: step"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items seed step"
@@ -1030,7 +1045,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdRightFold:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+        "source_declaration": "FxStdRightFold:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1060,8 +1075,8 @@
         "SF_filterMap_directReferenceIdentity"
       ],
       "definition": "FxStdMaybeMap",
-      "characters": 389,
-      "sha256": "6d0b6fcc60657811c9b6dbdc3d4baa89bb0c6562a9cf4ce26e6b4f318249ffa6",
+      "characters": 381,
+      "sha256": "a4b503facf9b6db8ed497559331df35fd46381500db43a2366ced7c29bf8847a",
       "family": "default",
       "call": {
         "target": "FxStdMaybeMap\\filterMap",
@@ -1084,6 +1099,7 @@
           "@: items",
           "@: transform"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items transform"
@@ -1098,7 +1114,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMaybeMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+        "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1126,8 +1142,8 @@
         "SF_mapWhile_directNone"
       ],
       "definition": "FxStdMaybeMap",
-      "characters": 389,
-      "sha256": "6d0b6fcc60657811c9b6dbdc3d4baa89bb0c6562a9cf4ce26e6b4f318249ffa6",
+      "characters": 381,
+      "sha256": "a4b503facf9b6db8ed497559331df35fd46381500db43a2366ced7c29bf8847a",
       "family": "default",
       "call": {
         "target": "FxStdMaybeMap\\mapWhile",
@@ -1150,6 +1166,7 @@
           "@: items",
           "@: transform"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items transform"
@@ -1164,7 +1181,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMaybeMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+        "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1192,8 +1209,8 @@
         "SF_findMap_absent"
       ],
       "definition": "FxStdMaybeMap",
-      "characters": 389,
-      "sha256": "6d0b6fcc60657811c9b6dbdc3d4baa89bb0c6562a9cf4ce26e6b4f318249ffa6",
+      "characters": 381,
+      "sha256": "a4b503facf9b6db8ed497559331df35fd46381500db43a2366ced7c29bf8847a",
       "family": "default",
       "call": {
         "target": "FxStdMaybeMap\\findMap",
@@ -1216,6 +1233,7 @@
           "@: items",
           "@: transform"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items transform"
@@ -1230,7 +1248,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMaybeMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+        "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1258,8 +1276,8 @@
         "SF_mapAccumL_directPairMixedTypes"
       ],
       "definition": "FxStdMapAccum",
-      "characters": 251,
-      "sha256": "c0ec01f9d13fcc87ae2a014df30b32fcf3222becc8d4d7974a1ac98b53e4a044",
+      "characters": 243,
+      "sha256": "a5bdaa1f81f643659ffba55bb48d67fabc8514ab86b50ef050f897ee0cbab0ed",
       "family": "default",
       "call": {
         "target": "FxStdMapAccum\\mapAccumL",
@@ -1283,6 +1301,7 @@
           "@: seed",
           "@: step"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items seed step"
@@ -1296,7 +1315,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMapAccum:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+        "source_declaration": "FxStdMapAccum:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1323,8 +1342,8 @@
         "SF_mapAccumR_stateAndOutput"
       ],
       "definition": "FxStdMapAccum",
-      "characters": 251,
-      "sha256": "c0ec01f9d13fcc87ae2a014df30b32fcf3222becc8d4d7974a1ac98b53e4a044",
+      "characters": 243,
+      "sha256": "a5bdaa1f81f643659ffba55bb48d67fabc8514ab86b50ef050f897ee0cbab0ed",
       "family": "default",
       "call": {
         "target": "FxStdMapAccum\\mapAccumR",
@@ -1348,6 +1367,7 @@
           "@: seed",
           "@: step"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items seed step"
@@ -1361,7 +1381,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMapAccum:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+        "source_declaration": "FxStdMapAccum:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1390,8 +1410,8 @@
         "SF_groupAdjacent_empty"
       ],
       "definition": "FxStdGroupAdjacent",
-      "characters": 625,
-      "sha256": "0128f0ef5008a2a4d7f8e0dc84ef5247a6aa8f2a83b16eb4f82724d0b80799a7",
+      "characters": 561,
+      "sha256": "004d52121b4098849a06792141c05c6e3f969e70d6b9b198c0a5abe5421816fc",
       "family": "default",
       "call": {
         "target": "FxStdGroupAdjacent\\groupAdjacent",
@@ -1415,6 +1435,7 @@
           "@: keyOf 0",
           "@: sameKey 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items"
@@ -1436,7 +1457,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdGroupAdjacent:\n    private:\n        @: items\n        @: keyOf 0\n        @: sameKey 0\n    required: items\n    return: @"
+        "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    required: items\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1466,8 +1487,8 @@
         "SF_replicate_referenceIdentity"
       ],
       "definition": "FxStdReplicate",
-      "characters": 252,
-      "sha256": "9b7e5e00e6ce323f8b2618cc7ded42313bcb0b4c4458743921273dc2c05160cc",
+      "characters": 220,
+      "sha256": "7c0660b67627b5418b77f582dbcbb6155aed15861673d624ca25b8fabdc62a1a",
       "family": "default",
       "call": {
         "target": "FxStdReplicate\\replicate",
@@ -1490,6 +1511,7 @@
           "@: value",
           "int: count"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "value count"
@@ -1501,7 +1523,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdReplicate:\n    private:\n        @: value\n        int: count\n    required: value count\n    return: @"
+        "source_declaration": "FxStdReplicate:\n    @: value\n    int: count\n    required: value count\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1532,8 +1554,8 @@
         "SF_cycle_overflow"
       ],
       "definition": "FxStdCycle",
-      "characters": 378,
-      "sha256": "4bffbedfc949deda96c4720017feb3b3cb11add7292b26620acf58c7963ff7a6",
+      "characters": 362,
+      "sha256": "3e5bb2cddaa0ec36e5d8d74530da8bef0dfe4d6649d19bd04546eec6e78e9003",
       "family": "default",
       "call": {
         "target": "FxStdCycle\\cycle",
@@ -1557,6 +1579,7 @@
           "int: count",
           "int: rejectNegative 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items count"
@@ -1569,7 +1592,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCycle:\n    private:\n        @: items\n        int: count\n        int: rejectNegative 0\n    required: items count\n    return: @"
+        "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative 0\n    required: items count\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1597,8 +1620,8 @@
         "SF_starmap_oneWholeArrayActual"
       ],
       "definition": "FxStdStarMap",
-      "characters": 313,
-      "sha256": "d7af978d567d8c9da5225089f08d005bfa661956111e88f4a9eefbb2c1381a92",
+      "characters": 281,
+      "sha256": "22c9d731cc409c842af87b0b70795676caab17b623f467afe30eeac65d7f9d0e",
       "family": "default",
       "call": {
         "target": "FxStdStarMap\\starmap",
@@ -1621,6 +1644,7 @@
           "@: rows",
           "@: operation"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "rows operation"
@@ -1634,7 +1658,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdStarMap:\n    private:\n        @: rows\n        @: operation\n    required: rows operation\n    return: @"
+        "source_declaration": "FxStdStarMap:\n    @: rows\n    @: operation\n    required: rows operation\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1662,8 +1686,8 @@
         "SF_zipLongest_empty"
       ],
       "definition": "FxStdZipLongest",
-      "characters": 463,
-      "sha256": "758dcf041381db31b0dacb0ae0d89f40f8d995fb0dee1d84d42d5bb1b3d33c74",
+      "characters": 415,
+      "sha256": "ce205a1dad590b9e92420073eb2592afc3d2938ac0cf1907819c50c5735cac94",
       "family": "default",
       "call": {
         "target": "FxStdZipLongest\\zipLongest",
@@ -1687,6 +1711,7 @@
           "@: second",
           "@: fill"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second fill"
@@ -1699,7 +1724,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdZipLongest:\n    private:\n        @: first\n        @: second\n        @: fill\n    required: first second fill\n    return: @"
+        "source_declaration": "FxStdZipLongest:\n    @: first\n    @: second\n    @: fill\n    required: first second fill\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1733,8 +1758,8 @@
         "SF_collect_badLimit"
       ],
       "definition": "FxStdCollect",
-      "characters": 412,
-      "sha256": "5210b7c7f8898b88e37b8be50b2bda0ffda9dada70cf04705e1bdc1b8d5cb0b4",
+      "characters": 388,
+      "sha256": "a323e673ba888584ccff65b19d1de35e62f59948f8f58a62ae6cfd6924d4b80f",
       "family": "default",
       "call": {
         "target": "FxStdCollect\\collect",
@@ -1757,6 +1782,7 @@
           "@: next",
           "int: limit -1"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "next"
@@ -1771,7 +1797,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCollect:\n    private:\n        @: next\n        int: limit -1\n    required: next\n    return: @"
+        "source_declaration": "FxStdCollect:\n    @: next\n    int: limit -1\n    required: next\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1800,8 +1826,8 @@
         "SF_includes_empty"
       ],
       "definition": "FxStdMembership",
-      "characters": 164,
-      "sha256": "8ec412b626b3e3f75a14bae6b9d3ddb34aa5be63bb661e9aa8112dea4f31bf6b",
+      "characters": 156,
+      "sha256": "491dbe6207e2193c6002c6415e71c3e8b2abb4a8ff09f6977f3f5b6f14ab60aa",
       "family": "default",
       "call": {
         "target": "FxStdMembership\\includes",
@@ -1825,6 +1851,7 @@
           "@: value",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items value"
@@ -1839,7 +1866,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMembership:\n    private:\n        @: items\n        @: value\n        @: same 0\n    required: items value\n    return: int"
+        "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same 0\n    required: items value\n    return: int"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1867,8 +1894,8 @@
         "SF_adjoin_identityWhenPresent"
       ],
       "definition": "FxStdAdjoin",
-      "characters": 277,
-      "sha256": "27d704416e34cfe3d63948b376be61014639a13ead86cfd3a68cd9ddb7b3d7c8",
+      "characters": 261,
+      "sha256": "9a7db156f2bac005d0bef557469577815595be1f846a6aa371b666391cd50433",
       "family": "default",
       "call": {
         "target": "FxStdAdjoin\\adjoin",
@@ -1892,6 +1919,7 @@
           "@: value",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items value "
@@ -1913,7 +1941,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdAdjoin:\n    private:\n        @: items\n        @: value\n        @: same 0\n    required: items value \n    return: @"
+        "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same 0\n    required: items value \n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1941,8 +1969,8 @@
         "SF_union_stable"
       ],
       "definition": "FxStdSets",
-      "characters": 515,
-      "sha256": "e6e697320629cbd6e14c36d552ee831054013b9217d20c75b5503b81ffef8711",
+      "characters": 507,
+      "sha256": "774f5622d351eeb29439b1a57c6088849624efffde4da612ff59f8c76cc9065d",
       "family": "default",
       "call": {
         "target": "FxStdSets\\union",
@@ -1966,6 +1994,7 @@
           "@: second",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second "
@@ -1987,7 +2016,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2015,8 +2044,8 @@
         "SF_intersection_stable"
       ],
       "definition": "FxStdSets",
-      "characters": 515,
-      "sha256": "e6e697320629cbd6e14c36d552ee831054013b9217d20c75b5503b81ffef8711",
+      "characters": 507,
+      "sha256": "774f5622d351eeb29439b1a57c6088849624efffde4da612ff59f8c76cc9065d",
       "family": "default",
       "call": {
         "target": "FxStdSets\\intersection",
@@ -2040,6 +2069,7 @@
           "@: second",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second "
@@ -2061,7 +2091,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2089,8 +2119,8 @@
         "SF_difference_setNotMultiset"
       ],
       "definition": "FxStdSets",
-      "characters": 515,
-      "sha256": "e6e697320629cbd6e14c36d552ee831054013b9217d20c75b5503b81ffef8711",
+      "characters": 507,
+      "sha256": "774f5622d351eeb29439b1a57c6088849624efffde4da612ff59f8c76cc9065d",
       "family": "default",
       "call": {
         "target": "FxStdSets\\difference",
@@ -2114,6 +2144,7 @@
           "@: second",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second "
@@ -2135,7 +2166,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2163,8 +2194,8 @@
         "SF_symmetricDifference_stable"
       ],
       "definition": "FxStdSets",
-      "characters": 515,
-      "sha256": "e6e697320629cbd6e14c36d552ee831054013b9217d20c75b5503b81ffef8711",
+      "characters": 507,
+      "sha256": "774f5622d351eeb29439b1a57c6088849624efffde4da612ff59f8c76cc9065d",
       "family": "default",
       "call": {
         "target": "FxStdSets\\symmetricDifference",
@@ -2188,6 +2219,7 @@
           "@: second",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second "
@@ -2209,7 +2241,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2239,8 +2271,8 @@
         "SF_isSubset_empty"
       ],
       "definition": "FxStdSubset",
-      "characters": 198,
-      "sha256": "249a59c168ff0c19155285d5f2ecde7146dcc66e9935998fe313d57d8eda107e",
+      "characters": 182,
+      "sha256": "d46ad786ed411485f992ea11107216bd87a062be146ea3aade9abc0f1e931577",
       "family": "default",
       "call": {
         "target": "FxStdSubset\\isSubset",
@@ -2264,6 +2296,7 @@
           "@: second",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "first second "
@@ -2285,7 +2318,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSubset:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: int"
+        "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: int"
       },
       "runtime_status": "NOT_RUN"
     }

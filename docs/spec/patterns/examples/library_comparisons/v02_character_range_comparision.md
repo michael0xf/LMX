@@ -55,7 +55,7 @@ between value (lower, upper) = lower <= value && value <= upper
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 182 | 9 | 260 |
-| All reachable LMX source roots, counted once | 259 | 15 | 382 |
+| All reachable LMX source roots, counted once | 251 | 14 | 357 |
 | Complete Haskell comparison module | 315 | 6 | 373 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

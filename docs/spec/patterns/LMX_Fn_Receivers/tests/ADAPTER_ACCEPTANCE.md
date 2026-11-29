@@ -13,7 +13,7 @@ Use [the current semantics A01–A20](../../../LMX_semantics.en.md#adapter-obser
 | A01/A02 | Own default 7 wins over caller x=50; explicit 0 overrides; a later call still uses 7 |
 | A05/A06/A07 | Unused optional uninit and computed default remain unread; construction/signature inspection has no effect; actual demand runs the default; explicit actual suppresses it |
 | A08 | One partial called from x=11 and x=22 contexts follows each current context |
-| A09, partial coverage | Explicit actual remains accepted by a private receiver input |
+| A09, partial coverage | An unmarked receiver input keeps its own default and accepts an explicit actual |
 | A11 | Captured x=5 remains available to default y=x+1 despite public removal of x |
 | A16, partial coverage | Once miss/hits execute target once; an effectful explicit actual runs on hit; omitted unused default stays untouched |
 | A17 | Guard's predicate reads its first input; the second target default is not forced |
@@ -30,7 +30,7 @@ All probes use ordinary typed inputs; the counters are observation tools, not an
 
 The JSON records every original required case, not only those for which a positive source probe has been drafted. In particular, kernel integration must supply negative selection tests without pretending that an ordinary refusal is a declared catchable exception, and cover:
 
-- A02's nil/null/empty/uninit distinctions; A03 and A04 selection versus reached required; all private directions and transparent-place/fallback chains.
+- A02's nil/null/empty/uninit distinctions; A03 and A04 selection versus reached required; receiving dynamic enabled/absent with unmarked read callers, dynamic-marked versus unmarked caller write targets, and unchanged ordinary place/forwarding chains.
 - `node` and nested default identity, declaration-form actuals with associated bodies, actual label aliases, duplicate/excess/name/W/E pre-effect checks.
 - Once failure/retry/reentrancy paths, memo failure/no insertion and mutable-key policy, mixed pointer depth and dense-array prefixes, full prefix and invalid prefix.
 - Structure-model next stages, long mixed chains, final primitive/Structure/void, wrong reached stage/input/result, named and implicit failures, effectful outer actual ordering, independent user chains and native/graph-change/lifetime paths.
@@ -45,7 +45,7 @@ These are explicitly marked `scenario_to_instantiate_in_kernel_harness` or `part
 | Part of PA01 | Required observation |
 | --- | --- |
 | A predicate receives internal `place` entries for two selected primitive source inputs and reads only the first | Only the first demanded default is obtained. The other default, with its own observable counter or failure, remains untouched; preparation enters no target body. |
-| The predicate changes its own received primitive formal | The source's own place is not silently turned into an alias. Explicitly selected transparent places and shared reference targets retain their ordinary behavior. Admission, failure order and borrowed-frame lifetime remain enforced. |
+| The predicate changes its own received primitive formal | The source's own place is not silently turned into an alias. Transparent dynamic caller-place writes also require dynamic on the selected caller field under ordinary lexical write rules; shared reference targets retain their ordinary explicit-reference behavior. Admission, failure order and borrowed-frame lifetime remain enforced. |
 | An explicit `actual` contains a declaration Structure whose internal name coincides with another formal | The selected positional or written outer-label destination is retained. No internal-name remapping occurs, and transfer does not execute the initializer. If the receiving input requires a primitive and does not admit that Structure, the ordinary refusal occurs without evaluating the initializer to manufacture a primitive value. |
 | An admitted declaration actual is subsequently executed with its associated body | Its preserved form, receiving-root declared place and live source-context body places follow the ordinary declaration/body contract; the transport invents neither a new closure nor an eager initializer read. |
 

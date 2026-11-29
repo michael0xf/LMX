@@ -6,7 +6,7 @@ ReverseMatrixView:
     return: @
     make:
         [6]double: values [1 2 3 4 5 6]
-        private: @: view (copy(BridgeData\Tensor))
+        @: view (copy(BridgeData\Tensor))
         view\array := values
         view\shape := ([]size_t: [2 3])
         view\strides := ([]i64: [3 (-1)])
@@ -20,13 +20,13 @@ PlanarComplexVector:
     return: @
     make:
         [2][3]double: values [1 2 3; 10 20 30]
-        private: @: view (copy(BridgeData\Tensor))
+        @: view (copy(BridgeData\Tensor))
         view\array := values
         view\shape := ([]size_t: [2 3])
         view\strides := ([]i64: [3 1])
         view\offset := 0
         view\layout := "row-major"
-        private: @: result (copy(BridgeData\ComplexBuffer))
+        @: result (copy(BridgeData\ComplexBuffer))
         result\components := view
         result\layout := "planar"
         result\profile := "double"
@@ -38,12 +38,12 @@ SparseMatrixData:
     return: @
     make:
         [3]double: values [10 20 30]
-        private: @: entries (copy(BridgeData\Buffer))
+        @: entries (copy(BridgeData\Buffer))
         entries\array := values
         entries\offset := 0
         entries\count := 3
         entries\writable := 0
-        private: @: result (copy(BridgeData\SparseMatrix))
+        @: result (copy(BridgeData\SparseMatrix))
         result\format := "csr"
         result\shape := ([2]size_t: [2 3])
         result\values := entries

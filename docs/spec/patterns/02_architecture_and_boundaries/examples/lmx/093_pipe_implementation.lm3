@@ -1,17 +1,16 @@
 FxPipe:
-    private:
-        @: value
-        @: stages
+    @: value
+    @: stages
     required: value stages
     return: @
     pipe:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
         FxSeqInfo\get(stages)
-        private: @: current value
-        private: int: i 0
+        @: current value
+        int: i 0
         while: i < length(stages)
-            private: @: stage \FxSeqRead\read(stages; i)
-            private: @: shape FxKernel\signature(stage)
+            @: stage \FxSeqRead\read(stages; i)
+            @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
             current := FxApply\apply(stage; FxOne\make(current))

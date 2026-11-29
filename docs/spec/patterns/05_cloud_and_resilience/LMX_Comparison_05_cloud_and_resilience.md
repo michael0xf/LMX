@@ -1,6 +1,6 @@
 # Облако, HTTP и отказоустойчивость
 
-Редакция 24 ноября 2026 года. Полные размеры листингов.
+Редакция 29 ноября 2026 года. Полные размеры листингов.
 
 ## Облако, HTTP и отказоустойчивость
 
@@ -9,8 +9,8 @@
 | ID | Сценарий | LMX | Go | C# | Слой |
 | --- | --- | --- | --- | --- | --- |
 | 038 | Circuit Breaker | 216 | 205 | <span style="color:#176233"><u>200</u></span> | Сценарий |
-| 039 | Retry | 216 | <span style="color:#176233"><u>112</u></span> | 125 | Общий клиент |
-| 097 | Retry Library — Implementation | 608 | <span style="color:#176233"><u>276</u></span> | 420 | Реализация |
+| 039 | Retry | 260 | <span style="color:#176233"><u>112</u></span> | 125 | Общий клиент |
+| 097 | Retry Library — Implementation | 576 | <span style="color:#176233"><u>276</u></span> | 420 | Реализация |
 | 040 | Bulkhead | <span style="color:#176233"><u>113</u></span> | 238 | 196 | Сценарий |
 | 042 | API Gateway | 189 | 227 | <span style="color:#176233"><u>175</u></span> | Сценарий |
 | 043 | Backends for Frontends | 146 | 136 | <span style="color:#176233"><u>130</u></span> | Сценарий |

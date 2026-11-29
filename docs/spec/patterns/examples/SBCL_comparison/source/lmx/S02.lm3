@@ -1,4 +1,5 @@
 Eligible:
+    int: limit
     int: value
     return: int
     accepts:
@@ -9,6 +10,6 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(filter\throws) copy(sum\throws)
-        @: accepted (filter items Eligible\accepts)
+        throws: copy(partial\throws) copy(filter\throws) copy(sum\throws)
+        @: accepted (filter items partial(Eligible\accepts; (limit)))
         return: (accepted; \(sum accepted); length(items) - length(accepted))

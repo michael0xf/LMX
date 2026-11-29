@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/xlsxio_expat.lmx; CallRequest validation is per entry.
 C99Calls_xlsxio_expat:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_5e236de9a4cbdf48:
@@ -781,13 +781,13 @@ C99Calls_xlsxio_expat:
 
 # capi_5e236de9a4cbdf48 | XML_DefaultCurrent | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5e236de9a4cbdf48:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -795,13 +795,13 @@ C99Typed_capi_5e236de9a4cbdf48:
 
 # capi_47aa5b7890ac2eb4 | XML_ErrorString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_47aa5b7890ac2eb4:
-    private: @: context
-    private: @BridgeAbi\Enum: arg_code
+    @: context
+    @BridgeAbi\Enum: arg_code
     required: context arg_code
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_code
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -809,39 +809,39 @@ C99Typed_capi_47aa5b7890ac2eb4:
 
 # capi_580f9c57f65d092f | XML_ExpatVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_580f9c57f65d092f:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_expat\capi_580f9c57f65d092f(request := request)
 
 # capi_0206c199f66d1c0f | XML_ExpatVersionInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0206c199f66d1c0f:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_expat\capi_0206c199f66d1c0f(request := request)
 
 # capi_c0746902cd2ae0dd | XML_ExternalEntityParserCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c0746902cd2ae0dd:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_context
-    private: @BridgeAbi\Pointer: arg_encoding
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_context
+    @BridgeAbi\Pointer: arg_encoding
     required: context arg_parser arg_context arg_encoding
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_context
@@ -851,14 +851,14 @@ C99Typed_capi_c0746902cd2ae0dd:
 
 # capi_87474315b2bf15c3 | XML_FreeContentModel | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_87474315b2bf15c3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_model
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_model
     required: context arg_parser arg_model
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_model
@@ -867,13 +867,13 @@ C99Typed_capi_87474315b2bf15c3:
 
 # capi_373d980f444c88ae | XML_GetBase | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_373d980f444c88ae:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -881,14 +881,14 @@ C99Typed_capi_373d980f444c88ae:
 
 # capi_bb3ecd4e78be4eec | XML_GetBuffer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bb3ecd4e78be4eec:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: int: arg_len
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    int: arg_len
     required: context arg_parser arg_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_len
@@ -897,14 +897,14 @@ C99Typed_capi_bb3ecd4e78be4eec:
 
 # capi_98c2d91e795620fc | XML_GetBuffer64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_98c2d91e795620fc:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: size_t: arg_len
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    size_t: arg_len
     required: context arg_parser arg_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_len
@@ -913,13 +913,13 @@ C99Typed_capi_98c2d91e795620fc:
 
 # capi_3c8b73831a16ce0a | XML_GetCurrentByteCount | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3c8b73831a16ce0a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -927,13 +927,13 @@ C99Typed_capi_3c8b73831a16ce0a:
 
 # capi_fa19884b4c447a37 | XML_GetCurrentByteCount64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fa19884b4c447a37:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -941,13 +941,13 @@ C99Typed_capi_fa19884b4c447a37:
 
 # capi_2e5126f02e2cb4ea | XML_GetCurrentByteIndex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e5126f02e2cb4ea:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -955,13 +955,13 @@ C99Typed_capi_2e5126f02e2cb4ea:
 
 # capi_dd08d162f8255bfd | XML_GetCurrentByteIndex64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dd08d162f8255bfd:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -969,13 +969,13 @@ C99Typed_capi_dd08d162f8255bfd:
 
 # capi_8f61b7318e3fdeca | XML_GetCurrentColumnNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8f61b7318e3fdeca:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -983,13 +983,13 @@ C99Typed_capi_8f61b7318e3fdeca:
 
 # capi_c03f745c58a8484e | XML_GetCurrentColumnNumber64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c03f745c58a8484e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -997,13 +997,13 @@ C99Typed_capi_c03f745c58a8484e:
 
 # capi_1ad544854b5b006b | XML_GetCurrentLineNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1ad544854b5b006b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1011,13 +1011,13 @@ C99Typed_capi_1ad544854b5b006b:
 
 # capi_34b7ef32abb4b031 | XML_GetCurrentLineNumber64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_34b7ef32abb4b031:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1025,13 +1025,13 @@ C99Typed_capi_34b7ef32abb4b031:
 
 # capi_73a8f7b613882994 | XML_GetErrorCode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_73a8f7b613882994:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1039,25 +1039,25 @@ C99Typed_capi_73a8f7b613882994:
 
 # capi_11b025eec4a97283 | XML_GetFeatureList | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_11b025eec4a97283:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_expat\capi_11b025eec4a97283(request := request)
 
 # capi_85a480f05b1d394b | XML_GetIdAttributeIndex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_85a480f05b1d394b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1065,15 +1065,15 @@ C99Typed_capi_85a480f05b1d394b:
 
 # capi_bac70aff323f748c | XML_GetInputContext | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bac70aff323f748c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_offset
-    private: @BridgeAbi\Pointer: arg_size
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_offset
+    @BridgeAbi\Pointer: arg_size
     required: context arg_parser arg_offset arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_offset
@@ -1083,15 +1083,15 @@ C99Typed_capi_bac70aff323f748c:
 
 # capi_dd8288bf54fed455 | XML_GetInputContext64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dd8288bf54fed455:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_offset
-    private: @BridgeAbi\Pointer: arg_size
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_offset
+    @BridgeAbi\Pointer: arg_size
     required: context arg_parser arg_offset arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_offset
@@ -1101,14 +1101,14 @@ C99Typed_capi_dd8288bf54fed455:
 
 # capi_e4b7490eea144f01 | XML_GetParsingStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e4b7490eea144f01:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_status
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_status
     required: context arg_parser arg_status
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_status
@@ -1117,15 +1117,15 @@ C99Typed_capi_e4b7490eea144f01:
 
 # capi_714bed509313ae45 | XML_GetPropertyBool | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_714bed509313ae45:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_property
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_property
+    @BridgeAbi\Pointer: arg_value
     required: context arg_parser arg_property arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_property
@@ -1135,15 +1135,15 @@ C99Typed_capi_714bed509313ae45:
 
 # capi_10a19c4c3251c35f | XML_GetPropertyDouble | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_10a19c4c3251c35f:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_property
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_property
+    @BridgeAbi\Pointer: arg_value
     required: context arg_parser arg_property arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_property
@@ -1153,15 +1153,15 @@ C99Typed_capi_10a19c4c3251c35f:
 
 # capi_165a7bd9809470a1 | XML_GetPropertyUInt64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_165a7bd9809470a1:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_property
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_property
+    @BridgeAbi\Pointer: arg_value
     required: context arg_parser arg_property arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_property
@@ -1171,13 +1171,13 @@ C99Typed_capi_165a7bd9809470a1:
 
 # capi_7ecae66ef4559ba7 | XML_GetSpecifiedAttributeCount | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7ecae66ef4559ba7:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1185,14 +1185,14 @@ C99Typed_capi_7ecae66ef4559ba7:
 
 # capi_7704fc04908fea29 | XML_MemFree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7704fc04908fea29:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_ptr
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_ptr
     required: context arg_parser arg_ptr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_ptr
@@ -1201,14 +1201,14 @@ C99Typed_capi_7704fc04908fea29:
 
 # capi_d7a9b4b51bc49ae8 | XML_MemMalloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d7a9b4b51bc49ae8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: size_t: arg_size
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    size_t: arg_size
     required: context arg_parser arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_size
@@ -1217,15 +1217,15 @@ C99Typed_capi_d7a9b4b51bc49ae8:
 
 # capi_7bd378b9cde779d8 | XML_MemRealloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7bd378b9cde779d8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_ptr
-    private: size_t: arg_size
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_ptr
+    size_t: arg_size
     required: context arg_parser arg_ptr arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_ptr
@@ -1235,16 +1235,16 @@ C99Typed_capi_7bd378b9cde779d8:
 
 # capi_05824a9ffe42e3ee | XML_Parse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_05824a9ffe42e3ee:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_s
-    private: int: arg_len
-    private: int: arg_isFinal
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_s
+    int: arg_len
+    int: arg_isFinal
     required: context arg_parser arg_s arg_len arg_isFinal
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_s
@@ -1255,16 +1255,16 @@ C99Typed_capi_05824a9ffe42e3ee:
 
 # capi_5e8706ef1c7c4a01 | XML_Parse64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5e8706ef1c7c4a01:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_s
-    private: size_t: arg_len
-    private: uchar: arg_isFinal
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_s
+    size_t: arg_len
+    uchar: arg_isFinal
     required: context arg_parser arg_s arg_len arg_isFinal
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_s
@@ -1275,15 +1275,15 @@ C99Typed_capi_5e8706ef1c7c4a01:
 
 # capi_0b4f821583baddb2 | XML_ParseBuffer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0b4f821583baddb2:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: int: arg_len
-    private: int: arg_isFinal
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    int: arg_len
+    int: arg_isFinal
     required: context arg_parser arg_len arg_isFinal
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_len
@@ -1293,15 +1293,15 @@ C99Typed_capi_0b4f821583baddb2:
 
 # capi_49d7a904d935c5d9 | XML_ParseBuffer64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_49d7a904d935c5d9:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: size_t: arg_len
-    private: uchar: arg_isFinal
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    size_t: arg_len
+    uchar: arg_isFinal
     required: context arg_parser arg_len arg_isFinal
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_len
@@ -1311,13 +1311,13 @@ C99Typed_capi_49d7a904d935c5d9:
 
 # capi_4ee9f74c4d42665e | XML_ParserCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4ee9f74c4d42665e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_encoding
+    @: context
+    @BridgeAbi\Pointer: arg_encoding
     required: context arg_encoding
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_encoding
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1325,14 +1325,14 @@ C99Typed_capi_4ee9f74c4d42665e:
 
 # capi_86661bd30cfac284 | XML_ParserCreateNS | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_86661bd30cfac284:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_encoding
-    private: @BridgeAbi\NativeValue: arg_namespaceSeparator
+    @: context
+    @BridgeAbi\Pointer: arg_encoding
+    @BridgeAbi\NativeValue: arg_namespaceSeparator
     required: context arg_encoding arg_namespaceSeparator
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_encoding
         argumentsVector[1] := arg_namespaceSeparator
@@ -1341,15 +1341,15 @@ C99Typed_capi_86661bd30cfac284:
 
 # capi_62bc54b9f78c93c4 | XML_ParserCreate_MM | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_62bc54b9f78c93c4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_encoding
-    private: @BridgeAbi\Pointer: arg_memsuite
-    private: @BridgeAbi\Pointer: arg_namespaceSeparator
+    @: context
+    @BridgeAbi\Pointer: arg_encoding
+    @BridgeAbi\Pointer: arg_memsuite
+    @BridgeAbi\Pointer: arg_namespaceSeparator
     required: context arg_encoding arg_memsuite arg_namespaceSeparator
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_encoding
         argumentsVector[1] := arg_memsuite
@@ -1359,13 +1359,13 @@ C99Typed_capi_62bc54b9f78c93c4:
 
 # capi_f0c0f3421de2450d | XML_ParserFree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f0c0f3421de2450d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1373,14 +1373,14 @@ C99Typed_capi_f0c0f3421de2450d:
 
 # capi_4d8855cb3ef63ed4 | XML_ParserReset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4d8855cb3ef63ed4:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_encoding
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_encoding
     required: context arg_parser arg_encoding
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_encoding
@@ -1389,13 +1389,13 @@ C99Typed_capi_4d8855cb3ef63ed4:
 
 # capi_fb0a37ff6a66a134 | XML_ResumeParser | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fb0a37ff6a66a134:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1403,14 +1403,14 @@ C99Typed_capi_fb0a37ff6a66a134:
 
 # capi_a767b61602670e98 | XML_SetAllocTrackerActivationThreshold | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a767b61602670e98:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: ullong: arg_activationThresholdBytes
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    ullong: arg_activationThresholdBytes
     required: context arg_parser arg_activationThresholdBytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_activationThresholdBytes
@@ -1419,14 +1419,14 @@ C99Typed_capi_a767b61602670e98:
 
 # capi_2592bf059f378030 | XML_SetAllocTrackerMaximumAmplification | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2592bf059f378030:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: float: arg_maximumAmplificationFactor
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    float: arg_maximumAmplificationFactor
     required: context arg_parser arg_maximumAmplificationFactor
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_maximumAmplificationFactor
@@ -1435,14 +1435,14 @@ C99Typed_capi_2592bf059f378030:
 
 # capi_e8787e17092ed803 | XML_SetAttlistDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e8787e17092ed803:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_attdecl
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_attdecl
     required: context arg_parser arg_attdecl
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_attdecl
@@ -1451,14 +1451,14 @@ C99Typed_capi_e8787e17092ed803:
 
 # capi_aaffce21d516dc3e | XML_SetBase | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_aaffce21d516dc3e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_base
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_base
     required: context arg_parser arg_base
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_base
@@ -1467,14 +1467,14 @@ C99Typed_capi_aaffce21d516dc3e:
 
 # capi_48901735b112caa2 | XML_SetBillionLaughsAttackProtectionActivationThreshold | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_48901735b112caa2:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: ullong: arg_activationThresholdBytes
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    ullong: arg_activationThresholdBytes
     required: context arg_parser arg_activationThresholdBytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_activationThresholdBytes
@@ -1483,14 +1483,14 @@ C99Typed_capi_48901735b112caa2:
 
 # capi_40989275a185221d | XML_SetBillionLaughsAttackProtectionMaximumAmplification | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_40989275a185221d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: float: arg_maximumAmplificationFactor
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    float: arg_maximumAmplificationFactor
     required: context arg_parser arg_maximumAmplificationFactor
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_maximumAmplificationFactor
@@ -1499,15 +1499,15 @@ C99Typed_capi_40989275a185221d:
 
 # capi_728d60d2550eb950 | XML_SetCdataSectionHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_728d60d2550eb950:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_start arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -1517,14 +1517,14 @@ C99Typed_capi_728d60d2550eb950:
 
 # capi_c6799fae3f8c5fa1 | XML_SetCharacterDataHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c6799fae3f8c5fa1:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1533,14 +1533,14 @@ C99Typed_capi_c6799fae3f8c5fa1:
 
 # capi_be0afb9d2301c46f | XML_SetCommentHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_be0afb9d2301c46f:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1549,14 +1549,14 @@ C99Typed_capi_be0afb9d2301c46f:
 
 # capi_dd25818782d71bf5 | XML_SetDefaultHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dd25818782d71bf5:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1565,14 +1565,14 @@ C99Typed_capi_dd25818782d71bf5:
 
 # capi_1336f1937a8971c3 | XML_SetDefaultHandlerExpand | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1336f1937a8971c3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1581,15 +1581,15 @@ C99Typed_capi_1336f1937a8971c3:
 
 # capi_7ebb3ba4a5a246bc | XML_SetDoctypeDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7ebb3ba4a5a246bc:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_start arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -1599,14 +1599,14 @@ C99Typed_capi_7ebb3ba4a5a246bc:
 
 # capi_3bfa2aea74fd02d2 | XML_SetElementDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3bfa2aea74fd02d2:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_eldecl
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_eldecl
     required: context arg_parser arg_eldecl
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_eldecl
@@ -1615,15 +1615,15 @@ C99Typed_capi_3bfa2aea74fd02d2:
 
 # capi_2e2aa41854eb3787 | XML_SetElementHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e2aa41854eb3787:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_start arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -1633,14 +1633,14 @@ C99Typed_capi_2e2aa41854eb3787:
 
 # capi_f6690b77df546973 | XML_SetEncoding | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f6690b77df546973:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_encoding
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_encoding
     required: context arg_parser arg_encoding
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_encoding
@@ -1649,14 +1649,14 @@ C99Typed_capi_f6690b77df546973:
 
 # capi_dee98d1c89ec874d | XML_SetEndCdataSectionHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dee98d1c89ec874d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_end
@@ -1665,14 +1665,14 @@ C99Typed_capi_dee98d1c89ec874d:
 
 # capi_a6c38536e31815c5 | XML_SetEndDoctypeDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a6c38536e31815c5:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_end
@@ -1681,14 +1681,14 @@ C99Typed_capi_a6c38536e31815c5:
 
 # capi_0d0ec409060bdff5 | XML_SetEndElementHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0d0ec409060bdff5:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1697,14 +1697,14 @@ C99Typed_capi_0d0ec409060bdff5:
 
 # capi_484ddf04e0aaf05d | XML_SetEndNamespaceDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_484ddf04e0aaf05d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_end
@@ -1713,14 +1713,14 @@ C99Typed_capi_484ddf04e0aaf05d:
 
 # capi_965075ee6f9785fd | XML_SetEntityDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_965075ee6f9785fd:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1729,14 +1729,14 @@ C99Typed_capi_965075ee6f9785fd:
 
 # capi_b25eff3919e44acf | XML_SetExternalEntityRefHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b25eff3919e44acf:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1745,14 +1745,14 @@ C99Typed_capi_b25eff3919e44acf:
 
 # capi_1c22ae0285a72254 | XML_SetExternalEntityRefHandlerArg | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1c22ae0285a72254:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_arg
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_arg
     required: context arg_parser arg_arg
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_arg
@@ -1761,14 +1761,14 @@ C99Typed_capi_1c22ae0285a72254:
 
 # capi_e3adcb4782dc1a7e | XML_SetHashSalt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e3adcb4782dc1a7e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: ulong: arg_hash_salt
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    ulong: arg_hash_salt
     required: context arg_parser arg_hash_salt
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_hash_salt
@@ -1777,14 +1777,14 @@ C99Typed_capi_e3adcb4782dc1a7e:
 
 # capi_b6cc821d0286eb16 | XML_SetHashSalt16Bytes | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b6cc821d0286eb16:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\NativeArray: arg_entropy
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\NativeArray: arg_entropy
     required: context arg_parser arg_entropy
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_entropy
@@ -1793,15 +1793,15 @@ C99Typed_capi_b6cc821d0286eb16:
 
 # capi_b250b4e07ab4975a | XML_SetNamespaceDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b250b4e07ab4975a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
-    private: @BridgeAbi\Callback: arg_end
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
+    @BridgeAbi\Callback: arg_end
     required: context arg_parser arg_start arg_end
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -1811,14 +1811,14 @@ C99Typed_capi_b250b4e07ab4975a:
 
 # capi_efdc3dc869b1a84d | XML_SetNotStandaloneHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_efdc3dc869b1a84d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1827,14 +1827,14 @@ C99Typed_capi_efdc3dc869b1a84d:
 
 # capi_ce7de13d8d9cda3a | XML_SetNotationDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ce7de13d8d9cda3a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1843,14 +1843,14 @@ C99Typed_capi_ce7de13d8d9cda3a:
 
 # capi_62c9b326f1331e78 | XML_SetParamEntityParsing | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_62c9b326f1331e78:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_parsing
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_parsing
     required: context arg_parser arg_parsing
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_parsing
@@ -1859,14 +1859,14 @@ C99Typed_capi_62c9b326f1331e78:
 
 # capi_eabd178e02e3e11f | XML_SetProcessingInstructionHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_eabd178e02e3e11f:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1875,15 +1875,15 @@ C99Typed_capi_eabd178e02e3e11f:
 
 # capi_f7993c84d3164ab8 | XML_SetPropertyBool | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f7993c84d3164ab8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_property
-    private: uchar: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_property
+    uchar: arg_value
     required: context arg_parser arg_property arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_property
@@ -1893,15 +1893,15 @@ C99Typed_capi_f7993c84d3164ab8:
 
 # capi_47372c1b3b48b66b | XML_SetPropertyDouble | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_47372c1b3b48b66b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_property
-    private: double: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_property
+    double: arg_value
     required: context arg_parser arg_property arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_property
@@ -1911,15 +1911,15 @@ C99Typed_capi_47372c1b3b48b66b:
 
 # capi_b64ff9a5959b8413 | XML_SetPropertyUInt64 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b64ff9a5959b8413:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Enum: arg_property
-    private: u64: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Enum: arg_property
+    u64: arg_value
     required: context arg_parser arg_property arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_property
@@ -1929,14 +1929,14 @@ C99Typed_capi_b64ff9a5959b8413:
 
 # capi_8bf773e1af9d9c4d | XML_SetReparseDeferralEnabled | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8bf773e1af9d9c4d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: uchar: arg_enabled
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    uchar: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -1945,14 +1945,14 @@ C99Typed_capi_8bf773e1af9d9c4d:
 
 # capi_1eeb86dc0a90d0ba | XML_SetReturnNSTriplet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1eeb86dc0a90d0ba:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: int: arg_do_nst
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    int: arg_do_nst
     required: context arg_parser arg_do_nst
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_do_nst
@@ -1961,14 +1961,14 @@ C99Typed_capi_1eeb86dc0a90d0ba:
 
 # capi_ffeabc04a4a77d5b | XML_SetSkippedEntityHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ffeabc04a4a77d5b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -1977,14 +1977,14 @@ C99Typed_capi_ffeabc04a4a77d5b:
 
 # capi_08500afb4606471b | XML_SetStartCdataSectionHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_08500afb4606471b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
     required: context arg_parser arg_start
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -1993,14 +1993,14 @@ C99Typed_capi_08500afb4606471b:
 
 # capi_854408799efbcc16 | XML_SetStartDoctypeDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_854408799efbcc16:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
     required: context arg_parser arg_start
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -2009,14 +2009,14 @@ C99Typed_capi_854408799efbcc16:
 
 # capi_28d1d33903a48ba3 | XML_SetStartElementHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_28d1d33903a48ba3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -2025,14 +2025,14 @@ C99Typed_capi_28d1d33903a48ba3:
 
 # capi_a8d752857e97365f | XML_SetStartNamespaceDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a8d752857e97365f:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_start
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_start
     required: context arg_parser arg_start
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_start
@@ -2041,15 +2041,15 @@ C99Typed_capi_a8d752857e97365f:
 
 # capi_ffa691af2a3a42cc | XML_SetUnknownEncodingHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ffa691af2a3a42cc:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
-    private: @BridgeAbi\Pointer: arg_encodingHandlerData
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
+    @BridgeAbi\Pointer: arg_encodingHandlerData
     required: context arg_parser arg_handler arg_encodingHandlerData
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -2059,14 +2059,14 @@ C99Typed_capi_ffa691af2a3a42cc:
 
 # capi_5ea75af69220e706 | XML_SetUnparsedEntityDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5ea75af69220e706:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_handler
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_handler
     required: context arg_parser arg_handler
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_handler
@@ -2075,14 +2075,14 @@ C99Typed_capi_5ea75af69220e706:
 
 # capi_80fe0daacd35fea2 | XML_SetUserData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_80fe0daacd35fea2:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Pointer: arg_userData
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Pointer: arg_userData
     required: context arg_parser arg_userData
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_userData
@@ -2091,14 +2091,14 @@ C99Typed_capi_80fe0daacd35fea2:
 
 # capi_ef0ebe7d44df20aa | XML_SetXmlDeclHandler | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ef0ebe7d44df20aa:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: @BridgeAbi\Callback: arg_xmldecl
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    @BridgeAbi\Callback: arg_xmldecl
     required: context arg_parser arg_xmldecl
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_xmldecl
@@ -2107,14 +2107,14 @@ C99Typed_capi_ef0ebe7d44df20aa:
 
 # capi_0295af201fc02376 | XML_StopParser | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0295af201fc02376:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: uchar: arg_resumable
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    uchar: arg_resumable
     required: context arg_parser arg_resumable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_resumable
@@ -2123,14 +2123,14 @@ C99Typed_capi_0295af201fc02376:
 
 # capi_b343026eaf45adf0 | XML_UseForeignDTD | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b343026eaf45adf0:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
-    private: uchar: arg_useDTD
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
+    uchar: arg_useDTD
     required: context arg_parser arg_useDTD
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_useDTD
@@ -2139,13 +2139,13 @@ C99Typed_capi_b343026eaf45adf0:
 
 # capi_e8720628062353ae | XML_UseParserAsHandlerArg | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e8720628062353ae:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_parser
+    @: context
+    @BridgeAbi\NativeValue: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

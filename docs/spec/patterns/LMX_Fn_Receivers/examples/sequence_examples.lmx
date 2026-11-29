@@ -2,17 +2,16 @@
 # The assertion literals below are examples, not implementation type limits.
 
 FxSeqProbeEqualInts:
-    private:
-        @: actual
-        @: expected
+    @: actual
+    @: expected
     required: actual expected
     check:
         throws: FxArity FxIndex FxKernelFailure FxRecordArity FxTypeToken ReceiverIndex SequenceElement
         sys\assert(length(actual) = length(expected))
-        private: int: i 0
+        int: i 0
         while: i < length(expected)
-            private: int: a FxSeqInteger\read(FxSeqRead\read(actual; i))
-            private: int: b FxSeqInteger\read(FxSeqRead\read(expected; i))
+            int: a FxSeqInteger\read(FxSeqRead\read(actual; i))
+            int: b FxSeqInteger\read(FxSeqRead\read(expected; i))
             sys\assert(a = b)
             i += 1
 
@@ -84,18 +83,18 @@ FxSeqProbeNumeric:
     return: int
     run:
         throws: copy(FxThrows\sequencefixture)
-        private: []int: input [1 2 3]
-        private: @: mapped FxMap\map(input; FxSeqProbeScale\run)
+        []int: input [1 2 3]
+        @: mapped FxMap\map(input; FxSeqProbeScale\run)
         FxSeqProbeEqualInts\check(mapped; (3; 6; 9))
         sys\assert(sys\typeof(mapped) = []@)
-        private: @: filtered FxFilter\filter(input; FxSeqProbeOdd\run)
+        @: filtered FxFilter\filter(input; FxSeqProbeOdd\run)
         FxSeqProbeEqualInts\check(filtered; (1; 3))
         sys\assert(sys\typeof(filtered) = []int)
-        private: @: total FxFold\fold(input; (10 FxRecordOperands\record); FxSeqProbeSubtract\run)
+        @: total FxFold\fold(input; (10 FxRecordOperands\record); FxSeqProbeSubtract\run)
         sys\assert(\total = 4)
-        private: @: states FxScan\scan(input; (10 FxRecordOperands\record); FxSeqProbeSubtract\run)
+        @: states FxScan\scan(input; (10 FxRecordOperands\record); FxSeqProbeSubtract\run)
         FxSeqProbeEqualInts\check(states; (10; 9; 7; 4))
-        private: @: positions FxSeqRange\range(1; 7; 2)
+        @: positions FxSeqRange\range(1; 7; 2)
         FxSeqProbeEqualInts\check(positions; (1; 3; 5))
         FxSeqProbeEqualInts\check(FxSeqRange\range(5; 0; -2); (5; 3; 1))
         sys\assert(length(FxSeqRange\range(2; 2)) = 0)
@@ -105,29 +104,29 @@ FxSeqProbeNumeric:
         FxSeqProbeEqualInts\check(FxSeqOmit\omit(input; (1; 1)); (1; 3))
         FxSeqProbeEqualInts\check(FxSeqReorder\reorder(input; (2; 0; 1)); (3; 1; 2))
         FxSeqProbeEqualInts\check(FxSeqCompress\compress(input; (0; -2; 1)); (2; 3))
-        private: @: denseConcat FxSeqConcat\concat(parts := (input; ([]int: [])))
+        @: denseConcat FxSeqConcat\concat(parts := (input; ([]int: [])))
         sys\assert(sys\typeof(denseConcat) = []int)
         FxSeqProbeEqualInts\check(denseConcat; input)
-        private: @: mixedConcat FxSeqConcat\concat(parts := (input; (4; 5)))
+        @: mixedConcat FxSeqConcat\concat(parts := (input; (4; 5)))
         sys\assert(sys\typeof(mixedConcat) = []@)
         FxSeqProbeEqualInts\check(mixedConcat; (1; 2; 3; 4; 5))
-        private: @: listed FxSeqList\list(input)
+        @: listed FxSeqList\list(input)
         input[0] := 100
         FxSeqProbeEqualInts\check(listed; (1; 2; 3))
-        private: @: flattened FxSeqBind\bind((1; 2); FxSeqProbeDuplicate\run)
+        @: flattened FxSeqBind\bind((1; 2); FxSeqProbeDuplicate\run)
         FxSeqProbeEqualInts\check(flattened; (1; 1; 2; 2))
-        private: @: zipped FxZip\zip(first := (1; 2; 3); second := (10; 20))
+        @: zipped FxZip\zip(first := (1; 2; 3); second := (10; 20))
         sys\assert(length(zipped) = 2)
-        private: @FxPair: pair zipped[1]
+        @FxPair: pair zipped[1]
         sys\assert(\pair\first = 2 && \pair\second = 20)
-        private: @: traversed FxTraverse\traverse((1; 2); FxSeqProbeSome\run)
+        @: traversed FxTraverse\traverse((1; 2); FxSeqProbeSome\run)
         sys\assert(traversed\present = 1)
         FxSeqProbeEqualInts\check(traversed\value; (1; 2))
-        private: @: groups FxGroupBy\groupBy((1; 2; 3; 4); FxSeqProbeKey\run; FxSeqProbeSameKey\run)
+        @: groups FxGroupBy\groupBy((1; 2; 3; 4); FxSeqProbeKey\run; FxSeqProbeSameKey\run)
         sys\assert(length(groups) = 2)
-        private: @FxGroup: firstGroup groups[0]
+        @FxGroup: firstGroup groups[0]
         FxSeqProbeEqualInts\check(firstGroup\items; (1; 3))
-        private: @: columns FxTranspose\transpose(rows := (([]int: [1 2]); (3; 4)))
+        @: columns FxTranspose\transpose(rows := (([]int: [1 2]); (3; 4)))
         FxSeqProbeEqualInts\check(columns[0]; (1; 3))
         FxSeqProbeEqualInts\check(columns[1]; (2; 4))
         return: 1
@@ -144,7 +143,7 @@ FxSeqProbeQueries:
             FxRecordArity
             FxTypeToken
             ReceiverIndex
-        private: []int: input [2 4 5 8]
+        []int: input [2 4 5 8]
         FxSeqProbeLog\calls := 0
         sys\assert(FxSeqAny\any(input; FxSeqProbeOdd\run) = 1)
         sys\assert(FxSeqProbeLog\calls = 3)
@@ -152,20 +151,20 @@ FxSeqProbeQueries:
         sys\assert(FxSeqAll\all(input; FxSeqProbeBelowFive\run) = 0)
         sys\assert(FxSeqProbeLog\calls = 3)
         FxSeqProbeLog\calls := 0
-        private: @: found FxSeqIndex\index(input; FxSeqProbeOdd\run)
+        @: found FxSeqIndex\index(input; FxSeqProbeOdd\run)
         sys\assert(found\present = 1 && \found\value = 2)
         sys\assert(FxSeqProbeLog\calls = 3)
         FxSeqProbeLog\calls := 0
         sys\assert(FxSeqCount\count(input; FxSeqProbeOdd\run) = 1)
         sys\assert(FxSeqProbeLog\calls = 4)
-        private: []int: empty []
+        []int: empty []
         sys\assert(FxSeqAny\any(empty; FxSeqProbeOdd\run) = 0)
         sys\assert(FxSeqAll\all(empty; FxSeqProbeOdd\run) = 1)
         sys\assert(FxSeqCount\count(empty; FxSeqProbeOdd\run) = 0)
-        private: @: missing FxSeqIndex\index(empty; FxSeqProbeOdd\run)
+        @: missing FxSeqIndex\index(empty; FxSeqProbeOdd\run)
         sys\assert(missing\present = 0)
         sys\assert(FxSeqProbeLog\calls = 4)
-        private: @: zeroIndex FxSeqIndex\index((1); FxSeqProbeOdd\run)
+        @: zeroIndex FxSeqIndex\index((1); FxSeqProbeOdd\run)
         sys\assert(zeroIndex\present = 1 && \zeroIndex\value = 0)
         return: 1
 
@@ -173,14 +172,14 @@ FxSeqProbeMutation:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: []int: values [1 2 3 4]
-        private: @: alias values
-        private: @: replaced FxSeqReplaceRange\replaceRange(values; 1; 3; (9; 8; 7))
+        []int: values [1 2 3 4]
+        @: alias values
+        @: replaced FxSeqReplaceRange\replaceRange(values; 1; 3; (9; 8; 7))
         replaced[0] := 11
         sys\assert(values[0] = 11 && alias[0] = 11)
         replaced[0] := 1
         FxSeqProbeEqualInts\check(values; (1; 9; 8; 7; 4))
-        private: @: appended FxSeqAppend\append(values; values)
+        @: appended FxSeqAppend\append(values; values)
         appended[0] := 21
         sys\assert(values[0] = 21 && alias[0] = 21)
         appended[0] := 1
@@ -188,19 +187,19 @@ FxSeqProbeMutation:
         FxSeqInsert\insert(values; 0; (10; 20))
         FxSeqDeleteAt\deleteAt(values; 2; 12)
         FxSeqProbeEqualInts\check(values; (10; 20))
-        private: []int: overlap [1 2 3 4]
+        []int: overlap [1 2 3 4]
         FxSeqReplaceRange\replaceRange(overlap; 1; 3; overlap)
         FxSeqProbeEqualInts\check(overlap; (1; 1; 2; 3; 4; 4))
-        private: @: nodeValue (int: width 7)
-        private: @: source (nodeValue; nodeValue)
-        private: @: selected FxSeqSelect\select(source; (1; 0; 1))
+        @: nodeValue (int: width 7)
+        @: source (nodeValue; nodeValue)
+        @: selected FxSeqSelect\select(source; (1; 0; 1))
         sys\assert(selected[0]\width = 7 && selected[2]\width = 7)
-        private: @: other (int: width 9)
+        @: other (int: width 9)
         selected[0] := other
         sys\assert(source[0]\width = 7)
         nodeValue\width := 11
         sys\assert(selected[2]\width = 11)
-        private: @: copied FxSeqProject\project(source; (0; 1))
+        @: copied FxSeqProject\project(source; (0; 1))
         copied[0]\width := 22
         sys\assert(copied[1]\width = 22 && nodeValue\width = 11)
         return: 1
@@ -209,9 +208,9 @@ FxSeqProbeSpliceDense:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: []int: values [1 2 3 4]
-        private: @: alias values
-        private: @: removed FxSeqSplice\splice(values; 1; 3; (9; 8; 7))
+        []int: values [1 2 3 4]
+        @: alias values
+        @: removed FxSeqSplice\splice(values; 1; 3; (9; 8; 7))
         alias[0] := 10
         sys\assert(values[0] = 10 && length(alias) = 5)
         alias[0] := 1
@@ -223,13 +222,13 @@ FxSeqProbeSpliceDense:
         values[2] := 80
         FxSeqProbeEqualInts\check(removed; (200; 3))
         # Both inserted and removed values must come from the original target.
-        private: []int: overlap [1 2 3 4]
-        private: @: oldMiddle FxSeqSplice\splice(overlap; 1; 3; overlap)
+        []int: overlap [1 2 3 4]
+        @: oldMiddle FxSeqSplice\splice(overlap; 1; 3; overlap)
         FxSeqProbeEqualInts\check(oldMiddle; (2; 3))
         FxSeqProbeEqualInts\check(overlap; (1; 1; 2; 3; 4; 4))
-        private: []char: text "abcd"
-        private: @: textAlias text
-        private: []char: removedText FxSeqSplice\splice(text; 1; 3; "XY")
+        []char: text "abcd"
+        @: textAlias text
+        []char: removedText FxSeqSplice\splice(text; 1; 3; "XY")
         textAlias[0] := 'A'
         sys\assert(text[0] = 'A')
         textAlias[0] := 'a'
@@ -244,12 +243,12 @@ FxSeqProbeSpliceReferences:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: @: first (int: width 1)
-        private: @: second (int: width 2)
-        private: @: third (int: width 3)
-        private: @: values (first; second; third)
-        private: @: alias values
-        private: @: removed FxSeqSplice\splice(values; 1; 2; (third; first))
+        @: first (int: width 1)
+        @: second (int: width 2)
+        @: third (int: width 3)
+        @: values (first; second; third)
+        @: alias values
+        @: removed FxSeqSplice\splice(values; 1; 2; (third; first))
         alias[1] := second
         sys\assert(values[1]\width = 2 && length(alias) = 4)
         alias[1] := third
@@ -261,8 +260,8 @@ FxSeqProbeSpliceReferences:
         sys\assert(removed[0]\width = 20)
         removed[0] := first
         sys\assert(values[1]\width = 3 && values[2]\width = 1)
-        private: @: overlap (first; second; third)
-        private: @: oldMiddle FxSeqSplice\splice(overlap; 1; 2; overlap)
+        @: overlap (first; second; third)
+        @: oldMiddle FxSeqSplice\splice(overlap; 1; 2; overlap)
         sys\assert(length(oldMiddle) = 1 && oldMiddle[0]\width = 20)
         sys\assert(length(overlap) = 5 && overlap[0]\width = 1 && overlap[1]\width = 1 && overlap[2]\width = 20 && overlap[3]\width = 3 && overlap[4]\width = 3)
         second\width := 21
@@ -273,15 +272,15 @@ FxSeqProbeSpliceTypedReferences:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: int: first 10
-        private: int: second 20
-        private: int: third 30
-        private: @int: firstRef @first
-        private: @int: secondRef @second
-        private: @int: thirdRef @third
-        private: []@int: values [firstRef secondRef thirdRef]
-        private: []@int: inserted [firstRef]
-        private: []@int: removed FxSeqSplice\splice(values; 1; 2; inserted)
+        int: first 10
+        int: second 20
+        int: third 30
+        @int: firstRef @first
+        @int: secondRef @second
+        @int: thirdRef @third
+        []@int: values [firstRef secondRef thirdRef]
+        []@int: inserted [firstRef]
+        []@int: removed FxSeqSplice\splice(values; 1; 2; inserted)
         sys\assert(sys\typeof(removed) = []@int)
         sys\assert(length(removed) = 1 && \removed[0] = 20)
         sys\assert(length(values) = 3 && \values[0] = 10 && \values[1] = 10 && \values[2] = 30)
@@ -295,9 +294,9 @@ FxSeqProbeSpliceEmpty:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: []int: values [1 2]
-        private: @: alias values
-        private: @: emptyCut FxSeqSplice\splice(values; 1; 1; (7))
+        []int: values [1 2]
+        @: alias values
+        @: emptyCut FxSeqSplice\splice(values; 1; 1; (7))
         sys\assert(length(emptyCut) = 0 && sys\typeof(emptyCut) = []int)
         FxSeqAppend\append(emptyCut; (8))
         sys\assert(length(emptyCut) = 1 && emptyCut[0] = 8 && length(values) = 3)
@@ -305,10 +304,10 @@ FxSeqProbeSpliceEmpty:
         sys\assert(values[0] = 10)
         alias[0] := 1
         FxSeqProbeEqualInts\check(values; (1; 7; 2))
-        private: @: entire FxSeqSplice\splice(values; 0; length(values); ())
+        @: entire FxSeqSplice\splice(values; 0; length(values); ())
         FxSeqProbeEqualInts\check(entire; (1; 7; 2))
         sys\assert(length(values) = 0 && length(alias) = 0)
-        private: @: emptyAgain FxSeqSplice\splice(values; 0; 0; ())
+        @: emptyAgain FxSeqSplice\splice(values; 0; 0; ())
         sys\assert(length(emptyAgain) = 0 && sys\typeof(emptyAgain) = []int)
         FxSeqAppend\append(emptyAgain; (9))
         sys\assert(length(values) = 0 && length(alias) = 0 && emptyAgain[0] = 9)
@@ -318,8 +317,8 @@ FxSeqProbeSpliceBadInsert:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: []int: values [1 2 3]
-        private: @: alias values
+        []int: values [1 2 3]
+        @: alias values
         # A valid first inserted value must not commit before the bad second.
         FxSeqSplice\splice(values; 0; 2; (7; "bad"))
         return: 0
@@ -331,15 +330,14 @@ FxSeqProbeSpliceBadInsert:
             return: 1
 
 FxSeqProbeSpliceBadBounds:
-    private:
-        int: begin
-        int: end
+    int: begin
+    int: end
     required: begin end
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: []char: values "abc"
-        private: @: alias values
+        []char: values "abc"
+        @: alias values
         FxSeqSplice\splice(values; begin; end; "X")
         return: 0
         catch: ReceiverIndex ()
@@ -362,7 +360,7 @@ FxSeqProbeBadMask:
             ReceiverIndex
             SequenceElement
             SequenceSize
-        private: []int: values [1 2]
+        []int: values [1 2]
         FxSeqCompress\compress(values; (1; "not-an-int"))
         return: 0
         catch: SequenceElement ()
@@ -373,7 +371,7 @@ FxSeqProbeBadInsert:
     return: int
     run:
         throws: copy(FxThrows\mutationfixture)
-        private: []int: values [1 2]
+        []int: values [1 2]
         FxSeqReplaceRange\replaceRange(values; 0; 1; (7; "bad"))
         return: 0
         catch: SequenceElement ()
@@ -392,12 +390,12 @@ FxSeqProbeZeroStep:
 # The executor supplies the actual target-profile maximum. No machine word
 # width is hard-coded into this boundary fixture or the range algorithm.
 FxSeqProbeRangeBoundary:
-    private: int: maxInt
+    int: maxInt
     required: maxInt
     return: int
     run:
         throws: copy(FxThrows\rangefixture)
-        private: []int: values FxSeqRange\range(maxInt - 1; maxInt; 2)
+        []int: values FxSeqRange\range(maxInt - 1; maxInt; 2)
         sys\assert(length(values) = 1 && values[0] = maxInt - 1)
         return: 1
 

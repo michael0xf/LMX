@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/extras_whereami.lmx; CallRequest validation is per entry.
 C99Calls_extras_whereami:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_5f8b741ff264264e:
@@ -25,15 +25,15 @@ C99Calls_extras_whereami:
 
 # capi_5f8b741ff264264e | wai_getExecutablePath | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5f8b741ff264264e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_out
-    private: int: arg_capacity
-    private: @BridgeAbi\Pointer: arg_dirname_length
+    @: context
+    @BridgeAbi\Pointer: arg_out
+    int: arg_capacity
+    @BridgeAbi\Pointer: arg_dirname_length
     required: context arg_out arg_capacity arg_dirname_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_out
         argumentsVector[1] := arg_capacity
@@ -43,15 +43,15 @@ C99Typed_capi_5f8b741ff264264e:
 
 # capi_41dbd56714810e95 | wai_getModulePath | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_41dbd56714810e95:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_out
-    private: int: arg_capacity
-    private: @BridgeAbi\Pointer: arg_dirname_length
+    @: context
+    @BridgeAbi\Pointer: arg_out
+    int: arg_capacity
+    @BridgeAbi\Pointer: arg_dirname_length
     required: context arg_out arg_capacity arg_dirname_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_out
         argumentsVector[1] := arg_capacity

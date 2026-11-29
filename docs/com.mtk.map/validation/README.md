@@ -1,7 +1,9 @@
 # Проверки com.mtk.map и P0–MIX
 
-Эти результаты относятся к редакции 28 ноября 2026. Разные виды проверки
-учитываются отдельно: успешный Java/C/host запуск не является запуском LMX.
+Java/C/host receipts относятся к редакции 28 ноября 2026. Статическая
+проверка исходников повторена после изменения объявлений 29 ноября; её
+`input_sha256` фиксирует текущие LMX-файлы. Разные виды проверки учитываются
+отдельно: успешный Java/C/host запуск не является запуском LMX.
 
 | Материал | Что проверено | Статус |
 | --- | --- | --- |
@@ -41,10 +43,18 @@ parser fixtures.
 открытым). Каждая берёт каталог своего файла и пишет туда свой отчёт. Прежние
 [static_check.py](static_check.py), [check_coverage.py](check_coverage.py) и
 [p0_host_oracle.py](p0_host_oracle.py) сохранены как эталоны сравнения до
-приёмки на L3. Сборка, сравнение и отличия:
-[статическая проверка](../../../dev/application_sandboxes/static_check/README.md),
-[покрытие](../../../dev/application_sandboxes/check_coverage/README.md),
-[оракул P0](../../../dev/application_sandboxes/p0_host_oracle/README.md).
+приёмки на L3. На host с Python текущую проверку исходников можно повторить:
+
+```sh
+python3 docs/com.mtk.map/validation/static_check.py
+```
+
+Внешние материалы сборки и сравнения находятся в прежнем полном проекте:
+`dev/application_sandboxes/static_check/README.md`,
+`dev/application_sandboxes/check_coverage/README.md`,
+`dev/application_sandboxes/p0_host_oracle/README.md`. Эти каталоги отсутствуют
+в документационном снимке `LMX.TAR(3).GZ`; новые бинарные сборки этого этапа
+не утверждаются.
 
 [MapJavaInventory.java](MapJavaInventory.java) — исходник извлечения AST.
 Он вызывает `JavacTask.parse()` без подстановки отсутствующих внешних

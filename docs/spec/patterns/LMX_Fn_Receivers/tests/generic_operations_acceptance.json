@@ -466,8 +466,8 @@
     },
     {
       "id": "MON021",
-      "scenario": "constructor dynamic binding and mutable references",
-      "expected": "Ordinary parent/binding/lifetime behavior, one capture, no hidden environment",
+      "scenario": "constructor receiving-dynamic declarations and mutable references",
+      "expected": "Ordinary parent/binding/lifetime behavior; receiving dynamic admits lookup, ordinary caller sources allow reads/autofill, and direct dynamic writes require source dynamic plus ordinary lexical write admissibility. Full computed-type DATA arguments are counted; one capture, no hidden environment or copy-back",
       "modes": {
         "interpreter_interpreter": "NOT_RUN",
         "interpreter_native": "NOT_RUN",
@@ -1200,14 +1200,15 @@
         "contract": {
           "source": "src/reflection.lmx",
           "declared_inputs": [
-            "private: @: source"
+            "@: source"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "[]@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxTypes:\n    private: @: source\n    return: []@"
+          "source_declaration": "RxTypes:\n    @: source\n    return: []@"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1243,8 +1244,9 @@
         "contract": {
           "source": "src/reflection_bridges.lmx",
           "declared_inputs": [
-            "private: @: source"
+            "@: source"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1253,7 +1255,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxNames:\n    private: @: source\n    return: @"
+          "source_declaration": "RxNames:\n    @: source\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1289,8 +1291,9 @@
         "contract": {
           "source": "src/reflection_bridges.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1302,7 +1305,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSignature:\n    private: @: operation\n    return: @"
+          "source_declaration": "RxSignature:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1338,8 +1341,9 @@
         "contract": {
           "source": "src/fn_operand.lmx",
           "declared_inputs": [
-            "private: []@: tokens"
+            "[]@: tokens"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "tokens"
@@ -1354,7 +1358,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxToTokens:\n    private: []@: tokens\n    required: tokens\n    return: @"
+          "source_declaration": "FxToTokens:\n    []@: tokens\n    required: tokens\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1390,8 +1394,9 @@
         "contract": {
           "source": "src/generic_functions.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1404,7 +1409,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLambda:\n    private: @: operation\n    return: @"
+          "source_declaration": "FxLambda:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1443,6 +1448,7 @@
             "@: operation",
             "@: args"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1452,7 +1458,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxApply:\n    private:\n        @: operation\n        @: args\n    return: @"
+          "source_declaration": "FxApply:\n    @: operation\n    @: args\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1494,6 +1500,7 @@
             "@: operation",
             "@: prefix"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1507,7 +1514,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPartial:\n    private:\n        @: operation\n        @: prefix\n    return: @"
+          "source_declaration": "FxPartial:\n    @: operation\n    @: prefix\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1553,6 +1560,7 @@
             "@: contract",
             "@: failures"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1564,7 +1572,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUncurry:\n    private:\n        @: operation\n        @: contract\n        @: failures\n    return: @"
+          "source_declaration": "FxUncurry:\n    @: operation\n    @: contract\n    @: failures\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1600,8 +1608,9 @@
         "contract": {
           "source": "src/generic_functions.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1615,7 +1624,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFlip:\n    private: @: operation\n    return: @"
+          "source_declaration": "FxFlip:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1654,6 +1663,7 @@
             "@: outer",
             "@: inner"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1666,7 +1676,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxCompose:\n    private:\n        @: outer\n        @: inner\n    return: @"
+          "source_declaration": "FxCompose:\n    @: outer\n    @: inner\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1702,8 +1712,9 @@
         "contract": {
           "source": "src/generic_combinators.lmx",
           "declared_inputs": [
-            "private: @: typeToken"
+            "@: typeToken"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -1715,7 +1726,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIdentity:\n    private: @: typeToken\n    return: @"
+          "source_declaration": "FxIdentity:\n    @: typeToken\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1754,6 +1765,7 @@
             "@: items",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items transform"
@@ -1767,7 +1779,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+          "source_declaration": "FxMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1806,6 +1818,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -1819,7 +1832,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFilter:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxFilter:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1859,6 +1872,7 @@
             "@: seed",
             "@: step"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items seed step"
@@ -1871,7 +1885,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFold:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+          "source_declaration": "FxFold:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1910,6 +1924,7 @@
             "@: first",
             "@: second"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second"
@@ -1922,7 +1937,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxZip:\n    private:\n        @: first\n        @: second\n    required: first second\n    return: @"
+          "source_declaration": "FxZip:\n    @: first\n    @: second\n    required: first second\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1962,6 +1977,7 @@
             "@: second",
             "@: combine"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second combine"
@@ -1975,7 +1991,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxZipWith:\n    private:\n        @: first\n        @: second\n        @: combine\n    required: first second combine\n    return: @"
+          "source_declaration": "FxZipWith:\n    @: first\n    @: second\n    @: combine\n    required: first second combine\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2015,6 +2031,7 @@
             "@: seed",
             "@: step"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items seed step"
@@ -2028,7 +2045,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxScan:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+          "source_declaration": "FxScan:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2070,6 +2087,7 @@
             "@FxMaybe: input",
             "@: next"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input next"
@@ -2081,7 +2099,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxBind:\n    private:\n        @FxMaybe: input\n        @: next\n    required: input next\n    return: @FxMaybe"
+          "source_declaration": "FxBind:\n    @FxMaybe: input\n    @: next\n    required: input next\n    return: @FxMaybe"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2123,6 +2141,7 @@
             "@FxResult: input",
             "@: next"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input next"
@@ -2134,7 +2153,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxBindResult:\n    private:\n        @FxResult: input\n        @: next\n    required: input next\n    return: @FxResult"
+          "source_declaration": "FxBindResult:\n    @FxResult: input\n    @: next\n    required: input next\n    return: @FxResult"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2176,6 +2195,7 @@
             "[]: input",
             "@: next"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input next"
@@ -2189,7 +2209,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxListBind:\n    private:\n        []: input\n        @: next\n    required: input next\n    return: []@"
+          "source_declaration": "FxListBind:\n    []: input\n    @: next\n    required: input next\n    return: []@"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2228,6 +2248,7 @@
             "@: items",
             "@: next"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items next"
@@ -2241,7 +2262,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTraverse:\n    private:\n        @: items\n        @: next\n    required: items next\n    return: @"
+          "source_declaration": "FxTraverse:\n    @: items\n    @: next\n    required: items next\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2280,6 +2301,7 @@
             "@: operation",
             "@: sameKey 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "operation"
@@ -2294,7 +2316,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMemo:\n    private:\n        @: operation\n        @: sameKey 0\n    required: operation\n    return: @"
+          "source_declaration": "FxMemo:\n    @: operation\n    @: sameKey 0\n    required: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2330,8 +2352,9 @@
         "contract": {
           "source": "src/generic_combinators.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2345,7 +2368,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFix:\n    private: @: operation\n    return: @"
+          "source_declaration": "FxFix:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2384,6 +2407,7 @@
             "@: source",
             "@: indices"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source indices"
@@ -2396,7 +2420,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSelect:\n    private:\n        @: source\n        @: indices\n    required: source indices\n    return: @"
+          "source_declaration": "RxSelect:\n    @: source\n    @: indices\n    required: source indices\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2435,6 +2459,7 @@
             "@: source",
             "@: indices"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source indices"
@@ -2447,7 +2472,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxOmit:\n    private:\n        @: source\n        @: indices\n    required: source indices\n    return: @"
+          "source_declaration": "RxOmit:\n    @: source\n    @: indices\n    required: source indices\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2487,6 +2512,7 @@
             "@: indices",
             "@: labels"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2497,7 +2523,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRename:\n    private:\n        @: source\n        @: indices\n        @: labels\n    return: @"
+          "source_declaration": "RxRename:\n    @: source\n    @: indices\n    @: labels\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2536,6 +2562,7 @@
             "@: source",
             "@: permutation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source permutation"
@@ -2549,7 +2576,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxReorder:\n    private:\n        @: source\n        @: permutation\n    required: source permutation\n    return: @"
+          "source_declaration": "RxReorder:\n    @: source\n    @: permutation\n    required: source permutation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2588,6 +2615,7 @@
             "@: source",
             "@: indices"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source indices"
@@ -2600,7 +2628,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxProject:\n    private:\n        @: source\n        @: indices\n    required: source indices\n    return: @"
+          "source_declaration": "RxProject:\n    @: source\n    @: indices\n    required: source indices\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2639,6 +2667,7 @@
             "@: source",
             "@: fallback"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2683,6 +2712,7 @@
             "[]@: before",
             "[]@: after"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2727,6 +2757,7 @@
             "[]@: source",
             "@RxSlotPatch: change"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2771,9 +2802,10 @@
         "contract": {
           "source": "src/structures.lmx",
           "declared_inputs": [
-            "private: @: operation",
-            "private: @: bindings"
+            "@: operation",
+            "@: bindings"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2781,7 +2813,7 @@
             "ReceiverParent"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxBindFields:\n    private: @: operation\n    private: @: bindings\n    return: @"
+          "source_declaration": "RxBindFields:\n    @: operation\n    @: bindings\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2820,6 +2852,7 @@
             "@: base",
             "@: extension"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2861,8 +2894,9 @@
         "contract": {
           "source": "src/collections.lmx",
           "declared_inputs": [
-            "private: @: rows"
+            "@: rows"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "rows"
@@ -2876,7 +2910,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTranspose:\n    private: @: rows\n    required: rows\n    return: @"
+          "source_declaration": "FxTranspose:\n    @: rows\n    required: rows\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2916,6 +2950,7 @@
             "@: keyOf 0",
             "@: sameKey 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items"
@@ -2931,7 +2966,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGroupBy:\n    private:\n        @: items\n        @: keyOf 0\n        @: sameKey 0\n    required: items\n    return: @"
+          "source_declaration": "FxGroupBy:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    required: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2967,8 +3002,9 @@
         "contract": {
           "source": "src/generic_wrappers.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -2981,7 +3017,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLazy:\n    private: @: operation\n    return: @"
+          "source_declaration": "FxLazy:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3017,8 +3053,9 @@
         "contract": {
           "source": "src/generic_wrappers.lmx",
           "declared_inputs": [
-            "private: @: thunk"
+            "@: thunk"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3028,7 +3065,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxForce:\n    private: @: thunk\n    return: @"
+          "source_declaration": "FxForce:\n    @: thunk\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3064,8 +3101,9 @@
         "contract": {
           "source": "src/generic_wrappers.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3078,7 +3116,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOnce:\n    private: @: operation\n    return: @"
+          "source_declaration": "FxOnce:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3118,6 +3156,7 @@
             "int: count",
             "@: args ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3132,7 +3171,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRepeat:\n    private:\n        @: operation\n        int: count\n        @: args ()\n    return: @"
+          "source_declaration": "FxRepeat:\n    @: operation\n    int: count\n    @: args ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3172,6 +3211,7 @@
             "@: finished",
             "@: initial"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3181,7 +3221,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUntil:\n    private:\n        @: step\n        @: finished\n        @: initial\n    return: @"
+          "source_declaration": "FxUntil:\n    @: step\n    @: finished\n    @: initial\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3221,6 +3261,7 @@
             "int: attempts",
             "@: args ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3235,7 +3276,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetry:\n    private:\n        @: operation\n        int: attempts\n        @: args ()\n    return: @"
+          "source_declaration": "FxRetry:\n    @: operation\n    int: attempts\n    @: args ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3285,6 +3326,7 @@
             "@: action",
             "@: arguments ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3296,7 +3338,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAround:\n    private:\n        @: acquire\n        @: release\n        @: action\n        @: arguments ()\n    return: @"
+          "source_declaration": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3335,6 +3377,7 @@
             "@: operation",
             "@: handler"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3347,7 +3390,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRecover:\n    private:\n        @: operation\n        @: handler\n    return: @"
+          "source_declaration": "FxRecover:\n    @: operation\n    @: handler\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3388,6 +3431,7 @@
             "@: after",
             "@: contract"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3400,7 +3444,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAdapter:\n    private:\n        @: operation\n        @: before\n        @: after\n        @: contract\n    return: @"
+          "source_declaration": "FxAdapter:\n    @: operation\n    @: before\n    @: after\n    @: contract\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3439,6 +3483,7 @@
             "@: operation",
             "@: permutation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3452,7 +3497,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPermute:\n    private:\n        @: operation\n        @: permutation\n    return: @"
+          "source_declaration": "FxPermute:\n    @: operation\n    @: permutation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3492,6 +3537,7 @@
             "@: accepts",
             "@: contract"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3504,7 +3550,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOverload:\n    private:\n        @: candidates\n        @: accepts\n        @: contract\n    return: @"
+          "source_declaration": "FxOverload:\n    @: candidates\n    @: accepts\n    @: contract\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3540,8 +3586,9 @@
         "contract": {
           "source": "src/generic_combinators.lmx",
           "declared_inputs": [
-            "private: @: operation"
+            "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3554,7 +3601,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPredicate:\n    private: @: operation\n    return: @"
+          "source_declaration": "FxPredicate:\n    @: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3593,6 +3640,7 @@
             "@: operation",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3605,7 +3653,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGuard:\n    private:\n        @: operation\n        @: accepts\n    return: @"
+          "source_declaration": "FxGuard:\n    @: operation\n    @: accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3644,6 +3692,7 @@
             "@: operation",
             "@: sink"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3656,7 +3705,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTrace:\n    private:\n        @: operation\n        @: sink\n    return: @"
+          "source_declaration": "FxTrace:\n    @: operation\n    @: sink\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3696,6 +3745,7 @@
             "@: pre",
             "@: post"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3708,7 +3758,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxContract:\n    private:\n        @: operation\n        @: pre\n        @: post\n    return: @"
+          "source_declaration": "FxContract:\n    @: operation\n    @: pre\n    @: post\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3747,6 +3797,7 @@
             "@: code",
             "@: overlay"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -3790,6 +3841,7 @@
         "contract": {
           "source": "src/generic_functions.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxPreparedOperands"
           ],
@@ -3837,8 +3889,9 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value"
@@ -3846,7 +3899,7 @@
           "result_declaration": "@FxMaybe",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSome:\n    private: @: value\n    required: value\n    return: @FxMaybe"
+          "source_declaration": "FxSome:\n    @: value\n    required: value\n    return: @FxMaybe"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3882,6 +3935,7 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@FxMaybe",
@@ -3923,8 +3977,9 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value"
@@ -3932,7 +3987,7 @@
           "result_declaration": "@FxResult",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOk:\n    private: @: value\n    required: value\n    return: @FxResult"
+          "source_declaration": "FxOk:\n    @: value\n    required: value\n    return: @FxResult"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3968,8 +4023,9 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [
-            "private: @: reason"
+            "@: reason"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "reason"
@@ -3977,7 +4033,7 @@
           "result_declaration": "@FxResult",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxErr:\n    private: @: reason\n    required: reason\n    return: @FxResult"
+          "source_declaration": "FxErr:\n    @: reason\n    required: reason\n    return: @FxResult"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4015,6 +4071,7 @@
           "declared_inputs": [
             "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "values"
@@ -4027,7 +4084,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxList:\n    private:\n        @: values\n    required: values\n    return: @"
+          "source_declaration": "FxList:\n    @: values\n    required: values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4063,8 +4120,9 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value"
@@ -4072,7 +4130,7 @@
           "result_declaration": "@FxBounce",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxDone:\n    private: @: value\n    required: value\n    return: @FxBounce"
+          "source_declaration": "FxDone:\n    @: value\n    required: value\n    return: @FxBounce"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4108,8 +4166,9 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [
-            "private: @: thunk"
+            "@: thunk"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -4119,7 +4178,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMore:\n    private: @: thunk\n    return: @"
+          "source_declaration": "FxMore:\n    @: thunk\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4155,8 +4214,9 @@
         "contract": {
           "source": "src/containers.lmx",
           "declared_inputs": [
-            "private: @FxBounce: current"
+            "@FxBounce: current"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -4166,7 +4226,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTrampoline:\n    private: @FxBounce: current\n    return: @"
+          "source_declaration": "FxTrampoline:\n    @FxBounce: current\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4206,6 +4266,7 @@
             "int: stop",
             "int: step 1"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "start stop"
@@ -4218,7 +4279,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqRange:\n    private:\n        int: start\n        int: stop\n        int: step 1\n    required: start stop\n    return: @"
+          "source_declaration": "FxSeqRange:\n    int: start\n    int: stop\n    int: step 1\n    required: start stop\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4259,6 +4320,7 @@
             "@: step",
             "@FxRangeProfile: profile"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "start stop step profile"
@@ -4275,7 +4337,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileRange:\n    private:\n        @: start\n        @: stop\n        @: step\n        @FxRangeProfile: profile\n    required: start stop step profile\n    return: @"
+          "source_declaration": "FxProfileRange:\n    @: start\n    @: stop\n    @: step\n    @FxRangeProfile: profile\n    required: start stop step profile\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4315,6 +4377,7 @@
             "int: begin",
             "int: end"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source begin end"
@@ -4327,7 +4390,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqSlice:\n    private:\n        @: source\n        int: begin\n        int: end\n    required: source begin end\n    return: @"
+          "source_declaration": "FxSeqSlice:\n    @: source\n    int: begin\n    int: end\n    required: source begin end\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4363,8 +4426,9 @@
         "contract": {
           "source": "src/sequences.lmx",
           "declared_inputs": [
-            "private: @: source"
+            "@: source"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source"
@@ -4377,7 +4441,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqReverse:\n    private: @: source\n    required: source\n    return: @"
+          "source_declaration": "FxSeqReverse:\n    @: source\n    required: source\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4413,8 +4477,9 @@
         "contract": {
           "source": "src/sequences.lmx",
           "declared_inputs": [
-            "private: @: parts"
+            "@: parts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "parts"
@@ -4427,7 +4492,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqConcat:\n    private: @: parts\n    required: parts\n    return: @"
+          "source_declaration": "FxSeqConcat:\n    @: parts\n    required: parts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4466,6 +4531,7 @@
             "@: source",
             "@: mask"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source mask"
@@ -4480,7 +4546,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqCompress:\n    private:\n        @: source\n        @: mask\n    required: source mask\n    return: @"
+          "source_declaration": "FxSeqCompress:\n    @: source\n    @: mask\n    required: source mask\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4519,6 +4585,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -4532,7 +4599,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqAny:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: int"
+          "source_declaration": "FxSeqAny:\n    @: items\n    @: accepts\n    required: items accepts\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4571,6 +4638,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -4584,7 +4652,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqAll:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: int"
+          "source_declaration": "FxSeqAll:\n    @: items\n    @: accepts\n    required: items accepts\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4623,6 +4691,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -4637,7 +4706,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqIndex:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxSeqIndex:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4676,6 +4745,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -4689,7 +4759,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqCount:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: int"
+          "source_declaration": "FxSeqCount:\n    @: items\n    @: accepts\n    required: items accepts\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4730,6 +4800,7 @@
             "int: end",
             "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "target begin end values"
@@ -4743,7 +4814,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqReplaceRange:\n    private:\n        @: target\n        int: begin\n        int: end\n        @: values\n    required: target begin end values\n    return: @"
+          "source_declaration": "FxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    required: target begin end values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4784,6 +4855,7 @@
             "int: end",
             "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "target begin end values"
@@ -4797,7 +4869,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqSplice:\n    private:\n        @: target\n        int: begin\n        int: end\n        @: values\n    required: target begin end values\n    return: @"
+          "source_declaration": "FxSeqSplice:\n    @: target\n    int: begin\n    int: end\n    @: values\n    required: target begin end values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4836,6 +4908,7 @@
             "@: target",
             "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "target values"
@@ -4849,7 +4922,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqAppend:\n    private:\n        @: target\n        @: values\n    required: target values\n    return: @"
+          "source_declaration": "FxSeqAppend:\n    @: target\n    @: values\n    required: target values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4889,6 +4962,7 @@
             "int: position",
             "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "target position values"
@@ -4902,7 +4976,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqInsert:\n    private:\n        @: target\n        int: position\n        @: values\n    required: target position values\n    return: @"
+          "source_declaration": "FxSeqInsert:\n    @: target\n    int: position\n    @: values\n    required: target position values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4942,6 +5016,7 @@
             "int: begin",
             "int: end"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "target begin end"
@@ -4955,7 +5030,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqDeleteAt:\n    private:\n        @: target\n        int: begin\n        int: end\n    required: target begin end\n    return: @"
+          "source_declaration": "FxSeqDeleteAt:\n    @: target\n    int: begin\n    int: end\n    required: target begin end\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4991,8 +5066,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value"
@@ -5000,7 +5076,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxLiteral:\n    private: @: value\n    required: value\n    return: @"
+          "source_declaration": "RxLiteral:\n    @: value\n    required: value\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5036,8 +5112,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: @: values"
+            "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "values"
@@ -5045,7 +5122,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMembers:\n    private: @: values\n    required: values\n    return: @"
+          "source_declaration": "RxMembers:\n    @: values\n    required: values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5081,8 +5158,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: @: values"
+            "@: values"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "values"
@@ -5090,7 +5168,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMembers:\n    private: @: values\n    required: values\n    return: @"
+          "source_declaration": "RxMembers:\n    @: values\n    required: values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5136,6 +5214,7 @@
             "@: last",
             "@: order 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first last"
@@ -5143,7 +5222,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxWithin:\n    private:\n        @: first\n        @: last\n        @: order 0\n    required: first last\n    return: @"
+          "source_declaration": "RxWithin:\n    @: first\n    @: last\n    @: order 0\n    required: first last\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5179,8 +5258,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: @: predicate"
+            "@: predicate"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "predicate"
@@ -5203,7 +5283,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSatisfy:\n    private: @: predicate\n    required: predicate\n    return: @"
+          "source_declaration": "RxSatisfy:\n    @: predicate\n    required: predicate\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5239,8 +5319,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: @: predicate"
+            "@: predicate"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "predicate"
@@ -5263,7 +5344,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxBoundaryOf:\n    private: @: predicate\n    required: predicate\n    return: @"
+          "source_declaration": "RxBoundaryOf:\n    @: predicate\n    required: predicate\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5299,8 +5380,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: []char: name"
+            "[]char: name"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "name"
@@ -5308,7 +5390,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSameAs:\n    private: []char: name\n    required: name\n    return: @"
+          "source_declaration": "RxSameAs:\n    []char: name\n    required: name\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5344,8 +5426,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: patterns"
+            "@: patterns"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "patterns"
@@ -5368,7 +5451,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSequence:\n    private: @: patterns\n    required: patterns\n    return: @"
+          "source_declaration": "RxSequence:\n    @: patterns\n    required: patterns\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5404,8 +5487,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: patterns"
+            "@: patterns"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "patterns"
@@ -5428,7 +5512,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxChoice:\n    private: @: patterns\n    required: patterns\n    return: @"
+          "source_declaration": "RxChoice:\n    @: patterns\n    required: patterns\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5469,6 +5553,7 @@
             "@: maximum unbounded",
             "int: order extendFirst"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pattern"
@@ -5491,7 +5576,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeated:\n    private:\n        @: pattern\n        int: minimum 0\n        @: maximum unbounded\n        int: order extendFirst\n    required: pattern\n    return: @"
+          "source_declaration": "RxRepeated:\n    @: pattern\n    int: minimum 0\n    @: maximum unbounded\n    int: order extendFirst\n    required: pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5527,8 +5612,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: pattern"
+            "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pattern"
@@ -5551,7 +5637,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxAtomic:\n    private: @: pattern\n    required: pattern\n    return: @"
+          "source_declaration": "RxAtomic:\n    @: pattern\n    required: pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5590,6 +5676,7 @@
             "[]char: name",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "name pattern"
@@ -5612,7 +5699,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxCapture:\n    private:\n        []char: name\n        @: pattern\n    required: name pattern\n    return: @"
+          "source_declaration": "RxCapture:\n    []char: name\n    @: pattern\n    required: name pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5648,8 +5735,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: pattern"
+            "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pattern"
@@ -5672,7 +5760,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxAhead:\n    private: @: pattern\n    required: pattern\n    return: @"
+          "source_declaration": "RxAhead:\n    @: pattern\n    required: pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5708,8 +5796,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: pattern"
+            "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pattern"
@@ -5732,7 +5821,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxNotAhead:\n    private: @: pattern\n    required: pattern\n    return: @"
+          "source_declaration": "RxNotAhead:\n    @: pattern\n    required: pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5768,8 +5857,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: pattern"
+            "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pattern"
@@ -5792,7 +5882,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxBehind:\n    private: @: pattern\n    required: pattern\n    return: @"
+          "source_declaration": "RxBehind:\n    @: pattern\n    required: pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5828,8 +5918,9 @@
         "contract": {
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
-            "private: @: pattern"
+            "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pattern"
@@ -5852,7 +5943,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxNotBehind:\n    private: @: pattern\n    required: pattern\n    return: @"
+          "source_declaration": "RxNotBehind:\n    @: pattern\n    required: pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5888,8 +5979,9 @@
         "contract": {
           "source": "src/regex/text.lmx",
           "declared_inputs": [
-            "private: []char: source"
+            "[]char: source"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source"
@@ -5897,7 +5989,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxUtf8Text:\n    private: []char: source\n    required: source\n    return: @"
+          "source_declaration": "RxUtf8Text:\n    []char: source\n    required: source\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5933,8 +6025,9 @@
         "contract": {
           "source": "src/regex/text.lmx",
           "declared_inputs": [
-            "private: []char: source"
+            "[]char: source"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source"
@@ -5942,7 +6035,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxByteText:\n    private: []char: source\n    required: source\n    return: @"
+          "source_declaration": "RxByteText:\n    []char: source\n    required: source\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5982,6 +6075,7 @@
             "@: pattern",
             "int: position"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern position"
@@ -6004,7 +6098,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMatchAt:\n    private:\n        @: source\n        @: pattern\n        int: position\n    required: source pattern position\n    return: @"
+          "source_declaration": "RxMatchAt:\n    @: source\n    @: pattern\n    int: position\n    required: source pattern position\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6043,6 +6137,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6065,7 +6160,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxWholeMatch:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: @"
+          "source_declaration": "RxWholeMatch:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6104,6 +6199,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6126,7 +6222,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxFind:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: @"
+          "source_declaration": "RxFind:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6165,6 +6261,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6187,7 +6284,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxEachMatch:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: @"
+          "source_declaration": "RxEachMatch:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6226,6 +6323,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6248,7 +6346,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxContains:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: int"
+          "source_declaration": "RxContains:\n    @: source\n    @: pattern\n    required: source pattern\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6287,6 +6385,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6309,7 +6408,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxHasPrefix:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: int"
+          "source_declaration": "RxHasPrefix:\n    @: source\n    @: pattern\n    required: source pattern\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6348,6 +6447,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6370,7 +6470,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxHasSuffix:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: int"
+          "source_declaration": "RxHasSuffix:\n    @: source\n    @: pattern\n    required: source pattern\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6409,6 +6509,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6431,7 +6532,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMatches:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: int"
+          "source_declaration": "RxMatches:\n    @: source\n    @: pattern\n    required: source pattern\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6467,8 +6568,9 @@
         "contract": {
           "source": "src/regex/operations.lmx",
           "declared_inputs": [
-            "private: @Match: result"
+            "@Match: result"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "result"
@@ -6476,7 +6578,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMatchedSpan:\n    private: @Match: result\n    required: result\n    return: @"
+          "source_declaration": "RxMatchedSpan:\n    @Match: result\n    required: result\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6512,8 +6614,9 @@
         "contract": {
           "source": "src/regex/operations.lmx",
           "declared_inputs": [
-            "private: @Match: result"
+            "@Match: result"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "result"
@@ -6521,7 +6624,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMatchedValue:\n    private: @Match: result\n    required: result\n    return: @"
+          "source_declaration": "RxMatchedValue:\n    @Match: result\n    required: result\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6560,6 +6663,7 @@
             "@Match: result",
             "[]char: name"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "result name"
@@ -6567,7 +6671,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxCaptureSpans:\n    private:\n        @Match: result\n        []char: name\n    required: result name\n    return: @"
+          "source_declaration": "RxCaptureSpans:\n    @Match: result\n    []char: name\n    required: result name\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6606,6 +6710,7 @@
             "@Match: result",
             "[]char: name"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "result name"
@@ -6613,7 +6718,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxLastCapture:\n    private:\n        @Match: result\n        []char: name\n    required: result name\n    return: @"
+          "source_declaration": "RxLastCapture:\n    @Match: result\n    []char: name\n    required: result name\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6652,6 +6757,7 @@
             "@Match: result",
             "[]char: name"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "result name"
@@ -6659,7 +6765,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxCaptureValue:\n    private:\n        @Match: result\n        []char: name\n    required: result name\n    return: @"
+          "source_declaration": "RxCaptureValue:\n    @Match: result\n    []char: name\n    required: result name\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6698,6 +6804,7 @@
             "@Match: result",
             "[]char: name"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "result name"
@@ -6705,7 +6812,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxCaptureValues:\n    private:\n        @Match: result\n        []char: name\n    required: result name\n    return: @"
+          "source_declaration": "RxCaptureValues:\n    @Match: result\n    []char: name\n    required: result name\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6751,6 +6858,7 @@
             "@: pattern",
             "@RxReplacementInput: replacement"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern replacement"
@@ -6773,7 +6881,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxReplaceFirst:\n    private:\n        @: source\n        @: pattern\n        @RxReplacementInput: replacement\n    required: source pattern replacement\n    return: @"
+          "source_declaration": "RxReplaceFirst:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    required: source pattern replacement\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6819,6 +6927,7 @@
             "@: pattern",
             "@RxReplacementInput: replacement"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern replacement"
@@ -6841,7 +6950,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxReplace:\n    private:\n        @: source\n        @: pattern\n        @RxReplacementInput: replacement\n    required: source pattern replacement\n    return: @"
+          "source_declaration": "RxReplace:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    required: source pattern replacement\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6880,6 +6989,7 @@
             "@: source",
             "@: pattern"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source pattern"
@@ -6902,7 +7012,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSplit:\n    private:\n        @: source\n        @: pattern\n    required: source pattern\n    return: @"
+          "source_declaration": "RxSplit:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6942,6 +7052,7 @@
             "int: depth",
             "[]@: right"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "right"
@@ -6964,7 +7075,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    private:\n        @: left\n        int: depth\n        []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7004,6 +7115,7 @@
             "int: depth",
             "[]@: right"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "right"
@@ -7026,7 +7138,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    private:\n        @: left\n        int: depth\n        []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7066,6 +7178,7 @@
             "int: depth",
             "[]@: right"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "right"
@@ -7088,7 +7201,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    private:\n        @: left\n        int: depth\n        []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7128,6 +7241,7 @@
             "int: depth",
             "[]@: right"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "right"
@@ -7150,7 +7264,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    private:\n        @: left\n        int: depth\n        []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    required: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7189,6 +7303,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -7202,7 +7317,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFindFirst:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxFindFirst:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7241,6 +7356,7 @@
             "@: predicates",
             "@: contract 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "predicates"
@@ -7255,7 +7371,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAllOf:\n    private:\n        @: predicates\n        @: contract 0\n    required: predicates\n    return: @"
+          "source_declaration": "FxAllOf:\n    @: predicates\n    @: contract 0\n    required: predicates\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7295,6 +7411,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second"
@@ -7308,7 +7425,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxEqualFields:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second\n    return: int"
+          "source_declaration": "FxEqualFields:\n    @: first\n    @: second\n    @: same 0\n    required: first second\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7353,6 +7470,7 @@
             "int: timeoutMs",
             "@: complete"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "request retryOn attempts delay firstDelay maxDelay timeoutMs complete"
@@ -7362,7 +7480,7 @@
             "FxIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetryPost:\n    private:\n        @: request\n        @: retryOn\n        int: attempts\n        @: delay\n        int: firstDelay\n        int: maxDelay\n        int: timeoutMs\n        @: complete\n    required: request retryOn attempts delay firstDelay maxDelay timeoutMs complete\n    return: @"
+          "source_declaration": "FxRetryPost:\n    @: request\n    @: retryOn\n    int: attempts\n    @: delay\n    int: firstDelay\n    int: maxDelay\n    int: timeoutMs\n    @: complete\n    required: request retryOn attempts delay firstDelay maxDelay timeoutMs complete\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7398,6 +7516,7 @@
         "contract": {
           "source": "src/coreComparisonExamples.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxPreparedOperands"
           ],
@@ -7449,6 +7568,7 @@
             "@: iteration",
             "@: body"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "void",
@@ -7497,6 +7617,7 @@
             "@: items",
             "@: compare"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items compare"
@@ -7511,7 +7632,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSort:\n    private:\n        @: items\n        @: compare\n    required: items compare\n    return: @"
+          "source_declaration": "FxSort:\n    @: items\n    @: compare\n    required: items compare\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7550,6 +7671,7 @@
             "@: items",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items"
@@ -7565,7 +7687,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUnique:\n    private:\n        @: items\n        @: same 0\n    required: items\n    return: @"
+          "source_declaration": "FxUnique:\n    @: items\n    @: same 0\n    required: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7604,6 +7726,7 @@
             "@: items",
             "int: count"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items count"
@@ -7616,7 +7739,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCut:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+          "source_declaration": "FxStdCut:\n    @: items\n    int: count\n    required: items count\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7655,6 +7778,7 @@
             "@: items",
             "int: count"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items count"
@@ -7667,7 +7791,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCut:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+          "source_declaration": "FxStdCut:\n    @: items\n    int: count\n    required: items count\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7706,6 +7830,7 @@
             "@: items",
             "int: count"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items count"
@@ -7718,7 +7843,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCut:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+          "source_declaration": "FxStdCut:\n    @: items\n    int: count\n    required: items count\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7757,6 +7882,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -7771,7 +7897,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPrefix:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7810,6 +7936,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -7824,7 +7951,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPrefix:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7863,6 +7990,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -7877,7 +8005,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPrefix:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7916,6 +8044,7 @@
             "@: items",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items accepts"
@@ -7937,7 +8066,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPartition:\n    private:\n        @: items\n        @: accepts\n    required: items accepts\n    return: @"
+          "source_declaration": "FxStdPartition:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7976,6 +8105,7 @@
             "@: items",
             "int: start 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items"
@@ -7997,7 +8127,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdEnumerate:\n    private:\n        @: items\n        int: start 0\n    required: items\n    return: @"
+          "source_declaration": "FxStdEnumerate:\n    @: items\n    int: start 0\n    required: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8038,6 +8168,7 @@
             "int: step 1",
             "int: partial 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items"
@@ -8052,7 +8183,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdWindows:\n    private:\n        @: items\n        int: width 2\n        int: step 1\n        int: partial 0\n    required: items\n    return: @"
+          "source_declaration": "FxStdWindows:\n    @: items\n    int: width 2\n    int: step 1\n    int: partial 0\n    required: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8092,6 +8223,7 @@
             "int: size",
             "int: strict 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items size"
@@ -8107,7 +8239,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdChunks:\n    private:\n        @: items\n        int: size\n        int: strict 0\n    required: items size\n    return: @"
+          "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict 0\n    required: items size\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8146,6 +8278,7 @@
             "@: items",
             "@: separator"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items separator"
@@ -8159,7 +8292,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdIntersperse:\n    private:\n        @: items\n        @: separator\n    required: items separator\n    return: @"
+          "source_declaration": "FxStdIntersperse:\n    @: items\n    @: separator\n    required: items separator\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8198,6 +8331,7 @@
             "@: parts",
             "@: separator"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "parts separator"
@@ -8211,7 +8345,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdJoin:\n    private:\n        @: parts\n        @: separator\n    required: parts separator\n    return: @"
+          "source_declaration": "FxStdJoin:\n    @: parts\n    @: separator\n    required: parts separator\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8250,6 +8384,7 @@
             "@: parts",
             "[]char: separator \"\""
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "parts"
@@ -8263,7 +8398,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextJoin:\n    private:\n        @: parts\n        []char: separator \"\"\n    required: parts\n    return: []char"
+          "source_declaration": "FxTextJoin:\n    @: parts\n    []char: separator \"\"\n    required: parts\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8299,8 +8434,9 @@
         "contract": {
           "source": "src/coreStandardFunctional.lmx",
           "declared_inputs": [
-            "private: @: pairs"
+            "@: pairs"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "pairs"
@@ -8313,7 +8449,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdUnzip:\n    private: @: pairs\n    required: pairs\n    return: @"
+          "source_declaration": "FxStdUnzip:\n    @: pairs\n    required: pairs\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8353,6 +8489,7 @@
             "@: seed",
             "@: step"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items seed step"
@@ -8374,7 +8511,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdRightFold:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+          "source_declaration": "FxStdRightFold:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8414,6 +8551,7 @@
             "@: seed",
             "@: step"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items seed step"
@@ -8435,7 +8573,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdRightFold:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+          "source_declaration": "FxStdRightFold:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8474,6 +8612,7 @@
             "@: items",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items transform"
@@ -8488,7 +8627,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMaybeMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+          "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8527,6 +8666,7 @@
             "@: items",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items transform"
@@ -8541,7 +8681,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMaybeMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+          "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8580,6 +8720,7 @@
             "@: items",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items transform"
@@ -8594,7 +8735,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMaybeMap:\n    private:\n        @: items\n        @: transform\n    required: items transform\n    return: @"
+          "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8634,6 +8775,7 @@
             "@: seed",
             "@: step"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items seed step"
@@ -8647,7 +8789,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMapAccum:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+          "source_declaration": "FxStdMapAccum:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8687,6 +8829,7 @@
             "@: seed",
             "@: step"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items seed step"
@@ -8700,7 +8843,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMapAccum:\n    private:\n        @: items\n        @: seed\n        @: step\n    required: items seed step\n    return: @"
+          "source_declaration": "FxStdMapAccum:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8740,6 +8883,7 @@
             "@: keyOf 0",
             "@: sameKey 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items"
@@ -8761,7 +8905,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdGroupAdjacent:\n    private:\n        @: items\n        @: keyOf 0\n        @: sameKey 0\n    required: items\n    return: @"
+          "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    required: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8800,6 +8944,7 @@
             "@: value",
             "int: count"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value count"
@@ -8811,7 +8956,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdReplicate:\n    private:\n        @: value\n        int: count\n    required: value count\n    return: @"
+          "source_declaration": "FxStdReplicate:\n    @: value\n    int: count\n    required: value count\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8851,6 +8996,7 @@
             "int: count",
             "int: rejectNegative 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items count"
@@ -8863,7 +9009,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCycle:\n    private:\n        @: items\n        int: count\n        int: rejectNegative 0\n    required: items count\n    return: @"
+          "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative 0\n    required: items count\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8903,6 +9049,7 @@
             "int: count",
             "int: rejectNegative 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items count"
@@ -8915,7 +9062,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextCycle:\n    private:\n        []char: items\n        int: count\n        int: rejectNegative 0\n    required: items count\n    return: []char"
+          "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative 0\n    required: items count\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8954,6 +9101,7 @@
             "@: rows",
             "@: operation"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "rows operation"
@@ -8967,7 +9115,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdStarMap:\n    private:\n        @: rows\n        @: operation\n    required: rows operation\n    return: @"
+          "source_declaration": "FxStdStarMap:\n    @: rows\n    @: operation\n    required: rows operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9007,6 +9155,7 @@
             "@: second",
             "@: fill"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second fill"
@@ -9019,7 +9168,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdZipLongest:\n    private:\n        @: first\n        @: second\n        @: fill\n    required: first second fill\n    return: @"
+          "source_declaration": "FxStdZipLongest:\n    @: first\n    @: second\n    @: fill\n    required: first second fill\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9058,6 +9207,7 @@
             "@: next",
             "int: limit -1"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "next"
@@ -9072,7 +9222,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCollect:\n    private:\n        @: next\n        int: limit -1\n    required: next\n    return: @"
+          "source_declaration": "FxStdCollect:\n    @: next\n    int: limit -1\n    required: next\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9112,6 +9262,7 @@
             "@: value",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items value"
@@ -9126,7 +9277,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMembership:\n    private:\n        @: items\n        @: value\n        @: same 0\n    required: items value\n    return: int"
+          "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same 0\n    required: items value\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9166,6 +9317,7 @@
             "@: value",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items value "
@@ -9187,7 +9339,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdAdjoin:\n    private:\n        @: items\n        @: value\n        @: same 0\n    required: items value \n    return: @"
+          "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same 0\n    required: items value \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9227,6 +9379,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second "
@@ -9248,7 +9401,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9288,6 +9441,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second "
@@ -9309,7 +9463,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9349,6 +9503,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second "
@@ -9370,7 +9525,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9410,6 +9565,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second "
@@ -9431,7 +9587,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9471,6 +9627,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second "
@@ -9492,7 +9649,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSubset:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: int"
+          "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9531,6 +9688,7 @@
             "@FxMaybe: input",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input transform"
@@ -9542,7 +9700,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMapOption:\n    private:\n        @FxMaybe: input\n        @: transform\n    required: input transform\n    return: @"
+          "source_declaration": "FxMapOption:\n    @FxMaybe: input\n    @: transform\n    required: input transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9581,6 +9739,7 @@
             "@FxMaybe: input",
             "@: accepts"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input accepts"
@@ -9594,7 +9753,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFilterOption:\n    private:\n        @FxMaybe: input\n        @: accepts\n    required: input accepts\n    return: @"
+          "source_declaration": "FxFilterOption:\n    @FxMaybe: input\n    @: accepts\n    required: input accepts\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9633,6 +9792,7 @@
             "@FxMaybe: input",
             "@: fallback"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input fallback"
@@ -9640,7 +9800,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOrElse:\n    private:\n        @FxMaybe: input\n        @: fallback\n    required: input fallback\n    return: @"
+          "source_declaration": "FxOrElse:\n    @FxMaybe: input\n    @: fallback\n    required: input fallback\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9679,6 +9839,7 @@
             "@FxMaybe: input",
             "@: fallback"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input fallback"
@@ -9690,7 +9851,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOrElseGet:\n    private:\n        @FxMaybe: input\n        @: fallback\n    required: input fallback\n    return: @"
+          "source_declaration": "FxOrElseGet:\n    @FxMaybe: input\n    @: fallback\n    required: input fallback\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9729,6 +9890,7 @@
             "@FxMaybe: input",
             "@: fallback"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input fallback"
@@ -9740,7 +9902,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOrElseOption:\n    private:\n        @FxMaybe: input\n        @: fallback\n    required: input fallback\n    return: @"
+          "source_declaration": "FxOrElseOption:\n    @FxMaybe: input\n    @: fallback\n    required: input fallback\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9780,6 +9942,7 @@
             "@: whenEmpty",
             "@: whenPresent"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input whenEmpty whenPresent"
@@ -9791,7 +9954,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFoldOption:\n    private:\n        @FxMaybe: input\n        @: whenEmpty\n        @: whenPresent\n    required: input whenEmpty whenPresent\n    return: @"
+          "source_declaration": "FxFoldOption:\n    @FxMaybe: input\n    @: whenEmpty\n    @: whenPresent\n    required: input whenEmpty whenPresent\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9827,8 +9990,9 @@
         "contract": {
           "source": "src/coreStandardObjects.lmx",
           "declared_inputs": [
-            "private: @FxMaybe: input"
+            "@FxMaybe: input"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input"
@@ -9836,7 +10000,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFlattenOption:\n    private: @FxMaybe: input\n    required: input\n    return: @"
+          "source_declaration": "FxFlattenOption:\n    @FxMaybe: input\n    required: input\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9875,6 +10039,7 @@
             "@FxResult: input",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input transform"
@@ -9886,7 +10051,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMapResult:\n    private:\n        @FxResult: input\n        @: transform\n    required: input transform\n    return: @"
+          "source_declaration": "FxMapResult:\n    @FxResult: input\n    @: transform\n    required: input transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9925,6 +10090,7 @@
             "@FxResult: input",
             "@: transform"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input transform"
@@ -9936,7 +10102,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMapErr:\n    private:\n        @FxResult: input\n        @: transform\n    required: input transform\n    return: @"
+          "source_declaration": "FxMapErr:\n    @FxResult: input\n    @: transform\n    required: input transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9975,6 +10141,7 @@
             "@FxResult: input",
             "@: fallback"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input fallback"
@@ -9986,7 +10153,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOrElseResult:\n    private:\n        @FxResult: input\n        @: fallback\n    required: input fallback\n    return: @"
+          "source_declaration": "FxOrElseResult:\n    @FxResult: input\n    @: fallback\n    required: input fallback\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10026,6 +10193,7 @@
             "@: onError",
             "@: onSuccess"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "input onError onSuccess"
@@ -10037,7 +10205,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFoldResult:\n    private:\n        @FxResult: input\n        @: onError\n        @: onSuccess\n    required: input onError onSuccess\n    return: @"
+          "source_declaration": "FxFoldResult:\n    @FxResult: input\n    @: onError\n    @: onSuccess\n    required: input onError onSuccess\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10076,6 +10244,7 @@
             "@: operation",
             "@: args ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "operation"
@@ -10087,7 +10256,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAttemptResult:\n    private:\n        @: operation\n        @: args ()\n    required: operation\n    return: @"
+          "source_declaration": "FxAttemptResult:\n    @: operation\n    @: args ()\n    required: operation\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10126,6 +10295,7 @@
             "@: value",
             "@: action"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value action"
@@ -10137,7 +10307,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTap:\n    private:\n        @: value\n        @: action\n    required: value action\n    return: @"
+          "source_declaration": "FxTap:\n    @: value\n    @: action\n    required: value action\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10173,6 +10343,7 @@
         "contract": {
           "source": "src/coreStandardObjects.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy(FxFieldArguments)"
           ],
@@ -10222,6 +10393,7 @@
         "contract": {
           "source": "src/coreStandardObjects.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy(FxFieldArguments)"
           ],
@@ -10271,6 +10443,7 @@
         "contract": {
           "source": "src/coreStandardObjects.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy(FxFieldArguments)"
           ],
@@ -10325,6 +10498,7 @@
             "@: same 0",
             "int: keyIndex 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "rows key "
@@ -10339,7 +10513,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAssoc:\n    private:\n        @: rows\n        @: key\n        @: same 0\n        int: keyIndex 0\n    required: rows key \n    return: @"
+          "source_declaration": "FxAssoc:\n    @: rows\n    @: key\n    @: same 0\n    int: keyIndex 0\n    required: rows key \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10379,6 +10553,7 @@
             "@: values",
             "@: tail ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "keys values"
@@ -10392,7 +10567,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPairlis:\n    private:\n        @: keys\n        @: values\n        @: tail ()\n    required: keys values\n    return: @"
+          "source_declaration": "FxPairlis:\n    @: keys\n    @: values\n    @: tail ()\n    required: keys values\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10432,6 +10607,7 @@
             "@: key",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "properties key "
@@ -10446,7 +10622,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetProperty:\n    private:\n        @: properties\n        @: key\n        @: same 0\n    required: properties key \n    return: @"
+          "source_declaration": "FxGetProperty:\n    @: properties\n    @: key\n    @: same 0\n    required: properties key \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10487,6 +10663,7 @@
             "@: value",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "properties key value "
@@ -10503,7 +10680,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSetProperty:\n    private:\n        @: properties\n        @: key\n        @: value\n        @: same 0\n    required: properties key value \n    return: @"
+          "source_declaration": "FxSetProperty:\n    @: properties\n    @: key\n    @: value\n    @: same 0\n    required: properties key value \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10543,6 +10720,7 @@
             "@: key",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "properties key "
@@ -10559,7 +10737,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRemoveProperty:\n    private:\n        @: properties\n        @: key\n        @: same 0\n    required: properties key \n    return: int"
+          "source_declaration": "FxRemoveProperty:\n    @: properties\n    @: key\n    @: same 0\n    required: properties key \n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10599,6 +10777,7 @@
             "@: indicators",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "properties indicators "
@@ -10613,7 +10792,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetProperties:\n    private:\n        @: properties\n        @: indicators\n        @: same 0\n    required: properties indicators \n    return: @"
+          "source_declaration": "FxGetProperties:\n    @: properties\n    @: indicators\n    @: same 0\n    required: properties indicators \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10652,6 +10831,7 @@
             "@: operation",
             "int: priority"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "operation priority"
@@ -10665,7 +10845,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAsOperand:\n    private:\n        @: operation\n        int: priority\n    required: operation priority\n    return: @"
+          "source_declaration": "FxAsOperand:\n    @: operation\n    int: priority\n    required: operation priority\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10705,6 +10885,7 @@
             "@: second",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second "
@@ -10719,7 +10900,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMismatch:\n    private:\n        @: first\n        @: second\n        @: same 0\n    required: first second \n    return: @"
+          "source_declaration": "FxMismatch:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10760,6 +10941,7 @@
             "@: same 0",
             "int: start 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items pattern"
@@ -10774,7 +10956,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSearchSequence:\n    private:\n        @: items\n        @: pattern\n        @: same 0\n        int: start 0\n    required: items pattern\n    return: @"
+          "source_declaration": "FxSearchSequence:\n    @: items\n    @: pattern\n    @: same 0\n    int: start 0\n    required: items pattern\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10815,6 +10997,7 @@
             "@: newValue",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items oldValue newValue "
@@ -10830,7 +11013,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSubstitute:\n    private:\n        @: items\n        @: oldValue\n        @: newValue\n        @: same 0\n    required: items oldValue newValue \n    return: @"
+          "source_declaration": "FxSubstitute:\n    @: items\n    @: oldValue\n    @: newValue\n    @: same 0\n    required: items oldValue newValue \n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10871,6 +11054,7 @@
             "int: start 0",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text part"
@@ -10884,7 +11068,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIndexOf:\n    private:\n        @: text\n        @: part\n        int: start 0\n        @: same 0\n    required: text part\n    return: int"
+          "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start 0\n    @: same 0\n    required: text part\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10925,6 +11109,7 @@
             "int: start length(text)",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text part"
@@ -10938,7 +11123,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLastIndexOf:\n    private:\n        @: text\n        @: part\n        int: start length(text)\n        @: same 0\n    required: text part\n    return: int"
+          "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start length(text)\n    @: same 0\n    required: text part\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10978,6 +11163,7 @@
             "@: second",
             "@: order 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second"
@@ -10991,7 +11177,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxCompare:\n    private:\n        @: first\n        @: second\n        @: order 0\n    required: first second\n    return: int"
+          "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order 0\n    required: first second\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11027,6 +11213,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxTrimInputs"
           ],
@@ -11083,6 +11270,7 @@
             "@: predicate 0",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text"
@@ -11098,7 +11286,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    private:\n        []char: text\n        []char: chars \" \\t\\r\\n\\v\\f\"\n        @: predicate 0\n        @: same 0\n    required: text\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars \" \\t\\r\\n\\v\\f\"\n    @: predicate 0\n    @: same 0\n    required: text\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11134,6 +11322,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxTrimInputs"
           ],
@@ -11190,6 +11379,7 @@
             "@: predicate 0",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text"
@@ -11205,7 +11395,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    private:\n        []char: text\n        []char: chars \" \\t\\r\\n\\v\\f\"\n        @: predicate 0\n        @: same 0\n    required: text\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars \" \\t\\r\\n\\v\\f\"\n    @: predicate 0\n    @: same 0\n    required: text\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11241,6 +11431,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxTrimInputs"
           ],
@@ -11297,6 +11488,7 @@
             "@: predicate 0",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text"
@@ -11312,7 +11504,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    private:\n        []char: text\n        []char: chars \" \\t\\r\\n\\v\\f\"\n        @: predicate 0\n        @: same 0\n    required: text\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars \" \\t\\r\\n\\v\\f\"\n    @: predicate 0\n    @: same 0\n    required: text\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11348,6 +11540,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxPadInputs"
           ],
@@ -11400,6 +11593,7 @@
             "int: width",
             "[]char: fill \" \""
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text width"
@@ -11412,7 +11606,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextPad:\n    private:\n        []char: text\n        int: width\n        []char: fill \" \"\n    required: text width\n    return: []char"
+          "source_declaration": "FxTextPad:\n    []char: text\n    int: width\n    []char: fill \" \"\n    required: text width\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11448,6 +11642,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxPadInputs"
           ],
@@ -11500,6 +11695,7 @@
             "int: width",
             "[]char: fill \" \""
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text width"
@@ -11512,7 +11708,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextPad:\n    private:\n        []char: text\n        int: width\n        []char: fill \" \"\n    required: text width\n    return: []char"
+          "source_declaration": "FxTextPad:\n    []char: text\n    int: width\n    []char: fill \" \"\n    required: text width\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11553,6 +11749,7 @@
             "@: to",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "text from to"
@@ -11569,7 +11766,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTranslate:\n    private:\n        @: text\n        @: from\n        @: to\n        @: same 0\n    required: text from to\n    return: @"
+          "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same 0\n    required: text from to\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11608,6 +11805,7 @@
             "bigint: value",
             "int: base 10"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "[]char",
@@ -11619,7 +11817,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFormat:\n    private:\n        bigint: value\n        int: base 10\n    return: []char"
+          "source_declaration": "FxFormat:\n    bigint: value\n    int: base 10\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11659,6 +11857,7 @@
             "@: profile",
             "@: arguments ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value profile"
@@ -11672,7 +11871,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileFormat:\n    private:\n        @: value\n        @: profile\n        @: arguments ()\n    required: value profile\n    return: @"
+          "source_declaration": "FxProfileFormat:\n    @: value\n    @: profile\n    @: arguments ()\n    required: value profile\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11711,6 +11910,7 @@
             "[]char: text",
             "int: base 10"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "bigint",
@@ -11725,7 +11925,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxParse:\n    private:\n        []char: text\n        int: base 10\n    return: bigint"
+          "source_declaration": "FxParse:\n    []char: text\n    int: base 10\n    return: bigint"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11765,6 +11965,7 @@
             "@: profile",
             "@: arguments ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "source profile"
@@ -11778,7 +11979,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileParse:\n    private:\n        @: source\n        @: profile\n        @: arguments ()\n    required: source profile\n    return: @"
+          "source_declaration": "FxProfileParse:\n    @: source\n    @: profile\n    @: arguments ()\n    required: source profile\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11814,6 +12015,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxAffixInputs"
           ],
@@ -11864,6 +12066,7 @@
         "contract": {
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [],
+          "computed_type_inputs": [],
           "declaration_copies": [
             "copy: FxAffixInputs"
           ],
@@ -11917,6 +12120,7 @@
             "@: items",
             "@: initial (0 record)"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -11924,7 +12128,7 @@
             "FxRecordArity"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSum:\n    private:\n        @: items\n        @: initial (0 record)\n    return: @"
+          "source_declaration": "FxSum:\n    @: items\n    @: initial (0 record)\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11963,6 +12167,7 @@
             "@: items",
             "@: initial (1 record)"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -11970,7 +12175,7 @@
             "FxRecordArity"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProduct:\n    private:\n        @: items\n        @: initial (1 record)\n    return: @"
+          "source_declaration": "FxProduct:\n    @: items\n    @: initial (1 record)\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12006,8 +12211,9 @@
         "contract": {
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
-            "private: @: items"
+            "@: items"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -12019,7 +12225,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMinimum:\n    private: @: items\n    return: @"
+          "source_declaration": "FxMinimum:\n    @: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12055,8 +12261,9 @@
         "contract": {
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
-            "private: @: items"
+            "@: items"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -12068,7 +12275,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMaximum:\n    private: @: items\n    return: @"
+          "source_declaration": "FxMaximum:\n    @: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12104,8 +12311,9 @@
         "contract": {
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
-            "private: @: items"
+            "@: items"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "int",
@@ -12117,7 +12325,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxArgMin:\n    private: @: items\n    return: int"
+          "source_declaration": "FxArgMin:\n    @: items\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12153,8 +12361,9 @@
         "contract": {
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
-            "private: @: items"
+            "@: items"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "int",
@@ -12166,7 +12375,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxArgMax:\n    private: @: items\n    return: int"
+          "source_declaration": "FxArgMax:\n    @: items\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12202,8 +12411,9 @@
         "contract": {
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
-            "private: @: items"
+            "@: items"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -12215,7 +12425,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxExtrema:\n    private: @: items\n    return: @"
+          "source_declaration": "FxExtrema:\n    @: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12254,12 +12464,13 @@
             "@: first",
             "@: second"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMin:\n    private:\n        @: first\n        @: second\n    return: @"
+          "source_declaration": "FxMin:\n    @: first\n    @: second\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12298,12 +12509,13 @@
             "@: first",
             "@: second"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMax:\n    private:\n        @: first\n        @: second\n    return: @"
+          "source_declaration": "FxMax:\n    @: first\n    @: second\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12342,12 +12554,13 @@
             "@: first",
             "@: second"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMinMax:\n    private:\n        @: first\n        @: second\n    return: @"
+          "source_declaration": "FxMinMax:\n    @: first\n    @: second\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12387,6 +12600,7 @@
             "@: lower",
             "@: upper"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -12394,7 +12608,7 @@
             "NumericDomain"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxClamp:\n    private:\n        @: value\n        @: lower\n        @: upper\n    return: @"
+          "source_declaration": "FxClamp:\n    @: value\n    @: lower\n    @: upper\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12430,14 +12644,15 @@
         "contract": {
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "int",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSign:\n    private: @: value\n    return: int"
+          "source_declaration": "FxSign:\n    @: value\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12476,12 +12691,13 @@
             "bigint: first",
             "bigint: second"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "bigint",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGcd:\n    private:\n        bigint: first\n        bigint: second\n    return: bigint"
+          "source_declaration": "FxGcd:\n    bigint: first\n    bigint: second\n    return: bigint"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12520,12 +12736,13 @@
             "bigint: first",
             "bigint: second"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "bigint",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLcm:\n    private:\n        bigint: first\n        bigint: second\n    return: bigint"
+          "source_declaration": "FxLcm:\n    bigint: first\n    bigint: second\n    return: bigint"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12564,6 +12781,7 @@
             "bigint: dividend",
             "bigint: divisor"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
@@ -12571,7 +12789,7 @@
             "NumericDomain"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxDivMod:\n    private:\n        bigint: dividend\n        bigint: divisor\n    return: @"
+          "source_declaration": "FxDivMod:\n    bigint: dividend\n    bigint: divisor\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12607,8 +12825,9 @@
         "contract": {
           "source": "src/operation_forms.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value"
@@ -12616,7 +12835,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxValueType:\n    private: @: value\n    required: value\n    return: @"
+          "source_declaration": "FxValueType:\n    @: value\n    required: value\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12652,8 +12871,9 @@
         "contract": {
           "source": "src/regex/source.lmx",
           "declared_inputs": [
-            "private: @: items"
+            "@: items"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items"
@@ -12676,7 +12896,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxArrayView:\n    private: @: items\n    required: items\n    return: @"
+          "source_declaration": "RxArrayView:\n    @: items\n    required: items\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12712,8 +12932,9 @@
         "contract": {
           "source": "src/regex/primitives.lmx",
           "declared_inputs": [
-            "private: @: value"
+            "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value"
@@ -12721,7 +12942,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxElement:\n    private: @: value\n    required: value\n    return: @"
+          "source_declaration": "RxElement:\n    @: value\n    required: value\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12762,6 +12983,7 @@
             "@: projection 0",
             "@: same 0"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "first second"
@@ -12775,7 +12997,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxEquals:\n    private:\n        @: first\n        @: second\n        @: projection 0\n        @: same 0\n    required: first second\n    return: int"
+          "source_declaration": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    required: first second\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12818,6 +13040,7 @@
             "@: value",
             "@: stages"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "value stages"
@@ -12831,7 +13054,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPipe:\n    private:\n        @: value\n        @: stages\n    required: value stages\n    return: @"
+          "source_declaration": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12874,6 +13097,7 @@
             "@: delay 0",
             "@: arguments ()"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "operation retryOn limit"
@@ -12889,7 +13113,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetryValue:\n    private:\n        @: operation\n        @: retryOn\n        int: limit\n        @: delay 0\n        @: arguments ()\n    required: operation retryOn limit\n    return: @"
+          "source_declaration": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    required: operation retryOn limit\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12928,6 +13152,7 @@
             "@: target",
             "@: value"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "target value"
@@ -12940,7 +13165,7 @@
             "SequenceElement"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxArrayFill:\n    private:\n        @: target\n        @: value\n    required: target value\n    return: @"
+          "source_declaration": "FxArrayFill:\n    @: target\n    @: value\n    required: target value\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12980,6 +13205,7 @@
             "@: needle",
             "@: less"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items needle less"
@@ -12993,7 +13219,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLowerBound:\n    private:\n        @: items\n        @: needle\n        @: less\n    required: items needle less\n    return: int"
+          "source_declaration": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    required: items needle less\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -13032,6 +13258,7 @@
             "@: items",
             "int: count"
           ],
+          "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [
             "items count"
@@ -13044,7 +13271,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqLast:\n    private:\n        @: items\n        int: count\n    required: items count\n    return: @"
+          "source_declaration": "FxSeqLast:\n    @: items\n    int: count\n    required: items count\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },

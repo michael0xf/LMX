@@ -16,7 +16,7 @@ Application:
     @: save
     return: int
     submit:
-        save()
+        save(order := order)
         return: order\total()
     demo:
         return: submit(Order; Repository\save)

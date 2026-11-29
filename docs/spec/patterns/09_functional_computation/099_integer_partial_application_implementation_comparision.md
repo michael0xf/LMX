@@ -14,21 +14,20 @@
 
 ```lmx
 FxPartial:
-    private:
-        @: operation
-        @: prefix
+    @: operation
+    @: prefix
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        private: @: info FxKernel\signature(subject := operation)
-        private: int: n length(info\inputTypes)
-        private: int: k length(prefix)
+        @: info FxKernel\signature(subject := operation)
+        int: n length(info\inputTypes)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        private: @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        private: @: contract FxSignatures\make(remaining; info\resultType)
-        private: @: policy FxPrefixPolicy\make(operation; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
+        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
+        @: contract FxSignatures\make(remaining; info\resultType)
+        @: policy FxPrefixPolicy\make(operation; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 ```
 
@@ -88,7 +87,7 @@ object Partial {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 533 | 17 |
+| LMX — общая реализация | 469 | 16 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 
@@ -98,7 +97,7 @@ object Partial {
 
 ## Семантические границы
 
-Все три реализации допускают пустой/полный префикс, разнородные значения, независимые захваты, ссылочную идентичность и void/Unit. Haskell/Scala отвергают неверные формы статически, а нулевой вызов получает Nil/EmptyTuple. LMX проверяет во время выполнения и дополнительно сохраняет defaults/private/dynamic binding исходного callable. Foreign Callable — только сравнение реализации; usage его не импортирует.
+Все три реализации допускают пустой/полный префикс, разнородные значения, независимые захваты, ссылочную идентичность и void/Unit. Haskell/Scala отвергают неверные формы статически, а нулевой вызов получает Nil/EmptyTuple. LMX проверяет во время выполнения и дополнительно сохраняет defaults и принимающий dynamic исходного callable. Foreign Callable — только сравнение реализации; usage его не импортирует.
 
 [Ошибки и Message/post](FAILURE_BOUNDARIES.md). [Общие зависимости](IMPLEMENTATION_DEPENDENCIES.md).
 
@@ -110,7 +109,7 @@ General partial(F;prefix): an arbitrary heterogeneous signature, 0≤k≤N, exac
 
 **Expected.** The general case retains input order/types, exact R and declared failures. The addition client yields 6,101,6. N=0 produces a nullary callable; k>N fails before publishing a result.
 
-**Limits.** All three implementations cover empty/full prefixes, heterogeneous records, independent captures, reference identity and void/Unit results. Haskell and Scala reject incompatible prefix shapes statically and use Nil/EmptyTuple for nullary calls. LMX checks at runtime and also preserves declaration-specific defaults/private/dynamic binding through its adapters. The typed foreign Callable is a comparison implementation, never an imported usage dependency.
+**Limits.** All three implementations cover empty/full prefixes, heterogeneous records, independent captures, reference identity and void/Unit results. Haskell and Scala reject incompatible prefix shapes statically and use Nil/EmptyTuple for nullary calls. LMX checks at runtime and also preserves declaration-specific defaults and receiver-side dynamic binding through its adapters. The typed foreign Callable is a comparison implementation, never an imported usage dependency.
 
 Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.
 

@@ -1,4 +1,7 @@
 LowerBoundStep:
+    @: items
+    @: needle
+    @: less
     int: low
     int: high
     return: int
@@ -10,8 +13,8 @@ LowerBoundStep:
         @: item FxSeqRead\read(items; middle)
         @: flag FxApply\apply(less; FxTwo\make(item; needle))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(middle + 1; high)
-        return: search(low; middle)
+            return: search(items; needle; less; middle + 1; high)
+        return: search(items; needle; less; low; middle)
 
 LowerBound:
     @: items
@@ -21,4 +24,4 @@ LowerBound:
     run:
         throws: copy(FxSeqInfo\get\throws) copy(LowerBoundStep\search\throws)
         FxSeqInfo\get(items)
-        return: LowerBoundStep\search(0; length(items))
+        return: LowerBoundStep\search(items; needle; less; 0; length(items))

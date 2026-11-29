@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/documents_ezxml.lmx; CallRequest validation is per entry.
 C99Calls_documents_ezxml:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_5e5993d402406093:
@@ -178,15 +178,15 @@ C99Calls_documents_ezxml:
 
 # capi_5e5993d402406093 | ezxml_add_child | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5e5993d402406093:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\Pointer: arg_name
-    private: size_t: arg_off
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\Pointer: arg_name
+    size_t: arg_off
     required: context arg_xml arg_name arg_off
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_name
@@ -196,14 +196,14 @@ C99Typed_capi_5e5993d402406093:
 
 # capi_d40db43917262b03 | ezxml_attr | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d40db43917262b03:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\Pointer: arg_attr
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\Pointer: arg_attr
     required: context arg_xml arg_attr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_attr
@@ -212,14 +212,14 @@ C99Typed_capi_d40db43917262b03:
 
 # capi_992928b90745f64e | ezxml_child | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_992928b90745f64e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\Pointer: arg_name
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\Pointer: arg_name
     required: context arg_xml arg_name
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_name
@@ -228,13 +228,13 @@ C99Typed_capi_992928b90745f64e:
 
 # capi_23e3cb58bf89e52b | ezxml_cut | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_23e3cb58bf89e52b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
     required: context arg_xml
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_xml
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -242,13 +242,13 @@ C99Typed_capi_23e3cb58bf89e52b:
 
 # capi_faee904cba24c597 | ezxml_error | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_faee904cba24c597:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
     required: context arg_xml
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_xml
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -256,13 +256,13 @@ C99Typed_capi_faee904cba24c597:
 
 # capi_29727c81456c35c2 | ezxml_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_29727c81456c35c2:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
     required: context arg_xml
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_xml
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -270,14 +270,14 @@ C99Typed_capi_29727c81456c35c2:
 
 # capi_e15635c914c8e95e | ezxml_get | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e15635c914c8e95e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: []@: arg_varargs
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    []@: arg_varargs
     required: context arg_xml arg_varargs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_varargs
@@ -286,14 +286,14 @@ C99Typed_capi_e15635c914c8e95e:
 
 # capi_e808c9fb7010b0a3 | ezxml_idx | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e808c9fb7010b0a3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: int: arg_idx
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    int: arg_idx
     required: context arg_xml arg_idx
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_idx
@@ -302,15 +302,15 @@ C99Typed_capi_e808c9fb7010b0a3:
 
 # capi_6f2046823b043242 | ezxml_insert | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6f2046823b043242:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\NativeValue: arg_dest
-    private: size_t: arg_off
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\NativeValue: arg_dest
+    size_t: arg_off
     required: context arg_xml arg_dest arg_off
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_dest
@@ -320,13 +320,13 @@ C99Typed_capi_6f2046823b043242:
 
 # capi_9bc2d779acaa09fb | ezxml_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9bc2d779acaa09fb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_name
+    @: context
+    @BridgeAbi\Pointer: arg_name
     required: context arg_name
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_name
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -334,13 +334,13 @@ C99Typed_capi_9bc2d779acaa09fb:
 
 # capi_e05c0ef009c8dde9 | ezxml_parse_fd | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e05c0ef009c8dde9:
-    private: @: context
-    private: int: arg_fd
+    @: context
+    int: arg_fd
     required: context arg_fd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_fd
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -348,13 +348,13 @@ C99Typed_capi_e05c0ef009c8dde9:
 
 # capi_465a455d60beba97 | ezxml_parse_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_465a455d60beba97:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_file
+    @: context
+    @BridgeAbi\Pointer: arg_file
     required: context arg_file
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_file
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -362,13 +362,13 @@ C99Typed_capi_465a455d60beba97:
 
 # capi_1db9d26b8a0fa878 | ezxml_parse_fp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1db9d26b8a0fa878:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_fp
+    @: context
+    @BridgeAbi\Pointer: arg_fp
     required: context arg_fp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_fp
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -376,14 +376,14 @@ C99Typed_capi_1db9d26b8a0fa878:
 
 # capi_fda3a8e750816438 | ezxml_parse_str | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fda3a8e750816438:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_s
-    private: size_t: arg_len
+    @: context
+    @BridgeAbi\Pointer: arg_s
+    size_t: arg_len
     required: context arg_s arg_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_s
         argumentsVector[1] := arg_len
@@ -392,14 +392,14 @@ C99Typed_capi_fda3a8e750816438:
 
 # capi_98090be0e798bf9f | ezxml_pi | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_98090be0e798bf9f:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\Pointer: arg_target
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\Pointer: arg_target
     required: context arg_xml arg_target
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_target
@@ -408,15 +408,15 @@ C99Typed_capi_98090be0e798bf9f:
 
 # capi_de5b4a1fa60dd301 | ezxml_set_attr | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_de5b4a1fa60dd301:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\Pointer: arg_name
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\Pointer: arg_name
+    @BridgeAbi\Pointer: arg_value
     required: context arg_xml arg_name arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_name
@@ -426,14 +426,14 @@ C99Typed_capi_de5b4a1fa60dd301:
 
 # capi_bbe2b58e6c125af7 | ezxml_set_flag | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bbe2b58e6c125af7:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: short: arg_flag
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    short: arg_flag
     required: context arg_xml arg_flag
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_flag
@@ -442,14 +442,14 @@ C99Typed_capi_bbe2b58e6c125af7:
 
 # capi_d1e703225cac16c7 | ezxml_set_txt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d1e703225cac16c7:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
-    private: @BridgeAbi\Pointer: arg_txt
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
+    @BridgeAbi\Pointer: arg_txt
     required: context arg_xml arg_txt
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_xml
         argumentsVector[1] := arg_txt
@@ -458,13 +458,13 @@ C99Typed_capi_d1e703225cac16c7:
 
 # capi_3f78ca0b18a71760 | ezxml_toxml | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3f78ca0b18a71760:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_xml
+    @: context
+    @BridgeAbi\NativeValue: arg_xml
     required: context arg_xml
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_xml
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

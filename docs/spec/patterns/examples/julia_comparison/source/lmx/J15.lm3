@@ -1,4 +1,5 @@
 Above:
+    int: limit
     int: value
     return: int
     accepts:
@@ -9,5 +10,5 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(index\throws)
-        return: index(xs; Above\accepts)
+        throws: copy(partial\throws) copy(index\throws)
+        return: index(xs; partial(Above\accepts; (limit)))

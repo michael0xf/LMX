@@ -3,10 +3,10 @@
 Replacer:
     int: calls 0
     Apply:
-        private: @Match: matched
+        @Match: matched
         return: []char
         replace:
-            private: @: owner parent()
+            @: owner parent()
             owner\calls += 1
             return: "abc"
 

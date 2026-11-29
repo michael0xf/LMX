@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/geospatial_shapelib.lmx; CallRequest validation is per entry.
 C99Calls_geospatial_shapelib:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_e62ed04d199d72a8:
@@ -691,17 +691,17 @@ C99Calls_geospatial_shapelib:
 
 # capi_e62ed04d199d72a8 | DBFAddField | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e62ed04d199d72a8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: @BridgeAbi\Pointer: arg_pszFieldName
-    private: @BridgeAbi\NativeValue: arg_eType
-    private: int: arg_nWidth
-    private: int: arg_nDecimals
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    @BridgeAbi\Pointer: arg_pszFieldName
+    @BridgeAbi\NativeValue: arg_eType
+    int: arg_nWidth
+    int: arg_nDecimals
     required: context arg_hDBF arg_pszFieldName arg_eType arg_nWidth arg_nDecimals
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_pszFieldName
@@ -713,17 +713,17 @@ C99Typed_capi_e62ed04d199d72a8:
 
 # capi_6311a53e49a54560 | DBFAddNativeFieldType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6311a53e49a54560:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: @BridgeAbi\Pointer: arg_pszFieldName
-    private: char: arg_chType
-    private: int: arg_nWidth
-    private: int: arg_nDecimals
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    @BridgeAbi\Pointer: arg_pszFieldName
+    char: arg_chType
+    int: arg_nWidth
+    int: arg_nDecimals
     required: context arg_hDBF arg_pszFieldName arg_chType arg_nWidth arg_nDecimals
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_pszFieldName
@@ -735,18 +735,18 @@ C99Typed_capi_6311a53e49a54560:
 
 # capi_f2143ce33fd2ba06 | DBFAlterFieldDefn | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f2143ce33fd2ba06:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_iField
-    private: @BridgeAbi\Pointer: arg_pszFieldName
-    private: char: arg_chType
-    private: int: arg_nWidth
-    private: int: arg_nDecimals
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_iField
+    @BridgeAbi\Pointer: arg_pszFieldName
+    char: arg_chType
+    int: arg_nWidth
+    int: arg_nDecimals
     required: context arg_psDBF arg_iField arg_pszFieldName arg_chType arg_nWidth arg_nDecimals
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_iField
@@ -759,14 +759,14 @@ C99Typed_capi_f2143ce33fd2ba06:
 
 # capi_118b2ecd01496d0c | DBFCloneEmpty | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_118b2ecd01496d0c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: @BridgeAbi\Pointer: arg_pszFilename
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    @BridgeAbi\Pointer: arg_pszFilename
     required: context arg_psDBF arg_pszFilename
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_pszFilename
@@ -775,13 +775,13 @@ C99Typed_capi_118b2ecd01496d0c:
 
 # capi_69b74a21db160888 | DBFClose | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_69b74a21db160888:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
     required: context arg_hDBF
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hDBF
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -789,13 +789,13 @@ C99Typed_capi_69b74a21db160888:
 
 # capi_43432f4ea6b843f3 | DBFCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_43432f4ea6b843f3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszDBFFile
+    @: context
+    @BridgeAbi\Pointer: arg_pszDBFFile
     required: context arg_pszDBFFile
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pszDBFFile
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -803,14 +803,14 @@ C99Typed_capi_43432f4ea6b843f3:
 
 # capi_1f800c34a0e6a274 | DBFCreateEx | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1f800c34a0e6a274:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszDBFFile
-    private: @BridgeAbi\Pointer: arg_pszCodePage
+    @: context
+    @BridgeAbi\Pointer: arg_pszDBFFile
+    @BridgeAbi\Pointer: arg_pszCodePage
     required: context arg_pszDBFFile arg_pszCodePage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pszDBFFile
         argumentsVector[1] := arg_pszCodePage
@@ -819,15 +819,15 @@ C99Typed_capi_1f800c34a0e6a274:
 
 # capi_bbbc9d39eeb277e8 | DBFCreateLL | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bbbc9d39eeb277e8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszDBFFile
-    private: @BridgeAbi\Pointer: arg_pszCodePage
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszDBFFile
+    @BridgeAbi\Pointer: arg_pszCodePage
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszDBFFile arg_pszCodePage arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pszDBFFile
         argumentsVector[1] := arg_pszCodePage
@@ -837,14 +837,14 @@ C99Typed_capi_bbbc9d39eeb277e8:
 
 # capi_e112e7e5653669c7 | DBFDeleteField | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e112e7e5653669c7:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iField
     required: context arg_hDBF arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iField
@@ -853,13 +853,13 @@ C99Typed_capi_e112e7e5653669c7:
 
 # capi_9ad92e988e9cfd97 | DBFGetCodePage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9ad92e988e9cfd97:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
     required: context arg_psDBF
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psDBF
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -867,13 +867,13 @@ C99Typed_capi_9ad92e988e9cfd97:
 
 # capi_cf7b23ed3f7790a9 | DBFGetFieldCount | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cf7b23ed3f7790a9:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
     required: context arg_psDBF
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psDBF
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -881,14 +881,14 @@ C99Typed_capi_cf7b23ed3f7790a9:
 
 # capi_d524bfcb5be7ea8c | DBFGetFieldIndex | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d524bfcb5be7ea8c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: @BridgeAbi\Pointer: arg_pszFieldName
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    @BridgeAbi\Pointer: arg_pszFieldName
     required: context arg_psDBF arg_pszFieldName
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_pszFieldName
@@ -897,17 +897,17 @@ C99Typed_capi_d524bfcb5be7ea8c:
 
 # capi_dd4e9e59dd08320b | DBFGetFieldInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dd4e9e59dd08320b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_iField
-    private: @BridgeAbi\Pointer: arg_pszFieldName
-    private: @BridgeAbi\Pointer: arg_pnWidth
-    private: @BridgeAbi\Pointer: arg_pnDecimals
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_iField
+    @BridgeAbi\Pointer: arg_pszFieldName
+    @BridgeAbi\Pointer: arg_pnWidth
+    @BridgeAbi\Pointer: arg_pnDecimals
     required: context arg_psDBF arg_iField arg_pszFieldName arg_pnWidth arg_pnDecimals
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_iField
@@ -919,14 +919,14 @@ C99Typed_capi_dd4e9e59dd08320b:
 
 # capi_7dd94e292b6d6e8d | DBFGetNativeFieldType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7dd94e292b6d6e8d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iField
     required: context arg_hDBF arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iField
@@ -935,13 +935,13 @@ C99Typed_capi_7dd94e292b6d6e8d:
 
 # capi_f8c7fffdff3fb2f1 | DBFGetRecordCount | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f8c7fffdff3fb2f1:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
     required: context arg_psDBF
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psDBF
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -949,15 +949,15 @@ C99Typed_capi_f8c7fffdff3fb2f1:
 
 # capi_1cd9ebcaca83029b | DBFIsAttributeNULL | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1cd9ebcaca83029b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -967,14 +967,14 @@ C99Typed_capi_1cd9ebcaca83029b:
 
 # capi_19f0b0ac9cd76dc8 | DBFIsRecordDeleted | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_19f0b0ac9cd76dc8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_iShape
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_iShape
     required: context arg_psDBF arg_iShape
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_iShape
@@ -983,15 +983,15 @@ C99Typed_capi_19f0b0ac9cd76dc8:
 
 # capi_2ed6d5cb1774045e | DBFMarkRecordDeleted | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2ed6d5cb1774045e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_iShape
-    private: int: arg_bIsDeleted
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_iShape
+    int: arg_bIsDeleted
     required: context arg_psDBF arg_iShape arg_bIsDeleted
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_iShape
@@ -1001,14 +1001,14 @@ C99Typed_capi_2ed6d5cb1774045e:
 
 # capi_5bac70c4629dca64 | DBFOpen | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5bac70c4629dca64:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszDBFFile
-    private: @BridgeAbi\Pointer: arg_pszAccess
+    @: context
+    @BridgeAbi\Pointer: arg_pszDBFFile
+    @BridgeAbi\Pointer: arg_pszAccess
     required: context arg_pszDBFFile arg_pszAccess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pszDBFFile
         argumentsVector[1] := arg_pszAccess
@@ -1017,15 +1017,15 @@ C99Typed_capi_5bac70c4629dca64:
 
 # capi_ed7a8a5e03b1f371 | DBFOpenLL | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ed7a8a5e03b1f371:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszDBFFile
-    private: @BridgeAbi\Pointer: arg_pszAccess
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszDBFFile
+    @BridgeAbi\Pointer: arg_pszAccess
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszDBFFile arg_pszAccess arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pszDBFFile
         argumentsVector[1] := arg_pszAccess
@@ -1035,15 +1035,15 @@ C99Typed_capi_ed7a8a5e03b1f371:
 
 # capi_bfa5338d8e437c00 | DBFReadDateAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bfa5338d8e437c00:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1053,15 +1053,15 @@ C99Typed_capi_bfa5338d8e437c00:
 
 # capi_3510e59544563123 | DBFReadDoubleAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3510e59544563123:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1071,15 +1071,15 @@ C99Typed_capi_3510e59544563123:
 
 # capi_716cc2a20e8c852a | DBFReadIntegerAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_716cc2a20e8c852a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1089,15 +1089,15 @@ C99Typed_capi_716cc2a20e8c852a:
 
 # capi_e6eb346035c2fa30 | DBFReadLogicalAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e6eb346035c2fa30:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1107,15 +1107,15 @@ C99Typed_capi_e6eb346035c2fa30:
 
 # capi_bbb4707e8936138d | DBFReadStringAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bbb4707e8936138d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1125,14 +1125,14 @@ C99Typed_capi_bbb4707e8936138d:
 
 # capi_a6f5a02774453f3e | DBFReadTuple | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a6f5a02774453f3e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_hEntity
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_hEntity
     required: context arg_psDBF arg_hEntity
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_hEntity
@@ -1141,14 +1141,14 @@ C99Typed_capi_a6f5a02774453f3e:
 
 # capi_0abc0284029bac60 | DBFReorderFields | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0abc0284029bac60:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: @BridgeAbi\Pointer: arg_panMap
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    @BridgeAbi\Pointer: arg_panMap
     required: context arg_psDBF arg_panMap
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_panMap
@@ -1157,16 +1157,16 @@ C99Typed_capi_0abc0284029bac60:
 
 # capi_1f93d707183c4eb5 | DBFSetLastModifiedDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1f93d707183c4eb5:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_nYYSince1900
-    private: int: arg_nMM
-    private: int: arg_nDD
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_nYYSince1900
+    int: arg_nMM
+    int: arg_nDD
     required: context arg_psDBF arg_nYYSince1900 arg_nMM arg_nDD
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_nYYSince1900
@@ -1177,14 +1177,14 @@ C99Typed_capi_1f93d707183c4eb5:
 
 # capi_623f678b414e0653 | DBFSetWriteEndOfFileChar | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_623f678b414e0653:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_bWriteFlag
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_bWriteFlag
     required: context arg_psDBF arg_bWriteFlag
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_bWriteFlag
@@ -1193,13 +1193,13 @@ C99Typed_capi_623f678b414e0653:
 
 # capi_3c5a2d8e9b7ed53a | DBFUpdateHeader | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3c5a2d8e9b7ed53a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
     required: context arg_hDBF
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hDBF
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1207,16 +1207,16 @@ C99Typed_capi_3c5a2d8e9b7ed53a:
 
 # capi_5972e37d939055b3 | DBFWriteAttributeDirectly | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5972e37d939055b3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_hEntity
-    private: int: arg_iField
-    private: @BridgeAbi\Pointer: arg_pValue
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_hEntity
+    int: arg_iField
+    @BridgeAbi\Pointer: arg_pValue
     required: context arg_psDBF arg_hEntity arg_iField arg_pValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_hEntity
@@ -1227,16 +1227,16 @@ C99Typed_capi_5972e37d939055b3:
 
 # capi_b580c8c6eb4a9194 | DBFWriteDateAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b580c8c6eb4a9194:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
-    private: @BridgeAbi\Pointer: arg_dateFieldValue
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
+    @BridgeAbi\Pointer: arg_dateFieldValue
     required: context arg_hDBF arg_iShape arg_iField arg_dateFieldValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1247,16 +1247,16 @@ C99Typed_capi_b580c8c6eb4a9194:
 
 # capi_e5c0acacfee7701e | DBFWriteDoubleAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e5c0acacfee7701e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
-    private: double: arg_dFieldValue
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
+    double: arg_dFieldValue
     required: context arg_hDBF arg_iShape arg_iField arg_dFieldValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1267,16 +1267,16 @@ C99Typed_capi_e5c0acacfee7701e:
 
 # capi_9293fdbbd018212a | DBFWriteIntegerAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9293fdbbd018212a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
-    private: int: arg_nFieldValue
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
+    int: arg_nFieldValue
     required: context arg_hDBF arg_iShape arg_iField arg_nFieldValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1287,16 +1287,16 @@ C99Typed_capi_9293fdbbd018212a:
 
 # capi_a1fb3a21a8baaaf0 | DBFWriteLogicalAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a1fb3a21a8baaaf0:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
-    private: char: arg_lFieldValue
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
+    char: arg_lFieldValue
     required: context arg_hDBF arg_iShape arg_iField arg_lFieldValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1307,15 +1307,15 @@ C99Typed_capi_a1fb3a21a8baaaf0:
 
 # capi_e04316de78b858f3 | DBFWriteNULLAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e04316de78b858f3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
     required: context arg_hDBF arg_iShape arg_iField
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1325,16 +1325,16 @@ C99Typed_capi_e04316de78b858f3:
 
 # capi_3a6e4069fc0c46fe | DBFWriteStringAttribute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3a6e4069fc0c46fe:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDBF
-    private: int: arg_iShape
-    private: int: arg_iField
-    private: @BridgeAbi\Pointer: arg_pszFieldValue
+    @: context
+    @BridgeAbi\NativeValue: arg_hDBF
+    int: arg_iShape
+    int: arg_iField
+    @BridgeAbi\Pointer: arg_pszFieldValue
     required: context arg_hDBF arg_iShape arg_iField arg_pszFieldValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hDBF
         argumentsVector[1] := arg_iShape
@@ -1345,15 +1345,15 @@ C99Typed_capi_3a6e4069fc0c46fe:
 
 # capi_5b96a251d6b58187 | DBFWriteTuple | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5b96a251d6b58187:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_psDBF
-    private: int: arg_hEntity
-    private: @BridgeAbi\Pointer: arg_pRawTuple
+    @: context
+    @BridgeAbi\NativeValue: arg_psDBF
+    int: arg_hEntity
+    @BridgeAbi\Pointer: arg_pRawTuple
     required: context arg_psDBF arg_hEntity arg_pRawTuple
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_psDBF
         argumentsVector[1] := arg_hEntity
@@ -1363,13 +1363,13 @@ C99Typed_capi_5b96a251d6b58187:
 
 # capi_47bba231084448d8 | SASetupDefaultHooks | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_47bba231084448d8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psHooks
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1377,13 +1377,13 @@ C99Typed_capi_47bba231084448d8:
 
 # capi_f8a996e87e68f258 | SASetupUtf8Hooks | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f8a996e87e68f258:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psHooks
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1391,13 +1391,13 @@ C99Typed_capi_f8a996e87e68f258:
 
 # capi_4c3a95578d51f3cf | SBNCloseDiskTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4c3a95578d51f3cf:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSBN
+    @: context
+    @BridgeAbi\NativeValue: arg_hSBN
     required: context arg_hSBN
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hSBN
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1405,14 +1405,14 @@ C99Typed_capi_4c3a95578d51f3cf:
 
 # capi_04ea363aa761df7f | SBNOpenDiskTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_04ea363aa761df7f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszSBNFilename
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszSBNFilename
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszSBNFilename arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pszSBNFilename
         argumentsVector[1] := arg_psHooks
@@ -1421,16 +1421,16 @@ C99Typed_capi_04ea363aa761df7f:
 
 # capi_f530265a350a0308 | SBNSearchDiskTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f530265a350a0308:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSBN
-    private: @BridgeAbi\Pointer: arg_padfBoundsMin
-    private: @BridgeAbi\Pointer: arg_padfBoundsMax
-    private: @BridgeAbi\Pointer: arg_pnShapeCount
+    @: context
+    @BridgeAbi\NativeValue: arg_hSBN
+    @BridgeAbi\Pointer: arg_padfBoundsMin
+    @BridgeAbi\Pointer: arg_padfBoundsMax
+    @BridgeAbi\Pointer: arg_pnShapeCount
     required: context arg_hSBN arg_padfBoundsMin arg_padfBoundsMax arg_pnShapeCount
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hSBN
         argumentsVector[1] := arg_padfBoundsMin
@@ -1441,18 +1441,18 @@ C99Typed_capi_f530265a350a0308:
 
 # capi_791a9652eb0b7669 | SBNSearchDiskTreeInteger | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_791a9652eb0b7669:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSBN
-    private: int: arg_bMinX
-    private: int: arg_bMinY
-    private: int: arg_bMaxX
-    private: int: arg_bMaxY
-    private: @BridgeAbi\Pointer: arg_pnShapeCount
+    @: context
+    @BridgeAbi\NativeValue: arg_hSBN
+    int: arg_bMinX
+    int: arg_bMinY
+    int: arg_bMaxX
+    int: arg_bMaxY
+    @BridgeAbi\Pointer: arg_pnShapeCount
     required: context arg_hSBN arg_bMinX arg_bMinY arg_bMaxX arg_bMaxY arg_pnShapeCount
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_hSBN
         argumentsVector[1] := arg_bMinX
@@ -1465,13 +1465,13 @@ C99Typed_capi_791a9652eb0b7669:
 
 # capi_fbd910666f5636af | SBNSearchFreeIds | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fbd910666f5636af:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_panShapeId
+    @: context
+    @BridgeAbi\Pointer: arg_panShapeId
     required: context arg_panShapeId
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_panShapeId
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1479,17 +1479,17 @@ C99Typed_capi_fbd910666f5636af:
 
 # capi_37a064636768b6f6 | SHPCheckBoundsOverlap | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_37a064636768b6f6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_arg1
-    private: @BridgeAbi\Pointer: arg_arg2
-    private: @BridgeAbi\Pointer: arg_arg3
-    private: @BridgeAbi\Pointer: arg_arg4
-    private: int: arg_arg5
+    @: context
+    @BridgeAbi\Pointer: arg_arg1
+    @BridgeAbi\Pointer: arg_arg2
+    @BridgeAbi\Pointer: arg_arg3
+    @BridgeAbi\Pointer: arg_arg4
+    int: arg_arg5
     required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_arg1
         argumentsVector[1] := arg_arg2
@@ -1501,13 +1501,13 @@ C99Typed_capi_37a064636768b6f6:
 
 # capi_68ee366bec06b40a | SHPClose | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_68ee366bec06b40a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
     required: context arg_hSHP
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hSHP
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1515,13 +1515,13 @@ C99Typed_capi_68ee366bec06b40a:
 
 # capi_8f4de9ef3c1ecd4a | SHPCloseDiskTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8f4de9ef3c1ecd4a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDiskTree
+    @: context
+    @BridgeAbi\NativeValue: arg_hDiskTree
     required: context arg_hDiskTree
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hDiskTree
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1529,13 +1529,13 @@ C99Typed_capi_8f4de9ef3c1ecd4a:
 
 # capi_b2ed158928c6df30 | SHPComputeExtents | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b2ed158928c6df30:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_psObject
+    @: context
+    @BridgeAbi\Pointer: arg_psObject
     required: context arg_psObject
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psObject
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1543,14 +1543,14 @@ C99Typed_capi_b2ed158928c6df30:
 
 # capi_11a4e0339e3e6710 | SHPCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_11a4e0339e3e6710:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszShapeFile
-    private: int: arg_nShapeType
+    @: context
+    @BridgeAbi\Pointer: arg_pszShapeFile
+    int: arg_nShapeType
     required: context arg_pszShapeFile arg_nShapeType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pszShapeFile
         argumentsVector[1] := arg_nShapeType
@@ -1559,15 +1559,15 @@ C99Typed_capi_11a4e0339e3e6710:
 
 # capi_7eeca180b22e557a | SHPCreateLL | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7eeca180b22e557a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszShapeFile
-    private: int: arg_nShapeType
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszShapeFile
+    int: arg_nShapeType
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszShapeFile arg_nShapeType arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pszShapeFile
         argumentsVector[1] := arg_nShapeType
@@ -1577,22 +1577,22 @@ C99Typed_capi_7eeca180b22e557a:
 
 # capi_b3659026b8636f48 | SHPCreateObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b3659026b8636f48:
-    private: @: context
-    private: int: arg_nSHPType
-    private: int: arg_nShapeId
-    private: int: arg_nParts
-    private: @BridgeAbi\Pointer: arg_panPartStart
-    private: @BridgeAbi\Pointer: arg_panPartType
-    private: int: arg_nVertices
-    private: @BridgeAbi\Pointer: arg_padfX
-    private: @BridgeAbi\Pointer: arg_padfY
-    private: @BridgeAbi\Pointer: arg_padfZ
-    private: @BridgeAbi\Pointer: arg_padfM
+    @: context
+    int: arg_nSHPType
+    int: arg_nShapeId
+    int: arg_nParts
+    @BridgeAbi\Pointer: arg_panPartStart
+    @BridgeAbi\Pointer: arg_panPartType
+    int: arg_nVertices
+    @BridgeAbi\Pointer: arg_padfX
+    @BridgeAbi\Pointer: arg_padfY
+    @BridgeAbi\Pointer: arg_padfZ
+    @BridgeAbi\Pointer: arg_padfM
     required: context arg_nSHPType arg_nShapeId arg_nParts arg_panPartStart arg_panPartType arg_nVertices arg_padfX arg_padfY arg_padfZ arg_padfM
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_nSHPType
         argumentsVector[1] := arg_nShapeId
@@ -1609,17 +1609,17 @@ C99Typed_capi_b3659026b8636f48:
 
 # capi_0566945f89c56218 | SHPCreateSimpleObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0566945f89c56218:
-    private: @: context
-    private: int: arg_nSHPType
-    private: int: arg_nVertices
-    private: @BridgeAbi\Pointer: arg_padfX
-    private: @BridgeAbi\Pointer: arg_padfY
-    private: @BridgeAbi\Pointer: arg_padfZ
+    @: context
+    int: arg_nSHPType
+    int: arg_nVertices
+    @BridgeAbi\Pointer: arg_padfX
+    @BridgeAbi\Pointer: arg_padfY
+    @BridgeAbi\Pointer: arg_padfZ
     required: context arg_nSHPType arg_nVertices arg_padfX arg_padfY arg_padfZ
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_nSHPType
         argumentsVector[1] := arg_nVertices
@@ -1631,17 +1631,17 @@ C99Typed_capi_0566945f89c56218:
 
 # capi_31ecc794d54302bf | SHPCreateTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_31ecc794d54302bf:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
-    private: int: arg_nDimension
-    private: int: arg_nMaxDepth
-    private: @BridgeAbi\Pointer: arg_padfBoundsMin
-    private: @BridgeAbi\Pointer: arg_padfBoundsMax
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
+    int: arg_nDimension
+    int: arg_nMaxDepth
+    @BridgeAbi\Pointer: arg_padfBoundsMin
+    @BridgeAbi\Pointer: arg_padfBoundsMax
     required: context arg_hSHP arg_nDimension arg_nMaxDepth arg_padfBoundsMin arg_padfBoundsMax
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_hSHP
         argumentsVector[1] := arg_nDimension
@@ -1653,13 +1653,13 @@ C99Typed_capi_31ecc794d54302bf:
 
 # capi_7a08f69b99bbac8d | SHPDestroyObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7a08f69b99bbac8d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_psObject
+    @: context
+    @BridgeAbi\Pointer: arg_psObject
     required: context arg_psObject
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_psObject
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1667,13 +1667,13 @@ C99Typed_capi_7a08f69b99bbac8d:
 
 # capi_5b182e810949179a | SHPDestroyTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5b182e810949179a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hTree
+    @: context
+    @BridgeAbi\Pointer: arg_hTree
     required: context arg_hTree
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hTree
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1681,17 +1681,17 @@ C99Typed_capi_5b182e810949179a:
 
 # capi_9b7c26a8f172ed1b | SHPGetInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9b7c26a8f172ed1b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
-    private: @BridgeAbi\Pointer: arg_pnEntities
-    private: @BridgeAbi\Pointer: arg_pnShapeType
-    private: @BridgeAbi\Pointer: arg_padfMinBound
-    private: @BridgeAbi\Pointer: arg_padfMaxBound
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
+    @BridgeAbi\Pointer: arg_pnEntities
+    @BridgeAbi\Pointer: arg_pnShapeType
+    @BridgeAbi\Pointer: arg_padfMinBound
+    @BridgeAbi\Pointer: arg_padfMaxBound
     required: context arg_hSHP arg_pnEntities arg_pnShapeType arg_padfMinBound arg_padfMaxBound
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_hSHP
         argumentsVector[1] := arg_pnEntities
@@ -1703,14 +1703,14 @@ C99Typed_capi_9b7c26a8f172ed1b:
 
 # capi_b18d30bf83dba872 | SHPOpen | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b18d30bf83dba872:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszShapeFile
-    private: @BridgeAbi\Pointer: arg_pszAccess
+    @: context
+    @BridgeAbi\Pointer: arg_pszShapeFile
+    @BridgeAbi\Pointer: arg_pszAccess
     required: context arg_pszShapeFile arg_pszAccess
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pszShapeFile
         argumentsVector[1] := arg_pszAccess
@@ -1719,14 +1719,14 @@ C99Typed_capi_b18d30bf83dba872:
 
 # capi_8a06921562df298b | SHPOpenDiskTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8a06921562df298b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszQIXFilename
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszQIXFilename
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszQIXFilename arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pszQIXFilename
         argumentsVector[1] := arg_psHooks
@@ -1735,15 +1735,15 @@ C99Typed_capi_8a06921562df298b:
 
 # capi_8937de5c81c6209b | SHPOpenLL | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8937de5c81c6209b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszShapeFile
-    private: @BridgeAbi\Pointer: arg_pszAccess
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszShapeFile
+    @BridgeAbi\Pointer: arg_pszAccess
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszShapeFile arg_pszAccess arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pszShapeFile
         argumentsVector[1] := arg_pszAccess
@@ -1753,16 +1753,16 @@ C99Typed_capi_8937de5c81c6209b:
 
 # capi_8c58646909f7a763 | SHPOpenLLEx | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8c58646909f7a763:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszShapeFile
-    private: @BridgeAbi\Pointer: arg_pszAccess
-    private: @BridgeAbi\Pointer: arg_psHooks
-    private: int: arg_bRestoreSHX
+    @: context
+    @BridgeAbi\Pointer: arg_pszShapeFile
+    @BridgeAbi\Pointer: arg_pszAccess
+    @BridgeAbi\Pointer: arg_psHooks
+    int: arg_bRestoreSHX
     required: context arg_pszShapeFile arg_pszAccess arg_psHooks arg_bRestoreSHX
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pszShapeFile
         argumentsVector[1] := arg_pszAccess
@@ -1773,13 +1773,13 @@ C99Typed_capi_8c58646909f7a763:
 
 # capi_991d29616347106a | SHPPartTypeName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_991d29616347106a:
-    private: @: context
-    private: int: arg_nPartType
+    @: context
+    int: arg_nPartType
     required: context arg_nPartType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_nPartType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1787,14 +1787,14 @@ C99Typed_capi_991d29616347106a:
 
 # capi_2fe98898c5771bee | SHPReadObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2fe98898c5771bee:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
-    private: int: arg_iShape
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
+    int: arg_iShape
     required: context arg_hSHP arg_iShape
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hSHP
         argumentsVector[1] := arg_iShape
@@ -1803,15 +1803,15 @@ C99Typed_capi_2fe98898c5771bee:
 
 # capi_55725f896c611139 | SHPRestoreSHX | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_55725f896c611139:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pszShapeFile
-    private: @BridgeAbi\Pointer: arg_pszAccess
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_pszShapeFile
+    @BridgeAbi\Pointer: arg_pszAccess
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_pszShapeFile arg_pszAccess arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pszShapeFile
         argumentsVector[1] := arg_pszAccess
@@ -1821,14 +1821,14 @@ C99Typed_capi_55725f896c611139:
 
 # capi_25914c3275f012fe | SHPRewindObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_25914c3275f012fe:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
-    private: @BridgeAbi\Pointer: arg_psObject
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
+    @BridgeAbi\Pointer: arg_psObject
     required: context arg_hSHP arg_psObject
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hSHP
         argumentsVector[1] := arg_psObject
@@ -1837,16 +1837,16 @@ C99Typed_capi_25914c3275f012fe:
 
 # capi_f0a5bf44ffab8850 | SHPSearchDiskTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f0a5bf44ffab8850:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_fp
-    private: @BridgeAbi\Pointer: arg_padfBoundsMin
-    private: @BridgeAbi\Pointer: arg_padfBoundsMax
-    private: @BridgeAbi\Pointer: arg_pnShapeCount
+    @: context
+    @BridgeAbi\Pointer: arg_fp
+    @BridgeAbi\Pointer: arg_padfBoundsMin
+    @BridgeAbi\Pointer: arg_padfBoundsMax
+    @BridgeAbi\Pointer: arg_pnShapeCount
     required: context arg_fp arg_padfBoundsMin arg_padfBoundsMax arg_pnShapeCount
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_fp
         argumentsVector[1] := arg_padfBoundsMin
@@ -1857,16 +1857,16 @@ C99Typed_capi_f0a5bf44ffab8850:
 
 # capi_1e152f7c09b5ebbe | SHPSearchDiskTreeEx | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1e152f7c09b5ebbe:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hDiskTree
-    private: @BridgeAbi\Pointer: arg_padfBoundsMin
-    private: @BridgeAbi\Pointer: arg_padfBoundsMax
-    private: @BridgeAbi\Pointer: arg_pnShapeCount
+    @: context
+    @BridgeAbi\NativeValue: arg_hDiskTree
+    @BridgeAbi\Pointer: arg_padfBoundsMin
+    @BridgeAbi\Pointer: arg_padfBoundsMax
+    @BridgeAbi\Pointer: arg_pnShapeCount
     required: context arg_hDiskTree arg_padfBoundsMin arg_padfBoundsMax arg_pnShapeCount
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hDiskTree
         argumentsVector[1] := arg_padfBoundsMin
@@ -1877,14 +1877,14 @@ C99Typed_capi_1e152f7c09b5ebbe:
 
 # capi_a0282fee59cb9890 | SHPSetFastModeReadObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a0282fee59cb9890:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
-    private: int: arg_bFastMode
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
+    int: arg_bFastMode
     required: context arg_hSHP arg_bFastMode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hSHP
         argumentsVector[1] := arg_bFastMode
@@ -1893,14 +1893,14 @@ C99Typed_capi_a0282fee59cb9890:
 
 # capi_5f7510919ab37825 | SHPTreeAddShapeId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5f7510919ab37825:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hTree
-    private: @BridgeAbi\Pointer: arg_psObject
+    @: context
+    @BridgeAbi\Pointer: arg_hTree
+    @BridgeAbi\Pointer: arg_psObject
     required: context arg_hTree arg_psObject
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hTree
         argumentsVector[1] := arg_psObject
@@ -1909,16 +1909,16 @@ C99Typed_capi_5f7510919ab37825:
 
 # capi_d3c56df7173035f8 | SHPTreeFindLikelyShapes | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d3c56df7173035f8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hTree
-    private: @BridgeAbi\Pointer: arg_padfBoundsMin
-    private: @BridgeAbi\Pointer: arg_padfBoundsMax
-    private: @BridgeAbi\Pointer: arg_arg4
+    @: context
+    @BridgeAbi\Pointer: arg_hTree
+    @BridgeAbi\Pointer: arg_padfBoundsMin
+    @BridgeAbi\Pointer: arg_padfBoundsMax
+    @BridgeAbi\Pointer: arg_arg4
     required: context arg_hTree arg_padfBoundsMin arg_padfBoundsMax arg_arg4
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hTree
         argumentsVector[1] := arg_padfBoundsMin
@@ -1929,13 +1929,13 @@ C99Typed_capi_d3c56df7173035f8:
 
 # capi_85395151d9e10ae6 | SHPTreeTrimExtraNodes | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_85395151d9e10ae6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hTree
+    @: context
+    @BridgeAbi\Pointer: arg_hTree
     required: context arg_hTree
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hTree
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1943,13 +1943,13 @@ C99Typed_capi_85395151d9e10ae6:
 
 # capi_613f2e10d654faa4 | SHPTypeName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_613f2e10d654faa4:
-    private: @: context
-    private: int: arg_nSHPType
+    @: context
+    int: arg_nSHPType
     required: context arg_nSHPType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_nSHPType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1957,13 +1957,13 @@ C99Typed_capi_613f2e10d654faa4:
 
 # capi_6f7d8482a9651d68 | SHPWriteHeader | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6f7d8482a9651d68:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
     required: context arg_hSHP
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hSHP
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1971,15 +1971,15 @@ C99Typed_capi_6f7d8482a9651d68:
 
 # capi_230f57fb958e9660 | SHPWriteObject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_230f57fb958e9660:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_hSHP
-    private: int: arg_iShape
-    private: @BridgeAbi\Pointer: arg_psObject
+    @: context
+    @BridgeAbi\NativeValue: arg_hSHP
+    int: arg_iShape
+    @BridgeAbi\Pointer: arg_psObject
     required: context arg_hSHP arg_iShape arg_psObject
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hSHP
         argumentsVector[1] := arg_iShape
@@ -1989,14 +1989,14 @@ C99Typed_capi_230f57fb958e9660:
 
 # capi_4f9b22497cf685ed | SHPWriteTree | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4f9b22497cf685ed:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hTree
-    private: @BridgeAbi\Pointer: arg_pszFilename
+    @: context
+    @BridgeAbi\Pointer: arg_hTree
+    @BridgeAbi\Pointer: arg_pszFilename
     required: context arg_hTree arg_pszFilename
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_hTree
         argumentsVector[1] := arg_pszFilename
@@ -2005,15 +2005,15 @@ C99Typed_capi_4f9b22497cf685ed:
 
 # capi_82676b43bf6f6f65 | SHPWriteTreeLL | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_82676b43bf6f6f65:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hTree
-    private: @BridgeAbi\Pointer: arg_pszFilename
-    private: @BridgeAbi\Pointer: arg_psHooks
+    @: context
+    @BridgeAbi\Pointer: arg_hTree
+    @BridgeAbi\Pointer: arg_pszFilename
+    @BridgeAbi\Pointer: arg_psHooks
     required: context arg_hTree arg_pszFilename arg_psHooks
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_hTree
         argumentsVector[1] := arg_pszFilename

@@ -17,8 +17,7 @@ Kernel:
     execute:
         return: node\extension(value := value)
     demo:
-        int: value 5
         install(implementation := Plugins\twice)
-        int: first execute()
+        int: first execute(value := 5)
         install(implementation := Plugins\thrice)
-        return: first + execute()
+        return: first + execute(value := 5)

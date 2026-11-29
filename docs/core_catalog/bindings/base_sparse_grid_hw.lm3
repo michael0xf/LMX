@@ -4,7 +4,7 @@ L2:
     include: "\"lmx_sparse_grid_hw.h\""
 
 C99Calls_base_sparse_grid_hw:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_fa156a7169e8f8e5:
@@ -386,7 +386,7 @@ C99Calls_base_sparse_grid_hw:
             return: BridgeLower\finish(f, s)
 
 C99Direct_capi_3f328afa80aba66f:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -394,7 +394,7 @@ C99Direct_capi_3f328afa80aba66f:
             return: c.lmx_sparse_cce_order(l)
 
 C99Direct_capi_0bb0caf1568caef1:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -402,7 +402,7 @@ C99Direct_capi_0bb0caf1568caef1:
             return: c.lmx_sparse_ccl_order(l)
 
 C99Direct_capi_a03526b6db4d8f63:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -410,7 +410,7 @@ C99Direct_capi_a03526b6db4d8f63:
             return: c.lmx_sparse_ccs_order(l)
 
 C99Direct_capi_d9a08dbbd164a0cd:
-    private: int: d
+    int: d
     required: d
     return: double
     invoke:
@@ -418,7 +418,7 @@ C99Direct_capi_d9a08dbbd164a0cd:
             return: c.lmx_sparse_fn_integral(d)
 
 C99Direct_capi_f5494d257c69f42e:
-    private: int: d
+    int: d
     required: d
     return: double
     invoke:
@@ -426,7 +426,7 @@ C99Direct_capi_f5494d257c69f42e:
             return: c.lmx_sparse_fu_integral(d)
 
 C99Direct_capi_ae2124eb7d074bc9:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -434,7 +434,7 @@ C99Direct_capi_ae2124eb7d074bc9:
             return: c.lmx_sparse_gqn2_order(l)
 
 C99Direct_capi_f71b55cd3e6f56bf:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -442,7 +442,7 @@ C99Direct_capi_f71b55cd3e6f56bf:
             return: c.lmx_sparse_gqn_order(l)
 
 C99Direct_capi_bdbbee1ccb7cb112:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -450,8 +450,8 @@ C99Direct_capi_bdbbee1ccb7cb112:
             return: c.lmx_sparse_gqu_order(l)
 
 C99Direct_capi_32d2ef686613e5ab:
-    private: int: n
-    private: int: k
+    int: n
+    int: k
     required: n k
     return: int
     invoke:
@@ -459,7 +459,7 @@ C99Direct_capi_32d2ef686613e5ab:
             return: c.lmx_sparse_i4_choose(n, k)
 
 C99Direct_capi_6a4ebd4d5476d844:
-    private: int: n
+    int: n
     required: n
     return: int
     invoke:
@@ -467,8 +467,8 @@ C99Direct_capi_6a4ebd4d5476d844:
             return: c.lmx_sparse_i4_factorial2(n)
 
 C99Direct_capi_f1098ad99975f5bd:
-    private: int: i1
-    private: int: i2
+    int: i1
+    int: i2
     required: i1 i2
     return: int
     invoke:
@@ -476,8 +476,8 @@ C99Direct_capi_f1098ad99975f5bd:
             return: c.lmx_sparse_i4_max(i1, i2)
 
 C99Direct_capi_35f0ec3f3cabee4a:
-    private: int: i1
-    private: int: i2
+    int: i1
+    int: i2
     required: i1 i2
     return: int
     invoke:
@@ -485,7 +485,7 @@ C99Direct_capi_35f0ec3f3cabee4a:
             return: c.lmx_sparse_i4_min(i1, i2)
 
 C99Direct_capi_af88064caed3e68e:
-    private: int: i
+    int: i
     required: i
     return: int
     invoke:
@@ -493,8 +493,8 @@ C99Direct_capi_af88064caed3e68e:
             return: c.lmx_sparse_i4_mop(i)
 
 C99Direct_capi_f2d8ab7c06fde24b:
-    private: int: i
-    private: int: j
+    int: i
+    int: j
     required: i j
     return: int
     invoke:
@@ -502,7 +502,7 @@ C99Direct_capi_f2d8ab7c06fde24b:
             return: c.lmx_sparse_i4_power(i, j)
 
 C99Direct_capi_f756b6934fee4c63:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -510,7 +510,7 @@ C99Direct_capi_f756b6934fee4c63:
             return: c.lmx_sparse_kpn_order(l)
 
 C99Direct_capi_36c3d264245cd136:
-    private: int: l
+    int: l
     required: l
     return: int
     invoke:
@@ -518,8 +518,8 @@ C99Direct_capi_36c3d264245cd136:
             return: c.lmx_sparse_kpu_order(l)
 
 C99Direct_capi_131b799265049547:
-    private: int: n
-    private: int: k
+    int: n
+    int: k
     required: n k
     return: int
     invoke:
@@ -529,15 +529,15 @@ C99Direct_capi_131b799265049547:
 
 # capi_fa156a7169e8f8e5 | lmx_sparse_cc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fa156a7169e8f8e5:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_x
@@ -547,15 +547,15 @@ C99Typed_capi_fa156a7169e8f8e5:
 
 # capi_243072d639cc1dc5 | lmx_sparse_fn_value | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_243072d639cc1dc5:
-    private: @: context
-    private: int: arg_d
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
+    @: context
+    int: arg_d
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
     required: context arg_d arg_n arg_x
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_d
         argumentsVector[1] := arg_n
@@ -565,15 +565,15 @@ C99Typed_capi_243072d639cc1dc5:
 
 # capi_f034acd3ce33d027 | lmx_sparse_fu_value | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f034acd3ce33d027:
-    private: @: context
-    private: int: arg_d
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
+    @: context
+    int: arg_d
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
     required: context arg_d arg_n arg_x
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_d
         argumentsVector[1] := arg_n
@@ -583,15 +583,15 @@ C99Typed_capi_f034acd3ce33d027:
 
 # capi_825e28996303e99b | lmx_sparse_get_seq | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_825e28996303e99b:
-    private: @: context
-    private: int: arg_d
-    private: int: arg_norm
-    private: int: arg_seq_num
+    @: context
+    int: arg_d
+    int: arg_norm
+    int: arg_seq_num
     required: context arg_d arg_norm arg_seq_num
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_d
         argumentsVector[1] := arg_norm
@@ -601,15 +601,15 @@ C99Typed_capi_825e28996303e99b:
 
 # capi_054f664d7cc7334b | lmx_sparse_gqn | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_054f664d7cc7334b:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_x
@@ -619,15 +619,15 @@ C99Typed_capi_054f664d7cc7334b:
 
 # capi_71a0683b022c6735 | lmx_sparse_gqu | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_71a0683b022c6735:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_x
@@ -637,16 +637,16 @@ C99Typed_capi_71a0683b022c6735:
 
 # capi_b748b42163c8afa5 | lmx_sparse_i4mat_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b748b42163c8afa5:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    @BridgeAbi\Pointer: arg_title
     required: context arg_m arg_n arg_a arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -657,20 +657,20 @@ C99Typed_capi_b748b42163c8afa5:
 
 # capi_b34539324294eec9 | lmx_sparse_i4mat_print_some | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b34539324294eec9:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: int: arg_ilo
-    private: int: arg_jlo
-    private: int: arg_ihi
-    private: int: arg_jhi
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    int: arg_ilo
+    int: arg_jlo
+    int: arg_ihi
+    int: arg_jhi
+    @BridgeAbi\Pointer: arg_title
     required: context arg_m arg_n arg_a arg_ilo arg_jlo arg_ihi arg_jhi arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -685,14 +685,14 @@ C99Typed_capi_b34539324294eec9:
 
 # capi_1d0abb9cdf9922b3 | lmx_sparse_i4vec_cum0_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1d0abb9cdf9922b3:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
     required: context arg_n arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -701,15 +701,15 @@ C99Typed_capi_1d0abb9cdf9922b3:
 
 # capi_23a5d0bfa4e94e7d | lmx_sparse_i4vec_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_23a5d0bfa4e94e7d:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    @BridgeAbi\Pointer: arg_title
     required: context arg_n arg_a arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -719,14 +719,14 @@ C99Typed_capi_23a5d0bfa4e94e7d:
 
 # capi_c206b04bde242206 | lmx_sparse_i4vec_product | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c206b04bde242206:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
     required: context arg_n arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -735,14 +735,14 @@ C99Typed_capi_c206b04bde242206:
 
 # capi_dc74f509b3ff66a9 | lmx_sparse_i4vec_sum | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dc74f509b3ff66a9:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
     required: context arg_n arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -751,15 +751,15 @@ C99Typed_capi_dc74f509b3ff66a9:
 
 # capi_39df382874b79cad | lmx_sparse_i4vec_transpose_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_39df382874b79cad:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    @BridgeAbi\Pointer: arg_title
     required: context arg_n arg_a arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -769,15 +769,15 @@ C99Typed_capi_39df382874b79cad:
 
 # capi_a1aab498d4e8cea6 | lmx_sparse_kpn | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a1aab498d4e8cea6:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_x
@@ -787,15 +787,15 @@ C99Typed_capi_a1aab498d4e8cea6:
 
 # capi_de3c2cb2f132d4a4 | lmx_sparse_kpu | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_de3c2cb2f132d4a4:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_x
@@ -805,20 +805,20 @@ C99Typed_capi_de3c2cb2f132d4a4:
 
 # capi_8ef60fba332a9c76 | lmx_sparse_nwspgr | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8ef60fba332a9c76:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_rule
-    private: @BridgeAbi\Callback: arg_rule_order
-    private: int: arg_dim
-    private: int: arg_k
-    private: int: arg_r_size
-    private: @BridgeAbi\Pointer: arg_s_size
-    private: @BridgeAbi\NativeArray: arg_nodes
-    private: @BridgeAbi\NativeArray: arg_weights
+    @: context
+    @BridgeAbi\Callback: arg_rule
+    @BridgeAbi\Callback: arg_rule_order
+    int: arg_dim
+    int: arg_k
+    int: arg_r_size
+    @BridgeAbi\Pointer: arg_s_size
+    @BridgeAbi\NativeArray: arg_nodes
+    @BridgeAbi\NativeArray: arg_weights
     required: context arg_rule arg_rule_order arg_dim arg_k arg_r_size arg_s_size arg_nodes arg_weights
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_rule
         argumentsVector[1] := arg_rule_order
@@ -833,15 +833,15 @@ C99Typed_capi_8ef60fba332a9c76:
 
 # capi_40334215c1498655 | lmx_sparse_nwspgr_size | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_40334215c1498655:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_rule_order
-    private: int: arg_dim
-    private: int: arg_k
+    @: context
+    @BridgeAbi\Callback: arg_rule_order
+    int: arg_dim
+    int: arg_k
     required: context arg_rule_order arg_dim arg_k
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_rule_order
         argumentsVector[1] := arg_dim
@@ -851,17 +851,17 @@ C99Typed_capi_40334215c1498655:
 
 # capi_4d71ee1acfcfe636 | lmx_sparse_quad_rule_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4d71ee1acfcfe636:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
+    @BridgeAbi\Pointer: arg_title
     required: context arg_m arg_n arg_x arg_w arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -873,13 +873,13 @@ C99Typed_capi_4d71ee1acfcfe636:
 
 # capi_dfc10c309502fbe4 | lmx_sparse_r8_uniform_01 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dfc10c309502fbe4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_seed
+    @: context
+    @BridgeAbi\Pointer: arg_seed
     required: context arg_seed
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_seed
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -887,14 +887,14 @@ C99Typed_capi_dfc10c309502fbe4:
 
 # capi_dded2b400a27c4fb | lmx_sparse_r8cvv_offset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dded2b400a27c4fb:
-    private: @: context
-    private: int: arg_m
-    private: @BridgeAbi\NativeArray: arg_nr
+    @: context
+    int: arg_m
+    @BridgeAbi\NativeArray: arg_nr
     required: context arg_m arg_nr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_nr
@@ -903,17 +903,17 @@ C99Typed_capi_dded2b400a27c4fb:
 
 # capi_b7e47b9e7be4a1b6 | lmx_sparse_r8cvv_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b7e47b9e7be4a1b6:
-    private: @: context
-    private: int: arg_mn
-    private: @BridgeAbi\NativeArray: arg_a
-    private: int: arg_m
-    private: @BridgeAbi\NativeArray: arg_roff
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_mn
+    @BridgeAbi\NativeArray: arg_a
+    int: arg_m
+    @BridgeAbi\NativeArray: arg_roff
+    @BridgeAbi\Pointer: arg_title
     required: context arg_mn arg_a arg_m arg_roff arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_mn
         argumentsVector[1] := arg_a
@@ -925,17 +925,17 @@ C99Typed_capi_b7e47b9e7be4a1b6:
 
 # capi_8d6e703a8830ddf7 | lmx_sparse_r8cvv_rget_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8d6e703a8830ddf7:
-    private: @: context
-    private: int: arg_mn
-    private: @BridgeAbi\NativeArray: arg_a
-    private: int: arg_m
-    private: @BridgeAbi\NativeArray: arg_roff
-    private: int: arg_i
+    @: context
+    int: arg_mn
+    @BridgeAbi\NativeArray: arg_a
+    int: arg_m
+    @BridgeAbi\NativeArray: arg_roff
+    int: arg_i
     required: context arg_mn arg_a arg_m arg_roff arg_i
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_mn
         argumentsVector[1] := arg_a
@@ -947,18 +947,18 @@ C99Typed_capi_8d6e703a8830ddf7:
 
 # capi_87e59a5c74bba415 | lmx_sparse_r8cvv_rset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_87e59a5c74bba415:
-    private: @: context
-    private: int: arg_mn
-    private: @BridgeAbi\NativeArray: arg_a
-    private: int: arg_m
-    private: @BridgeAbi\NativeArray: arg_roff
-    private: int: arg_i
-    private: @BridgeAbi\NativeArray: arg_ai
+    @: context
+    int: arg_mn
+    @BridgeAbi\NativeArray: arg_a
+    int: arg_m
+    @BridgeAbi\NativeArray: arg_roff
+    int: arg_i
+    @BridgeAbi\NativeArray: arg_ai
     required: context arg_mn arg_a arg_m arg_roff arg_i arg_ai
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_mn
         argumentsVector[1] := arg_a
@@ -971,15 +971,15 @@ C99Typed_capi_87e59a5c74bba415:
 
 # capi_d69cc6c96f475a19 | lmx_sparse_r8mat_normal_01_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d69cc6c96f475a19:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_seed
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\Pointer: arg_seed
     required: context arg_m arg_n arg_seed
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -989,16 +989,16 @@ C99Typed_capi_d69cc6c96f475a19:
 
 # capi_4a168f806e29c712 | lmx_sparse_r8mat_transpose_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4a168f806e29c712:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    @BridgeAbi\Pointer: arg_title
     required: context arg_m arg_n arg_a arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -1009,20 +1009,20 @@ C99Typed_capi_4a168f806e29c712:
 
 # capi_26cf9f010176a88f | lmx_sparse_r8mat_transpose_print_some | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_26cf9f010176a88f:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: int: arg_ilo
-    private: int: arg_jlo
-    private: int: arg_ihi
-    private: int: arg_jhi
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    int: arg_ilo
+    int: arg_jlo
+    int: arg_ihi
+    int: arg_jhi
+    @BridgeAbi\Pointer: arg_title
     required: context arg_m arg_n arg_a arg_ilo arg_jlo arg_ihi arg_jhi arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -1037,15 +1037,15 @@ C99Typed_capi_26cf9f010176a88f:
 
 # capi_79507666fe5f37b4 | lmx_sparse_r8mat_uniform_01_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_79507666fe5f37b4:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_seed
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\Pointer: arg_seed
     required: context arg_m arg_n arg_seed
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -1055,15 +1055,15 @@ C99Typed_capi_79507666fe5f37b4:
 
 # capi_2d856230c5e48b71 | lmx_sparse_r8vec_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2d856230c5e48b71:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a1
-    private: @BridgeAbi\NativeArray: arg_a2
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a1
+    @BridgeAbi\NativeArray: arg_a2
     required: context arg_n arg_a1 arg_a2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a1
@@ -1073,18 +1073,18 @@ C99Typed_capi_2d856230c5e48b71:
 
 # capi_70a197e5934a0973 | lmx_sparse_r8vec_direct_product | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_70a197e5934a0973:
-    private: @: context
-    private: int: arg_factor_index
-    private: int: arg_factor_order
-    private: @BridgeAbi\NativeArray: arg_factor_value
-    private: int: arg_factor_num
-    private: int: arg_point_num
-    private: @BridgeAbi\NativeArray: arg_x
+    @: context
+    int: arg_factor_index
+    int: arg_factor_order
+    @BridgeAbi\NativeArray: arg_factor_value
+    int: arg_factor_num
+    int: arg_point_num
+    @BridgeAbi\NativeArray: arg_x
     required: context arg_factor_index arg_factor_order arg_factor_value arg_factor_num arg_point_num arg_x
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_factor_index
         argumentsVector[1] := arg_factor_order
@@ -1097,18 +1097,18 @@ C99Typed_capi_70a197e5934a0973:
 
 # capi_c51bfc183c00966c | lmx_sparse_r8vec_direct_product2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c51bfc183c00966c:
-    private: @: context
-    private: int: arg_factor_index
-    private: int: arg_factor_order
-    private: @BridgeAbi\NativeArray: arg_factor_value
-    private: int: arg_factor_num
-    private: int: arg_point_num
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_factor_index
+    int: arg_factor_order
+    @BridgeAbi\NativeArray: arg_factor_value
+    int: arg_factor_num
+    int: arg_point_num
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_factor_index arg_factor_order arg_factor_value arg_factor_num arg_point_num arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_factor_index
         argumentsVector[1] := arg_factor_order
@@ -1121,15 +1121,15 @@ C99Typed_capi_c51bfc183c00966c:
 
 # capi_9ac12f74d9bc8647 | lmx_sparse_r8vec_dot_product | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9ac12f74d9bc8647:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a1
-    private: @BridgeAbi\NativeArray: arg_a2
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a1
+    @BridgeAbi\NativeArray: arg_a2
     required: context arg_n arg_a1 arg_a2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a1
@@ -1139,14 +1139,14 @@ C99Typed_capi_9ac12f74d9bc8647:
 
 # capi_df9e8b5ad8dfe5d4 | lmx_sparse_r8vec_normal_01_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_df9e8b5ad8dfe5d4:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_seed
+    @: context
+    int: arg_n
+    @BridgeAbi\Pointer: arg_seed
     required: context arg_n arg_seed
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_seed
@@ -1155,15 +1155,15 @@ C99Typed_capi_df9e8b5ad8dfe5d4:
 
 # capi_59e36911b4825f45 | lmx_sparse_r8vec_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_59e36911b4825f45:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    @BridgeAbi\Pointer: arg_title
     required: context arg_n arg_a arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -1173,14 +1173,14 @@ C99Typed_capi_59e36911b4825f45:
 
 # capi_1e1fc2a0f21cba3a | lmx_sparse_r8vec_sum | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1e1fc2a0f21cba3a:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
     required: context arg_n arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -1189,15 +1189,15 @@ C99Typed_capi_1e1fc2a0f21cba3a:
 
 # capi_c275a9d34f8ccf4a | lmx_sparse_r8vec_transpose_print | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c275a9d34f8ccf4a:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_a
-    private: @BridgeAbi\Pointer: arg_title
+    @: context
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_a
+    @BridgeAbi\Pointer: arg_title
     required: context arg_n arg_a arg_title
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_a
@@ -1207,14 +1207,14 @@ C99Typed_capi_c275a9d34f8ccf4a:
 
 # capi_b451e74d53563739 | lmx_sparse_r8vec_uniform_01_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b451e74d53563739:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_seed
+    @: context
+    int: arg_n
+    @BridgeAbi\Pointer: arg_seed
     required: context arg_n arg_seed
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_seed
@@ -1223,19 +1223,19 @@ C99Typed_capi_b451e74d53563739:
 
 # capi_b9402640310133f9 | lmx_sparse_rule_adjust | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b9402640310133f9:
-    private: @: context
-    private: double: arg_a
-    private: double: arg_b
-    private: double: arg_c
-    private: double: arg_d
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    double: arg_a
+    double: arg_b
+    double: arg_c
+    double: arg_d
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_a arg_b arg_c arg_d arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_b
@@ -1249,16 +1249,16 @@ C99Typed_capi_b9402640310133f9:
 
 # capi_f9361a2476db9801 | lmx_sparse_rule_sort | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f9361a2476db9801:
-    private: @: context
-    private: int: arg_m
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_x
-    private: @BridgeAbi\NativeArray: arg_w
+    @: context
+    int: arg_m
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_x
+    @BridgeAbi\NativeArray: arg_w
     required: context arg_m arg_n arg_x arg_w
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_m
         argumentsVector[1] := arg_n
@@ -1269,17 +1269,17 @@ C99Typed_capi_f9361a2476db9801:
 
 # capi_2e76b0db8c0f4d12 | lmx_sparse_sort_heap_external | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e76b0db8c0f4d12:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_indx
-    private: @BridgeAbi\Pointer: arg_i
-    private: @BridgeAbi\Pointer: arg_j
-    private: int: arg_isgn
+    @: context
+    int: arg_n
+    @BridgeAbi\Pointer: arg_indx
+    @BridgeAbi\Pointer: arg_i
+    @BridgeAbi\Pointer: arg_j
+    int: arg_isgn
     required: context arg_n arg_indx arg_i arg_j arg_isgn
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_indx
@@ -1291,16 +1291,16 @@ C99Typed_capi_2e76b0db8c0f4d12:
 
 # capi_aef59598771a4dfc | lmx_sparse_symmetric_sparse_size | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_aef59598771a4dfc:
-    private: @: context
-    private: int: arg_nr
-    private: int: arg_dim
-    private: @BridgeAbi\NativeArray: arg_nodes
-    private: double: arg_x0
+    @: context
+    int: arg_nr
+    int: arg_dim
+    @BridgeAbi\NativeArray: arg_nodes
+    double: arg_x0
     required: context arg_nr arg_dim arg_nodes arg_x0
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_nr
         argumentsVector[1] := arg_dim
@@ -1311,20 +1311,20 @@ C99Typed_capi_aef59598771a4dfc:
 
 # capi_2e10068388e92b71 | lmx_sparse_tensor_product | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e10068388e92b71:
-    private: @: context
-    private: int: arg_d
-    private: @BridgeAbi\NativeArray: arg_order1d
-    private: int: arg_n1d
-    private: @BridgeAbi\NativeArray: arg_x1d
-    private: @BridgeAbi\NativeArray: arg_w1d
-    private: int: arg_n
-    private: @BridgeAbi\NativeArray: arg_xnd
-    private: @BridgeAbi\NativeArray: arg_wnd
+    @: context
+    int: arg_d
+    @BridgeAbi\NativeArray: arg_order1d
+    int: arg_n1d
+    @BridgeAbi\NativeArray: arg_x1d
+    @BridgeAbi\NativeArray: arg_w1d
+    int: arg_n
+    @BridgeAbi\NativeArray: arg_xnd
+    @BridgeAbi\NativeArray: arg_wnd
     required: context arg_d arg_order1d arg_n1d arg_x1d arg_w1d arg_n arg_xnd arg_wnd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_d
         argumentsVector[1] := arg_order1d
@@ -1339,21 +1339,21 @@ C99Typed_capi_2e10068388e92b71:
 
 # capi_05de92f1b3ab9f8d | lmx_sparse_tensor_product_cell | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_05de92f1b3ab9f8d:
-    private: @: context
-    private: int: arg_nc
-    private: @BridgeAbi\NativeArray: arg_xc
-    private: @BridgeAbi\NativeArray: arg_wc
-    private: int: arg_dim
-    private: @BridgeAbi\NativeArray: arg_nr
-    private: @BridgeAbi\NativeArray: arg_roff
-    private: int: arg_np
-    private: @BridgeAbi\NativeArray: arg_xp
-    private: @BridgeAbi\NativeArray: arg_wp
+    @: context
+    int: arg_nc
+    @BridgeAbi\NativeArray: arg_xc
+    @BridgeAbi\NativeArray: arg_wc
+    int: arg_dim
+    @BridgeAbi\NativeArray: arg_nr
+    @BridgeAbi\NativeArray: arg_roff
+    int: arg_np
+    @BridgeAbi\NativeArray: arg_xp
+    @BridgeAbi\NativeArray: arg_wp
     required: context arg_nc arg_xc arg_wc arg_dim arg_nr arg_roff arg_np arg_xp arg_wp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_nc
         argumentsVector[1] := arg_xc

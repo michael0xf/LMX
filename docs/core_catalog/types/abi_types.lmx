@@ -69,7 +69,7 @@ BridgeAbiError:
 # Strict canonical decimal validation is useful before any native temporary.
 # It does not assert that the value fits the selected C type.
 BridgeAbiIntegerText:
-    private: []char: text
+    []char: text
     required: text
     return: int
     valid:
@@ -94,7 +94,7 @@ BridgeAbiIntegerText:
         return: 1
 
 BridgeAbiIntegerMake:
-    private: []char: text
+    []char: text
     required: text
     return: @BridgeAbi\Integer
     make:

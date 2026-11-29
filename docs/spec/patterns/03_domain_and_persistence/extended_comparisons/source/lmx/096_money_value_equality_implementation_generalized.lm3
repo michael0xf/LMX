@@ -1,8 +1,7 @@
 FxEqualFields:
-    private:
-        @: first
-        @: second
-        @: same 0
+    @: first
+    @: second
+    @: same 0
     required: first second
     return: int
     equalFields:

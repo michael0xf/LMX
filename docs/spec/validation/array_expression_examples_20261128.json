@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-28",
+  "revision": "2026-11-29",
   "status": "SOURCE_MD_SYNC_PASS",
   "scope": "Additive Array-expression examples; no production execution",
   "examples": 8,
@@ -54,10 +54,10 @@
       "source": "spec/examples/array_expressions/fused_update.lm3",
       "title": "Свежий Scalar/Map результат, последующее присваивание и ленивая ветвь",
       "negative": false,
-      "note": "Для всех трёх вызовов динамический контекст задаёт scale=2 и bias=1. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь.",
+      "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
       "entries": [
         {
-          "call": "FusedUpdate\\run([1 2 3])",
+          "call": "FusedUpdate\\run([1 2 3]; 2; 1)",
           "expected": [
             3,
             5,
@@ -65,7 +65,7 @@
           ]
         },
         {
-          "call": "ConditionalFusion\\run([1 2 3]; 1)",
+          "call": "ConditionalFusion\\run([1 2 3]; 1; 2; 1)",
           "expected": [
             2,
             4,
@@ -73,7 +73,7 @@
           ]
         },
         {
-          "call": "ConditionalFusion\\run([1 2 3]; 0)",
+          "call": "ConditionalFusion\\run([1 2 3]; 0; 2; 1)",
           "expected": [
             2,
             3,
@@ -81,7 +81,7 @@
           ]
         }
       ],
-      "sha256": "baf28be198a7e719f4648243b99d574dcfd9b33e224d27292299614988f8bcf9",
+      "sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 2,
       "line": 69,
@@ -109,7 +109,7 @@
       "sha256": "d900f8e42120e5ab01aefa8924b03229bdc19daff0235bfd43cd3fb95b5b6df4",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 3,
-      "line": 101,
+      "line": 106,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -181,7 +181,7 @@
       "sha256": "e50e9f7b090c957dd2f8e851ff7c0a1fe3f3e5f5a67482385d2b12f463e45273",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 4,
-      "line": 127,
+      "line": 132,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -218,7 +218,7 @@
       "sha256": "9431cf636535a987691fa39f437be627d2bd5f5f82f3acdfb2184945df6d7d9c",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 5,
-      "line": 154,
+      "line": 159,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -242,7 +242,7 @@
       "sha256": "43ffba78c0bfc59197be80dab30dfcc4cad2d784bf0f32b9ea07b207e229e253",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 6,
-      "line": 181,
+      "line": 186,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -404,7 +404,7 @@
       "sha256": "204fb97a845166eb027bc49caf1f9294cc0bcf4965d428e2f0f687afb66217f5",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 7,
-      "line": 203,
+      "line": 208,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -499,10 +499,10 @@
           }
         }
       ],
-      "sha256": "6d7ec85d0767447397420857e93c43d24168b9b10686a331e01fb06341f1406c",
+      "sha256": "152d7cae34c50c3847d948095a643eb5086504cb0238c2dab528fb438d7fe1a8",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 8,
-      "line": 252,
+      "line": 257,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",

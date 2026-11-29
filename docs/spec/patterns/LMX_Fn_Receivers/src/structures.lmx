@@ -3,9 +3,8 @@
 # Historical procedural bodies are preserved under reference/pre_sequence_fix/.
 
 RxSelect:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     select:
@@ -13,9 +12,8 @@ RxSelect:
         return: FxSeqSelect\select(source; indices)
 
 RxOmit:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     omit:
@@ -23,9 +21,8 @@ RxOmit:
         return: FxSeqOmit\omit(source; indices)
 
 RxReorder:
-    private:
-        @: source
-        @: permutation
+    @: source
+    @: permutation
     required: source permutation
     return: @
     reorder:
@@ -33,9 +30,8 @@ RxReorder:
         return: FxSeqReorder\reorder(source; permutation)
 
 RxProject:
-    private:
-        @: source
-        @: indices
+    @: source
+    @: indices
     required: source indices
     return: @
     project:
@@ -214,8 +210,8 @@ RxComposeData:
 # values подчиняется тому же домену, что overlay у composeData.
 # Пример: bindFields(Addition\add; (int: y 5)); затем f(1;y:=25) даёт 26.
 RxBindFields:
-    private: @: operation
-    private: @: bindings
+    @: operation
+    @: bindings
     return: @
     bindFields:
         throws: ReceiverParent

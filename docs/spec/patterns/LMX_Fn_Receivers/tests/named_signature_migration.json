@@ -43,8 +43,8 @@
       "expected": "const keeps its modifier contract and always consumes DATA arguments"
     },
     {
-      "form": "private: @: left",
-      "expected": "private keeps its binding modifier contract and always consumes DATA arguments"
+      "form": "dynamic: @: left",
+      "expected": "dynamic is a receiving declaration modifier with DATA arguments; dynamic:x is a full computed-type declaration and contributes a formal in parent/DATA"
     }
   ],
   "builtin_mode_metadata": "Implementation and mode metadata are not supplied; no PASS_ARGS_AS_IS value is inferred for builtin ::",

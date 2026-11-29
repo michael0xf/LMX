@@ -6,7 +6,7 @@
 
 Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.
 
-Функциональный replacement-callback увеличивает changed ровно один раз на выбранное Match; текст замены остаётся строковым значением. В Perl непустая оболочка (?:...) сохраняет корректность пустого needle даже после ранее успешного regex.
+Функциональный replacement-callback увеличивает changed ровно один раз на выбранное Match; текст замены остаётся строковым значением. В Perl непустая оболочка (?:...) сохраняет корректность пустого needle даже после ранее успешного regex. Контекст помощника передаётся явно через обычные аргументы и partial; у callback остаётся требуемое число незахваченных аргументов. Динамическая передача одноимённых полей не требуется. Счётчик изменяется по явной ссылке на ReplacementState, поэтому итог виден вызывающему.
 
 ## Вход и ожидаемое наблюдение
 
@@ -29,7 +29,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 488 | 952 | 31 |
-| LMX функциональный | 285 | 401 | 16 |
+| LMX функциональный | 443 | 593 | 21 |
 | Perl | <span style="color:#176233"><u>155</u></span> | 200 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -75,12 +75,17 @@ Example:
 ## LMX — функциональный
 
 ```lmx
+ReplacementState:
+    []char: replacement
+    int: changed 0
+
 CountedReplacement:
+    @: state
     @Match: matched
     return: []char
     make:
-        changed += 1
-        return: replacement
+        state\changed += 1
+        return: state\replacement
 
 Example:
     []char: text
@@ -88,13 +93,14 @@ Example:
     []char: replacement
     return: @
     run:
-        throws: copy(byteText\throws) copy(replace\throws)
-        int: changed 0
-        []char: out replace(byteText(text); needle; CountedReplacement\make)
-        return: (out; changed)
+        throws: copy(byteText\throws) copy(replace\throws) copy(partial\throws)
+        @: state (copy(ReplacementState))
+        state\replacement := replacement
+        []char: out replace(byteText(text); needle; partial(CountedReplacement\make; (state)))
+        return: (out; state\changed)
 ```
 
-[Полный исходник](source/lmx/P18.lm3). 285 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P18.lm3). 443 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 
@@ -114,6 +120,7 @@ sub example {
 ## Общие библиотечные реализации
 
 - replace: [PI07](library_comparisons/PI07_comparision.md)
+- partial: [полное тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); [общие зависимости](library_comparisons/shared_dependencies.lmx).
 
 Тела библиотечного ядра сохранены в одном общем источнике и не размножаются для двух стилей. Иностранный клиент использует свои настоящие средства; соседние comparison-реализации он не импортирует.
 

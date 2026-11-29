@@ -1,7 +1,7 @@
 FusedAssignment:
     []: values
-    @: scale
-    @: bias
+    dynamic: scale
+    dynamic: bias
     return: @
     run:
         throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws) copy(`:=`\throws)

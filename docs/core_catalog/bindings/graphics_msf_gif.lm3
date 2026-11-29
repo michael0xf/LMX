@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/graphics_msf_gif.lmx; CallRequest validation is per entry.
 C99Calls_graphics_msf_gif:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_a98b7ab22c3a203c:
@@ -70,15 +70,15 @@ C99Calls_graphics_msf_gif:
 
 # capi_a98b7ab22c3a203c | msf_gif_begin | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a98b7ab22c3a203c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: int: arg_width
-    private: int: arg_height
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    int: arg_width
+    int: arg_height
     required: context arg_handle arg_width arg_height
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_width
@@ -88,17 +88,17 @@ C99Typed_capi_a98b7ab22c3a203c:
 
 # capi_e2465970a924a42c | msf_gif_begin_to_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e2465970a924a42c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: int: arg_width
-    private: int: arg_height
-    private: @BridgeAbi\Callback: arg_func
-    private: @BridgeAbi\Pointer: arg_filePointer
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    int: arg_width
+    int: arg_height
+    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_filePointer
     required: context arg_handle arg_width arg_height arg_func arg_filePointer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_width
@@ -110,13 +110,13 @@ C99Typed_capi_e2465970a924a42c:
 
 # capi_e362bf5394bf3291 | msf_gif_end | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e362bf5394bf3291:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
+    @: context
+    @BridgeAbi\Pointer: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -124,13 +124,13 @@ C99Typed_capi_e362bf5394bf3291:
 
 # capi_bfd93ef75c1c7915 | msf_gif_end_to_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bfd93ef75c1c7915:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
+    @: context
+    @BridgeAbi\Pointer: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -138,17 +138,17 @@ C99Typed_capi_bfd93ef75c1c7915:
 
 # capi_3ceab790ef2a7849 | msf_gif_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3ceab790ef2a7849:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_pixelData
-    private: int: arg_centiSecondsPerFrame
-    private: int: arg_quality
-    private: int: arg_pitchInBytes
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_pixelData
+    int: arg_centiSecondsPerFrame
+    int: arg_quality
+    int: arg_pitchInBytes
     required: context arg_handle arg_pixelData arg_centiSecondsPerFrame arg_quality arg_pitchInBytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_pixelData
@@ -160,17 +160,17 @@ C99Typed_capi_3ceab790ef2a7849:
 
 # capi_9736a133ad7c4c13 | msf_gif_frame_to_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9736a133ad7c4c13:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_handle
-    private: @BridgeAbi\Pointer: arg_pixelData
-    private: int: arg_centiSecondsPerFrame
-    private: int: arg_quality
-    private: int: arg_pitchInBytes
+    @: context
+    @BridgeAbi\Pointer: arg_handle
+    @BridgeAbi\Pointer: arg_pixelData
+    int: arg_centiSecondsPerFrame
+    int: arg_quality
+    int: arg_pitchInBytes
     required: context arg_handle arg_pixelData arg_centiSecondsPerFrame arg_quality arg_pitchInBytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_pixelData
@@ -182,13 +182,13 @@ C99Typed_capi_9736a133ad7c4c13:
 
 # capi_5cc2ad6823eafb44 | msf_gif_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5cc2ad6823eafb44:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_result
+    @: context
+    @BridgeAbi\NativeValue: arg_result
     required: context arg_result
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_result
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

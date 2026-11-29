@@ -6,7 +6,7 @@ L2:
 
 mathExample:
     sqrtContext:
-        private: double: value
+        double: value
         required: value
         return: double
         sqrt:

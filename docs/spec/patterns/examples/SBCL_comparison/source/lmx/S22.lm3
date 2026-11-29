@@ -15,6 +15,7 @@ Event:
             throw: ResourceFailure(phase)
 
 Acquire:
+    int: mode
     return: @
     open:
         throws: copy(Event\run\throws)
@@ -22,6 +23,7 @@ Acquire:
         return: Resource
 
 Action:
+    int: mode
     @: resource
     return: int
     use:
@@ -30,6 +32,7 @@ Action:
         return: resource\value + resource\width
 
 Release:
+    int: mode
     @: resource
     close:
         throws: copy(Event\run\throws)
@@ -39,9 +42,9 @@ Example:
     int: mode
     return: @
     run:
-        throws: copy(bracket\throws)
+        throws: copy(bracket\throws) copy(partial\throws)
         Event\events := 0
-        int: result \(bracket Acquire\open Release\close Action\use)
+        int: result \bracket(partial(Acquire\open; (mode)); partial(Release\close; (mode)); partial(Action\use; (mode)))
         return: (result; Event\events)
         catch: FxCallFailure (@: outcome)
             return: (-Event\failure; Event\events)

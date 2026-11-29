@@ -12,19 +12,19 @@ from catalog_data import owner_data
 class OwnerDataExtraction(unittest.TestCase):
     def test_method_code_is_not_owner_data(self):
         text = '''Owner:
-    private:
+    dynamic:
         @: first
         int: count
     required: first count
     return: @
     before:
         throws: Failure
-        private: int: local 0
+        dynamic: int: local 0
         if: local = 0
             throw: Failure()
         return: first
     after:
-        private:
+        dynamic:
             @: localRecord
         return: localRecord
 '''
@@ -36,19 +36,19 @@ class OwnerDataExtraction(unittest.TestCase):
             self.assertNotIn(forbidden, data['source_declaration'])
 
     def test_method_order_and_header_position_do_not_change_contract(self):
-        a = '    first:\n        private: int: local 1\n        return: local\n'
+        a = '    first:\n        int: local 1\n        return: local\n'
         b = '    second:\n        throws: Failure\n        throw: Failure()\n'
-        header = '    private: @: value\n    required: value\n    return: @\n'
+        header = '    dynamic: @: value\n    required: value\n    return: @\n'
         expected = owner_data('Owner:\n' + header + a + b)
         self.assertEqual(expected, owner_data('Owner:\n' + b + header + a))
         self.assertEqual(expected, owner_data('Owner:\n' + a + b + header))
 
     def test_only_data_modifiers_expose_inputs(self):
         data = owner_data('''Owner:
-    private:
+    dynamic:
         @: value
         helper:
-            private: int: hidden 1
+            dynamic: int: hidden 1
             throws: Failure
             return: hidden
         const: int: READY 1
@@ -68,16 +68,28 @@ class OwnerDataExtraction(unittest.TestCase):
         data = owner_data('''Owner:
     copy: Header
     copy(OtherHeader)
-    private: copy: PrivateHeader
+    dynamic: copy: DynamicHeader
     run:
         copy: LocalBody
-        private: copy(OtherLocal)
+        dynamic: copy(OtherLocal)
 ''')
         self.assertEqual(data['declared_inputs'], [])
         self.assertEqual(data['declaration_copies'],
-                         ['copy: Header', 'copy(OtherHeader)', 'private: copy: PrivateHeader'])
+                         ['copy: Header', 'copy(OtherHeader)', 'dynamic: copy: DynamicHeader'])
         self.assertEqual(data['result_declaration'], 'inherited via declaration_copies')
         self.assertNotIn('Local', data['source_declaration'])
+
+    def test_computed_dynamic_header_is_a_real_input(self):
+        data = owner_data("Owner:\n    dynamic: x\n    return: int\n    run:\n        dynamic: local\n        return: x\n")
+        self.assertEqual(data['declared_inputs'], ['dynamic: x'])
+        self.assertEqual(data['computed_type_inputs'], ['dynamic: x'])
+        self.assertNotIn('local', data['source_declaration'])
+        self.assertNotIn('@: x', data['source_declaration'])
+
+    def test_typed_dynamic_keeps_its_declared_type(self):
+        data = owner_data("Owner:\n    dynamic: int: x\n    run:\n        return\n")
+        self.assertEqual(data['declared_inputs'], ['dynamic: int: x'])
+        self.assertEqual(data['computed_type_inputs'], [])
 
     def test_no_return_and_no_copy_is_void(self):
         self.assertEqual(owner_data('Owner:\n    run:\n        return\n')

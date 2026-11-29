@@ -18,26 +18,25 @@ ArrayView:
 RxArrayProfile:
 
 RxArrayView:
-    private: @: items
+    @: items
     required: items
     return: @
     arrayView:
         throws: copy(FxThrows\pattern)
         FxSeqInfo\get(items)
-        private: @: view (copy(ArrayView))
+        @: view (copy(ArrayView))
         view\items := items
         return: view
 
 RxSourceMake:
-    private:
-        @: view
-        @: units
-        @RxSourceDomain: domain
-        @: profile
+    @: view
+    @: units
+    @RxSourceDomain: domain
+    @: profile
     required: view units domain profile
     return: @
     make:
-        private: @: source (copy(RxPreparedSource))
+        @: source (copy(RxPreparedSource))
         source\view := view
         source\units := units
         source\domain := domain
@@ -45,9 +44,8 @@ RxSourceMake:
         return: source
 
 RxArrayLiteralUnits:
-    private:
-        @: value
-        @: profile
+    @: value
+    @: profile
     required: value profile
     return: @
     make:
@@ -56,15 +54,14 @@ RxArrayLiteralUnits:
         return: value
 
 RxTextLiteralUnits:
-    private:
-        @: value
-        @RxPreparedText: profile
+    @: value
+    @RxPreparedText: profile
     required: value profile
     return: @
     make:
         throws: copy(FxThrows\pattern)
-        private: []char: text \value
-        private: @: prepared RxTextBuild\make(text; profile\profile)
+        []char: text \value
+        @: prepared RxTextBuild\make(text; profile\profile)
         return: prepared\units
 
 RxArrayDomain:
@@ -78,7 +75,7 @@ RxTextDomain:
     @: slice RxTextSourceSlice\copyValue
 
 RxArrayPrepare:
-    private: @ArrayView: source
+    @ArrayView: source
     required: source
     return: @
     make:
@@ -92,52 +89,49 @@ RxArrayPrepare:
         )
 
 RxTextPrepareSource:
-    private: @TextView: source
+    @TextView: source
     required: source
     return: @
     make:
         throws: copy(FxThrows\pattern)
-        private: @: text RxPrepare\make(source)
+        @: text RxPrepare\make(source)
         return: RxSourceMake\make(source; text\units; RxTextDomain; text)
 
 # Public views explicitly carry their preparing operation. No classification by
 # guessed field contents and no global source-domain registry is used.
 RxPrepareSource:
-    private: @: source
+    @: source
     required: source
     return: @
     make:
         throws: copy(FxThrows\pattern)
-        private: @: prepare source\prepare
+        @: prepare source\prepare
         return: prepare(source := source)
 
 RxArrayRangeUnit:
-    private:
-        @: value
-        @: profile
+    @: value
+    @: profile
     required: value profile
     return: @
     get:
         return: value
 
 RxTextRangeUnit:
-    private:
-        @: value
-        @RxPreparedText: profile
+    @: value
+    @RxPreparedText: profile
     required: value profile
     return: @
     get:
         throws: copy(FxThrows\pattern)
-        private: @: units RxTextLiteralUnits\make(value; profile)
+        @: units RxTextLiteralUnits\make(value; profile)
         if: length(units) != 1
             throw: PatternArgument()
         return: FxSeqRead\read(units; 0)
 
 RxArraySourceSlice:
-    private:
-        @RxPreparedSource: source
-        int: begin
-        int: end
+    @RxPreparedSource: source
+    int: begin
+    int: end
     required: source begin end
     return: @
     copyValue:
@@ -145,49 +139,45 @@ RxArraySourceSlice:
         return: FxSeqSlice\slice(source\units; begin; end)
 
 RxTextSourceSlice:
-    private:
-        @RxPreparedSource: source
-        int: begin
-        int: end
+    @RxPreparedSource: source
+    int: begin
+    int: end
     required: source begin end
     return: @
     copyValue:
         throws: copy(FxThrows\pattern)
-        private: @RxPreparedText: text source\profile
+        @RxPreparedText: text source\profile
         if: begin < 0 || end < begin || end > length(text\units)
             throw: PatternPosition()
         return: FxSeqSlice\slice(text\source; text\byteOffsets[begin]; text\byteOffsets[end])
 
 RxSourceSlice:
-    private:
-        @RxPreparedSource: source
-        int: begin
-        int: end
+    @RxPreparedSource: source
+    int: begin
+    int: end
     required: source begin end
     return: @
     copyValue:
         throws: copy(FxThrows\pattern)
-        private: @: slice source\domain\slice
+        @: slice source\domain\slice
         return: slice(source := source; begin := begin; end := end)
 
 RxSourceAppend:
-    private:
-        @: target
-        @: fragment
-        @RxPreparedSource: source
+    @: target
+    @: fragment
+    @RxPreparedSource: source
     required: target fragment source
     append:
         throws: copy(FxThrows\pattern)
-        private: @: validate source\domain\literalUnits
+        @: validate source\domain\literalUnits
         validate(value := fragment; profile := source\profile)
         FxSeqAppend\append(target; fragment)
 
 RxSourceAppendSpan:
-    private:
-        @: target
-        @RxPreparedSource: source
-        int: begin
-        int: end
+    @: target
+    @RxPreparedSource: source
+    int: begin
+    int: end
     required: target source begin end
     append:
         throws: copy(FxThrows\pattern)
@@ -200,41 +190,40 @@ RxReplacementInput:
     @: operation 0
 
 RxReplacementLiteral:
-    private: @: value
+    @: value
     required: value
     return: @
     accept:
         throws: copy(FxThrows\pattern)
         FxSeqInfo\get(value)
-        private: @: result (copy(RxReplacementInput))
+        @: result (copy(RxReplacementInput))
         result\literal := value
         return: result
 
 RxReplacementCallable:
-    private: @: operation
+    @: operation
     required: operation
     return: @
     accept:
         throws: copy(FxThrows\pattern)
-        private: @: shape FxKernel\signature(operation)
+        @: shape FxKernel\signature(operation)
         if: length(shape\inputTypes) != 1 || shape\hasResult = 0
             throw: FxArity()
-        private: @: result (copy(RxReplacementInput))
+        @: result (copy(RxReplacementInput))
         result\operation := operation
         return: result
 
 RxReplacementValue:
-    private:
-        @RxReplacementInput: replacement
-        @Match: matched
+    @RxReplacementInput: replacement
+    @Match: matched
     required: replacement matched
     return: @
     make:
         throws: copy(FxThrows\pattern)
-        private: @: result replacement\literal
+        @: result replacement\literal
         if: replacement\operation != 0
             result := FxApply\apply(replacement\operation; FxOne\make(matched))
-        private: @RxPreparedSource: source matched\private\prepared
-        private: @: validate source\domain\literalUnits
+        @RxPreparedSource: source matched\prepared
+        @: validate source\domain\literalUnits
         validate(value := result; profile := source\profile)
         return: result

@@ -12,7 +12,7 @@ LMX регистрирует finally до acquire и охраняет cleanup у
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | <span style="color:#176233"><u>313</u></span> | 450 | 15 |
+| LMX | <span style="color:#176233"><u>297</u></span> | 412 | 14 |
 | Perl | 454 | 637 | 23 |
 
 ## LMX
@@ -21,15 +21,14 @@ LMX регистрирует finally до acquire и охраняет cleanup у
 
 ```lmx
 FxAround:
-    private:
-        @: acquire
-        @: release
-        @: action
-        @: arguments ()
+    @: acquire
+    @: release
+    @: action
+    @: arguments ()
     return: @
     around:
         throws: copy(FxThrows\traversal)
-        private: @: resourceArgs (copy(()))
+        @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
         resourceArgs[0] := FxApply\apply(acquire; ())
         finally:

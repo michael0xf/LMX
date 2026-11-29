@@ -12,10 +12,10 @@ MapValueSame:
             return: 1
         if: left = MapNil || right = MapNil || sys\typeof(left) != sys\typeof(right)
             return: 0
-        private: []char: text ""
+        []char: text ""
         if: sys\typeof(left) = sys\typeof(text)
             return: MapText\equal(left; right)
-        private: int: number 0
+        int: number 0
         if: sys\typeof(left) = sys\typeof(@number)
             return: \left = \right
         # An ordinary reference object has identity equality unless the caller
@@ -32,12 +32,12 @@ MapDictionaryValueQuery:
     return: @
     select:
         throws: copy(MapThrows)
-        private: @: result MapVector\create()
-        private: @: candidates MapQuery\range(tag\document; dictionary\key; MapCursor\position(tag\cursor); MapCursor\position(tag\tail))
-        private: int: i 0
+        @: result MapVector\create()
+        @: candidates MapQuery\range(tag\document; dictionary\key; MapCursor\position(tag\cursor); MapCursor\position(tag\tail))
+        int: i 0
         while: i < MapVector\size(candidates)
-            private: @: item MapVector\get(candidates; i)
-            private: @: actual item\value
+            @: item MapVector\get(candidates; i)
+            @: actual item\value
             if: followLinks != 0
                 actual := MapItem\value(item)
             if: equal(actual; value) != 0
@@ -55,9 +55,9 @@ MapDictionarySetIndex:
         dictionary\indexed := enabled != 0
         MapVector\clear(dictionary\values)
         if: enabled != 0
-            private: int: i 0
+            int: i 0
             while: i < MapVector\size(dictionary\mentions)
-                private: @: item MapVector\get(dictionary\mentions; i)
+                @: item MapVector\get(dictionary\mentions; i)
                 if: item\deleted = 0 && item\valueKind = 0 && item\value != MapNil
                     MapVector\push(dictionary\values; item)
                 i += 1
@@ -70,8 +70,8 @@ MapDictionaryRefresh:
     return: @
     refresh:
         throws: copy(MapThrows)
-        private: @: dictionary item\key\dictionary
-        private: int: index MapVector\indexOf(dictionary\values; item)
+        @: dictionary item\key\dictionary
+        int: index MapVector\indexOf(dictionary\values; item)
         if: index >= 0
             MapVector\remove(dictionary\values; index)
         if: before = 0 && dictionary\indexed != 0 && item\deleted = 0 && item\valueKind = 0 && item\value != MapNil
@@ -87,7 +87,7 @@ MapDictionarySuffix:
     return: int
     suffix:
         throws: copy(MapThrows)
-        private: int: index MapVector\indexOf(dictionary\suffixes; tag)
+        int: index MapVector\indexOf(dictionary\suffixes; tag)
         if: remove != 0
             if: index >= 0
                 dictionary\suffixes[index] := MapNil
@@ -108,12 +108,12 @@ MapDictionaryBoundary:
     return: @
     find:
         throws: copy(MapThrows)
-        private: @: candidates MapQuery\range(document; dictionary\key; 0; MapTree\length(document))
-        private: @: result MapNil
-        private: int: i 0
+        @: candidates MapQuery\range(document; dictionary\key; 0; MapTree\length(document))
+        @: result MapNil
+        int: i 0
         while: i < MapVector\size(candidates)
-            private: @: item MapVector\get(candidates; i)
-            private: int: current MapCursor\position(item\cursor)
+            @: item MapVector\get(candidates; i)
+            int: current MapCursor\position(item\cursor)
             if: exact != 0 && current = position
                 return: item
             if: exact = 0
@@ -158,7 +158,7 @@ MapSelectVisit:
     visit:
         throws: copy(MapThrows)
         selector\init(MapVector\size(values))
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(values)
             if: selector\addElement(MapVector\get(values; i)) = 0
                 selector\end()
@@ -195,19 +195,19 @@ MapDictionaryCode:
     return: int
     code:
         throws: copy(MapThrows)
-        private: int: number 0
+        int: number 0
         if: sys\typeof(value) = sys\typeof(@number)
             return: \value
-        private: []char: text ""
+        []char: text ""
         if: sys\typeof(value) = sys\typeof(text)
             return: MapBytes\hash(MapBytes\fromText(value))
         # Stable owner-local identity code, not a truncated native address.
         if: dictionary\codes = MapNil
             dictionary\codes := MapTable\create()
-        private: @: known MapTable\get(dictionary\codes; value)
+        @: known MapTable\get(dictionary\codes; value)
         if: known != MapNil
             return: \known
-        private: int: code MapTree\allocateId(dictionary\key\document)
+        int: code MapTree\allocateId(dictionary\key\document)
         MapTable\put(dictionary\codes; value; (code record))
         return: code
 
@@ -224,31 +224,31 @@ MapDictionaryCodeRange:
     return: @
     select:
         throws: copy(MapThrows)
-        private: @: document dictionary\key\document
-        private: int: begin 0
-        private: int: end MapTree\length(document)
+        @: document dictionary\key\document
+        int: begin 0
+        int: end MapTree\length(document)
         if: tag != MapNil
             begin := MapCursor\position(tag\cursor)
             end := MapCursor\position(tag\tail)
-        private: @: candidates MapQuery\range(document; dictionary\key; begin; end)
-        private: @: ordered MapVector\create()
-        private: int: i 0
+        @: candidates MapQuery\range(document; dictionary\key; begin; end)
+        @: ordered MapVector\create()
+        int: i 0
         while: i < MapVector\size(candidates)
-            private: @: item MapVector\get(candidates; i)
+            @: item MapVector\get(candidates; i)
             i += 1
             if: item\valueKind != 0 || item\value = MapNil
                 continue
-            private: int: code MapDictionaryCode\code(dictionary; item\value)
+            int: code MapDictionaryCode\code(dictionary; item\value)
             if: code < firstCode || code > lastCode
                 continue
-            private: @: entry (copy(MapCodeItem))
+            @: entry (copy(MapCodeItem))
             entry\code := code
             entry\item := item
-            private: int: at 0
+            int: at 0
             while: at < MapVector\size(ordered) && ordered[at]\code <= code
                 at += 1
             MapVector\insert(ordered; at; entry)
-        private: @: result MapVector\create()
+        @: result MapVector\create()
         i := 0
         while: i < MapVector\size(ordered)
             MapVector\push(result; ordered[i]\item)

@@ -10,7 +10,7 @@ Each pattern has a common scenario in LMX, Python, Java, C++, C#, TypeScript, Go
 
 Each example is an independent program. A callable's DATA is its actual parent. A method need not use every field of the group's DATA. `@: selected method` stores a method reference; `selected()` invokes it. A separate `fn` contract is needed only when a separately declared signature is part of the task.
 
-An uninitialized declared input may receive a same-named value from the immediate caller. A free name with no own declaration may refer to a writable place in that caller. Autofill does not replace an existing default. Passing an established alias preserves its original place; the older transitive fallback does not turn a copy into an alias. `private` blocks implicit dynamic binding in both directions, not all explicit access.
+**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the same write rules as access from a lexically nested method. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
 `node\` selects lexical stored data; it is not a parent operator. Explicit paths are used for state that must survive separate calls. `copy` and `merge` copy source graph material under their respective contracts. A local working value and stored graph data are distinct. Product and snapshot examples write their intended values into the graph before copying it.
 
@@ -28,45 +28,49 @@ The main metric counts non-whitespace characters in each complete displayed prog
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| State | 152 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
-| Chain of Responsibility | 295 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
+| State | 264 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
+| Chain of Responsibility | 305 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
 | Composite | 296 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
-| Proxy | 191 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
-| Facade | 170 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
+| Proxy | 196 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
+| Facade | 209 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
 | Builder | 355 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
 | Prototype | 180 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
 | Memento | 333 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
-| Bridge | 276 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Total** | **2248** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Total / LMX** | 1.000× | 1.179× | 1.750× | 1.311× | 1.578× | 1.536× | 1.399× | 1.459× |
+| Bridge | 314 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
+| **Total** | **2452** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Total / LMX** | 1.000× | 1.081× | 1.604× | 1.202× | 1.447× | 1.409× | 1.282× | 1.337× |
 
 ## 10. State
 
 The current state chooses the behavior of the next call.
 
 ```lmx
+MachineState:
+    @: current machine\closed
+
 machine:
+    @: state
     return: int
     closed:
-        state := opened
+        state\current := opened
         return: 0
     opened:
-        state := closed
+        state\current := closed
         return: 1
     demo:
-        @: state closed
-        int: result state()
-        result += state()
-        result += state()
+        @: state (copy(MachineState))
+        int: result state\current(state)
+        result += state\current(state)
+        result += state\current(state)
         return: result
 ```
 **Invocation:** `machine\demo()`. **Expected result: 1.**
 
-demo starts with state = closed. The first call returns 0 and selects opened, the second returns 1 and selects closed, and the third returns 0. Three statements make effect order explicit. Their sum is 1.
+demo starts with MachineState.current = closed. The first call returns 0 and selects opened, the second returns 1 and selects closed, and the third returns 0. Three statements make effect order explicit. Their sum is 1.
 
-States are callable behaviors; a separate State class hierarchy is not required. Every demonstration creates a fresh context. Marking state private in LMX would block this implicit binding; the example does not do so.
+States are callable behaviors; a separate State class hierarchy is not required. Every demonstration creates a fresh MachineState and passes it explicitly to the selected behavior. Each method replaces state\current, which selects the next behavior.
 
-**LMX: 152** non-whitespace characters. [Eight-language comparison](10_state_comparison.md).
+**LMX: 264** non-whitespace characters. [Eight-language comparison](10_state_comparison.md).
 
 [Refactoring.Guru — State in Python, conceptual example](https://refactoring.guru/design-patterns/state/python/example)
 
@@ -89,10 +93,10 @@ chain:
             return: 2
         return: 0
     dispatch:
-        int: result first()
+        int: result first(value)
         if: result
             return: result
-        return: second()
+        return: second(value)
     demo:
         int: result dispatch(-2)
         result += dispatch(4)
@@ -106,7 +110,7 @@ With the default order, requests -2, 4, 3 yield 1, 2, 0. An explicit reverse ord
 
 A minimal chain of exactly two configurable handlers. The first accepting handler ends processing; if both decline, the result is 0. Arbitrary chain length, an empty chain and asynchronous handlers are outside this scenario.
 
-**LMX: 295** non-whitespace characters. [Eight-language comparison](11_chain_of_responsibility_comparison.md).
+**LMX: 305** non-whitespace characters. [Eight-language comparison](11_chain_of_responsibility_comparison.md).
 
 [Refactoring.Guru — Chain of Responsibility in Python, conceptual example](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example)
 
@@ -184,7 +188,7 @@ requests:
     proxy:
         if: value < 0
             return: 0
-        return: real()
+        return: real(value)
     demo:
         @: request proxy
         int: denied request(-3)
@@ -198,7 +202,7 @@ Through proxy, request(-3) returns 0 without calling real. request(7) delegates 
 
 This is a minimal protection proxy with a fixed service and a numeric admission rule. It preserves rejection and delegation; authentication, caching and a general proxy constructor are outside the scenario. The example defines the policy, not the language.
 
-**LMX: 191** non-whitespace characters. [Eight-language comparison](13_proxy_comparison.md).
+**LMX: 196** non-whitespace characters. [Eight-language comparison](13_proxy_comparison.md).
 
 [Refactoring.Guru — Proxy in Python, conceptual example](https://refactoring.guru/design-patterns/proxy/python/example)
 
@@ -218,7 +222,7 @@ checkout:
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal() + fee()
+        return: subtotal(quantity; price) + fee(weight := weight; zone := zone)
     demo:
         return: quote(3; 10; 2; 1)
 ```
@@ -228,7 +232,7 @@ quote(3; 10; 2; 1) obtains subtotal = 30 and fee = 9, then returns 39. The addit
 
 The facade coordinates two independently callable operations for product pricing and shipping. They need no separate namespace or class to remain separate operations: as in Python, they share one group. Payment, inventory transactions and rounding rules are outside the task.
 
-**LMX: 170** non-whitespace characters. [Eight-language comparison](14_facade_comparison.md).
+**LMX: 209** non-whitespace characters. [Eight-language comparison](14_facade_comparison.md).
 
 [Refactoring.Guru — Facade in Python, conceptual example](https://refactoring.guru/design-patterns/facade/python/example)
 
@@ -357,7 +361,7 @@ Editor:
 
 The first save captures 5 and the second captures 9. set(13) changes only the current Editor. restore(first) restores 5, retained in low; restore(second) restores 9. The result is 5×10+9. The caretaker uses only save, restore and the current object’s ordinary read operation.
 
-This is a minimal Memento with a cooperative API contract: the caretaker neither reads nor changes snapshot internals. Protection against deliberate access, snapshot immutability, owner validation and history limits are not claimed for any version. LMX private controls implicit binding and would not provide that protection. State consists of one number; no external resources are copied.
+This is a minimal Memento with a cooperative API contract: the caretaker neither reads nor changes snapshot internals. Protection against deliberate access, snapshot immutability, owner validation and history limits are not claimed for any version. State consists of one number; no external resources are copied.
 
 **LMX: 333** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
 
@@ -377,20 +381,20 @@ bridge:
     speaker:
         return: level * 3
     basic:
-        return: output()
+        return: output(level)
     boost:
         level += 1
-        return: output()
+        return: output(level)
     demo:
         @: control basic
         @: output radio
-        int: total control(4)
+        int: total control(4; output)
         output := speaker
-        total += control(4)
+        total += control(4; output)
         control := boost
-        total += control(4)
+        total += control(4; output)
         output := radio
-        return: total + control(4)
+        return: total + control(4; output)
 ```
 **Invocation:** `bridge\demo()`. **Expected result: 45.**
 
@@ -398,7 +402,7 @@ At level = 4, basic/radio returns 8, basic/speaker 12, boost/speaker 15 and boos
 
 This is a functional Bridge: independently varying abstractions and implementations are functions, not mandatory class hierarchies. The demo exercises both axes, rather than only one operation with a replaceable strategy. Returned numbers model device output; no real drivers are implemented.
 
-**LMX: 276** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
+**LMX: 314** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)
 

@@ -11,8 +11,8 @@ LmxServerNativeCommand:
     return: []char
     exchange:
         throws: copy(LmxServerPortThrows)
-        private: @LmxServerReceipt: receipt service\submitText(source := document)
-        private: @LmxServerRuntimePort: runtime service\runtime
+        @LmxServerReceipt: receipt service\submitText(source := document)
+        @LmxServerRuntimePort: runtime service\runtime
         return: runtime\present(receipt := receipt)
 
 LmxServerMcpCommand:
@@ -23,8 +23,8 @@ LmxServerMcpCommand:
     return: @
     exchange:
         throws: copy(LmxServerPortThrows)
-        private: []char: document protocol\decodeCommand(request := request)
-        private: @LmxServerReceipt: receipt service\submitText(source := document)
+        []char: document protocol\decodeCommand(request := request)
+        @LmxServerReceipt: receipt service\submitText(source := document)
         return: protocol\encodeReceipt(request := request; receipt := receipt)
 
 # A single complete native exchange. A transport integration may arrange this
@@ -38,6 +38,6 @@ LmxServerNativeFrame:
     required: service transport connection
     exchange:
         throws: copy(LmxServerPortThrows)
-        private: []char: document transport\readDocument(connection := connection)
-        private: []char: response LmxServerNativeCommand\exchange(service := service; document := document)
+        []char: document transport\readDocument(connection := connection)
+        []char: response LmxServerNativeCommand\exchange(service := service; document := document)
         transport\writeDocument(connection := connection; document := response)

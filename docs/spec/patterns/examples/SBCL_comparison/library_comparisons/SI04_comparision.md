@@ -14,60 +14,59 @@ Reference не выдаётся за реализацию CL:replace: станд
 
 ```lmx
 FxSeqReplaceRange:
-    private:
-        @: target
-        int: begin
-        int: end
-        @: values
+    @: target
+    int: begin
+    int: end
+    @: values
     required: target begin end values
     return: @
     replaceRange:
         throws: copy(FxThrows\mutation)
-        private: @: info FxSeqInfo\get(target)
+        @: info FxSeqInfo\get(target)
         FxSeqInfo\get(values)
-        private: int: removed FxSeqBounds\count(target; begin; end)
-        private: int: oldSize length(target)
-        private: int: added length(values)
-        private: int: retained oldSize - removed
-        private: int: newSize FxSeqSize\sum(retained; added; info\maxLength)
-        private: @: stage FxSeqAllocate\make(info\arrayType; added)
-        private: int: i 0
+        int: removed FxSeqBounds\count(target; begin; end)
+        int: oldSize length(target)
+        int: added length(values)
+        int: retained oldSize - removed
+        int: newSize FxSeqSize\sum(retained; added; info\maxLength)
+        @: stage FxSeqAllocate\make(info\arrayType; added)
+        int: i 0
         # This conservative overlap-safe path buffers only the inserted range.
         # Dense preparation keeps dense T storage; []@ keeps direct references.
         # No hidden user converter or initializer is called by arrayAdmit.
         # Full ordinary admission belongs here, never in the commit loop.
         while: i < added
-            private: @: sourceValue FxSeqRead\read(values; i)
-            private: @: ready FxSeqAdmit\admit(target; sourceValue)
+            @: sourceValue FxSeqRead\read(values; i)
+            @: ready FxSeqAdmit\admit(target; sourceValue)
             FxKernel\arrayWrite(target := stage; index := i; value := ready)
             i += 1
         # Capacity can change while descriptor identity is retained. Resource
         # failure is ordinary; no general transactional promise is introduced.
         sys\reserve(target; newSize)
         if: newSize > oldSize
-            private: int: shift newSize - oldSize
+            int: shift newSize - oldSize
             sys\resize(target; newSize)
             i := oldSize
             # Move the tail backwards before inserting, like a typed memmove.
             while: i > end
                 i -= 1
-                private: @: value FxSeqRead\read(target; i)
+                @: value FxSeqRead\read(target; i)
                 FxKernel\arrayWrite(target := target; index := i + shift; value := value)
         ---
         else:
-            private: int: destination begin + added
+            int: destination begin + added
             i := end
             # For shrink/equal length the forward order does not overwrite a
             # source tail element that has not yet been read.
             while: i < oldSize
-                private: @: value FxSeqRead\read(target; i)
+                @: value FxSeqRead\read(target; i)
                 FxKernel\arrayWrite(target := target; index := destination; value := value)
                 destination += 1
                 i += 1
             sys\resize(target; newSize)
         i := 0
         while: i < added
-            private: @: value FxSeqRead\read(stage; i)
+            @: value FxSeqRead\read(stage; i)
             FxKernel\arrayWrite(target := target; index := begin + i; value := value)
             i += 1
         return: target
@@ -121,7 +120,7 @@ FxSeqReplaceRange:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1729 | 58 | 2583 |
+| LMX | 1601 | 57 | 2419 |
 | Common Lisp | 1262 | 38 | 1732 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -132,7 +131,7 @@ FxSeqReplaceRange:
 
 ## Происхождение LMX
 
-- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `0b7eb6e58babbc4c86e77cf91a09c20a1a938abf67fc4575e87112ad9d4c888d`.
+- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `c1861b8a13c7aebf51124684181e37f9b76d094f3d3f44c925b58bc3a0cdc8ed`.
 
 ## Первичные источники Common Lisp
 

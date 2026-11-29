@@ -112,7 +112,7 @@ This is a family-by-family coverage review of the object/optional/result/resourc
 
 The loop is written once in `FxFindField`. The three input contracts use one `copy(FxFieldArguments)`. `RxNames` already exposes canonical owning-field names, and the current [primitive/absence contract](../../LMX_semantics.en.md#receiver-args-only) permits a comparison with `nil` without reading nonexistent value bytes. The loop checks that state before calling the existing shared `FxEqualFields` body. No new public string-equality function is added; a public exact literal match already uses `matches(byteText(source); literalText)` with case-sensitive units and no normalization. A ready empty name is not an anonymous name. A named uninitialized payload is still an existing field; a computed declaration is returned as its graph record without running its initializer.
 
-This adds neither dynamic source parsing nor a private namespace bypass. The operations use existing field-name and physical-value access under their ordinary protection/ownership contracts. The [integration acceptance contract](CORE_STANDARD_OBJECTS_CONTRACT.md) records the checks, including native/interpreter directions. It requires no new receiver, primitive or provider.
+This adds neither dynamic source parsing nor a namespace bypass. The operations use existing field-name and physical-value access under their ordinary protection/ownership contracts. The [integration acceptance contract](CORE_STANDARD_OBJECTS_CONTRACT.md) records the checks, including native/interpreter directions. It requires no new receiver, primitive or provider.
 
 ## Acceptance
 

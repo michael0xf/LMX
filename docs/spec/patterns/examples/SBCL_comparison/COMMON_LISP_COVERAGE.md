@@ -86,7 +86,7 @@ Metadata для общего экспорта:
 | CLOS/MOP and extended slot access | Обычные Structure, методы и reflection; полноценная чужая metaobject protocol не заявлена |
 | Extensible sequences | Общие typed Array algorithms и явные iterators; модель CL subclasses не требуется для обычного массива |
 | Gray/Simple streams | Ресурсный объект и provider I/O contract; протокол расширяемого stream нужно реализовать при конкретной потребности |
-| Packages, locks, nicknames | Обычные import/path/private; CL intern/package locking — отдельная совместимость |
+| Packages, locks, nicknames | Обычные import/path и лексические пространства имён; CL intern/package locking — отдельная совместимость |
 | Weak pointers, finalization, GC tuning | Ownership/lifetime и явное завершение ресурсов; зависимость от чужих GC callbacks не скрыта |
 | Hash-table extensions | Честные equality/association APIs; weak/hash/performance contracts требуют отдельного хеш-профиля |
 | Compiler, introspection, profiler, cover | Explicit compilation и существующий observation/debugging договор; инструменты должны работать на реальном executor |

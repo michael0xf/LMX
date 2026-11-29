@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/sqlite_vec_sqlite_vec.lmx; CallRequest validation is per entry.
 C99Calls_sqlite_vec_sqlite_vec:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_ed587c8c4b279f1f:
@@ -34,15 +34,15 @@ C99Calls_sqlite_vec_sqlite_vec:
 
 # capi_ed587c8c4b279f1f | sqlite3_vec_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ed587c8c4b279f1f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_db
-    private: @BridgeAbi\Pointer: arg_pzErrMsg
-    private: @BridgeAbi\Pointer: arg_pApi
+    @: context
+    @BridgeAbi\Pointer: arg_db
+    @BridgeAbi\Pointer: arg_pzErrMsg
+    @BridgeAbi\Pointer: arg_pApi
     required: context arg_db arg_pzErrMsg arg_pApi
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_db
         argumentsVector[1] := arg_pzErrMsg
@@ -52,15 +52,15 @@ C99Typed_capi_ed587c8c4b279f1f:
 
 # capi_5cbd69000ecd14bb | sqlite3_vec_numpy_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5cbd69000ecd14bb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_db
-    private: @BridgeAbi\Pointer: arg_pzErrMsg
-    private: @BridgeAbi\Pointer: arg_pApi
+    @: context
+    @BridgeAbi\Pointer: arg_db
+    @BridgeAbi\Pointer: arg_pzErrMsg
+    @BridgeAbi\Pointer: arg_pApi
     required: context arg_db arg_pzErrMsg arg_pApi
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_db
         argumentsVector[1] := arg_pzErrMsg
@@ -70,15 +70,15 @@ C99Typed_capi_5cbd69000ecd14bb:
 
 # capi_76a7ef813c7b5a8c | sqlite3_vec_static_blobs_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_76a7ef813c7b5a8c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_db
-    private: @BridgeAbi\Pointer: arg_pzErrMsg
-    private: @BridgeAbi\Pointer: arg_pApi
+    @: context
+    @BridgeAbi\Pointer: arg_db
+    @BridgeAbi\Pointer: arg_pzErrMsg
+    @BridgeAbi\Pointer: arg_pApi
     required: context arg_db arg_pzErrMsg arg_pApi
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_db
         argumentsVector[1] := arg_pzErrMsg

@@ -29,7 +29,8 @@ DefaultProbe:
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
 
-[Полный исходник](source/lmx/procedural/H04.lm3)
+[Полный исходник](source/lmx/procedural/H04.lm3). 265 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -49,7 +50,7 @@ DefaultProbe:
         return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)
 ```
 
-[Полный исходник](source/lmx/H04.lm3)
+[Полный исходник](source/lmx/H04.lm3). 205 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -91,4 +92,4 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | --- | ---: | ---: |
 | LMX — процедурный | 265 | 17 |
 | LMX — функциональный | 205 | 13 |
-| Haskell | <span style="color:#176233"><u>162</u></span> | 5 |
+| Haskell | 162 | 5 |

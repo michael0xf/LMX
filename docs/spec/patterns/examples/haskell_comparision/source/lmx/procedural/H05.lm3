@@ -1,19 +1,20 @@
 Source:
-    int: y 5
+    dynamic: int: y 5
     methods:
         int: x
         return: int
-        dynamic:
+        contextual:
             return: x + y
         lexical:
-            return: x + node\y
+            @: owner parent()
+            return: x + owner\dynamic\y
 
 BindingProbe:
     return: int
     run:
         @: copied (copy(Source))
-        Source\y := 8
+        Source\dynamic\y := 8
         int: y 25
-        int: a copied\methods\dynamic(1)
+        int: a copied\methods\contextual(1)
         int: b copied\methods\lexical(1)
         return: a * 100 + b

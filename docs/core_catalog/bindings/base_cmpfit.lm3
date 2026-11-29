@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/base_cmpfit.lmx; CallRequest validation is per entry.
 C99Calls_base_cmpfit:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_093ab4309a828439:
@@ -16,20 +16,20 @@ C99Calls_base_cmpfit:
 
 # capi_093ab4309a828439 | mpfit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_093ab4309a828439:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_funct
-    private: int: arg_m
-    private: int: arg_npar
-    private: @BridgeAbi\Pointer: arg_xall
-    private: @BridgeAbi\Pointer: arg_pars
-    private: @BridgeAbi\Pointer: arg_config
-    private: @BridgeAbi\Pointer: arg_private_data
-    private: @BridgeAbi\Pointer: arg_result
+    @: context
+    @BridgeAbi\Callback: arg_funct
+    int: arg_m
+    int: arg_npar
+    @BridgeAbi\Pointer: arg_xall
+    @BridgeAbi\Pointer: arg_pars
+    @BridgeAbi\Pointer: arg_config
+    @BridgeAbi\Pointer: arg_private_data
+    @BridgeAbi\Pointer: arg_result
     required: context arg_funct arg_m arg_npar arg_xall arg_pars arg_config arg_private_data arg_result
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_funct
         argumentsVector[1] := arg_m

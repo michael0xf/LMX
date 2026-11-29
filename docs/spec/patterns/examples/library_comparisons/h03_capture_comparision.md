@@ -16,21 +16,20 @@ Complete entry definitions, with no omitted branch:
 
 ```lmx
 FxPartial:
-    private:
-        @: operation
-        @: prefix
+    @: operation
+    @: prefix
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        private: @: info FxKernel\signature(subject := operation)
-        private: int: n length(info\inputTypes)
-        private: int: k length(prefix)
+        @: info FxKernel\signature(subject := operation)
+        int: n length(info\inputTypes)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        private: @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        private: @: contract FxSignatures\make(remaining; info\resultType)
-        private: @: policy FxPrefixPolicy\make(operation; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
+        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
+        @: contract FxSignatures\make(remaining; info\resultType)
+        @: policy FxPrefixPolicy\make(operation; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 ```
 
@@ -96,8 +95,8 @@ capture binary first = \second -> binary first second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 533 | 17 | 713 |
-| All reachable LMX source roots, counted once | 16401 | 843 | 24842 |
+| LMX entry definitions shown above | 469 | 16 | 629 |
+| All reachable LMX source roots, counted once | 15108 | 813 | 22953 |
 | Complete Haskell comparison module | 699 | 17 | 847 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

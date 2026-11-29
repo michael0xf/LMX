@@ -64,7 +64,7 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 368 | 657 | 28 |
+| LMX — процедурный | 532 | 854 | 33 |
 | LMX — функциональный | 230 | 346 | 16 |
 | Common Lisp / SBCL | 231 | 353 | 8 |
 
@@ -73,38 +73,44 @@
 ## LMX — процедурный
 
 ```lmx
+MemoState:
+    []@: cache []
+    int: calls 0
+
 Memo:
+    @: state
     int: value
     return: int
     get:
+        throws: copy(sys\resize\throws)
         int: i 0
-        while: i < length(cache)
-            @: row cache[i]
+        while: i < length(state\cache)
+            @: row state\cache[i]
             if: \row[0] = value
                 return: \row[1]
             i += 1
         int: square value * value
-        calls += 1
-        sys\resize(cache; i + 1)
-        cache[i] := (value; square)
+        state\calls += 1
+        sys\resize(state\cache; i + 1)
+        state\cache[i] := (value; square)
         return: square
 
 Example:
     []int: items
     return: @
     run:
-        []@: cache []
-        int: calls 0
+        throws: copy(sys\resize\throws) copy(Memo\get\throws)
+        @: state (copy(MemoState))
         []int: result []
         sys\resize(result; length(items))
         int: i 0
         while: i < length(items)
-            result[i] := Memo\get(items[i])
+            result[i] := Memo\get(state; items[i])
             i += 1
-        return: (result; calls)
+        return: (result; state\calls)
 ```
 
-[Полный исходник](source/lmx/procedural/S23.lm3). 368 непробельных символов; 28 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S23.lm3). 532 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -150,9 +156,7 @@ Example:
 
 Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.
 
-В стандартном Common Lisp нет функции MEMOIZE: показана полная прикладная реализация через штатный HASH-TABLE. Основной LMX-вариант должен тоже содержать кеш; отдельный вариант с LMX memoize учитывается отдельно.
-
-Основной вариант содержит прикладной кеш, как CL-пример с HASH-TABLE. Каждая строка кеша — обычная структура (key; value), уже []@; один массив cache заменяет две параллельные таблицы и два resize. Линейный поиск не имитирует хеш-таблицу. cache/calls живут в текущем Example и доступны Memo по динамическому связыванию. Нулевое значение не означает промах. Вариант с готовым memoize вынесен отдельно из-за иного уровня абстракции.
+В стандартном Common Lisp нет функции MEMOIZE: сравнение содержит прикладную реализацию через HASH-TABLE. Процедурный LMX хранит cache и calls в явно переданной MemoState, отдельной для каждого запуска; строки кеша — структуры (key; value), нулевое значение не означает промах. Функциональная форма сохраняет готовую операцию memoize; оба полных исходника учитываются отдельно. Линейный поиск процедурной формы не объявляется хеш-таблицей.
 
 ## Общие операции и реализации
 

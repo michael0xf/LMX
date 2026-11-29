@@ -3,9 +3,8 @@
 # Ordinary call and Expression use these same bodies.
 
 FxProjectValue:
-    private:
-        @: value
-        @: projection 0
+    @: value
+    @: projection 0
     required: value
     return: @
     get:
@@ -15,33 +14,31 @@ FxProjectValue:
         return: FxApply\apply(projection; FxOne\make(value))
 
 FxEquals:
-    private:
-        @: first
-        @: second
-        @: projection 0
-        @: same 0
+    @: first
+    @: second
+    @: projection 0
+    @: same 0
     required: first second
     return: int
     equals:
         throws: copy(FxThrows\predicate)
-        private: @: a FxProjectValue\get(first; projection)
-        private: @: b FxProjectValue\get(second; projection)
+        @: a FxProjectValue\get(first; projection)
+        @: b FxProjectValue\get(second; projection)
         return: FxValueSame\test(a; b; same)
 
 FxPipe:
-    private:
-        @: value
-        @: stages
+    @: value
+    @: stages
     required: value stages
     return: @
     pipe:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
         FxSeqInfo\get(stages)
-        private: @: current value
-        private: int: i 0
+        @: current value
+        int: i 0
         while: i < length(stages)
-            private: @: stage \FxSeqRead\read(stages; i)
-            private: @: shape FxKernel\signature(stage)
+            @: stage \FxSeqRead\read(stages; i)
+            @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
             current := FxApply\apply(stage; FxOne\make(current))
@@ -54,59 +51,56 @@ FxPipeState:
     @: stages 0
 
 FxPipeEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
-        private: @: slot FxKernel\frameSlot(frame; 0; 1)
+        @: slot FxKernel\frameSlot(frame; 0; 1)
         return: FxPipe\pipe(slot\value; state\stages)
 
 FxPipeBuild:
-    private:
-        @: inputType
-        @: stages
+    @: inputType
+    @: stages
     required: inputType stages
     return: @
     make:
         throws: copy(FxThrows\adapter)
-        private: @: resultType FxKernel\normalizeType(inputType)
-        private: @: failures (copy(()))
-        private: int: i 0
+        @: resultType FxKernel\normalizeType(inputType)
+        @: failures (copy(()))
+        int: i 0
         while: i < length(stages)
-            private: @: operation \FxSeqRead\read(stages; i)
-            private: @: shape FxKernel\signature(operation)
+            @: operation \FxSeqRead\read(stages; i)
+            @: shape FxKernel\signature(operation)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
             i += 1
-        private: @: input FxKernel\normalizeType(inputType)
-        private: @: contract FxSignatures\make(FxOne\make(input); resultType)
-        private: @: state (copy(FxPipeState))
+        @: input FxKernel\normalizeType(inputType)
+        @: contract FxSignatures\make(FxOne\make(input); resultType)
+        @: state (copy(FxPipeState))
         state\stages := FxSeqRecords\make(stages)
         return: FxWrap\make(contract; FxPipeEngine\run; state; failures)
 
 FxRetryValue:
-    private:
-        @: operation
-        @: retryOn
-        int: limit
-        @: delay 0
-        @: arguments ()
+    @: operation
+    @: retryOn
+    int: limit
+    @: delay 0
+    @: arguments ()
     required: operation retryOn limit
     return: @
     retry:
         throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         if: limit < 1
             throw: FxArity()
-        private: int: attempt 1
+        int: attempt 1
         while: 1
-            private: @: result FxApply\apply(operation; arguments)
+            @: result FxApply\apply(operation; arguments)
             if: attempt = limit
                 return: result
-            private: @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
+            @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
             if: FxSeqPredicate\truth(FxApply\apply(retryOn; retryArgs)) = 0
                 return: result
             if: delay != 0
@@ -124,9 +118,8 @@ FxRetryValueState:
     @: arguments ()
 
 FxRetryValueEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
@@ -139,30 +132,29 @@ FxRetryValueEngine:
         )
 
 FxRetryBuild:
-    private:
-        @: operation
-        @: retryOn
-        int: limit
-        @: delay 0
-        @: arguments ()
+    @: operation
+    @: retryOn
+    int: limit
+    @: delay 0
+    @: arguments ()
     required: operation retryOn limit
     return: @
     make:
         throws: copy(FxThrows\adapter)
-        private: @: shape FxKernel\signature(operation)
+        @: shape FxKernel\signature(operation)
         if: shape\hasResult = 0 || limit < 1
             throw: FxArity()
-        private: @: selected FxKernel\signature(retryOn)
+        @: selected FxKernel\signature(retryOn)
         if: length(selected\inputTypes) != 2
             throw: FxArity()
-        private: @: failures FxFailures\union(shape\throws; selected\throws)
+        @: failures FxFailures\union(shape\throws; selected\throws)
         if: delay != 0
-            private: @: delayShape FxKernel\signature(delay)
+            @: delayShape FxKernel\signature(delay)
             if: length(delayShape\inputTypes) != 1
                 throw: FxArity()
             failures := FxFailures\union(failures; delayShape\throws)
-        private: @: contract FxSignatures\make((); shape\resultType)
-        private: @: state (copy(FxRetryValueState))
+        @: contract FxSignatures\make((); shape\resultType)
+        @: state (copy(FxRetryValueState))
         state\operation := operation
         state\retryOn := retryOn
         state\limit := limit

@@ -1,7 +1,6 @@
 FxArrayFill:
-    private:
-        @: target
-        @: value
+    @: target
+    @: value
     required: target value
     return: @
     fill:

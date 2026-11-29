@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/text_hash_extra_inih.lmx; CallRequest validation is per entry.
 C99Calls_text_hash_extra_inih:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_a7d97347b980a1f3:
@@ -52,15 +52,15 @@ C99Calls_text_hash_extra_inih:
 
 # capi_a7d97347b980a1f3 | ini_parse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a7d97347b980a1f3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filename
-    private: @BridgeAbi\Callback: arg_handler
-    private: @BridgeAbi\Pointer: arg_user
+    @: context
+    @BridgeAbi\Pointer: arg_filename
+    @BridgeAbi\Callback: arg_handler
+    @BridgeAbi\Pointer: arg_user
     required: context arg_filename arg_handler arg_user
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_filename
         argumentsVector[1] := arg_handler
@@ -70,15 +70,15 @@ C99Typed_capi_a7d97347b980a1f3:
 
 # capi_9a260b6f922c351c | ini_parse_file | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9a260b6f922c351c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_file
-    private: @BridgeAbi\Callback: arg_handler
-    private: @BridgeAbi\Pointer: arg_user
+    @: context
+    @BridgeAbi\Pointer: arg_file
+    @BridgeAbi\Callback: arg_handler
+    @BridgeAbi\Pointer: arg_user
     required: context arg_file arg_handler arg_user
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_file
         argumentsVector[1] := arg_handler
@@ -88,16 +88,16 @@ C99Typed_capi_9a260b6f922c351c:
 
 # capi_40fc52218d9c1768 | ini_parse_stream | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_40fc52218d9c1768:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_reader
-    private: @BridgeAbi\Pointer: arg_stream
-    private: @BridgeAbi\Callback: arg_handler
-    private: @BridgeAbi\Pointer: arg_user
+    @: context
+    @BridgeAbi\Callback: arg_reader
+    @BridgeAbi\Pointer: arg_stream
+    @BridgeAbi\Callback: arg_handler
+    @BridgeAbi\Pointer: arg_user
     required: context arg_reader arg_stream arg_handler arg_user
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_reader
         argumentsVector[1] := arg_stream
@@ -108,15 +108,15 @@ C99Typed_capi_40fc52218d9c1768:
 
 # capi_1117ef09b39579e4 | ini_parse_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1117ef09b39579e4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_string
-    private: @BridgeAbi\Callback: arg_handler
-    private: @BridgeAbi\Pointer: arg_user
+    @: context
+    @BridgeAbi\Pointer: arg_string
+    @BridgeAbi\Callback: arg_handler
+    @BridgeAbi\Pointer: arg_user
     required: context arg_string arg_handler arg_user
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_string
         argumentsVector[1] := arg_handler
@@ -126,16 +126,16 @@ C99Typed_capi_1117ef09b39579e4:
 
 # capi_9e33c6ee265ffd85 | ini_parse_string_length | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9e33c6ee265ffd85:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_string
-    private: size_t: arg_length
-    private: @BridgeAbi\Callback: arg_handler
-    private: @BridgeAbi\Pointer: arg_user
+    @: context
+    @BridgeAbi\Pointer: arg_string
+    size_t: arg_length
+    @BridgeAbi\Callback: arg_handler
+    @BridgeAbi\Pointer: arg_user
     required: context arg_string arg_length arg_handler arg_user
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_string
         argumentsVector[1] := arg_length

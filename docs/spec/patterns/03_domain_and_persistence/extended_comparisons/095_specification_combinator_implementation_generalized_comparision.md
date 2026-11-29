@@ -21,64 +21,62 @@ FxAllOfState:
     @: predicates 0
 
 FxAllOfEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        private: int: i 0
+        int: i 0
         while: i < length(state\predicates)
-            private: @: predicate \state\predicates[i]
-            private: @: flag FxApplyPlaces\apply(predicate; frame)
+            @: predicate \state\predicates[i]
+            @: flag FxApplyPlaces\apply(predicate; frame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
         return: (1 FxRecordOperands\record)
 
 FxAllOf:
-    private:
-        @: predicates
-        @: contract 0
+    @: predicates
+    @: contract 0
     required: predicates
     return: @
     allOf:
         throws: copy(FxThrows\adapter)
-        private: @: values FxSeqRecords\make(source := predicates)
-        private: @: selected contract
-        private: @: integerType FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
-        private: @: policy 0
+        @: values FxSeqRecords\make(source := predicates)
+        @: selected contract
+        @: integerType FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
+        @: policy 0
         if: selected = 0
             if: length(values) = 0
                 throw: FxArity()
-            private: @: first \values[0]
-            private: @: info FxKernel\signature(first)
+            @: first \values[0]
+            @: info FxKernel\signature(first)
             selected := FxSignatures\make(info\inputTypes; integerType)
             policy := FxFullPolicy\make(first)
         else:
             policy := FxOwnPolicy\make(selected)
-        private: @: shape FxKernel\signature(selected)
+        @: shape FxKernel\signature(selected)
         if: shape\hasResult = 0
             throw: FxTypeToken()
         if: \shape\resultType != \integerType
             throw: FxTypeToken()
-        private: @: failures (copy(()))
-        private: int: i 0
+        @: failures (copy(()))
+        int: i 0
         while: i < length(values)
-            private: @: operation \values[i]
-            private: @: info FxKernel\signature(operation)
+            @: operation \values[i]
+            @: info FxKernel\signature(operation)
             if: info\hasResult = 0 || length(info\inputTypes) != length(shape\inputTypes)
                 throw: FxTypeToken()
             if: \info\resultType != \integerType
                 throw: FxTypeToken()
-            private: int: position 0
+            int: position 0
             while: position < length(shape\inputTypes)
                 if: \info\inputTypes[position] != \shape\inputTypes[position]
                     throw: FxTypeToken()
                 position += 1
             failures := FxFailures\union(failures; info\throws)
             i += 1
-        private: @: state (copy(FxAllOfState))
+        @: state (copy(FxAllOfState))
         state\predicates := values
         return: FxWrap\make(selected; FxAllOfEngine\run; state; failures; policy)
 ```
@@ -134,7 +132,7 @@ public static class PredicateSet {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 1673 |
+| LMX | 1529 |
 | Python | 246 |
 | C# | 417 |
 

@@ -236,15 +236,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxMaybe:\n    int: present 0\n    @: value 0\n\nFxSome:\n    private: @: value\n    required: value\n    return: @FxMaybe\n    some:\n        private: @: result (copy(FxMaybe))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (copy(FxMaybe))\n\nFxBind:\n    private:\n        @FxMaybe: input\n        @: next\n    required: input next\n    return: @FxMaybe\n    bind:\n        throws: copy(FxThrows\\call)\n        if: input\\present = 0\n            return: input\n        private: @: record FxApply\\apply(next; FxOne\\make(input\\value))\n        private: @FxMaybe: result \\record\n        return: result\n",
+          "code": "FxMaybe:\n    int: present 0\n    @: value 0\n\nFxSome:\n    @: value\n    required: value\n    return: @FxMaybe\n    some:\n        @: result (copy(FxMaybe))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (copy(FxMaybe))\n\nFxBind:\n    @FxMaybe: input\n    @: next\n    required: input next\n    return: @FxMaybe\n    bind:\n        throws: copy(FxThrows\\call)\n        if: input\\present = 0\n            return: input\n        @: record FxApply\\apply(next; FxOne\\make(input\\value))\n        @FxMaybe: result \\record\n        return: result\n",
           "notes_ru": "Основной листинг — точные определения FxMaybe, FxSome, FxNone, FxBind из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxMaybe, FxSome, FxNone, FxBind. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 444,
-            "nonblank_lines": 29,
-            "utf8_bytes": 668,
-            "sha256": "9082c26da0586c49612d03ea1f5c2a5e923b570be08cece42f8236caf5fec2c6"
+            "characters": 404,
+            "nonblank_lines": 28,
+            "utf8_bytes": 611,
+            "sha256": "067a67d3f663528b25f8a9116557d7419b3ed565e060321ed40e7ca9dc5e1d9e"
           }
         },
         {
@@ -294,7 +294,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxMaybe:\n    int: present 0\n    @: value 0\n\nFxSome:\n    private: @: value\n    required: value\n    return: @FxMaybe\n    some:\n        private: @: result (copy(FxMaybe))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (copy(FxMaybe))\n\nFxBind:\n    private:\n        @FxMaybe: input\n        @: next\n    required: input next\n    return: @FxMaybe\n    bind:\n        throws: copy(FxThrows\\call)\n        if: input\\present = 0\n            return: input\n        private: @: record FxApply\\apply(next; FxOne\\make(input\\value))\n        private: @FxMaybe: result \\record\n        return: result\n"
+          "core": "FxMaybe:\n    int: present 0\n    @: value 0\n\nFxSome:\n    @: value\n    required: value\n    return: @FxMaybe\n    some:\n        @: result (copy(FxMaybe))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (copy(FxMaybe))\n\nFxBind:\n    @FxMaybe: input\n    @: next\n    required: input next\n    return: @FxMaybe\n    bind:\n        throws: copy(FxThrows\\call)\n        if: input\\present = 0\n            return: input\n        @: record FxApply\\apply(next; FxOne\\make(input\\value))\n        @FxMaybe: result \\record\n        return: result\n"
         },
         "Haskell": {
           "implementation": "module MaybeValue (MaybeValue(..), some, none, bind) where\n\ndata MaybeValue a = Absent | Present a deriving (Eq, Show)\n\nsome :: a -> MaybeValue a\nsome = Present\n\nnone :: MaybeValue a\nnone = Absent\n\ninfixl 1 `bind`\nbind :: MaybeValue a -> (a -> MaybeValue b) -> MaybeValue b\nbind Absent _ = Absent\nbind (Present value) next = next value\n"
@@ -362,8 +362,8 @@
       "scenario_en": "For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep; (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.",
       "expected_ru": "0 → true, 1 → false, 100001 → false; LMX возвращает 1, 0, 0. Каждый шаг возвращает управление драйверу; вложенная цепочка вызовов even/odd не накапливается.",
       "expected_en": "0 yields true, 1 false and 100001 false; LMX returns 1, 0, 0. Every step returns control to the driver; no nested even/odd call chain accumulates.",
-      "lmx_notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлен int: x; evenStep и oddStep передают 1 и 0 обычными аргументами lib\\f(1) и lib\\f(0). Локальный next по-прежнему доступен через обычное динамическое связывание, n остаётся внешним входным параметром. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
-      "lmx_notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x; evenStep and oddStep pass 1 and 0 as ordinary arguments through lib\\f(1) and lib\\f(0). Their local next still uses ordinary dynamic binding, and n remains the enclosing input. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
+      "lmx_notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлены int: x, int: n и @: next. evenStep и oddStep передают результат, счётчик и следующий метод обычными аргументами lib\\f(1; n; oddStep) и lib\\f(0; n; evenStep). Отдельных переменных только для динамической передачи нет. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
+      "lmx_notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x, int: n and @: next. evenStep and oddStep explicitly pass the result, counter and next method through lib\\f(1; n; oddStep) and lib\\f(0; n; evenStep). No local exists only for dynamic argument forwarding. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
       "comparison_ru": "Готовый API используется только на уровне клиента; реализация соответствующего компонента сравнивается отдельной строкой. Небольшие изменения записи объясняются без повторного полного листинга.",
       "comparison_en": "Ready APIs are used by clients; component implementations are compared separately. Minor spelling differences are described without duplicate full listings.",
       "limits_ru": "Ограничение n≥0 принадлежит задаче чётности. Общий trampoline не ограничивает результат int или bool. Это последовательный батут; Message, планирование и параллельное выполнение не добавлены. Создание thunk не вызывает исходный шаг.",
@@ -371,19 +371,19 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        @: next oddStep\n        return: lib\\f(1)\n    oddStep:\n        throws: copy(Throws)\n        @: next evenStep\n        return: lib\\f(0)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n",
-          "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлен int: x; evenStep и oddStep передают 1 и 0 обычными аргументами lib\\f(1) и lib\\f(0). Локальный next по-прежнему доступен через обычное динамическое связывание, n остаётся внешним входным параметром. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
-          "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x; evenStep and oddStep pass 1 and 0 as ordinary arguments through lib\\f(1) and lib\\f(0). Their local next still uses ordinary dynamic binding, and n remains the enclosing input. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
+          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        int: n\n        @: next\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        return: lib\\f(1; n; oddStep)\n    oddStep:\n        throws: copy(Throws)\n        return: lib\\f(0; n; evenStep)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n",
+          "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлены int: x, int: n и @: next. evenStep и oddStep передают результат, счётчик и следующий метод обычными аргументами lib\\f(1; n; oddStep) и lib\\f(0; n; evenStep). Отдельных переменных только для динамической передачи нет. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
+          "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x, int: n and @: next. evenStep and oddStep explicitly pass the result, counter and next method through lib\\f(1; n; oddStep) and lib\\f(0; n; evenStep). No local exists only for dynamic argument forwarding. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
           "depends_on": [
             92,
             99
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 342,
+            "characters": 347,
             "nonblank_lines": 25,
-            "utf8_bytes": 587,
-            "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
+            "utf8_bytes": 594,
+            "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -433,7 +433,7 @@
       "variants": {
         "LMX": {
           "procedural": "Steps:\n    Example:\n        int: n\n        return: int\n        run:\n            int: value 1\n            while: n > 0\n                value := 1 - value\n                n -= 1\n            return: value\n",
-          "functional": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        @: next oddStep\n        return: lib\\f(1)\n    oddStep:\n        throws: copy(Throws)\n        @: next evenStep\n        return: lib\\f(0)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n"
+          "functional": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        int: n\n        @: next\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        return: lib\\f(1; n; oddStep)\n    oddStep:\n        throws: copy(Throws)\n        return: lib\\f(0; n; evenStep)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n"
         },
         "Haskell": {
           "standard": "module TrampolineExample where\nimport Control.Monad.Free (Free(..), iter)\nimport Data.Functor.Identity (Identity(..))\n\nevenStep, oddStep :: Int -> Free Identity Bool\nevenStep 0 = Pure True\nevenStep n = Free (Identity (oddStep (n - 1)))\noddStep 0 = Pure False\noddStep n = Free (Identity (evenStep (n - 1)))\n\nparity :: Int -> Bool\nparity = iter runIdentity . evenStep\n"
@@ -449,8 +449,8 @@
             "notes_en": "Two complete style variants preserve the stated observable contract. All declarations and Throws count; revised LMX is NOT_RUN."
           },
           "functional": {
-            "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлен int: x; evenStep и oddStep передают 1 и 0 обычными аргументами lib\\f(1) и lib\\f(0). Локальный next по-прежнему доступен через обычное динамическое связывание, n остаётся внешним входным параметром. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
-            "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x; evenStep and oddStep pass 1 and 0 as ordinary arguments through lib\\f(1) and lib\\f(0). Their local next still uses ordinary dynamic binding, and n remains the enclosing input. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline)."
+            "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлены int: x, int: n и @: next. evenStep и oddStep передают результат, счётчик и следующий метод обычными аргументами lib\\f(1; n; oddStep) и lib\\f(0; n; evenStep). Отдельных переменных только для динамической передачи нет. Throws содержит список выходов один раз, четыре copy(Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
+            "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x, int: n and @: next. evenStep and oddStep explicitly pass the result, counter and next method through lib\\f(1; n; oddStep) and lib\\f(0; n; evenStep). No local exists only for dynamic argument forwarding. Throws declares the exits once; all four copy(Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline)."
           }
         },
         "Haskell": {
@@ -517,16 +517,16 @@
           }
         },
         "functional": {
-          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        @: next oddStep\n        return: lib\\f(1)\n    oddStep:\n        throws: copy(Throws)\n        @: next evenStep\n        return: lib\\f(0)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n",
+          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(partial\\throws) FxCallFailure\n    lib:\n        int: x\n        int: n\n        @: next\n        f:\n            throws: copy(Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next; (n - 1)))\n    evenStep:\n        throws: copy(Throws)\n        return: lib\\f(1; n; oddStep)\n    oddStep:\n        throws: copy(Throws)\n        return: lib\\f(0; n; evenStep)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(Throws)\n            return: \\trampoline(evenStep(n))\n",
           "source_file": "examples/lmx/083_trampoline.lm3",
           "contract_id": "functional/083",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 342,
-            "characters_with_whitespace": 587,
+            "characters": 347,
+            "characters_with_whitespace": 594,
             "nonblank_lines": 25,
-            "utf8_bytes": 587,
-            "sha256": "27d83f4c3cb79170a55857a3db002ae7fcc9db7bd9569e6c14e3c420009a0836"
+            "utf8_bytes": 594,
+            "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432"
           }
         }
       },
@@ -536,7 +536,7 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x явно: lib объявляет int: x, а evenStep и oddStep вызывают lib\\f(1) и lib\\f(0). Локальный next сохраняет обычное динамическое связывание.",
+      "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x, n и next явно: evenStep и oddStep вызывают lib\\f(1; n; oddStep) и lib\\f(0; n; evenStep). Тело алгоритма по-прежнему одно.",
       "lmx_operation_phase": "after_root_startup",
       "publication_validation": "VALIDATION_2026-11-29.md"
     },
@@ -591,15 +591,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxBounce:\n    int: done 0\n    @: value 0\n    @: next 0\n\nFxDone:\n    private: @: value\n    required: value\n    return: @FxBounce\n    done:\n        private: @: result (copy(FxBounce))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    private: @: thunk\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        private: @: shape FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        private: @: result (copy(FxBounce))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    private: @FxBounce: current\n    return: @\n    trampoline:\n        throws: copy(FxThrows\\call)\n        private: @: empty (copy(()))\n        while: current\\done = 0\n            private: @: record FxApply\\apply(current\\next; empty)\n            current := \\record\n        return: current\\value\n",
+          "code": "FxBounce:\n    int: done 0\n    @: value 0\n    @: next 0\n\nFxDone:\n    @: value\n    required: value\n    return: @FxBounce\n    done:\n        @: result (copy(FxBounce))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    @: thunk\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        @: shape FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        @: result (copy(FxBounce))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    @FxBounce: current\n    return: @\n    trampoline:\n        throws: copy(FxThrows\\call)\n        @: empty (copy(()))\n        while: current\\done = 0\n            @: record FxApply\\apply(current\\next; empty)\n            current := \\record\n        return: current\\value\n",
           "notes_ru": "Основной листинг — точные определения FxBounce, FxDone, FxMore, FxTrampoline из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxBounce, FxDone, FxMore, FxTrampoline. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 613,
+            "characters": 549,
             "nonblank_lines": 34,
-            "utf8_bytes": 906,
-            "sha256": "3133a9cd8f87d66ac934486851ab5d3d22689d86c99358226377be56edaf2dc9"
+            "utf8_bytes": 834,
+            "sha256": "623a9b65837f77a03e94e5eea97a1d707716ebb7ed12abc20aba4790604cbe75"
           }
         },
         {
@@ -649,7 +649,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxBounce:\n    int: done 0\n    @: value 0\n    @: next 0\n\nFxDone:\n    private: @: value\n    required: value\n    return: @FxBounce\n    done:\n        private: @: result (copy(FxBounce))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    private: @: thunk\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        private: @: shape FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        private: @: result (copy(FxBounce))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    private: @FxBounce: current\n    return: @\n    trampoline:\n        throws: copy(FxThrows\\call)\n        private: @: empty (copy(()))\n        while: current\\done = 0\n            private: @: record FxApply\\apply(current\\next; empty)\n            current := \\record\n        return: current\\value\n"
+          "core": "FxBounce:\n    int: done 0\n    @: value 0\n    @: next 0\n\nFxDone:\n    @: value\n    required: value\n    return: @FxBounce\n    done:\n        @: result (copy(FxBounce))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    @: thunk\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        @: shape FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        @: result (copy(FxBounce))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    @FxBounce: current\n    return: @\n    trampoline:\n        throws: copy(FxThrows\\call)\n        @: empty (copy(()))\n        while: current\\done = 0\n            @: record FxApply\\apply(current\\next; empty)\n            current := \\record\n        return: current\\value\n"
         },
         "Haskell": {
           "implementation": "module Bounce (Bounce, done, more, run) where\n\ndata Bounce a = Done a | More (() -> Bounce a)\n\ndone :: a -> Bounce a\ndone = Done\n\nmore :: (() -> Bounce a) -> Bounce a\nmore = More\n\nrun :: Bounce a -> a\nrun (Done answer) = answer\nrun (More next) = run (next ())\n"
@@ -935,15 +935,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxAround:\n    private:\n        @: acquire\n        @: release\n        @: action\n        @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        private: @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(acquire; ())\n        finally:\n            FxApply\\apply(release; resourceArgs)\n        return: FxApply\\apply(action; FxAppend\\append(resourceArgs; arguments))\n",
+          "code": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(acquire; ())\n        finally:\n            FxApply\\apply(release; resourceArgs)\n        return: FxApply\\apply(action; FxAppend\\append(resourceArgs; arguments))\n",
           "notes_ru": "Основной листинг — точные определения FxAround из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxAround. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 313,
-            "nonblank_lines": 15,
-            "utf8_bytes": 450,
-            "sha256": "0c2e01cf0ddf764b77dbc779747d21421c6e5e8012395b5e91e9849dd6b33849"
+            "characters": 297,
+            "nonblank_lines": 14,
+            "utf8_bytes": 412,
+            "sha256": "c328499140f86d23b1a6b6ed67cebf257115fbe245f7aa4d46eb979538c0cdb7"
           }
         },
         {
@@ -981,7 +981,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxAround:\n    private:\n        @: acquire\n        @: release\n        @: action\n        @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        private: @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(acquire; ())\n        finally:\n            FxApply\\apply(release; resourceArgs)\n        return: FxApply\\apply(action; FxAppend\\append(resourceArgs; arguments))\n"
+          "core": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(acquire; ())\n        finally:\n            FxApply\\apply(release; resourceArgs)\n        return: FxApply\\apply(action; FxAppend\\append(resourceArgs; arguments))\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE ScopedTypeVariables #-}\nmodule Around (bracket) where\nimport Control.Exception (SomeException, mask, throwIO, try)\n\nbracket :: forall resource released result.\n           IO resource -> (resource -> IO released) ->\n           (resource -> IO result) -> IO result\nbracket acquire release action = mask $ \\restore -> do\n  resource <- acquire\n  outcome <- try (restore (action resource)) :: IO (Either SomeException result)\n  _ <- release resource\n  either throwIO pure outcome\n"
@@ -1278,8 +1278,8 @@
       "lmx_notes_en": "The primary listing is the exact production definitions FxPartial. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
       "comparison_ru": "Готовый API используется только на уровне клиента; реализация соответствующего компонента сравнивается отдельной строкой. Небольшие изменения записи объясняются без повторного полного листинга.",
       "comparison_en": "Ready APIs are used by clients; component implementations are compared separately. Minor spelling differences are described without duplicate full listings.",
-      "limits_ru": "Все три реализации допускают пустой/полный префикс, разнородные значения, независимые захваты, ссылочную идентичность и void/Unit. Haskell/Scala отвергают неверные формы статически, а нулевой вызов получает Nil/EmptyTuple. LMX проверяет во время выполнения и дополнительно сохраняет defaults/private/dynamic binding исходного callable. Foreign Callable — только сравнение реализации; usage его не импортирует.",
-      "limits_en": "All three implementations cover empty/full prefixes, heterogeneous records, independent captures, reference identity and void/Unit results. Haskell and Scala reject incompatible prefix shapes statically and use Nil/EmptyTuple for nullary calls. LMX checks at runtime and also preserves declaration-specific defaults/private/dynamic binding through its adapters. The typed foreign Callable is a comparison implementation, never an imported usage dependency.",
+      "limits_ru": "Все три реализации допускают пустой/полный префикс, разнородные значения, независимые захваты, ссылочную идентичность и void/Unit. Haskell/Scala отвергают неверные формы статически, а нулевой вызов получает Nil/EmptyTuple. LMX проверяет во время выполнения и дополнительно сохраняет defaults и принимающий dynamic исходного callable. Foreign Callable — только сравнение реализации; usage его не импортирует.",
+      "limits_en": "All three implementations cover empty/full prefixes, heterogeneous records, independent captures, reference identity and void/Unit results. Haskell and Scala reject incompatible prefix shapes statically and use Nil/EmptyTuple for nullary calls. LMX checks at runtime and also preserves declaration-specific defaults and receiver-side dynamic binding through its adapters. The typed foreign Callable is a comparison implementation, never an imported usage dependency.",
       "sources": [
         {
           "title": "GHC GADTs",
@@ -1295,15 +1295,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPartial:\n    private:\n        @: operation\n        @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        private: @: info FxKernel\\signature(subject := operation)\n        private: int: n length(info\\inputTypes)\n        private: int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        private: @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        private: @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        private: @: contract FxSignatures\\make(remaining; info\\resultType)\n        private: @: policy FxPrefixPolicy\\make(operation; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n",
+          "code": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        @: info FxKernel\\signature(subject := operation)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(operation; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n",
           "notes_ru": "Основной листинг — точные определения FxPartial из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxPartial. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 533,
-            "nonblank_lines": 17,
-            "utf8_bytes": 713,
-            "sha256": "58c4cd4bf7bb30af5409b9db5f537331645a3c1b58db50af5c603d0fb69bad4e"
+            "characters": 469,
+            "nonblank_lines": 16,
+            "utf8_bytes": 629,
+            "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506"
           }
         },
         {
@@ -1341,7 +1341,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxPartial:\n    private:\n        @: operation\n        @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        private: @: info FxKernel\\signature(subject := operation)\n        private: int: n length(info\\inputTypes)\n        private: int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        private: @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        private: @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        private: @: contract FxSignatures\\make(remaining; info\\resultType)\n        private: @: policy FxPrefixPolicy\\make(operation; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n"
+          "core": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        @: info FxKernel\\signature(subject := operation)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(operation; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE DataKinds, GADTs, KindSignatures, TypeFamilies, TypeOperators #-}\nmodule Partial (Args(..), Callable(..), Append, appendArgs, partial) where\nimport Data.Kind (Type)\n\ndata Args (types :: [Type]) where\n  Nil :: Args '[]\n  (:&) :: value -> Args rest -> Args (value ': rest)\ninfixr 5 :&\n\ntype family Append prefix rest where\n  Append '[] rest = rest\n  Append (value ': prefix) rest = value ': Append prefix rest\n\nappendArgs :: Args prefix -> Args rest -> Args (Append prefix rest)\nappendArgs Nil rest = rest\nappendArgs (value :& prefix) rest = value :& appendArgs prefix rest\n\nnewtype Callable inputs result = Callable { invoke :: Args inputs -> result }\n\npartial :: Callable (Append prefix rest) result -> Args prefix -> Callable rest result\npartial (Callable operation) prefix =\n  Callable (\\rest -> operation (appendArgs prefix rest))\n"

@@ -60,10 +60,9 @@ The library uses the ordinary shared DATA fragment
 
 ```lmx
 FxPreparedOperands:
-    private:
-        @: left
-        int: depth
-        []@: right
+    @: left
+    int: depth
+    []@: right
     const: int: PASS_ARGS_AS_IS 0
 ```
 
@@ -71,8 +70,8 @@ An explicit `copy: FxPreparedOperands` supplies these actual fields. Each
 consumer separately declares a ready constant `PRIORITY` and its own
 `required` and result policy. The fragment alone is not a complete operand;
 structural checking supplies neither a missing field nor a default priority.
-The transport inputs are private service inputs, not a rule that all inputs
-of a generated user callable must be private or required.
+The transport inputs are explicit service inputs, not a rule that all inputs
+of a generated user callable must be dynamic or required.
 
 | Prepared representation | Explicit priority |
 | --- | --- |
@@ -107,7 +106,7 @@ If the common Expression mechanism prepares a constructor result, `::` consumes
 that ready result. Under
 [receiver-context invariance](../../LMX_semantics.en.md#receiver-context-invariance),
 the resolved operation retains its own contract: `::` is a signature declaration
-even in CODE, and modifiers such as `const`/`private` always consume DATA.
+even in CODE, and modifiers such as `const`/`dynamic` always consume DATA.
 Expression is CODE, so an ordinary explicit callable form inside it remains a
 call. RAW controls timing without changing that meaning. Grouping, priorities
 and any preparation of the constructor result belong to the common Expression

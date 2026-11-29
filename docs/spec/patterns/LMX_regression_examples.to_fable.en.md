@@ -1,6 +1,6 @@
 # LMX: renewed examples and regression cases for Fable
 
-**Date:** 21 November 2026.  
+**Date:** 21 November 2026; receiving-binding revision 29 November 2026.  
 **Purpose:** give Fable concrete programs, expected observations, negative controls, and execution checks for the current language revision.  
 **Verification status:** the examples have been reviewed against the attached documents and their stated arithmetic/state transitions checked. They have **not** been executed on an LMX kernel. These are acceptance inputs and expected results, not passing implementation receipts.
 
@@ -8,7 +8,7 @@
 
 | Section | Case families | Main observations |
 |---|---:|---|
-| [Binding, declarations, and import](#binding) | 18 | Defaults, alias/copy distinction, private, fn labels, repeated declaration arguments |
+| [Binding, declarations, and import](#binding) | 18 | Defaults, receiver dynamic, alias/copy distinction, fn labels, repeated declaration arguments |
 | [Typing](#typing) | 7 | Physical field maps, complete models, fn contracts, behavior, nil and conversions |
 | [Operands and evaluation](#operands) | 18 | Prepared/raw modes, effect counts, argument boundaries, precedence, source graph |
 | [Validation and integration](#validation) | 5 | String checker, mock, catch, command/feedback, separate admission/test phases |
@@ -20,7 +20,7 @@
 
 There are **94 case families**. Most contain several positive, negative, or repeated-call variants;
 the table does not claim 94 executed tests. V05 uses the current separated-phase contract.
-C-01 derives the no-RHS inline-local result from the current caller-source and shadowing rules: a distinct uninitialized place, not implicit copying of the outer local.
+C-01 derives the no-RHS inline-local result from lexical-by-default declarations and shadowing: a distinct uninitialized place, not implicit copying of the outer local.
 
 ## 1. Authority, scope, and how to use this document
 
@@ -33,7 +33,7 @@ The normative model is the supplied `docs/` packet. The current author's operand
 | Code used below | Document / package path | Role |
 |---|---|---|
 | O / OPERAND | [LMX_semantics.en.md#operand-receiver](../LMX_semantics.en.md#operand-receiver) | Structural operand discovery, prepared/raw inputs, priorities, assignments, `sys\eval`, names |
-| B / BIND | [LMX_semantics.en.md#binding-places](../LMX_semantics.en.md#binding-places) | Binding places, two-way private, actual parent, ordinary call, named `fn` requirements |
+| B / BIND | [LMX_semantics.en.md#binding-places](../LMX_semantics.en.md#binding-places) | Binding places, receiver-side dynamic, actual parent, ordinary call, named `fn` requirements |
 | M / STREAM | [LMX_semantics.en.md#composition](../LMX_semantics.en.md#composition) | Ordinary CODE sources in every placement; streams, explicit grouping, one-source copy and multi-source merge |
 | BLANK | [LMX_grammar.en.md#levels](../LMX_grammar.en.md#levels) | Blank-line block completion by the common parser |
 | D / DECL | [LMX_semantics.en.md#declaration-arguments](../LMX_semantics.en.md#declaration-arguments) | Declaration arguments and their repeated execution; const-root import; fn label mapping |
@@ -55,7 +55,7 @@ Document links are relative to this file. Pattern comparisons, pattern guides an
 
 **Infer the behavior from the current requirements and their general rules, then repair inconsistent explanations and examples. Ask the author only if the governing current requirements explicitly prescribe incompatible outcomes.** In that case, present both passages and the smallest distinguishing example, and continue independent corrections. Missing wording in an old example is not by itself a new language decision; neither the existing implementation nor an old passing test overrides the current rules.
 
-An explicitly superseded statement is different: apply the accepted replacement and repair the stale documentation. Do not ask the author again whether to remove `sys\operand`, preserve the actual callable parent, or publish locals through `dirty`: the current directives already answer those questions. Q01 at the end records the now-separated admission/test phases. C-01 is resolved by the current immediate-caller autofill and nested-shadowing rules; it no longer waits for a separate author decision.
+An explicitly superseded statement is different: apply the accepted replacement and repair the stale documentation. Do not ask the author again whether to remove `sys\operand`, preserve the actual callable parent, or publish locals through `dirty`: the current directives already answer those questions. Q01 at the end records the now-separated admission/test phases. C-01 is resolved by lexical-by-default declarations and nested own-place shadowing; it no longer waits for a separate author decision.
 
 ### Running the examples
 
@@ -72,7 +72,7 @@ An explicitly superseded statement is different: apply the accepted replacement 
 
 An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Named actuals through that requirement use its public labels and then map by position to the real candidate.
 
-An own declared input receives an explicit value, its ready/default description, or permitted autofill into its own place. A free name can instead designate the immediate caller's existing local place. The older transitive fallback remains an own local copy. Their different write destinations are tested separately. No local write-back/flush/dirty protocol is reinstated by these examples.
+Only a receiving `dynamic` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires dynamic on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type dynamic declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible dynamic declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. Ordinary pattern helpers and mutable state use explicit arguments. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
 A source primitive without a value is a code-only `uninit:T` record with `sizeof(value) = 0`: it does not contain preallocated T storage or a complete inner T record. An ordinary local assignment changes the active place only. An explicit graph assignment replaces the selected fragment, for example `{uninit_int}` with `{int 5}`. This supplies no invariant that an old raw value address survives that replacement. G13 checks these distinctions without imposing an allocation strategy.
 
@@ -135,46 +135,49 @@ This replaces the historical ambiguous `merge(add; y: 5)` illustration: here the
 
 **Basis:** [own places and autofill](../LMX_semantics.en.md#binding-autofill); [parent and composition](../LMX_semantics.en.md#structural-call); [S] §20 (model slots and callable parts). Optional formal positions remain part of a signature: [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies).
 
-### B-02 — Free dynamic input and explicit lexical input remain distinguishable after `copy`
+### B-02 — External dynamic input and explicit lexical input after `copy`
 
 ```lmx
 Source:
-    int: y 5
+    dynamic: int: y 5
     methods:
         int: x
         return: int
-        dynamic:
+        contextual:
             return: x + y
         lexical:
-            return: x + node\y
+            @: owner parent()
+            return: x + owner\dynamic\y
 
 Checks:
     return: int
     demo:
         @: copied (copy(Source))
-        Source\y := 8
+        Source\dynamic\y := 8
         int: y 25
-        int: a copied\methods\dynamic(1)
+        int: a copied\methods\contextual(1)
         int: b copied\methods\lexical(1)
         return: a * 100 + b
 ```
-With a fresh source, `Checks\demo()` returns **2606**. The free `y` gets the immediate caller's local 25; `node\y` reaches the copy's lexical value 5. Afterwards `Source\y = 8` and `copied\y = 5`. `node\` is lexical selection, not “one parent hop.”
+With a fresh source, `Checks\demo()` returns **2606**. The dynamic declaration belongs to `Source`, above the actual DATA `methods`, so contextual's external `y` selects the ordinary caller-local 25. The lexical method obtains the owner of its actual DATA with `parent()` and explicitly reads the copy's `owner\dynamic\y = 5`. Afterwards the source field is 8 and the copied field remains 5. The written dynamic receiver remains in the graph path.
 
-Also reject `copied\methods\dynamic(1; y := 25)` as an explicit call with an unknown formal: `y` is a free name here; the actual data of `dynamic` only declares `x`. A dynamic source is not silently added to the explicit signature.
+Reject `copied\methods\contextual(1; y := 25)` as an explicit call with an unknown formal: methods declares only `x`. Placing the full declaration `dynamic: y` in methods would add an ordinary computed-type formal; placing it in CODE would create an own computed-type local. The current external declaration does neither. No unmarked computed-type declaration alternative is introduced.
 
-**Basis:** [parent and composition](../LMX_semantics.en.md#structural-call); [the transparent caller place](../LMX_semantics.en.md#binding-caller-place), [the former binding with explicit paths](../LMX_semantics.en.md#binding-fallback) and [the chain of calls](../LMX_semantics.en.md#binding-chain); [S] §20; [P1] “Reading the programs,” lexical-access paragraph.
+**Basis:** [actual parent and composition](../LMX_semantics.en.md#structural-call); [external dynamic declarations](../LMX_semantics.en.md#binding-caller-place); [receiver dynamic](../LMX_semantics.en.md#dynamic-binding); [fallback and explicit paths](../LMX_semantics.en.md#binding-fallback).
 
 ### B-03 — Original nested action, now with the two deliberately different bindings
 
 ```lmx
 Own:
-    int: y
+    dynamic: int: y
     step:
         y += 3
 
 Free:
-    step:
-        y += 3
+    dynamic: int: y
+    Action:
+        step:
+            y += 3
 
 Checks:
     return: int
@@ -183,8 +186,8 @@ Checks:
         Own\step()
         return: y
     caller_place:
-        int: y 0
-        Free\step()
+        dynamic: int: y 0
+        Free\Action\step()
         return: y
 ```
 | Call | Expected result | Actual write destination |
@@ -192,9 +195,11 @@ Checks:
 | `Checks\own_copy()` | 0 | Own working place of `Own\step`, initially autofilled with 0 |
 | `Checks\caller_place()` | 3 | The caller's existing local `y` |
 
-Do not preserve the old “every external write is a local copy” reading for `Free\step`: B adds a higher-priority transparent caller-place rule. Conversely, do not turn the declared `Own.y` into an alias. Both variables retain type `int`; neither source needs explicit dereferencing.
+`Own.y` is a dynamic formal in the actual DATA of `step`, so autofill creates an own place. `Free.y` is a visible dynamic declaration above `Action`, the actual DATA of the other `step`; that reference is external and may select the caller's place. The own-copy caller uses ordinary unmarked `int: y`; only a read supplies the new own value. The caller-place case declares its source `dynamic: int: y 0` to permit the callee to write that selected caller cell, subject to the ordinary lexical write constraints. A new dynamic declaration inside either method body would instead create an own local and would not preserve the external alias.
 
 Variant: pass `Own\step(y := 10)` from caller `y = 0`; caller remains 0. This tests ordinary explicit copy semantics separately from autofill.
+
+**Negative write control:** remove only `dynamic` from the caller-place source. Lookup/read remains allowed, but `y += 3` must be refused without changing the caller. It must not silently write a fallback copy or copy a value back.
 
 **Basis:** [binding places](../LMX_semantics.en.md#binding-places) and the [observations B01–B05](../LMX_semantics.en.md#binding-observations); [P1] §7.
 
@@ -202,30 +207,32 @@ Variant: pass `Own\step(y := 10)` from caller `y = 0`; caller remains 0. This te
 
 ```lmx
 Actions:
-    change:
-        value += 3
-    transit:
-        change()
-    connected:
-        required: value
-        change()
+    dynamic: int: value
+    Methods:
+        change:
+            value += 3
+        transit:
+            change()
+        connected:
+            required: value
+            change()
 
 Checks:
     return: int
     through_fallback:
         int: value 5
-        Actions\transit()
+        Actions\Methods\transit()
         return: value
     through_place:
-        int: value 5
-        Actions\connected()
+        dynamic: int: value 5
+        Actions\Methods\connected()
         return: value
 ```
-Expect **5** from `through_fallback()` and **8** from `through_place()`. `transit` never consumes `value`, so the retained older transitive channel gives `change` an own local copy. `required: value` in `connected` consumes and checks the visible local place; its call forwards the established alias. It does not declare a new variable.
+Expect **5** from `through_fallback()` and **8** from `through_place()`. `value` is declared dynamic in the lexical ancestor `Actions`, above the methods' actual DATA. `transit` never consumes it, so the retained older transitive channel gives `change` an own local copy. `required: value` in `connected` consumes and checks the visible local place; its call forwards the established alias. The selected source in through_place is dynamic, so the subsequent write to that original caller cell is allowed under the ordinary lexical access rules. through_fallback only supplies a read to a retained own value and therefore keeps its source unmarked. `required` does not declare a new variable.
 
 The harness must also inspect write identity in both cases, not merely allow these two numbers to arise from delayed copy-out.
 
-**Basis:** [chain of calls](../LMX_semantics.en.md#binding-chain); the [observations B19–B21](../LMX_semantics.en.md#binding-observations); [P1] §7 explicitly explains the role of `required: value`.
+**Basis:** [chain of calls](../LMX_semantics.en.md#binding-chain); the [observations B19–B21](../LMX_semantics.en.md#binding-observations). `required` consumes the external dynamic name; it does not declare an own local.
 
 ### B-05 — Retarget a caller-local reference without exposing a pointer-to-pointer type
 
@@ -237,21 +244,25 @@ Second:
     int: marker 9
 
 Actions:
-    replace:
-        selected := Second
+    dynamic: @: selected
+    Methods:
+        replace:
+            selected := Second
 
 Checks:
     return: int
     demo:
-        @: selected First
-        Actions\replace()
+        dynamic: @: selected First
+        Actions\Methods\replace()
         return: selected\marker
 ```
-Expect **9**. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
+Expect **9**. The dynamic declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also declares the selected source field dynamic, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
+
+**Negative write control:** with plain `@: selected First` in the caller, dynamic lookup may read the reference but the retargeting write is refused; the caller still refers to First. An explicit argument that fills an own formal and an explicit reference/path keep their ordinary ownership/access contracts.
 
 **Basis:** [own place and caller's place](../LMX_semantics.en.md#binding-places); [the transparent caller place](../LMX_semantics.en.md#binding-caller-place); the [observation B06](../LMX_semantics.en.md#binding-observations).
 
-### B-06 — Two-way `private`: omitted supply and explicit supply
+### B-06 — The receiver opts into reading; the caller remains unmarked
 
 ```lmx
 Sink:
@@ -260,32 +271,32 @@ Sink:
     has_value:
         return: x != nil
 
-PrivateSink:
-    private: int: x
+DynamicSink:
+    dynamic: int: x
     return: int
     has_value:
         return: x != nil
 
 Checks:
     return: int
-    private_source:
-        private: int: x 7
+    lexical_receiver:
+        int: x 7
         return: Sink\has_value()
-    explicit_private_source:
-        private: int: x 7
+    dynamic_receiver:
+        int: x 7
+        return: DynamicSink\has_value()
+    explicit_lexical_receiver:
+        int: x 7
         return: Sink\has_value(x := x)
-    private_receiver:
+    explicit_dynamic_receiver:
         int: x 7
-        return: PrivateSink\has_value()
-    explicit_private_receiver:
-        int: x 7
-        return: PrivateSink\has_value(x := x)
+        return: DynamicSink\has_value(x := x)
 ```
-Expect **0, 1, 0, 1**, respectively. No other `x` source is present in each isolated fixture. `private` filters implicit binding in both directions; it does not reject explicit supply. The comparisons use the existing uninitialized-value `nil` rule; do not replace an uninitialized integer with 0.
+Expect **0, 1, 1, 1**, respectively. No other `x` source is present in each isolated fixture. Only the receiving declaration enables implicit caller filling; every caller declares an ordinary `int: x 7`. Both receivers accept explicit actuals. This case only reads/fills values; it grants no dynamic write to the unmarked caller cell. The comparisons use the existing uninitialized-value `nil` rule; an uninitialized integer is not zero.
 
-Separate positive source-access check: the actual graph path through the modifier remains `PrivateSink\private\x`; binding must not flatten it into `PrivateSink\x`. An explicit write through a permitted graph path follows the ordinary mutability rules.
+`DynamicSink` has one ordinary formal `x`; the dynamic declaration is part of the written graph. An untyped `dynamic: x` in the same DATA also declares one formal, with a computed real type. Put that declaration in CODE to test an own local instead. Neither spelling is a non-declaring external annotation.
 
-**Basis:** [two-way `private`](../LMX_semantics.en.md#private-binding); [autofill](../LMX_semantics.en.md#binding-autofill); [S] §12 `private` path rule.
+**Basis:** [receiver dynamic](../LMX_semantics.en.md#dynamic-binding); [autofill](../LMX_semantics.en.md#binding-autofill); [ordinary places](../LMX_semantics.en.md#binding-places).
 
 ### B-07 — A computed local is not overwritten code
 
@@ -409,7 +420,7 @@ Checks:
 ```
 Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the `fn` description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
 
-Variant with `required: int: actualValue` and no default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
+Variant with `required: dynamic: int: actualValue` and no default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
 
 **Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [fn labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
 
@@ -627,7 +638,7 @@ In a nested-consumer harness, `f(import(Library Extra))` supplies its stream to 
 
 ### C-01 — A no-RHS local in an inline nested scope remains uninitialized
 
-This follows from [autofill](../LMX_semantics.en.md#binding-autofill) and [declaration levels](../LMX_semantics.en.md#shadowing-levels) (see the [control example](../LMX_semantics.en.md#inline-declaration-control)). Autofill uses the immediate caller's local context; lexical nesting alone does not create another callable invocation or make the outer inline area a new caller. The inner declaration creates its own place and shadows the outer one.
+This follows from [autofill](../LMX_semantics.en.md#binding-autofill) and [declaration levels](../LMX_semantics.en.md#shadowing-levels) (see the [control example](../LMX_semantics.en.md#inline-declaration-control)). The unmarked inner declaration creates its own place and shadows the outer one; it does not consult caller fields. Even a receiving dynamic declaration would follow ordinary own-local rules, and lexical nesting alone would not create another caller invocation.
 
 ```lmx
 Worker:
@@ -817,7 +828,7 @@ larger explicit model whose requirements could be removed.
 
 ```lmx
 Presence:
-    int: value
+    dynamic: int: value
     return: int
     is_set:
         return: value != nil
@@ -1577,8 +1588,7 @@ SamplingCheck:
         return: 7
     check:
         node\calls := 0
-        @: read fixed_read
-        int: result candidate(gain := 4)
+        int: result candidate(gain := 4; read := fixed_read)
         return: result = 28 && node\calls = 1
 ```
 | Direct invocation | Verdict | `SamplingCheck\calls` afterward |
@@ -1588,7 +1598,7 @@ SamplingCheck:
 | `SamplingCheck\check(candidate := Measurement\reads_twice)` | 0 | 2 |
 | Repeat the first call | 1 | 1 |
 
-The actual candidate is invoked. Its uninitialized declared `read` receives the checker's ordinary local reference through autofill. Its own `gain` receives the explicit actual 4. The mock's count is explicit stored state accessed through `node\calls`; the test does not depend on an accidental transitive writable alias.
+The actual candidate is invoked. The checker explicitly supplies `read := fixed_read` and `gain := 4`; no local exists only to provide a matching dynamic name. The mock's count is explicit stored state accessed through `node\calls`; the test does not depend on an accidental transitive writable alias.
 
 The third candidate deliberately returns the correct number while doing the wrong amount of work. Checking the return value alone would miss it. The checker does not replace the candidate with a mock candidate; it replaces a dependency of that candidate.
 
@@ -1752,7 +1762,7 @@ Pricing:
     thrice:
         return: amount * 3
     apply:
-        return: operation()
+        return: operation(amount)
     demo:
         @: operation thrice
         int: ordinary apply(4)
@@ -1834,8 +1844,8 @@ Events:
         node\deliveries += 1
         node\total += value
     notify:
-        first()
-        second()
+        first(value)
+        second(value)
     demo:
         node\last := 0
         node\total := 0
@@ -1860,41 +1870,46 @@ Filters:
     base:
         return: sample * 2
     plus_one:
-        return: base() + 1
+        return: base(sample) + 1
     finish:
-        return: plus_one() * 3
+        return: plus_one(sample) * 3
     demo:
         int: first finish(4)
         return: first + finish(4)
 ```
-**Entry:** `Filters\demo()` → **54**; `Filters\finish(4)` → **27**. Each chain yields **8 → 9 → 27**, using immediate-caller autofill, with no publication of activation-local `sample` into the graph. **Basis:** [P1] §6.
+**Entry:** `Filters\demo()` → **54**; `Filters\finish(4)` → **27**. Each chain yields **8 → 9 → 27**, using explicit numeric arguments, with no publication of activation-local `sample` into the graph. **Basis:** [P1] §6.
 
-### P07 — Command: a writable caller place through an intermediary
+### P07 — Command: explicit mutable state through an intermediary
 
 ```lmx
+EditState:
+    int: value 5
+
 Edits:
+    @: state
     @: command add_two
     return: int
     add_two:
-        value += 2
+        state\value += 2
     twice:
-        value *= 2
+        state\value *= 2
     invoke:
-        required: value
-        command()
+        command(state)
     demo:
-        int: value 5
-        invoke()
-        invoke(command := twice)
-        return: value
+        @: state (copy(EditState))
+        invoke(state)
+        invoke(state; twice)
+        return: state\value
 ```
-**Entry:** `Edits\demo()` → **14**, again on repeat. One original caller-local place changes **5 → 7 → 14**; `required: value` establishes the intermediary's connection before it calls the action. **Basis:** [P1] §7; binding directive §§6.2–6.4.
+**Entry:** `Edits\demo()` → **14**, again on repeat. One explicitly supplied `state\value` changes **5 → 7 → 14**. The intermediary forwards the same state reference; each demo creates a fresh state. **Basis:** [P1] §7; binding directive §§6.2–6.4.
 
 ### P08 — Template Method: replace one step, preserve the sequence
 
 ```lmx
 Transform:
     int: value
+    @: prepare
+    @: finish
     return: int
     increment:
         return: value + 1
@@ -1903,14 +1918,11 @@ Transform:
     square:
         return: value * value
     execute:
-        value := prepare()
-        return: finish()
+        value := prepare(value)
+        return: finish(value)
     demo:
-        @: prepare increment
-        @: finish twice
-        int: first execute(2)
-        finish := square
-        return: first + execute(2)
+        int: first execute(2; increment; twice)
+        return: first + execute(2; increment; square)
 ```
 **Entry:** `Transform\demo()` → **15**. The two calls prepare **3**, then return **6** and **9**; the second call begins with explicit **2**, not the first call's modified local value. **Basis:** [P1] §8.
 
@@ -1930,6 +1942,7 @@ Nodes:
         return: int
         accept:
             throws: NoAction
+            dynamic: on_number
             return: on_number()
     ---
     Pair:
@@ -1938,13 +1951,16 @@ Nodes:
         return: int
         accept:
             throws: NoAction
+            dynamic: on_pair
             return: on_pair()
 
 Summing:
     return: int
     on_number:
+        dynamic: value
         return: value
     on_pair:
+        dynamic: left right
         return: left + right
     demo:
         int: result 0
@@ -1956,26 +1972,30 @@ Summing:
 ```
 **Entry:** `Summing\demo()` → **15**, from 6 + 9. In a separate negative fixture remove only `Summing\on_number`; the same entry then returns **−1** through the lexical `NoAction` fallback, without substituting `on_pair`. **Basis:** [P1] §9.
 
-### P10 — State: the state is a caller-local callable reference
+### P10 — State: the current behavior belongs to explicit state
 
 ```lmx
+GateState:
+    @: current Gate\closed
+
 Gate:
+    @: state
     return: int
     closed:
-        state := opened
+        state\current := opened
         return: 0
     opened:
-        state := closed
+        state\current := closed
         return: 1
     demo:
-        @: state closed
-        int: result state()
-        result += state()
-        result += state()
-        result += state()
+        @: state (copy(GateState))
+        int: result state\current(state)
+        result += state\current(state)
+        result += state\current(state)
+        result += state\current(state)
         return: result
 ```
-**Entry:** `Gate\demo()` → **2**. Four separate calls yield **0,1,0,1**, and the local reference ends at `closed`; another demo has a fresh local state and repeats the sequence. **Basis:** [P2] §10.
+**Entry:** `Gate\demo()` → **2**. Four separate calls yield **0,1,0,1**, and `state\current` ends at `closed`; another demo has a fresh state object and repeats the sequence. **Basis:** [P2] §10.
 
 ### P11 — Chain of Responsibility: prove the skipped call
 
@@ -1997,10 +2017,10 @@ Router:
             return: 2
         return: 0
     dispatch:
-        int: result first()
+        int: result first(value)
         if: result
             return: result
-        return: second()
+        return: second(value)
     demo:
         node\trace := 0
         int: a dispatch(-6)
@@ -2050,7 +2070,7 @@ Requests:
     proxy:
         if: value < 0
             return: 0
-        return: real()
+        return: real(value)
     demo:
         node\real_calls := 0
         @: request proxy
@@ -2075,7 +2095,7 @@ DeliveryQuote:
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal() + fee()
+        return: subtotal(quantity; price) + fee(weight := weight; zone := zone)
     demo:
         int: first quote(2; 7; 4; 2)
         return: first + quote(0; 7; 4; 2)
@@ -2179,20 +2199,20 @@ Audio:
     speaker:
         return: level * 3
     basic:
-        return: output()
+        return: output(level)
     boost:
         level += 1
-        return: output()
+        return: output(level)
     demo:
         @: control basic
         @: output radio
-        int: total control(2)
+        int: total control(2; output)
         output := speaker
-        total += control(2)
+        total += control(2; output)
         control := boost
-        total += control(2)
+        total += control(2; output)
         output := radio
-        return: total + control(2)
+        return: total + control(2; output)
 ```
 **Entry:** `Audio\demo()` → **25**, from **4,6,9,6**. The four calls supply level2 separately; boost modifies its own local value, and replacing one selected behavior does not replace the other. **Basis:** [P2] §18.
 
@@ -2253,7 +2273,7 @@ Screen:
     render:
         @: badge factory\badge()
         @: border factory\border()
-        return: border\render()
+        return: border\render(badge := badge)
     demo:
         int: total render(factory := Day) + render(factory := Night)
         @: first Day\badge()
@@ -2674,7 +2694,7 @@ Repeat the representation-level replacement with each selected receiver kind and
 
 Trace the interpreter's actual program input and the lifetime of structures it creates while executing and repeating the fixture. Reject a parallel **working graph**, an expanded execution graph, a callable graph, or a materialized namespace graph used in place of the complete written graph, whatever the implementation calls it. Renaming that extra representation a cache or preparing it for each activation does not satisfy the rule. Ordinary ephemeral local values and execution bookkeeping are allowed; graphs explicitly requested by the program's `copy`/`merge` operations remain their ordinary semantic results. Neither is permission to maintain another executable version of the program.
 
-Use B-06's `private` declarations as a concrete negative control. The interpreter and translator encounter the ordinary written `private` receiver in the complete graph; the source path still passes through that receiver, such as `PrivateSink\private\x`. Both executor configurations retain B-06's **0,1,0,1** behavior. Reject an implementation that flattens `private` away and executes a second binary/marked graph carrying equivalent flags instead. Correct result flags alone are insufficient if the implementation obtains them through the forbidden duplicate representation. Ordinary binding decisions or generated method code are not a new flagged program graph.
+Use B-06's unmarked and receiving-dynamic declarations as concrete graph controls. Both executor configurations retain its **0,1,1,1** behavior. The interpreter and translator encounter the ordinary written `dynamic` receiver in the complete graph; no second binary or flagged executable graph replaces that source. Inspect that the DATA declaration contributes its ordinary formal position and that a CODE declaration has an own local place. Ordinary binding decisions and generated method code do not form another program graph.
 
 <a id="native"></a>
 ## N. Execution paths, native entries, explicit recompilation, and cleanup
@@ -2685,7 +2705,7 @@ These are harness cases because selecting a backend, observing machine-entry reg
 
 **Kind:** backend matrix. **Sources:** [binding in the executors](../LMX_semantics.en.md#binding-executors); [CORE] §3.3; [CODING] §§13–14.
 
-Run representative cases for explicit own values, autofill copies, direct caller aliases, transitive fallback copies, private sources/receivers, supplied declaration plus body, and imported method parent identity in all four combinations:
+Run representative cases for explicit own values, autofill copies, direct caller aliases, transitive fallback copies, unmarked versus dynamic receivers reading unmarked sources, allowed dynamic writes to marked caller fields and refused writes to unmarked ones, supplied declaration plus body, and imported method parent identity in all four combinations:
 
 | Caller | Callee | Required observation |
 |---|---|---|
@@ -2830,7 +2850,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | DATA placement gives import/copy/merge DATA arguments | All three consume ordinary CODE sources and use normal W/E in every placement |
 | Copying or merging directly overwrites the receiving source graph | The receiver remains written; its result stream is consumed through namespace |
 | Separate streams overlay the destination using merge's model-slot rule | Only one merge's explicit sources participate in its overlay; normal DATA repetition governs separate streams |
-| Inline-local initialization left as an open choice or based on old answer R106 | C-01 follows current caller-only autofill and nested own-place rules: uninit without a caller source, checked safely by required |
+| Inline-local initialization left as an open choice or based on old answer R106 | C-01 follows unmarked receiving declarations and nested own-place rules: the new local is uninit, checked safely by required |
 | Nested/preallocated T storage under uninit, in-place retagging, or a stable raw address after graph initialization | Author clarification: code-only `uninit:T`, zero value payload; local writes stay local, explicit graph assignment replaces the fragment; G13 |
 | Old automatic-test scheduling question | Current separated phases, V05 and Q01 |
 | User operands require a private registry or an input-template result type | Ordinary method/header discovery; P23 copies the shared header and declares its concrete result once |

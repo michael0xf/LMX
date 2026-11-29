@@ -26,9 +26,9 @@ AskClientMessage:
     @: timer
     @: selfAddress
     @: events
-    private: int: active 0
-    private: i64: next 0
-    private: i64: current 0
+    int: active 0
+    i64: next 0
+    i64: current 0
     start:
         if: node\active = 1
             events\rejected(1)
@@ -63,7 +63,7 @@ AskServiceMessage:
     int: value
     return: @AskReply
     compute:
-        private: @AskReply: result (copy(AskReply))
+        @AskReply: result (copy(AskReply))
         result\token := token
         result\value := value * 2
         return: result
@@ -178,7 +178,7 @@ LMX показывает post/answer и owner state; Go — тот же авто
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 930 | 52 |
+| LMX | 898 | 52 |
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 

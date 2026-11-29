@@ -1,5 +1,8 @@
 # Kernel integration requirements
 
+**Receiver-side dynamic declarations (2026-11-29).** An unmarked receiving field/name is lexical by default. Only its `dynamic` declaration permits lookup in the caller namespace. Reading/autofill from a caller field needs no caller modifier. Direct dynamic writing to that selected caller place requires `dynamic` on the caller field and the same write, admission, const/immutable and lifetime rules as lexical access by a nested method. Own arguments and locals remain own places; there is no copy-back on return. This preserves the existing call/namespace/place mechanism and inverts only the modifier policy. `dynamic: x` is a full declaration with a computed type: in parent/DATA it contributes an ordinary formal argument, while in CODE it is an ordinary local declaration. LMX has no separate declaration with a computed type that is ineligible for dynamic binding: these properties belong to the same `dynamic` declaration. This concerns type computation, not computing the value of an explicitly typed variable. Preserve its position and real type computation; never discard that argument or substitute `@` for its type. `dynamic: int: x` retains the ordinary declared `int` place. Existing actual/default, source-owner, admission and place-ownership rules still apply. See [the normative declaration contract](../../LMX_semantics.en.md#dynamic-binding).
+
+
 **Integration source, not a completed runtime.** The archive contains LMX algorithms and internal bridge contracts. It contains no implementation repository for the LMX kernel. The real kernel must supply or expose the ordinary mechanisms below and execute the acceptance matrix. An interface declaration is not an implementation of that interface.
 
 The normative adapter requirements are [the current semantics](../../LMX_semantics.en.md#adapter-behavior). The concrete LMX implementation, binding points and outstanding checks are explained in [ADAPTER_IMPLEMENTATION.md](ADAPTER_IMPLEMENTATION.md).
@@ -93,7 +96,7 @@ by their positional profile, not by reinterpreting service fields as inputs.
 The [resolved receiver keeps its own contract](../../LMX_semantics.en.md#receiver-context-invariance):
 a system operation is not reclassified as an ordinary user Structure by an
 outer DATA context. `::` still declares a signature in CODE. Modifiers such as
-`const` and `private` retain their own contracts and always consume DATA
+`const` and `dynamic` retain their own contracts and always consume DATA
 arguments. Expression is CODE; an ordinary
 explicit callable form inside it remains a call. RAW delays execution without
 changing that meaning. Grouping, priorities and expression preparation belong
@@ -113,7 +116,7 @@ bridge or parser profile. `->` retains its existing
 operand and explicit named-call forms. Both create the same positional
 signature kind, with the existing named-signature/`call` relationship unchanged.
 
-All public receivers are part of the one current kernel namespace. `fun\const` is a physical source export group, not an optional package version or second registry. Service inputs remain private; source user inputs retain their individual policy.
+All public receivers are part of the one current kernel namespace. `fun\const` is a physical source export group, not an optional package version or second registry. Service inputs are ordinary lexical declarations and are passed explicitly; source user inputs retain their receiving dynamic policy.
 
 The current package has **20 integration bridges**: the eight original interfaces in §2 plus the read-only compatibility observation AR01, five ordinary call-phase hooks in §3, four common Array boundaries in §6, the accepted-form gate AE01, and the dependent operand-context gate PD01 below. These are internal boundaries, separate from the public callable/operand names and other exported symbols listed in the [catalog](CATALOG.md) and [value-symbol inventory](value_symbols.json). A declaration of a required provider does not claim its production implementation exists in this documentation archive.
 
@@ -219,7 +222,7 @@ Read the selected ordinary callable or signature description using the real anal
 | `throws` | Declared named outcomes as canonical LMX strings |
 | `declarations` | References to actual selected source declarations, preserving modifiers, initializer origin and own names |
 
-Methods, const properties, free names and `return` are not promoted to formal inputs merely because they occur physically in DATA. Names/defaults/required/private/throws are not added to signature identity. Actual candidate policy remains distinct from a matching named template's policy. Existing call/type tables can serve this metadata without repeated full walks.
+Methods, const properties, free names and `return` are not promoted to formal inputs merely because they occur physically in DATA. Names/defaults/required/dynamic/throws are not added to signature identity. Actual candidate policy remains distinct from a matching named template's policy. Existing call/type tables can serve this metadata without repeated full walks.
 
 ### normalizeType(token)
 
@@ -244,11 +247,11 @@ numeric-code compatibility path.
 
 ### signatureData(inputs; result; labels)
 
-Build ordinary DATA declarations from normalized requirements. Labels match the input count; R=void means no return declaration. Type-only inputs are ordinary uninitialized declarations with no invented default or automatic required/private modifier. Generated pN labels select public positions; candidate autofill keeps the candidate's own names.
+Build ordinary DATA declarations from normalized requirements. Labels match the input count; R=void means no return declaration. Type-only inputs are ordinary uninitialized declarations with no invented default or automatic required/dynamic modifier. Generated pN labels select public positions; candidate autofill keeps the candidate's own names.
 
 ### callable(contract; labels; bodyGraph; state; failures; policy)
 
-Build real owner → DATA → CODE. `node\private\state` is the passed explicit state by reference. Generated CODE's actual parent is its own DATA. The policy is retained by reference in an ordinary `node\private\inputPolicy` graph field; it is not a hidden native field or a factory-local address. State is not implicitly copied per invocation. Failure names are validated, interned and deduplicated before publication.
+Build real owner → DATA → CODE. `node\state` is the passed explicit state by reference. Generated CODE's actual parent is its own DATA. The policy is retained by reference in an ordinary `node\inputPolicy` graph field; it is not a hidden native field or a factory-local address. State is not implicitly copied per invocation. Failure names are validated, interned and deduplicated before publication.
 
 `contract` supplies exact public inputs and R/void. `policy` supplies actual input behavior:
 
@@ -257,7 +260,7 @@ Build real owner → DATA → CODE. `node\private\state` is the passed explicit 
 - The disjoint position sets cover source positions. The LMX `FxSourcePolicy` validates the map; ordinary admission validates actual values.
 - Public maps, required applicability, duplicates, excess actuals and named selection are checked at the ordinary pre-effect stage. Explicit expressions are prepared once in written order. Omission is never encoded by a fake value.
 - Keep full source DATA places, initializer provenance and source lexical node. A declaration actual remains its complete DATA Structure at the selected positional or explicitly outer-named destination; preserve its receiving-execution relationship if later executed. Do not select an input by its internal declared name. Removing a captured input from the public list does not remove its target place.
-- Preserve both private filters and own-versus-transparent-place behavior. Do not make engine locals sources for target autofill. Do not collect descendant free names or bypass intermediate ordinary calls.
+- Preserve receiving dynamic permission and ordinary place ownership. No source-side modifier is required for reading/autofill. A dynamic write to a selected caller place also retains that source field's `dynamic` permission and the ordinary lexical write constraints; no wrapper may grant it or turn an own place into an alias. Native bridge locals do not introduce a language call frame; real LMX intermediary calls keep their ordinary namespaces. Do not collect descendant requirements or bypass ordinary calls.
 - For a non-final curry stage, only its current projected input is selected as a public input. Future inputs are not missing mandatory inputs of a full call which has not been attempted. A demanded current default can still read source declarations under their ordinary uninit/default rules.
 
 The builder associates this explicit policy with the existing preparation entry. It must not copy default text into a different lexical environment. The source call can be prepared without entering its body, exposed to the engine, then entered exactly once. Pending frame state is ordinary execution service state, not a second program graph. A fix self-edge is wired before publication; construction does not execute or read an interim uninitialized self placeholder.
@@ -268,7 +271,7 @@ No target/default runs at construction. No generated text is reparsed per call. 
 
 Perform an ordinary call from a **ready finite sequence of actual values**. The sequence may be Structure/[]@ or a dense Array; typed access uses the actual element type/stride. []@ is read directly; a dense native argument can use its normal ABI without a mandatory record allocation. The bridge does not reinterpret dense backing as pointers or create an extra items container.
 
-The number of actuals may be smaller than the full formal count. The actual candidate's defaults, required/private and ordinary binding rules govern remaining positions. A ready Structure element is exactly one actual; W/E and source expression evaluation are not repeated by this internal transport.
+The number of actuals may be smaller than the full formal count. The actual candidate's defaults, required/dynamic and ordinary binding rules govern remaining positions. A ready Structure element is exactly one actual; W/E and source expression evaluation are not repeated by this internal transport.
 
 Return `FxOutcome {ok,value,failure,payload}`. Success contains a stable record of the true R. A procedure produces explicit void with no payload. A Structure/Array/callable result is referenced directly as its real typed value, without an obligatory extra @ wrapper.
 
@@ -276,7 +279,7 @@ Catch only admitted declared names in `failures`. Preserve the original name and
 
 ### raise(name; payload)
 
-Resolve the canonical name in the generated CODE's declared outcome set, then use ordinary named throw delivery. No unchecked root context, wildcard `throws:*`, private bypass or general catch-all is introduced. A provider may generate finite ordinary catch/throw branches if no dynamic-name primitive exists.
+Resolve the canonical name in the generated CODE's declared outcome set, then use ordinary named throw delivery. No unchecked root context, wildcard `throws:*`, binding-permission bypass or general catch-all is introduced. A provider may generate finite ordinary catch/throw branches if no dynamic-name primitive exists.
 
 This interface is used by generated CODE: `FxWrap\make` in
 [generic_runtime.lmx](src/generic_runtime.lmx) emits the catch/rethrow boundary,

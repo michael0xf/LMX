@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/knowledge_extra_liblbfgs.lmx; CallRequest validation is per entry.
 C99Calls_knowledge_extra_liblbfgs:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_3269b6dba5e31cab:
@@ -52,19 +52,19 @@ C99Calls_knowledge_extra_liblbfgs:
 
 # capi_3269b6dba5e31cab | lbfgs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3269b6dba5e31cab:
-    private: @: context
-    private: int: arg_n
-    private: @BridgeAbi\Pointer: arg_x
-    private: @BridgeAbi\Pointer: arg_ptr_fx
-    private: @BridgeAbi\Callback: arg_proc_evaluate
-    private: @BridgeAbi\Callback: arg_proc_progress
-    private: @BridgeAbi\Pointer: arg_instance
-    private: @BridgeAbi\Pointer: arg_param
+    @: context
+    int: arg_n
+    @BridgeAbi\Pointer: arg_x
+    @BridgeAbi\Pointer: arg_ptr_fx
+    @BridgeAbi\Callback: arg_proc_evaluate
+    @BridgeAbi\Callback: arg_proc_progress
+    @BridgeAbi\Pointer: arg_instance
+    @BridgeAbi\Pointer: arg_param
     required: context arg_n arg_x arg_ptr_fx arg_proc_evaluate arg_proc_progress arg_instance arg_param
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_n
         argumentsVector[1] := arg_x
@@ -78,13 +78,13 @@ C99Typed_capi_3269b6dba5e31cab:
 
 # capi_1dc3cc24d811870c | lbfgs_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1dc3cc24d811870c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_x
+    @: context
+    @BridgeAbi\Pointer: arg_x
     required: context arg_x
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_x
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -92,13 +92,13 @@ C99Typed_capi_1dc3cc24d811870c:
 
 # capi_8e3faacc08ad183c | lbfgs_malloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8e3faacc08ad183c:
-    private: @: context
-    private: int: arg_n
+    @: context
+    int: arg_n
     required: context arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_n
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -106,13 +106,13 @@ C99Typed_capi_8e3faacc08ad183c:
 
 # capi_e3835af35a545eca | lbfgs_parameter_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e3835af35a545eca:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_param
+    @: context
+    @BridgeAbi\Pointer: arg_param
     required: context arg_param
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_param
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -120,13 +120,13 @@ C99Typed_capi_e3835af35a545eca:
 
 # capi_e8f10d24b8998dfb | lbfgs_strerror | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e8f10d24b8998dfb:
-    private: @: context
-    private: int: arg_err
+    @: context
+    int: arg_err
     required: context arg_err
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_err
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

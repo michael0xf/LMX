@@ -94,14 +94,13 @@ FxOperationForms:
     @: operand 0
 
 FxForms:
-    private:
-        @: operation
-        int: priority
+    @: operation
+    int: priority
     required: operation priority
     return: @
     make:
         throws: copy(FxThrows\selection)
-        private: @: forms (copy(FxOperationForms))
+        @: forms (copy(FxOperationForms))
         forms\call := operation
         forms\operand := FxAsOperand\asOperand(operation; priority)
         return: forms
@@ -148,7 +147,7 @@ StandardForms:
 
 Генератор `asOperand` в режиме 0 — общий путь для принимаемых значений. Он не подменяет управление потоком, отложенное тело `iterateUntilStop`, действие `bracket` или TYPE-параметр только тем, что записан через `@`.
 
-Для raw-форм сохранить `PASS_ARGS_AS_IS 1` и существующий `sys\eval`. Один явный запуск `eval` исполняет выражение один раз; несколько запусков могут повторять эффекты. Динамические имена разрешаются по исходному действующему контексту. Перенос в библиотеку не должен захватывать их случайными служебными полями.
+Для raw-форм сохранить `PASS_ARGS_AS_IS 1` и существующий `sys\eval`. Один явный запуск `eval` исполняет выражение один раз; несколько запусков могут повторять эффекты. Принимающие имена с видимым dynamic-объявлением разрешаются по исходному действующему контексту; непомеченные имена лексические. Перенос в библиотеку не должен захватывать их случайными служебными полями.
 
 Основания: [prepared operands](LMX_semantics.en.md#prepared-operands), [raw operands](LMX_semantics.en.md#raw-operands), [expression eval](LMX_semantics.en.md#expression-eval), [conversion context](LMX_semantics.en.md#conversion-context), [AE01 и AR01](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md).
 
@@ -176,7 +175,7 @@ StandardForms:
 
 ```lmx
 FxValueType:
-    private: @: value
+    @: value
     required: value
     return: @
     type:
@@ -208,9 +207,8 @@ FxTypeOperand:
 
 ```lmx
 FxToTypes:
-    private:
-        []@: inputs
-        @: result
+    []@: inputs
+    @: result
     required: inputs result
     return: @
     `->`:
@@ -221,15 +219,15 @@ FxToTypes:
         )
 
 FxToTokens:
-    private: []@: tokens
+    []@: tokens
     required: tokens
     return: @
     `->`:
         throws: FxArity copy(FxThrows\selection)
         if: length(tokens) = 0
             throw: FxArity()
-        private: int: last length(tokens) - 1
-        private: []@: inputs FxSeqSlice\slice(tokens; 0; last)
+        int: last length(tokens) - 1
+        []@: inputs FxSeqSlice\slice(tokens; 0; last)
         return: FxToTypes\`->`(inputs := inputs; result := tokens[last])
 
 FxToOperand:
@@ -292,13 +290,12 @@ FxToOperand:
 
 ```lmx
 FxSequenceDifference:
-    private:
-        @: first
-        @: second
-        @: same 0
-        int: firstStart 0
-        int: count
-        int: secondStart 0
+    @: first
+    @: second
+    @: same 0
+    int: firstStart 0
+    int: count
+    int: secondStart 0
     required: first second count
     return: int
     find:
@@ -311,7 +308,7 @@ FxSequenceDifference:
             throw: ReceiverIndex()
         if: count > length(first) - firstStart || count > length(second) - secondStart
             throw: ReceiverIndex()
-        private: int: i 0
+        int: i 0
         while: i < count
             if: FxValueSame\test(
                 FxSeqRead\read(first; firstStart + i);
@@ -323,10 +320,9 @@ FxSequenceDifference:
         return: -1
 
 FxEqualFields:
-    private:
-        @: first
-        @: second
-        @: same 0
+    @: first
+    @: second
+    @: same 0
     required: first second
     return: int
     equalFields:
@@ -353,21 +349,20 @@ FxEqualFields:
 
 ```lmx
 FxKeyIndex:
-    private:
-        @: source
-        @: key
-        @: same 0
-        int: stride 1
-        int: field -1
+    @: source
+    @: key
+    @: same 0
+    int: stride 1
+    int: field -1
     required: source key
     return: int
     find:
         throws: copy(FxThrows\predicate) FxShape
-        private: int: size FxKeyShape\count(source; stride)
-        private: int: i 0
+        int: size FxKeyShape\count(source; stride)
+        int: i 0
         while: i < size
-            private: @: candidate FxSeqRead\read(source; i)
-            private: int: usable 1
+            @: candidate FxSeqRead\read(source; i)
+            int: usable 1
             if: field >= 0
                 FxSeqInfo\get(candidate)
                 if: length(candidate) = 0
@@ -419,26 +414,25 @@ ArrayView:
 RxArrayProfile:
 
 RxArrayView:
-    private: @: items
+    @: items
     required: items
     return: @
     arrayView:
         throws: copy(FxThrows\kernel)
         FxSeqInfo\get(items)
-        private: @: view (copy(ArrayView))
+        @: view (copy(ArrayView))
         view\items := items
         return: view
 
 RxSourceMake:
-    private:
-        @: view
-        @: units
-        @RxSourceDomain: domain
-        @: profile
+    @: view
+    @: units
+    @RxSourceDomain: domain
+    @: profile
     required: view units domain profile
     return: @
     make:
-        private: @: source (copy(RxPreparedSource))
+        @: source (copy(RxPreparedSource))
         source\view := view
         source\units := units
         source\domain := domain
@@ -446,9 +440,8 @@ RxSourceMake:
         return: source
 
 RxArrayLiteralUnits:
-    private:
-        @: value
-        @: profile
+    @: value
+    @: profile
     required: value profile
     return: @
     make:
@@ -457,15 +450,14 @@ RxArrayLiteralUnits:
         return: value
 
 RxTextLiteralUnits:
-    private:
-        @: value
-        @RxPreparedText: profile
+    @: value
+    @RxPreparedText: profile
     required: value profile
     return: @
     make:
         throws: copy(FxThrows\sequence) PatternArgument PatternEncoding
-        private: []char: text \value
-        private: @: prepared RxTextBuild\make(text; profile\profile)
+        []char: text \value
+        @: prepared RxTextBuild\make(text; profile\profile)
         return: prepared\units
 
 RxArrayDomain:
@@ -475,7 +467,7 @@ RxTextDomain:
     @: literalUnits RxTextLiteralUnits\make
 
 RxArrayPrepare:
-    private: @ArrayView: source
+    @ArrayView: source
     required: source
     return: @
     make:
@@ -489,12 +481,12 @@ RxArrayPrepare:
         )
 
 RxTextPrepareSource:
-    private: @TextView: source
+    @TextView: source
     required: source
     return: @
     make:
         throws: copy(FxThrows\sequence) PatternArgument PatternEncoding
-        private: @: text RxPrepare\make(source)
+        @: text RxPrepare\make(source)
         return: RxSourceMake\make(source; text\units; RxTextDomain; text)
 ```
 
@@ -510,24 +502,23 @@ RxTextPrepareSource:
 
 ```lmx
 RxLiteral:
-    private: @: value
+    @: value
     required: value
     return: @
     literal:
         return: RxPrimitiveMake\make(RxLiteralProbe\probe; value)
 
 RxLiteralProbe:
-    private:
-        @: payload
-        @RxPreparedSource: source
-        int: position
-        @: captures
+    @: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
     return: int
     probe:
         throws: copy(FxThrows\predicate) SequenceSize PatternArgument PatternEncoding
-        private: @: prepare source\domain\literalUnits
-        private: @: part prepare(value := payload; profile := source\profile)
-        private: int: count length(part)
+        @: prepare source\domain\literalUnits
+        @: part prepare(value := payload; profile := source\profile)
+        int: count length(part)
         if: count > length(source\units) - position
             return: -1
         if: FxSequenceDifference\find(source\units; part; 0; position; count) >= 0
@@ -541,18 +532,17 @@ RxLiteralProbe:
 
 ```lmx
 RxElement:
-    private: @: value
+    @: value
     required: value
     return: @
     element:
         return: RxPrimitiveMake\make(RxElementProbe\probe; value)
 
 RxElementProbe:
-    private:
-        @: payload
-        @RxPreparedSource: source
-        int: position
-        @: captures
+    @: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
     return: int
     probe:
         throws: copy(FxThrows\predicate)
@@ -573,17 +563,17 @@ RxElementProbe:
 
 ```lmx
 FxUnaryPredicate:
-    private: @: operation
+    @: operation
     required: operation
     return: @
     check:
         throws: copy(FxThrows\selection) FxArity
-        private: @: shape FxKernel\signature(operation)
+        @: shape FxKernel\signature(operation)
         if: length(shape\inputTypes) != 1
             throw: FxArity()
         if: shape\hasResult = 0
             throw: FxTypeToken()
-        private: @: integerType FxKernel\normalizeType(
+        @: integerType FxKernel\normalizeType(
             FxAllOfTypeToken\integer[0]
         )
         if: shape\resultType != integerType
@@ -591,7 +581,7 @@ FxUnaryPredicate:
         return: operation
 
 RxSatisfy:
-    private: @: predicate
+    @: predicate
     required: predicate
     return: @
     satisfy:
@@ -602,18 +592,17 @@ RxSatisfy:
         )
 
 RxPredicateProbe:
-    private:
-        @: payload
-        @RxPreparedSource: source
-        int: position
-        @: captures
+    @: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
     return: int
     probe:
         throws: copy(FxThrows\predicate)
         if: position = length(source\units)
             return: -1
-        private: @: item FxSeqRead\read(source\units; position)
-        private: @: accepted FxApply\apply(payload; FxOne\make(item))
+        @: item FxSeqRead\read(source\units; position)
+        @: accepted FxApply\apply(payload; FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
         return: position + 1
@@ -631,19 +620,18 @@ RxClassConfig:
     int: inverted 0
 
 RxClassMake:
-    private:
-        @: values
-        int: inverted
+    @: values
+    int: inverted
     required: values inverted
     return: @
     make:
-        private: @: config (copy(RxClassConfig))
+        @: config (copy(RxClassConfig))
         config\values := values
         config\inverted := inverted
         return: RxPrimitiveMake\make(RxClassProbe\probe; config)
 
 RxMembers:
-    private: @: values
+    @: values
     required: values
     return: @
     oneOf:
@@ -652,20 +640,19 @@ RxMembers:
         return: RxClassMake\make(values; 1)
 
 RxClassProbe:
-    private:
-        @RxClassConfig: payload
-        @RxPreparedSource: source
-        int: position
-        @: captures
+    @RxClassConfig: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
     return: int
     probe:
         throws: copy(FxThrows\predicate) FxShape SequenceSize PatternArgument PatternEncoding
-        private: @: prepare source\domain\literalUnits
-        private: @: values prepare(value := payload\values; profile := source\profile)
+        @: prepare source\domain\literalUnits
+        @: values prepare(value := payload\values; profile := source\profile)
         if: position = length(source\units)
             return: -1
-        private: @: item FxSeqRead\read(source\units; position)
-        private: int: found FxKeyIndex\find(values; item) >= 0
+        @: item FxSeqRead\read(source\units; position)
+        int: found FxKeyIndex\find(values; item) >= 0
         if: found = payload\inverted
             return: -1
         return: position + 1
@@ -679,12 +666,12 @@ RxClassProbe:
 
 ```lmx
 RxSequence:
-    private: @: patterns
+    @: patterns
     required: patterns
     return: @
     then:
         throws: copy(FxThrows\kernel)
-        private: @: config RxPartsPrepare\prepare(patterns := patterns)
+        @: config RxPartsPrepare\prepare(patterns := patterns)
         if: length(config\parts) = 0
             return: emptyPattern
         if: length(config\parts) = 1
@@ -692,17 +679,16 @@ RxSequence:
         return: RxPatternFactory\make(RxSequenceOpen\open; config)
 
 RxThenOperand:
-    private:
-        @: left
-        int: depth
-        []@: right
+    @: left
+    int: depth
+    []@: right
     required: right
     const: int: PASS_ARGS_AS_IS 0
     const: int: PRIORITY sys\priority("+")
     return: @
     then:
         throws: copy(FxThrows\pattern)
-        private: @: args RxLogicalArguments\collect(left := left; right := right)
+        @: args RxLogicalArguments\collect(left := left; right := right)
         if: length(args) < 2
             throw: PatternArgument()
         return: RxSequence\then(patterns := args)
@@ -761,17 +747,16 @@ RxThenOperand:
 
 ```lmx
 FxStdCycle:
-    private:
-        @: items
-        int: count
-        int: rejectNegative 0
+    @: items
+    int: count
+    int: rejectNegative 0
     required: items count
     return: @
     cycle:
         throws: copy(FxThrows\sequence)
         if: rejectNegative != 0 && count < 0
             throw: SequenceSize()
-        private: @: info FxSeqInfo\get(items)
+        @: info FxSeqInfo\get(items)
         if: count <= 0 || length(items) = 0
             return: FxSeqEmpty\make(items)
         if: count > info\maxLength / length(items)
@@ -897,7 +882,7 @@ Throws:
 | Скаляры/Arrays/Structure/ссылки | Подготовка не теряет фактический тип, вложенность и идентичность; элемент остаётся одним аргументом. |
 | Адаптивный вход | Пользователю не нужны ручной `record`, объявление типа для каждой разновидности или локальная копия адаптера. |
 | Перегрузки | Проверены Maybe/Result/Array-пересечения, callable как Structure, TYPE-токен как Structure; нет выбора по порядку объявления. |
-| Контекст | Свободные имена работают через чужую функцию по динамической цепочке; служебные поля не подменяют исходное окружение. |
+| Контекст | Имена с видимым принимающим dynamic-объявлением используют действующую динамическую цепочку; остальные остаются лексическими. Перенос исходного вхождения сохраняет его контекст, служебные поля не подменяют окружение. |
 | Мутация | Цель записи остаётся исходной целью; копия значения не выдаётся за ссылку на цель. |
 | TYPE | `type` не совпадает по смыслу с `types`, `Name :: DATA` или `return`. `->` принимает полные токены и не открывает внутреннюю модель как список входов. |
 | Генерация | `PASS_ARGS_AS_IS`, `PRIORITY` и настоящая сигнатура готовы до группировки/эффектов; `parent` у callable сохранён. |

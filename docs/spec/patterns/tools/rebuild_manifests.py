@@ -43,7 +43,8 @@ def main():
     assert not static['errors'], 'Fix source checks before publishing manifests'
     package_files = files(PACKAGE, {'MANIFEST.json'})
     write(PACKAGE / 'MANIFEST.json', {
-        'revision': 'tensor-expression-integration-depth-2026-11-27',
+        'revision': 'explicit-dynamic-declarations-2026-11-29',
+        'previous_revision': 'tensor-expression-integration-depth-2026-11-27',
         'base_archive': base['name'], 'base_archive_sha256': base['sha256'],
         'historical_provenance': historical,
         'public_receivers': len(catalog),
@@ -69,11 +70,12 @@ def main():
     (PATTERNS / 'MANIFEST.sha256').write_text(''.join(f"{row['sha256']}  {row['path']}\n" for row in pattern_files), encoding='utf-8', newline='\n')
     spec_files = files(SPEC, {'ARCHIVE_MANIFEST.json'})
     write(SPEC / 'ARCHIVE_MANIFEST.json', {
-        'edition': '2026-11-27', 'base_archive': base['name'], 'base_archive_sha256': base['sha256'],
+        'edition': '2026-11-29', 'previous_edition': '2026-11-27',
+        'base_archive': base['name'], 'base_archive_sha256': base['sha256'],
         'historical_provenance': historical,
         'scope': 'Complete post-merge spec directory, including integrated contracts, sources, comparisons and answers to Fable; not the member list of the changes-only archive.',
         'delivery_mode': 'changes_only',
-        'delta_manifest': 'docs/TENSOR_PATCH_MANIFEST_2026-11-27.json in the original delivery',
+        'delta_manifest': 'LMX/PATCH_MANIFEST.json in the 2026-11-29 changes-only delivery',
         'fable_answers': 'FABLE_CLARIFICATIONS.md',
         'self_excluded': True, 'excluded_metadata': ['.DS_Store', '__pycache__', '*.pyc', '.git'],
         'file_count_without_manifest': len(spec_files), 'files': spec_files,

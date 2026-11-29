@@ -89,7 +89,7 @@ Required observations:
    resolve the runtime label.
 5. No field-name table is recreated inside the graph. Owner/protection behavior
    is the same as the existing `fieldNames` and physical field-read operations;
-   no private namespace bypass or remote mutable access is added.
+   no namespace bypass or remote mutable access is added.
 6. Reading does not mutate or copy the source graph. A retained reference does
    not invent a longer lifetime than the ordinary ownership rules permit.
 

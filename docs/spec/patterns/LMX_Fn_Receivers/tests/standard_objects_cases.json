@@ -383,7 +383,7 @@
       "id": "SO48",
       "operation": "getField",
       "case": "reference-valued field in a protected owning graph, permitted read context",
-      "expected": "same field record/reference type under ordinary access; no mutation or private bypass",
+      "expected": "same field record/reference type under ordinary access; no mutation or binding-policy bypass",
       "branch_observation": "writes=0",
       "status": "NOT_RUN"
     },

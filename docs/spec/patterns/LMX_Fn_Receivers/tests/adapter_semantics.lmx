@@ -45,14 +45,14 @@ FxAdapterDependent:
         return: y
 
 FxAdapterAutofill:
-    int: x
+    dynamic: int: x
     return: int
     value:
         FxAdapterJournal\bodies += 1
         return: x
 
-FxAdapterPrivate:
-    private: int: x 7
+FxAdapterLexical:
+    int: x 7
     return: int
     value:
         return: x
@@ -81,25 +81,23 @@ FxAdapterGuarded:
         return: first
 
 FxAdapterPrecondition:
-    private:
-        int: first
-        int: untouched
+    int: first
+    int: untouched
     return: int
     accepts:
         return: first > 0
 
 FxAdapterPassiveSink:
-    private: @: event
+    @: event
     receive:
         FxAdapterJournal\events += 1
-        private: @: observation event\args[1]
+        @: observation event\args[1]
         sys\assert(observation\supplied = 0)
         sys\assert(observation\ready = 0)
 
 FxAdapterEqualKeys:
-    private:
-        @: first
-        @: second
+    @: first
+    @: second
     return: int
     same:
         return: \first[0] = \second[0]
@@ -193,9 +191,10 @@ FxAdapterExamples:
         FxAdapterShared\operation := FxPartial\partial(FxAdapterAutofill\value; ())
         sys\assert(FxAdapterCallerA\run() = 11)
         sys\assert(FxAdapterCallerB\run() = 22)
-        # A09 explicit supply remains permitted on a private receiver input.
-        @: privateInput FxPartial\partial(FxAdapterPrivate\value; ())
-        sys\assert(privateInput(p0 := 0) = 0)
+        # A09: an unmarked receiver keeps its own default; explicit supply remains valid.
+        @: lexicalInput FxPartial\partial(FxAdapterLexical\value; ())
+        sys\assert(lexicalInput() = 7)
+        sys\assert(lexicalInput(p0 := 0) = 0)
         # A11: dependent default reads captured source x, not caller x=50.
         @: dependent FxPartial\partial(FxAdapterDependent\value; (5))
         sys\assert(dependent() = 6)

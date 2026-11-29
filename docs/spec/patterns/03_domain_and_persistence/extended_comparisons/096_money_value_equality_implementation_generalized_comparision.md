@@ -14,10 +14,9 @@
 
 ```lmx
 FxEqualFields:
-    private:
-        @: first
-        @: second
-        @: same 0
+    @: first
+    @: second
+    @: same 0
     required: first second
     return: int
     equalFields:
@@ -90,7 +89,7 @@ public readonly struct Money : IEquatable<Money> {
     public Money(int cents, int currency) { Cents=cents; Currency=currency; }
     public static Money Create(int cents=100, int currency=840) => new(cents,currency);
     public bool Equals(Money other) => FieldEquality.EqualFields(
-        []new{Cents,Currency}, []new{other.Cents,other.Currency}, (a,b)=>a==b);
+        new[]{Cents,Currency}, new[]{other.Cents,other.Currency}, (a,b)=>a==b);
     public override bool Equals(object? other) => other is Money money && Equals(money);
     public override int GetHashCode() => HashCode.Combine(Cents,Currency);
     public static bool operator ==(Money a, Money b) => a.Equals(b);
@@ -106,7 +105,7 @@ public readonly struct Money : IEquatable<Money> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 293 |
+| LMX | 285 |
 | Python | 637 |
 | C# | 1037 |
 

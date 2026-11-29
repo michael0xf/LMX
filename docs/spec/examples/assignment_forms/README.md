@@ -290,13 +290,13 @@ ConditionalAssignment:
 
 Ожидание: `{"value": [3, 5, 7], "target_identity": "preserved", "fuse_final_arrays": 1, "fuse_internal_intermediate_arrays": 0}`.
 
-Минимальный fuse создаёт один свежий финальный Array без внутренних промежуточных Arrays. Обычный := затем получает снимок и проверяет назначение; streaming store и частично записанный префикс здесь не обещаются.
+Минимальный fuse создаёт один свежий финальный Array без внутренних промежуточных Arrays. Обычный := затем получает снимок и проверяет назначение; streaming store и частично записанный префикс здесь не обещаются. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.
 
 ```lmx
 FusedAssignment:
     []: values
-    @: scale
-    @: bias
+    dynamic: scale
+    dynamic: bias
     return: @
     run:
         throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws) copy(`:=`\throws)

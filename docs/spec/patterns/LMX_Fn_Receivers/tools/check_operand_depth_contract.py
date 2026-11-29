@@ -103,7 +103,7 @@ def main():
     indexed = body('FxArrayIndexedCell')
     require('stop precedes the next term evaluation',
             'context\\hasStop' in indexed and
-            indexed.index('context\\hasStop') < indexed.index('private: @: term'),
+            indexed.index('context\\hasStop') < indexed.index('@: term'),
             'A stopped reduction must not invoke later kernels')
     require('minimal fuse has no implicit streaming store',
             'FxFuseIntoPrepared' not in roots and 'FxFusePrepared' in roots,

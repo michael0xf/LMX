@@ -1551,20 +1551,19 @@ ArrayViewFields:
     @: read
 
 ArrayViewContext:
-    private:
-        @: baseParent
-        @: source
-        @: owner
-        @: sourceRegion
-        @: shape
-        @: strides
-        @: read
-        int: offset 0
+    @: baseParent
+    @: source
+    @: owner
+    @: sourceRegion
+    @: shape
+    @: strides
+    @: read
+    int: offset 0
     required: baseParent source owner sourceRegion shape strides read
     return: @
     make:
         throws: copy(merge\throws) copy(`:=`\throws)
-        private: @: context (merge(baseParent; ArrayViewFields))
+        @: context (merge(baseParent; ArrayViewFields))
         context\source := source
         context\owner := owner
         context\sourceRegion := sourceRegion
@@ -2569,7 +2568,7 @@ D-источники: S3–S6. Передача строки, Pattern, стру�
 | OP201 | `@`, адресация, разыменование, index/field access | D | По исходному receiver | NAME/TYPE/PLACE/VALUE и реальный адрес | Bounds, lifetime, source graph и parent сохраняются | X; VALUE read допускается только после корректной подготовки |
 | OP202 | `::`, `->` | D | NAME/DATA/TYPE | Объявить/построить сигнатуру | DATA/TYPE не становятся eager числовыми VALUE | X; не scalar M/R |
 | OP203 | TYPE constructors и декларации массива/указателя | D | TYPE/NAME/DATA | Построить тип либо место | Не дублировать в tensor-каталоге устаревшее написание типов; брать актуальный type contract | X; не scalar M/R |
-| OP204 | `const`, `immutable`, `independent`, `private`, `required` | D | DATA/TYPE/qualification | Модификаторы, ограничения и связывание | Не запускать initializer/описание раньше receiver policy | X; не scalar M/R |
+| OP204 | `const`, `immutable`, `independent`, `dynamic`, `required` | D | DATA/TYPE/qualification | Модификаторы, ограничения и связывание | Не запускать initializer/описание раньше receiver policy | X; не scalar M/R |
 | OP205 | `copy`, `merge`, `import` | D | Источник → FIELD STREAM | Подать поля по исходному договору | Не оборачивать field stream автоматически в один Array VALUE | X; не scalar M/R |
 | OP206 | `return`, `throw`, `catch`, `finally` | D | Исходная activation/RAW/NAME | Управление выходами, исключениями и cleanup | Не переносить действие в синтетическую map-wrapper activation | X; не scalar M/R |
 | OP207 | `if`, `else`, `while`, `until`, `for` | D | RAW/BODY | Управление достижимостью и повторным вычислением | Нет eager оценки всех ветвей/итераций | X; не scalar M/R |
@@ -3164,7 +3163,7 @@ GraphBLAS задаёт полезную модель «типизированн�
 | E006 | `? :` | Вычисляется только выбранная ветвь | Маска не оправдывает вычисление обеих ветвей |
 | E007 | Адрес, разыменование, индексирование | VALUE/PLACE/TYPE по конкретному ресиверу | Bounds/lifetime/адрес — часть договора |
 | E008 | `::`, `->`, объявления типов | DATA/TYPE-аргументы | Не числовая редукция и не автоматический VALUE-map |
-| E009 | `const`, `private`, `required` | Модификаторы потребляют DATA | Роль не меняется из-за нахождения в expression |
+| E009 | `const`, `dynamic`, `required` | Модификаторы потребляют DATA | Роль не меняется из-за нахождения в expression |
 | E010 | `copy`, `merge`, `import` | Потребление и выдача полей/потока | Нельзя молча заменить одним scalar VALUE |
 | E011 | `return`, `throw`, `catch`, `finally` | Управление исходной активацией и обработка ошибок | Не callback без continuation-контракта |
 | E012 | Циклы, coroutine/thread операции | Порядок, продолжения, сообщения | Собственная семантика применения |

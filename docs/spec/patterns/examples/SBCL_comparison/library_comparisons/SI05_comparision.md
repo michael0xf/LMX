@@ -14,21 +14,20 @@
 
 ```lmx
 FxPartial:
-    private:
-        @: operation
-        @: prefix
+    @: operation
+    @: prefix
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        private: @: info FxKernel\signature(subject := operation)
-        private: int: n length(info\inputTypes)
-        private: int: k length(prefix)
+        @: info FxKernel\signature(subject := operation)
+        int: n length(info\inputTypes)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        private: @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        private: @: contract FxSignatures\make(remaining; info\resultType)
-        private: @: policy FxPrefixPolicy\make(operation; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
+        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
+        @: contract FxSignatures\make(remaining; info\resultType)
+        @: policy FxPrefixPolicy\make(operation; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 ```
 
@@ -55,7 +54,7 @@ FxPartial:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 533 | 17 | 713 |
+| LMX | 469 | 16 | 629 |
 | Common Lisp | 454 | 13 | 573 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -66,7 +65,7 @@ FxPartial:
 
 ## Происхождение LMX
 
-- `FxPartial` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `58c4cd4bf7bb30af5409b9db5f537331645a3c1b58db50af5c603d0fb69bad4e`.
+- `FxPartial` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506`.
 
 ## Первичные источники Common Lisp
 

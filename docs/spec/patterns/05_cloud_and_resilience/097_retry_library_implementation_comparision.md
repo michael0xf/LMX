@@ -18,24 +18,23 @@
 
 ```lmx
 FxRetryValue:
-    private:
-        @: operation
-        @: retryOn
-        int: limit
-        @: delay 0
-        @: arguments ()
+    @: operation
+    @: retryOn
+    int: limit
+    @: delay 0
+    @: arguments ()
     required: operation retryOn limit
     return: @
     retry:
         throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         if: limit < 1
             throw: FxArity()
-        private: int: attempt 1
+        int: attempt 1
         while: 1
-            private: @: result FxApply\apply(operation; arguments)
+            @: result FxApply\apply(operation; arguments)
             if: attempt = limit
                 return: result
-            private: @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
+            @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
             if: FxSeqPredicate\truth(FxApply\apply(retryOn; retryArgs)) = 0
                 return: result
             if: delay != 0
@@ -122,8 +121,8 @@ namespace PatternHelpers {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 608 | 30 |
-| Go | <span style="color:#176233"><u>276</u></span> | 14 |
+| LMX | 576 | 29 |
+| Go | 276 | 14 |
 | C# | 420 | 20 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).

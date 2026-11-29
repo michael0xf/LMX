@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/control_extra_libcanard.lmx; CallRequest validation is per entry.
 C99Calls_control_extra_libcanard:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_6517eaa0e95eb228:
@@ -241,13 +241,13 @@ C99Calls_control_extra_libcanard:
 
 # capi_6517eaa0e95eb228 | canard_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6517eaa0e95eb228:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
+    @: context
+    @BridgeAbi\Pointer: arg_self
     required: context arg_self
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_self
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -255,15 +255,15 @@ C99Typed_capi_6517eaa0e95eb228:
 
 # capi_73fbbec55f05cc4f | canard_find_subscription | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_73fbbec55f05cc4f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\NativeValue: arg_kind
-    private: u16: arg_port_id
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\NativeValue: arg_kind
+    u16: arg_port_id
     required: context arg_self arg_kind arg_port_id
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_kind
@@ -273,17 +273,17 @@ C99Typed_capi_73fbbec55f05cc4f:
 
 # capi_458b5233f44f5823 | canard_ingest_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_458b5233f44f5823:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_timestamp
-    private: @BridgeAbi\Integer: arg_iface_index
-    private: u32: arg_extended_can_id
-    private: @BridgeAbi\NativeValue: arg_can_data
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_timestamp
+    @BridgeAbi\Integer: arg_iface_index
+    u32: arg_extended_can_id
+    @BridgeAbi\NativeValue: arg_can_data
     required: context arg_self arg_timestamp arg_iface_index arg_extended_can_id arg_can_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_timestamp
@@ -295,13 +295,13 @@ C99Typed_capi_458b5233f44f5823:
 
 # capi_0429dec83766e5b5 | canard_kind_version | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0429dec83766e5b5:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_kind
+    @: context
+    @BridgeAbi\NativeValue: arg_kind
     required: context arg_kind
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_kind
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -309,19 +309,19 @@ C99Typed_capi_0429dec83766e5b5:
 
 # capi_076a70152a96d111 | canard_new | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_076a70152a96d111:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_vtable
-    private: @BridgeAbi\NativeValue: arg_memory
-    private: @BridgeAbi\Integer: arg_iface_bitmap
-    private: size_t: arg_tx_queue_capacity
-    private: u64: arg_prng_seed
-    private: size_t: arg_filter_count
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_vtable
+    @BridgeAbi\NativeValue: arg_memory
+    @BridgeAbi\Integer: arg_iface_bitmap
+    size_t: arg_tx_queue_capacity
+    u64: arg_prng_seed
+    size_t: arg_filter_count
     required: context arg_self arg_vtable arg_memory arg_iface_bitmap arg_tx_queue_capacity arg_prng_seed arg_filter_count
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_vtable
@@ -335,13 +335,13 @@ C99Typed_capi_076a70152a96d111:
 
 # capi_f2b5fba630c4bf1f | canard_pending_ifaces | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f2b5fba630c4bf1f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
+    @: context
+    @BridgeAbi\Pointer: arg_self
     required: context arg_self
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_self
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -349,14 +349,14 @@ C99Typed_capi_f2b5fba630c4bf1f:
 
 # capi_0fa886432a59bebe | canard_poll | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0fa886432a59bebe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Integer: arg_tx_ready_iface_bitmap
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Integer: arg_tx_ready_iface_bitmap
     required: context arg_self arg_tx_ready_iface_bitmap
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_tx_ready_iface_bitmap
@@ -365,20 +365,20 @@ C99Typed_capi_0fa886432a59bebe:
 
 # capi_8a00fee45bf17b3d | canard_publish_13b | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8a00fee45bf17b3d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\Integer: arg_iface_bitmap
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: u16: arg_subject_id
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\Integer: arg_iface_bitmap
+    @BridgeAbi\NativeValue: arg_priority
+    u16: arg_subject_id
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_iface_bitmap arg_priority arg_subject_id arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -393,20 +393,20 @@ C99Typed_capi_8a00fee45bf17b3d:
 
 # capi_e58831eb81f471a7 | canard_publish_16b | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e58831eb81f471a7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\Integer: arg_iface_bitmap
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: u16: arg_subject_id
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\Integer: arg_iface_bitmap
+    @BridgeAbi\NativeValue: arg_priority
+    u16: arg_subject_id
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_iface_bitmap arg_priority arg_subject_id arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -421,14 +421,14 @@ C99Typed_capi_e58831eb81f471a7:
 
 # capi_e3ddba7cf40ddc84 | canard_refcount_dec | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e3ddba7cf40ddc84:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\NativeValue: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\NativeValue: arg_obj
     required: context arg_self arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_obj
@@ -437,13 +437,13 @@ C99Typed_capi_e3ddba7cf40ddc84:
 
 # capi_e575c723ba17d47c | canard_refcount_inc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e575c723ba17d47c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_obj
+    @: context
+    @BridgeAbi\NativeValue: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -451,20 +451,20 @@ C99Typed_capi_e575c723ba17d47c:
 
 # capi_f80451e2c334d396 | canard_request | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f80451e2c334d396:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: u16: arg_service_id
-    private: @BridgeAbi\Integer: arg_server_node_id
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\NativeValue: arg_priority
+    u16: arg_service_id
+    @BridgeAbi\Integer: arg_server_node_id
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_priority arg_service_id arg_server_node_id arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -479,20 +479,20 @@ C99Typed_capi_f80451e2c334d396:
 
 # capi_ad6fb6be0c2e7b5c | canard_respond | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ad6fb6be0c2e7b5c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: u16: arg_service_id
-    private: @BridgeAbi\Integer: arg_client_node_id
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\NativeValue: arg_priority
+    u16: arg_service_id
+    @BridgeAbi\Integer: arg_client_node_id
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_priority arg_service_id arg_client_node_id arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -507,14 +507,14 @@ C99Typed_capi_ad6fb6be0c2e7b5c:
 
 # capi_746362f4d7058aec | canard_set_node_id | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_746362f4d7058aec:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Integer: arg_node_id
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Integer: arg_node_id
     required: context arg_self arg_node_id
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_node_id
@@ -523,18 +523,18 @@ C99Typed_capi_746362f4d7058aec:
 
 # capi_429562ab10d6ee24 | canard_subscribe_13b | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_429562ab10d6ee24:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: u16: arg_subject_id
-    private: size_t: arg_extent
-    private: i64: arg_transfer_id_timeout
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    u16: arg_subject_id
+    size_t: arg_extent
+    i64: arg_transfer_id_timeout
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_subject_id arg_extent arg_transfer_id_timeout arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -547,18 +547,18 @@ C99Typed_capi_429562ab10d6ee24:
 
 # capi_9818ddd012a577a6 | canard_subscribe_16b | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9818ddd012a577a6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: u16: arg_subject_id
-    private: size_t: arg_extent
-    private: i64: arg_transfer_id_timeout
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    u16: arg_subject_id
+    size_t: arg_extent
+    i64: arg_transfer_id_timeout
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_subject_id arg_extent arg_transfer_id_timeout arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -571,18 +571,18 @@ C99Typed_capi_9818ddd012a577a6:
 
 # capi_33b0b9606b7943bd | canard_subscribe_request | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33b0b9606b7943bd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: u16: arg_service_id
-    private: size_t: arg_extent
-    private: i64: arg_transfer_id_timeout
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    u16: arg_service_id
+    size_t: arg_extent
+    i64: arg_transfer_id_timeout
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_service_id arg_extent arg_transfer_id_timeout arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -595,17 +595,17 @@ C99Typed_capi_33b0b9606b7943bd:
 
 # capi_9b821bbc59d88c26 | canard_subscribe_response | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9b821bbc59d88c26:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: u16: arg_service_id
-    private: size_t: arg_extent
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    u16: arg_service_id
+    size_t: arg_extent
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_service_id arg_extent arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -617,14 +617,14 @@ C99Typed_capi_9b821bbc59d88c26:
 
 # capi_273567bd55378b53 | canard_unsubscribe | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_273567bd55378b53:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
     required: context arg_self arg_subscription
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -633,13 +633,13 @@ C99Typed_capi_273567bd55378b53:
 
 # capi_15f79afcd27ddaef | canard_v0_crc_seed_from_data_type_signature | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_15f79afcd27ddaef:
-    private: @: context
-    private: u64: arg_data_type_signature
+    @: context
+    u64: arg_data_type_signature
     required: context arg_data_type_signature
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_data_type_signature
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -647,21 +647,21 @@ C99Typed_capi_15f79afcd27ddaef:
 
 # capi_27e9f985243c6dff | canard_v0_publish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_27e9f985243c6dff:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\Integer: arg_iface_bitmap
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: u16: arg_data_type_id
-    private: u16: arg_crc_seed
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\Integer: arg_iface_bitmap
+    @BridgeAbi\NativeValue: arg_priority
+    u16: arg_data_type_id
+    u16: arg_crc_seed
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_iface_bitmap arg_priority arg_data_type_id arg_crc_seed arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -677,21 +677,21 @@ C99Typed_capi_27e9f985243c6dff:
 
 # capi_83b69a62541fde90 | canard_v0_request | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_83b69a62541fde90:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: @BridgeAbi\Integer: arg_data_type_id
-    private: u16: arg_crc_seed
-    private: @BridgeAbi\Integer: arg_server_node_id
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\NativeValue: arg_priority
+    @BridgeAbi\Integer: arg_data_type_id
+    u16: arg_crc_seed
+    @BridgeAbi\Integer: arg_server_node_id
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_priority arg_data_type_id arg_crc_seed arg_server_node_id arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -707,21 +707,21 @@ C99Typed_capi_83b69a62541fde90:
 
 # capi_c407748969543ebf | canard_v0_respond | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c407748969543ebf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: i64: arg_deadline
-    private: @BridgeAbi\NativeValue: arg_priority
-    private: @BridgeAbi\Integer: arg_data_type_id
-    private: u16: arg_crc_seed
-    private: @BridgeAbi\Integer: arg_client_node_id
-    private: @BridgeAbi\Integer: arg_transfer_id
-    private: @BridgeAbi\NativeValue: arg_payload
-    private: @BridgeAbi\Pointer: arg_user_context
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    i64: arg_deadline
+    @BridgeAbi\NativeValue: arg_priority
+    @BridgeAbi\Integer: arg_data_type_id
+    u16: arg_crc_seed
+    @BridgeAbi\Integer: arg_client_node_id
+    @BridgeAbi\Integer: arg_transfer_id
+    @BridgeAbi\NativeValue: arg_payload
+    @BridgeAbi\Pointer: arg_user_context
     required: context arg_self arg_deadline arg_priority arg_data_type_id arg_crc_seed arg_client_node_id arg_transfer_id arg_payload arg_user_context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 9)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_deadline
@@ -737,19 +737,19 @@ C99Typed_capi_c407748969543ebf:
 
 # capi_e5d59546f2ec7acf | canard_v0_subscribe | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e5d59546f2ec7acf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: u16: arg_data_type_id
-    private: u16: arg_crc_seed
-    private: size_t: arg_extent
-    private: i64: arg_transfer_id_timeout
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    u16: arg_data_type_id
+    u16: arg_crc_seed
+    size_t: arg_extent
+    i64: arg_transfer_id_timeout
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_data_type_id arg_crc_seed arg_extent arg_transfer_id_timeout arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -763,19 +763,19 @@ C99Typed_capi_e5d59546f2ec7acf:
 
 # capi_73faa8fb783953bc | canard_v0_subscribe_request | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_73faa8fb783953bc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: @BridgeAbi\Integer: arg_data_type_id
-    private: u16: arg_crc_seed
-    private: size_t: arg_extent
-    private: i64: arg_transfer_id_timeout
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    @BridgeAbi\Integer: arg_data_type_id
+    u16: arg_crc_seed
+    size_t: arg_extent
+    i64: arg_transfer_id_timeout
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_data_type_id arg_crc_seed arg_extent arg_transfer_id_timeout arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription
@@ -789,18 +789,18 @@ C99Typed_capi_73faa8fb783953bc:
 
 # capi_842d7fafd0c42c74 | canard_v0_subscribe_response | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_842d7fafd0c42c74:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_self
-    private: @BridgeAbi\Pointer: arg_subscription
-    private: @BridgeAbi\Integer: arg_data_type_id
-    private: u16: arg_crc_seed
-    private: size_t: arg_extent
-    private: @BridgeAbi\Pointer: arg_vtable
+    @: context
+    @BridgeAbi\Pointer: arg_self
+    @BridgeAbi\Pointer: arg_subscription
+    @BridgeAbi\Integer: arg_data_type_id
+    u16: arg_crc_seed
+    size_t: arg_extent
+    @BridgeAbi\Pointer: arg_vtable
     required: context arg_self arg_subscription arg_data_type_id arg_crc_seed arg_extent arg_vtable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_self
         argumentsVector[1] := arg_subscription

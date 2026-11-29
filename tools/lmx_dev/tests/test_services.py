@@ -25,7 +25,9 @@ class SpecTests(unittest.TestCase):
                     "@int:": "types.prefix", "type[5]: args": "types.prefix", "[5]type": "types.prefix",
                     "int@:": "types.postfix", "int[]": "types.postfix", "`@name`": "syntax.names",
                     "::": "syntax.signature", "динамическое связывание": "binding.chain",
-                    "own default": "binding.own_default", "bind": "operations.bind", "Pattern-then": "patterns.then"}
+                    "dynamic:": "binding.dynamic", "dynamic write": "binding.dynamic_write",
+                    "private:": "binding.private", "own default": "binding.own_default",
+                    "bind": "operations.bind", "Pattern-then": "patterns.then"}
         for query, rule in expected.items():
             with self.subTest(query=query):
                 answer = index.search(query, 80000)

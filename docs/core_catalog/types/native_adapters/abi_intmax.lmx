@@ -6,7 +6,7 @@ L2:
     include: "\"abi_value_bridge.h\""
     include: "<stdlib.h>"
     BridgeAbiIntmaxRead:
-        private: @BridgeAbi\Integer: source
+        @BridgeAbi\Integer: source
         required: source
         return: c.intmax_t
         read:
@@ -21,7 +21,7 @@ L2:
             return: value
     ---
     BridgeAbiIntmaxWrite:
-        private: c.intmax_t: value
+        c.intmax_t: value
         required: value
         return: @BridgeAbi\Integer
         write:

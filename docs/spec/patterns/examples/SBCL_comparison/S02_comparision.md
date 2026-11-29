@@ -82,7 +82,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 318 | 549 | 20 |
-| LMX — функциональный | 248 | 346 | 13 |
+| LMX — функциональный | 294 | 400 | 14 |
 | Common Lisp / SBCL | 165 | 207 | 4 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -118,6 +118,7 @@ Example:
 
 ```lmx
 Eligible:
+    int: limit
     int: value
     return: int
     accepts:
@@ -128,12 +129,12 @@ Example:
     int: limit
     return: @
     run:
-        throws: copy(filter\throws) copy(sum\throws)
-        @: accepted (filter items Eligible\accepts)
+        throws: copy(partial\throws) copy(filter\throws) copy(sum\throws)
+        @: accepted (filter items partial(Eligible\accepts; (limit)))
         return: (accepted; \(sum accepted); length(items) - length(accepted))
 ```
 
-[Полный исходник](source/lmx/S02.lm3). 248 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S02.lm3). 294 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 
@@ -150,13 +151,15 @@ Example:
 
 Процедурный проход явно отбирает, сохраняет и суммирует. Функциональный объединяет filter и sum, сохраняя порядок и повторные подходящие заявки.
 
-Свободный limit в Eligible\accepts получает значение из активного вызова Example\run по динамическому связыванию LMX. Не добавляются отдельный объект-контекст или дублирующий helper. Результат сообщает и принятые заявки, и сумму, и число отказов.
+Eligible\accepts получает limit явным первым аргументом; partial фиксирует этот аргумент перед filter, который передаёт value. Результат сообщает и принятые заявки, и сумму, и число отказов.
 
 ## Общие операции и реализации
 
 - `filter`: [тело ядра](../../LMX_Fn_Receivers/src/collections.lmx); отдельное сравнение [SI01](library_comparisons/SI01_comparision.md).
 
 - `sum`: [тело ядра](../../LMX_Fn_Receivers/src/coreStandardNumeric.lmx).
+
+- `partial`: [тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); отдельное сравнение [SI05](library_comparisons/SI05_comparision.md).
 
 Common Lisp-клиент использует указанные native/standard средства и не импортирует сравнительные реализации.
 

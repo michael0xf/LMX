@@ -59,21 +59,24 @@ SameCoordinates:
 
 [Полный исходник](fused_update.lm3).
 
-Для всех трёх вызовов динамический контекст задаёт scale=2 и bias=1. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь.
+Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.
 
-- `FusedUpdate\run([1 2 3])`: [3, 5, 7].
-- `ConditionalFusion\run([1 2 3]; 1)`: [2, 4, 6].
-- `ConditionalFusion\run([1 2 3]; 0)`: [2, 3, 4].
+- `FusedUpdate\run([1 2 3]; 2; 1)`: [3, 5, 7].
+- `ConditionalFusion\run([1 2 3]; 1; 2; 1)`: [2, 4, 6].
+- `ConditionalFusion\run([1 2 3]; 0; 2; 1)`: [2, 3, 4].
 
 ```lmx
-# scale and bias are ordinary dynamically bound scalar values. Their actual
-# numeric types and contexts are preserved, not fixed here to machine int.
+# scale and bias are complete formals whose types come from explicit actuals.
+# dynamic declares a computed type and also permits dynamic lookup;
+# these calls supply both actuals, so no same-named caller fields are used.
 # fuse creates a fresh result; ordinary := then snapshots/admit/writes values.
 # With values=[1 2 3], scale=2, bias=1 the result is [3 5 7].
 # Production parser/runtime: NOT_RUN.
 
 FusedUpdate:
     []: values
+    dynamic: scale
+    dynamic: bias
     return: @
     run:
         throws: copy(fuse\throws) copy(`:=`\throws) copy(`*`\throws) copy(`+`\throws)
@@ -83,6 +86,8 @@ FusedUpdate:
 ConditionalFusion:
     []: values
     int: enabled
+    dynamic: scale
+    dynamic: bias
     return: @
     run:
         throws: copy(fuse\throws) copy(`*`\throws) copy(`+`\throws)
@@ -257,7 +262,7 @@ ReverseMatrixView:
     return: @
     make:
         [6]double: values [1 2 3 4 5 6]
-        private: @: view (copy(BridgeData\Tensor))
+        @: view (copy(BridgeData\Tensor))
         view\array := values
         view\shape := ([]size_t: [2 3])
         view\strides := ([]i64: [3 (-1)])
@@ -271,13 +276,13 @@ PlanarComplexVector:
     return: @
     make:
         [2][3]double: values [1 2 3; 10 20 30]
-        private: @: view (copy(BridgeData\Tensor))
+        @: view (copy(BridgeData\Tensor))
         view\array := values
         view\shape := ([]size_t: [2 3])
         view\strides := ([]i64: [3 1])
         view\offset := 0
         view\layout := "row-major"
-        private: @: result (copy(BridgeData\ComplexBuffer))
+        @: result (copy(BridgeData\ComplexBuffer))
         result\components := view
         result\layout := "planar"
         result\profile := "double"
@@ -289,12 +294,12 @@ SparseMatrixData:
     return: @
     make:
         [3]double: values [10 20 30]
-        private: @: entries (copy(BridgeData\Buffer))
+        @: entries (copy(BridgeData\Buffer))
         entries\array := values
         entries\offset := 0
         entries\count := 3
         entries\writable := 0
-        private: @: result (copy(BridgeData\SparseMatrix))
+        @: result (copy(BridgeData\SparseMatrix))
         result\format := "csr"
         result\shape := ([2]size_t: [2 3])
         result\values := entries

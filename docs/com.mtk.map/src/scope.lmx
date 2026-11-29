@@ -8,13 +8,13 @@ MapScopeContext:
     return: @
     context:
         throws: copy(MapThrows)
-        private: int: position MapCursor\position(cursor)
-        private: @: tag MapTag\at(cursor\document; position)
+        int: position MapCursor\position(cursor)
+        @: tag MapTag\at(cursor\document; position)
         if: tag = MapNil
             if: create = 0
                 return: MapNil
             tag := MapTag\create(cursor\document; MapKeys\intern(cursor\document; "document"); 0; MapTree\length(cursor\document))
-        private: @: item (copy(MapItemModel))
+        @: item (copy(MapItemModel))
         item\document := cursor\document
         item\cursor := cursor
         item\tail := cursor
@@ -31,7 +31,7 @@ MapScopeFind:
     return: @
     find:
         throws: copy(MapThrows)
-        private: @: context MapScopeContext\context(cursor; create)
+        @: context MapScopeContext\context(cursor; create)
         if: context = MapNil
             return: MapNil
         return: MapQuery\lookup(context; MapKeys\intern(cursor\document; name); mode; create)
@@ -45,7 +45,7 @@ MapScopeRead:
     return: @
     read:
         throws: copy(MapThrows)
-        private: @: item MapScopeFind\find(cursor; name; mode; create)
+        @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: MapNil
         return: MapItem\value(item; create)
@@ -59,7 +59,7 @@ MapScopeInteger:
     return: int
     read:
         throws: copy(MapThrows)
-        private: @: item MapScopeFind\find(cursor; name; mode; create)
+        @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: 0
         return: MapItem\integer(item; create)
@@ -73,7 +73,7 @@ MapScopeString:
     return: []char
     read:
         throws: copy(MapThrows)
-        private: @: item MapScopeFind\find(cursor; name; mode; create)
+        @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: ""
         return: MapItem\string(item; create)
@@ -87,7 +87,7 @@ MapScopeProject:
     return: @
     project:
         throws: copy(MapThrows)
-        private: @: value MapScopeRead\read(cursor; name; create := create)
+        @: value MapScopeRead\read(cursor; name; create := create)
         if: value = MapNil
             return: MapNil
         return: accept(value)
@@ -102,10 +102,10 @@ MapScopeWrite:
     return: @
     write:
         throws: copy(MapThrows)
-        private: int: mode 36
+        int: mode 36
         if: local != 0
             mode := 37
-        private: @: item MapScopeFind\find(cursor; name; mode; create)
+        @: item MapScopeFind\find(cursor; name; mode; create)
         if: item = MapNil
             return: MapNil
         return: MapItem\setValue(item; value)
@@ -119,10 +119,10 @@ MapScopeLink:
     return: @
     resolve:
         throws: copy(MapThrows)
-        private: @: item MapScopeContext\context(cursor; create)
+        @: item MapScopeContext\context(cursor; create)
         if: item = MapNil
             return: MapNil
-        private: @: link MapLinks\parse(cursor\document; text)
+        @: link MapLinks\parse(cursor\document; text)
         return: MapLinks\resolve(item; link; create; nearest)
 
 MapScopeProperties:
@@ -132,11 +132,11 @@ MapScopeProperties:
     return: @
     collect:
         throws: copy(MapThrows)
-        private: @: result MapTable\create()
-        private: int: i 0
+        @: result MapTable\create()
+        int: i 0
         while: i < MapVector\size(names)
-            private: @: name MapVector\get(names; i)
-            private: @: value MapScopeRead\read(cursor; name)
+            @: name MapVector\get(names; i)
+            @: value MapScopeRead\read(cursor; name)
             if: value != MapNil
                 MapTable\put(result; MapKeys\intern(cursor\document; name); value)
             i += 1
@@ -149,7 +149,7 @@ MapScopeRun:
     return: int
     run:
         throws: copy(MapThrows)
-        private: @: item MapScopeFind\find(cursor; name)
+        @: item MapScopeFind\find(cursor; name)
         if: item = MapNil
             return: 0
         return: MapFactory\run(item)
@@ -164,10 +164,10 @@ MapItemInside:
         throws: copy(MapThrows)
         if: item = tag || item\document != tag\document
             return: 0
-        private: int: a MapCursor\position(item\cursor)
-        private: int: b MapCursor\position(item\tail)
-        private: int: c MapCursor\position(tag\cursor)
-        private: int: d MapCursor\position(tag\tail)
+        int: a MapCursor\position(item\cursor)
+        int: b MapCursor\position(item\tail)
+        int: c MapCursor\position(tag\cursor)
+        int: d MapCursor\position(tag\tail)
         if: overlap != 0
             return: a < d && b > c
         return: a >= c && b <= d
@@ -182,29 +182,29 @@ MapTagCopyAttributes:
         if: source\document != target\document
             if: source\valueKind = 2
                 throw: MapFailure("cross-document attributes need snapshot mapping")
-            private: int: j 0
+            int: j 0
             while: j < MapVector\size(source\attributes)
                 if: source\attributes[j]\valueKind = 2
                     throw: MapFailure("cross-document attributes need snapshot mapping")
                 j += 1
         ---
         MapTree\begin(target\document; 3)
-        private: @: value source\value
+        @: value source\value
         if: source\valueKind = 1
             value := MapLinks\clone(target\document; value)
         if: source\valueKind = 2 && source\document != target\document
             throw: MapFailure("copy external Item reference through snapshot mapping")
         MapItem\setValue(target; value; source\valueKind)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(source\attributes)
-            private: @: item MapVector\get(source\attributes; i)
-            private: @: targetKey MapKeys\intern(target\document; item\key\text)
+            @: item MapVector\get(source\attributes; i)
+            @: targetKey MapKeys\intern(target\document; item\key\text)
             value := item\value
             if: item\valueKind = 1
                 value := MapLinks\clone(target\document; value)
             if: item\valueKind = 2 && source\document != target\document
                 throw: MapFailure("copy external Item reference through snapshot mapping")
-            private: @: copied MapTag\setAttribute(target; targetKey; MapNil; item\local)
+            @: copied MapTag\setAttribute(target; targetKey; MapNil; item\local)
             MapItem\setValue(copied; value; item\valueKind)
             i += 1
         MapTree\commit(target\document)
@@ -216,13 +216,13 @@ MapTagText:
     return: []char
     text:
         throws: copy(MapThrows)
-        private: @: bytes MapBytes\allocate()
-        private: int: begin MapCursor\position(tag\cursor)
-        private: int: end MapCursor\position(tag\tail)
-        private: int: i begin
+        @: bytes MapBytes\allocate()
+        int: begin MapCursor\position(tag\cursor)
+        int: end MapCursor\position(tag\tail)
+        int: i begin
         while: i < end
-            private: @: record MapTree\itemAt(tag\document; i)
-            private: int: code \record
+            @: record MapTree\itemAt(tag\document; i)
+            int: code \record
             if: code < 0
                 code += 256
             MapBytes\append(bytes; code)

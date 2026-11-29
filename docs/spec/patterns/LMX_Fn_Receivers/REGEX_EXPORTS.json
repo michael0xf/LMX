@@ -499,7 +499,7 @@
   "text_view_preparation": {
     "public_view": "profile + original source descriptor",
     "per_operation": "One RxPreparedSource retains actual units, domain and profile; text profile contains its current decoded units/byte offsets",
-    "result_identity": "Match.source and Span.source retain original view; generic private prepared metadata retain the chosen index and exact domain",
+    "result_identity": "Match.source and Span.source retain original view; generic internal prepared metadata retain the chosen index and exact domain",
     "mutation": "Inter-operation reuse allowed; source remains unchanged during matching, suspension and result access under the lifetime contract"
   },
   "boolean_text_predicates": {

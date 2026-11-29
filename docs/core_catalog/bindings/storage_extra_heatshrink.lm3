@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/storage_extra_heatshrink.lmx; CallRequest validation is per entry.
 C99Calls_storage_extra_heatshrink:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_480f41f89effe56e:
@@ -115,15 +115,15 @@ C99Calls_storage_extra_heatshrink:
 
 # capi_480f41f89effe56e | heatshrink_decoder_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_480f41f89effe56e:
-    private: @: context
-    private: u16: arg_input_buffer_size
-    private: u8: arg_expansion_buffer_sz2
-    private: u8: arg_lookahead_sz2
+    @: context
+    u16: arg_input_buffer_size
+    u8: arg_expansion_buffer_sz2
+    u8: arg_lookahead_sz2
     required: context arg_input_buffer_size arg_expansion_buffer_sz2 arg_lookahead_sz2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_input_buffer_size
         argumentsVector[1] := arg_expansion_buffer_sz2
@@ -133,13 +133,13 @@ C99Typed_capi_480f41f89effe56e:
 
 # capi_0789c79a656d9661 | heatshrink_decoder_finish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0789c79a656d9661:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hsd
+    @: context
+    @BridgeAbi\Pointer: arg_hsd
     required: context arg_hsd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hsd
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -147,13 +147,13 @@ C99Typed_capi_0789c79a656d9661:
 
 # capi_2da6e039ce6421d0 | heatshrink_decoder_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2da6e039ce6421d0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hsd
+    @: context
+    @BridgeAbi\Pointer: arg_hsd
     required: context arg_hsd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hsd
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -161,16 +161,16 @@ C99Typed_capi_2da6e039ce6421d0:
 
 # capi_e0f2a470998dfc9c | heatshrink_decoder_poll | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e0f2a470998dfc9c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hsd
-    private: @BridgeAbi\Pointer: arg_out_buf
-    private: size_t: arg_out_buf_size
-    private: @BridgeAbi\Pointer: arg_output_size
+    @: context
+    @BridgeAbi\Pointer: arg_hsd
+    @BridgeAbi\Pointer: arg_out_buf
+    size_t: arg_out_buf_size
+    @BridgeAbi\Pointer: arg_output_size
     required: context arg_hsd arg_out_buf arg_out_buf_size arg_output_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hsd
         argumentsVector[1] := arg_out_buf
@@ -181,13 +181,13 @@ C99Typed_capi_e0f2a470998dfc9c:
 
 # capi_b285215ebad18dbd | heatshrink_decoder_reset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b285215ebad18dbd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hsd
+    @: context
+    @BridgeAbi\Pointer: arg_hsd
     required: context arg_hsd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hsd
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -195,16 +195,16 @@ C99Typed_capi_b285215ebad18dbd:
 
 # capi_91ccb88d82ec9ee1 | heatshrink_decoder_sink | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_91ccb88d82ec9ee1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hsd
-    private: @BridgeAbi\Pointer: arg_in_buf
-    private: size_t: arg_size
-    private: @BridgeAbi\Pointer: arg_input_size
+    @: context
+    @BridgeAbi\Pointer: arg_hsd
+    @BridgeAbi\Pointer: arg_in_buf
+    size_t: arg_size
+    @BridgeAbi\Pointer: arg_input_size
     required: context arg_hsd arg_in_buf arg_size arg_input_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hsd
         argumentsVector[1] := arg_in_buf
@@ -215,14 +215,14 @@ C99Typed_capi_91ccb88d82ec9ee1:
 
 # capi_fd628a7f774b29bc | heatshrink_encoder_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fd628a7f774b29bc:
-    private: @: context
-    private: u8: arg_window_sz2
-    private: u8: arg_lookahead_sz2
+    @: context
+    u8: arg_window_sz2
+    u8: arg_lookahead_sz2
     required: context arg_window_sz2 arg_lookahead_sz2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_window_sz2
         argumentsVector[1] := arg_lookahead_sz2
@@ -231,13 +231,13 @@ C99Typed_capi_fd628a7f774b29bc:
 
 # capi_b8588be1a24e967b | heatshrink_encoder_finish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b8588be1a24e967b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hse
+    @: context
+    @BridgeAbi\Pointer: arg_hse
     required: context arg_hse
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hse
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -245,13 +245,13 @@ C99Typed_capi_b8588be1a24e967b:
 
 # capi_8d6e64b00066c6c1 | heatshrink_encoder_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8d6e64b00066c6c1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hse
+    @: context
+    @BridgeAbi\Pointer: arg_hse
     required: context arg_hse
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hse
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -259,16 +259,16 @@ C99Typed_capi_8d6e64b00066c6c1:
 
 # capi_856c4373ec4ffde1 | heatshrink_encoder_poll | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_856c4373ec4ffde1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hse
-    private: @BridgeAbi\Pointer: arg_out_buf
-    private: size_t: arg_out_buf_size
-    private: @BridgeAbi\Pointer: arg_output_size
+    @: context
+    @BridgeAbi\Pointer: arg_hse
+    @BridgeAbi\Pointer: arg_out_buf
+    size_t: arg_out_buf_size
+    @BridgeAbi\Pointer: arg_output_size
     required: context arg_hse arg_out_buf arg_out_buf_size arg_output_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hse
         argumentsVector[1] := arg_out_buf
@@ -279,13 +279,13 @@ C99Typed_capi_856c4373ec4ffde1:
 
 # capi_4f059dbaf5fcefb3 | heatshrink_encoder_reset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4f059dbaf5fcefb3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hse
+    @: context
+    @BridgeAbi\Pointer: arg_hse
     required: context arg_hse
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_hse
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -293,16 +293,16 @@ C99Typed_capi_4f059dbaf5fcefb3:
 
 # capi_658a875594e807c2 | heatshrink_encoder_sink | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_658a875594e807c2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_hse
-    private: @BridgeAbi\Pointer: arg_in_buf
-    private: size_t: arg_size
-    private: @BridgeAbi\Pointer: arg_input_size
+    @: context
+    @BridgeAbi\Pointer: arg_hse
+    @BridgeAbi\Pointer: arg_in_buf
+    size_t: arg_size
+    @BridgeAbi\Pointer: arg_input_size
     required: context arg_hse arg_in_buf arg_size arg_input_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_hse
         argumentsVector[1] := arg_in_buf

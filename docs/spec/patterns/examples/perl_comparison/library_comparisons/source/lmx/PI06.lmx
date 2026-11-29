@@ -1,13 +1,12 @@
 FxAround:
-    private:
-        @: acquire
-        @: release
-        @: action
-        @: arguments ()
+    @: acquire
+    @: release
+    @: action
+    @: arguments ()
     return: @
     around:
         throws: copy(FxThrows\traversal)
-        private: @: resourceArgs (copy(()))
+        @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
         resourceArgs[0] := FxApply\apply(acquire; ())
         finally:

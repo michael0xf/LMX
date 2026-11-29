@@ -15,7 +15,8 @@ CATALOG = EXAMPLES / "doc_examples"
 
 
 def expected_files():
-    cases = json.loads((EXAMPLES / "cases.json").read_text(encoding="utf-8"))["cases"]
+    metadata = json.loads((EXAMPLES / "cases.json").read_text(encoding="utf-8"))
+    cases = metadata["cases"]
     # Keep the maintained normative introduction, just as the Array-storage registry does.
     readme = EXAMPLES / "README.md"
     heading = "## Исходники и ожидания"
@@ -40,7 +41,7 @@ def expected_files():
         outputs[CATALOG / "src" / f"{ident}.lm3"] = code
         places += [[ident, "docs/" + path.relative_to(DOCS).as_posix(), "file", "-", 1],
                    [ident, "docs/" + readme.relative_to(DOCS).as_posix(), "block", block, line]]
-        index.append([ident, "fragment", 2, "-", "-", "-", "не проверен", "2026-11-28",
+        index.append([ident, "fragment", 2, "-", "-", "-", "не проверен", metadata["revision"],
                       "Expected diagnostic; NOT_RUN" if case["negative"] else "Normative example; NOT_RUN"])
         reports.append({**case, "source": path.relative_to(DOCS).as_posix(),
                         "sha256": hashlib.sha256(code.encode()).hexdigest(),
@@ -69,7 +70,7 @@ Production p0/build/run — `-`, класс `не проверен`, Graph — N
 Полный текст и ожидание — в [общем README](../README.md). Production NOT_RUN.
 """
     outputs[SPEC / "validation/array_expression_examples_20261128.json"] = json.dumps({
-        "revision": "2026-11-28", "status": "SOURCE_MD_SYNC_PASS",
+        "revision": metadata["revision"], "status": "SOURCE_MD_SYNC_PASS",
         "scope": "Additive Array-expression examples; no production execution",
         "examples": len(cases), "places": len(places), "cases": reports,
     }, ensure_ascii=False, indent=2) + "\n"

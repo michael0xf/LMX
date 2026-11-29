@@ -229,11 +229,11 @@
       ],
       "lmx_cases": [
         {
-          "invoke": "StateProbe\\run(Own\\step)",
+          "invoke": "StateProbe\\run(Context\\Own\\step)",
           "expected": 0
         },
         {
-          "invoke": "StateProbe\\run(Free\\step)",
+          "invoke": "StateProbe\\run(Context\\Free\\step)",
           "expected": 3
         }
       ],

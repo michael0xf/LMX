@@ -23,7 +23,8 @@ Checkout:
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        db\atomic(body := body)
+        throws: copy(partial\throws)
+        db\atomic(body := partial(body; (db; repository; accountId; amount)))
 ```
 
 db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явно именованная передача сохраняет callback/контейнер целиком и исключает неоднозначность W/E.
@@ -82,8 +83,8 @@ db.atomic, repository.load/save и доменный account.debit заданы �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 179 | 11 |
-| Python | <span style="color:#176233"><u>150</u></span> | 6 |
+| LMX | 248 | 12 |
+| Python | 150 | 6 |
 | C# | 387 | 16 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).

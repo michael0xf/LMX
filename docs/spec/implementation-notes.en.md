@@ -17,6 +17,8 @@ Thread without DATA or user actuals. Named cases are ordinary later calls; the
 current [root control case](#root-role-control) and
 [implementation sketch](kernel-implementation.en.md#root-activation) govern.
 
+**Current receiving-binding contract, 2026-11-29.** Dynamic binding has one meaning: for a visible receiving `dynamic` declaration, ordinary fields of the caller namespace override same-named lexical sources. The caller requires no modifier; unmarked receivers remain lexical. The former `private` receiver is removed. Own filled places, external caller places and retained fallback keep their ordinary ownership; actuals/defaults/required checks retain their order. `dynamic: x` is a full computed-type declaration and dynamic permission in one form, with no separate non-dynamic computed-type counterpart. In actual DATA/parent it is a formal position, in CODE an own local; signature/reflection/partial preserve the position and source type computation. `dynamic: int: x` fixes int and permits the same lookup. This changes the current receiving rule; historical runtime receipts below are provenance, not a rerun or proof of the new behavior. Historical build labels using the word private identify those builds, not a current LMX modifier. [Common rule](LMX_semantics.en.md#dynamic-binding).
+
 <a id="binding-callables-20261119"></a>
 ## Accepted model through 2026-11-21
 
@@ -35,8 +37,8 @@ place but permits no additional static DATA image, executable working graph, exp
 or persistent graph disguised as namespace. Activation values and operation-local source views
 must serve their actual calls; they do not reconstruct a second executable program.
 
-For example, private status is recognized from the ordinary `private` receiver in that same graph.
-Generated methods implement its binding consequences without a binary copy marked with privacy,
+For example, receiving dynamic permission is recognized from the ordinary `dynamic` declaration in that same graph.
+Generated methods implement its binding consequences without a second binary graph marked with receiving permission,
 initialization, or other program flags. Such a marked copy is the removed working graph even if
 called a namespace image, descriptor cache, or execution metadata.
 
@@ -47,8 +49,8 @@ called a namespace image, descriptor cache, or execution metadata.
 | Named signature | Ordinary `name :: data` consumes a declaration identifier and one admitted DATA template or ready signature; creates a constant positional description without operand unwrapping. All arguments remain DATA; common Expression preparation supplies nested-operation results, without a receiver evaluator or selector ([contract](LMX_semantics.en.md#signature-description-consumption)) | Omitting the declaration identifier, executable fn/sub, speculative role selection, executing formal initializers, reading descriptor service fields as formals, or silently creating an implementation |
 | Requirement matching | Full explicitly described tree for an ordinary model; ordered input count/types plus result for fn inside common satisfies | Matching fn by input names/body, treating ordinary templates as reduced call signatures |
 | Explicit actuals | Equal W/E candidates, retained actual map, no implicit-source selection, source-order effects | Whole/expanded preference, hidden rescue of required inputs, repeated expansion/execution |
-| Binding | Own actual/autofill value; transparent caller place; retained fallback own value/description | One mode used for every external name, alias-to-copy or copy-to-alias substitutions |
-| Private and scope | Private source excluded and visible private receiver protected; explicit/lexical access retained; sequential locals and real nested shadowing | Source-only private checks, global name barriers, whole-body future-local masking |
+| Binding | One resolution: permitted caller-namespace fields shadow same-named lexical fields; ordinary binding kinds retain an own place, a transparent external place, or an own fallback value/description | Independent dynamic mechanisms instead of common resolution; forcing the same ownership on all external names; alias-to-copy or copy-to-alias substitutions |
+| Receiving dynamic and scope | Only visible receiver dynamic permits caller lookup; caller needs no modifier for reading/filling; plain receivers remain lexical; computed-type DATA entries remain formals; normal scope ownership applies | Source export filters, blanket dynamic generation, omitting computed formals, global name barriers, whole-body future-local masking |
 | Declaration arguments | Preserve the complete DATA declaration without initializer execution; ordinary positional mapping or explicit outer named supply only; never match the internal declaration name; repeated execution updates the receiving execution's place | Passing only initializer values, treating an absent inner name as an unknown named actual, fresh item per body invocation |
 | Import/copy/merge | Ordinary CODE arguments everywhere; common W/E; import 1+, copy 1, merge 2+ admitted sources; output fields consumed by namespace | DATA-argument mode, const-filtered copy, one-source merge, implicit destination as model, automatic outer result container |
 | User operands | Ordinary method with left/depth/right and explicit constant PASS_ARGS_AS_IS/PRIORITY; ordinary result; shared eval for raw occurrences | sys\operand registration, one args Array, universal reference result, implicit mode/priority |
@@ -117,8 +119,9 @@ The essential implementation separations are:
 - Each call/operation owns its needed namespace and temporary maps. Old source-binding or
   admission tables do not become a second permanent graph. A read-only query must not create
   an implementation, execute an initializer, or freeze a mutable alias.
-- Explicit actuals, autofill, transparent caller places, and fallback copies retain different
-  write owners. Native adapters preserve that distinction and initialization state on all four
+- Common resolution with the caller's namespace overlaying the lexical source preserves ordinary
+  place ownership: actuals, autofill, and fallback copies fill own places; a transparent binding
+  denotes an external place. Native adapters preserve that distinction and initialization state on all four
   native/walker crossings. The language call site, rather than a bridge's locals, supplies the
   caller context.
 - Copy/merge preserve sharing, cycles, parent links, required lexical chains, reusable native
@@ -175,7 +178,7 @@ another ordinary method name without changing the test contract.
 
 Catch retains failure/scope selection, payload reception, skipped body on initial traversal,
 ordinary continuation/repeated-call behavior, throws, and cleanup. Its other dependencies follow
-the same private/binding rules, and removal of sub/fncall does not remove handlers.
+the same receiving dynamic and binding rules, and removal of sub/fncall does not remove handlers.
 
 <a id="assign-named-merge"></a>
 ### 4.2. Actuals, declarations, and field streams
@@ -659,10 +662,10 @@ with one name are refused when the name is resolved. The call binder does not ch
 Structure: with one formal `h(One)` unwraps `One` and answers 9, and when both readings suit one declaration
 it silently takes the unwrapped one. The native image chooses the callee and admits the arguments at every
 call, and the translator refuses nothing. Modifiers unwrap a
-Structure argument when it has exactly one field: `private: (int: x 10)` declares `x`, while by the rule the
+Structure argument when it has exactly one field: `const: (int: x 10)` declares `x`, while by the rule the
 argument there is a Structure and is not unwrapped. A path passes through a modifier's record: with
-`Lib: private: int: x 10` the path `Lib\x` reads 10, while receivers are not executed in the graph and the
-field is read by the path `Lib\private\x`.
+`Lib: const: int: x 10` the path `Lib\x` reads 10, while receivers are not executed in the graph and the
+field is read by the path `Lib\const\x`.
 The slices are in the plan.
 
 The rules are writing a known place (original reference: `LMX_semantics.en.md#assign-known`),

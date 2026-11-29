@@ -30,11 +30,10 @@ Router:
             return: Backends\modern(route)
         return: Backends\legacy(route)
     demo:
-        int: route 1
         node\migrated := 0
-        int: before handle()
+        int: before handle(route := 1)
         node\migrated := 1
-        return: before + handle() + handle(route := 2)
+        return: before + handle(route := 1) + handle(route := 2)
 ```
 
 Вызов Router\demo(). В HTTP-профиле Router — владелец явной маршрутной Table; изменения принимает своим Message turn. Листинг показывает решение о маршруте после decoder/admission.
@@ -102,9 +101,9 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 310 | 21 |
+| LMX | 316 | 20 |
 | Java | 309 | 15 |
-| Go | <span style="color:#176233"><u>227</u></span> | 12 |
+| Go | 227 | 12 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
 

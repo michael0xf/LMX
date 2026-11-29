@@ -105,9 +105,10 @@ operation-scoped bindings, runtime tables, arenas, and scheduling remain their
 existing mechanisms. The clarification does not remove physically stored header
 fields or require recalculating them from source text at each access.
 
-The concrete `private` case is explicit: read its ordinary receiver in the same
-graph, and let generated methods reflect the binding rule. Do not add a second
-binary graph marked with privacy, initialization, or other node flags. Historical
+The receiving `dynamic` control is explicit: read its ordinary declaration in the same
+graph, and let generated methods reflect receiving opt-in, computed-type formal positions,
+and unmarked lexical controls. The caller requires no modifier for dynamic reading or own-place filling; direct dynamic writes to its selected place require `dynamic` on that source declaration and the ordinary lexical write rules. Do not add a second
+binary graph marked with binding permission, initialization, or other node flags. Historical
 working-copy receipts are labeled obsolete provenance, not permission to restore
 that representation under an alternative name.
 
@@ -122,7 +123,7 @@ that representation under an alternative name.
 | Selection | W/E are equal candidates; explicit actuals only; selected mapping is not expanded again | Semantics, L2, guide |
 | Binding | Own actual/default/autofill places; transparent caller place; former own-copy fallback; derived uninit for the specified inline local | Semantics, L2, kernel, CORE |
 | Admission stages | Nonexecuting construction checks; explicit interpreted build tests (after L1/C generation, before machine compilation); interpreted reached-call satisfies; prepared native contract; explicit satisfies in either path | Semantics, guide, kernel, CORE |
-| Private | Both source and visible lexical receiving place filter implicit dynamic binding; explicit access remains ordinary | Semantics, guide, kernel |
+| Receiving dynamic | Only the receiver permits caller lookup; plain receivers remain lexical, computed-type DATA declarations retain formal positions, and explicit passing remains ordinary | Semantics, guide, kernel |
 | Declaration actuals | DATA Structure; ordinary positional reception or explicit outer name := value; internal name is never matched to an input; transmission does not call the declaration | Semantics, guide, kernel |
 | Iterate behavior | Step repeatedly executes the retained declaration; body uses the same receiving item and its original live demo.total place without an extra initializer call | Guide, semantics, coding instruction |
 | Operands | Ordinary resolution and unchanged left/reference, right/Array header. Structural grouper handles priorities/current-level sequences; separate application adaptation packages one left actual. Whole/sequence follows the receiving contract, without another opening pass. P0 and ordinary callable W/E remain separate | Semantics, grammar, L2, guide |

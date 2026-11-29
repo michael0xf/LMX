@@ -19,35 +19,35 @@ FxBounce:
     @: next 0
 
 FxDone:
-    private: @: value
+    @: value
     required: value
     return: @FxBounce
     done:
-        private: @: result (copy(FxBounce))
+        @: result (copy(FxBounce))
         result\done := 1
         result\value := value
         return: result
 
 FxMore:
-    private: @: thunk
+    @: thunk
     return: @
     more:
         throws: FxArity FxKernelFailure FxTypeToken
-        private: @: shape FxKernel\signature(subject := thunk)
+        @: shape FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        private: @: result (copy(FxBounce))
+        @: result (copy(FxBounce))
         result\next := thunk
         return: result
 
 FxTrampoline:
-    private: @FxBounce: current
+    @FxBounce: current
     return: @
     trampoline:
         throws: copy(FxThrows\call)
-        private: @: empty (copy(()))
+        @: empty (copy(()))
         while: current\done = 0
-            private: @: record FxApply\apply(current\next; empty)
+            @: record FxApply\apply(current\next; empty)
             current := \record
         return: current\value
 ```
@@ -104,7 +104,7 @@ object Bounce {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 613 | 34 |
+| LMX — общая реализация | 549 | 34 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

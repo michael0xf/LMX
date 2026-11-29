@@ -1,15 +1,15 @@
 {
   "suite": "perl",
-  "edition": "2026-11-25-useful-scenarios",
+  "edition": "2026-11-29",
   "examples": 24,
   "implementations": 7,
   "legacy_lmx_role": "functional compatibility mirror only",
   "totals": {
     "client": {
       "LMX": {
-        "characters": 8460,
-        "nonwhitespace": 5989,
-        "nonblank_lines": 306
+        "characters": 8730,
+        "nonwhitespace": 6230,
+        "nonblank_lines": 311
       },
       "Perl": {
         "characters": 5202,
@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 29410,
-        "nonwhitespace": 19465,
-        "nonblank_lines": 862
+        "characters": 26869,
+        "nonwhitespace": 17617,
+        "nonblank_lines": 829
       },
       "Perl": {
         "characters": 13257,
@@ -31,19 +31,19 @@
     }
   },
   "style_totals": {
-    "procedural": 10932,
-    "functional": 5989,
+    "procedural": 10967,
+    "functional": 6230,
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 37704,
-    "nonwhitespace": 24257,
-    "nonblank_lines": 1302
+    "characters": 46378,
+    "nonwhitespace": 30363,
+    "nonblank_lines": 1617
   },
   "unique_lmx_implementation": {
-    "characters": 67121,
-    "nonwhitespace": 43722,
-    "nonblank_lines": 2164
+    "characters": 73254,
+    "nonwhitespace": 47980,
+    "nonblank_lines": 2446
   },
   "rows": [
     {
@@ -51,9 +51,9 @@
       "id": "PI01",
       "title": "Общие последовательные коллекции",
       "language": "LMX",
-      "characters": 4587,
-      "nonwhitespace": 2960,
-      "nonblank_lines": 146
+      "characters": 4063,
+      "nonwhitespace": 2576,
+      "nonblank_lines": 139
     },
     {
       "scope": "implementation",
@@ -69,9 +69,9 @@
       "id": "PI02",
       "title": "Срез и изменение диапазона",
       "language": "LMX",
-      "characters": 5483,
-      "nonwhitespace": 3713,
-      "nonblank_lines": 144
+      "characters": 5040,
+      "nonwhitespace": 3401,
+      "nonblank_lines": 138
     },
     {
       "scope": "implementation",
@@ -87,9 +87,9 @@
       "id": "PI03",
       "title": "Стабильная сортировка и unique",
       "language": "LMX",
-      "characters": 3303,
-      "nonwhitespace": 1796,
-      "nonblank_lines": 88
+      "characters": 3018,
+      "nonwhitespace": 1564,
+      "nonblank_lines": 86
     },
     {
       "scope": "implementation",
@@ -105,9 +105,9 @@
       "id": "PI04",
       "title": "Группировка с произвольным ключом",
       "language": "LMX",
-      "characters": 1176,
-      "nonwhitespace": 697,
-      "nonblank_lines": 36
+      "characters": 1070,
+      "nonwhitespace": 617,
+      "nonblank_lines": 35
     },
     {
       "scope": "implementation",
@@ -141,9 +141,9 @@
       "id": "PI06",
       "title": "Полный синхронный bracket",
       "language": "LMX",
-      "characters": 450,
-      "nonwhitespace": 313,
-      "nonblank_lines": 15
+      "characters": 412,
+      "nonwhitespace": 297,
+      "nonblank_lines": 14
     },
     {
       "scope": "implementation",
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 14305,
-      "nonwhitespace": 9915,
-      "nonblank_lines": 427
+      "characters": 13160,
+      "nonwhitespace": 9091,
+      "nonblank_lines": 411
     },
     {
       "scope": "implementation",
@@ -249,9 +249,9 @@
       "id": "P05",
       "title": "Короткое замыкание any и all",
       "language": "LMX",
-      "characters": 327,
-      "nonwhitespace": 221,
-      "nonblank_lines": 14
+      "characters": 347,
+      "nonwhitespace": 254,
+      "nonblank_lines": 13
     },
     {
       "scope": "client",
@@ -465,9 +465,9 @@
       "id": "P17",
       "title": "Слова журнала с порогом длины",
       "language": "LMX",
-      "characters": 532,
-      "nonwhitespace": 421,
-      "nonblank_lines": 14
+      "characters": 590,
+      "nonwhitespace": 471,
+      "nonblank_lines": 15
     },
     {
       "scope": "client",
@@ -483,9 +483,9 @@
       "id": "P18",
       "title": "Буквальная замена с отчётом о числе изменений",
       "language": "LMX",
-      "characters": 401,
-      "nonwhitespace": 285,
-      "nonblank_lines": 16
+      "characters": 593,
+      "nonwhitespace": 443,
+      "nonblank_lines": 21
     },
     {
       "scope": "client",
@@ -778,11 +778,11 @@
       "style": "functional",
       "contract_id": "P05",
       "source_file": "source/lmx/P05.lm3",
-      "characters": 221,
-      "characters_with_whitespace": 327,
-      "nonblank_lines": 14,
-      "utf8_bytes": 327,
-      "sha256": "4a35dd0cb33aef216baaff1bb6b49ca6f174c1c36f1de786dd275872ba17b633"
+      "characters": 254,
+      "characters_with_whitespace": 347,
+      "nonblank_lines": 13,
+      "utf8_bytes": 347,
+      "sha256": "37d85270c13a6c2c857e264af52a35d59e20ddfe09777c1fbb9ae294263291a2"
     },
     {
       "id": "P05",
@@ -803,11 +803,11 @@
       "style": "procedural",
       "contract_id": "P06",
       "source_file": "source/lmx/procedural/P06.lm3",
-      "characters": 481,
-      "characters_with_whitespace": 651,
-      "nonblank_lines": 20,
-      "utf8_bytes": 651,
-      "sha256": "142e49df7798271a32652ce874a7d50aa2cca306a94391d90d2712eda4d15c10"
+      "characters": 516,
+      "characters_with_whitespace": 694,
+      "nonblank_lines": 21,
+      "utf8_bytes": 694,
+      "sha256": "557a82cbb113de6aeeeaf3102a4d157f1bbfc0333257c6bbd3d33c3d45d9d773"
     },
     {
       "id": "P06",
@@ -1234,11 +1234,11 @@
       "style": "functional",
       "contract_id": "P17",
       "source_file": "source/lmx/P17.lm3",
-      "characters": 421,
-      "characters_with_whitespace": 532,
-      "nonblank_lines": 14,
-      "utf8_bytes": 532,
-      "sha256": "1f76e21b8edff2ec4127808fc989a0fdd26ca6cbbbe333174830adbed23d5d98"
+      "characters": 471,
+      "characters_with_whitespace": 590,
+      "nonblank_lines": 15,
+      "utf8_bytes": 590,
+      "sha256": "d0b0bb906d322a1fe867ba03ea7803fb020fedbae32d592d51dcb216ead33abe"
     },
     {
       "id": "P17",
@@ -1272,11 +1272,11 @@
       "style": "functional",
       "contract_id": "P18",
       "source_file": "source/lmx/P18.lm3",
-      "characters": 285,
-      "characters_with_whitespace": 401,
-      "nonblank_lines": 16,
-      "utf8_bytes": 401,
-      "sha256": "88c7ed001692c843990d8d91be575cf427a7a49b956b4044a362389d0bf1c01f"
+      "characters": 443,
+      "characters_with_whitespace": 593,
+      "nonblank_lines": 21,
+      "utf8_bytes": 593,
+      "sha256": "b3ba349916054bcabb0d7681c357f799811438c4ce9460930937806c6a0df770"
     },
     {
       "id": "P18",

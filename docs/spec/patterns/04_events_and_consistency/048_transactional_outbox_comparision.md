@@ -22,7 +22,8 @@ OutboxMessage:
         db\updateAccount(accountId; cents)
         db\insertOutbox(eventId; accountId; cents)
     execute:
-        db\atomic(body := write)
+        throws: copy(partial\throws)
+        db\atomic(body := partial(write; (db; accountId; cents; eventId)))
 
 RelayMessage:
     @: db
@@ -119,7 +120,7 @@ OutboxMessage и RelayMessage — отдельные владельцы. db.atom
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | <span style="color:#176233"><u>326</u></span> | 21 |
+| LMX | 391 | 22 |
 | Java | 563 | 21 |
 | Go | 588 | 23 |
 

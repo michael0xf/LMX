@@ -27,10 +27,9 @@ FxFnUninitSamples:
 
 # Имена исходного callable намеренно отличаются от p0/p1/p2 новой сигнатуры.
 FxFnMixedTarget:
-    private:
-        int: number
-        double: scale
-        @: reference
+    int: number
+    double: scale
+    @: reference
     return: int
     run:
         throws: copy(FxThrows\fixture)

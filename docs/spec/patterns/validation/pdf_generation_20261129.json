@@ -1,131 +1,131 @@
 {
   "edition": "2026-11-29",
   "source": "PUBLICATION_DATA.json",
-  "source_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a",
+  "source_sha256": "0742e66fc3c0aa2e5c841144c6e8a477f240108f5eeda3a69e12db78f127b67c",
   "files": [
     {
       "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.pdf",
-      "sha256": "258818ade05da6dfe70f8bf680714f042234fd96fce02de96387030d4f39eaec",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
+      "sha256": "3352077cec70f2c4fa0bb436ee68f5b29e12cf2a79fafdd1a29884ef9306d7c8",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.pdf",
-      "sha256": "469f6b84bd8baf1a5d22dbe68cf6a86cc0dc35dcfad38133f0a34c531006f294",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
+      "sha256": "92362e2311a17343facda2c72e5814da64e030aee6c47fb4cb2eb480cead6492",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
-      "sha256": "d2b8949e801aee10bf7a396c5698f1a3799185a5dfa943b4ee9b0284d032e9c3",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
+      "sha256": "a2d0c7d6f7f152c7625453466116648136736c637a99468d66c5ba87c5176c14",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.pdf",
-      "sha256": "56e3249c991882946ed06b1846f3c81220f1bf4b15fd8309ce76afa45aad6aa9",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
+      "sha256": "32f1163894765c7257b078fc97243aea612e1a2d10b016dfbe9d10a3a6fc638a",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
-      "sha256": "1de833f6bdcee88d63795a86b11dcae47c0c08ee6ed8a8cbe3787aee363a1c35",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
+      "sha256": "8120d885a119b9322d54dc6a3a54ef225ddac4eabb4245a0250afc15cd630681",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "sha256": "397819debf8fd5082efbd103458e89991570023e1a0b7bc4fa37d1a6eac4b940",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "07_state_coordination/LMX_Comparison_07_state_coordination.pdf",
-      "sha256": "a576535d58305e5d834e7d9431390f8be8ab9f8a91ef448c48cf22094a66a34b",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
+      "sha256": "fcc4b63f14545223a702be2a3dfe83c976ef248c77d6a15ace1de2c3456a8124",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.pdf",
-      "sha256": "4a5af23ef5a7960842110787f1af99525ff6d7d9a99f8119c1d17caa0cd73b54",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
-    },
-    {
-      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
-      "sha256": "ab42dc0c57ce65f269b43eede8e16954106d1271a8dfbd25ef9bd08ef4f80e06",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
-    },
-    {
-      "file": "LMX_Comparison_2026-11-20.pdf",
-      "sha256": "cb800613e630230ed1db7d6aef8ad6bbed82e40e554d6ca8eec86d8f34c678fa",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
-    },
-    {
-      "file": "LMX_Comparison_10-18.pdf",
-      "sha256": "12a0d0d9eddc0ce442be18a25c53bde88b496d95e52faa912f12fb7a3c8647e9",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
-    },
-    {
-      "file": "LMX_Comparison_19-23.pdf",
-      "sha256": "4da305d772bd1b84e04f786eca3f23732651ec3fa0d807b4a88d6ad7476665ef",
-      "generation_receipt": "validation/pdf_generation_20261123.json",
-      "generation_edition": "2026-11-24"
-    },
-    {
-      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
-      "sha256": "f01a7aa6e13d6819008dd4e9cd8035211ebae126105edc5d8c739521400e66f9",
-      "generation_receipt": "validation/pdf_generation_20261126.json",
-      "generation_edition": "2026-11-26"
-    },
-    {
-      "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
-      "sha256": "5da083fb934310a32b209fca0a25399ec2b91f1386448503071bfbe252a8dce2",
-      "generation_receipt": "validation/pdf_generation_20261127.json",
-      "generation_edition": "2026-11-27"
-    },
-    {
-      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
-      "sha256": "25d5cbf882dab798c55dafd4636effffa0b84f38c251ce488e3aa3a91db16816",
-      "generation_receipt": "validation/pdf_generation_20261127.json",
-      "generation_edition": "2026-11-27"
-    },
-    {
-      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
-      "sha256": "b4c4dc7af9ace4b89c1d548eb779ad531f18ba03e0c2ef0e3e379d373cd0ad09",
-      "generation_receipt": "validation/pdf_generation_20261127.json",
-      "generation_edition": "2026-11-27"
+      "sha256": "615df31142dbf04631fc5ae4fd07022cc65be58bff72311deb2465841508bd03",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
     },
     {
       "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
-      "sha256": "c8b578eebb8af6739c8c50bee0840f3c4a5d6eadfe1aeee7cef5c4ee01eba0b9",
+      "sha256": "206947a5ee695338701102897d99987c117bc60ae9ad7beeffa0e73179a83ded",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
+      "sha256": "5bd1d3ab831a6e4a4b98d1eca662e46e8dc299a9ed0f2c2409330cd519aed569",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "sha256": "3fdfcefa6ea4163e01da20909c93f694c78cb9dedb4c8f42238e927b6386bd16",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.pdf",
+      "sha256": "3c54fb94530ee336761503bb55908596f88776e9df4e550e61107fdf6a762e95",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "LMX_Comparison_10-18.pdf",
+      "sha256": "1916f11437b186fff1701c07e053be6206dccd83fddcfe98f1a28059983da8da",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "LMX_Comparison_19-23.pdf",
+      "sha256": "0fbe87a16d3e1cc273b08f0fb139311ebec16ef1a9b1f4d58ef1992ff152426d",
       "generation_receipt": "validation/pdf_generation_20261129.json",
       "generation_edition": "2026-11-29"
     },
     {
       "file": "examples/STATISTICS.pdf",
-      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "sha256": "091bd145b17cf6f80c2b9ad6795a4eaecc148b09b88c9e1a21563c60d8ddc6fc",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sha256": "63649f296151b388485b1dea91a1618e2039504c314836333f2b25dbdf6148b1",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "sha256": "7265a1ab84316f5617414e81e97b730656b46a0632469dbe9a63e2e8a2cce7ad",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "c856c40169f2e5c91f22a9dad6ed868811be21db411f8941aa810559672a2e82",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sha256": "03a238ef750c70f883aadf61f7fbe3ffd1367518252e17fe44de5be70a786da6",
+      "generation_receipt": "validation/pdf_generation_20261129.json",
+      "generation_edition": "2026-11-29"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "c3e3affd0511adcdb81ff479d6d90f2a072d6cea19a4c80bc06db0d5148c7251",
       "generation_receipt": "validation/pdf_generation_20261129.json",
       "generation_edition": "2026-11-29"
     },
     {
       "file": "examples/LMX_Examples_Statistics_2026-11-23.pdf",
       "byte_identical_to": "examples/STATISTICS.pdf",
-      "generation_receipt": "validation/pdf_generation_20261129.json",
-      "generation_edition": "2026-11-29"
-    },
-    {
-      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
-      "sha256": "bca193d3ec5d51fdef5b57237620f8ee14379c4153374f695f0997e84227f504",
-      "generation_receipt": "validation/pdf_generation_20261129.json",
-      "generation_edition": "2026-11-29"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
-      "generation_receipt": "validation/pdf_generation_20261129.json",
-      "generation_edition": "2026-11-29"
-    },
-    {
-      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
-      "sha256": "e3ab62d016e127575a92b0cf55eb36a1b90860f532a4fb1fa20b86b96af4e1cf",
       "generation_receipt": "validation/pdf_generation_20261129.json",
       "generation_edition": "2026-11-29"
     }
@@ -184,7 +184,7 @@
         {
           "row": 0,
           "column": 2,
-          "value": 187
+          "value": 195
         },
         {
           "row": 1,
@@ -199,7 +199,7 @@
         {
           "row": 3,
           "column": 2,
-          "value": 222
+          "value": 234
         },
         {
           "row": 4,
@@ -348,7 +348,7 @@
         {
           "row": 19,
           "column": 2,
-          "value": 248
+          "value": 224
         },
         {
           "row": 20,
@@ -387,7 +387,7 @@
         {
           "row": 3,
           "column": 2,
-          "value": 326
+          "value": 391
         },
         {
           "row": 4,
@@ -412,7 +412,7 @@
         {
           "row": 8,
           "column": 2,
-          "value": 177
+          "value": 250
         }
       ],
       "minimum_basis": "full source characters"
@@ -492,6 +492,90 @@
           "row": 13,
           "column": 4,
           "value": 166
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "sheet": "Сравнение",
+      "table": "Сравнения",
+      "rows": 15,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 2,
+          "value": 233
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 154
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "value": 100
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "value": 143
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "value": 100
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "value": 106
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "value": 256
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "value": 174
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "value": 316
+        },
+        {
+          "row": 9,
+          "column": 3,
+          "value": 181
+        },
+        {
+          "row": 10,
+          "column": 2,
+          "value": 216
+        },
+        {
+          "row": 11,
+          "column": 3,
+          "value": 799
+        },
+        {
+          "row": 12,
+          "column": 3,
+          "value": 936
+        },
+        {
+          "row": 13,
+          "column": 3,
+          "value": 1233
+        },
+        {
+          "row": 14,
+          "column": 2,
+          "value": 837
         }
       ],
       "minimum_basis": "full source characters"
@@ -595,700 +679,6 @@
       "minimum_basis": "full source characters"
     },
     {
-      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
-      "sheet": "Сравнение",
-      "table": "Два стиля LMX и пара языков для каждого сценария",
-      "rows": 3,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 7,
-          "value": 478
-        },
-        {
-          "row": 1,
-          "column": 7,
-          "value": 438
-        },
-        {
-          "row": 2,
-          "column": 7,
-          "value": 501
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "LMX_Comparison_2026-11-20.pdf",
-      "sheet": "Сравнение",
-      "table": "Паттерны 1–9",
-      "rows": 9,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 2,
-          "value": 285
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "value": 201
-        },
-        {
-          "row": 2,
-          "column": 5,
-          "value": 297
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 160
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 220
-        },
-        {
-          "row": 5,
-          "column": 2,
-          "value": 128
-        },
-        {
-          "row": 6,
-          "column": 2,
-          "value": 152
-        },
-        {
-          "row": 7,
-          "column": 2,
-          "value": 228
-        },
-        {
-          "row": 8,
-          "column": 2,
-          "value": 398
-        },
-        {
-          "row": 9,
-          "column": 2,
-          "value": 2081
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "LMX_Comparison_10-18.pdf",
-      "sheet": "Шаблоны 10–18",
-      "table": "Паттерны 10–18",
-      "rows": 9,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 2,
-          "value": 152
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "value": 295
-        },
-        {
-          "row": 2,
-          "column": 3,
-          "value": 295
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 181
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 170
-        },
-        {
-          "row": 5,
-          "column": 2,
-          "value": 355
-        },
-        {
-          "row": 6,
-          "column": 5,
-          "value": 165
-        },
-        {
-          "row": 7,
-          "column": 2,
-          "value": 333
-        },
-        {
-          "row": 8,
-          "column": 2,
-          "value": 276
-        },
-        {
-          "row": 9,
-          "column": 2,
-          "value": 2248
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "LMX_Comparison_19-23.pdf",
-      "sheet": "Шаблоны 19–23",
-      "table": "Паттерны 19–23",
-      "rows": 5,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 127
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "value": 414
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "value": 281
-        },
-        {
-          "row": 3,
-          "column": 2,
-          "value": 350
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 159
-        },
-        {
-          "row": 5,
-          "column": 2,
-          "value": 1345
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
-      "sheet": "Сравнения",
-      "table": "Прикладные сценарии",
-      "rows": 24,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 122
-        },
-        {
-          "row": 1,
-          "column": 4,
-          "value": 165
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "value": 223
-        },
-        {
-          "row": 3,
-          "column": 4,
-          "value": 188
-        },
-        {
-          "row": 4,
-          "column": 4,
-          "value": 211
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "value": 161
-        },
-        {
-          "row": 6,
-          "column": 4,
-          "value": 183
-        },
-        {
-          "row": 7,
-          "column": 4,
-          "value": 234
-        },
-        {
-          "row": 8,
-          "column": 4,
-          "value": 207
-        },
-        {
-          "row": 9,
-          "column": 4,
-          "value": 119
-        },
-        {
-          "row": 10,
-          "column": 4,
-          "value": 146
-        },
-        {
-          "row": 11,
-          "column": 4,
-          "value": 128
-        },
-        {
-          "row": 12,
-          "column": 4,
-          "value": 153
-        },
-        {
-          "row": 13,
-          "column": 4,
-          "value": 71
-        },
-        {
-          "row": 14,
-          "column": 3,
-          "value": 163
-        },
-        {
-          "row": 15,
-          "column": 4,
-          "value": 60
-        },
-        {
-          "row": 16,
-          "column": 4,
-          "value": 57
-        },
-        {
-          "row": 17,
-          "column": 2,
-          "value": 371
-        },
-        {
-          "row": 17,
-          "column": 3,
-          "value": 371
-        },
-        {
-          "row": 18,
-          "column": 4,
-          "value": 281
-        },
-        {
-          "row": 19,
-          "column": 3,
-          "value": 121
-        },
-        {
-          "row": 20,
-          "column": 4,
-          "value": 178
-        },
-        {
-          "row": 21,
-          "column": 2,
-          "value": 489
-        },
-        {
-          "row": 22,
-          "column": 3,
-          "value": 230
-        },
-        {
-          "row": 24,
-          "column": 4,
-          "value": 4411
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
-      "sheet": "Реализации",
-      "table": "Общие реализации библиотеки",
-      "rows": 6,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 1503
-        },
-        {
-          "row": 1,
-          "column": 3,
-          "value": 674
-        },
-        {
-          "row": 2,
-          "column": 3,
-          "value": 1218
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 1262
-        },
-        {
-          "row": 4,
-          "column": 3,
-          "value": 454
-        },
-        {
-          "row": 5,
-          "column": 3,
-          "value": 508
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
-      "sheet": "Сравнение",
-      "table": "Два стиля LMX и пара языков для каждого сценария",
-      "rows": 6,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 5,
-          "value": 182
-        },
-        {
-          "row": 1,
-          "column": 5,
-          "value": 293
-        },
-        {
-          "row": 2,
-          "column": 5,
-          "value": 333
-        },
-        {
-          "row": 3,
-          "column": 5,
-          "value": 578
-        },
-        {
-          "row": 4,
-          "column": 5,
-          "value": 296
-        },
-        {
-          "row": 5,
-          "column": 5,
-          "value": 443
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
-      "sheet": "Примеры",
-      "table": "Прикладные сценарии",
-      "rows": 24,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 2,
-          "value": 191
-        },
-        {
-          "row": 0,
-          "column": 3,
-          "value": 191
-        },
-        {
-          "row": 2,
-          "column": 4,
-          "value": 137
-        },
-        {
-          "row": 3,
-          "column": 4,
-          "value": 162
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "value": 67
-        },
-        {
-          "row": 18,
-          "column": 4,
-          "value": 146
-        },
-        {
-          "row": 19,
-          "column": 3,
-          "value": 298
-        },
-        {
-          "row": 20,
-          "column": 2,
-          "value": 160
-        },
-        {
-          "row": 20,
-          "column": 3,
-          "value": 160
-        },
-        {
-          "row": 21,
-          "column": 2,
-          "value": 547
-        },
-        {
-          "row": 21,
-          "column": 3,
-          "value": 547
-        },
-        {
-          "row": 22,
-          "column": 2,
-          "value": 93
-        },
-        {
-          "row": 22,
-          "column": 3,
-          "value": 93
-        },
-        {
-          "row": 24,
-          "column": 3,
-          "value": 2060
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
-      "sheet": "Реализации",
-      "table": "Общие реализации библиотеки",
-      "rows": 7,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 79
-        },
-        {
-          "row": 1,
-          "column": 3,
-          "value": 699
-        },
-        {
-          "row": 2,
-          "column": 3,
-          "value": 389
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 1309
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 73
-        },
-        {
-          "row": 5,
-          "column": 2,
-          "value": 259
-        },
-        {
-          "row": 6,
-          "column": 2,
-          "value": 71
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
-      "sheet": "Примеры",
-      "table": "Прикладные сценарии",
-      "rows": 27,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 4,
-          "value": 109
-        },
-        {
-          "row": 1,
-          "column": 3,
-          "value": 83
-        },
-        {
-          "row": 2,
-          "column": 4,
-          "value": 66
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 86
-        },
-        {
-          "row": 4,
-          "column": 4,
-          "value": 66
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "value": 59
-        },
-        {
-          "row": 6,
-          "column": 4,
-          "value": 95
-        },
-        {
-          "row": 7,
-          "column": 4,
-          "value": 90
-        },
-        {
-          "row": 8,
-          "column": 4,
-          "value": 121
-        },
-        {
-          "row": 9,
-          "column": 4,
-          "value": 149
-        },
-        {
-          "row": 10,
-          "column": 4,
-          "value": 110
-        },
-        {
-          "row": 11,
-          "column": 4,
-          "value": 90
-        },
-        {
-          "row": 12,
-          "column": 4,
-          "value": 94
-        },
-        {
-          "row": 13,
-          "column": 4,
-          "value": 141
-        },
-        {
-          "row": 14,
-          "column": 4,
-          "value": 90
-        },
-        {
-          "row": 15,
-          "column": 4,
-          "value": 103
-        },
-        {
-          "row": 16,
-          "column": 4,
-          "value": 128
-        },
-        {
-          "row": 17,
-          "column": 3,
-          "value": 108
-        },
-        {
-          "row": 18,
-          "column": 4,
-          "value": 105
-        },
-        {
-          "row": 19,
-          "column": 4,
-          "value": 111
-        },
-        {
-          "row": 20,
-          "column": 4,
-          "value": 83
-        },
-        {
-          "row": 21,
-          "column": 4,
-          "value": 72
-        },
-        {
-          "row": 22,
-          "column": 4,
-          "value": 82
-        },
-        {
-          "row": 23,
-          "column": 4,
-          "value": 78
-        },
-        {
-          "row": 24,
-          "column": 4,
-          "value": 93
-        },
-        {
-          "row": 25,
-          "column": 4,
-          "value": 172
-        },
-        {
-          "row": 26,
-          "column": 4,
-          "value": 130
-        },
-        {
-          "row": 27,
-          "column": 4,
-          "value": 2752
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
-      "sheet": "Реализации",
-      "table": "Общие реализации библиотеки",
-      "rows": 4,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 2758
-        },
-        {
-          "row": 1,
-          "column": 3,
-          "value": 2529
-        },
-        {
-          "row": 2,
-          "column": 3,
-          "value": 1230
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 1614
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
       "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
       "sheet": "Сравнение",
       "table": "Два стиля LMX: один договор",
@@ -1341,12 +731,232 @@
         {
           "row": 2,
           "column": 2,
-          "value": 313
+          "value": 297
         },
         {
           "row": 3,
           "column": 4,
           "value": 263
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
+      "sheet": "Сравнение",
+      "table": "Два стиля LMX и пара языков для каждого сценария",
+      "rows": 6,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 5,
+          "value": 182
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "value": 293
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "value": 333
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "value": 578
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "value": 296
+        },
+        {
+          "row": 5,
+          "column": 5,
+          "value": 443
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+      "sheet": "Сравнение",
+      "table": "Два стиля LMX и пара языков для каждого сценария",
+      "rows": 3,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 7,
+          "value": 478
+        },
+        {
+          "row": 1,
+          "column": 7,
+          "value": 438
+        },
+        {
+          "row": 2,
+          "column": 7,
+          "value": 501
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.pdf",
+      "sheet": "Сравнение",
+      "table": "Паттерны 1–9",
+      "rows": 9,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 2,
+          "value": 285
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 204
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "value": 297
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 160
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "value": 230
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "value": 138
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "value": 185
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "value": 243
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "value": 460
+        },
+        {
+          "row": 9,
+          "column": 2,
+          "value": 2241
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "LMX_Comparison_10-18.pdf",
+      "sheet": "Шаблоны 10–18",
+      "table": "Паттерны 10–18",
+      "rows": 9,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 250
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 297
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "value": 295
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 181
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "value": 204
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "value": 355
+        },
+        {
+          "row": 6,
+          "column": 5,
+          "value": 165
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "value": 333
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "value": 314
+        },
+        {
+          "row": 9,
+          "column": 2,
+          "value": 2452
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "LMX_Comparison_19-23.pdf",
+      "sheet": "Шаблоны 19–23",
+      "table": "Паттерны 19–23",
+      "rows": 5,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 127
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "value": 428
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "value": 281
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "value": 350
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "value": 159
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "value": 1359
         }
       ],
       "minimum_basis": "full source characters"
@@ -1360,7 +970,7 @@
         {
           "row": 0,
           "column": 4,
-          "value": 2060
+          "value": 2128
         },
         {
           "row": 1,
@@ -1419,7 +1029,7 @@
         {
           "row": 19,
           "column": 3,
-          "value": 298
+          "value": 317
         },
         {
           "row": 20,
@@ -1434,12 +1044,12 @@
         {
           "row": 21,
           "column": 2,
-          "value": 547
+          "value": 596
         },
         {
           "row": 21,
           "column": 3,
-          "value": 547
+          "value": 596
         },
         {
           "row": 22,
@@ -1454,7 +1064,7 @@
         {
           "row": 24,
           "column": 3,
-          "value": 2060
+          "value": 2128
         }
       ],
       "minimum_basis": "full source characters"
@@ -1801,7 +1411,7 @@
         {
           "row": 9,
           "column": 2,
-          "value": 313
+          "value": 297
         },
         {
           "row": 10,
@@ -1866,7 +1476,7 @@
         {
           "row": 22,
           "column": 2,
-          "value": 259
+          "value": 251
         },
         {
           "row": 23,
@@ -1984,8 +1594,8 @@
         },
         {
           "row": 19,
-          "column": 3,
-          "value": 121
+          "column": 4,
+          "value": 169
         },
         {
           "row": 20,
@@ -1995,7 +1605,7 @@
         {
           "row": 21,
           "column": 2,
-          "value": 489
+          "value": 501
         },
         {
           "row": 22,
@@ -2006,6 +1616,307 @@
           "row": 24,
           "column": 4,
           "value": 4411
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sheet": "Примеры",
+      "table": "Прикладные сценарии",
+      "rows": 24,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 2,
+          "value": 191
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "value": 191
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "value": 137
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "value": 162
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "value": 67
+        },
+        {
+          "row": 18,
+          "column": 4,
+          "value": 146
+        },
+        {
+          "row": 19,
+          "column": 3,
+          "value": 317
+        },
+        {
+          "row": 20,
+          "column": 2,
+          "value": 160
+        },
+        {
+          "row": 20,
+          "column": 3,
+          "value": 160
+        },
+        {
+          "row": 21,
+          "column": 2,
+          "value": 596
+        },
+        {
+          "row": 21,
+          "column": 3,
+          "value": 596
+        },
+        {
+          "row": 22,
+          "column": 2,
+          "value": 93
+        },
+        {
+          "row": 22,
+          "column": 3,
+          "value": 93
+        },
+        {
+          "row": 24,
+          "column": 3,
+          "value": 2128
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sheet": "Реализации",
+      "table": "Общие реализации библиотеки",
+      "rows": 7,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 79
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 699
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "value": 389
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 1309
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "value": 73
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "value": 251
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "value": 71
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "sheet": "Примеры",
+      "table": "Прикладные сценарии",
+      "rows": 27,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 4,
+          "value": 109
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 83
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "value": 66
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 86
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "value": 66
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "value": 59
+        },
+        {
+          "row": 6,
+          "column": 4,
+          "value": 95
+        },
+        {
+          "row": 7,
+          "column": 4,
+          "value": 90
+        },
+        {
+          "row": 8,
+          "column": 4,
+          "value": 121
+        },
+        {
+          "row": 9,
+          "column": 4,
+          "value": 149
+        },
+        {
+          "row": 10,
+          "column": 4,
+          "value": 110
+        },
+        {
+          "row": 11,
+          "column": 4,
+          "value": 90
+        },
+        {
+          "row": 12,
+          "column": 4,
+          "value": 94
+        },
+        {
+          "row": 13,
+          "column": 4,
+          "value": 141
+        },
+        {
+          "row": 14,
+          "column": 4,
+          "value": 90
+        },
+        {
+          "row": 15,
+          "column": 4,
+          "value": 103
+        },
+        {
+          "row": 16,
+          "column": 4,
+          "value": 128
+        },
+        {
+          "row": 17,
+          "column": 3,
+          "value": 108
+        },
+        {
+          "row": 18,
+          "column": 4,
+          "value": 105
+        },
+        {
+          "row": 19,
+          "column": 4,
+          "value": 111
+        },
+        {
+          "row": 20,
+          "column": 4,
+          "value": 83
+        },
+        {
+          "row": 21,
+          "column": 4,
+          "value": 72
+        },
+        {
+          "row": 22,
+          "column": 4,
+          "value": 82
+        },
+        {
+          "row": 23,
+          "column": 4,
+          "value": 78
+        },
+        {
+          "row": 24,
+          "column": 4,
+          "value": 93
+        },
+        {
+          "row": 25,
+          "column": 4,
+          "value": 172
+        },
+        {
+          "row": 26,
+          "column": 4,
+          "value": 130
+        },
+        {
+          "row": 27,
+          "column": 4,
+          "value": 2752
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
+      "sheet": "Реализации",
+      "table": "Общие реализации библиотеки",
+      "rows": 4,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 2758
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 2529
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "value": 1230
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 1614
         }
       ],
       "minimum_basis": "full source characters"
@@ -2183,12 +2094,185 @@
         {
           "row": 5,
           "column": 2,
-          "value": 313
+          "value": 297
         },
         {
           "row": 6,
           "column": 3,
           "value": 3999
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sheet": "Сравнения",
+      "table": "Прикладные сценарии",
+      "rows": 24,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 122
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "value": 165
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "value": 223
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "value": 188
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "value": 211
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "value": 161
+        },
+        {
+          "row": 6,
+          "column": 4,
+          "value": 183
+        },
+        {
+          "row": 7,
+          "column": 4,
+          "value": 234
+        },
+        {
+          "row": 8,
+          "column": 4,
+          "value": 207
+        },
+        {
+          "row": 9,
+          "column": 4,
+          "value": 119
+        },
+        {
+          "row": 10,
+          "column": 4,
+          "value": 146
+        },
+        {
+          "row": 11,
+          "column": 4,
+          "value": 128
+        },
+        {
+          "row": 12,
+          "column": 4,
+          "value": 153
+        },
+        {
+          "row": 13,
+          "column": 4,
+          "value": 71
+        },
+        {
+          "row": 14,
+          "column": 3,
+          "value": 163
+        },
+        {
+          "row": 15,
+          "column": 4,
+          "value": 60
+        },
+        {
+          "row": 16,
+          "column": 4,
+          "value": 57
+        },
+        {
+          "row": 17,
+          "column": 2,
+          "value": 371
+        },
+        {
+          "row": 17,
+          "column": 3,
+          "value": 371
+        },
+        {
+          "row": 18,
+          "column": 4,
+          "value": 281
+        },
+        {
+          "row": 19,
+          "column": 4,
+          "value": 169
+        },
+        {
+          "row": 20,
+          "column": 4,
+          "value": 178
+        },
+        {
+          "row": 21,
+          "column": 2,
+          "value": 501
+        },
+        {
+          "row": 22,
+          "column": 3,
+          "value": 230
+        },
+        {
+          "row": 24,
+          "column": 4,
+          "value": 4411
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sheet": "Реализации",
+      "table": "Общие реализации библиотеки",
+      "rows": 6,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 1503
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 674
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "value": 1218
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 1262
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "value": 454
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "value": 508
         }
       ],
       "minimum_basis": "full source characters"
@@ -2206,8 +2290,8 @@
         },
         {
           "row": 1,
-          "column": 3,
-          "value": 2461
+          "column": 9,
+          "value": 2468
         },
         {
           "row": 2,
@@ -2232,12 +2316,12 @@
         {
           "row": 6,
           "column": 3,
-          "value": 2662
+          "value": 2791
         },
         {
           "row": 7,
           "column": 3,
-          "value": 2275
+          "value": 2413
         },
         {
           "row": 8,
@@ -2257,12 +2341,12 @@
         {
           "row": 11,
           "column": 3,
-          "value": 6632
+          "value": 6428
         },
         {
           "row": 12,
           "column": 3,
-          "value": 796
+          "value": 816
         },
         {
           "row": 13,
@@ -2355,7 +2439,7 @@
         {
           "row": 2,
           "column": 1,
-          "value": 313
+          "value": 297
         },
         {
           "row": 3,
@@ -2404,7 +2488,7 @@
         {
           "row": 19,
           "column": 3,
-          "value": 298
+          "value": 317
         },
         {
           "row": 20,
@@ -2419,12 +2503,12 @@
         {
           "row": 21,
           "column": 2,
-          "value": 547
+          "value": 596
         },
         {
           "row": 21,
           "column": 3,
-          "value": 547
+          "value": 596
         },
         {
           "row": 22,
@@ -2439,7 +2523,7 @@
         {
           "row": 24,
           "column": 3,
-          "value": 2060
+          "value": 2128
         }
       ],
       "minimum_basis": "full source characters"
@@ -2453,7 +2537,7 @@
         {
           "row": 0,
           "column": 1,
-          "value": 5674
+          "value": 6052
         }
       ],
       "minimum_basis": "full source characters"
@@ -2492,7 +2576,7 @@
         {
           "row": 4,
           "column": 2,
-          "value": 206
+          "value": 252
         },
         {
           "row": 5,
@@ -2512,12 +2596,12 @@
         {
           "row": 7,
           "column": 1,
-          "value": 94
+          "value": 134
         },
         {
           "row": 7,
           "column": 2,
-          "value": 94
+          "value": 134
         },
         {
           "row": 8,
@@ -2622,7 +2706,7 @@
         {
           "row": 19,
           "column": 2,
-          "value": 298
+          "value": 317
         },
         {
           "row": 20,
@@ -2637,12 +2721,12 @@
         {
           "row": 21,
           "column": 1,
-          "value": 547
+          "value": 596
         },
         {
           "row": 21,
           "column": 2,
-          "value": 547
+          "value": 596
         },
         {
           "row": 22,
@@ -2663,90 +2747,6 @@
           "row": 23,
           "column": 2,
           "value": 49
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
-      "sheet": "Сравнение",
-      "table": "Сравнения",
-      "rows": 15,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 2,
-          "value": 233
-        },
-        {
-          "row": 1,
-          "column": 3,
-          "value": 154
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "value": 100
-        },
-        {
-          "row": 3,
-          "column": 2,
-          "value": 143
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 100
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "value": 106
-        },
-        {
-          "row": 6,
-          "column": 3,
-          "value": 256
-        },
-        {
-          "row": 7,
-          "column": 2,
-          "value": 174
-        },
-        {
-          "row": 8,
-          "column": 2,
-          "value": 316
-        },
-        {
-          "row": 9,
-          "column": 3,
-          "value": 181
-        },
-        {
-          "row": 10,
-          "column": 2,
-          "value": 216
-        },
-        {
-          "row": 11,
-          "column": 3,
-          "value": 799
-        },
-        {
-          "row": 12,
-          "column": 3,
-          "value": 936
-        },
-        {
-          "row": 13,
-          "column": 3,
-          "value": 1233
-        },
-        {
-          "row": 14,
-          "column": 2,
-          "value": 877
         }
       ],
       "minimum_basis": "full source characters"

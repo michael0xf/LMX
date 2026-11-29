@@ -175,7 +175,7 @@
       "id": "OP02",
       "operation": "asOperand",
       "scenario": "nullary F with a visible unrelated caller local left=9; evaluate (op)",
-      "expected": "F receives zero actuals; private left remains absent; present empty right"
+      "expected": "F receives zero actuals; unmarked left remains absent despite the caller name; present empty right"
     },
     {
       "id": "OP03",
@@ -198,7 +198,7 @@
     {
       "id": "OP06",
       "operation": "asOperand",
-      "scenario": "F has optional dependent default and required/private formals; fewer ready actuals supplied",
+      "scenario": "F has optional dependent default and required/dynamic formals; fewer ready actuals supplied",
       "expected": "ordinary admission/defaults of F; no default or F body evaluated at factory creation"
     },
     {
@@ -216,8 +216,8 @@
     {
       "id": "OP09",
       "operation": "asOperand",
-      "scenario": "F depends on a caller variable across intermediary that does not mention it; private counterexample",
-      "expected": "ordinary dynamic binding and private filters preserved; no context parameter added"
+      "scenario": "F declares a receiving dynamic variable across an intermediary that does not mention it; compare an unmarked receiving declaration",
+      "expected": "The marked receiving declaration uses the ordinary call chain; the unmarked one remains lexical. Caller declarations need no modifier for reads/autofill; a direct dynamic write to the selected external source additionally requires dynamic on that source and ordinary lexical write admissibility. Ordinary place ownership is retained, with no copy-back or farther-source fallback."
     },
     {
       "id": "OP10",

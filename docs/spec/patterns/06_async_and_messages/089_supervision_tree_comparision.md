@@ -122,7 +122,3 @@ The shown application protocol runs on existing Message turns. post already supp
 ## Проверка
 
 Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
-
-## Дополнение 28 ноября 2026
-
-[111 Phased Message Lifecycle](111_phased_message_lifecycle_comparision.md) развивает отдельный прикладной договор с явными поздними handlers и текущим поколением; исходный ограниченный сценарий этого сравнения сохраняется.

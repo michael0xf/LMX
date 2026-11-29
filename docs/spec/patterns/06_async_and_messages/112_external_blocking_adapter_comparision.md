@@ -22,10 +22,10 @@ BlockingClientMessage:
     @: selfAddress
     @: lifecycle
     @: events
-    private: int: phase 0
-    private: int: active 0
-    private: i64: next 0
-    private: i64: current 0
+    int: phase 0
+    int: active 0
+    i64: next 0
+    i64: current 0
     submit:
         if: node\phase != 0 || node\active = 1
             events\rejected(1)
@@ -36,7 +36,7 @@ BlockingClientMessage:
         node\next += 1
         node\current := node\next
         node\active := 1
-        private: int: admitted native\submit(node\current; value; selfAddress)
+        int: admitted native\submit(node\current; value; selfAddress)
         if: admitted != 1
             node\active := 0
             events\rejected(3)
@@ -172,7 +172,7 @@ Go запускает ровно одну goroutine с действительн�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 877 | 49 |
+| LMX | 837 | 49 |
 | Go | 1031 | 37 |
 | Erlang | 1109 | 33 |
 

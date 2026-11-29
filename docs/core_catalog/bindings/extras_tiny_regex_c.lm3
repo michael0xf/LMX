@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/extras_tiny_regex_c.lmx; CallRequest validation is per entry.
 C99Calls_extras_tiny_regex_c:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_857e86208a906625:
@@ -34,13 +34,13 @@ C99Calls_extras_tiny_regex_c:
 
 # capi_857e86208a906625 | re_compile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_857e86208a906625:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pattern
+    @: context
+    @BridgeAbi\Pointer: arg_pattern
     required: context arg_pattern
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pattern
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -48,15 +48,15 @@ C99Typed_capi_857e86208a906625:
 
 # capi_25f09bf8f4ed9160 | re_match | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_25f09bf8f4ed9160:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pattern
-    private: @BridgeAbi\Pointer: arg_text
-    private: @BridgeAbi\Pointer: arg_matchlength
+    @: context
+    @BridgeAbi\Pointer: arg_pattern
+    @BridgeAbi\Pointer: arg_text
+    @BridgeAbi\Pointer: arg_matchlength
     required: context arg_pattern arg_text arg_matchlength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pattern
         argumentsVector[1] := arg_text
@@ -66,15 +66,15 @@ C99Typed_capi_25f09bf8f4ed9160:
 
 # capi_c96d28a23380a292 | re_matchp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c96d28a23380a292:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_pattern
-    private: @BridgeAbi\Pointer: arg_text
-    private: @BridgeAbi\Pointer: arg_matchlength
+    @: context
+    @BridgeAbi\NativeValue: arg_pattern
+    @BridgeAbi\Pointer: arg_text
+    @BridgeAbi\Pointer: arg_matchlength
     required: context arg_pattern arg_text arg_matchlength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pattern
         argumentsVector[1] := arg_text

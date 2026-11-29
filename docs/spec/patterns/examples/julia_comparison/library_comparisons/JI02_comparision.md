@@ -12,17 +12,16 @@
 
 ```lmx
 FxSeqRange:
-    private:
-        int: start
-        int: stop
-        int: step 1
+    int: start
+    int: stop
+    int: step 1
     required: start stop
     return: @
     range:
         throws: FxKernelFailure FxTypeToken SequenceSize SequenceStep
         if: step = 0
             throw: SequenceStep()
-        private: @: out FxSeqAllocate\make([]int; 0)
+        @: out FxSeqAllocate\make([]int; 0)
         if: step > 0 && start >= stop
             return: out
         if: step < 0 && start <= stop
@@ -30,21 +29,21 @@ FxSeqRange:
         # Use the existing exact-integer numeric profile only for preflight.
         # This handles MIN_INT/-1 and ranges spanning both signs without a
         # wrapped subtraction, fixed word width, or an overflowing abs(step).
-        private: bigint: first start
-        private: bigint: last stop
-        private: bigint: stride step
-        private: bigint: distance last - first
+        bigint: first start
+        bigint: last stop
+        bigint: stride step
+        bigint: distance last - first
         if: stride < 0
             distance := first - last
             stride := -stride
-        private: bigint: wideCount (distance - 1) / stride + 1
-        private: @: info FxSeqInfo\get(out)
+        bigint: wideCount (distance - 1) / stride + 1
+        @: info FxSeqInfo\get(out)
         if: wideCount > info\maxLength
             throw: SequenceSize()
-        private: int: count wideCount
+        int: count wideCount
         sys\resize(out; count)
-        private: int: current start
-        private: int: i 0
+        int: current start
+        int: i 0
         while: i < count
             out[i] := current
             i += 1
@@ -55,92 +54,90 @@ FxSeqRange:
         return: out
 
 FxSeqSlice:
-    private:
-        @: source
-        int: begin
-        int: end
+    @: source
+    int: begin
+    int: end
     required: source begin end
     return: @
     slice:
         throws: copy(FxThrows\sequence)
-        private: int: count FxSeqBounds\count(source; begin; end)
-        private: @: info FxSeqInfo\get(source)
-        private: @: out FxSeqAllocate\make(info\arrayType; count)
-        private: int: i 0
+        int: count FxSeqBounds\count(source; begin; end)
+        @: info FxSeqInfo\get(source)
+        @: out FxSeqAllocate\make(info\arrayType; count)
+        int: i 0
         while: i < count
-            private: @: value FxSeqRead\read(source; begin + i)
+            @: value FxSeqRead\read(source; begin + i)
             FxKernel\arrayWrite(target := out; index := i; value := value)
             i += 1
         return: out
 
 FxSeqReverse:
-    private: @: source
+    @: source
     required: source
     return: @
     reverse:
         throws: copy(FxThrows\sequence)
-        private: @: info FxSeqInfo\get(source)
-        private: int: count length(source)
-        private: @: out FxSeqAllocate\make(info\arrayType; count)
-        private: int: i 0
+        @: info FxSeqInfo\get(source)
+        int: count length(source)
+        @: out FxSeqAllocate\make(info\arrayType; count)
+        int: i 0
         while: i < count
-            private: @: value FxSeqRead\read(source; count - 1 - i)
+            @: value FxSeqRead\read(source; count - 1 - i)
             FxKernel\arrayWrite(target := out; index := i; value := value)
             i += 1
         return: out
 
 FxSeqCompress:
-    private:
-        @: source
-        @: mask
+    @: source
+    @: mask
     required: source mask
     return: @
     compress:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize
-        private: @: info FxSeqInfo\get(source)
+        @: info FxSeqInfo\get(source)
         FxSeqInfo\get(mask)
-        private: int: count length(source)
+        int: count length(source)
         if: length(mask) != count
             throw: FxShape()
-        private: @: flags FxSeqAllocate\make([]int; count)
-        private: int: accepted 0
-        private: int: i 0
+        @: flags FxSeqAllocate\make([]int; count)
+        int: accepted 0
+        int: i 0
         # Validate every mask value before constructing the selected result.
         while: i < count
-            private: @: value FxSeqRead\read(mask; i)
-            private: int: flag FxSeqInteger\read(value)
+            @: value FxSeqRead\read(mask; i)
+            int: flag FxSeqInteger\read(value)
             flags[i] := flag
             if: flag != 0
                 accepted += 1
             i += 1
-        private: @: out FxSeqAllocate\make(info\arrayType; accepted)
-        private: int: written 0
+        @: out FxSeqAllocate\make(info\arrayType; accepted)
+        int: written 0
         i := 0
         while: i < count
             if: flags[i] != 0
-                private: @: value FxSeqRead\read(source; i)
+                @: value FxSeqRead\read(source; i)
                 FxKernel\arrayWrite(target := out; index := written; value := value)
                 written += 1
             i += 1
         return: out
 
 FxSeqConcat:
-    private: @: parts
+    @: parts
     required: parts
     return: @
     concat:
         throws: copy(FxThrows\sequence)
         FxSeqInfo\get(parts)
-        private: int: count length(parts)
-        private: @: arrayType []@
-        private: @: elementType
-        private: int: allDense 1
-        private: int: i 0
+        int: count length(parts)
+        @: arrayType []@
+        @: elementType
+        int: allDense 1
+        int: i 0
         # Inspect all parts, including empty dense parts. Comparison uses
         # canonical full element TypeRef references from the common type resolver.
         while: i < count
-            private: @: part FxSeqRead\read(parts; i)
-            private: @: info FxSeqInfo\get(part)
+            @: part FxSeqRead\read(parts; i)
+            @: info FxSeqInfo\get(part)
             if: i = 0
                 arrayType := info\arrayType
                 elementType := info\elementType
@@ -149,23 +146,23 @@ FxSeqConcat:
             i += 1
         if: count = 0 || allDense = 0
             arrayType := []@
-        private: @: out FxSeqAllocate\make(arrayType; 0)
-        private: @: outInfo FxSeqInfo\get(out)
-        private: int: total 0
+        @: out FxSeqAllocate\make(arrayType; 0)
+        @: outInfo FxSeqInfo\get(out)
+        int: total 0
         i := 0
         while: i < count
-            private: @: part FxSeqRead\read(parts; i)
+            @: part FxSeqRead\read(parts; i)
             total := FxSeqSize\sum(total; length(part); outInfo\maxLength)
             i += 1
         sys\resize(out; total)
-        private: int: at 0
+        int: at 0
         i := 0
         while: i < count
-            private: @: part FxSeqRead\read(parts; i)
-            private: int: partSize length(part)
-            private: int: j 0
+            @: part FxSeqRead\read(parts; i)
+            int: partSize length(part)
+            int: j 0
             while: j < partSize
-                private: @: value FxSeqRead\read(part; j)
+                @: value FxSeqRead\read(part; j)
                 FxKernel\arrayWrite(target := out; index := at; value := value)
                 at += 1
                 j += 1
@@ -173,35 +170,35 @@ FxSeqConcat:
         return: out
 
 FxTranspose:
-    private: @: rows
+    @: rows
     required: rows
     return: @
     transpose:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
         FxSeqInfo\get(rows)
-        private: int: height length(rows)
-        private: @: result FxSeqAllocate\make([]@; 0)
+        int: height length(rows)
+        @: result FxSeqAllocate\make([]@; 0)
         if: height = 0
             return: result
-        private: @: first FxSeqRead\read(rows; 0)
+        @: first FxSeqRead\read(rows; 0)
         FxSeqInfo\get(first)
-        private: int: width length(first)
-        private: int: i 0
+        int: width length(first)
+        int: i 0
         while: i < height
-            private: @: row FxSeqRead\read(rows; i)
+            @: row FxSeqRead\read(rows; i)
             FxSeqInfo\get(row)
             if: length(row) != width
                 throw: FxShape()
             i += 1
-        private: @: resultInfo FxSeqInfo\get(result)
+        @: resultInfo FxSeqInfo\get(result)
         FxSeqSize\sum(0; width; resultInfo\maxLength)
         sys\resize(result; width)
-        private: int: j 0
+        int: j 0
         while: j < width
-            private: @: column FxSeqAllocate\make([]@; height)
+            @: column FxSeqAllocate\make([]@; height)
             i := 0
             while: i < height
-                private: @: row FxSeqRead\read(rows; i)
+                @: row FxSeqRead\read(rows; i)
                 column[i] := FxSeqRead\read(row; j)
                 i += 1
             result[j] := column
@@ -333,7 +330,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 4240 | 6668 | 191 |
+| LMX | 3744 | 6066 | 188 |
 | Julia | <span style="color:#176233"><u>2529</u></span> | 3417 | 114 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

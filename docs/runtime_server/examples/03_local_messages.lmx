@@ -40,12 +40,12 @@ LmxServerExampleReceiptSink:
         @LmxServerReceipt: receipt
         required: receipt
         accept:
-            private: @: owner parent(node)
+            @: owner parent(node)
             owner\State\last := receipt
     ---
     Failure:
         @: cause
         required: cause
         accept:
-            private: @: owner parent(node)
+            @: owner parent(node)
             owner\State\failure := cause

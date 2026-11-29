@@ -21,9 +21,8 @@ FxLazyState:
     @: value 0
 
 FxLazyEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
@@ -31,36 +30,36 @@ FxLazyEngine:
             return: state\value
         if: state\status = 1
             throw: FxLazyCycle()
-        private: int: completed 0
+        int: completed 0
         finally:
             if: completed = 0
                 state\status := 0
         ---
         state\status := 1
-        private: @: result FxFrameApply\apply(frame)
+        @: result FxFrameApply\apply(frame)
         state\value := result
         state\status := 2
         completed := 1
         return: result
 
 FxOnce:
-    private: @: operation
+    @: operation
     return: @
     once:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
-        private: @: contract FxSignatures\make(info\inputTypes; info\resultType)
-        private: @: state (copy(FxLazyState))
+        @: info FxKernel\signature(subject := operation)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: state (copy(FxLazyState))
         state\operation := operation
-        private: @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
+        @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
         return: FxWrap\make(contract; FxLazyEngine\run; state; failures; FxFullPolicy\make(operation))
 
 FxLazy:
-    private: @: operation
+    @: operation
     return: @
     lazy:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
+        @: info FxKernel\signature(subject := operation)
         if: length(info\inputTypes) != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
@@ -218,8 +217,8 @@ separate interruption models. All runtime statuses remain NOT_RUN.
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 999 | 46 | 1444 |
-| All reachable LMX source roots, counted once | 14601 | 771 | 22349 |
+| LMX entry definitions shown above | 919 | 45 | 1342 |
+| All reachable LMX source roots, counted once | 13511 | 746 | 20745 |
 | Complete Haskell comparison module | 1309 | 35 | 1639 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

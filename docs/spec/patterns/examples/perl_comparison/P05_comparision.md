@@ -6,7 +6,7 @@
 
 Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.
 
-Одно тело Below читает динамический threshold текущего вызова; any/all сохраняют своё короткое замыкание. Число не захватывается в отдельную closure-структуру.
+Одно тело Below принимает threshold явным аргументом; partial фиксирует 0 для any и 10 для all. Обе операции сохраняют короткое замыкание. Контекст помощника передаётся явно через обычные аргументы и partial; у callback остаётся требуемое число незахваченных аргументов. Динамическая передача одноимённых полей не требуется.
 
 ## Вход и ожидаемое наблюдение
 
@@ -30,7 +30,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 194 | 425 | 19 |
-| LMX функциональный | 221 | 327 | 14 |
+| LMX функциональный | 254 | 347 | 13 |
 | Perl | <span style="color:#176233"><u>123</u></span> | 166 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -65,6 +65,7 @@ Example:
 
 ```lmx
 Below:
+    int: threshold
     int: value
     return: int
     test:
@@ -74,14 +75,12 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(any\throws) copy(all\throws)
-        int: threshold 0
-        int: negative any(items; Below\test)
-        threshold := 10
-        return: (negative; all(items; Below\test))
+        throws: copy(partial\throws) copy(any\throws) copy(all\throws)
+        int: negative any(items; partial(Below\test; (0)))
+        return: (negative; all(items; partial(Below\test; (10))))
 ```
 
-[Полный исходник](source/lmx/P05.lm3). 221 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P05.lm3). 254 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 
@@ -101,6 +100,7 @@ sub example {
 
 - any: [PI01](library_comparisons/PI01_comparision.md)
 - all: [PI01](library_comparisons/PI01_comparision.md)
+- partial: [полное тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); [общие зависимости](library_comparisons/shared_dependencies.lmx).
 
 Тела библиотечного ядра сохранены в одном общем источнике и не размножаются для двух стилей. Иностранный клиент использует свои настоящие средства; соседние comparison-реализации он не импортирует.
 

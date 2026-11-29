@@ -32,11 +32,10 @@ Kernel:
     execute:
         return: node\extension(value := value)
     demo:
-        int: value 5
         install(implementation := Plugins\twice)
-        int: first execute()
+        int: first execute(value := 5)
         install(implementation := Plugins\thrice)
-        return: first + execute()
+        return: first + execute(value := 5)
 ```
 
 Вызов Kernel\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.
@@ -101,9 +100,9 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 355 | 23 |
+| LMX | 361 | 22 |
 | Java | 356 | 14 |
-| Go | <span style="color:#176233"><u>326</u></span> | 10 |
+| Go | 326 | 10 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
 

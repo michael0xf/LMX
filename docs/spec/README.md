@@ -160,7 +160,7 @@ names the place of each subject.
 | New generic receivers, containers and direct names | [receiver chapter](LMX_semantics.en.md#functional-receivers), [kernel integration](kernel-implementation.en.md#receiver-kernel-integration) |
 | Interchangeable signature forms, preserved named-signature/call behavior | [equivalence](LMX_semantics.en.md#fn-forms-equivalent) |
 | Complete program graph, binary of compiled methods, zero-payload `uninit`, graph assignment | [program representation](LMX_semantics.en.md#program-representation), [`uninit`](LMX_semantics.en.md#uninit-zero-payload), [graph assignment](LMX_semantics.en.md#graph-fragment-assignment), [required observations](LMX_semantics.en.md#regression-obligations) |
-| Callable Structures, actual parent as DATA, named `Name :: DATA` signatures, selection, binding places, two-way `private` | [binding places](LMX_semantics.en.md#binding-places), [decisions R01–R19](LMX_semantics.en.md#binding-decisions), observations [B01–B27](LMX_semantics.en.md#binding-observations) and [C01–C36](LMX_semantics.en.md#callable-observations) |
+| Callable Structures, actual parent as DATA, named `Name :: DATA` signatures, selection, binding places, receiving `dynamic` with typed or computed-type declarations | [binding places](LMX_semantics.en.md#binding-places), [decisions R01–R19](LMX_semantics.en.md#binding-decisions), observations [B01–B27](LMX_semantics.en.md#binding-observations) and [C01–C36](LMX_semantics.en.md#callable-observations) |
 | Declaration arguments and `import` | [declaration arguments](LMX_semantics.en.md#declaration-arguments), [`import`](LMX_semantics.en.md#import-receiver), [required observations](LMX_semantics.en.md#declaration-observations) |
 | Blank-line block termination | [blank physical line and its observations](LMX_grammar.en.md#levels), [guide](LMX_semantics_guide.en.md#blank-line-blocks) |
 | Operand methods, prepared and raw modes, `sys` helpers, priorities | [operands](LMX_semantics.en.md#operand-receiver), [observations O01–F10](LMX_semantics.en.md#operand-observations) |
@@ -202,3 +202,9 @@ This directory contains the current specifications, reading guides, revision rep
 implementation contracts, and the complete patterns/example package. Source code for
 the proposed core receivers, publication tools, and scoped verification reports are
 provided under `patterns/`; an executable LMX kernel is not included.
+
+### Dynamic-объявления — 2026-11-29
+
+[Нормативный договор RU](LMX_semantics.ru.md#dynamic-binding), [EN](LMX_semantics.en.md#dynamic-binding) и [семь полных LMX-исходников](examples/dynamic_binding/README.md) описывают явный opt-in получателя, обычный caller без модификаторов для чтения/заполнения и единое объявление `dynamic: x` с вычисляемым типом. В DATA/parent это формальный вход, в CODE собственный локал; отдельного нединамического аналога такого объявления нет. Одиннадцать наблюдений сохраняют NOT_RUN до реального прогона ядра. Простая передача scale/bias показана явными аргументами в [fused_update](examples/array_expressions/fused_update.lm3).
+
+Прямую динамическую запись в выбранное место вызывающего разрешает dynamic исходного поля по обычным лексическим условиям. Заполнение собственного формала/локали не создаёт алиаса. Это изменение модификаторной политики, без изменения выбора вызова, namespace/кадра и общего resolver; [полный договор записи](LMX_semantics.ru.md#dynamic-write-permission).

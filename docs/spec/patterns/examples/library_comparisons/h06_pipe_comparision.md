@@ -16,21 +16,20 @@ Complete entry definitions, with no omitted branch:
 
 ```lmx
 FxCompose:
-    private:
-        @: outer
-        @: inner
+    @: outer
+    @: inner
     return: @
     compose:
         throws: copy(FxThrows\adapter)
-        private: @: a FxKernel\signature(subject := outer)
-        private: @: b FxKernel\signature(subject := inner)
+        @: a FxKernel\signature(subject := outer)
+        @: b FxKernel\signature(subject := inner)
         if: length(a\inputTypes) != 1 || b\hasResult = 0
             throw: FxArity()
-        private: @: contract FxSignatures\make(b\inputTypes; a\resultType)
-        private: @: state (copy(FxCompositionState))
+        @: contract FxSignatures\make(b\inputTypes; a\resultType)
+        @: state (copy(FxCompositionState))
         state\outer := outer
         state\inner := inner
-        private: @: failures FxFailures\union(a\throws; b\throws)
+        @: failures FxFailures\union(a\throws; b\throws)
         return: FxWrap\make(contract; FxCompositionEngine\run; state; failures; FxFullPolicy\make(inner))
 ```
 
@@ -82,8 +81,8 @@ pipeIO2 first second input = first input >>= second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 507 | 17 | 686 |
-| All reachable LMX source roots, counted once | 14414 | 762 | 22046 |
+| LMX entry definitions shown above | 459 | 16 | 620 |
+| All reachable LMX source roots, counted once | 13324 | 736 | 20430 |
 | Complete Haskell comparison module | 389 | 15 | 517 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

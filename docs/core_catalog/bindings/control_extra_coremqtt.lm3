@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/control_extra_coremqtt.lmx; CallRequest validation is per entry.
 C99Calls_control_extra_coremqtt:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_9590823e0c0b715a:
@@ -979,16 +979,16 @@ C99Calls_control_extra_coremqtt:
 
 # capi_9590823e0c0b715a | MQTTPropAdd_AuthData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9590823e0c0b715a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_authData
-    private: size_t: arg_authDataLength
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_authData
+    size_t: arg_authDataLength
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_authData arg_authDataLength arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_authData
@@ -999,16 +999,16 @@ C99Typed_capi_9590823e0c0b715a:
 
 # capi_d36690a449e2d66d | MQTTPropAdd_AuthMethod | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d36690a449e2d66d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_authMethod
-    private: size_t: arg_authMethodLength
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_authMethod
+    size_t: arg_authMethodLength
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_authMethod arg_authMethodLength arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_authMethod
@@ -1019,16 +1019,16 @@ C99Typed_capi_d36690a449e2d66d:
 
 # capi_2a3ca48202837f0b | MQTTPropAdd_ContentType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2a3ca48202837f0b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_contentType
-    private: size_t: arg_contentTypeLength
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_contentType
+    size_t: arg_contentTypeLength
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_contentType arg_contentTypeLength arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_contentType
@@ -1039,16 +1039,16 @@ C99Typed_capi_2a3ca48202837f0b:
 
 # capi_d743d891e5e74115 | MQTTPropAdd_CorrelationData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d743d891e5e74115:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_pCorrelationData
-    private: size_t: arg_correlationLength
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_pCorrelationData
+    size_t: arg_correlationLength
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_pCorrelationData arg_correlationLength arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_pCorrelationData
@@ -1059,15 +1059,15 @@ C99Typed_capi_d743d891e5e74115:
 
 # capi_8ff26d4df14604b6 | MQTTPropAdd_MaxPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8ff26d4df14604b6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u32: arg_maxPacketSize
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u32: arg_maxPacketSize
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_maxPacketSize arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_maxPacketSize
@@ -1077,15 +1077,15 @@ C99Typed_capi_8ff26d4df14604b6:
 
 # capi_2c930bdfdfc96837 | MQTTPropAdd_MessageExpiry | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2c930bdfdfc96837:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u32: arg_messageExpiry
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u32: arg_messageExpiry
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_messageExpiry arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_messageExpiry
@@ -1095,15 +1095,15 @@ C99Typed_capi_2c930bdfdfc96837:
 
 # capi_b7dfa846bf6e3535 | MQTTPropAdd_PayloadFormat | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b7dfa846bf6e3535:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: _Bool: arg_payloadFormat
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    _Bool: arg_payloadFormat
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_payloadFormat arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_payloadFormat
@@ -1113,16 +1113,16 @@ C99Typed_capi_b7dfa846bf6e3535:
 
 # capi_a6358408d2ebaee5 | MQTTPropAdd_ReasonString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a6358408d2ebaee5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_pReasonString
-    private: size_t: arg_reasonStringLength
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_pReasonString
+    size_t: arg_reasonStringLength
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_pReasonString arg_reasonStringLength arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_pReasonString
@@ -1133,15 +1133,15 @@ C99Typed_capi_a6358408d2ebaee5:
 
 # capi_2f2fc5cf39ceddfb | MQTTPropAdd_ReceiveMax | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2f2fc5cf39ceddfb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u16: arg_receiveMax
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u16: arg_receiveMax
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_receiveMax arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_receiveMax
@@ -1151,15 +1151,15 @@ C99Typed_capi_2f2fc5cf39ceddfb:
 
 # capi_b537bf9daa59358a | MQTTPropAdd_RequestProbInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b537bf9daa59358a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: _Bool: arg_requestProblemInfo
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    _Bool: arg_requestProblemInfo
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_requestProblemInfo arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_requestProblemInfo
@@ -1169,15 +1169,15 @@ C99Typed_capi_b537bf9daa59358a:
 
 # capi_0e6d8357c5b44597 | MQTTPropAdd_RequestRespInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0e6d8357c5b44597:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: _Bool: arg_requestResponseInfo
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    _Bool: arg_requestResponseInfo
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_requestResponseInfo arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_requestResponseInfo
@@ -1187,16 +1187,16 @@ C99Typed_capi_0e6d8357c5b44597:
 
 # capi_62aad1d266c3c4bf | MQTTPropAdd_ResponseTopic | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_62aad1d266c3c4bf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_responseTopic
-    private: size_t: arg_responseTopicLength
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_responseTopic
+    size_t: arg_responseTopicLength
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_responseTopic arg_responseTopicLength arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_responseTopic
@@ -1207,15 +1207,15 @@ C99Typed_capi_62aad1d266c3c4bf:
 
 # capi_020adaadf5d8cbec | MQTTPropAdd_SessionExpiry | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_020adaadf5d8cbec:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u32: arg_sessionExpiry
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u32: arg_sessionExpiry
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_sessionExpiry arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_sessionExpiry
@@ -1225,15 +1225,15 @@ C99Typed_capi_020adaadf5d8cbec:
 
 # capi_f2eeb239943134d3 | MQTTPropAdd_SubscriptionId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f2eeb239943134d3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u32: arg_subscriptionId
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u32: arg_subscriptionId
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_subscriptionId arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_subscriptionId
@@ -1243,15 +1243,15 @@ C99Typed_capi_f2eeb239943134d3:
 
 # capi_ad3351b550a5c591 | MQTTPropAdd_TopicAlias | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ad3351b550a5c591:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u16: arg_topicAlias
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u16: arg_topicAlias
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_topicAlias arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_topicAlias
@@ -1261,15 +1261,15 @@ C99Typed_capi_ad3351b550a5c591:
 
 # capi_c776ab01a844035e | MQTTPropAdd_TopicAliasMax | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c776ab01a844035e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u16: arg_topicAliasMax
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u16: arg_topicAliasMax
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_topicAliasMax arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_topicAliasMax
@@ -1279,15 +1279,15 @@ C99Typed_capi_c776ab01a844035e:
 
 # capi_30ec8b5e42c644d0 | MQTTPropAdd_UserProp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_30ec8b5e42c644d0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_userProperty
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_userProperty
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_userProperty arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_userProperty
@@ -1297,15 +1297,15 @@ C99Typed_capi_30ec8b5e42c644d0:
 
 # capi_5d34096de6257af0 | MQTTPropAdd_WillDelayInterval | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5d34096de6257af0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: u32: arg_willDelayInterval
-    private: @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    u32: arg_willDelayInterval
+    @BridgeAbi\Pointer: arg_pOptionalMqttPacketType
     required: context arg_pPropertyBuilder arg_willDelayInterval arg_pOptionalMqttPacketType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_willDelayInterval
@@ -1315,16 +1315,16 @@ C99Typed_capi_5d34096de6257af0:
 
 # capi_4df13b8cc858d3dd | MQTTPropGet_AssignedClientId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4df13b8cc858d3dd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pClientId
-    private: @BridgeAbi\Pointer: arg_pClientIdLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pClientId
+    @BridgeAbi\Pointer: arg_pClientIdLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pClientId arg_pClientIdLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1335,16 +1335,16 @@ C99Typed_capi_4df13b8cc858d3dd:
 
 # capi_f5d4a3ead5ec06ac | MQTTPropGet_AuthData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f5d4a3ead5ec06ac:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pAuthData
-    private: @BridgeAbi\Pointer: arg_pAuthDataLen
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pAuthData
+    @BridgeAbi\Pointer: arg_pAuthDataLen
     required: context arg_pPropertyBuilder arg_currentIndex arg_pAuthData arg_pAuthDataLen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1355,16 +1355,16 @@ C99Typed_capi_f5d4a3ead5ec06ac:
 
 # capi_66dfc5b4549f9771 | MQTTPropGet_AuthMethod | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_66dfc5b4549f9771:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pAuthMethod
-    private: @BridgeAbi\Pointer: arg_pAuthMethodLen
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pAuthMethod
+    @BridgeAbi\Pointer: arg_pAuthMethodLen
     required: context arg_pPropertyBuilder arg_currentIndex arg_pAuthMethod arg_pAuthMethodLen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1375,16 +1375,16 @@ C99Typed_capi_66dfc5b4549f9771:
 
 # capi_1bce9e276fbf2c61 | MQTTPropGet_ContentType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1bce9e276fbf2c61:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pContentType
-    private: @BridgeAbi\Pointer: arg_pContentTypeLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pContentType
+    @BridgeAbi\Pointer: arg_pContentTypeLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pContentType arg_pContentTypeLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1395,16 +1395,16 @@ C99Typed_capi_1bce9e276fbf2c61:
 
 # capi_994fcabe5bca3fc0 | MQTTPropGet_CorrelationData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_994fcabe5bca3fc0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pCorrelationData
-    private: @BridgeAbi\Pointer: arg_pCorrelationDataLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pCorrelationData
+    @BridgeAbi\Pointer: arg_pCorrelationDataLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pCorrelationData arg_pCorrelationDataLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1415,15 +1415,15 @@ C99Typed_capi_994fcabe5bca3fc0:
 
 # capi_313dd111494ea9cf | MQTTPropGet_MaxPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_313dd111494ea9cf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pMaxPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pMaxPacketSize
     required: context arg_pPropertyBuilder arg_currentIndex arg_pMaxPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1433,15 +1433,15 @@ C99Typed_capi_313dd111494ea9cf:
 
 # capi_afeb82016f0cac8d | MQTTPropGet_MaxQos | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_afeb82016f0cac8d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pMaxQos
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pMaxQos
     required: context arg_pPropertyBuilder arg_currentIndex arg_pMaxQos
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1451,15 +1451,15 @@ C99Typed_capi_afeb82016f0cac8d:
 
 # capi_6c4768da95a75b52 | MQTTPropGet_MessageExpiryInterval | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6c4768da95a75b52:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pMessageExpiry
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pMessageExpiry
     required: context arg_pPropertyBuilder arg_currentIndex arg_pMessageExpiry
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1469,15 +1469,15 @@ C99Typed_capi_6c4768da95a75b52:
 
 # capi_8b36683648f32e7d | MQTTPropGet_PayloadFormatIndicator | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8b36683648f32e7d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pPayloadFormat
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pPayloadFormat
     required: context arg_pPropertyBuilder arg_currentIndex arg_pPayloadFormat
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1487,16 +1487,16 @@ C99Typed_capi_8b36683648f32e7d:
 
 # capi_af2ceab6c9c14cd1 | MQTTPropGet_ReasonString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_af2ceab6c9c14cd1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pReasonString
-    private: @BridgeAbi\Pointer: arg_pReasonStringLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pReasonString
+    @BridgeAbi\Pointer: arg_pReasonStringLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pReasonString arg_pReasonStringLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1507,15 +1507,15 @@ C99Typed_capi_af2ceab6c9c14cd1:
 
 # capi_ceb36551d122890d | MQTTPropGet_ReceiveMax | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ceb36551d122890d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pReceiveMax
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pReceiveMax
     required: context arg_pPropertyBuilder arg_currentIndex arg_pReceiveMax
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1525,16 +1525,16 @@ C99Typed_capi_ceb36551d122890d:
 
 # capi_7085adc8c382cab7 | MQTTPropGet_ResponseInfo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7085adc8c382cab7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pResponseInfo
-    private: @BridgeAbi\Pointer: arg_pResponseInfoLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pResponseInfo
+    @BridgeAbi\Pointer: arg_pResponseInfoLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pResponseInfo arg_pResponseInfoLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1545,16 +1545,16 @@ C99Typed_capi_7085adc8c382cab7:
 
 # capi_718501402e74148a | MQTTPropGet_ResponseTopic | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_718501402e74148a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pResponseTopic
-    private: @BridgeAbi\Pointer: arg_pResponseTopicLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pResponseTopic
+    @BridgeAbi\Pointer: arg_pResponseTopicLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pResponseTopic arg_pResponseTopicLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1565,15 +1565,15 @@ C99Typed_capi_718501402e74148a:
 
 # capi_4df11d3c4cb3970e | MQTTPropGet_RetainAvailable | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4df11d3c4cb3970e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pRetainAvailable
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pRetainAvailable
     required: context arg_pPropertyBuilder arg_currentIndex arg_pRetainAvailable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1583,15 +1583,15 @@ C99Typed_capi_4df11d3c4cb3970e:
 
 # capi_de796e6810948947 | MQTTPropGet_ServerKeepAlive | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_de796e6810948947:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pServerKeepAlive
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pServerKeepAlive
     required: context arg_pPropertyBuilder arg_currentIndex arg_pServerKeepAlive
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1601,16 +1601,16 @@ C99Typed_capi_de796e6810948947:
 
 # capi_fa824fe3a138a975 | MQTTPropGet_ServerRef | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fa824fe3a138a975:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pServerRef
-    private: @BridgeAbi\Pointer: arg_pServerRefLength
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pServerRef
+    @BridgeAbi\Pointer: arg_pServerRefLength
     required: context arg_pPropertyBuilder arg_currentIndex arg_pServerRef arg_pServerRefLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1621,15 +1621,15 @@ C99Typed_capi_fa824fe3a138a975:
 
 # capi_37af41d7ad40d16b | MQTTPropGet_SessionExpiry | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_37af41d7ad40d16b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pSessionExpiry
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pSessionExpiry
     required: context arg_pPropertyBuilder arg_currentIndex arg_pSessionExpiry
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1639,15 +1639,15 @@ C99Typed_capi_37af41d7ad40d16b:
 
 # capi_223da0a4e30d4087 | MQTTPropGet_SharedSubAvailable | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_223da0a4e30d4087:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pSharedSubAvailable
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pSharedSubAvailable
     required: context arg_pPropertyBuilder arg_currentIndex arg_pSharedSubAvailable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1657,15 +1657,15 @@ C99Typed_capi_223da0a4e30d4087:
 
 # capi_aa57318c129bd9f3 | MQTTPropGet_SubsIdAvailable | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_aa57318c129bd9f3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pSubsIdAvailable
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pSubsIdAvailable
     required: context arg_pPropertyBuilder arg_currentIndex arg_pSubsIdAvailable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1675,15 +1675,15 @@ C99Typed_capi_aa57318c129bd9f3:
 
 # capi_c647db9401085c99 | MQTTPropGet_SubscriptionId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c647db9401085c99:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pSubscriptionId
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pSubscriptionId
     required: context arg_pPropertyBuilder arg_currentIndex arg_pSubscriptionId
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1693,15 +1693,15 @@ C99Typed_capi_c647db9401085c99:
 
 # capi_51b14ea12f0a4d41 | MQTTPropGet_TopicAlias | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_51b14ea12f0a4d41:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pTopicAlias
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pTopicAlias
     required: context arg_pPropertyBuilder arg_currentIndex arg_pTopicAlias
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1711,15 +1711,15 @@ C99Typed_capi_51b14ea12f0a4d41:
 
 # capi_50ab2678c1a342fa | MQTTPropGet_TopicAliasMax | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_50ab2678c1a342fa:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pTopicAliasMax
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pTopicAliasMax
     required: context arg_pPropertyBuilder arg_currentIndex arg_pTopicAliasMax
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1729,15 +1729,15 @@ C99Typed_capi_50ab2678c1a342fa:
 
 # capi_49382cee898c331d | MQTTPropGet_UserProp | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_49382cee898c331d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pUserProperty
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pUserProperty
     required: context arg_pPropertyBuilder arg_currentIndex arg_pUserProperty
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1747,15 +1747,15 @@ C99Typed_capi_49382cee898c331d:
 
 # capi_7bce458e30f97dc3 | MQTTPropGet_WildcardId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7bce458e30f97dc3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_pWildcardAvailable
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_pWildcardAvailable
     required: context arg_pPropertyBuilder arg_currentIndex arg_pWildcardAvailable
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -1765,15 +1765,15 @@ C99Typed_capi_7bce458e30f97dc3:
 
 # capi_496dc9102fa575a2 | MQTTPropertyBuilder_Init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_496dc9102fa575a2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_length
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_length
     required: context arg_pPropertyBuilder arg_buffer arg_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_buffer
@@ -1783,15 +1783,15 @@ C99Typed_capi_496dc9102fa575a2:
 
 # capi_7c8d14d19559ee84 | MQTT_CalculateStateAck | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7c8d14d19559ee84:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_packetType
-    private: @BridgeAbi\NativeValue: arg_opType
-    private: @BridgeAbi\NativeValue: arg_qos
+    @: context
+    @BridgeAbi\NativeValue: arg_packetType
+    @BridgeAbi\NativeValue: arg_opType
+    @BridgeAbi\NativeValue: arg_qos
     required: context arg_packetType arg_opType arg_qos
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_packetType
         argumentsVector[1] := arg_opType
@@ -1801,14 +1801,14 @@ C99Typed_capi_7c8d14d19559ee84:
 
 # capi_a4fb5bb74c01c85d | MQTT_CalculateStatePublish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a4fb5bb74c01c85d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_opType
-    private: @BridgeAbi\NativeValue: arg_qos
+    @: context
+    @BridgeAbi\NativeValue: arg_opType
+    @BridgeAbi\NativeValue: arg_qos
     required: context arg_opType arg_qos
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_opType
         argumentsVector[1] := arg_qos
@@ -1817,14 +1817,14 @@ C99Typed_capi_a4fb5bb74c01c85d:
 
 # capi_199a2d89cd1ea87e | MQTT_CancelCallback | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_199a2d89cd1ea87e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: u16: arg_packetId
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    u16: arg_packetId
     required: context arg_pContext arg_packetId
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_packetId
@@ -1833,13 +1833,13 @@ C99Typed_capi_199a2d89cd1ea87e:
 
 # capi_df2fdfdc9ff9f04e | MQTT_CheckConnectStatus | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_df2fdfdc9ff9f04e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
     required: context arg_pContext
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pContext
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -1847,19 +1847,19 @@ C99Typed_capi_df2fdfdc9ff9f04e:
 
 # capi_9c0abddd63d2f0e4 | MQTT_Connect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9c0abddd63d2f0e4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pConnectInfo
-    private: @BridgeAbi\Pointer: arg_pWillInfo
-    private: u32: arg_timeoutMs
-    private: @BridgeAbi\Pointer: arg_pSessionPresent
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_pWillPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pConnectInfo
+    @BridgeAbi\Pointer: arg_pWillInfo
+    u32: arg_timeoutMs
+    @BridgeAbi\Pointer: arg_pSessionPresent
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_pWillPropertyBuilder
     required: context arg_pContext arg_pConnectInfo arg_pWillInfo arg_timeoutMs arg_pSessionPresent arg_pPropertyBuilder arg_pWillPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pConnectInfo
@@ -1873,17 +1873,17 @@ C99Typed_capi_9c0abddd63d2f0e4:
 
 # capi_9364256606c4f124 | MQTT_DeserializeAck | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9364256606c4f124:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pIncomingPacket
-    private: @BridgeAbi\Pointer: arg_pPacketId
-    private: @BridgeAbi\Pointer: arg_pReasonCode
-    private: @BridgeAbi\Pointer: arg_pPropBuffer
-    private: @BridgeAbi\Pointer: arg_pConnectProperties
+    @: context
+    @BridgeAbi\Pointer: arg_pIncomingPacket
+    @BridgeAbi\Pointer: arg_pPacketId
+    @BridgeAbi\Pointer: arg_pReasonCode
+    @BridgeAbi\Pointer: arg_pPropBuffer
+    @BridgeAbi\Pointer: arg_pConnectProperties
     required: context arg_pIncomingPacket arg_pPacketId arg_pReasonCode arg_pPropBuffer arg_pConnectProperties
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pIncomingPacket
         argumentsVector[1] := arg_pPacketId
@@ -1895,16 +1895,16 @@ C99Typed_capi_9364256606c4f124:
 
 # capi_c2e44f110d6ae810 | MQTT_DeserializeConnAck | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c2e44f110d6ae810:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pIncomingPacket
-    private: @BridgeAbi\Pointer: arg_pSessionPresent
-    private: @BridgeAbi\Pointer: arg_pPropBuffer
-    private: @BridgeAbi\Pointer: arg_pConnectProperties
+    @: context
+    @BridgeAbi\Pointer: arg_pIncomingPacket
+    @BridgeAbi\Pointer: arg_pSessionPresent
+    @BridgeAbi\Pointer: arg_pPropBuffer
+    @BridgeAbi\Pointer: arg_pConnectProperties
     required: context arg_pIncomingPacket arg_pSessionPresent arg_pPropBuffer arg_pConnectProperties
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pIncomingPacket
         argumentsVector[1] := arg_pSessionPresent
@@ -1915,16 +1915,16 @@ C99Typed_capi_c2e44f110d6ae810:
 
 # capi_bd30f87c1b39ba8a | MQTT_DeserializeDisconnect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bd30f87c1b39ba8a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPacket
-    private: u32: arg_maxPacketSize
-    private: @BridgeAbi\Pointer: arg_pDisconnectInfo
-    private: @BridgeAbi\Pointer: arg_pPropBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pPacket
+    u32: arg_maxPacketSize
+    @BridgeAbi\Pointer: arg_pDisconnectInfo
+    @BridgeAbi\Pointer: arg_pPropBuffer
     required: context arg_pPacket arg_maxPacketSize arg_pDisconnectInfo arg_pPropBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPacket
         argumentsVector[1] := arg_maxPacketSize
@@ -1935,18 +1935,18 @@ C99Typed_capi_bd30f87c1b39ba8a:
 
 # capi_69ffa011f7f90bc5 | MQTT_DeserializePublish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_69ffa011f7f90bc5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pIncomingPacket
-    private: @BridgeAbi\Pointer: arg_pPacketId
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: @BridgeAbi\Pointer: arg_propBuffer
-    private: u32: arg_maxPacketSize
-    private: u16: arg_topicAliasMax
+    @: context
+    @BridgeAbi\Pointer: arg_pIncomingPacket
+    @BridgeAbi\Pointer: arg_pPacketId
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    @BridgeAbi\Pointer: arg_propBuffer
+    u32: arg_maxPacketSize
+    u16: arg_topicAliasMax
     required: context arg_pIncomingPacket arg_pPacketId arg_pPublishInfo arg_propBuffer arg_maxPacketSize arg_topicAliasMax
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pIncomingPacket
         argumentsVector[1] := arg_pPacketId
@@ -1959,15 +1959,15 @@ C99Typed_capi_69ffa011f7f90bc5:
 
 # capi_8afa7f80f26697ca | MQTT_Disconnect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8afa7f80f26697ca:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_pReasonCode
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_pReasonCode
     required: context arg_pContext arg_pPropertyBuilder arg_pReasonCode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pPropertyBuilder
@@ -1977,16 +1977,16 @@ C99Typed_capi_8afa7f80f26697ca:
 
 # capi_9a52b004f97be573 | MQTT_GetAckPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9a52b004f97be573:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pRemainingLength
-    private: @BridgeAbi\Pointer: arg_pPacketSize
-    private: u32: arg_maxPacketSize
-    private: size_t: arg_ackPropertyLength
+    @: context
+    @BridgeAbi\Pointer: arg_pRemainingLength
+    @BridgeAbi\Pointer: arg_pPacketSize
+    u32: arg_maxPacketSize
+    size_t: arg_ackPropertyLength
     required: context arg_pRemainingLength arg_pPacketSize arg_maxPacketSize arg_ackPropertyLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pRemainingLength
         argumentsVector[1] := arg_pPacketSize
@@ -1997,14 +1997,14 @@ C99Typed_capi_9a52b004f97be573:
 
 # capi_268ae07e5f160dd7 | MQTT_GetBytesInMQTTVec | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_268ae07e5f160dd7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pVec
-    private: @BridgeAbi\Pointer: arg_pOutput
+    @: context
+    @BridgeAbi\Pointer: arg_pVec
+    @BridgeAbi\Pointer: arg_pOutput
     required: context arg_pVec arg_pOutput
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pVec
         argumentsVector[1] := arg_pOutput
@@ -2013,18 +2013,18 @@ C99Typed_capi_268ae07e5f160dd7:
 
 # capi_1c723857b704eeea | MQTT_GetConnectPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1c723857b704eeea:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pConnectInfo
-    private: @BridgeAbi\Pointer: arg_pWillInfo
-    private: @BridgeAbi\Pointer: arg_pConnectProperties
-    private: @BridgeAbi\Pointer: arg_pWillProperties
-    private: @BridgeAbi\Pointer: arg_pRemainingLength
-    private: @BridgeAbi\Pointer: arg_pPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pConnectInfo
+    @BridgeAbi\Pointer: arg_pWillInfo
+    @BridgeAbi\Pointer: arg_pConnectProperties
+    @BridgeAbi\Pointer: arg_pWillProperties
+    @BridgeAbi\Pointer: arg_pRemainingLength
+    @BridgeAbi\Pointer: arg_pPacketSize
     required: context arg_pConnectInfo arg_pWillInfo arg_pConnectProperties arg_pWillProperties arg_pRemainingLength arg_pPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pConnectInfo
         argumentsVector[1] := arg_pWillInfo
@@ -2037,17 +2037,17 @@ C99Typed_capi_1c723857b704eeea:
 
 # capi_1c3e6a9551739f29 | MQTT_GetDisconnectPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1c3e6a9551739f29:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pDisconnectProperties
-    private: @BridgeAbi\Pointer: arg_pRemainingLength
-    private: @BridgeAbi\Pointer: arg_pPacketSize
-    private: u32: arg_maxPacketSize
-    private: @BridgeAbi\Pointer: arg_pReasonCode
+    @: context
+    @BridgeAbi\Pointer: arg_pDisconnectProperties
+    @BridgeAbi\Pointer: arg_pRemainingLength
+    @BridgeAbi\Pointer: arg_pPacketSize
+    u32: arg_maxPacketSize
+    @BridgeAbi\Pointer: arg_pReasonCode
     required: context arg_pDisconnectProperties arg_pRemainingLength arg_pPacketSize arg_maxPacketSize arg_pReasonCode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pDisconnectProperties
         argumentsVector[1] := arg_pRemainingLength
@@ -2059,15 +2059,15 @@ C99Typed_capi_1c3e6a9551739f29:
 
 # capi_507192d317d912c5 | MQTT_GetIncomingPacketTypeAndLength | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_507192d317d912c5:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_readFunc
-    private: @BridgeAbi\Pointer: arg_pNetworkContext
-    private: @BridgeAbi\Pointer: arg_pIncomingPacket
+    @: context
+    @BridgeAbi\Callback: arg_readFunc
+    @BridgeAbi\Pointer: arg_pNetworkContext
+    @BridgeAbi\Pointer: arg_pIncomingPacket
     required: context arg_readFunc arg_pNetworkContext arg_pIncomingPacket
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_readFunc
         argumentsVector[1] := arg_pNetworkContext
@@ -2077,15 +2077,15 @@ C99Typed_capi_507192d317d912c5:
 
 # capi_b1fbea9814f0582d | MQTT_GetNextPropertyType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b1fbea9814f0582d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
-    private: @BridgeAbi\Pointer: arg_property
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
+    @BridgeAbi\Pointer: arg_property
     required: context arg_pPropertyBuilder arg_currentIndex arg_property
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -2095,13 +2095,13 @@ C99Typed_capi_b1fbea9814f0582d:
 
 # capi_587391547ed397fb | MQTT_GetPacketId | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_587391547ed397fb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
     required: context arg_pContext
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pContext
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2109,13 +2109,13 @@ C99Typed_capi_587391547ed397fb:
 
 # capi_7f8485c0a53372a9 | MQTT_GetPacketTypeString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7f8485c0a53372a9:
-    private: @: context
-    private: u8: arg_packetType
+    @: context
+    u8: arg_packetType
     required: context arg_packetType
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_packetType
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2123,13 +2123,13 @@ C99Typed_capi_7f8485c0a53372a9:
 
 # capi_f145150c079a04d4 | MQTT_GetPingreqPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f145150c079a04d4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pPacketSize
     required: context arg_pPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pPacketSize
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2137,17 +2137,17 @@ C99Typed_capi_f145150c079a04d4:
 
 # capi_61316868c9086e7e | MQTT_GetPublishPacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_61316868c9086e7e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: @BridgeAbi\Pointer: arg_pPublishProperties
-    private: @BridgeAbi\Pointer: arg_pRemainingLength
-    private: @BridgeAbi\Pointer: arg_pPacketSize
-    private: u32: arg_maxPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    @BridgeAbi\Pointer: arg_pPublishProperties
+    @BridgeAbi\Pointer: arg_pRemainingLength
+    @BridgeAbi\Pointer: arg_pPacketSize
+    u32: arg_maxPacketSize
     required: context arg_pPublishInfo arg_pPublishProperties arg_pRemainingLength arg_pPacketSize arg_maxPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pPublishInfo
         argumentsVector[1] := arg_pPublishProperties
@@ -2159,15 +2159,15 @@ C99Typed_capi_61316868c9086e7e:
 
 # capi_3871823bbc064420 | MQTT_GetSubAckStatusCodes | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3871823bbc064420:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSubackPacket
-    private: @BridgeAbi\Pointer: arg_pPayloadStart
-    private: @BridgeAbi\Pointer: arg_pPayloadSize
+    @: context
+    @BridgeAbi\Pointer: arg_pSubackPacket
+    @BridgeAbi\Pointer: arg_pPayloadStart
+    @BridgeAbi\Pointer: arg_pPayloadSize
     required: context arg_pSubackPacket arg_pPayloadStart arg_pPayloadSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pSubackPacket
         argumentsVector[1] := arg_pPayloadStart
@@ -2177,18 +2177,18 @@ C99Typed_capi_3871823bbc064420:
 
 # capi_9a79bd3e8d2cd692 | MQTT_GetSubscribePacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9a79bd3e8d2cd692:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSubscriptionList
-    private: size_t: arg_subscriptionCount
-    private: @BridgeAbi\Pointer: arg_pSubscribeProperties
-    private: @BridgeAbi\Pointer: arg_pRemainingLength
-    private: @BridgeAbi\Pointer: arg_pPacketSize
-    private: u32: arg_maxPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pSubscriptionList
+    size_t: arg_subscriptionCount
+    @BridgeAbi\Pointer: arg_pSubscribeProperties
+    @BridgeAbi\Pointer: arg_pRemainingLength
+    @BridgeAbi\Pointer: arg_pPacketSize
+    u32: arg_maxPacketSize
     required: context arg_pSubscriptionList arg_subscriptionCount arg_pSubscribeProperties arg_pRemainingLength arg_pPacketSize arg_maxPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pSubscriptionList
         argumentsVector[1] := arg_subscriptionCount
@@ -2201,15 +2201,15 @@ C99Typed_capi_9a79bd3e8d2cd692:
 
 # capi_f53d371c4c9ebf5d | MQTT_GetUnsubAckStatusCodes | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f53d371c4c9ebf5d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pUnsubackPacket
-    private: @BridgeAbi\Pointer: arg_pPayloadStart
-    private: @BridgeAbi\Pointer: arg_pPayloadSize
+    @: context
+    @BridgeAbi\Pointer: arg_pUnsubackPacket
+    @BridgeAbi\Pointer: arg_pPayloadStart
+    @BridgeAbi\Pointer: arg_pPayloadSize
     required: context arg_pUnsubackPacket arg_pPayloadStart arg_pPayloadSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pUnsubackPacket
         argumentsVector[1] := arg_pPayloadStart
@@ -2219,18 +2219,18 @@ C99Typed_capi_f53d371c4c9ebf5d:
 
 # capi_a7215df37926e9d2 | MQTT_GetUnsubscribePacketSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a7215df37926e9d2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSubscriptionList
-    private: size_t: arg_subscriptionCount
-    private: @BridgeAbi\Pointer: arg_pUnsubscribeProperties
-    private: @BridgeAbi\Pointer: arg_pRemainingLength
-    private: @BridgeAbi\Pointer: arg_pPacketSize
-    private: u32: arg_maxPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pSubscriptionList
+    size_t: arg_subscriptionCount
+    @BridgeAbi\Pointer: arg_pUnsubscribeProperties
+    @BridgeAbi\Pointer: arg_pRemainingLength
+    @BridgeAbi\Pointer: arg_pPacketSize
+    u32: arg_maxPacketSize
     required: context arg_pSubscriptionList arg_subscriptionCount arg_pUnsubscribeProperties arg_pRemainingLength arg_pPacketSize arg_maxPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pSubscriptionList
         argumentsVector[1] := arg_subscriptionCount
@@ -2243,17 +2243,17 @@ C99Typed_capi_a7215df37926e9d2:
 
 # capi_9490d2c3e51fdb36 | MQTT_Init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9490d2c3e51fdb36:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pTransportInterface
-    private: @BridgeAbi\Callback: arg_getTimeFunction
-    private: @BridgeAbi\Callback: arg_userCallback
-    private: @BridgeAbi\Pointer: arg_pNetworkBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pTransportInterface
+    @BridgeAbi\Callback: arg_getTimeFunction
+    @BridgeAbi\Callback: arg_userCallback
+    @BridgeAbi\Pointer: arg_pNetworkBuffer
     required: context arg_pContext arg_pTransportInterface arg_getTimeFunction arg_userCallback arg_pNetworkBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pTransportInterface
@@ -2265,13 +2265,13 @@ C99Typed_capi_9490d2c3e51fdb36:
 
 # capi_113d7732d9142bd0 | MQTT_InitConnect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_113d7732d9142bd0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pConnectProperties
+    @: context
+    @BridgeAbi\Pointer: arg_pConnectProperties
     required: context arg_pConnectProperties
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pConnectProperties
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2279,16 +2279,16 @@ C99Typed_capi_113d7732d9142bd0:
 
 # capi_415dc71e34f909ca | MQTT_InitRetransmits | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_415dc71e34f909ca:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Callback: arg_storeFunction
-    private: @BridgeAbi\Callback: arg_retrieveFunction
-    private: @BridgeAbi\Callback: arg_clearFunction
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Callback: arg_storeFunction
+    @BridgeAbi\Callback: arg_retrieveFunction
+    @BridgeAbi\Callback: arg_clearFunction
     required: context arg_pContext arg_storeFunction arg_retrieveFunction arg_clearFunction
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_storeFunction
@@ -2299,19 +2299,19 @@ C99Typed_capi_415dc71e34f909ca:
 
 # capi_0121c0739081b371 | MQTT_InitStatefulQoS | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0121c0739081b371:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pOutgoingPublishRecords
-    private: size_t: arg_outgoingPublishCount
-    private: @BridgeAbi\Pointer: arg_pIncomingPublishRecords
-    private: size_t: arg_incomingPublishCount
-    private: @BridgeAbi\Pointer: arg_pAckPropsBuf
-    private: size_t: arg_ackPropsBufLength
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pOutgoingPublishRecords
+    size_t: arg_outgoingPublishCount
+    @BridgeAbi\Pointer: arg_pIncomingPublishRecords
+    size_t: arg_incomingPublishCount
+    @BridgeAbi\Pointer: arg_pAckPropsBuf
+    size_t: arg_ackPropsBufLength
     required: context arg_pContext arg_pOutgoingPublishRecords arg_outgoingPublishCount arg_pIncomingPublishRecords arg_incomingPublishCount arg_pAckPropsBuf arg_ackPropsBufLength
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pOutgoingPublishRecords
@@ -2325,17 +2325,17 @@ C99Typed_capi_0121c0739081b371:
 
 # capi_629031c47f1f59fa | MQTT_MatchTopic | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_629031c47f1f59fa:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pTopicName
-    private: size_t: arg_topicNameLength
-    private: @BridgeAbi\Pointer: arg_pTopicFilter
-    private: size_t: arg_topicFilterLength
-    private: @BridgeAbi\Pointer: arg_pIsMatch
+    @: context
+    @BridgeAbi\Pointer: arg_pTopicName
+    size_t: arg_topicNameLength
+    @BridgeAbi\Pointer: arg_pTopicFilter
+    size_t: arg_topicFilterLength
+    @BridgeAbi\Pointer: arg_pIsMatch
     required: context arg_pTopicName arg_topicNameLength arg_pTopicFilter arg_topicFilterLength arg_pIsMatch
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pTopicName
         argumentsVector[1] := arg_topicNameLength
@@ -2347,13 +2347,13 @@ C99Typed_capi_629031c47f1f59fa:
 
 # capi_a331a14a130a92ab | MQTT_Ping | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a331a14a130a92ab:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
     required: context arg_pContext
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pContext
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2361,15 +2361,15 @@ C99Typed_capi_a331a14a130a92ab:
 
 # capi_c7d4d4533a225913 | MQTT_ProcessIncomingPacketTypeAndLength | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7d4d4533a225913:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pBuffer
-    private: @BridgeAbi\Pointer: arg_pIndex
-    private: @BridgeAbi\Pointer: arg_pIncomingPacket
+    @: context
+    @BridgeAbi\Pointer: arg_pBuffer
+    @BridgeAbi\Pointer: arg_pIndex
+    @BridgeAbi\Pointer: arg_pIncomingPacket
     required: context arg_pBuffer arg_pIndex arg_pIncomingPacket
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pBuffer
         argumentsVector[1] := arg_pIndex
@@ -2379,13 +2379,13 @@ C99Typed_capi_c7d4d4533a225913:
 
 # capi_1a5922107cc84476 | MQTT_ProcessLoop | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a5922107cc84476:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
     required: context arg_pContext
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pContext
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2393,16 +2393,16 @@ C99Typed_capi_1a5922107cc84476:
 
 # capi_e77f66c41ce981fa | MQTT_Publish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e77f66c41ce981fa:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: u16: arg_packetId
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    u16: arg_packetId
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_pContext arg_pPublishInfo arg_packetId arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pPublishInfo
@@ -2413,14 +2413,14 @@ C99Typed_capi_e77f66c41ce981fa:
 
 # capi_c7ab69fbaf6e928b | MQTT_PublishToResend | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7ab69fbaf6e928b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMqttContext
-    private: @BridgeAbi\Pointer: arg_pCursor
+    @: context
+    @BridgeAbi\Pointer: arg_pMqttContext
+    @BridgeAbi\Pointer: arg_pCursor
     required: context arg_pMqttContext arg_pCursor
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pMqttContext
         argumentsVector[1] := arg_pCursor
@@ -2429,15 +2429,15 @@ C99Typed_capi_c7ab69fbaf6e928b:
 
 # capi_33f9218425ddcd0c | MQTT_PubrelToResend | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33f9218425ddcd0c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMqttContext
-    private: @BridgeAbi\Pointer: arg_pCursor
-    private: @BridgeAbi\Pointer: arg_pState
+    @: context
+    @BridgeAbi\Pointer: arg_pMqttContext
+    @BridgeAbi\Pointer: arg_pCursor
+    @BridgeAbi\Pointer: arg_pState
     required: context arg_pMqttContext arg_pCursor arg_pState
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMqttContext
         argumentsVector[1] := arg_pCursor
@@ -2447,13 +2447,13 @@ C99Typed_capi_33f9218425ddcd0c:
 
 # capi_0d2932f6e9ac996c | MQTT_ReceiveLoop | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0d2932f6e9ac996c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
     required: context arg_pContext
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pContext
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2461,14 +2461,14 @@ C99Typed_capi_0d2932f6e9ac996c:
 
 # capi_e79566c946346920 | MQTT_RemoveStateRecord | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e79566c946346920:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMqttContext
-    private: u16: arg_packetId
+    @: context
+    @BridgeAbi\Pointer: arg_pMqttContext
+    u16: arg_packetId
     required: context arg_pMqttContext arg_packetId
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pMqttContext
         argumentsVector[1] := arg_packetId
@@ -2477,15 +2477,15 @@ C99Typed_capi_e79566c946346920:
 
 # capi_25cd881128422a01 | MQTT_ReserveState | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_25cd881128422a01:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMqttContext
-    private: u16: arg_packetId
-    private: @BridgeAbi\NativeValue: arg_qos
+    @: context
+    @BridgeAbi\Pointer: arg_pMqttContext
+    u16: arg_packetId
+    @BridgeAbi\NativeValue: arg_qos
     required: context arg_pMqttContext arg_packetId arg_qos
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pMqttContext
         argumentsVector[1] := arg_packetId
@@ -2495,17 +2495,17 @@ C99Typed_capi_25cd881128422a01:
 
 # capi_444d9d9c84ecc699 | MQTT_SerializeAck | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_444d9d9c84ecc699:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
-    private: u8: arg_packetType
-    private: u16: arg_packetId
-    private: @BridgeAbi\Pointer: arg_pAckProperties
-    private: @BridgeAbi\Pointer: arg_pReasonCode
+    @: context
+    @BridgeAbi\Pointer: arg_pFixedBuffer
+    u8: arg_packetType
+    u16: arg_packetId
+    @BridgeAbi\Pointer: arg_pAckProperties
+    @BridgeAbi\Pointer: arg_pReasonCode
     required: context arg_pFixedBuffer arg_packetType arg_packetId arg_pAckProperties arg_pReasonCode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pFixedBuffer
         argumentsVector[1] := arg_packetType
@@ -2517,18 +2517,18 @@ C99Typed_capi_444d9d9c84ecc699:
 
 # capi_a2636d6222da806e | MQTT_SerializeConnect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a2636d6222da806e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pConnectInfo
-    private: @BridgeAbi\Pointer: arg_pWillInfo
-    private: @BridgeAbi\Pointer: arg_pConnectProperties
-    private: @BridgeAbi\Pointer: arg_pWillProperties
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pConnectInfo
+    @BridgeAbi\Pointer: arg_pWillInfo
+    @BridgeAbi\Pointer: arg_pConnectProperties
+    @BridgeAbi\Pointer: arg_pWillProperties
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pFixedBuffer
     required: context arg_pConnectInfo arg_pWillInfo arg_pConnectProperties arg_pWillProperties arg_remainingLength arg_pFixedBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pConnectInfo
         argumentsVector[1] := arg_pWillInfo
@@ -2541,16 +2541,16 @@ C99Typed_capi_a2636d6222da806e:
 
 # capi_9ee650ab19994f55 | MQTT_SerializeDisconnect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9ee650ab19994f55:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pDisconnectProperties
-    private: @BridgeAbi\Pointer: arg_pReasonCode
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pDisconnectProperties
+    @BridgeAbi\Pointer: arg_pReasonCode
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pFixedBuffer
     required: context arg_pDisconnectProperties arg_pReasonCode arg_remainingLength arg_pFixedBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pDisconnectProperties
         argumentsVector[1] := arg_pReasonCode
@@ -2561,14 +2561,14 @@ C99Typed_capi_9ee650ab19994f55:
 
 # capi_27b90dde8054491a | MQTT_SerializeMQTTVec | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_27b90dde8054491a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pAllocatedMem
-    private: @BridgeAbi\Pointer: arg_pVec
+    @: context
+    @BridgeAbi\Pointer: arg_pAllocatedMem
+    @BridgeAbi\Pointer: arg_pVec
     required: context arg_pAllocatedMem arg_pVec
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pAllocatedMem
         argumentsVector[1] := arg_pVec
@@ -2577,13 +2577,13 @@ C99Typed_capi_27b90dde8054491a:
 
 # capi_0689370d10704bef | MQTT_SerializePingreq | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0689370d10704bef:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pFixedBuffer
     required: context arg_pFixedBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pFixedBuffer
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2591,17 +2591,17 @@ C99Typed_capi_0689370d10704bef:
 
 # capi_6aa76bec08a441b6 | MQTT_SerializePublish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6aa76bec08a441b6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: @BridgeAbi\Pointer: arg_pPublishProperties
-    private: u16: arg_packetId
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    @BridgeAbi\Pointer: arg_pPublishProperties
+    u16: arg_packetId
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pFixedBuffer
     required: context arg_pPublishInfo arg_pPublishProperties arg_packetId arg_remainingLength arg_pFixedBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pPublishInfo
         argumentsVector[1] := arg_pPublishProperties
@@ -2613,18 +2613,18 @@ C99Typed_capi_6aa76bec08a441b6:
 
 # capi_ea8ea10bc5c8b4b6 | MQTT_SerializePublishHeader | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ea8ea10bc5c8b4b6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: @BridgeAbi\Pointer: arg_pPublishProperties
-    private: u16: arg_packetId
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
-    private: @BridgeAbi\Pointer: arg_pHeaderSize
+    @: context
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    @BridgeAbi\Pointer: arg_pPublishProperties
+    u16: arg_packetId
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pFixedBuffer
+    @BridgeAbi\Pointer: arg_pHeaderSize
     required: context arg_pPublishInfo arg_pPublishProperties arg_packetId arg_remainingLength arg_pFixedBuffer arg_pHeaderSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pPublishInfo
         argumentsVector[1] := arg_pPublishProperties
@@ -2637,16 +2637,16 @@ C99Typed_capi_ea8ea10bc5c8b4b6:
 
 # capi_938530d19bceb4f7 | MQTT_SerializePublishHeaderWithoutTopic | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_938530d19bceb4f7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pBuffer
-    private: @BridgeAbi\Pointer: arg_headerSize
+    @: context
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pBuffer
+    @BridgeAbi\Pointer: arg_headerSize
     required: context arg_pPublishInfo arg_remainingLength arg_pBuffer arg_headerSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pPublishInfo
         argumentsVector[1] := arg_remainingLength
@@ -2657,18 +2657,18 @@ C99Typed_capi_938530d19bceb4f7:
 
 # capi_265485ba9a9cc30f | MQTT_SerializeSubscribe | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_265485ba9a9cc30f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSubscriptionList
-    private: size_t: arg_subscriptionCount
-    private: @BridgeAbi\Pointer: arg_pSubscribeProperties
-    private: u16: arg_packetId
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pSubscriptionList
+    size_t: arg_subscriptionCount
+    @BridgeAbi\Pointer: arg_pSubscribeProperties
+    u16: arg_packetId
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pFixedBuffer
     required: context arg_pSubscriptionList arg_subscriptionCount arg_pSubscribeProperties arg_packetId arg_remainingLength arg_pFixedBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pSubscriptionList
         argumentsVector[1] := arg_subscriptionCount
@@ -2681,18 +2681,18 @@ C99Typed_capi_265485ba9a9cc30f:
 
 # capi_c4646e035c9f179a | MQTT_SerializeUnsubscribe | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c4646e035c9f179a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pSubscriptionList
-    private: size_t: arg_subscriptionCount
-    private: @BridgeAbi\Pointer: arg_pUnsubscribeProperties
-    private: u16: arg_packetId
-    private: u32: arg_remainingLength
-    private: @BridgeAbi\Pointer: arg_pFixedBuffer
+    @: context
+    @BridgeAbi\Pointer: arg_pSubscriptionList
+    size_t: arg_subscriptionCount
+    @BridgeAbi\Pointer: arg_pUnsubscribeProperties
+    u16: arg_packetId
+    u32: arg_remainingLength
+    @BridgeAbi\Pointer: arg_pFixedBuffer
     required: context arg_pSubscriptionList arg_subscriptionCount arg_pUnsubscribeProperties arg_packetId arg_remainingLength arg_pFixedBuffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_pSubscriptionList
         argumentsVector[1] := arg_subscriptionCount
@@ -2705,14 +2705,14 @@ C99Typed_capi_c4646e035c9f179a:
 
 # capi_4d65f54fae9159ac | MQTT_SkipNextProperty | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4d65f54fae9159ac:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_currentIndex
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_currentIndex
     required: context arg_pPropertyBuilder arg_currentIndex
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_currentIndex
@@ -2721,13 +2721,13 @@ C99Typed_capi_4d65f54fae9159ac:
 
 # capi_bda955c889a987e4 | MQTT_State_strerror | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bda955c889a987e4:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_state
+    @: context
+    @BridgeAbi\NativeValue: arg_state
     required: context arg_state
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_state
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2735,13 +2735,13 @@ C99Typed_capi_bda955c889a987e4:
 
 # capi_e18f22aa6bc5b44f | MQTT_Status_strerror | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e18f22aa6bc5b44f:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_status
+    @: context
+    @BridgeAbi\NativeValue: arg_status
     required: context arg_status
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_status
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2749,17 +2749,17 @@ C99Typed_capi_e18f22aa6bc5b44f:
 
 # capi_03699fb2de384032 | MQTT_Subscribe | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_03699fb2de384032:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pSubscriptionList
-    private: size_t: arg_subscriptionCount
-    private: u16: arg_packetId
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pSubscriptionList
+    size_t: arg_subscriptionCount
+    u16: arg_packetId
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_pContext arg_pSubscriptionList arg_subscriptionCount arg_packetId arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pSubscriptionList
@@ -2771,17 +2771,17 @@ C99Typed_capi_03699fb2de384032:
 
 # capi_24bb9501aa341744 | MQTT_Unsubscribe | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_24bb9501aa341744:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pContext
-    private: @BridgeAbi\Pointer: arg_pSubscriptionList
-    private: size_t: arg_subscriptionCount
-    private: u16: arg_packetId
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pContext
+    @BridgeAbi\Pointer: arg_pSubscriptionList
+    size_t: arg_subscriptionCount
+    u16: arg_packetId
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_pContext arg_pSubscriptionList arg_subscriptionCount arg_packetId arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pContext
         argumentsVector[1] := arg_pSubscriptionList
@@ -2793,14 +2793,14 @@ C99Typed_capi_24bb9501aa341744:
 
 # capi_bcd4ef9be2a65be0 | MQTT_UpdateDuplicatePublishFlag | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bcd4ef9be2a65be0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pHeader
-    private: _Bool: arg_set
+    @: context
+    @BridgeAbi\Pointer: arg_pHeader
+    _Bool: arg_set
     required: context arg_pHeader arg_set
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pHeader
         argumentsVector[1] := arg_set
@@ -2809,17 +2809,17 @@ C99Typed_capi_bcd4ef9be2a65be0:
 
 # capi_636a1cb2ae4111e0 | MQTT_UpdateStateAck | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_636a1cb2ae4111e0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMqttContext
-    private: u16: arg_packetId
-    private: @BridgeAbi\NativeValue: arg_packetType
-    private: @BridgeAbi\NativeValue: arg_opType
-    private: @BridgeAbi\Pointer: arg_pNewState
+    @: context
+    @BridgeAbi\Pointer: arg_pMqttContext
+    u16: arg_packetId
+    @BridgeAbi\NativeValue: arg_packetType
+    @BridgeAbi\NativeValue: arg_opType
+    @BridgeAbi\Pointer: arg_pNewState
     required: context arg_pMqttContext arg_packetId arg_packetType arg_opType arg_pNewState
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pMqttContext
         argumentsVector[1] := arg_packetId
@@ -2831,17 +2831,17 @@ C99Typed_capi_636a1cb2ae4111e0:
 
 # capi_1e182755fee5f5cd | MQTT_UpdateStatePublish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1e182755fee5f5cd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pMqttContext
-    private: u16: arg_packetId
-    private: @BridgeAbi\NativeValue: arg_opType
-    private: @BridgeAbi\NativeValue: arg_qos
-    private: @BridgeAbi\Pointer: arg_pNewState
+    @: context
+    @BridgeAbi\Pointer: arg_pMqttContext
+    u16: arg_packetId
+    @BridgeAbi\NativeValue: arg_opType
+    @BridgeAbi\NativeValue: arg_qos
+    @BridgeAbi\Pointer: arg_pNewState
     required: context arg_pMqttContext arg_packetId arg_opType arg_qos arg_pNewState
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pMqttContext
         argumentsVector[1] := arg_packetId
@@ -2853,15 +2853,15 @@ C99Typed_capi_1e182755fee5f5cd:
 
 # capi_538191ebd0e4a50f | MQTT_ValidateConnectProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_538191ebd0e4a50f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
-    private: @BridgeAbi\Pointer: arg_isRequestProblemInfoSet
-    private: @BridgeAbi\Pointer: arg_pPacketMaxSizeValue
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @BridgeAbi\Pointer: arg_isRequestProblemInfoSet
+    @BridgeAbi\Pointer: arg_pPacketMaxSizeValue
     required: context arg_pPropertyBuilder arg_isRequestProblemInfoSet arg_pPacketMaxSizeValue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pPropertyBuilder
         argumentsVector[1] := arg_isRequestProblemInfoSet
@@ -2871,14 +2871,14 @@ C99Typed_capi_538191ebd0e4a50f:
 
 # capi_9c32cba12688eeba | MQTT_ValidateDisconnectProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9c32cba12688eeba:
-    private: @: context
-    private: u32: arg_connectSessionExpiry
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    u32: arg_connectSessionExpiry
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_connectSessionExpiry arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_connectSessionExpiry
         argumentsVector[1] := arg_pPropertyBuilder
@@ -2887,13 +2887,13 @@ C99Typed_capi_9c32cba12688eeba:
 
 # capi_d0381a9f9e922e05 | MQTT_ValidatePublishAckProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d0381a9f9e922e05:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pPropertyBuilder
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2901,17 +2901,17 @@ C99Typed_capi_d0381a9f9e922e05:
 
 # capi_b41a2e035354b90f | MQTT_ValidatePublishParams | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b41a2e035354b90f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPublishInfo
-    private: u8: arg_retainAvailable
-    private: u8: arg_maxQos
-    private: u16: arg_topicAlias
-    private: u32: arg_maxPacketSize
+    @: context
+    @BridgeAbi\Pointer: arg_pPublishInfo
+    u8: arg_retainAvailable
+    u8: arg_maxQos
+    u16: arg_topicAlias
+    u32: arg_maxPacketSize
     required: context arg_pPublishInfo arg_retainAvailable arg_maxQos arg_topicAlias arg_maxPacketSize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pPublishInfo
         argumentsVector[1] := arg_retainAvailable
@@ -2923,15 +2923,15 @@ C99Typed_capi_b41a2e035354b90f:
 
 # capi_3be22df7f6a27719 | MQTT_ValidatePublishProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3be22df7f6a27719:
-    private: @: context
-    private: u16: arg_serverTopicAliasMax
-    private: @BridgeAbi\Pointer: arg_propBuilder
-    private: @BridgeAbi\Pointer: arg_topicAlias
+    @: context
+    u16: arg_serverTopicAliasMax
+    @BridgeAbi\Pointer: arg_propBuilder
+    @BridgeAbi\Pointer: arg_topicAlias
     required: context arg_serverTopicAliasMax arg_propBuilder arg_topicAlias
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_serverTopicAliasMax
         argumentsVector[1] := arg_propBuilder
@@ -2941,14 +2941,14 @@ C99Typed_capi_3be22df7f6a27719:
 
 # capi_b0dfb4fc79c2b83c | MQTT_ValidateSubscribeProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b0dfb4fc79c2b83c:
-    private: @: context
-    private: _Bool: arg_isSubscriptionIdAvailable
-    private: @BridgeAbi\Pointer: arg_propBuilder
+    @: context
+    _Bool: arg_isSubscriptionIdAvailable
+    @BridgeAbi\Pointer: arg_propBuilder
     required: context arg_isSubscriptionIdAvailable arg_propBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_isSubscriptionIdAvailable
         argumentsVector[1] := arg_propBuilder
@@ -2957,13 +2957,13 @@ C99Typed_capi_b0dfb4fc79c2b83c:
 
 # capi_3e23495357a397c9 | MQTT_ValidateUnsubscribeProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3e23495357a397c9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pPropertyBuilder
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2971,13 +2971,13 @@ C99Typed_capi_3e23495357a397c9:
 
 # capi_de7bafee284594c3 | MQTT_ValidateWillProperties | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_de7bafee284594c3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropertyBuilder
+    @: context
+    @BridgeAbi\Pointer: arg_pPropertyBuilder
     required: context arg_pPropertyBuilder
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pPropertyBuilder
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2985,14 +2985,14 @@ C99Typed_capi_de7bafee284594c3:
 
 # capi_67837a5665a0b094 | updateContextWithConnectProps | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_67837a5665a0b094:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pPropBuilder
-    private: @BridgeAbi\Pointer: arg_pConnectProperties
+    @: context
+    @BridgeAbi\Pointer: arg_pPropBuilder
+    @BridgeAbi\Pointer: arg_pConnectProperties
     required: context arg_pPropBuilder arg_pConnectProperties
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pPropBuilder
         argumentsVector[1] := arg_pConnectProperties

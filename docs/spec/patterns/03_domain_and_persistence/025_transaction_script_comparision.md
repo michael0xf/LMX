@@ -27,7 +27,8 @@ Transfer:
         db\write(fromId; a - amount)
         db\write(toId; b + amount)
     execute:
-        db\atomic(body := body)
+        throws: copy(partial\throws)
+        db\atomic(body := partial(body; (db; fromId; toId; amount)))
 ```
 
 db.atomic вызывает body синхронно; readLocked блокирует нужную строку до конца транзакции. В сценарии fromId < toId; для общего случая нужен единый порядок захвата. Все db-методы — порт адаптера. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явно именованная передача сохраняет callback/контейнер целиком и исключает неоднозначность W/E.
@@ -88,8 +89,8 @@ db.atomic вызывает body синхронно; readLocked блокируе�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 232 | 15 |
-| Python | <span style="color:#176233"><u>222</u></span> | 8 |
+| LMX | 292 | 16 |
+| Python | 222 | 8 |
 | C# | 387 | 16 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).

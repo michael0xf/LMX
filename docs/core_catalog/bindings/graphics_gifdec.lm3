@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/graphics_gifdec.lmx; CallRequest validation is per entry.
 C99Calls_graphics_gifdec:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_4de055fe79192dc9:
@@ -61,13 +61,13 @@ C99Calls_graphics_gifdec:
 
 # capi_4de055fe79192dc9 | gd_close_gif | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4de055fe79192dc9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_gif
+    @: context
+    @BridgeAbi\Pointer: arg_gif
     required: context arg_gif
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_gif
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -75,13 +75,13 @@ C99Typed_capi_4de055fe79192dc9:
 
 # capi_d4936fc32c91ea9e | gd_get_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d4936fc32c91ea9e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_gif
+    @: context
+    @BridgeAbi\Pointer: arg_gif
     required: context arg_gif
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_gif
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -89,14 +89,14 @@ C99Typed_capi_d4936fc32c91ea9e:
 
 # capi_f3edcc8f2606fd75 | gd_is_bgcolor | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f3edcc8f2606fd75:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_gif
-    private: @BridgeAbi\NativeArray: arg_color
+    @: context
+    @BridgeAbi\Pointer: arg_gif
+    @BridgeAbi\NativeArray: arg_color
     required: context arg_gif arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_gif
         argumentsVector[1] := arg_color
@@ -105,13 +105,13 @@ C99Typed_capi_f3edcc8f2606fd75:
 
 # capi_3f53eb9c0fa1f275 | gd_open_gif | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3f53eb9c0fa1f275:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_fname
+    @: context
+    @BridgeAbi\Pointer: arg_fname
     required: context arg_fname
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_fname
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -119,14 +119,14 @@ C99Typed_capi_3f53eb9c0fa1f275:
 
 # capi_7201a249ce2ea2f3 | gd_render_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7201a249ce2ea2f3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_gif
-    private: @BridgeAbi\Pointer: arg_buffer
+    @: context
+    @BridgeAbi\Pointer: arg_gif
+    @BridgeAbi\Pointer: arg_buffer
     required: context arg_gif arg_buffer
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_gif
         argumentsVector[1] := arg_buffer
@@ -135,13 +135,13 @@ C99Typed_capi_7201a249ce2ea2f3:
 
 # capi_873df9178571cf2c | gd_rewind | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_873df9178571cf2c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_gif
+    @: context
+    @BridgeAbi\Pointer: arg_gif
     required: context arg_gif
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_gif
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

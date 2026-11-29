@@ -31,7 +31,7 @@ Application:
     @: save
     return: int
     submit:
-        save()
+        save(order := order)
         return: order\total()
     demo:
         return: submit(Order; Repository\save)
@@ -96,7 +96,7 @@ func demo() int { return submit(&Order{3, 10}, &Memory{}) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | <span style="color:#176233"><u>222</u></span> | 20 |
+| LMX | 234 | 20 |
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 

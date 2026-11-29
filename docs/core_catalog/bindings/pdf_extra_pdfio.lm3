@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/pdf_extra_pdfio.lmx; CallRequest validation is per entry.
 C99Calls_pdf_extra_pdfio:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_1b3155b96ef3418e:
@@ -1969,14 +1969,14 @@ C99Calls_pdf_extra_pdfio:
 
 # capi_1b3155b96ef3418e | pdfioArrayAppendArray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1b3155b96ef3418e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -1985,15 +1985,15 @@ C99Typed_capi_1b3155b96ef3418e:
 
 # capi_a3a65ca1df58d5a9 | pdfioArrayAppendBinary | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a3a65ca1df58d5a9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_value
-    private: size_t: arg_valuelen
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_value
+    size_t: arg_valuelen
     required: context arg_a arg_value arg_valuelen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2003,14 +2003,14 @@ C99Typed_capi_a3a65ca1df58d5a9:
 
 # capi_f12ec090c48c204c | pdfioArrayAppendBoolean | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f12ec090c48c204c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: _Bool: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    _Bool: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2019,14 +2019,14 @@ C99Typed_capi_f12ec090c48c204c:
 
 # capi_49584214d88253d8 | pdfioArrayAppendDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_49584214d88253d8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Scalar: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Scalar: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2035,14 +2035,14 @@ C99Typed_capi_49584214d88253d8:
 
 # capi_e09a975179ac17a8 | pdfioArrayAppendDict | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e09a975179ac17a8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2051,14 +2051,14 @@ C99Typed_capi_e09a975179ac17a8:
 
 # capi_13175d3256cdc4bb | pdfioArrayAppendName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_13175d3256cdc4bb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2067,14 +2067,14 @@ C99Typed_capi_13175d3256cdc4bb:
 
 # capi_e52d5a6fcb4db201 | pdfioArrayAppendNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e52d5a6fcb4db201:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: double: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    double: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2083,14 +2083,14 @@ C99Typed_capi_e52d5a6fcb4db201:
 
 # capi_0659fad67cedef73 | pdfioArrayAppendObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0659fad67cedef73:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2099,14 +2099,14 @@ C99Typed_capi_0659fad67cedef73:
 
 # capi_d88155222432ef01 | pdfioArrayAppendString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d88155222432ef01:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    @BridgeAbi\Pointer: arg_value
     required: context arg_a arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_value
@@ -2115,14 +2115,14 @@ C99Typed_capi_d88155222432ef01:
 
 # capi_9b6df76da86683ba | pdfioArrayCopy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9b6df76da86683ba:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_a
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_a
     required: context arg_pdf arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_a
@@ -2131,13 +2131,13 @@ C99Typed_capi_9b6df76da86683ba:
 
 # capi_0a9d87dfcc2ecb2b | pdfioArrayCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0a9d87dfcc2ecb2b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2145,14 +2145,14 @@ C99Typed_capi_0a9d87dfcc2ecb2b:
 
 # capi_6a19a7e1fd01e939 | pdfioArrayCreateColorFromICCObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6a19a7e1fd01e939:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_icc_object
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_icc_object
     required: context arg_pdf arg_icc_object
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_icc_object
@@ -2161,17 +2161,17 @@ C99Typed_capi_6a19a7e1fd01e939:
 
 # capi_0cc06e5fcf141931 | pdfioArrayCreateColorFromMatrix | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0cc06e5fcf141931:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_num_colors
-    private: double: arg_gamma
-    private: @BridgeAbi\NativeArray: arg_matrix
-    private: @BridgeAbi\NativeArray: arg_white_point
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_num_colors
+    double: arg_gamma
+    @BridgeAbi\NativeArray: arg_matrix
+    @BridgeAbi\NativeArray: arg_white_point
     required: context arg_pdf arg_num_colors arg_gamma arg_matrix arg_white_point
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_num_colors
@@ -2183,15 +2183,15 @@ C99Typed_capi_0cc06e5fcf141931:
 
 # capi_d8c292ef14facb46 | pdfioArrayCreateColorFromPalette | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d8c292ef14facb46:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_num_colors
-    private: @BridgeAbi\Pointer: arg_colors
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_num_colors
+    @BridgeAbi\Pointer: arg_colors
     required: context arg_pdf arg_num_colors arg_colors
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_num_colors
@@ -2201,23 +2201,23 @@ C99Typed_capi_d8c292ef14facb46:
 
 # capi_c0d0ef9dd3498f50 | pdfioArrayCreateColorFromPrimaries | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c0d0ef9dd3498f50:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_num_colors
-    private: double: arg_gamma
-    private: double: arg_wx
-    private: double: arg_wy
-    private: double: arg_rx
-    private: double: arg_ry
-    private: double: arg_gx
-    private: double: arg_gy
-    private: double: arg_bx
-    private: double: arg_by
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_num_colors
+    double: arg_gamma
+    double: arg_wx
+    double: arg_wy
+    double: arg_rx
+    double: arg_ry
+    double: arg_gx
+    double: arg_gy
+    double: arg_bx
+    double: arg_by
     required: context arg_pdf arg_num_colors arg_gamma arg_wx arg_wy arg_rx arg_ry arg_gx arg_gy arg_bx arg_by
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 11)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_num_colors
@@ -2235,15 +2235,15 @@ C99Typed_capi_c0d0ef9dd3498f50:
 
 # capi_b18764a8e7aae02e | pdfioArrayCreateColorFromStandard | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b18764a8e7aae02e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_num_colors
-    private: @BridgeAbi\NativeValue: arg_cs
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_num_colors
+    @BridgeAbi\NativeValue: arg_cs
     required: context arg_pdf arg_num_colors arg_cs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_num_colors
@@ -2253,14 +2253,14 @@ C99Typed_capi_b18764a8e7aae02e:
 
 # capi_ed3b6f95970ba498 | pdfioArrayGetArray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ed3b6f95970ba498:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2269,15 +2269,15 @@ C99Typed_capi_ed3b6f95970ba498:
 
 # capi_d4c001a8b27eb874 | pdfioArrayGetBinary | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d4c001a8b27eb874:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
-    private: @BridgeAbi\Pointer: arg_length
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
+    @BridgeAbi\Pointer: arg_length
     required: context arg_a arg_n arg_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2287,14 +2287,14 @@ C99Typed_capi_d4c001a8b27eb874:
 
 # capi_855bfcc9408afd67 | pdfioArrayGetBoolean | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_855bfcc9408afd67:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2303,14 +2303,14 @@ C99Typed_capi_855bfcc9408afd67:
 
 # capi_ba3175cdd74c1cd2 | pdfioArrayGetDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ba3175cdd74c1cd2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2319,14 +2319,14 @@ C99Typed_capi_ba3175cdd74c1cd2:
 
 # capi_0013afe182a653e5 | pdfioArrayGetDict | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0013afe182a653e5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2335,14 +2335,14 @@ C99Typed_capi_0013afe182a653e5:
 
 # capi_b42190da4c35685d | pdfioArrayGetName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b42190da4c35685d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2351,14 +2351,14 @@ C99Typed_capi_b42190da4c35685d:
 
 # capi_644109ee9227e8f5 | pdfioArrayGetNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_644109ee9227e8f5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2367,14 +2367,14 @@ C99Typed_capi_644109ee9227e8f5:
 
 # capi_5a377cfc177162a5 | pdfioArrayGetObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5a377cfc177162a5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2383,13 +2383,13 @@ C99Typed_capi_5a377cfc177162a5:
 
 # capi_98004f45defe6c26 | pdfioArrayGetSize | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_98004f45defe6c26:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
+    @: context
+    @BridgeAbi\Pointer: arg_a
     required: context arg_a
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_a
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2397,14 +2397,14 @@ C99Typed_capi_98004f45defe6c26:
 
 # capi_ad8f8df992374a2f | pdfioArrayGetString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ad8f8df992374a2f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2413,14 +2413,14 @@ C99Typed_capi_ad8f8df992374a2f:
 
 # capi_1a762650a2955b6b | pdfioArrayGetType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a762650a2955b6b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2429,14 +2429,14 @@ C99Typed_capi_1a762650a2955b6b:
 
 # capi_8d8fa98a07dbc8d8 | pdfioArrayRemove | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8d8fa98a07dbc8d8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_a
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_a
+    size_t: arg_n
     required: context arg_a arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_a
         argumentsVector[1] := arg_n
@@ -2445,15 +2445,15 @@ C99Typed_capi_8d8fa98a07dbc8d8:
 
 # capi_fe05d65dab9bdebe | pdfioContentBeginMarked | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fe05d65dab9bdebe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_tag
-    private: @BridgeAbi\Pointer: arg_dict
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_tag
+    @BridgeAbi\Pointer: arg_dict
     required: context arg_st arg_tag arg_dict
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_tag
@@ -2463,14 +2463,14 @@ C99Typed_capi_fe05d65dab9bdebe:
 
 # capi_736ccbbdc5748892 | pdfioContentClip | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_736ccbbdc5748892:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: _Bool: arg_even_odd
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    _Bool: arg_even_odd
     required: context arg_st arg_even_odd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_even_odd
@@ -2479,18 +2479,18 @@ C99Typed_capi_736ccbbdc5748892:
 
 # capi_f804db2d77f5232a | pdfioContentDrawImage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f804db2d77f5232a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_name
-    private: double: arg_x
-    private: double: arg_y
-    private: double: arg_w
-    private: double: arg_h
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_name
+    double: arg_x
+    double: arg_y
+    double: arg_w
+    double: arg_h
     required: context arg_st arg_name arg_x arg_y arg_w arg_h
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_name
@@ -2503,13 +2503,13 @@ C99Typed_capi_f804db2d77f5232a:
 
 # capi_2931cb3a9b38fa9b | pdfioContentEndMarked | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2931cb3a9b38fa9b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2517,14 +2517,14 @@ C99Typed_capi_2931cb3a9b38fa9b:
 
 # capi_62290b2cd4956539 | pdfioContentFill | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_62290b2cd4956539:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: _Bool: arg_even_odd
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    _Bool: arg_even_odd
     required: context arg_st arg_even_odd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_even_odd
@@ -2533,14 +2533,14 @@ C99Typed_capi_62290b2cd4956539:
 
 # capi_8a825eddf831991a | pdfioContentFillAndStroke | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8a825eddf831991a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: _Bool: arg_even_odd
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    _Bool: arg_even_odd
     required: context arg_st arg_even_odd
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_even_odd
@@ -2549,14 +2549,14 @@ C99Typed_capi_8a825eddf831991a:
 
 # capi_e76f9d4d5575d852 | pdfioContentMatrixConcat | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e76f9d4d5575d852:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\NativeValue: arg_m
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\NativeValue: arg_m
     required: context arg_st arg_m
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_m
@@ -2565,14 +2565,14 @@ C99Typed_capi_e76f9d4d5575d852:
 
 # capi_2403ecd85f2ab93d | pdfioContentMatrixRotate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2403ecd85f2ab93d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_degrees
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_degrees
     required: context arg_st arg_degrees
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_degrees
@@ -2581,15 +2581,15 @@ C99Typed_capi_2403ecd85f2ab93d:
 
 # capi_a35cc59cd2011c96 | pdfioContentMatrixScale | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a35cc59cd2011c96:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_sx
-    private: double: arg_sy
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_sx
+    double: arg_sy
     required: context arg_st arg_sx arg_sy
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_sx
@@ -2599,15 +2599,15 @@ C99Typed_capi_a35cc59cd2011c96:
 
 # capi_f3e2895601f52d91 | pdfioContentMatrixTranslate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f3e2895601f52d91:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_tx
-    private: double: arg_ty
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_tx
+    double: arg_ty
     required: context arg_st arg_tx arg_ty
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_tx
@@ -2617,13 +2617,13 @@ C99Typed_capi_f3e2895601f52d91:
 
 # capi_2b074edc7cba1d7b | pdfioContentPathClose | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2b074edc7cba1d7b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2631,19 +2631,19 @@ C99Typed_capi_2b074edc7cba1d7b:
 
 # capi_2400790a543ab6c5 | pdfioContentPathCurve | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2400790a543ab6c5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_x1
-    private: double: arg_y1
-    private: double: arg_x2
-    private: double: arg_y2
-    private: double: arg_x3
-    private: double: arg_y3
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_x1
+    double: arg_y1
+    double: arg_x2
+    double: arg_y2
+    double: arg_x3
+    double: arg_y3
     required: context arg_st arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_x1
@@ -2657,17 +2657,17 @@ C99Typed_capi_2400790a543ab6c5:
 
 # capi_05c139fa17f813f9 | pdfioContentPathCurve13 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_05c139fa17f813f9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_x1
-    private: double: arg_y1
-    private: double: arg_x3
-    private: double: arg_y3
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_x1
+    double: arg_y1
+    double: arg_x3
+    double: arg_y3
     required: context arg_st arg_x1 arg_y1 arg_x3 arg_y3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_x1
@@ -2679,17 +2679,17 @@ C99Typed_capi_05c139fa17f813f9:
 
 # capi_59db04057fa6c94d | pdfioContentPathCurve23 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_59db04057fa6c94d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_x2
-    private: double: arg_y2
-    private: double: arg_x3
-    private: double: arg_y3
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_x2
+    double: arg_y2
+    double: arg_x3
+    double: arg_y3
     required: context arg_st arg_x2 arg_y2 arg_x3 arg_y3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_x2
@@ -2701,13 +2701,13 @@ C99Typed_capi_59db04057fa6c94d:
 
 # capi_142547a1f5f81c48 | pdfioContentPathEnd | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_142547a1f5f81c48:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2715,15 +2715,15 @@ C99Typed_capi_142547a1f5f81c48:
 
 # capi_6dc1da7d167950b7 | pdfioContentPathLineTo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6dc1da7d167950b7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_x
-    private: double: arg_y
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_x
+    double: arg_y
     required: context arg_st arg_x arg_y
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_x
@@ -2733,15 +2733,15 @@ C99Typed_capi_6dc1da7d167950b7:
 
 # capi_7151ed5598ab2762 | pdfioContentPathMoveTo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7151ed5598ab2762:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_x
-    private: double: arg_y
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_x
+    double: arg_y
     required: context arg_st arg_x arg_y
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_x
@@ -2751,17 +2751,17 @@ C99Typed_capi_7151ed5598ab2762:
 
 # capi_21145a614bd24101 | pdfioContentPathRect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_21145a614bd24101:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_x
-    private: double: arg_y
-    private: double: arg_width
-    private: double: arg_height
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_x
+    double: arg_y
+    double: arg_width
+    double: arg_height
     required: context arg_st arg_x arg_y arg_width arg_height
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_x
@@ -2773,13 +2773,13 @@ C99Typed_capi_21145a614bd24101:
 
 # capi_b98461d5b6852b6d | pdfioContentRestore | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b98461d5b6852b6d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2787,13 +2787,13 @@ C99Typed_capi_b98461d5b6852b6d:
 
 # capi_4f83d7353c43eb0f | pdfioContentSave | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4f83d7353c43eb0f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -2801,16 +2801,16 @@ C99Typed_capi_4f83d7353c43eb0f:
 
 # capi_69971e4747beb8d0 | pdfioContentSetDashPattern | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_69971e4747beb8d0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_phase
-    private: double: arg_on
-    private: double: arg_off
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_phase
+    double: arg_on
+    double: arg_off
     required: context arg_st arg_phase arg_on arg_off
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_phase
@@ -2821,17 +2821,17 @@ C99Typed_capi_69971e4747beb8d0:
 
 # capi_f23cadd76c510abc | pdfioContentSetFillColorDeviceCMYK | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f23cadd76c510abc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_c
-    private: double: arg_m
-    private: double: arg_y
-    private: double: arg_k
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_c
+    double: arg_m
+    double: arg_y
+    double: arg_k
     required: context arg_st arg_c arg_m arg_y arg_k
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_c
@@ -2843,14 +2843,14 @@ C99Typed_capi_f23cadd76c510abc:
 
 # capi_5c45572c435e16bc | pdfioContentSetFillColorDeviceGray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5c45572c435e16bc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_g
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_g
     required: context arg_st arg_g
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_g
@@ -2859,16 +2859,16 @@ C99Typed_capi_5c45572c435e16bc:
 
 # capi_0941b04df0008f97 | pdfioContentSetFillColorDeviceRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0941b04df0008f97:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_r
-    private: double: arg_g
-    private: double: arg_b
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_r
+    double: arg_g
+    double: arg_b
     required: context arg_st arg_r arg_g arg_b
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_r
@@ -2879,14 +2879,14 @@ C99Typed_capi_0941b04df0008f97:
 
 # capi_3617514c1a1f72d2 | pdfioContentSetFillColorGray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3617514c1a1f72d2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_g
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_g
     required: context arg_st arg_g
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_g
@@ -2895,16 +2895,16 @@ C99Typed_capi_3617514c1a1f72d2:
 
 # capi_6fa5184ba3e03fa0 | pdfioContentSetFillColorRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6fa5184ba3e03fa0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_r
-    private: double: arg_g
-    private: double: arg_b
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_r
+    double: arg_g
+    double: arg_b
     required: context arg_st arg_r arg_g arg_b
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_r
@@ -2915,14 +2915,14 @@ C99Typed_capi_6fa5184ba3e03fa0:
 
 # capi_14e2a08904d3f6f9 | pdfioContentSetFillColorSpace | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_14e2a08904d3f6f9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_name
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_name
     required: context arg_st arg_name
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_name
@@ -2931,14 +2931,14 @@ C99Typed_capi_14e2a08904d3f6f9:
 
 # capi_717bc506cd33f850 | pdfioContentSetFlatness | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_717bc506cd33f850:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_f
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_f
     required: context arg_st arg_f
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_f
@@ -2947,14 +2947,14 @@ C99Typed_capi_717bc506cd33f850:
 
 # capi_a1aa5ddfe4ff2e85 | pdfioContentSetLineCap | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a1aa5ddfe4ff2e85:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\NativeValue: arg_lc
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\NativeValue: arg_lc
     required: context arg_st arg_lc
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_lc
@@ -2963,14 +2963,14 @@ C99Typed_capi_a1aa5ddfe4ff2e85:
 
 # capi_71e76462834d4d55 | pdfioContentSetLineJoin | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_71e76462834d4d55:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\NativeValue: arg_lj
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\NativeValue: arg_lj
     required: context arg_st arg_lj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_lj
@@ -2979,14 +2979,14 @@ C99Typed_capi_71e76462834d4d55:
 
 # capi_eb2a06a86ad24845 | pdfioContentSetLineWidth | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_eb2a06a86ad24845:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_width
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_width
     required: context arg_st arg_width
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_width
@@ -2995,14 +2995,14 @@ C99Typed_capi_eb2a06a86ad24845:
 
 # capi_6dbd35187854ac98 | pdfioContentSetMiterLimit | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6dbd35187854ac98:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_limit
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_limit
     required: context arg_st arg_limit
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_limit
@@ -3011,17 +3011,17 @@ C99Typed_capi_6dbd35187854ac98:
 
 # capi_326b2d5f095e7a9d | pdfioContentSetStrokeColorDeviceCMYK | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_326b2d5f095e7a9d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_c
-    private: double: arg_m
-    private: double: arg_y
-    private: double: arg_k
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_c
+    double: arg_m
+    double: arg_y
+    double: arg_k
     required: context arg_st arg_c arg_m arg_y arg_k
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_c
@@ -3033,14 +3033,14 @@ C99Typed_capi_326b2d5f095e7a9d:
 
 # capi_8edeff5831e9d58b | pdfioContentSetStrokeColorDeviceGray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8edeff5831e9d58b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_g
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_g
     required: context arg_st arg_g
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_g
@@ -3049,16 +3049,16 @@ C99Typed_capi_8edeff5831e9d58b:
 
 # capi_453b81892e90f9cf | pdfioContentSetStrokeColorDeviceRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_453b81892e90f9cf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_r
-    private: double: arg_g
-    private: double: arg_b
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_r
+    double: arg_g
+    double: arg_b
     required: context arg_st arg_r arg_g arg_b
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_r
@@ -3069,14 +3069,14 @@ C99Typed_capi_453b81892e90f9cf:
 
 # capi_8e84516cba91447b | pdfioContentSetStrokeColorGray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8e84516cba91447b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_g
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_g
     required: context arg_st arg_g
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_g
@@ -3085,16 +3085,16 @@ C99Typed_capi_8e84516cba91447b:
 
 # capi_c4ab5b17c9b3613d | pdfioContentSetStrokeColorRGB | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c4ab5b17c9b3613d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_r
-    private: double: arg_g
-    private: double: arg_b
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_r
+    double: arg_g
+    double: arg_b
     required: context arg_st arg_r arg_g arg_b
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_r
@@ -3105,14 +3105,14 @@ C99Typed_capi_c4ab5b17c9b3613d:
 
 # capi_fe6fac3cc55937cb | pdfioContentSetStrokeColorSpace | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fe6fac3cc55937cb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_name
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_name
     required: context arg_st arg_name
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_name
@@ -3121,14 +3121,14 @@ C99Typed_capi_fe6fac3cc55937cb:
 
 # capi_6401884f7c91839b | pdfioContentSetTextCharacterSpacing | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6401884f7c91839b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_spacing
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_spacing
     required: context arg_st arg_spacing
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_spacing
@@ -3137,15 +3137,15 @@ C99Typed_capi_6401884f7c91839b:
 
 # capi_03b7d4f811c0fc36 | pdfioContentSetTextFont | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_03b7d4f811c0fc36:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_name
-    private: double: arg_size
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_name
+    double: arg_size
     required: context arg_st arg_name arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_name
@@ -3155,14 +3155,14 @@ C99Typed_capi_03b7d4f811c0fc36:
 
 # capi_29f7c0baad9d8d47 | pdfioContentSetTextLeading | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_29f7c0baad9d8d47:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_leading
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_leading
     required: context arg_st arg_leading
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_leading
@@ -3171,14 +3171,14 @@ C99Typed_capi_29f7c0baad9d8d47:
 
 # capi_4da7e77588c4850a | pdfioContentSetTextMatrix | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4da7e77588c4850a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\NativeValue: arg_m
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\NativeValue: arg_m
     required: context arg_st arg_m
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_m
@@ -3187,14 +3187,14 @@ C99Typed_capi_4da7e77588c4850a:
 
 # capi_3f51cac8b6bee61d | pdfioContentSetTextRenderingMode | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3f51cac8b6bee61d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\NativeValue: arg_mode
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\NativeValue: arg_mode
     required: context arg_st arg_mode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_mode
@@ -3203,14 +3203,14 @@ C99Typed_capi_3f51cac8b6bee61d:
 
 # capi_50dd6ba19cf64f1c | pdfioContentSetTextRise | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_50dd6ba19cf64f1c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_rise
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_rise
     required: context arg_st arg_rise
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_rise
@@ -3219,14 +3219,14 @@ C99Typed_capi_50dd6ba19cf64f1c:
 
 # capi_27099eb5337c6964 | pdfioContentSetTextWordSpacing | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_27099eb5337c6964:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_spacing
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_spacing
     required: context arg_st arg_spacing
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_spacing
@@ -3235,14 +3235,14 @@ C99Typed_capi_27099eb5337c6964:
 
 # capi_2ba44347923507e0 | pdfioContentSetTextXScaling | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2ba44347923507e0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_percent
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_percent
     required: context arg_st arg_percent
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_percent
@@ -3251,13 +3251,13 @@ C99Typed_capi_2ba44347923507e0:
 
 # capi_67d88a5d3f4d66eb | pdfioContentStroke | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_67d88a5d3f4d66eb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3265,13 +3265,13 @@ C99Typed_capi_67d88a5d3f4d66eb:
 
 # capi_bd3e56e483ff65c1 | pdfioContentTextBegin | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bd3e56e483ff65c1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3279,13 +3279,13 @@ C99Typed_capi_bd3e56e483ff65c1:
 
 # capi_08756c8eda5dfd77 | pdfioContentTextEnd | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_08756c8eda5dfd77:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3293,15 +3293,15 @@ C99Typed_capi_08756c8eda5dfd77:
 
 # capi_7c49212f4010fba2 | pdfioContentTextMeasure | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7c49212f4010fba2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
-    private: @BridgeAbi\Pointer: arg_s
-    private: double: arg_size
+    @: context
+    @BridgeAbi\Pointer: arg_font
+    @BridgeAbi\Pointer: arg_s
+    double: arg_size
     required: context arg_font arg_s arg_size
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_font
         argumentsVector[1] := arg_s
@@ -3311,15 +3311,15 @@ C99Typed_capi_7c49212f4010fba2:
 
 # capi_2a9729c147729077 | pdfioContentTextMoveLine | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2a9729c147729077:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_tx
-    private: double: arg_ty
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_tx
+    double: arg_ty
     required: context arg_st arg_tx arg_ty
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_tx
@@ -3329,15 +3329,15 @@ C99Typed_capi_2a9729c147729077:
 
 # capi_103b6013ebcf958c | pdfioContentTextMoveTo | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_103b6013ebcf958c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_tx
-    private: double: arg_ty
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_tx
+    double: arg_ty
     required: context arg_st arg_tx arg_ty
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_tx
@@ -3347,13 +3347,13 @@ C99Typed_capi_103b6013ebcf958c:
 
 # capi_24b7490dcaf81833 | pdfioContentTextNewLine | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_24b7490dcaf81833:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3361,17 +3361,17 @@ C99Typed_capi_24b7490dcaf81833:
 
 # capi_239f77af6a6b69bf | pdfioContentTextNewLineShow | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_239f77af6a6b69bf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_ws
-    private: double: arg_cs
-    private: _Bool: arg_unicode
-    private: @BridgeAbi\Pointer: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_ws
+    double: arg_cs
+    _Bool: arg_unicode
+    @BridgeAbi\Pointer: arg_s
     required: context arg_st arg_ws arg_cs arg_unicode arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_ws
@@ -3383,18 +3383,18 @@ C99Typed_capi_239f77af6a6b69bf:
 
 # capi_5b95c2427c2d51dc | pdfioContentTextNewLineShowf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5b95c2427c2d51dc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: double: arg_ws
-    private: double: arg_cs
-    private: _Bool: arg_unicode
-    private: @BridgeAbi\Pointer: arg_format
-    private: []@: arg_varargs
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    double: arg_ws
+    double: arg_cs
+    _Bool: arg_unicode
+    @BridgeAbi\Pointer: arg_format
+    []@: arg_varargs
     required: context arg_st arg_ws arg_cs arg_unicode arg_format arg_varargs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_ws
@@ -3407,13 +3407,13 @@ C99Typed_capi_5b95c2427c2d51dc:
 
 # capi_75cd13b37193d279 | pdfioContentTextNextLine | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_75cd13b37193d279:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3421,15 +3421,15 @@ C99Typed_capi_75cd13b37193d279:
 
 # capi_56b6686b30dd04be | pdfioContentTextShow | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_56b6686b30dd04be:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: _Bool: arg_unicode
-    private: @BridgeAbi\Pointer: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    _Bool: arg_unicode
+    @BridgeAbi\Pointer: arg_s
     required: context arg_st arg_unicode arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_unicode
@@ -3439,17 +3439,17 @@ C99Typed_capi_56b6686b30dd04be:
 
 # capi_55c177b6b7717180 | pdfioContentTextShowJustified | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_55c177b6b7717180:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: _Bool: arg_unicode
-    private: size_t: arg_num_fragments
-    private: @BridgeAbi\Pointer: arg_offsets
-    private: @BridgeAbi\Pointer: arg_fragments
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    _Bool: arg_unicode
+    size_t: arg_num_fragments
+    @BridgeAbi\Pointer: arg_offsets
+    @BridgeAbi\Pointer: arg_fragments
     required: context arg_st arg_unicode arg_num_fragments arg_offsets arg_fragments
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_unicode
@@ -3461,16 +3461,16 @@ C99Typed_capi_55c177b6b7717180:
 
 # capi_65eedb18d8721ca4 | pdfioContentTextShowf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_65eedb18d8721ca4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: _Bool: arg_unicode
-    private: @BridgeAbi\Pointer: arg_format
-    private: []@: arg_varargs
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    _Bool: arg_unicode
+    @BridgeAbi\Pointer: arg_format
+    []@: arg_varargs
     required: context arg_st arg_unicode arg_format arg_varargs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_unicode
@@ -3481,14 +3481,14 @@ C99Typed_capi_65eedb18d8721ca4:
 
 # capi_dcea4bff082ebb68 | pdfioDictClear | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dcea4bff082ebb68:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3497,14 +3497,14 @@ C99Typed_capi_dcea4bff082ebb68:
 
 # capi_28f401304fa125cf | pdfioDictCopy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_28f401304fa125cf:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_dict
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_dict
     required: context arg_pdf arg_dict
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_dict
@@ -3513,13 +3513,13 @@ C99Typed_capi_28f401304fa125cf:
 
 # capi_e5966116ce8840a5 | pdfioDictCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e5966116ce8840a5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3527,14 +3527,14 @@ C99Typed_capi_e5966116ce8840a5:
 
 # capi_5311a9a5e732262c | pdfioDictGetArray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5311a9a5e732262c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3543,15 +3543,15 @@ C99Typed_capi_5311a9a5e732262c:
 
 # capi_ff0235f42d6affb6 | pdfioDictGetBinary | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ff0235f42d6affb6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_length
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_length
     required: context arg_dict arg_key arg_length
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3561,14 +3561,14 @@ C99Typed_capi_ff0235f42d6affb6:
 
 # capi_9e68e57ff023da41 | pdfioDictGetBoolean | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9e68e57ff023da41:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3577,14 +3577,14 @@ C99Typed_capi_9e68e57ff023da41:
 
 # capi_a413c6aa81077318 | pdfioDictGetDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a413c6aa81077318:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3593,14 +3593,14 @@ C99Typed_capi_a413c6aa81077318:
 
 # capi_2e2523a00a02bf11 | pdfioDictGetDict | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2e2523a00a02bf11:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3609,14 +3609,14 @@ C99Typed_capi_2e2523a00a02bf11:
 
 # capi_7f28308c4830d8da | pdfioDictGetKey | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7f28308c4830d8da:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    size_t: arg_n
     required: context arg_dict arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_n
@@ -3625,14 +3625,14 @@ C99Typed_capi_7f28308c4830d8da:
 
 # capi_33a23cff58521e3b | pdfioDictGetName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33a23cff58521e3b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3641,13 +3641,13 @@ C99Typed_capi_33a23cff58521e3b:
 
 # capi_2a874837a6573db7 | pdfioDictGetNumPairs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2a874837a6573db7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
+    @: context
+    @BridgeAbi\Pointer: arg_dict
     required: context arg_dict
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dict
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -3655,14 +3655,14 @@ C99Typed_capi_2a874837a6573db7:
 
 # capi_e689e203ad953e3d | pdfioDictGetNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e689e203ad953e3d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3671,14 +3671,14 @@ C99Typed_capi_e689e203ad953e3d:
 
 # capi_8d1da5fc2af4030c | pdfioDictGetObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8d1da5fc2af4030c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3687,15 +3687,15 @@ C99Typed_capi_8d1da5fc2af4030c:
 
 # capi_01ea15476b91ddce | pdfioDictGetRect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_01ea15476b91ddce:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_rect
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_rect
     required: context arg_dict arg_key arg_rect
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3705,14 +3705,14 @@ C99Typed_capi_01ea15476b91ddce:
 
 # capi_450b4d135b979dfd | pdfioDictGetString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_450b4d135b979dfd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3721,14 +3721,14 @@ C99Typed_capi_450b4d135b979dfd:
 
 # capi_9495b9dd0e11908c | pdfioDictGetType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9495b9dd0e11908c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3737,15 +3737,15 @@ C99Typed_capi_9495b9dd0e11908c:
 
 # capi_a4de7bb3787b64e7 | pdfioDictIterateKeys | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a4de7bb3787b64e7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Callback: arg_cb
-    private: @BridgeAbi\Pointer: arg_cb_data
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Callback: arg_cb
+    @BridgeAbi\Pointer: arg_cb_data
     required: context arg_dict arg_cb arg_cb_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_cb
@@ -3755,15 +3755,15 @@ C99Typed_capi_a4de7bb3787b64e7:
 
 # capi_de0f585b6029b62d | pdfioDictSetArray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_de0f585b6029b62d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3773,16 +3773,16 @@ C99Typed_capi_de0f585b6029b62d:
 
 # capi_abd578f3f8cadc6d | pdfioDictSetBinary | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_abd578f3f8cadc6d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
-    private: size_t: arg_valuelen
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
+    size_t: arg_valuelen
     required: context arg_dict arg_key arg_value arg_valuelen
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3793,15 +3793,15 @@ C99Typed_capi_abd578f3f8cadc6d:
 
 # capi_75c769e441c49f6c | pdfioDictSetBoolean | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_75c769e441c49f6c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: _Bool: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    _Bool: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3811,15 +3811,15 @@ C99Typed_capi_75c769e441c49f6c:
 
 # capi_e794d9a2ffe9cea6 | pdfioDictSetDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e794d9a2ffe9cea6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Scalar: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Scalar: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3829,15 +3829,15 @@ C99Typed_capi_e794d9a2ffe9cea6:
 
 # capi_dc5e5c51091c2976 | pdfioDictSetDict | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dc5e5c51091c2976:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3847,15 +3847,15 @@ C99Typed_capi_dc5e5c51091c2976:
 
 # capi_d6c7b222bb8f3fab | pdfioDictSetName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d6c7b222bb8f3fab:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3865,14 +3865,14 @@ C99Typed_capi_d6c7b222bb8f3fab:
 
 # capi_33fedf66778837c9 | pdfioDictSetNull | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33fedf66778837c9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
     required: context arg_dict arg_key
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3881,15 +3881,15 @@ C99Typed_capi_33fedf66778837c9:
 
 # capi_a592f32ef6534d33 | pdfioDictSetNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a592f32ef6534d33:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: double: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    double: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3899,15 +3899,15 @@ C99Typed_capi_a592f32ef6534d33:
 
 # capi_cebb6605eb8c13ba | pdfioDictSetObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cebb6605eb8c13ba:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3917,15 +3917,15 @@ C99Typed_capi_cebb6605eb8c13ba:
 
 # capi_6091de99c0c3604e | pdfioDictSetRect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6091de99c0c3604e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3935,15 +3935,15 @@ C99Typed_capi_6091de99c0c3604e:
 
 # capi_0ca0e8a64b666478 | pdfioDictSetString | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0ca0e8a64b666478:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_value
     required: context arg_dict arg_key arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3953,16 +3953,16 @@ C99Typed_capi_0ca0e8a64b666478:
 
 # capi_7ded590aebc08b0b | pdfioDictSetStringf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7ded590aebc08b0b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_key
-    private: @BridgeAbi\Pointer: arg_format
-    private: []@: arg_varargs
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_key
+    @BridgeAbi\Pointer: arg_format
+    []@: arg_varargs
     required: context arg_dict arg_key arg_format arg_varargs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_key
@@ -3973,19 +3973,19 @@ C99Typed_capi_7ded590aebc08b0b:
 
 # capi_7079aad292a6be4e | pdfioFileAddOutputIntent | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7079aad292a6be4e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_subtype
-    private: @BridgeAbi\Pointer: arg_condition
-    private: @BridgeAbi\Pointer: arg_cond_id
-    private: @BridgeAbi\Pointer: arg_reg_name
-    private: @BridgeAbi\Pointer: arg_info
-    private: @BridgeAbi\Pointer: arg_profile
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_subtype
+    @BridgeAbi\Pointer: arg_condition
+    @BridgeAbi\Pointer: arg_cond_id
+    @BridgeAbi\Pointer: arg_reg_name
+    @BridgeAbi\Pointer: arg_info
+    @BridgeAbi\Pointer: arg_profile
     required: context arg_pdf arg_subtype arg_condition arg_cond_id arg_reg_name arg_info arg_profile
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_subtype
@@ -3999,13 +3999,13 @@ C99Typed_capi_7079aad292a6be4e:
 
 # capi_8c7d83320cc8b4b1 | pdfioFileClose | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8c7d83320cc8b4b1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4013,18 +4013,18 @@ C99Typed_capi_8c7d83320cc8b4b1:
 
 # capi_9bd08d6935a5b5fe | pdfioFileCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9bd08d6935a5b5fe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filename
-    private: @BridgeAbi\Pointer: arg_version
-    private: @BridgeAbi\Pointer: arg_media_box
-    private: @BridgeAbi\Pointer: arg_crop_box
-    private: @BridgeAbi\Callback: arg_error_cb
-    private: @BridgeAbi\Pointer: arg_error_data
+    @: context
+    @BridgeAbi\Pointer: arg_filename
+    @BridgeAbi\Pointer: arg_version
+    @BridgeAbi\Pointer: arg_media_box
+    @BridgeAbi\Pointer: arg_crop_box
+    @BridgeAbi\Callback: arg_error_cb
+    @BridgeAbi\Pointer: arg_error_data
     required: context arg_filename arg_version arg_media_box arg_crop_box arg_error_cb arg_error_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_filename
         argumentsVector[1] := arg_version
@@ -4037,14 +4037,14 @@ C99Typed_capi_9bd08d6935a5b5fe:
 
 # capi_83678cc67e2bdbe3 | pdfioFileCreateArrayObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_83678cc67e2bdbe3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_array
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_array
     required: context arg_pdf arg_array
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_array
@@ -4053,14 +4053,14 @@ C99Typed_capi_83678cc67e2bdbe3:
 
 # capi_8970ad8773ffa630 | pdfioFileCreateFontObjFromBase | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8970ad8773ffa630:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_name
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_name
     required: context arg_pdf arg_name
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_name
@@ -4069,16 +4069,16 @@ C99Typed_capi_8970ad8773ffa630:
 
 # capi_62d9dbc86026d62f | pdfioFileCreateFontObjFromData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_62d9dbc86026d62f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_datasize
-    private: _Bool: arg_unicode
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_datasize
+    _Bool: arg_unicode
     required: context arg_pdf arg_data arg_datasize arg_unicode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_data
@@ -4089,15 +4089,15 @@ C99Typed_capi_62d9dbc86026d62f:
 
 # capi_541b7818418f4d20 | pdfioFileCreateFontObjFromFile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_541b7818418f4d20:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_filename
-    private: _Bool: arg_unicode
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_filename
+    _Bool: arg_unicode
     required: context arg_pdf arg_filename arg_unicode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_filename
@@ -4107,16 +4107,16 @@ C99Typed_capi_541b7818418f4d20:
 
 # capi_9660ffe5004b27a6 | pdfioFileCreateICCObjFromData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9660ffe5004b27a6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_datalen
-    private: size_t: arg_num_colors
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_datalen
+    size_t: arg_num_colors
     required: context arg_pdf arg_data arg_datalen arg_num_colors
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_data
@@ -4127,15 +4127,15 @@ C99Typed_capi_9660ffe5004b27a6:
 
 # capi_732da73ede054eeb | pdfioFileCreateICCObjFromFile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_732da73ede054eeb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_filename
-    private: size_t: arg_num_colors
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_filename
+    size_t: arg_num_colors
     required: context arg_pdf arg_filename arg_num_colors
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_filename
@@ -4145,20 +4145,20 @@ C99Typed_capi_732da73ede054eeb:
 
 # capi_bcd8ecace4475d34 | pdfioFileCreateImageObjFromData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bcd8ecace4475d34:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_width
-    private: size_t: arg_height
-    private: size_t: arg_num_colors
-    private: @BridgeAbi\Pointer: arg_color_data
-    private: _Bool: arg_alpha
-    private: _Bool: arg_interpolate
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_width
+    size_t: arg_height
+    size_t: arg_num_colors
+    @BridgeAbi\Pointer: arg_color_data
+    _Bool: arg_alpha
+    _Bool: arg_interpolate
     required: context arg_pdf arg_data arg_width arg_height arg_num_colors arg_color_data arg_alpha arg_interpolate
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_data
@@ -4173,15 +4173,15 @@ C99Typed_capi_bcd8ecace4475d34:
 
 # capi_a680ea7c40fe031f | pdfioFileCreateImageObjFromFile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a680ea7c40fe031f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_filename
-    private: _Bool: arg_interpolate
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_filename
+    _Bool: arg_interpolate
     required: context arg_pdf arg_filename arg_interpolate
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_filename
@@ -4191,14 +4191,14 @@ C99Typed_capi_a680ea7c40fe031f:
 
 # capi_b0a89d4f8e4e2c25 | pdfioFileCreateNameObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b0a89d4f8e4e2c25:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_name
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_name
     required: context arg_pdf arg_name
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_name
@@ -4207,14 +4207,14 @@ C99Typed_capi_b0a89d4f8e4e2c25:
 
 # capi_537d048bcaa53a6a | pdfioFileCreateNumberObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_537d048bcaa53a6a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: double: arg_number
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    double: arg_number
     required: context arg_pdf arg_number
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_number
@@ -4223,14 +4223,14 @@ C99Typed_capi_537d048bcaa53a6a:
 
 # capi_2c92acc93ae015b4 | pdfioFileCreateObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2c92acc93ae015b4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_dict
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_dict
     required: context arg_pdf arg_dict
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_dict
@@ -4239,19 +4239,19 @@ C99Typed_capi_2c92acc93ae015b4:
 
 # capi_8bccf6e25ad6ec03 | pdfioFileCreateOutput | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8bccf6e25ad6ec03:
-    private: @: context
-    private: @BridgeAbi\Callback: arg_output_cb
-    private: @BridgeAbi\Pointer: arg_output_ctx
-    private: @BridgeAbi\Pointer: arg_version
-    private: @BridgeAbi\Pointer: arg_media_box
-    private: @BridgeAbi\Pointer: arg_crop_box
-    private: @BridgeAbi\Callback: arg_error_cb
-    private: @BridgeAbi\Pointer: arg_error_data
+    @: context
+    @BridgeAbi\Callback: arg_output_cb
+    @BridgeAbi\Pointer: arg_output_ctx
+    @BridgeAbi\Pointer: arg_version
+    @BridgeAbi\Pointer: arg_media_box
+    @BridgeAbi\Pointer: arg_crop_box
+    @BridgeAbi\Callback: arg_error_cb
+    @BridgeAbi\Pointer: arg_error_data
     required: context arg_output_cb arg_output_ctx arg_version arg_media_box arg_crop_box arg_error_cb arg_error_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_output_cb
         argumentsVector[1] := arg_output_ctx
@@ -4265,14 +4265,14 @@ C99Typed_capi_8bccf6e25ad6ec03:
 
 # capi_74341e051cc26654 | pdfioFileCreatePage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_74341e051cc26654:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_dict
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_dict
     required: context arg_pdf arg_dict
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_dict
@@ -4281,14 +4281,14 @@ C99Typed_capi_74341e051cc26654:
 
 # capi_abf103b33629f376 | pdfioFileCreateStringObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_abf103b33629f376:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_s
     required: context arg_pdf arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_s
@@ -4297,19 +4297,19 @@ C99Typed_capi_abf103b33629f376:
 
 # capi_dca4b105afdc5e09 | pdfioFileCreateTemporary | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dca4b105afdc5e09:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_bufsize
-    private: @BridgeAbi\Pointer: arg_version
-    private: @BridgeAbi\Pointer: arg_media_box
-    private: @BridgeAbi\Pointer: arg_crop_box
-    private: @BridgeAbi\Callback: arg_error_cb
-    private: @BridgeAbi\Pointer: arg_error_data
+    @: context
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_bufsize
+    @BridgeAbi\Pointer: arg_version
+    @BridgeAbi\Pointer: arg_media_box
+    @BridgeAbi\Pointer: arg_crop_box
+    @BridgeAbi\Callback: arg_error_cb
+    @BridgeAbi\Pointer: arg_error_data
     required: context arg_buffer arg_bufsize arg_version arg_media_box arg_crop_box arg_error_cb arg_error_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_buffer
         argumentsVector[1] := arg_bufsize
@@ -4323,14 +4323,14 @@ C99Typed_capi_dca4b105afdc5e09:
 
 # capi_e47e272a28ab7f2e | pdfioFileFindObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e47e272a28ab7f2e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_number
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_number
     required: context arg_pdf arg_number
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_number
@@ -4339,13 +4339,13 @@ C99Typed_capi_e47e272a28ab7f2e:
 
 # capi_a617f56ae03191bc | pdfioFileGetAuthor | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a617f56ae03191bc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4353,13 +4353,13 @@ C99Typed_capi_a617f56ae03191bc:
 
 # capi_49b3974d4832d03a | pdfioFileGetCatalog | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_49b3974d4832d03a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4367,13 +4367,13 @@ C99Typed_capi_49b3974d4832d03a:
 
 # capi_dda0ee773c21930c | pdfioFileGetCreationDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dda0ee773c21930c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4381,13 +4381,13 @@ C99Typed_capi_dda0ee773c21930c:
 
 # capi_0baacf83b9eef2e2 | pdfioFileGetCreator | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0baacf83b9eef2e2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4395,13 +4395,13 @@ C99Typed_capi_0baacf83b9eef2e2:
 
 # capi_81edc6144a9d8934 | pdfioFileGetID | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_81edc6144a9d8934:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4409,13 +4409,13 @@ C99Typed_capi_81edc6144a9d8934:
 
 # capi_191cf252350cbe23 | pdfioFileGetKeywords | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_191cf252350cbe23:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4423,13 +4423,13 @@ C99Typed_capi_191cf252350cbe23:
 
 # capi_2a3154217aa0ede6 | pdfioFileGetLanguage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2a3154217aa0ede6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4437,13 +4437,13 @@ C99Typed_capi_2a3154217aa0ede6:
 
 # capi_a2625f64189c0220 | pdfioFileGetModificationDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a2625f64189c0220:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4451,13 +4451,13 @@ C99Typed_capi_a2625f64189c0220:
 
 # capi_d2d1e65c257cc68b | pdfioFileGetName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d2d1e65c257cc68b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4465,13 +4465,13 @@ C99Typed_capi_d2d1e65c257cc68b:
 
 # capi_322089d78a78cf0b | pdfioFileGetNumObjs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_322089d78a78cf0b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4479,13 +4479,13 @@ C99Typed_capi_322089d78a78cf0b:
 
 # capi_0f84f2a6e707f7fe | pdfioFileGetNumPages | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0f84f2a6e707f7fe:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4493,14 +4493,14 @@ C99Typed_capi_0f84f2a6e707f7fe:
 
 # capi_32042c636a7f8331 | pdfioFileGetObj | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_32042c636a7f8331:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_n
     required: context arg_pdf arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_n
@@ -4509,14 +4509,14 @@ C99Typed_capi_32042c636a7f8331:
 
 # capi_2ab1f53e766b754d | pdfioFileGetPage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2ab1f53e766b754d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: size_t: arg_n
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    size_t: arg_n
     required: context arg_pdf arg_n
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_n
@@ -4525,14 +4525,14 @@ C99Typed_capi_2ab1f53e766b754d:
 
 # capi_2cf55b91a7bd2ac7 | pdfioFileGetPermissions | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2cf55b91a7bd2ac7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_encryption
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_encryption
     required: context arg_pdf arg_encryption
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_encryption
@@ -4541,13 +4541,13 @@ C99Typed_capi_2cf55b91a7bd2ac7:
 
 # capi_f7dd830c197fdd13 | pdfioFileGetProducer | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f7dd830c197fdd13:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4555,13 +4555,13 @@ C99Typed_capi_f7dd830c197fdd13:
 
 # capi_bc819fc664b890e8 | pdfioFileGetSubject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bc819fc664b890e8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4569,13 +4569,13 @@ C99Typed_capi_bc819fc664b890e8:
 
 # capi_5a1d4e5bcf60b5e4 | pdfioFileGetTitle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5a1d4e5bcf60b5e4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4583,13 +4583,13 @@ C99Typed_capi_5a1d4e5bcf60b5e4:
 
 # capi_091a2bb6edade493 | pdfioFileGetVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_091a2bb6edade493:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
     required: context arg_pdf
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_pdf
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4597,17 +4597,17 @@ C99Typed_capi_091a2bb6edade493:
 
 # capi_1c0b0a11ed43c41b | pdfioFileOpen | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1c0b0a11ed43c41b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filename
-    private: @BridgeAbi\Callback: arg_password_cb
-    private: @BridgeAbi\Pointer: arg_password_data
-    private: @BridgeAbi\Callback: arg_error_cb
-    private: @BridgeAbi\Pointer: arg_error_data
+    @: context
+    @BridgeAbi\Pointer: arg_filename
+    @BridgeAbi\Callback: arg_password_cb
+    @BridgeAbi\Pointer: arg_password_data
+    @BridgeAbi\Callback: arg_error_cb
+    @BridgeAbi\Pointer: arg_error_data
     required: context arg_filename arg_password_cb arg_password_data arg_error_cb arg_error_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_filename
         argumentsVector[1] := arg_password_cb
@@ -4619,14 +4619,14 @@ C99Typed_capi_1c0b0a11ed43c41b:
 
 # capi_03fd6e027cc3f3d9 | pdfioFileSetAuthor | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_03fd6e027cc3f3d9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4635,14 +4635,14 @@ C99Typed_capi_03fd6e027cc3f3d9:
 
 # capi_b5e47a2de78ce8d2 | pdfioFileSetCreationDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b5e47a2de78ce8d2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Scalar: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Scalar: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4651,14 +4651,14 @@ C99Typed_capi_b5e47a2de78ce8d2:
 
 # capi_f9f77c374fa85ccd | pdfioFileSetCreator | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f9f77c374fa85ccd:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4667,14 +4667,14 @@ C99Typed_capi_f9f77c374fa85ccd:
 
 # capi_568f9aab629f302c | pdfioFileSetKeywords | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_568f9aab629f302c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4683,14 +4683,14 @@ C99Typed_capi_568f9aab629f302c:
 
 # capi_f3d58a5d9e760e7e | pdfioFileSetLanguage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f3d58a5d9e760e7e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4699,14 +4699,14 @@ C99Typed_capi_f3d58a5d9e760e7e:
 
 # capi_e19fdbc3fba785f3 | pdfioFileSetModificationDate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e19fdbc3fba785f3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Scalar: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Scalar: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4715,17 +4715,17 @@ C99Typed_capi_e19fdbc3fba785f3:
 
 # capi_c8fa7890f1fc5060 | pdfioFileSetPermissions | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8fa7890f1fc5060:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: int: arg_permissions
-    private: @BridgeAbi\NativeValue: arg_encryption
-    private: @BridgeAbi\Pointer: arg_owner_password
-    private: @BridgeAbi\Pointer: arg_user_password
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    int: arg_permissions
+    @BridgeAbi\NativeValue: arg_encryption
+    @BridgeAbi\Pointer: arg_owner_password
+    @BridgeAbi\Pointer: arg_user_password
     required: context arg_pdf arg_permissions arg_encryption arg_owner_password arg_user_password
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_permissions
@@ -4737,14 +4737,14 @@ C99Typed_capi_c8fa7890f1fc5060:
 
 # capi_a83dc8964710e454 | pdfioFileSetSubject | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a83dc8964710e454:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4753,14 +4753,14 @@ C99Typed_capi_a83dc8964710e454:
 
 # capi_e0d9dd90df18127f | pdfioFileSetTitle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e0d9dd90df18127f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_value
     required: context arg_pdf arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_value
@@ -4769,13 +4769,13 @@ C99Typed_capi_e0d9dd90df18127f:
 
 # capi_663a1ea8da87e7af | pdfioImageGetBytesPerLine | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_663a1ea8da87e7af:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4783,13 +4783,13 @@ C99Typed_capi_663a1ea8da87e7af:
 
 # capi_e08c9a4261551b90 | pdfioImageGetHeight | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e08c9a4261551b90:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4797,13 +4797,13 @@ C99Typed_capi_e08c9a4261551b90:
 
 # capi_a8bfb63f2398818a | pdfioImageGetWidth | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a8bfb63f2398818a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4811,13 +4811,13 @@ C99Typed_capi_a8bfb63f2398818a:
 
 # capi_34c9ef56968a2b02 | pdfioObjClose | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_34c9ef56968a2b02:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4825,14 +4825,14 @@ C99Typed_capi_34c9ef56968a2b02:
 
 # capi_e7def77c0216898d | pdfioObjCopy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e7def77c0216898d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_srcobj
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_srcobj
     required: context arg_pdf arg_srcobj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_srcobj
@@ -4841,14 +4841,14 @@ C99Typed_capi_e7def77c0216898d:
 
 # capi_7a06f2cece8653a8 | pdfioObjCreateStream | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7a06f2cece8653a8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
-    private: @BridgeAbi\NativeValue: arg_compression
+    @: context
+    @BridgeAbi\Pointer: arg_obj
+    @BridgeAbi\NativeValue: arg_compression
     required: context arg_obj arg_compression
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_obj
         argumentsVector[1] := arg_compression
@@ -4857,13 +4857,13 @@ C99Typed_capi_7a06f2cece8653a8:
 
 # capi_b1d8f3725e17f6ff | pdfioObjGetArray | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b1d8f3725e17f6ff:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4871,13 +4871,13 @@ C99Typed_capi_b1d8f3725e17f6ff:
 
 # capi_58d42c4a492e5772 | pdfioObjGetDict | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_58d42c4a492e5772:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4885,13 +4885,13 @@ C99Typed_capi_58d42c4a492e5772:
 
 # capi_0181f98d2d295c21 | pdfioObjGetGeneration | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0181f98d2d295c21:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4899,13 +4899,13 @@ C99Typed_capi_0181f98d2d295c21:
 
 # capi_b90ea813a21b7f01 | pdfioObjGetLength | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b90ea813a21b7f01:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4913,13 +4913,13 @@ C99Typed_capi_b90ea813a21b7f01:
 
 # capi_53ab49c41b1c5ba9 | pdfioObjGetName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_53ab49c41b1c5ba9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4927,13 +4927,13 @@ C99Typed_capi_53ab49c41b1c5ba9:
 
 # capi_6656f1208ec031d1 | pdfioObjGetNumber | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6656f1208ec031d1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4941,13 +4941,13 @@ C99Typed_capi_6656f1208ec031d1:
 
 # capi_347c30898d7522d0 | pdfioObjGetSubtype | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_347c30898d7522d0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4955,13 +4955,13 @@ C99Typed_capi_347c30898d7522d0:
 
 # capi_407e8f1f96cca2c1 | pdfioObjGetType | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_407e8f1f96cca2c1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_obj
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -4969,14 +4969,14 @@ C99Typed_capi_407e8f1f96cca2c1:
 
 # capi_c66df76a41024d38 | pdfioObjOpenStream | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c66df76a41024d38:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_obj
-    private: _Bool: arg_decode
+    @: context
+    @BridgeAbi\Pointer: arg_obj
+    _Bool: arg_decode
     required: context arg_obj arg_decode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_obj
         argumentsVector[1] := arg_decode
@@ -4985,14 +4985,14 @@ C99Typed_capi_c66df76a41024d38:
 
 # capi_3083fee127addc05 | pdfioPageCopy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3083fee127addc05:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_srcpage
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_srcpage
     required: context arg_pdf arg_srcpage
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_srcpage
@@ -5001,15 +5001,15 @@ C99Typed_capi_3083fee127addc05:
 
 # capi_0636184d04090281 | pdfioPageDictAddColorSpace | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0636184d04090281:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_name
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_name
+    @BridgeAbi\Pointer: arg_data
     required: context arg_dict arg_name arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_name
@@ -5019,15 +5019,15 @@ C99Typed_capi_0636184d04090281:
 
 # capi_594e29f8a624b1d9 | pdfioPageDictAddFont | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_594e29f8a624b1d9:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_name
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_name
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_dict arg_name arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_name
@@ -5037,15 +5037,15 @@ C99Typed_capi_594e29f8a624b1d9:
 
 # capi_a7de139d690938e1 | pdfioPageDictAddImage | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a7de139d690938e1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dict
-    private: @BridgeAbi\Pointer: arg_name
-    private: @BridgeAbi\Pointer: arg_obj
+    @: context
+    @BridgeAbi\Pointer: arg_dict
+    @BridgeAbi\Pointer: arg_name
+    @BridgeAbi\Pointer: arg_obj
     required: context arg_dict arg_name arg_obj
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dict
         argumentsVector[1] := arg_name
@@ -5055,13 +5055,13 @@ C99Typed_capi_a7de139d690938e1:
 
 # capi_1e072020267469b5 | pdfioPageGetNumStreams | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1e072020267469b5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_page
+    @: context
+    @BridgeAbi\Pointer: arg_page
     required: context arg_page
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_page
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5069,15 +5069,15 @@ C99Typed_capi_1e072020267469b5:
 
 # capi_efb75499db865525 | pdfioPageOpenStream | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_efb75499db865525:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_page
-    private: size_t: arg_n
-    private: _Bool: arg_decode
+    @: context
+    @BridgeAbi\Pointer: arg_page
+    size_t: arg_n
+    _Bool: arg_decode
     required: context arg_page arg_n arg_decode
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_page
         argumentsVector[1] := arg_n
@@ -5087,13 +5087,13 @@ C99Typed_capi_efb75499db865525:
 
 # capi_b25329a67df41f71 | pdfioStreamClose | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b25329a67df41f71:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
+    @: context
+    @BridgeAbi\Pointer: arg_st
     required: context arg_st
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_st
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5101,14 +5101,14 @@ C99Typed_capi_b25329a67df41f71:
 
 # capi_73b1d76620870f54 | pdfioStreamConsume | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_73b1d76620870f54:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: size_t: arg_bytes
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    size_t: arg_bytes
     required: context arg_st arg_bytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_bytes
@@ -5117,15 +5117,15 @@ C99Typed_capi_73b1d76620870f54:
 
 # capi_a2721e1c2d10c5d6 | pdfioStreamGetToken | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a2721e1c2d10c5d6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_bufsize
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_bufsize
     required: context arg_st arg_buffer arg_bufsize
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_buffer
@@ -5135,15 +5135,15 @@ C99Typed_capi_a2721e1c2d10c5d6:
 
 # capi_f1b50d6a0e77034a | pdfioStreamPeek | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f1b50d6a0e77034a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_bytes
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_bytes
     required: context arg_st arg_buffer arg_bytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_buffer
@@ -5153,15 +5153,15 @@ C99Typed_capi_f1b50d6a0e77034a:
 
 # capi_fe9c9099165e144e | pdfioStreamPrintf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fe9c9099165e144e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_format
-    private: []@: arg_varargs
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_format
+    []@: arg_varargs
     required: context arg_st arg_format arg_varargs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_format
@@ -5171,14 +5171,14 @@ C99Typed_capi_fe9c9099165e144e:
 
 # capi_9577cb75de8d6e2a | pdfioStreamPutChar | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9577cb75de8d6e2a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: int: arg_ch
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    int: arg_ch
     required: context arg_st arg_ch
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_ch
@@ -5187,14 +5187,14 @@ C99Typed_capi_9577cb75de8d6e2a:
 
 # capi_be635a34b8fe5100 | pdfioStreamPuts | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_be635a34b8fe5100:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_s
     required: context arg_st arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_s
@@ -5203,15 +5203,15 @@ C99Typed_capi_be635a34b8fe5100:
 
 # capi_37f9b05a7022d43a | pdfioStreamRead | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_37f9b05a7022d43a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_bytes
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_bytes
     required: context arg_st arg_buffer arg_bytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_buffer
@@ -5221,15 +5221,15 @@ C99Typed_capi_37f9b05a7022d43a:
 
 # capi_b62dbe94266a35d7 | pdfioStreamWrite | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b62dbe94266a35d7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_st
-    private: @BridgeAbi\Pointer: arg_buffer
-    private: size_t: arg_bytes
+    @: context
+    @BridgeAbi\Pointer: arg_st
+    @BridgeAbi\Pointer: arg_buffer
+    size_t: arg_bytes
     required: context arg_st arg_buffer arg_bytes
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_st
         argumentsVector[1] := arg_buffer
@@ -5239,14 +5239,14 @@ C99Typed_capi_b62dbe94266a35d7:
 
 # capi_8f39231666704616 | pdfioStringCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8f39231666704616:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_s
     required: context arg_pdf arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_s
@@ -5255,15 +5255,15 @@ C99Typed_capi_8f39231666704616:
 
 # capi_c9bc6f4ed40c468d | pdfioStringCreatef | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c9bc6f4ed40c468d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pdf
-    private: @BridgeAbi\Pointer: arg_format
-    private: []@: arg_varargs
+    @: context
+    @BridgeAbi\Pointer: arg_pdf
+    @BridgeAbi\Pointer: arg_format
+    []@: arg_varargs
     required: context arg_pdf arg_format arg_varargs
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pdf
         argumentsVector[1] := arg_format
@@ -5273,16 +5273,16 @@ C99Typed_capi_c9bc6f4ed40c468d:
 
 # capi_7cc0b7c7aa248637 | ttfCreate | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7cc0b7c7aa248637:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filename
-    private: size_t: arg_idx
-    private: @BridgeAbi\Callback: arg_err_cb
-    private: @BridgeAbi\Pointer: arg_err_data
+    @: context
+    @BridgeAbi\Pointer: arg_filename
+    size_t: arg_idx
+    @BridgeAbi\Callback: arg_err_cb
+    @BridgeAbi\Pointer: arg_err_data
     required: context arg_filename arg_idx arg_err_cb arg_err_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_filename
         argumentsVector[1] := arg_idx
@@ -5293,17 +5293,17 @@ C99Typed_capi_7cc0b7c7aa248637:
 
 # capi_ca483cd1b5c50341 | ttfCreateData | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ca483cd1b5c50341:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_data_size
-    private: size_t: arg_idx
-    private: @BridgeAbi\Callback: arg_err_cb
-    private: @BridgeAbi\Pointer: arg_err_data
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_data_size
+    size_t: arg_idx
+    @BridgeAbi\Callback: arg_err_cb
+    @BridgeAbi\Pointer: arg_err_data
     required: context arg_data arg_data_size arg_idx arg_err_cb arg_err_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_data_size
@@ -5315,13 +5315,13 @@ C99Typed_capi_ca483cd1b5c50341:
 
 # capi_ebe7fc22008a296f | ttfDelete | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ebe7fc22008a296f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5329,13 +5329,13 @@ C99Typed_capi_ebe7fc22008a296f:
 
 # capi_507901e4d377d1b0 | ttfGetAscent | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_507901e4d377d1b0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5343,14 +5343,14 @@ C99Typed_capi_507901e4d377d1b0:
 
 # capi_3a08f36611769fa8 | ttfGetBounds | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3a08f36611769fa8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
-    private: @BridgeAbi\Pointer: arg_bounds
+    @: context
+    @BridgeAbi\Pointer: arg_font
+    @BridgeAbi\Pointer: arg_bounds
     required: context arg_font arg_bounds
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_font
         argumentsVector[1] := arg_bounds
@@ -5359,14 +5359,14 @@ C99Typed_capi_3a08f36611769fa8:
 
 # capi_76b2cc8cc8b4439f | ttfGetCMap | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_76b2cc8cc8b4439f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
-    private: @BridgeAbi\Pointer: arg_num_cmap
+    @: context
+    @BridgeAbi\Pointer: arg_font
+    @BridgeAbi\Pointer: arg_num_cmap
     required: context arg_font arg_num_cmap
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_font
         argumentsVector[1] := arg_num_cmap
@@ -5375,13 +5375,13 @@ C99Typed_capi_76b2cc8cc8b4439f:
 
 # capi_758866442027eea6 | ttfGetCapHeight | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_758866442027eea6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5389,13 +5389,13 @@ C99Typed_capi_758866442027eea6:
 
 # capi_913a7cbf7661a70c | ttfGetCopyright | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_913a7cbf7661a70c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5403,13 +5403,13 @@ C99Typed_capi_913a7cbf7661a70c:
 
 # capi_ea56518d38e0bb4c | ttfGetDescent | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ea56518d38e0bb4c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5417,16 +5417,16 @@ C99Typed_capi_ea56518d38e0bb4c:
 
 # capi_486997861e5fab56 | ttfGetExtents | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_486997861e5fab56:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
-    private: float: arg_size
-    private: @BridgeAbi\Pointer: arg_s
-    private: @BridgeAbi\Pointer: arg_extents
+    @: context
+    @BridgeAbi\Pointer: arg_font
+    float: arg_size
+    @BridgeAbi\Pointer: arg_s
+    @BridgeAbi\Pointer: arg_extents
     required: context arg_font arg_size arg_s arg_extents
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_font
         argumentsVector[1] := arg_size
@@ -5437,13 +5437,13 @@ C99Typed_capi_486997861e5fab56:
 
 # capi_757474180b249c6d | ttfGetFamily | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_757474180b249c6d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5451,13 +5451,13 @@ C99Typed_capi_757474180b249c6d:
 
 # capi_67c414ed3a794da3 | ttfGetItalicAngle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_67c414ed3a794da3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5465,13 +5465,13 @@ C99Typed_capi_67c414ed3a794da3:
 
 # capi_c1df1181096df88e | ttfGetMaxChar | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c1df1181096df88e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5479,13 +5479,13 @@ C99Typed_capi_c1df1181096df88e:
 
 # capi_80748c972ef52cd0 | ttfGetMinChar | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_80748c972ef52cd0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5493,13 +5493,13 @@ C99Typed_capi_80748c972ef52cd0:
 
 # capi_2dc6f4ffcce21db2 | ttfGetNumFonts | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2dc6f4ffcce21db2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5507,13 +5507,13 @@ C99Typed_capi_2dc6f4ffcce21db2:
 
 # capi_0fc0d18ddc682644 | ttfGetPostScriptName | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0fc0d18ddc682644:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5521,13 +5521,13 @@ C99Typed_capi_0fc0d18ddc682644:
 
 # capi_5e93d65b5c61f2d6 | ttfGetStretch | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5e93d65b5c61f2d6:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5535,13 +5535,13 @@ C99Typed_capi_5e93d65b5c61f2d6:
 
 # capi_59d3d98e69266d4c | ttfGetStyle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_59d3d98e69266d4c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5549,13 +5549,13 @@ C99Typed_capi_59d3d98e69266d4c:
 
 # capi_fe09e61d9d12d481 | ttfGetVersion | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fe09e61d9d12d481:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5563,13 +5563,13 @@ C99Typed_capi_fe09e61d9d12d481:
 
 # capi_58213007a1871420 | ttfGetWeight | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_58213007a1871420:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5577,14 +5577,14 @@ C99Typed_capi_58213007a1871420:
 
 # capi_50a773a03e338300 | ttfGetWidth | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_50a773a03e338300:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
-    private: int: arg_ch
+    @: context
+    @BridgeAbi\Pointer: arg_font
+    int: arg_ch
     required: context arg_font arg_ch
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_font
         argumentsVector[1] := arg_ch
@@ -5593,13 +5593,13 @@ C99Typed_capi_50a773a03e338300:
 
 # capi_46f241ec40a24c41 | ttfGetXHeight | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_46f241ec40a24c41:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -5607,13 +5607,13 @@ C99Typed_capi_46f241ec40a24c41:
 
 # capi_977f09f213b685a7 | ttfIsFixedPitch | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_977f09f213b685a7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_font
+    @: context
+    @BridgeAbi\Pointer: arg_font
     required: context arg_font
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_font
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

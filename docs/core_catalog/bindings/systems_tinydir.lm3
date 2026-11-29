@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/systems_tinydir.lmx; CallRequest validation is per entry.
 C99Calls_systems_tinydir:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_2585a83e8ccbd515:
@@ -79,13 +79,13 @@ C99Calls_systems_tinydir:
 
 # capi_2585a83e8ccbd515 | tinydir_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2585a83e8ccbd515:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
+    @: context
+    @BridgeAbi\Pointer: arg_dir
     required: context arg_dir
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dir
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -93,14 +93,14 @@ C99Typed_capi_2585a83e8ccbd515:
 
 # capi_e12a950a0a52ddda | tinydir_file_open | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e12a950a0a52ddda:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_file
-    private: @BridgeAbi\Pointer: arg_path
+    @: context
+    @BridgeAbi\Pointer: arg_file
+    @BridgeAbi\Pointer: arg_path
     required: context arg_file arg_path
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_file
         argumentsVector[1] := arg_path
@@ -109,13 +109,13 @@ C99Typed_capi_e12a950a0a52ddda:
 
 # capi_9bd6fd5a2929cd21 | tinydir_next | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9bd6fd5a2929cd21:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
+    @: context
+    @BridgeAbi\Pointer: arg_dir
     required: context arg_dir
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_dir
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -123,14 +123,14 @@ C99Typed_capi_9bd6fd5a2929cd21:
 
 # capi_a1cfc64ca51a6dae | tinydir_open | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a1cfc64ca51a6dae:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
-    private: @BridgeAbi\Pointer: arg_path
+    @: context
+    @BridgeAbi\Pointer: arg_dir
+    @BridgeAbi\Pointer: arg_path
     required: context arg_dir arg_path
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dir
         argumentsVector[1] := arg_path
@@ -139,14 +139,14 @@ C99Typed_capi_a1cfc64ca51a6dae:
 
 # capi_01d45144eb37c616 | tinydir_open_sorted | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_01d45144eb37c616:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
-    private: @BridgeAbi\Pointer: arg_path
+    @: context
+    @BridgeAbi\Pointer: arg_dir
+    @BridgeAbi\Pointer: arg_path
     required: context arg_dir arg_path
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dir
         argumentsVector[1] := arg_path
@@ -155,14 +155,14 @@ C99Typed_capi_01d45144eb37c616:
 
 # capi_816347a61128c803 | tinydir_open_subdir_n | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_816347a61128c803:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
-    private: size_t: arg_i
+    @: context
+    @BridgeAbi\Pointer: arg_dir
+    size_t: arg_i
     required: context arg_dir arg_i
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dir
         argumentsVector[1] := arg_i
@@ -171,14 +171,14 @@ C99Typed_capi_816347a61128c803:
 
 # capi_9bd92f3e865d3c91 | tinydir_readfile | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9bd92f3e865d3c91:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
-    private: @BridgeAbi\Pointer: arg_file
+    @: context
+    @BridgeAbi\Pointer: arg_dir
+    @BridgeAbi\Pointer: arg_file
     required: context arg_dir arg_file
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_dir
         argumentsVector[1] := arg_file
@@ -187,15 +187,15 @@ C99Typed_capi_9bd92f3e865d3c91:
 
 # capi_07a7326bf829b13b | tinydir_readfile_n | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_07a7326bf829b13b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_dir
-    private: @BridgeAbi\Pointer: arg_file
-    private: size_t: arg_i
+    @: context
+    @BridgeAbi\Pointer: arg_dir
+    @BridgeAbi\Pointer: arg_file
+    size_t: arg_i
     required: context arg_dir arg_file arg_i
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_dir
         argumentsVector[1] := arg_file

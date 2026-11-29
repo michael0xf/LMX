@@ -1,0 +1,12 @@
+ExternalContext:
+    dynamic: int: x
+    Worker:
+        write:
+            x := 9
+
+RunExternalPlace:
+    return: int
+    run:
+        dynamic: int: x 5
+        ExternalContext\Worker\write()
+        return: x

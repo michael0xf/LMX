@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/graphics_olive.lmx; CallRequest validation is per entry.
 C99Calls_graphics_olive:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_c8ba4b084c05d9cb:
@@ -214,23 +214,23 @@ C99Calls_graphics_olive:
 
 # capi_c8ba4b084c05d9cb | olivec_barycentric | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8ba4b084c05d9cb:
-    private: @: context
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: int: arg_xp
-    private: int: arg_yp
-    private: @BridgeAbi\Pointer: arg_u1
-    private: @BridgeAbi\Pointer: arg_u2
-    private: @BridgeAbi\Pointer: arg_det
+    @: context
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    int: arg_xp
+    int: arg_yp
+    @BridgeAbi\Pointer: arg_u1
+    @BridgeAbi\Pointer: arg_u2
+    @BridgeAbi\Pointer: arg_det
     required: context arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_xp arg_yp arg_u1 arg_u2 arg_det
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 11)
         argumentsVector[0] := arg_x1
         argumentsVector[1] := arg_y1
@@ -248,14 +248,14 @@ C99Typed_capi_c8ba4b084c05d9cb:
 
 # capi_b8fc14b5872f4673 | olivec_blend_color | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b8fc14b5872f4673:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_c1
-    private: u32: arg_c2
+    @: context
+    @BridgeAbi\Pointer: arg_c1
+    u32: arg_c2
     required: context arg_c1 arg_c2
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_c1
         argumentsVector[1] := arg_c2
@@ -264,16 +264,16 @@ C99Typed_capi_b8fc14b5872f4673:
 
 # capi_4d08bfbc3e4edc02 | olivec_canvas | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4d08bfbc3e4edc02:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pixels
-    private: size_t: arg_width
-    private: size_t: arg_height
-    private: size_t: arg_stride
+    @: context
+    @BridgeAbi\Pointer: arg_pixels
+    size_t: arg_width
+    size_t: arg_height
+    size_t: arg_stride
     required: context arg_pixels arg_width arg_height arg_stride
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 4)
         argumentsVector[0] := arg_pixels
         argumentsVector[1] := arg_width
@@ -284,17 +284,17 @@ C99Typed_capi_4d08bfbc3e4edc02:
 
 # capi_34da2eadac15f32b | olivec_circle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_34da2eadac15f32b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_cx
-    private: int: arg_cy
-    private: int: arg_r
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_cx
+    int: arg_cy
+    int: arg_r
+    u32: arg_color
     required: context arg_oc arg_cx arg_cy arg_r arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_cx
@@ -306,18 +306,18 @@ C99Typed_capi_34da2eadac15f32b:
 
 # capi_5066820c9d23df8b | olivec_ellipse | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5066820c9d23df8b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_cx
-    private: int: arg_cy
-    private: int: arg_rx
-    private: int: arg_ry
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_cx
+    int: arg_cy
+    int: arg_rx
+    int: arg_ry
+    u32: arg_color
     required: context arg_oc arg_cx arg_cy arg_rx arg_ry arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_cx
@@ -330,14 +330,14 @@ C99Typed_capi_5066820c9d23df8b:
 
 # capi_df883c9ef71b0a37 | olivec_fill | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_df883c9ef71b0a37:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    u32: arg_color
     required: context arg_oc arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_color
@@ -346,19 +346,19 @@ C99Typed_capi_df883c9ef71b0a37:
 
 # capi_e48062f17698344a | olivec_frame | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e48062f17698344a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
-    private: size_t: arg_thiccness
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
+    size_t: arg_thiccness
+    u32: arg_color
     required: context arg_oc arg_x arg_y arg_w arg_h arg_thiccness arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -372,15 +372,15 @@ C99Typed_capi_e48062f17698344a:
 
 # capi_72a92ba9e6bc5650 | olivec_in_bounds | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_72a92ba9e6bc5650:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
     required: context arg_oc arg_x arg_y
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -390,18 +390,18 @@ C99Typed_capi_72a92ba9e6bc5650:
 
 # capi_f122704adca9e1c9 | olivec_line | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f122704adca9e1c9:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    u32: arg_color
     required: context arg_oc arg_x1 arg_y1 arg_x2 arg_y2 arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x1
@@ -414,19 +414,19 @@ C99Typed_capi_f122704adca9e1c9:
 
 # capi_40b10d4f82dc2b17 | olivec_normalize_rect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_40b10d4f82dc2b17:
-    private: @: context
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
-    private: size_t: arg_canvas_width
-    private: size_t: arg_canvas_height
-    private: @BridgeAbi\Pointer: arg_nr
+    @: context
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
+    size_t: arg_canvas_width
+    size_t: arg_canvas_height
+    @BridgeAbi\Pointer: arg_nr
     required: context arg_x arg_y arg_w arg_h arg_canvas_width arg_canvas_height arg_nr
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_x
         argumentsVector[1] := arg_y
@@ -440,24 +440,24 @@ C99Typed_capi_40b10d4f82dc2b17:
 
 # capi_c48b262c45308fc4 | olivec_normalize_triangle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c48b262c45308fc4:
-    private: @: context
-    private: size_t: arg_width
-    private: size_t: arg_height
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: @BridgeAbi\Pointer: arg_lx
-    private: @BridgeAbi\Pointer: arg_hx
-    private: @BridgeAbi\Pointer: arg_ly
-    private: @BridgeAbi\Pointer: arg_hy
+    @: context
+    size_t: arg_width
+    size_t: arg_height
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    @BridgeAbi\Pointer: arg_lx
+    @BridgeAbi\Pointer: arg_hx
+    @BridgeAbi\Pointer: arg_ly
+    @BridgeAbi\Pointer: arg_hy
     required: context arg_width arg_height arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_lx arg_hx arg_ly arg_hy
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 12)
         argumentsVector[0] := arg_width
         argumentsVector[1] := arg_height
@@ -476,17 +476,17 @@ C99Typed_capi_c48b262c45308fc4:
 
 # capi_4722bec7f1f36495 | olivec_pixel_bilinear | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4722bec7f1f36495:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sprite
-    private: int: arg_nx
-    private: int: arg_ny
-    private: int: arg_w
-    private: int: arg_h
+    @: context
+    @BridgeAbi\NativeValue: arg_sprite
+    int: arg_nx
+    int: arg_ny
+    int: arg_w
+    int: arg_h
     required: context arg_sprite arg_nx arg_ny arg_w arg_h
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_sprite
         argumentsVector[1] := arg_nx
@@ -498,18 +498,18 @@ C99Typed_capi_4722bec7f1f36495:
 
 # capi_259a65bacebe7e97 | olivec_rect | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_259a65bacebe7e97:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
+    u32: arg_color
     required: context arg_oc arg_x arg_y arg_w arg_h arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -522,18 +522,18 @@ C99Typed_capi_259a65bacebe7e97:
 
 # capi_53acd31effbfe88a | olivec_sprite_blend | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_53acd31effbfe88a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
-    private: @BridgeAbi\NativeValue: arg_sprite
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
+    @BridgeAbi\NativeValue: arg_sprite
     required: context arg_oc arg_x arg_y arg_w arg_h arg_sprite
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -546,18 +546,18 @@ C99Typed_capi_53acd31effbfe88a:
 
 # capi_1a8016188a31f69b | olivec_sprite_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a8016188a31f69b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
-    private: @BridgeAbi\NativeValue: arg_sprite
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
+    @BridgeAbi\NativeValue: arg_sprite
     required: context arg_oc arg_x arg_y arg_w arg_h arg_sprite
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -570,18 +570,18 @@ C99Typed_capi_1a8016188a31f69b:
 
 # capi_d78e2fb7afe62b67 | olivec_sprite_copy_bilinear | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d78e2fb7afe62b67:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
-    private: @BridgeAbi\NativeValue: arg_sprite
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
+    @BridgeAbi\NativeValue: arg_sprite
     required: context arg_oc arg_x arg_y arg_w arg_h arg_sprite
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -594,17 +594,17 @@ C99Typed_capi_d78e2fb7afe62b67:
 
 # capi_7b79d42358deb4c8 | olivec_subcanvas | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7b79d42358deb4c8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x
-    private: int: arg_y
-    private: int: arg_w
-    private: int: arg_h
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x
+    int: arg_y
+    int: arg_w
+    int: arg_h
     required: context arg_oc arg_x arg_y arg_w arg_h
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 5)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x
@@ -616,19 +616,19 @@ C99Typed_capi_7b79d42358deb4c8:
 
 # capi_91dd8ebf683f2dd3 | olivec_text | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_91dd8ebf683f2dd3:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: @BridgeAbi\Pointer: arg_text
-    private: int: arg_x
-    private: int: arg_y
-    private: @BridgeAbi\NativeValue: arg_font
-    private: size_t: arg_size
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    @BridgeAbi\Pointer: arg_text
+    int: arg_x
+    int: arg_y
+    @BridgeAbi\NativeValue: arg_font
+    size_t: arg_size
+    u32: arg_color
     required: context arg_oc arg_text arg_x arg_y arg_font arg_size arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 7)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_text
@@ -642,20 +642,20 @@ C99Typed_capi_91dd8ebf683f2dd3:
 
 # capi_ef98a55772782ac9 | olivec_triangle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ef98a55772782ac9:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: u32: arg_color
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    u32: arg_color
     required: context arg_oc arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_color
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 8)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x1
@@ -670,22 +670,22 @@ C99Typed_capi_ef98a55772782ac9:
 
 # capi_67b1a70f34528390 | olivec_triangle3c | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_67b1a70f34528390:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: u32: arg_c1
-    private: u32: arg_c2
-    private: u32: arg_c3
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    u32: arg_c1
+    u32: arg_c2
+    u32: arg_c3
     required: context arg_oc arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_c1 arg_c2 arg_c3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x1
@@ -702,29 +702,29 @@ C99Typed_capi_67b1a70f34528390:
 
 # capi_a3daab9f275e26b5 | olivec_triangle3uv | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a3daab9f275e26b5:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: float: arg_tx1
-    private: float: arg_ty1
-    private: float: arg_tx2
-    private: float: arg_ty2
-    private: float: arg_tx3
-    private: float: arg_ty3
-    private: float: arg_z1
-    private: float: arg_z2
-    private: float: arg_z3
-    private: @BridgeAbi\NativeValue: arg_texture
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    float: arg_tx1
+    float: arg_ty1
+    float: arg_tx2
+    float: arg_ty2
+    float: arg_tx3
+    float: arg_ty3
+    float: arg_z1
+    float: arg_z2
+    float: arg_z3
+    @BridgeAbi\NativeValue: arg_texture
     required: context arg_oc arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_tx1 arg_ty1 arg_tx2 arg_ty2 arg_tx3 arg_ty3 arg_z1 arg_z2 arg_z3 arg_texture
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 17)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x1
@@ -748,29 +748,29 @@ C99Typed_capi_a3daab9f275e26b5:
 
 # capi_1cf1fd9093b0bd61 | olivec_triangle3uv_bilinear | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1cf1fd9093b0bd61:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: float: arg_tx1
-    private: float: arg_ty1
-    private: float: arg_tx2
-    private: float: arg_ty2
-    private: float: arg_tx3
-    private: float: arg_ty3
-    private: float: arg_z1
-    private: float: arg_z2
-    private: float: arg_z3
-    private: @BridgeAbi\NativeValue: arg_texture
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    float: arg_tx1
+    float: arg_ty1
+    float: arg_tx2
+    float: arg_ty2
+    float: arg_tx3
+    float: arg_ty3
+    float: arg_z1
+    float: arg_z2
+    float: arg_z3
+    @BridgeAbi\NativeValue: arg_texture
     required: context arg_oc arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_tx1 arg_ty1 arg_tx2 arg_ty2 arg_tx3 arg_ty3 arg_z1 arg_z2 arg_z3 arg_texture
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 17)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x1
@@ -794,22 +794,22 @@ C99Typed_capi_1cf1fd9093b0bd61:
 
 # capi_e6b34a0c406fae41 | olivec_triangle3z | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e6b34a0c406fae41:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_oc
-    private: int: arg_x1
-    private: int: arg_y1
-    private: int: arg_x2
-    private: int: arg_y2
-    private: int: arg_x3
-    private: int: arg_y3
-    private: float: arg_z1
-    private: float: arg_z2
-    private: float: arg_z3
+    @: context
+    @BridgeAbi\NativeValue: arg_oc
+    int: arg_x1
+    int: arg_y1
+    int: arg_x2
+    int: arg_y2
+    int: arg_x3
+    int: arg_y3
+    float: arg_z1
+    float: arg_z2
+    float: arg_z3
     required: context arg_oc arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_z1 arg_z2 arg_z3
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 10)
         argumentsVector[0] := arg_oc
         argumentsVector[1] := arg_x1

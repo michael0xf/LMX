@@ -14,7 +14,7 @@
 
 Python передаёт output явно в basic и boost. В LMX оба метода получают его через объявленное неинициализированное поле @: output общего DATA. Когда output() вызывает реализацию, level передаётся автоматически. boost меняет только собственный level; исходное значение demo не изменяется. Две переменные demo независимо выбирают высокоуровневый режим и низкоуровневую реализацию.
 
-Применены согласованные правила: DATA метода — его фактический parent; обычные ссылки на методы не требуют отдельного `fn`; объявленные входы без initializer допускают autofill, свободные имена — связь с местом непосредственного caller. `node\` выбирает лексическую связь. Пустая строка завершает корневой блок. [Связывание](../LMX_semantics.en.md#binding-places) · [Импорт](../LMX_semantics.en.md#import-receiver) · [Границы блоков](../LMX_grammar.en.md#levels)
+Применены согласованные правила: DATA метода — его фактический parent; обычные ссылки на методы не требуют отдельного `fn`; немаркированные объявления используют собственный или лексический контекст; только принимающий `dynamic` разрешает одноимённый источник caller. Обычные зависимости переданы явными аргументами. `node\` выбирает лексическую связь. Пустая строка завершает корневой блок. [Связывание](../LMX_semantics.en.md#binding-places) · [Импорт](../LMX_semantics.en.md#import-receiver) · [Границы блоков](../LMX_grammar.en.md#levels)
 
 ## Подсчёт исходников
 
@@ -24,14 +24,14 @@ Python передаёт output явно в basic и boost. В LMX оба мет�
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 276 | 475 | 23 | 1.00× |
-| Python | 320 | 434 | 22 | 1.16× |
-| Java | 645 | 908 | 35 | 2.34× |
-| C++ | 399 | 538 | 29 | 1.45× |
-| C# | 487 | 732 | 31 | 1.76× |
-| TypeScript | 490 | 637 | 29 | 1.78× |
-| Go | 413 | 556 | 31 | 1.50× |
-| Rust | 425 | 579 | 29 | 1.54× |
+| LMX | 314 | 517 | 23 | 1.00× |
+| Python | 320 | 434 | 22 | 1.02× |
+| Java | 645 | 908 | 35 | 2.05× |
+| C++ | 399 | 538 | 29 | 1.27× |
+| C# | 487 | 732 | 31 | 1.55× |
+| TypeScript | 490 | 637 | 29 | 1.56× |
+| Go | 413 | 556 | 31 | 1.32× |
+| Rust | 425 | 579 | 29 | 1.35× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 
@@ -47,20 +47,20 @@ bridge:
     speaker:
         return: level * 3
     basic:
-        return: output()
+        return: output(level)
     boost:
         level += 1
-        return: output()
+        return: output(level)
     demo:
         @: control basic
         @: output radio
-        int: total control(4)
+        int: total control(4; output)
         output := speaker
-        total += control(4)
+        total += control(4; output)
         control := boost
-        total += control(4)
+        total += control(4; output)
         output := radio
-        return: total + control(4)
+        return: total + control(4; output)
 ```
 Внешний вызов: `bridge\demo()`. Он не входит в подсчёт.
 

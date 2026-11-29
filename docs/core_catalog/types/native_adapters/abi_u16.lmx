@@ -6,7 +6,7 @@ L2:
     include: "\"abi_value_bridge.h\""
     include: "<stdlib.h>"
     BridgeAbiU16Read:
-        private: @BridgeAbi\Integer: source
+        @BridgeAbi\Integer: source
         required: source
         return: u16
         read:
@@ -21,7 +21,7 @@ L2:
             return: value
     ---
     BridgeAbiU16Write:
-        private: u16: value
+        u16: value
         required: value
         return: @BridgeAbi\Integer
         write:

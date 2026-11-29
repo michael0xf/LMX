@@ -6,9 +6,9 @@
 # прототипа с другим ABI. Создаются обычные owner -> DATA -> CODE.
 # Вызов результата начинает обычную активацию над его настоящим parent.
 # Public labels p0,p1,... map to actual source declarations. Their defaults,
-# required/private and binding names are retained by the explicit input policy.
-# Все захваченные зависимости — явные поля state; private не даёт им становиться
-# случайными динамическими входами исходного callable.
+# required/receiving-dynamic and binding names are retained by the explicit input policy.
+# Все захваченные зависимости — явные поля state. Исходное объявление
+# получателя определяет, разрешено ли для данного имени dynamic-связывание.
 #
 # prefix is any ready Array: Structure/[]@ supplies stored value records;
 # dense []T supplies one actual through its real typed access. It is never
@@ -20,7 +20,7 @@
 # throws. subject — callable либо fn-описание. resultType всегда имеет описание,
 # в том числе для void. hasResult не заменяет и не кодирует тип числовым нулём.
 # FxKernel\callable(contract; labels; bodyGraph; state; failures; policy) формирует
-# обычный граф; внутри тела node\private\state даёт именно переданный state.
+# обычный граф; внутри тела node\state даёт именно переданный state.
 
 # Ordinary shared DATA for prepared operands: left, optional depth, right.
 # Presence is read from the prepared occurrence, never autofilled from a distant
@@ -29,13 +29,12 @@
 # Positive d above an actual Array rank is diagnosed before the base call.
 # The selected base invocation does not re-enter automatic Array mapping.
 # An absent depth preserves the selected receiver's ordinary contract.
-# These private service inputs never become positional user-function arguments.
+# These service inputs never become positional user-function arguments.
 # Consumers retain their own ready PRIORITY, required, roles and result policy.
 FxPreparedOperands:
-    private:
-        @: left
-        int: depth
-        []@: right
+    @: left
+    int: depth
+    []@: right
     const: int: PASS_ARGS_AS_IS 0
 
 # DATA/TYPE/RAW/PLACE and whole-family profiles retain their consuming roles.
@@ -66,7 +65,7 @@ FxTypeTokens:
 FxCaptureFailures:
     return: @
     names:
-        private: @: out (copy(()))
+        @: out (copy(()))
         sys\resize(out; 1)
         out[0] := "FxRecordArity"
         return: out
@@ -74,7 +73,7 @@ FxCaptureFailures:
 FxStageFailures:
     return: @
     names:
-        private: @: out (copy(()))
+        @: out (copy(()))
         sys\resize(out; 5)
         out[0] := "FxIndex"
         out[1] := "FxArity"
@@ -87,17 +86,16 @@ FxStageFailures:
 # Binary string concatenation keeps its contract and delegates storage work to
 # the single generic concat algorithm; equal []char parts yield fresh []char.
 FxConcat:
-    private:
-        []char: first
-        []char: second
+    []char: first
+    []char: second
     return: []char
     concat:
         throws: copy(FxThrows\sequence)
-        private: @: out FxSeqConcat\concat(parts := (first; second))
+        @: out FxSeqConcat\concat(parts := (first; second))
         return: \out
 
 FxDecimal:
-    private: int: number
+    int: number
     return: []char
     decimal:
         throws: copy(FxThrows\selection)
@@ -109,19 +107,19 @@ FxDecimal:
 # Отдельное точное имя пригодится клиентам строителя для произвольных labels.
 # Его вход — допустимое имя без NUL; это ограничение exact identifier в грамматике.
 FxExactIdentifier:
-    private: []char: name
+    []char: name
     return: []char
     quote:
-        private: []char: out []
-        private: int: extra 0
-        private: int: i 0
+        []char: out []
+        int: extra 0
+        int: i 0
         while: i < length(name)
             if: name[i] = '`'
                 extra += 1
             i += 1
         sys\resize(out; length(name) + extra + 2)
         out[0] := '`'
-        private: int: at 1
+        int: at 1
         i := 0
         while: i < length(name)
             out[at] := name[i]
@@ -134,15 +132,15 @@ FxExactIdentifier:
         return: out
 
 FxLabels:
-    private: int: count
+    int: count
     return: @
     labels:
         throws: copy(FxThrows\selection)
         if: count < 0
             throw: FxIndex()
-        private: @: out (copy(()))
+        @: out (copy(()))
         sys\resize(out; count)
-        private: int: i 0
+        int: i 0
         while: i < count
             out[i] := FxConcat\concat("p"; FxDecimal\decimal(i))
             i += 1
@@ -151,10 +149,9 @@ FxLabels:
 # Historical helper contract is reference-vector start/count. The public slice
 # is generic and uses begin/end. Keep this checked adapter, not a second loop.
 FxSlice:
-    private:
-        []@: values
-        int: start
-        int: count
+    []@: values
+    int: start
+    int: count
     return: @
     slice:
         throws: copy(FxThrows\selection)
@@ -169,30 +166,28 @@ FxSlice:
 # Normalized values are direct canonical TypeRef descriptions with complete
 # models; no integer code lookup or new public boxed Type kind is added.
 FxSignatures:
-    private:
-        @: inputs
-        @: result
+    @: inputs
+    @: result
     return: @
     make:
         throws: copy(FxThrows\selection)
-        private: @: labels FxLabels\labels(length(inputs))
-        private: @: data FxKernel\signatureData(inputs := inputs; result := result; labels := labels)
+        @: labels FxLabels\labels(length(inputs))
+        @: data FxKernel\signatureData(inputs := inputs; result := result; labels := labels)
         Built :: data
         return: Built
 
 FxBuild:
-    private:
-        @: contract
-        []char: bodyText
-        @: state
-        @: failures
-        @: policy 0
+    @: contract
+    []char: bodyText
+    @: state
+    @: failures
+    @: policy 0
     return: @
     make:
         throws: FxIndex FxKernelFailure FxTypeToken
-        private: @: shape FxKernel\signature(subject := contract)
-        private: @: bodyGraph sys\fromLmx(bodyText)
-        private: @: selectedPolicy policy
+        @: shape FxKernel\signature(subject := contract)
+        @: bodyGraph sys\fromLmx(bodyText)
+        @: selectedPolicy policy
         if: selectedPolicy = 0
             selectedPolicy := FxOwnPolicy\make(contract)
         return: FxKernel\callable(contract; shape\names; bodyGraph; state; failures; selectedPolicy)
@@ -206,61 +201,58 @@ FxRecordAdapterState:
     @FxRecordConstructor: constructor
 
 FxRecordAdapter:
-    private:
-        @: typeToken
-        @FxRecordConstructor: constructor 0
+    @: typeToken
+    @FxRecordConstructor: constructor 0
     required: typeToken
     return: @
     make:
         throws: copy(FxThrows\selection)
-        private: @: inputType FxKernel\normalizeType(typeToken)
-        private: @: noResult FxKernel\normalizeType(void)
-        private: @: inputs FxKernel\signatureData(
+        @: inputType FxKernel\normalizeType(typeToken)
+        @: noResult FxKernel\normalizeType(void)
+        @: inputs FxKernel\signatureData(
             FxOne\make(inputType);
             noResult;
             FxLabels\labels(1)
         )
-        private: @: state (copy(FxRecordAdapterState))
+        @: state (copy(FxRecordAdapterState))
         state\record := FxRecordOperands\record
-        private: @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
-        private: @: failures FxCaptureFailures\names()
-        private: []char: body "return: (p0 node\\private\\state\\record)\n"
+        @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
+        @: failures FxCaptureFailures\names()
+        []char: body "return: (p0 node\\state\\record)\n"
         if: constructor != 0
             state\constructor := constructor
-            private: @: shape FxKernel\signature(constructor)
+            @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\private\\state\\constructor((p0 node\\private\\state\\record))\n"
-        private: @: outputs FxKernel\signatureData((); resultType; ())
+            body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
-            private: copy(inputs)
+            copy(inputs)
             required: p0
             copy(outputs)
         )
         return: FxBuild\make(Captured; body; state; failures)
 
 FxCaptureOne:
-    private:
-        @: requirement
-        @: sourceRecord
+    @: requirement
+    @: sourceRecord
     return: @
     capture:
         throws: copy(FxThrows\selection) FxRecordArity
-        private: @: receiver FxRecordAdapter\make(requirement)
+        @: receiver FxRecordAdapter\make(requirement)
         return: receiver(p0 := \sourceRecord)
 
 FxCapturePrefix:
-    private:
-        @: inputTypes
-        @: prefix
+    @: inputTypes
+    @: prefix
     return: @
     capture:
         throws: copy(FxThrows\capture)
         if: length(prefix) > length(inputTypes)
             throw: FxArity()
-        private: @: captured (copy(()))
+        @: captured (copy(()))
         sys\resize(captured; length(prefix))
-        private: int: i 0
+        int: i 0
         while: i < length(prefix)
             captured[i] := FxCaptureOne\capture(inputTypes[i]; FxSeqRead\read(prefix; i))
             i += 1
@@ -270,21 +262,20 @@ FxCapturePrefix:
 # remains available on each call, including captured inputs needed by defaults.
 # No absent residual position is emitted as a fictitious explicit actual.
 FxPartial:
-    private:
-        @: operation
-        @: prefix
+    @: operation
+    @: prefix
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        private: @: info FxKernel\signature(subject := operation)
-        private: int: n length(info\inputTypes)
-        private: int: k length(prefix)
+        @: info FxKernel\signature(subject := operation)
+        int: n length(info\inputTypes)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        private: @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        private: @: contract FxSignatures\make(remaining; info\resultType)
-        private: @: policy FxPrefixPolicy\make(operation; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
+        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
+        @: contract FxSignatures\make(remaining; info\resultType)
+        @: policy FxPrefixPolicy\make(operation; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 
 FxCurryState:
@@ -297,49 +288,47 @@ FxCurryState:
 # required by stagewise capture. Future inputs are not read by the transport.
 # Only the resulting ordinary value record survives; no borrowed frame does.
 FxLambdaMiddleEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\retry)
-        private: int: k length(state\prefix)
-        private: @: value FxFrameRead\read(frame; 0)
-        private: @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
-        private: @: next FxAppend\append(state\prefix; FxOne\make(captured))
+        int: k length(state\prefix)
+        @: value FxFrameRead\read(frame; 0)
+        @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
+        @: next FxAppend\append(state\prefix; FxOne\make(captured))
         return: state\stageBuilder(operation := state\target; info := state\info; prefix := next)
 
 FxLambdaStages:
-    private:
-        @: operation
-        @: info
-        @: prefix
+    @: operation
+    @: info
+    @: prefix
     return: @
     build:
         throws: copy(FxThrows\adapter)
-        private: @: inputs info\inputTypes
-        private: int: n length(inputs)
-        private: int: k length(prefix)
+        @: inputs info\inputTypes
+        int: n length(inputs)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: int: count 0
+        int: count 0
         if: k < n
             count := 1
-        private: @: ownInputs FxSlice\slice(inputs; k; count)
-        private: @: ownResult info\resultType
-        private: @: engine FxForwardEngine\run
-        private: @: failures info\throws
+        @: ownInputs FxSlice\slice(inputs; k; count)
+        @: ownResult info\resultType
+        @: engine FxForwardEngine\run
+        @: failures info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures; FxStageFailures\names())
-        private: @: contract FxSignatures\make(ownInputs; ownResult)
-        private: @: state (copy(FxCurryState))
+        @: contract FxSignatures\make(ownInputs; ownResult)
+        @: state (copy(FxCurryState))
         state\target := operation
         state\info := info
         state\prefix := prefix
         state\stageBuilder := FxLambdaStages\build
-        private: @: policy FxSourcePolicy\make(operation; FxIndices\make(k; count); FxIndices\make(0; k); prefix; FxIndices\make(k + count; n - k - count))
+        @: policy FxSourcePolicy\make(operation; FxIndices\make(k; count); FxIndices\make(0; k); prefix; FxIndices\make(k + count; n - k - count))
         return: FxWrap\make(contract; engine; state; failures; policy)
 
 # curry(F) creates ordinary unary stages for any finite input count.
@@ -347,23 +336,23 @@ FxLambdaStages:
 # does NOT require external chains to use this same result description.
 # N=0 is a delayed nullary call. A callable final R is a final value.
 FxLambda:
-    private: @: operation
+    @: operation
     return: @
     lambda:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
+        @: info FxKernel\signature(subject := operation)
         return: FxLambdaStages\build(operation; info; (copy(())))
 
 FxFlip:
-    private: @: operation
+    @: operation
     return: @
     flip:
         throws: copy(FxThrows\permutation)
-        private: @: info FxKernel\signature(subject := operation)
-        private: int: n length(info\inputTypes)
+        @: info FxKernel\signature(subject := operation)
+        int: n length(info\inputTypes)
         if: n < 2
             throw: FxArity()
-        private: @: positions FxIndices\make(0; n)
+        @: positions FxIndices\make(0; n)
         positions[0] := 1
         positions[1] := 0
         return: FxPermute\permute(operation; positions)
@@ -379,18 +368,17 @@ FxUncurryState:
 # interpreted contract is retained by prepare. Transport @ is only a reference
 # to that value record, never a demand that its declared result be @.
 FxUncurryEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: FxArity FxCallFailure FxIndex FxKernelFailure FxTypeToken
-        private: @: current state\operation
-        private: int: n state\count
-        private: int: i 0
+        @: current state\operation
+        int: n state\count
+        int: i 0
         while: 1
-            private: @: stageInfo FxKernel\signature(current)
-            private: int: expected 1
+            @: stageInfo FxKernel\signature(current)
+            int: expected 1
             if: n = 0
                 expected := 0
             if: length(stageInfo\inputTypes) != expected
@@ -399,13 +387,13 @@ FxUncurryEngine:
                 if: stageInfo\hasResult != state\hasResult
                     throw: FxTypeToken()
             ---
-            private: @: entries (copy(()))
+            @: entries (copy(()))
             if: n != 0
-                private: @: supplied FxKernel\frameSlot(frame; i; demand := 0)
+                @: supplied FxKernel\frameSlot(frame; i; demand := 0)
                 if: supplied\supplied != 0
                     entries := FxOne\make(FxActualEntry\make(0; frame; i))
             ---
-            private: @: outcome FxInvokeEntries\attempt(current; entries; state\failures)
+            @: outcome FxInvokeEntries\attempt(current; entries; state\failures)
             if: outcome\ok = 0
                 throw: FxCallFailure(outcome)
             if: n = 0 || i + 1 = n
@@ -420,19 +408,18 @@ FxUncurryEngine:
 # actual stage. Missing outer actuals stay missing on that reached stage call;
 # its own default/required policy applies there. Final reception uses normal R.
 FxUncurry:
-    private:
-        @: operation
-        @: contract
-        @: failures
+    @: operation
+    @: contract
+    @: failures
     return: @
     uncurry:
         throws: copy(FxThrows\selection)
-        private: @: info FxKernel\signature(subject := contract)
-        private: @: state (copy(FxUncurryState))
+        @: info FxKernel\signature(subject := contract)
+        @: state (copy(FxUncurryState))
         state\operation := operation
         state\contract := contract
         state\failures := failures
         state\count := length(info\inputTypes)
         state\hasResult := info\hasResult
-        private: @: flatContract FxSignatures\make(info\inputTypes; info\resultType)
+        @: flatContract FxSignatures\make(info\inputTypes; info\resultType)
         return: FxWrap\make(flatContract; FxUncurryEngine\run; state; failures; FxOwnPolicy\make(flatContract))

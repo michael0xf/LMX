@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/http_parser_llhttp.lmx; CallRequest validation is per entry.
 C99Calls_http_parser_llhttp:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_f5f553635dd4a66a:
@@ -349,15 +349,15 @@ C99Calls_http_parser_llhttp:
 
 # capi_f5f553635dd4a66a | llhttp__internal_execute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f5f553635dd4a66a:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_s
-    private: @BridgeAbi\Pointer: arg_p
-    private: @BridgeAbi\Pointer: arg_endp
+    @: context
+    @BridgeAbi\Pointer: arg_s
+    @BridgeAbi\Pointer: arg_p
+    @BridgeAbi\Pointer: arg_endp
     required: context arg_s arg_p arg_endp
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_s
         argumentsVector[1] := arg_p
@@ -367,13 +367,13 @@ C99Typed_capi_f5f553635dd4a66a:
 
 # capi_93d29046a33fa353 | llhttp__internal_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_93d29046a33fa353:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_s
+    @: context
+    @BridgeAbi\Pointer: arg_s
     required: context arg_s
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_s
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -381,13 +381,13 @@ C99Typed_capi_93d29046a33fa353:
 
 # capi_9dd697bdc2b0af17 | llhttp_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9dd697bdc2b0af17:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_type
+    @: context
+    @BridgeAbi\NativeValue: arg_type
     required: context arg_type
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_type
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -395,13 +395,13 @@ C99Typed_capi_9dd697bdc2b0af17:
 
 # capi_e06e464571eb92f6 | llhttp_errno_name | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e06e464571eb92f6:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_err
+    @: context
+    @BridgeAbi\NativeValue: arg_err
     required: context arg_err
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_err
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -409,15 +409,15 @@ C99Typed_capi_e06e464571eb92f6:
 
 # capi_44faeddefb6da093 | llhttp_execute | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_44faeddefb6da093:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_len
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_len
     required: context arg_parser arg_data arg_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_data
@@ -427,13 +427,13 @@ C99Typed_capi_44faeddefb6da093:
 
 # capi_9dded0483d0a4c93 | llhttp_finish | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9dded0483d0a4c93:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -441,13 +441,13 @@ C99Typed_capi_9dded0483d0a4c93:
 
 # capi_1a45d9420e948f62 | llhttp_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a45d9420e948f62:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -455,13 +455,13 @@ C99Typed_capi_1a45d9420e948f62:
 
 # capi_8c3ca10bcbee7957 | llhttp_get_errno | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8c3ca10bcbee7957:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -469,13 +469,13 @@ C99Typed_capi_8c3ca10bcbee7957:
 
 # capi_2652da1b85bbb3c2 | llhttp_get_error_pos | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2652da1b85bbb3c2:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -483,13 +483,13 @@ C99Typed_capi_2652da1b85bbb3c2:
 
 # capi_33af83e51fa6f6e4 | llhttp_get_error_reason | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_33af83e51fa6f6e4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -497,13 +497,13 @@ C99Typed_capi_33af83e51fa6f6e4:
 
 # capi_1a66d89f3f5099e5 | llhttp_get_http_major | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1a66d89f3f5099e5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -511,13 +511,13 @@ C99Typed_capi_1a66d89f3f5099e5:
 
 # capi_661b494a129065eb | llhttp_get_http_minor | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_661b494a129065eb:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -525,13 +525,13 @@ C99Typed_capi_661b494a129065eb:
 
 # capi_1dc35ecb7ae23818 | llhttp_get_method | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1dc35ecb7ae23818:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -539,13 +539,13 @@ C99Typed_capi_1dc35ecb7ae23818:
 
 # capi_64ca20ce939906db | llhttp_get_status_code | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_64ca20ce939906db:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -553,13 +553,13 @@ C99Typed_capi_64ca20ce939906db:
 
 # capi_a7b3dc8ff7a08572 | llhttp_get_type | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a7b3dc8ff7a08572:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -567,13 +567,13 @@ C99Typed_capi_a7b3dc8ff7a08572:
 
 # capi_1ba55d8ab6952440 | llhttp_get_upgrade | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1ba55d8ab6952440:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -581,15 +581,15 @@ C99Typed_capi_1ba55d8ab6952440:
 
 # capi_81f11b0f8196b67b | llhttp_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_81f11b0f8196b67b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\NativeValue: arg_type
-    private: @BridgeAbi\Pointer: arg_settings
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\NativeValue: arg_type
+    @BridgeAbi\Pointer: arg_settings
     required: context arg_parser arg_type arg_settings
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_type
@@ -599,13 +599,13 @@ C99Typed_capi_81f11b0f8196b67b:
 
 # capi_f7713a0b53f9415e | llhttp_message_needs_eof | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f7713a0b53f9415e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -613,13 +613,13 @@ C99Typed_capi_f7713a0b53f9415e:
 
 # capi_ce7f75bb3e5c46ef | llhttp_method_name | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ce7f75bb3e5c46ef:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_method
+    @: context
+    @BridgeAbi\NativeValue: arg_method
     required: context arg_method
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_method
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -627,13 +627,13 @@ C99Typed_capi_ce7f75bb3e5c46ef:
 
 # capi_9244f9399ac426ee | llhttp_pause | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9244f9399ac426ee:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -641,13 +641,13 @@ C99Typed_capi_9244f9399ac426ee:
 
 # capi_131c4ec415023bfc | llhttp_reset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_131c4ec415023bfc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -655,13 +655,13 @@ C99Typed_capi_131c4ec415023bfc:
 
 # capi_e73446591ec4684b | llhttp_resume | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e73446591ec4684b:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -669,13 +669,13 @@ C99Typed_capi_e73446591ec4684b:
 
 # capi_da432670d3a41cd0 | llhttp_resume_after_upgrade | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_da432670d3a41cd0:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -683,14 +683,14 @@ C99Typed_capi_da432670d3a41cd0:
 
 # capi_0bae8ba3bb81dc31 | llhttp_set_error_reason | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0bae8ba3bb81dc31:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\Pointer: arg_reason
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\Pointer: arg_reason
     required: context arg_parser arg_reason
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_reason
@@ -699,14 +699,14 @@ C99Typed_capi_0bae8ba3bb81dc31:
 
 # capi_cc46b76c10d86535 | llhttp_set_lenient_chunked_length | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cc46b76c10d86535:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -715,14 +715,14 @@ C99Typed_capi_cc46b76c10d86535:
 
 # capi_ee52d82ef39b5ba7 | llhttp_set_lenient_data_after_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ee52d82ef39b5ba7:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -731,14 +731,14 @@ C99Typed_capi_ee52d82ef39b5ba7:
 
 # capi_2f65aff226b70296 | llhttp_set_lenient_header_value_relaxed | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2f65aff226b70296:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -747,14 +747,14 @@ C99Typed_capi_2f65aff226b70296:
 
 # capi_a16a82699c0d314d | llhttp_set_lenient_headers | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a16a82699c0d314d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -763,14 +763,14 @@ C99Typed_capi_a16a82699c0d314d:
 
 # capi_20ccef48c479b0ae | llhttp_set_lenient_keep_alive | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_20ccef48c479b0ae:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -779,14 +779,14 @@ C99Typed_capi_20ccef48c479b0ae:
 
 # capi_e62e46677a3b5632 | llhttp_set_lenient_optional_cr_before_lf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e62e46677a3b5632:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -795,14 +795,14 @@ C99Typed_capi_e62e46677a3b5632:
 
 # capi_90ba1eeeada926c5 | llhttp_set_lenient_optional_crlf_after_chunk | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_90ba1eeeada926c5:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -811,14 +811,14 @@ C99Typed_capi_90ba1eeeada926c5:
 
 # capi_511bdfd169943041 | llhttp_set_lenient_optional_lf_after_cr | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_511bdfd169943041:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -827,14 +827,14 @@ C99Typed_capi_511bdfd169943041:
 
 # capi_f59ed200d23fba79 | llhttp_set_lenient_spaces_after_chunk_size | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f59ed200d23fba79:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -843,14 +843,14 @@ C99Typed_capi_f59ed200d23fba79:
 
 # capi_fcf723fd88c9d9c8 | llhttp_set_lenient_transfer_encoding | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_fcf723fd88c9d9c8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -859,14 +859,14 @@ C99Typed_capi_fcf723fd88c9d9c8:
 
 # capi_7b71ad9fa2ab275f | llhttp_set_lenient_version | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7b71ad9fa2ab275f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: int: arg_enabled
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    int: arg_enabled
     required: context arg_parser arg_enabled
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_enabled
@@ -875,13 +875,13 @@ C99Typed_capi_7b71ad9fa2ab275f:
 
 # capi_0d0f1e482e7441f8 | llhttp_settings_init | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0d0f1e482e7441f8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_settings
+    @: context
+    @BridgeAbi\Pointer: arg_settings
     required: context arg_settings
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_settings
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -889,13 +889,13 @@ C99Typed_capi_0d0f1e482e7441f8:
 
 # capi_340745d72b699f0f | llhttp_should_keep_alive | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_340745d72b699f0f:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -903,13 +903,13 @@ C99Typed_capi_340745d72b699f0f:
 
 # capi_5d02424bac4b456d | llhttp_status_name | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5d02424bac4b456d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_status
+    @: context
+    @BridgeAbi\NativeValue: arg_status
     required: context arg_status
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_status
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)

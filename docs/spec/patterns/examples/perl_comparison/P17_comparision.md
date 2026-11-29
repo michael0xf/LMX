@@ -6,7 +6,7 @@
 
 Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.
 
-Порог длины имеет обычное динамическое связывание в LongWord; подготовка фабрики и копирование текстового шаблона не требуются. Цепочка возвращает полезный отобранный материал и статистику пропуска. Общий Ascii\letter определён один раз в source/lmx/common/ascii.lm3 и включён в полный процедурный листинг и метрику; entry-файл загружается вместе с ним.
+LongWord получает minimum явным аргументом, который фиксируется через partial для унарного предиката. Цепочка возвращает полезный отобранный материал и статистику пропуска. Общий Ascii\letter определён один раз в source/lmx/common/ascii.lm3 и включён в полный процедурный листинг и метрику; entry-файл загружается вместе с ним. Контекст помощника передаётся явно через обычные аргументы и partial; у callback остаётся требуемое число незахваченных аргументов. Динамическая передача одноимённых полей не требуется.
 
 ## Вход и ожидаемое наблюдение
 
@@ -31,7 +31,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 577 | 1022 | 32 |
-| LMX функциональный | 421 | 532 | 14 |
+| LMX функциональный | 471 | 590 | 15 |
 | Perl | <span style="color:#176233"><u>182</u></span> | 232 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -80,6 +80,7 @@ Example:
 
 ```lmx
 LongWord:
+    int: minimum
     []char: word
     return: int
     test:
@@ -90,13 +91,13 @@ Example:
     int: minimum
     return: @
     run:
-        throws: copy(byteText\throws) copy(atLeast\throws) copy(eachMatch\throws) copy(collect\throws) copy(map\throws) copy(matchedValue\throws) copy(filter\throws)
+        throws: copy(partial\throws) copy(byteText\throws) copy(atLeast\throws) copy(eachMatch\throws) copy(collect\throws) copy(map\throws) copy(matchedValue\throws) copy(filter\throws)
         @: words map(collect(eachMatch(byteText(text); (asciiLetter atLeast 1))); matchedValue)
-        @: selected filter(words; LongWord\test)
+        @: selected filter(words; partial(LongWord\test; (minimum)))
         return: (selected; length(words) - length(selected))
 ```
 
-[Полный исходник](source/lmx/P17.lm3). 421 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P17.lm3). 471 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 
@@ -120,6 +121,7 @@ sub example {
 - map: [PI01](library_comparisons/PI01_comparision.md)
 - filter: [PI01](library_comparisons/PI01_comparision.md)
 - matchedValue: [PI07](library_comparisons/PI07_comparision.md)
+- partial: [полное тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); [общие зависимости](library_comparisons/shared_dependencies.lmx).
 
 Тела библиотечного ядра сохранены в одном общем источнике и не размножаются для двух стилей. Иностранный клиент использует свои настоящие средства; соседние comparison-реализации он не импортирует.
 

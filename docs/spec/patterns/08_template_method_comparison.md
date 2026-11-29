@@ -12,7 +12,7 @@
 
 ## Архитектура LMX
 
-Python increment / twice / square / pipeline / demo собраны в группу pipeline. execute сохраняет последовательность шагов, а demo задаёт prepare и finish обычными ссылками. Данные шага передаются через autofill.
+Python increment / twice / square / pipeline / demo собраны в группу pipeline. execute сохраняет последовательность шагов, а demo передаёт prepare и finish обычными ссылками вместе с value. Числовые входы каждого шага тоже передаются явно и получают собственные места вызова.
 
 Структура задаёт общий DATA связанных методов. Метод обращается к нужным ему полям; отдельная оболочка для demo из-за остальных полей не требуется. Обычная ссылка `@: name method` не вызывает method и не требует самостоятельного `fn`. Программа по-прежнему использует типы объявленных полей и правила конкретных вызовов. [Связывание и ссылки](../LMX_semantics.en.md#binding-places)
 
@@ -26,14 +26,14 @@ Python increment / twice / square / pipeline / demo собраны в групп
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 228 | 379 | 18 | 1.00× |
-| Python | 305 | 398 | 19 | 1.34× |
-| Java | 543 | 773 | 29 | 2.38× |
-| C++ | 376 | 495 | 26 | 1.65× |
-| C# | 458 | 693 | 29 | 2.01× |
-| TypeScript | 478 | 606 | 26 | 2.10× |
-| Go | 397 | 519 | 28 | 1.74× |
-| Rust | 381 | 510 | 26 | 1.67× |
+| LMX | 243 | 377 | 17 | 1.00× |
+| Python | 305 | 398 | 19 | 1.26× |
+| Java | 543 | 773 | 29 | 2.23× |
+| C++ | 376 | 495 | 26 | 1.55× |
+| C# | 458 | 693 | 29 | 1.88× |
+| TypeScript | 478 | 606 | 26 | 1.97× |
+| Go | 397 | 519 | 28 | 1.63× |
+| Rust | 381 | 510 | 26 | 1.57× |
 
 Отношение больше 1 означает более длинный листинг по непробельным символам.
 
@@ -42,6 +42,8 @@ Python increment / twice / square / pipeline / demo собраны в групп
 ```lmx
 pipeline:
     int: value
+    @: prepare
+    @: finish
     return: int
     increment:
         return: value + 1
@@ -50,20 +52,17 @@ pipeline:
     square:
         return: value * value
     execute:
-        value := prepare()
-        return: finish()
+        value := prepare(value)
+        return: finish(value)
     demo:
-        @: prepare increment
-        @: finish twice
-        int: first execute(4)
-        finish := square
-        return: first + execute(4)
+        int: first execute(4; increment; twice)
+        return: first + execute(4; increment; square)
 ```
 Внешний вызов: `pipeline\demo()`. Он не входит в подсчёт.
 
-demo объявляет локальные ссылки @: prepare increment и @: finish twice без дополнительного fn-контракта. В execute имена prepare и finish не объявлены в собственных DATA или code и связываются с контекстом непосредственно вызывающего demo. execute(4) имеет собственное value=4. prepare() вызывает increment и через autofill передаёт ему копию 4; результат 5 присваивается локальному value текущего execute. finish() получает свою копию 5 и возвращает 10 либо 25. finish := square меняет ссылку в demo между вызовами. Общий исходный граф value не меняется. Методы DATA не обязаны пользоваться всеми его полями; отдельная Demo не нужна.
+demo вызывает execute(4; increment; twice), затем execute(4; increment; square). В DATA группы объявлены value, prepare и finish, поэтому ссылки на шаги являются обычными входами. prepare(value) получает 4 и возвращает 5; результат присваивается собственному value текущего execute. finish(value) получает 5 и возвращает 10 либо 25. Общий исходный граф value не меняется. Методы DATA не обязаны пользоваться всеми его полями; отдельная Demo не нужна.
 
-execute(4) передаёт 4 в prepare и получает 5. После локального присваивания finish получает 5 и возвращает 10. Во втором проходе выбран square, поэтому получается 25. Итоговая сумма — 35.
+execute(4; increment; twice) передаёт 4 в prepare и получает 5. После локального присваивания finish получает 5 и возвращает 10. Во втором проходе выбран square, поэтому получается 25. Итоговая сумма — 35.
 
 ## 2. Python
 
@@ -292,7 +291,7 @@ pub fn demo() -> i32 {
 
 ## Что изменилось в этой редакции
 
-Сохранены свободные ссылки prepare/finish и автодозаполнение value. Ссылки на правила перенесены в docs.
+prepare, finish и value передаются обычными аргументами. Ссылки на правила перенесены в docs.
 
 Семь остальных листингов сохранены без изменений относительно загруженного архива.
 

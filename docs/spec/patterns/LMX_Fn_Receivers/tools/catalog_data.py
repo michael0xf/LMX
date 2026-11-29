@@ -12,7 +12,7 @@ import re
 from sync_effects import mask
 
 
-MODIFIERS = {'private', 'public', 'const', 'immutable', 'independent', 'required'}
+MODIFIERS = {'dynamic', 'public', 'const', 'immutable', 'independent', 'required'}
 NON_INPUTS = {
     'return', 'required', 'throws', 'throw', 'catch', 'if', 'else', 'while',
     'for', 'break', 'continue', 'yield', 'test', 'end', 'import', 'merge',
@@ -25,7 +25,7 @@ def owner_data(text):
     clean = mask(text, keep_identifiers=True).splitlines()
     if not raw or clean[0].startswith(' ') or ':' not in clean[0]:
         raise ValueError('expected one top-level owner declaration')
-    inputs, copies, results, required = [], [], [], []
+    inputs, copies, results, required, computed_inputs = [], [], [], [], []
 
     def children(start, end, indent):
         positions = []
@@ -59,6 +59,13 @@ def owner_data(text):
                 if head == 'required' and ':' not in tail:
                     required.append(re.search(r'\brequired:\s*(.*)$', raw[i])[1])
                     return raw[i:end]
+                if head == 'dynamic' and ':' not in tail:
+                    # A full declaration with computed type is an ordinary
+                    # DATA argument. Keep its written type policy, not a fake @.
+                    if not constant:
+                        inputs.append(original)
+                        computed_inputs.append(original)
+                    return raw[i:end]
                 # Keep the authored outer spelling in the input/copy entry.
                 return entry(i, end, written.split(':', 1)[1],
                              constant or head == 'const', original)
@@ -90,6 +97,7 @@ def owner_data(text):
         selected.extend(entry(start, end, raw[start].strip()))
     return {
         'declared_inputs': inputs,
+        'computed_type_inputs': computed_inputs,
         'declaration_copies': copies,
         'required': required,
         'result_declaration': results[-1] if results else

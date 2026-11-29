@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2960 | 4587 | 146 |
+| LMX | 2576 | 4063 | 139 |
 | Perl | <span style="color:#176233"><u>1387</u></span> | 1937 | 85 |
 
 ## LMX
@@ -21,41 +21,39 @@
 
 ```lmx
 FxMap:
-    private:
-        @: items
-        @: transform
+    @: items
+    @: transform
     required: items transform
     return: @
     map:
         throws: copy(FxThrows\traversal)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make([]@; count)
-        private: int: i 0
+        int: count length(items)
+        @: result FxSeqAllocate\make([]@; count)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(items; i)
             result[i] := FxApply\apply(transform; FxOne\make(item))
             i += 1
         return: result
 
 FxFilter:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: @
     filter:
         throws: copy(FxThrows\traversal)
-        private: @: info FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make(info\arrayType; count)
-        private: int: used 0
-        private: int: i 0
+        @: info FxSeqInfo\get(items)
+        int: count length(items)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: flagRecord FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: flagRecord FxApply\apply(accepts; FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
-            private: int: flag \flagRecord
+            int: flag \flagRecord
             if: flag != 0
                 FxKernel\arrayWrite(target := result; index := used; value := item)
                 used += 1
@@ -64,109 +62,104 @@ FxFilter:
         return: result
 
 FxFold:
-    private:
-        @: items
-        @: seed
-        @: step
+    @: items
+    @: seed
+    @: step
     required: items seed step
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: accumulator seed
-        private: int: i 0
+        int: count length(items)
+        @: accumulator seed
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(items; i)
             accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
             i += 1
         return: accumulator
 
 FxScan:
-    private:
-        @: items
-        @: seed
-        @: step
+    @: items
+    @: seed
+    @: step
     required: items seed step
     return: @
     scan:
         throws: copy(FxThrows\traversal)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: result FxSeqAllocate\make([]@; 0)
-        private: @: info FxSeqInfo\get(result)
-        private: int: total FxSeqSize\sum(count; 1; info\maxLength)
+        int: count length(items)
+        @: result FxSeqAllocate\make([]@; 0)
+        @: info FxSeqInfo\get(result)
+        int: total FxSeqSize\sum(count; 1; info\maxLength)
         sys\resize(result; total)
-        private: @: accumulator seed
+        @: accumulator seed
         result[0] := accumulator
-        private: int: i 0
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(items; i)
             accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
             result[i + 1] := accumulator
             i += 1
         return: result
 
 FxSeqAny:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: int
     any:
         throws: copy(FxThrows\predicate)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: value FxApply\apply(accepts; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
         return: 0
 
 FxSeqAll:
-    private:
-        @: items
-        @: accepts
+    @: items
+    @: accepts
     required: items accepts
     return: int
     all:
         throws: copy(FxThrows\predicate)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: int: i 0
+        int: count length(items)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: value FxApply\apply(accepts; FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
         return: 1
 
 FxSeqBind:
-    private:
-        @: items
-        @: next
+    @: items
+    @: next
     required: items next
     return: @
     bind:
         throws: copy(FxThrows\traversal)
         FxSeqInfo\get(items)
-        private: int: count length(items)
-        private: @: out FxSeqAllocate\make([]@; 0)
-        private: @: info FxSeqInfo\get(out)
-        private: int: i 0
+        int: count length(items)
+        @: out FxSeqAllocate\make([]@; 0)
+        @: info FxSeqInfo\get(out)
+        int: i 0
         while: i < count
-            private: @: item FxSeqRead\read(items; i)
-            private: @: part FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(items; i)
+            @: part FxApply\apply(next; FxOne\make(item))
             FxSeqInfo\get(part)
-            private: int: before length(out)
-            private: int: added length(part)
-            private: int: after FxSeqSize\sum(before; added; info\maxLength)
+            int: before length(out)
+            int: added length(part)
+            int: after FxSeqSize\sum(before; added; info\maxLength)
             sys\resize(out; after)
-            private: int: j 0
+            int: j 0
             while: j < added
                 out[before + j] := FxSeqRead\read(part; j)
                 j += 1

@@ -2,9 +2,9 @@
 # Native materialisation, pinning and release stay in BridgeLower; no raw pointer
 # is accepted here and no live Resource/Callback graph is deep-copied.
 BridgeDraftRequest:
-    private: @: context
-    private: []@: arguments
-    private: size_t: expectedArity
+    @: context
+    []@: arguments
+    size_t: expectedArity
     required: context arguments expectedArity
     return: @BridgeData\CallRequest
     make:

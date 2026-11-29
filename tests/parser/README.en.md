@@ -1,5 +1,29 @@
 # Parser tests
 
+**Scope of the name current.** It names the uploaded corpus, not an attestation
+that every fixture follows the current language norm. It retains 52 old fn/sub
+parser/lowering fixtures and their expectations. Full call/DATA and executable
+L2 migration has not been performed; the old goldens remain a baseline of their
+historical contracts. Synchronizing revised examples and their mirrors is not
+a migration of the entire corpus. Exact categories, counts and SHA-256 are in
+the [legacy call/DATA audit](../LEGACY_CALL_DATA_AUDIT_2026-11-29.md).
+
+## Dynamic revision, 2026-11-29
+
+[current/dynamic_binding](current/dynamic_binding/) contains ten exact LMX
+copies of revised documentation examples: seven binding cases and two fused
+examples with complete computed-type formals and explicit actuals, plus the
+matrix bridge models with ordinary locals and explicit paths. Provenance
+and SHA-256 are in [pending.json](current/dynamic_binding/pending.json); the
+18 semantic observations are in the
+[L2 expectations](../l2/dynamic_binding/expectations.pending.json).
+Production parser/runtime: **NOT_RUN**. Obtain and review real P0 trees before
+registering the new sources in the current expectations.json. The existing
+697 entries, goldens and historical corpora were retained. Pending data is
+not a new runner; byte-for-byte synchronization is not a parser-test pass.
+
+## Provenance and existing verification procedure
+
 Migration proceeded in order: `lingvamyxa_old_worked_version` → `lingvamyxa` → `L1`. The old projects were not modified. All recursively discovered `tests/**/*.lmx` from these three trees are retained; matching paths and SHA-256 use one copy, while differing versions remain separate files. Each file's provenance, size, and SHA-256 are in the [manifest](../../provenance/parser-tests.json).
 
 | Stage | Selected source files | New copies added |

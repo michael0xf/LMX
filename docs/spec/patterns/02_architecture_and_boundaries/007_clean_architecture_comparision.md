@@ -34,7 +34,7 @@ UseCase:
     @: output
     return: int
     execute:
-        return: output(decision := Policy\eligible())
+        return: output(decision := Policy\eligible(income; expense))
     demo:
         return: execute(100; 60; Presenter\render)
 ```
@@ -93,9 +93,9 @@ func demo() int { return execute(100, 60, render) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 286 | 22 |
+| LMX | 300 | 22 |
 | Java | 341 | 9 |
-| Go | <span style="color:#176233"><u>268</u></span> | 7 |
+| Go | 268 | 7 |
 
 Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
 

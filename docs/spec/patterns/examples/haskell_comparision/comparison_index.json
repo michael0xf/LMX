@@ -1,5 +1,5 @@
 {
-  "edition": "2026-11-24; complete Haskell source coverage for all 24 cases",
+  "edition": "2026-11-29",
   "source_module": "haskell_comparision/Analogies.hs",
   "source_module_sha256": "000fefaf6e094eb4901fbad0180e53f4dfd904dca339b86670f935bbfdcb958b",
   "scope": "24 independently published Haskell modules, two byte-preserved LMX forms, explicit shared GraphCopy dependency and external fixtures. Analogies.hs remains a legacy guide runner.",
@@ -434,41 +434,41 @@
         "H05 (complete module)"
       ],
       "source_ranges": [],
-      "contract_notes": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит.",
+      "contract_notes": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\\y читает поле именно выбранной копии. dynamic — теперь имя receiver, поэтому метод называется contextual.",
       "lmx_source": "haskell_comparision/source/lmx/H05.lm3",
-      "lmx_source_sha256": "1efa0aab92f30b89bcf2ae9740f60b482101d12c1e9767c13d10298100c2d34d",
+      "lmx_source_sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Source:\n    int: y 5\n    methods:\n        int: x\n        return: int\n        dynamic:\n            return: x + y\n        lexical:\n            return: x + node\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\y := 8\n        int: y 25\n        int: a copied\\methods\\dynamic(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\dynamic\\y := 8\n        int: y 25\n        int: a copied\\methods\\contextual(1)\n        int: b copied\\methods\\lexical(1)\n        return: a * 100 + b\n",
           "source_file": "haskell_comparision/source/lmx/procedural/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 218,
-            "characters_with_whitespace": 383,
-            "nonblank_lines": 18,
-            "utf8_bytes": 383,
-            "sha256": "b745ff9743cb9c72924a2c3f1bbe749a66388083b9df8d6ead457fa1e3577dde"
+            "characters": 264,
+            "characters_with_whitespace": 445,
+            "nonblank_lines": 19,
+            "utf8_bytes": 445,
+            "sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b"
           },
-          "source_sha256": "b745ff9743cb9c72924a2c3f1bbe749a66388083b9df8d6ead457fa1e3577dde",
+          "source_sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Source:\n    int: y 5\n    methods:\n        int: x\n        return: int\n        dynamic:\n            return: x + y\n        lexical:\n            return: x + node\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\y := 8\n        int: y 25\n        return: copied\\methods\\dynamic(1) * 100 + copied\\methods\\lexical(1)\n",
+          "code": "Source:\n    dynamic: int: y 5\n    methods:\n        int: x\n        return: int\n        contextual:\n            return: x + y\n        lexical:\n            @: owner parent()\n            return: x + owner\\dynamic\\y\n\nBindingProbe:\n    return: int\n    run:\n        @: copied (copy(Source))\n        Source\\dynamic\\y := 8\n        int: y 25\n        return: copied\\methods\\contextual(1) * 100 + copied\\methods\\lexical(1)\n",
           "source_file": "haskell_comparision/source/lmx/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 206,
-            "characters_with_whitespace": 349,
-            "nonblank_lines": 16,
-            "utf8_bytes": 349,
-            "sha256": "1efa0aab92f30b89bcf2ae9740f60b482101d12c1e9767c13d10298100c2d34d"
+            "characters": 252,
+            "characters_with_whitespace": 411,
+            "nonblank_lines": 17,
+            "utf8_bytes": 411,
+            "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
           },
-          "source_sha256": "1efa0aab92f30b89bcf2ae9740f60b482101d12c1e9767c13d10298100c2d34d",
+          "source_sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -730,41 +730,41 @@
         "H08 (complete module)"
       ],
       "source_ranges": [],
-      "contract_notes": "freeStep содержит единственную реализацию изменения. ownStep создаёт отдельную ячейку и вызывает тот же шаг; stateProbe принимает произвольную операцию. Разница владения проверяется настоящими IORef, но передача ссылки в Haskell явная и не воспроизводит автоматическое динамическое связывание LMX.",
+      "contract_notes": "freeStep содержит единственную реализацию изменения. ownStep создаёт отдельную ячейку и вызывает тот же шаг; stateProbe принимает произвольную операцию. Разница владения проверяется настоящими IORef, но передача ссылки в Haskell явная и не воспроизводит автоматическое динамическое связывание LMX. В LMX Context содержит принимающее dynamic-объявление для свободного y; у Context\\Own есть собственный dynamic-аргумент y. Поэтому Own меняет собственную копию, а Free без собственного y достигает места вызывающего. Поле y в StateProbe\\run помечено dynamic для записи из Free. Это прежний доступ к выбранному месту namespace на условиях лексического доступа вложенного метода; собственного аргумента Own это не превращает в alias и не вводит copy-back.",
       "lmx_source": "haskell_comparision/source/lmx/H08.lm3",
-      "lmx_source_sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895",
+      "lmx_source_sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Free:\n    step:\n        y += 3\n\nOwn:\n    int: y\n    step:\n        Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        int: y 0\n        action()\n        return: y\n",
+          "code": "Context:\n    dynamic: int: y\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        dynamic: int: y\n        step:\n            Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        dynamic: int: y 0\n        action()\n        return: y\n",
           "source_file": "haskell_comparision/source/lmx/H08.lm3",
           "contract_id": "root/H08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 94,
-            "characters_with_whitespace": 182,
-            "nonblank_lines": 14,
-            "utf8_bytes": 182,
-            "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
           },
-          "source_sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895",
+          "source_sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Free:\n    step:\n        y += 3\n\nOwn:\n    int: y\n    step:\n        Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        int: y 0\n        action()\n        return: y\n",
+          "code": "Context:\n    dynamic: int: y\n    Free:\n        step:\n            y += 3\n    ---\n    Own:\n        dynamic: int: y\n        step:\n            Free\\step()\n\nStateProbe:\n    @: action\n    return: int\n    run:\n        dynamic: int: y 0\n        action()\n        return: y\n",
           "source_file": "haskell_comparision/source/lmx/H08.lm3",
           "contract_id": "root/H08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 94,
-            "characters_with_whitespace": 182,
-            "nonblank_lines": 14,
-            "utf8_bytes": 182,
-            "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
+            "characters": 134,
+            "characters_with_whitespace": 264,
+            "nonblank_lines": 17,
+            "utf8_bytes": 264,
+            "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
           },
-          "source_sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895",
+          "source_sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -1879,41 +1879,41 @@
         "V03 (complete module)"
       ],
       "source_ranges": [],
-      "contract_notes": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Haskell передаёт gain и read явно; LMX связывает их через текущий контекст. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
+      "contract_notes": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Обе версии передают gain и read явно: checker задаёт их candidate, а biased/readsTwice передают их общему sample. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
       "lmx_source": "haskell_comparision/source/lmx/V03.lm3",
-      "lmx_source_sha256": "b4c730a3673836c65edd4bc0801136145c55e1dfc0f9620b2e4ecba3ede626f7",
+      "lmx_source_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        @: read fixedRead\n        int: result candidate(gain := 4)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/procedural/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 308,
-            "characters_with_whitespace": 512,
-            "nonblank_lines": 25,
-            "utf8_bytes": 512,
-            "sha256": "2516827ee9c9814de3719020a767a480226e2d6ac40f6d6d47a7ca63ffb52a32"
+            "characters": 327,
+            "characters_with_whitespace": 525,
+            "nonblank_lines": 24,
+            "utf8_bytes": 525,
+            "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
           },
-          "source_sha256": "2516827ee9c9814de3719020a767a480226e2d6ac40f6d6d47a7ca63ffb52a32",
+          "source_sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        @: read fixedRead\n        int: result candidate(gain := 4)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 298,
-            "characters_with_whitespace": 480,
-            "nonblank_lines": 23,
-            "utf8_bytes": 480,
-            "sha256": "b4c730a3673836c65edd4bc0801136145c55e1dfc0f9620b2e4ecba3ede626f7"
+            "characters": 317,
+            "characters_with_whitespace": 493,
+            "nonblank_lines": 22,
+            "utf8_bytes": 493,
+            "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
           },
-          "source_sha256": "b4c730a3673836c65edd4bc0801136145c55e1dfc0f9620b2e4ecba3ede626f7",
+          "source_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }
@@ -2077,39 +2077,39 @@
       "source_ranges": [],
       "contract_notes": "Device хранит две произвольные операции. Общая cycleDevice выполняет set и observe; check сначала исполняет оба IO-цикла, затем применяет && к полученным Bool. Поэтому ошибка первого сравнения не отменяет выключение. State позволяет проверить commanded=0 и sensed=0/0/1. Сравнивается этот локальный контракт устройства; внутренние parent-адреса LMX не объявлены Haskell-адресами.",
       "lmx_source": "haskell_comparision/source/lmx/V05.lm3",
-      "lmx_source_sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a",
+      "lmx_source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark()\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(command := 1)\n        int: off cycle(command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
           "source_file": "haskell_comparision/source/lmx/V05.lm3",
           "contract_id": "root/V05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 547,
-            "characters_with_whitespace": 902,
+            "characters": 596,
+            "characters_with_whitespace": 957,
             "nonblank_lines": 39,
-            "utf8_bytes": 902,
-            "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
+            "utf8_bytes": 957,
+            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
           },
-          "source_sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a",
+          "source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark()\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(command := 1)\n        int: off cycle(command := 0)\n        return: on && off\n",
+          "code": "Indicator:\n    int: command\n    int: fault 0\n    int: commanded 0\n    int: sensed 0\n    int: writes 0\n    int: reads 0\n    int: trace 0\n    return: int\n    mark:\n        node\\trace := node\\trace * 10 + command\n        return: 1\n    set:\n        node\\commanded := command\n        node\\writes += 1\n        mark(command)\n        if: node\\fault = 0\n            node\\sensed := command\n        if: node\\fault = 1\n            node\\sensed := 0\n        if: node\\fault = 2\n            node\\sensed := 1\n        return: 1\n    observe:\n        node\\reads += 1\n        mark(2)\n        return: node\\sensed\n\nCommissioning:\n    @: candidate\n    int: command\n    return: int\n    cycle:\n        int: ack candidate\\set(command := command)\n        int: seen candidate\\observe()\n        return: ack = 1 && seen = command\n    check:\n        int: on cycle(candidate := candidate; command := 1)\n        int: off cycle(candidate := candidate; command := 0)\n        return: on && off\n",
           "source_file": "haskell_comparision/source/lmx/V05.lm3",
           "contract_id": "root/V05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 547,
-            "characters_with_whitespace": 902,
+            "characters": 596,
+            "characters_with_whitespace": 957,
             "nonblank_lines": 39,
-            "utf8_bytes": 902,
-            "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
+            "utf8_bytes": 957,
+            "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
           },
-          "source_sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a",
+          "source_sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }

@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/netsurf_extra_libhubbub.lmx; CallRequest validation is per entry.
 C99Calls_netsurf_extra_libhubbub:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_17cca74c4d6d4e21:
@@ -79,13 +79,13 @@ C99Calls_netsurf_extra_libhubbub:
 
 # capi_17cca74c4d6d4e21 | hubbub_error_to_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_17cca74c4d6d4e21:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_error
+    @: context
+    @BridgeAbi\NativeValue: arg_error
     required: context arg_error
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_error
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -93,13 +93,13 @@ C99Typed_capi_17cca74c4d6d4e21:
 
 # capi_4cd886a8d69706ad | hubbub_parser_completed | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4cd886a8d69706ad:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -107,15 +107,15 @@ C99Typed_capi_4cd886a8d69706ad:
 
 # capi_86a323297ca71ae4 | hubbub_parser_create | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_86a323297ca71ae4:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_enc
-    private: _Bool: arg_fix_enc
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_enc
+    _Bool: arg_fix_enc
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_enc arg_fix_enc arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_enc
         argumentsVector[1] := arg_fix_enc
@@ -125,13 +125,13 @@ C99Typed_capi_86a323297ca71ae4:
 
 # capi_8d1840bcbefef2a3 | hubbub_parser_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8d1840bcbefef2a3:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
+    @: context
+    @BridgeAbi\Pointer: arg_parser
     required: context arg_parser
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_parser
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -139,15 +139,15 @@ C99Typed_capi_8d1840bcbefef2a3:
 
 # capi_08a5921e4bfab31c | hubbub_parser_insert_chunk | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_08a5921e4bfab31c:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_len
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_len
     required: context arg_parser arg_data arg_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_data
@@ -157,15 +157,15 @@ C99Typed_capi_08a5921e4bfab31c:
 
 # capi_23415260c32947c8 | hubbub_parser_parse_chunk | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_23415260c32947c8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\Pointer: arg_data
-    private: size_t: arg_len
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\Pointer: arg_data
+    size_t: arg_len
     required: context arg_parser arg_data arg_len
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_data
@@ -175,14 +175,14 @@ C99Typed_capi_23415260c32947c8:
 
 # capi_e2784a553a9c62f1 | hubbub_parser_read_charset | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e2784a553a9c62f1:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\Pointer: arg_source
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\Pointer: arg_source
     required: context arg_parser arg_source
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_source
@@ -191,15 +191,15 @@ C99Typed_capi_e2784a553a9c62f1:
 
 # capi_53e6c2b008cdd53d | hubbub_parser_setopt | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_53e6c2b008cdd53d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_parser
-    private: @BridgeAbi\NativeValue: arg_type
-    private: @BridgeAbi\Pointer: arg_params
+    @: context
+    @BridgeAbi\Pointer: arg_parser
+    @BridgeAbi\NativeValue: arg_type
+    @BridgeAbi\Pointer: arg_params
     required: context arg_parser arg_type arg_params
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_parser
         argumentsVector[1] := arg_type

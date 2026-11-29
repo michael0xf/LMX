@@ -14,10 +14,10 @@
 
 ```lmx
 FxRetryEmptyFailure:
-    private: []char: name
+    []char: name
     return: @
     make:
-        private: @: outcome (copy(FxOutcome))
+        @: outcome (copy(FxOutcome))
         outcome\failure := name
         outcome\payload := (copy(()))
         return: outcome
@@ -28,26 +28,25 @@ FxRetryPostResult:
     @: outcome 0
 
 FxRetryPostJob:
-    private:
-        @: request 0
-        @: retryOn 0
-        @: delay 0
-        @: complete 0
-        int: limit 0
-        int: pause 0
-        int: maxPause 0
-        int: timeoutMs 0
-        int: attempts 0
-        int: completed 0
-        int: pending 0
-        @: finalResult 0
-        int: notificationUndelivered 0
+    @: request 0
+    @: retryOn 0
+    @: delay 0
+    @: complete 0
+    int: limit 0
+    int: pause 0
+    int: maxPause 0
+    int: timeoutMs 0
+    int: attempts 0
+    int: completed 0
+    int: pending 0
+    @: finalResult 0
+    int: notificationUndelivered 0
     dispatch:
-        if: node\private\completed != 0
+        if: node\completed != 0
             return
-        node\private\attempts += 1
-        node\private\pending += 1
-        private: @: request node\private\request
+        node\attempts += 1
+        node\pending += 1
+        @: request node\request
         post:
             ask:
                 request()
@@ -55,7 +54,7 @@ FxRetryPostJob:
                 Replies\accept
             timeout:
                 ms:
-                    int: time node\private\timeoutMs
+                    int: time node\timeoutMs
             ---
             undelivered:
                 Events\undelivered()
@@ -69,52 +68,52 @@ FxRetryPostJob:
     Events:
         []char: failure
         failed:
-            private: @: job parent(node)
-            job\private\pending -= 1
+            @: job parent(node)
+            job\pending -= 1
             job\Completion\finish("requestFailure"; FxRetryEmptyFailure\make(failure))
         undelivered:
-            private: @: job parent(node)
-            job\private\pending -= 1
+            @: job parent(node)
+            job\pending -= 1
             job\Completion\finish("undelivered"; 0)
         unanswered:
-            private: @: job parent(node)
+            @: job parent(node)
             job\Completion\finish("timeout"; 0)
     ---
     Control:
         cancel:
-            private: @: job parent(node)
-            private: int: accepted job\private\completed = 0
+            @: job parent(node)
+            int: accepted job\completed = 0
             job\Completion\finish("cancelled"; 0)
             return: accepted
         return: int
         settled:
-            private: @: job parent(node)
-            return: job\private\pending = 0
+            @: job parent(node)
+            return: job\pending = 0
     ---
     Result:
         return: @
         read:
-            private: @: job parent(node)
-            return: job\private\finalResult
+            @: job parent(node)
+            return: job\finalResult
         undelivered:
-            private: @: job parent(node)
-            job\private\notificationUndelivered := 1
-            return: job\private\finalResult
+            @: job parent(node)
+            job\notificationUndelivered := 1
+            return: job\finalResult
     ---
     Completion:
         []char: kind
         @: outcome
         finish:
-            private: @: job parent(node)
-            if: job\private\completed != 0
+            @: job parent(node)
+            if: job\completed != 0
                 return
-            private: @: result (copy(FxRetryPostResult))
+            @: result (copy(FxRetryPostResult))
             result\kind := kind
-            result\attempts := job\private\attempts
+            result\attempts := job\attempts
             result\outcome := outcome
-            job\private\finalResult := result
-            job\private\completed := 1
-            private: @: complete job\private\complete
+            job\finalResult := result
+            job\completed := 1
+            @: complete job\complete
             post:
                 ask:
                     complete(result)
@@ -124,28 +123,28 @@ FxRetryPostJob:
     Replies:
         @: outcome
         accept:
-            private: @: job parent(node)
-            job\private\pending -= 1
-            if: job\private\completed != 0
+            @: job parent(node)
+            job\pending -= 1
+            if: job\completed != 0
                 return
-            if: job\private\attempts >= job\private\limit
+            if: job\attempts >= job\limit
                 job\Completion\finish("completed"; outcome)
                 return
-            private: @: accepted FxApply\apply(job\private\retryOn; FxOne\make(FxRecords\reference(outcome)))
+            @: accepted FxApply\apply(job\retryOn; FxOne\make(FxRecords\reference(outcome)))
             if: FxSeqPredicate\truth(accepted) = 0
                 job\Completion\finish("completed"; outcome)
                 return
-            private: int: duration job\private\pause
-            private: int: maximum job\private\maxPause
+            int: duration job\pause
+            int: maximum job\maxPause
             if: duration > maximum - duration
-                job\private\pause := maximum
+                job\pause := maximum
             else:
-                job\private\pause := duration + duration
+                job\pause := duration + duration
             if: duration = 0
                 job\dispatch()
                 return
-            job\private\pending += 1
-            private: @: delay job\private\delay
+            job\pending += 1
+            @: delay job\delay
             post:
                 ask:
                     delay(duration)
@@ -153,7 +152,7 @@ FxRetryPostJob:
                     job\DelayReply\elapsed
                 timeout:
                     ms:
-                        int: time job\private\timeoutMs
+                        int: time job\timeoutMs
                 ---
                 unanswered:
                     DelayReply\unanswered()
@@ -176,16 +175,16 @@ FxRetryPostJob:
     DelayReply:
         int: acknowledgement
         unanswered:
-            private: @: job parent(node)
+            @: job parent(node)
             job\Completion\finish("delayTimeout"; 0)
         undelivered:
-            private: @: job parent(node)
-            job\private\pending -= 1
+            @: job parent(node)
+            job\pending -= 1
             job\Completion\finish("delayUndelivered"; 0)
         elapsed:
-            private: @: job parent(node)
-            job\private\pending -= 1
-            if: job\private\completed != 0
+            @: job parent(node)
+            job\pending -= 1
+            if: job\completed != 0
                 return
             if: acknowledgement != 1
                 job\Completion\finish("delayFailure"; 0)
@@ -193,30 +192,29 @@ FxRetryPostJob:
             job\dispatch()
 
 FxRetryPost:
-    private:
-        @: request
-        @: retryOn
-        int: attempts
-        @: delay
-        int: firstDelay
-        int: maxDelay
-        int: timeoutMs
-        @: complete
+    @: request
+    @: retryOn
+    int: attempts
+    @: delay
+    int: firstDelay
+    int: maxDelay
+    int: timeoutMs
+    @: complete
     required: request retryOn attempts delay firstDelay maxDelay timeoutMs complete
     return: @
     retryPost:
         throws: FxIndex
         if: attempts < 1 || firstDelay < 0 || maxDelay < firstDelay || timeoutMs <= maxDelay
             throw: FxIndex()
-        private: @: job (copy(FxRetryPostJob))
-        job\private\request := request
-        job\private\retryOn := retryOn
-        job\private\limit := attempts
-        job\private\delay := delay
-        job\private\pause := firstDelay
-        job\private\maxPause := maxDelay
-        job\private\timeoutMs := timeoutMs
-        job\private\complete := complete
+        @: job (copy(FxRetryPostJob))
+        job\request := request
+        job\retryOn := retryOn
+        job\limit := attempts
+        job\delay := delay
+        job\pause := firstDelay
+        job\maxPause := maxDelay
+        job\timeoutMs := timeoutMs
+        job\complete := complete
         job\dispatch()
         return: job
 
@@ -468,7 +466,7 @@ public sealed class RetryJob<T> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 4384 |
+| LMX | 3864 |
 | Go | 2456 |
 | C# | 3462 |
 

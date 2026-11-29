@@ -1,3 +1,6 @@
+# Revision 2026-11-29: os_walk_values and root_path_read os/unit sources use explicit State.
+# Their changed bytes are NOT_RUN; numeric rows remain expected results, not execution receipts.
+# See dynamic_binding/expectations.pending.json and history/binding_revision_2026-11-29/.
 # The smoke list of `lmxtool bootstrap` and `lmxtool rebuild` (tools/l2/suite.lm2; the author,
 # CODEX-AUTHOR-QUICK-BUILD-20261023T111132Z): a few rows showing that a new frontend and runtime work -- methods
 # run natively and walked, an os block selected for the target, the C door, machine bitwise operations, a refusal

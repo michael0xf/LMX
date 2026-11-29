@@ -49,7 +49,7 @@ LmxServerReceiptMake:
     required: ok payload
     return: @LmxServerReceipt
     make:
-        private: @: result (copy(LmxServerReceipt))
+        @: result (copy(LmxServerReceipt))
         result\ok := ok
         result\payload := payload
         return: result
@@ -60,7 +60,7 @@ LmxServerDecide:
     required: finished observation
     return: @LmxServerDecision
     make:
-        private: @: result (copy(LmxServerDecision))
+        @: result (copy(LmxServerDecision))
         result\finished := finished
         result\observation := observation
         return: result
@@ -72,7 +72,7 @@ LmxServerExchangeMake:
     required: kind payload previous
     return: @LmxServerExchange
     make:
-        private: @: result (copy(LmxServerExchange))
+        @: result (copy(LmxServerExchange))
         result\kind := kind
         result\payload := payload
         result\previous := previous

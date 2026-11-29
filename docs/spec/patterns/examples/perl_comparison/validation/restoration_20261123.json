@@ -57,7 +57,7 @@
       "old23_nonwhitespace": 250,
       "result_nonwhitespace": 213,
       "changed": true,
-      "reason": "Одно тело Below читает динамический threshold текущего вызова; any/all сохраняют своё короткое замыкание. Число не захватывается в отдельную closure-структуру.",
+      "reason": "Одно тело Below принимает threshold явным аргументом; partial фиксирует 0 для any и 10 для all. Обе операции сохраняют короткое замыкание.",
       "source_sha256": "8191eb4353d6ee258dae54f7c39e3e41000d13eceab2884fb6a5709fa60680c5",
       "core_functions": [
         "any",

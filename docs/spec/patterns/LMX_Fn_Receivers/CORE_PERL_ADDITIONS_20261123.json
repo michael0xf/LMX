@@ -10,8 +10,8 @@
       "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxSort",
-      "characters": 1229,
-      "sha256": "b61240a2385cf999a9d6291f6e87892cf19be32f1aeebbae7d3c6d8e6fb1e837",
+      "characters": 1077,
+      "sha256": "99939ac3c9337c4f7ffcd9412c1081e0f633393c0220187b34950dbdd25b23fc",
       "family": "default",
       "call": {
         "target": "FxSort\\sort",
@@ -34,6 +34,7 @@
           "@: items",
           "@: compare"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items compare"
@@ -48,7 +49,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxSort:\n    private:\n        @: items\n        @: compare\n    required: items compare\n    return: @"
+        "source_declaration": "FxSort:\n    @: items\n    @: compare\n    required: items compare\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -60,8 +61,8 @@
       "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxUnique",
-      "characters": 567,
-      "sha256": "8d4a6d2ed83e3d0ba9c278a36b58bfde1d88cf0083756099a9d7da24b7283cb8",
+      "characters": 487,
+      "sha256": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398",
       "family": "default",
       "call": {
         "target": "FxUnique\\unique",
@@ -84,6 +85,7 @@
           "@: items",
           "@: same 0"
         ],
+        "computed_type_inputs": [],
         "declaration_copies": [],
         "required": [
           "items"
@@ -99,7 +101,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxUnique:\n    private:\n        @: items\n        @: same 0\n    required: items\n    return: @"
+        "source_declaration": "FxUnique:\n    @: items\n    @: same 0\n    required: items\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     }

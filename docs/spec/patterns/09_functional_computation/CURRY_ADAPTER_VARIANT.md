@@ -31,16 +31,15 @@ FxCurryState:
 
 ```lmx
 FxLambdaMiddleEngine:
-    private:
-        @: state
-        @: frame
+    @: state
+    @: frame
     return: @
     run:
         throws: copy(FxThrows\retry)
-        private: int: k length(state\prefix)
-        private: @: value FxFrameRead\read(frame; 0)
-        private: @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
-        private: @: next FxAppend\append(state\prefix; FxOne\make(captured))
+        int: k length(state\prefix)
+        @: value FxFrameRead\read(frame; 0)
+        @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
+        @: next FxAppend\append(state\prefix; FxOne\make(captured))
         return: state\stageBuilder(operation := state\target; info := state\info; prefix := next)
 ```
 
@@ -50,36 +49,35 @@ FxLambdaMiddleEngine:
 
 ```lmx
 FxLambdaStages:
-    private:
-        @: operation
-        @: info
-        @: prefix
+    @: operation
+    @: info
+    @: prefix
     return: @
     build:
         throws: copy(FxThrows\adapter)
-        private: @: inputs info\inputTypes
-        private: int: n length(inputs)
-        private: int: k length(prefix)
+        @: inputs info\inputTypes
+        int: n length(inputs)
+        int: k length(prefix)
         if: k > n
             throw: FxArity()
-        private: int: count 0
+        int: count 0
         if: k < n
             count := 1
-        private: @: ownInputs FxSlice\slice(inputs; k; count)
-        private: @: ownResult info\resultType
-        private: @: engine FxForwardEngine\run
-        private: @: failures info\throws
+        @: ownInputs FxSlice\slice(inputs; k; count)
+        @: ownResult info\resultType
+        @: engine FxForwardEngine\run
+        @: failures info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures; FxStageFailures\names())
-        private: @: contract FxSignatures\make(ownInputs; ownResult)
-        private: @: state (copy(FxCurryState))
+        @: contract FxSignatures\make(ownInputs; ownResult)
+        @: state (copy(FxCurryState))
         state\target := operation
         state\info := info
         state\prefix := prefix
         state\stageBuilder := FxLambdaStages\build
-        private: @: policy FxSourcePolicy\make(operation; FxIndices\make(k; count); FxIndices\make(0; k); prefix; FxIndices\make(k + count; n - k - count))
+        @: policy FxSourcePolicy\make(operation; FxIndices\make(k; count); FxIndices\make(0; k); prefix; FxIndices\make(k + count; n - k - count))
         return: FxWrap\make(contract; engine; state; failures; policy)
 ```
 
@@ -89,25 +87,25 @@ FxLambdaStages:
 
 ```lmx
 FxLambda:
-    private: @: operation
+    @: operation
     return: @
     lambda:
         throws: copy(FxThrows\adapter)
-        private: @: info FxKernel\signature(subject := operation)
+        @: info FxKernel\signature(subject := operation)
         return: FxLambdaStages\build(operation; info; (copy(())))
 ```
 
 ## Полная стоимость зависимостей
 
-Уникальное транзитивное множество curry: **16906** символов. Дополнительно к partial из099: **1694** символов. Общие определения считаются один раз; стоимость native FxKernel и runtime не объявляется нулевой.
+Уникальное транзитивное множество curry: **15576** символов. Дополнительно к partial из099: **1526** символов. Общие определения считаются один раз; стоимость native FxKernel и runtime не объявляется нулевой.
 
 | Дополнительное определение | Источник | Символы | Строки |
 | --- | --- | ---: | ---: |
 | `FxCurryState` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 53 | 5 |
-| `FxFrameRead` | [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx) | 174 | 9 |
-| `FxLambda` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 178 | 7 |
-| `FxLambdaMiddleEngine` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 369 | 12 |
-| `FxLambdaStages` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 920 | 32 |
+| `FxFrameRead` | [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx) | 158 | 8 |
+| `FxLambda` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 162 | 7 |
+| `FxLambdaMiddleEngine` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 329 | 11 |
+| `FxLambdaStages` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 824 | 31 |
 
 ## Проверка
 

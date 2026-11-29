@@ -256,7 +256,7 @@
       "language": "LMX",
       "style": "functional",
       "source": "source/lmx/J13.lm3",
-      "sha256": "ae42a0ed3092df4e2345a28b707c6d41ae80919a66d15ddde21c188489f09906",
+      "sha256": "e61e51250b7af46d99a4a1f5e7d19009c68c1c14ee1b9f3e211eddf56873f459",
       "status": "PASS",
       "check": "source_json_equal",
       "runtime_execution": "NOT_RUN"
@@ -276,7 +276,7 @@
       "language": "LMX",
       "style": "functional",
       "source": "source/lmx/J14.lm3",
-      "sha256": "75269c7a72468431ca59b98b0e538b4229509057ac6ef8450b460c4cf990093c",
+      "sha256": "17f86047454110c8606bad4e1ece0ca9dd7b22c9deb85494b3b779d55407c4db",
       "status": "PASS",
       "check": "source_json_equal",
       "runtime_execution": "NOT_RUN"
@@ -296,7 +296,7 @@
       "language": "LMX",
       "style": "functional",
       "source": "source/lmx/J15.lm3",
-      "sha256": "0bd2db7dd002cca5d135e8585633174c61a415d077b1a325e2d61c03103c12d5",
+      "sha256": "ab19f883ed5514fb3965486998536be3d13d1500cf51c77e609dda9291b9c42b",
       "status": "PASS",
       "check": "source_json_equal",
       "runtime_execution": "NOT_RUN"
@@ -376,7 +376,7 @@
       "language": "LMX",
       "style": "functional",
       "source": "source/lmx/J19.lm3",
-      "sha256": "d2cb67904c6b934127cae2c2b9201b9206199b9e27387d9ee5daf330f10a501d",
+      "sha256": "ee108a957fe0cddad7283fa559d649c75e854ac277f80849085e675e1c30277a",
       "status": "PASS",
       "check": "source_json_equal",
       "runtime_execution": "NOT_RUN"
@@ -476,7 +476,7 @@
       "language": "LMX",
       "style": "functional",
       "source": "source/lmx/J24.lm3",
-      "sha256": "9bc19e3ff32c0faf1e3d2320da060a61ebc7a3b6424cc04375e12f9e9c4e5c7e",
+      "sha256": "beead931d18a2e4f429af4c0b7da25da5ccd871c67b8672908e30701e580c69f",
       "status": "PASS",
       "check": "source_json_equal",
       "runtime_execution": "NOT_RUN"

@@ -2,19 +2,19 @@
   "checks": 64,
   "errors": [],
   "schema_version": 1,
-  "generated_utc": "2026-11-29T12:56:19.249309+00:00",
+  "generated_utc": "2026-11-29T14:34:04.206863+00:00",
   "source": "PUBLICATION_DATA.json",
-  "source_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a",
+  "source_sha256": "0742e66fc3c0aa2e5c841144c6e8a477f240108f5eeda3a69e12db78f127b67c",
   "generation_reports": {
     "workbooks": {
       "file": "validation/workbook_publication_20261129.json",
-      "sha256": "65cdd014a031cbf32a35a517f593fadf9315298811cac14a128ae22818b7922a",
-      "source_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a"
+      "sha256": "11abc24165ec2fc673393f18d28ac441a9177a6085f237ae5d851d672b6639ef",
+      "source_sha256": "0742e66fc3c0aa2e5c841144c6e8a477f240108f5eeda3a69e12db78f127b67c"
     },
     "pdfs": {
       "file": "validation/pdf_generation_20261129.json",
-      "sha256": "cd46ea2a617d28ac12826f03d056e843fd5a12e593720179821e18ab0f083335",
-      "source_sha256": "32451c29031696e5c5239e1819be2be12db2fce30d93a22f979dd6e536acb62a"
+      "sha256": "97156e601a67f5d3439e0b3eb43669140a46a204662c8b766e6e3c023caa0cc2",
+      "source_sha256": "0742e66fc3c0aa2e5c841144c6e8a477f240108f5eeda3a69e12db78f127b67c"
     }
   },
   "verifier": {
@@ -40,7 +40,7 @@
       "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
       "checks": 6442,
       "errors": [],
-      "sha256": "384ba606155e8cc591dd39db7c22dcf669e40925579b360f5ed75033005bc3b6",
+      "sha256": "176ea80e089301e0216a88262067e83bc44c94f4ba3eb6cdbf3d62e58a7cc9b6",
       "data_cells": 42,
       "numeric_count_cells": 21,
       "formula_totals": 0,
@@ -169,7 +169,7 @@
       "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
       "checks": 6604,
       "errors": [],
-      "sha256": "b711fc9e751dde72e6a735bd8d17af771b282294b6c48cc4a6d1ab793bed11f4",
+      "sha256": "436d0509162c69a9da0c5e3c476f6e49bab1ede78b91c61e914431bc9ab9f1d2",
       "data_cells": 72,
       "numeric_count_cells": 36,
       "formula_totals": 0,
@@ -378,7 +378,7 @@
       "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
       "checks": 6924,
       "errors": [],
-      "sha256": "6bc48ba76b9e9a0eb57b5c5d40d0b5398c28eb4c3ba7953b5bb51429bc9d33c5",
+      "sha256": "5f5a40e27d248f27441567311b934f5fbe70fd01c5538b21404005dd9d2ff46c",
       "data_cells": 132,
       "numeric_count_cells": 66,
       "formula_totals": 0,
@@ -747,7 +747,7 @@
       "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.xlsx",
       "checks": 6506,
       "errors": [],
-      "sha256": "775392c58dc42ec5cec96438c903d84c1e84c73e0ad3de11b245878ff0a786ae",
+      "sha256": "fbf2241deeb1c0422f98acf4d704fc93c914bee5fd4f7858334d750765b62c1a",
       "data_cells": 54,
       "numeric_count_cells": 27,
       "formula_totals": 0,
@@ -908,7 +908,7 @@
       "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
       "checks": 6668,
       "errors": [],
-      "sha256": "d740c87e70f0453d63121734687667c55a68142d60aa0864ccd6560e892ca250",
+      "sha256": "a206462a20473ce63da115921f8263259bac3a3a995eddd8b1faa24220e87014",
       "data_cells": 84,
       "numeric_count_cells": 42,
       "formula_totals": 0,
@@ -1149,7 +1149,7 @@
       "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
       "checks": 6642,
       "errors": [],
-      "sha256": "e133521f6994a37bcd0b10e71effdd7087b77ead8de468a8be67b0dd6f475987",
+      "sha256": "5c11d7a1f7dcd1cdbdeae38336b308349d0cdd1dfdfc06e29f674a85cc598485",
       "data_cells": 90,
       "numeric_count_cells": 45,
       "formula_totals": 0,
@@ -1406,7 +1406,7 @@
       "file": "07_state_coordination/LMX_Comparison_07_state_coordination.xlsx",
       "checks": 6410,
       "errors": [],
-      "sha256": "afcb9d95a817f0421ae7bfe0b2207f1ed82717c4c2b0d9ceb92259be806c03ea",
+      "sha256": "92f5600928235f76384681b879f12fcbffbc4d732cb1fbf7fc10ef7129268141",
       "data_cells": 36,
       "numeric_count_cells": 18,
       "formula_totals": 0,
@@ -1519,7 +1519,7 @@
       "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.xlsx",
       "checks": 6538,
       "errors": [],
-      "sha256": "f06af51b9eb51ab96689bb0d08b9ff0157baeff93beb40bf529291f3e38889d9",
+      "sha256": "e3c47b3411a0bdf9ce65185afe787c604690afcbac2cae3369809ac71f733048",
       "data_cells": 60,
       "numeric_count_cells": 30,
       "formula_totals": 0,
@@ -1696,7 +1696,7 @@
       "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
       "checks": 6524,
       "errors": [],
-      "sha256": "e710a7e89bb40824c1d6afb1ef3cb0b525f0f924f9dd667885dde7016a050e2c",
+      "sha256": "f22846528bd594b6485a48f710a1740a2ef9e093c6827c2e7b8f266e27971a21",
       "data_cells": 50,
       "numeric_count_cells": 32,
       "formula_totals": 4,
@@ -1862,7 +1862,7 @@
       "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
       "checks": 8177,
       "errors": [],
-      "sha256": "22126ef83d4e709edb760641b03d45fb8f8d69d6a6141b56ec86d8f625247ea4",
+      "sha256": "c18415023cbd5ed6e40ba22e0390888670f21c10a71ba558ab3cde2b8506d3bd",
       "data_cells": 48,
       "numeric_count_cells": 24,
       "formula_totals": 0,
@@ -1981,7 +1981,7 @@
       "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
       "checks": 8105,
       "errors": [],
-      "sha256": "c23b466c1714aeb4f47b0898a076d0c24f69c40253f5196e83f5f28e8f9dd6fb",
+      "sha256": "50fa696c575901486beeec390168d5f540b089d66e01e44c49fcc0717863c1ea",
       "data_cells": 24,
       "numeric_count_cells": 12,
       "formula_totals": 0,
@@ -2049,7 +2049,7 @@
       "file": "LMX_Comparison_2026-11-20.xlsx",
       "checks": 10431,
       "errors": [],
-      "sha256": "ef1a3298f52fb2d20317b724830286f3a562c38d85686c0c824e1c87d896159d",
+      "sha256": "ae3334c733d371b224b15f5d495d2059061783a501d50165839e7d40a667cd98",
       "data_cells": 100,
       "numeric_count_cells": 80,
       "formula_totals": 8,
@@ -2093,10 +2093,10 @@
             "J8"
           ],
           "expected_winners": [
-            "C8"
+            "D8"
           ],
           "actual_winners": [
-            "C8"
+            "D8"
           ]
         },
         {
@@ -2198,10 +2198,10 @@
             "J13"
           ],
           "expected_winners": [
-            "C13"
+            "D13"
           ],
           "actual_winners": [
-            "C13"
+            "D13"
           ]
         },
         {
@@ -2276,7 +2276,7 @@
       "file": "LMX_Comparison_10-18.xlsx",
       "checks": 10431,
       "errors": [],
-      "sha256": "32d4528a1873cf5dec546e027cc93606828638a7c644db06a024f5c50578de2e",
+      "sha256": "e9b1bcab5118418b940bb0112550cdefd52ddbd26843685963f477ff28fe4911",
       "data_cells": 100,
       "numeric_count_cells": 80,
       "formula_totals": 8,
@@ -2299,10 +2299,10 @@
             "J7"
           ],
           "expected_winners": [
-            "C7"
+            "D7"
           ],
           "actual_winners": [
-            "C7"
+            "D7"
           ]
         },
         {
@@ -2320,10 +2320,10 @@
             "J8"
           ],
           "expected_winners": [
-            "C8"
+            "D8"
           ],
           "actual_winners": [
-            "C8"
+            "D8"
           ]
         },
         {
@@ -2383,10 +2383,10 @@
             "J11"
           ],
           "expected_winners": [
-            "C11"
+            "D11"
           ],
           "actual_winners": [
-            "C11"
+            "D11"
           ]
         },
         {
@@ -2503,7 +2503,7 @@
       "file": "LMX_Comparison_19-23.xlsx",
       "checks": 10287,
       "errors": [],
-      "sha256": "942b95b97842a25923963fe279f0bbe3de33e9520db4309ade2485a72c31de1b",
+      "sha256": "e1737c1652f7115c7d778887413c5a4ce244149004560a16d1ac6f020fce8a5d",
       "data_cells": 60,
       "numeric_count_cells": 48,
       "formula_totals": 8,
@@ -2646,7 +2646,7 @@
       "file": "examples/STATISTICS.xlsx",
       "checks": 37440,
       "errors": [],
-      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sha256": "e929471e58712b2bbacdb4f8d94a691ce4b5b5162927b005bdcac47e8cbb3981",
       "data_cells": 738,
       "numeric_count_cells": 377,
       "formula_totals": 12,
@@ -4417,10 +4417,10 @@
             "E26"
           ],
           "expected_winners": [
-            "D26"
+            "E26"
           ],
           "actual_winners": [
-            "D26"
+            "E26"
           ]
         },
         {
@@ -4496,7 +4496,7 @@
       "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
       "checks": 10460,
       "errors": [],
-      "sha256": "8ae01667afe03a863eb9a2278a6891b001fba28a98f892dfd92ea32c90c7e6be",
+      "sha256": "3e82bb30b57fa5e5a2824efb02f1ec7b8316146ec70c69500953b6c6db05b79d",
       "data_cells": 178,
       "numeric_count_cells": 89,
       "formula_totals": 3,
@@ -4787,7 +4787,7 @@
       "file": "examples/julia_comparison/LMX_Comparison_Julia.xlsx",
       "checks": 10929,
       "errors": [],
-      "sha256": "b09c023bb5d19ff983771a12b7d8a6cd5f2739c01c073ff609dbcc9163f18113",
+      "sha256": "76520b3a8d6c7f63b0b1fc589ffb92ebe210b1dcdceba41626c5b5854e974a86",
       "data_cells": 184,
       "numeric_count_cells": 92,
       "formula_totals": 3,
@@ -5313,7 +5313,7 @@
       "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
       "checks": 10935,
       "errors": [],
-      "sha256": "a8ebd8f42f6654dee7a23cd5df35160498c9d447fb6d2bd2cc8687502bafd8b0",
+      "sha256": "3161f902f8cce50ed51e6516675cb06c4783d4bed546a9eb3584687ad5103813",
       "data_cells": 178,
       "numeric_count_cells": 89,
       "formula_totals": 3,
@@ -5838,7 +5838,7 @@
       "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
       "checks": 11054,
       "errors": [],
-      "sha256": "98ce951f40aa81ae6cb01484569afadfe7c6db8914f079d8c72bf85a490a8050",
+      "sha256": "1342da095d524b15a1e860a17019fa30edf354c7ab0b4326f4a45646d9d7d2f6",
       "data_cells": 174,
       "numeric_count_cells": 87,
       "formula_totals": 3,
@@ -6163,10 +6163,10 @@
             "E26"
           ],
           "expected_winners": [
-            "D26"
+            "E26"
           ],
           "actual_winners": [
-            "D26"
+            "E26"
           ]
         },
         {
@@ -6332,7 +6332,7 @@
       "file": "STATISTICS_2026-11-22.xlsx",
       "checks": 32142,
       "errors": [],
-      "sha256": "142efe7dd6aa27693af9dd67e6891681fcb17f9e9f1ddfb45ac24e755df3d358",
+      "sha256": "90b0864df496cb5cf8ffacbedf32f0e44f68aea70080b3723d0df0f21317c6ad",
       "data_cells": 520,
       "numeric_count_cells": 249,
       "formula_totals": 7,
@@ -6369,10 +6369,10 @@
             "J8"
           ],
           "expected_winners": [
-            "D8"
+            "J8"
           ],
           "actual_winners": [
-            "D8"
+            "J8"
           ]
         },
         {
@@ -7408,7 +7408,7 @@
       "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
       "checks": 37440,
       "errors": [],
-      "sha256": "e33143fc714647b925c3722676ab0409e3b291b0f6de7146798e50eb76c7fe15",
+      "sha256": "e929471e58712b2bbacdb4f8d94a691ce4b5b5162927b005bdcac47e8cbb3981",
       "data_cells": 738,
       "numeric_count_cells": 377,
       "formula_totals": 12,
@@ -9179,10 +9179,10 @@
             "E26"
           ],
           "expected_winners": [
-            "D26"
+            "E26"
           ],
           "actual_winners": [
-            "D26"
+            "E26"
           ]
         },
         {
@@ -9260,273 +9260,273 @@
       "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.pdf",
       "checks": 25,
       "errors": [],
-      "sha256": "258818ade05da6dfe70f8bf680714f042234fd96fce02de96387030d4f39eaec",
+      "sha256": "3352077cec70f2c4fa0bb436ee68f5b29e12cf2a79fafdd1a29884ef9306d7c8",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 7,
       "actual_green_spans": 7,
       "actual_green_underlines": 7,
-      "text_sha256": "0c45205c0b3bbe9b69acc9e896880a18b47ecb848cde1cc83b3ca0942330a041",
+      "text_sha256": "6aa3c81ffa2d7c61cf24b306cd1b560015cc4ec8eb2a08ca72e1ecc35f2cd425",
       "status": "PASS"
     },
     {
       "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.pdf",
       "checks": 30,
       "errors": [],
-      "sha256": "469f6b84bd8baf1a5d22dbe68cf6a86cc0dc35dcfad38133f0a34c531006f294",
+      "sha256": "92362e2311a17343facda2c72e5814da64e030aee6c47fb4cb2eb480cead6492",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 12,
       "actual_green_spans": 12,
       "actual_green_underlines": 12,
-      "text_sha256": "38f995acd926ea3578e1136e625a96ce86453c12beaf6f8f7806033931b04dcf",
+      "text_sha256": "6083d9c8c299d18b9855f87a169be7aade870de392cdd3d77bf1f1d9ad016e99",
       "status": "PASS"
     },
     {
       "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
       "checks": 40,
       "errors": [],
-      "sha256": "d2b8949e801aee10bf7a396c5698f1a3799185a5dfa943b4ee9b0284d032e9c3",
+      "sha256": "a2d0c7d6f7f152c7625453466116648136736c637a99468d66c5ba87c5176c14",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 22,
       "actual_green_spans": 22,
       "actual_green_underlines": 22,
-      "text_sha256": "6ff57308529b6dc0c8522ae36b66f700193f6c28c2cca9b0aa88f8e5bab01907",
+      "text_sha256": "34ace744155c035c4dce84a1e8f39e36d2ff2dc106951eff927a6ca7c057aefc",
       "status": "PASS"
     },
     {
       "file": "04_events_and_consistency/LMX_Comparison_04_events_and_consistency.pdf",
       "checks": 27,
       "errors": [],
-      "sha256": "56e3249c991882946ed06b1846f3c81220f1bf4b15fd8309ce76afa45aad6aa9",
+      "sha256": "32f1163894765c7257b078fc97243aea612e1a2d10b016dfbe9d10a3a6fc638a",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 9,
       "actual_green_spans": 9,
       "actual_green_underlines": 9,
-      "text_sha256": "3f22ce7f8d15394268f928da6ceada3f31fdb35e92c66f778032a86137ab352e",
+      "text_sha256": "2a4a7137814f320d5e3054bc2bacc2ecb1ebc0dd4a8183ef449286c544f6d8b2",
       "status": "PASS"
     },
     {
       "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
       "checks": 32,
       "errors": [],
-      "sha256": "1de833f6bdcee88d63795a86b11dcae47c0c08ee6ed8a8cbe3787aee363a1c35",
+      "sha256": "8120d885a119b9322d54dc6a3a54ef225ddac4eabb4245a0250afc15cd630681",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 14,
       "actual_green_spans": 14,
       "actual_green_underlines": 14,
-      "text_sha256": "d4372e13c0fdad763d7103ce2e2f764bd3126e12a073061b078191b2f3201811",
+      "text_sha256": "a9bdfd215f7f0954cf1d78cd94a1b642499814293272965acf43d6d06877cc11",
       "status": "PASS"
     },
     {
       "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
       "checks": 33,
       "errors": [],
-      "sha256": "e3ab62d016e127575a92b0cf55eb36a1b90860f532a4fb1fa20b86b96af4e1cf",
+      "sha256": "397819debf8fd5082efbd103458e89991570023e1a0b7bc4fa37d1a6eac4b940",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 15,
       "actual_green_spans": 15,
       "actual_green_underlines": 15,
-      "text_sha256": "2cfd3eee616059c07655a23a9318b730abfc94e9439cbdc416fb0bba5ff8cbab",
+      "text_sha256": "6bba864f55844b1949a0ce2794fb92b564b9caf91c643090208acec48b3bb822",
       "status": "PASS"
     },
     {
       "file": "07_state_coordination/LMX_Comparison_07_state_coordination.pdf",
       "checks": 24,
       "errors": [],
-      "sha256": "a576535d58305e5d834e7d9431390f8be8ab9f8a91ef448c48cf22094a66a34b",
+      "sha256": "fcc4b63f14545223a702be2a3dfe83c976ef248c77d6a15ace1de2c3456a8124",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 6,
       "actual_green_spans": 6,
       "actual_green_underlines": 6,
-      "text_sha256": "3deb96e162fcd7fa894e32d6634271eb2b1fb382b5f066e7004d92f881b5fa12",
+      "text_sha256": "d1a1a4ac980df1aced4cc799075543503820cf480ba65a1849c5167c55ee182d",
       "status": "PASS"
     },
     {
       "file": "08_objects_and_composition/LMX_Comparison_08_objects_and_composition.pdf",
       "checks": 28,
       "errors": [],
-      "sha256": "4a5af23ef5a7960842110787f1af99525ff6d7d9a99f8119c1d17caa0cd73b54",
+      "sha256": "615df31142dbf04631fc5ae4fd07022cc65be58bff72311deb2465841508bd03",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 10,
       "actual_green_spans": 10,
       "actual_green_underlines": 10,
-      "text_sha256": "399c77655b7b169c00e29e40b43fa6d99fefb5c382b41ee6934608bc4eb29a45",
+      "text_sha256": "cafe847a3e9c8751d6397b2614ec103ea190f815aaee88345b34b4403bb7326e",
       "status": "PASS"
     },
     {
       "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
       "checks": 36,
       "errors": [],
-      "sha256": "c8b578eebb8af6739c8c50bee0840f3c4a5d6eadfe1aeee7cef5c4ee01eba0b9",
+      "sha256": "206947a5ee695338701102897d99987c117bc60ae9ad7beeffa0e73179a83ded",
       "pages": 1,
       "tables": 2,
       "expected_green_cells": 9,
       "actual_green_spans": 9,
       "actual_green_underlines": 9,
-      "text_sha256": "8bef7e9daf7e67feaf57fecef4ef9daf2c61a71e902dbc04dbc539e01d0ab3aa",
+      "text_sha256": "40d9e8257a0a440fe1d24324f2ea6cb43f4875cae1b94018ad193df4c3f93f29",
       "status": "PASS"
     },
     {
       "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
       "checks": 26,
       "errors": [],
-      "sha256": "5da083fb934310a32b209fca0a25399ec2b91f1386448503071bfbe252a8dce2",
+      "sha256": "5bd1d3ab831a6e4a4b98d1eca662e46e8dc299a9ed0f2c2409330cd519aed569",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 6,
       "actual_green_spans": 6,
       "actual_green_underlines": 6,
-      "text_sha256": "fd6a4c8d2b5aa0cb89dc4f4c1e693570ff9fdd9c76d4a9a372c09a5d3362a4fa",
+      "text_sha256": "fd11522a07e69dd8401dee148bcf17b58f91f0a5bbde77fc15ff2743830660f3",
       "status": "PASS"
     },
     {
       "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
       "checks": 23,
       "errors": [],
-      "sha256": "ab42dc0c57ce65f269b43eede8e16954106d1271a8dfbd25ef9bd08ef4f80e06",
+      "sha256": "3fdfcefa6ea4163e01da20909c93f694c78cb9dedb4c8f42238e927b6386bd16",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 3,
       "actual_green_spans": 3,
       "actual_green_underlines": 3,
-      "text_sha256": "1f194f49cfd5f14e3fe9ad461f5f7d9713266f71760e561a9f6bcb3fe60bc4ff",
+      "text_sha256": "403660d1943d61059a222c220bc7a796be05e3ef1baa0529aa0af30b75b0f20f",
       "status": "PASS"
     },
     {
       "file": "LMX_Comparison_2026-11-20.pdf",
       "checks": 32,
       "errors": [],
-      "sha256": "cb800613e630230ed1db7d6aef8ad6bbed82e40e554d6ca8eec86d8f34c678fa",
+      "sha256": "3c54fb94530ee336761503bb55908596f88776e9df4e550e61107fdf6a762e95",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 10,
       "actual_green_spans": 10,
       "actual_green_underlines": 10,
-      "text_sha256": "f36eaf969ba8ebbcd42c5bc1d8eeca11b1bafa0b3a9c8bc02f8d0c38fbdebdc8",
+      "text_sha256": "86a370dd7c592003776858568ac84ab7de5b875617970b17c2e8cf3a54e17217",
       "status": "PASS"
     },
     {
       "file": "LMX_Comparison_10-18.pdf",
       "checks": 32,
       "errors": [],
-      "sha256": "12a0d0d9eddc0ce442be18a25c53bde88b496d95e52faa912f12fb7a3c8647e9",
+      "sha256": "1916f11437b186fff1701c07e053be6206dccd83fddcfe98f1a28059983da8da",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 10,
       "actual_green_spans": 10,
       "actual_green_underlines": 10,
-      "text_sha256": "34882460c7fadb276300f4f2f8c2a7b498bd72844b22a38760e94181162bd767",
+      "text_sha256": "6ada03e508feee8cfb3b34cbecba4eaea650b7ca411b73c4bd134ab7af577b2a",
       "status": "PASS"
     },
     {
       "file": "LMX_Comparison_19-23.pdf",
       "checks": 28,
       "errors": [],
-      "sha256": "4da305d772bd1b84e04f786eca3f23732651ec3fa0d807b4a88d6ad7476665ef",
+      "sha256": "0fbe87a16d3e1cc273b08f0fb139311ebec16ef1a9b1f4d58ef1992ff152426d",
       "pages": 1,
       "tables": 1,
       "expected_green_cells": 6,
       "actual_green_spans": 6,
       "actual_green_underlines": 6,
-      "text_sha256": "b53f7fac6e42590818ff86a69cb808ca7b3f2807eb50b7e718ff4b9b6067a4be",
+      "text_sha256": "f0bf23f6961698c3d75e15ee0985d3244fc68e4e42e78ce4ba5683a95fe15687",
       "status": "PASS"
     },
     {
       "file": "examples/STATISTICS.pdf",
       "checks": 187,
       "errors": [],
-      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "sha256": "091bd145b17cf6f80c2b9ad6795a4eaecc148b09b88c9e1a21563c60d8ddc6fc",
       "pages": 6,
       "tables": 6,
       "expected_green_cells": 121,
       "actual_green_spans": 121,
       "actual_green_underlines": 121,
-      "text_sha256": "646fd2892fea650afc321dc3069c6b7f5ed404523ca0c583d4e65021d8bc75ac",
+      "text_sha256": "c62f51f33323c834f2ff5c391b3555c7621caedc0dfcd54582e2353c5d1c6b26",
       "status": "PASS"
     },
     {
       "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
       "checks": 47,
       "errors": [],
-      "sha256": "25d5cbf882dab798c55dafd4636effffa0b84f38c251ce488e3aa3a91db16816",
+      "sha256": "63649f296151b388485b1dea91a1618e2039504c314836333f2b25dbdf6148b1",
       "pages": 2,
       "tables": 2,
       "expected_green_cells": 21,
       "actual_green_spans": 21,
       "actual_green_underlines": 21,
-      "text_sha256": "cd165c274766784a46b2e85f6daa2a745a19d7fc63920e6ff48a2a9b07d5fda4",
+      "text_sha256": "d25a9437fcac0e45763119d6a63cd51886051ce92d97baec6492dda2ff2c4286",
       "status": "PASS"
     },
     {
       "file": "examples/julia_comparison/LMX_Comparison_Julia.pdf",
       "checks": 58,
       "errors": [],
-      "sha256": "b4c4dc7af9ace4b89c1d548eb779ad531f18ba03e0c2ef0e3e379d373cd0ad09",
+      "sha256": "7265a1ab84316f5617414e81e97b730656b46a0632469dbe9a63e2e8a2cce7ad",
       "pages": 2,
       "tables": 2,
       "expected_green_cells": 32,
       "actual_green_spans": 32,
       "actual_green_underlines": 32,
-      "text_sha256": "2c5b00630f5f89d136a583b616c31c6fad25ccd1079bfafb82f60e9092c8e10e",
+      "text_sha256": "68b0e881d75a9e06283778b318961722e4527c703824b7c9d174ee1096ae24c5",
       "status": "PASS"
     },
     {
       "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
       "checks": 59,
       "errors": [],
-      "sha256": "bca193d3ec5d51fdef5b57237620f8ee14379c4153374f695f0997e84227f504",
+      "sha256": "c856c40169f2e5c91f22a9dad6ed868811be21db411f8941aa810559672a2e82",
       "pages": 2,
       "tables": 2,
       "expected_green_cells": 33,
       "actual_green_spans": 33,
       "actual_green_underlines": 33,
-      "text_sha256": "a0aa16fdd99f524da6e8aab8ceafde8ef67ee0706de93297a519cf04e78b7db3",
+      "text_sha256": "062d57b187192ba2a10f7bb985425a64846dbf3ab8253658291a5cebf99004fc",
       "status": "PASS"
     },
     {
       "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
       "checks": 57,
       "errors": [],
-      "sha256": "f01a7aa6e13d6819008dd4e9cd8035211ebae126105edc5d8c739521400e66f9",
+      "sha256": "03a238ef750c70f883aadf61f7fbe3ffd1367518252e17fe44de5be70a786da6",
       "pages": 2,
       "tables": 2,
       "expected_green_cells": 31,
       "actual_green_spans": 31,
       "actual_green_underlines": 31,
-      "text_sha256": "98409044a4353d2bf8ee2d550ff12feb60398309bc46f3713ac19680127db087",
+      "text_sha256": "71dd8b4db723a843ec881f52612fdd56f97d04849120a68e421b853de8e6656f",
       "status": "PASS"
     },
     {
       "file": "STATISTICS_2026-11-22.pdf",
       "checks": 155,
       "errors": [],
-      "sha256": "a66508ebdcc1c2e09d662db98938f3474a18a05cce7f49e29ac88141733b9bee",
+      "sha256": "c3e3affd0511adcdb81ff479d6d90f2a072d6cea19a4c80bc06db0d5148c7251",
       "pages": 6,
       "tables": 6,
       "expected_green_cells": 84,
       "actual_green_spans": 84,
       "actual_green_underlines": 84,
-      "text_sha256": "7c3e1894478bdaad1e4d8344c2b97e4a1f69a2763e8ca58c4032267811f29227",
+      "text_sha256": "42008410ab314ba548b1e33089335ea4e6864a68c0d6ed3f57b222d4b5b28fbc",
       "status": "PASS"
     },
     {
       "file": "examples/LMX_Examples_Statistics_2026-11-23.pdf",
       "checks": 186,
       "errors": [],
-      "sha256": "d0043d10f7b89f931f6794a01fc87330539f74b77e90808a0b9c5750529b5a75",
+      "sha256": "091bd145b17cf6f80c2b9ad6795a4eaecc148b09b88c9e1a21563c60d8ddc6fc",
       "pages": 6,
       "tables": 6,
       "expected_green_cells": 121,
       "actual_green_spans": 121,
       "actual_green_underlines": 121,
-      "text_sha256": "646fd2892fea650afc321dc3069c6b7f5ed404523ca0c583d4e65021d8bc75ac",
+      "text_sha256": "c62f51f33323c834f2ff5c391b3555c7621caedc0dfcd54582e2353c5d1c6b26",
       "status": "PASS"
     }
   ],

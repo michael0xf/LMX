@@ -3407,7 +3407,7 @@
   "native_whole_archive_link": "NOT_RUN",
   "generated_bytes": {
     "catalog": 16356391,
-    "bindings": 37207439,
+    "bindings": 35843777,
     "reference": 220385,
     "c_shims": 5403,
     "catalog_index.json.gz": 1210067,
@@ -3424,5 +3424,11 @@
     "source_scalar_aliases": 947,
     "runtime": "NOT_RUN",
     "native_status": "per-entry selected-profile review required"
+  },
+  "binding_source_revision": {
+    "mode": "bindings-only",
+    "report": "validation/binding_sources_dynamic_20261129.json",
+    "typed_plans": "PRESERVED_BYTE_FOR_BYTE",
+    "runtime": "NOT_RUN"
   }
 }

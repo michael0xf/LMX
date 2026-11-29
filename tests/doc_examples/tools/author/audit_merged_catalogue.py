@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Read-only merged catalogue audit: original patterns scope plus explicit spec/ARROW_EXAMPLES.md.
+"""Read-only merged catalogue audit: original patterns scope plus explicit docs/spec/ARROW_EXAMPLES.md.
 
 Run:
-  python -B audit_catalogue.py EXTRACTED_ROOT --output catalogue_audit.json
+  python -B audit_merged_catalogue.py LMX_ROOT --output OUTSIDE_ROOT/catalogue_audit.json
 
 Stable .bNN identifiers are opaque catalogue keys. Current block ordinal and
 first content line are checked independently against places.tsv. No LMX code
@@ -90,8 +90,8 @@ def text_diff(expected: bytes, actual: bytes):
 
 
 def audit(root: Path):
-    catalogue = root / "doc_examples"
-    patterns = root / "spec/patterns"
+    catalogue = root / "tests/doc_examples"
+    patterns = root / "docs/spec/patterns"
     index_all = rows(catalogue / "index.tsv")
     metadata = [r for r in index_all if r["id"].startswith("#")]
     index = [r for r in index_all if not r["id"].startswith("#")]
@@ -141,7 +141,7 @@ def audit(root: Path):
     blocks = []
     related_labels = []
     md_files = sorted(p for p in patterns.rglob("*") if p.is_file() and p.suffix.lower() == ".md")
-    extra = root / "spec/ARROW_EXAMPLES.md"
+    extra = root / "docs/spec/ARROW_EXAMPLES.md"
     if extra.is_file():
         md_files.append(extra)
         md_files.sort()
@@ -154,7 +154,7 @@ def audit(root: Path):
     block_by_line = {(b["doc"], b["line"]): b for b in blocks}
     block_by_number = {(b["doc"], b["block"]): b for b in blocks}
 
-    all_code_files = sorted(p for p in (root / "spec").rglob("*")
+    all_code_files = sorted(p for p in (root / "docs/spec").rglob("*")
                             if p.is_file() and p.suffix.lower() in (".lm3", ".lmx"))
     expected_files = []
     excluded_files = []
@@ -182,7 +182,6 @@ def audit(root: Path):
         if not doc.startswith("docs/spec/patterns/") and doc != "docs/spec/ARROW_EXAMPLES.md":
             issue("unexpected_place_prefix", place=place)
             continue
-        doc = doc.removeprefix("docs/")
         kind = place["kind"]
         key = (doc, kind, line)
         encountered[key].append(place["_tsv_line"])
@@ -288,14 +287,14 @@ def audit(root: Path):
         suffix = re.search(r"\.b(\d+)$", place["id"])
         if place["kind"] == "block" and suffix and int(suffix.group(1)) != int(place["block"]):
             stable_id_current_ordinal_differences.append(
-                {"id":place["id"], "doc":place["doc"].removeprefix("docs/"),
+                {"id":place["id"], "doc":place["doc"],
                  "line":int(place["line"]), "current_lmx_block":int(place["block"])})
     status_counts = {field: dict(collections.Counter(r[field] for r in index))
                      for field in ("kind", "class", "p0", "build", "run")}
     report = {
         "schema": "lmx-catalogue-audit-v1",
         "root": str(root),
-        "scope": "doc_examples versus all .lm3, all .lmx outside LMX_Fn_Receivers, and all LMX fenced blocks under spec/patterns plus explicit spec/ARROW_EXAMPLES.md",
+        "scope": "tests/doc_examples versus all .lm3, all .lmx outside LMX_Fn_Receivers, and all LMX fenced blocks under docs/spec/patterns plus explicit docs/spec/ARROW_EXAMPLES.md",
         "source_read_only": True,
         "parser_or_runtime_executed": False,
         "normalization": "CRLF/CR to LF, retain spaces and all non-newline bytes, exactly one final LF",

@@ -668,15 +668,15 @@
       "guide": "../LMX_examples_and_analogies.ru.md#h08",
       "cases": [
         {
-          "invoke": "StateProbe\\run(Own\\step)",
+          "invoke": "StateProbe\\run(Context\\Own\\step)",
           "expected": 0
         },
         {
-          "invoke": "StateProbe\\run(Free\\step)",
+          "invoke": "StateProbe\\run(Context\\Free\\step)",
           "expected": 3
         }
       ],
-      "reuse_note": "One runner and one y += 3 body. Own\\step calls Free\\step with its own autofilled y; direct Free\\step writes the runner caller place.",
+      "reuse_note": "One runner and one y += 3 body. Context\\Own declares its own receiving dynamic formal y; Context\\Free uses the visible ancestor declaration and has no own y. Callers have ordinary unmarked y; the observations stay 0 and 3.",
       "lmx_sources": {
         "procedural": "haskell_comparision/source/lmx/H08.lm3",
         "functional": "haskell_comparision/source/lmx/H08.lm3"
@@ -694,21 +694,21 @@
       "style_cases": {
         "procedural": [
           {
-            "invoke": "StateProbe\\run(Own\\step)",
+            "invoke": "StateProbe\\run(Context\\Own\\step)",
             "expected": 0
           },
           {
-            "invoke": "StateProbe\\run(Free\\step)",
+            "invoke": "StateProbe\\run(Context\\Free\\step)",
             "expected": 3
           }
         ],
         "functional": [
           {
-            "invoke": "StateProbe\\run(Own\\step)",
+            "invoke": "StateProbe\\run(Context\\Own\\step)",
             "expected": 0
           },
           {
-            "invoke": "StateProbe\\run(Free\\step)",
+            "invoke": "StateProbe\\run(Context\\Free\\step)",
             "expected": 3
           }
         ]
@@ -1655,7 +1655,7 @@
       ],
       "load_before": [],
       "required_profile": [
-        "One current core; ordinary calls autofill gain and read from the active candidate."
+        "One current core; the checker passes gain and read explicitly, and candidate helpers forward both explicit actuals to sample."
       ],
       "selected_variant": "functional",
       "variant_cases": {

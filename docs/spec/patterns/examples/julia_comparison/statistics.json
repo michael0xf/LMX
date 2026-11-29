@@ -6,10 +6,10 @@
   "totals": {
     "client": {
       "LMX": {
-        "characters_with_whitespace": 7158,
-        "characters_without_whitespace": 4867,
-        "nonblank_lines": 299,
-        "utf8_bytes": 7158
+        "characters_with_whitespace": 7474,
+        "characters_without_whitespace": 5190,
+        "nonblank_lines": 306,
+        "utf8_bytes": 7474
       },
       "Julia": {
         "characters_with_whitespace": 3453,
@@ -20,10 +20,10 @@
     },
     "implementation": {
       "LMX": {
-        "characters_with_whitespace": 22833,
-        "characters_without_whitespace": 14462,
-        "nonblank_lines": 669,
-        "utf8_bytes": 22833
+        "characters_with_whitespace": 20786,
+        "characters_without_whitespace": 12902,
+        "nonblank_lines": 648,
+        "utf8_bytes": 20786
       },
       "Julia": {
         "characters_with_whitespace": 11305,
@@ -35,14 +35,14 @@
   },
   "style_totals": {
     "procedural": 10104,
-    "functional": 4867,
+    "functional": 5190,
     "foreign": 2752
   },
   "shared_lmx": {
-    "characters_with_whitespace": 11197,
-    "characters_without_whitespace": 7126,
-    "nonblank_lines": 453,
-    "utf8_bytes": 11197
+    "characters_with_whitespace": 21890,
+    "characters_without_whitespace": 14540,
+    "nonblank_lines": 798,
+    "utf8_bytes": 21943
   },
   "rows": [
     {
@@ -290,10 +290,10 @@
       "role": "client",
       "language": "LMX",
       "title": "Сигнал только после двух превышений подряд",
-      "characters_with_whitespace": 297,
-      "characters_without_whitespace": 212,
-      "nonblank_lines": 12,
-      "utf8_bytes": 297
+      "characters_with_whitespace": 369,
+      "characters_without_whitespace": 269,
+      "nonblank_lines": 14,
+      "utf8_bytes": 369
     },
     {
       "id": "J13",
@@ -310,10 +310,10 @@
       "role": "client",
       "language": "LMX",
       "title": "Проверка заказа против доступных запасов",
-      "characters_with_whitespace": 385,
-      "characters_without_whitespace": 276,
-      "nonblank_lines": 14,
-      "utf8_bytes": 385
+      "characters_with_whitespace": 479,
+      "characters_without_whitespace": 355,
+      "nonblank_lines": 16,
+      "utf8_bytes": 479
     },
     {
       "id": "J14",
@@ -330,10 +330,10 @@
       "role": "client",
       "language": "LMX",
       "title": "Первый найденный индекс без sentinel",
-      "characters_with_whitespace": 219,
-      "characters_without_whitespace": 143,
-      "nonblank_lines": 12,
-      "utf8_bytes": 219
+      "characters_with_whitespace": 273,
+      "characters_without_whitespace": 189,
+      "nonblank_lines": 13,
+      "utf8_bytes": 273
     },
     {
       "id": "J15",
@@ -410,10 +410,10 @@
       "role": "client",
       "language": "LMX",
       "title": "Итоги каналов после вычитания фона",
-      "characters_with_whitespace": 353,
-      "characters_without_whitespace": 263,
-      "nonblank_lines": 13,
-      "utf8_bytes": 353
+      "characters_with_whitespace": 413,
+      "characters_without_whitespace": 315,
+      "nonblank_lines": 14,
+      "utf8_bytes": 413
     },
     {
       "id": "J19",
@@ -510,10 +510,10 @@
       "role": "client",
       "language": "LMX",
       "title": "Пары покупок в пределах бюджета",
-      "characters_with_whitespace": 511,
-      "characters_without_whitespace": 307,
-      "nonblank_lines": 21,
-      "utf8_bytes": 511
+      "characters_with_whitespace": 547,
+      "characters_without_whitespace": 396,
+      "nonblank_lines": 22,
+      "utf8_bytes": 547
     },
     {
       "id": "J24",
@@ -590,10 +590,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Упорядоченные обходы, предикаты и свёртки",
-      "characters_with_whitespace": 8001,
-      "characters_without_whitespace": 5207,
-      "nonblank_lines": 266,
-      "utf8_bytes": 8001
+      "characters_with_whitespace": 7179,
+      "characters_without_whitespace": 4615,
+      "nonblank_lines": 254,
+      "utf8_bytes": 7179
     },
     {
       "id": "JI01",
@@ -610,10 +610,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Границы, маски и устройство массивов",
-      "characters_with_whitespace": 6668,
-      "characters_without_whitespace": 4240,
-      "nonblank_lines": 191,
-      "utf8_bytes": 6668
+      "characters_with_whitespace": 6066,
+      "characters_without_whitespace": 3744,
+      "nonblank_lines": 188,
+      "utf8_bytes": 6066
     },
     {
       "id": "JI02",
@@ -630,10 +630,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Изменение диапазона с сохранением target",
-      "characters_with_whitespace": 3684,
-      "characters_without_whitespace": 2522,
-      "nonblank_lines": 88,
-      "utf8_bytes": 3684
+      "characters_with_whitespace": 3452,
+      "characters_without_whitespace": 2362,
+      "nonblank_lines": 85,
+      "utf8_bytes": 3452
     },
     {
       "id": "JI03",
@@ -650,10 +650,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Сортировка, уникальность и группировка",
-      "characters_with_whitespace": 4480,
-      "characters_without_whitespace": 2493,
-      "nonblank_lines": 124,
-      "utf8_bytes": 4480
+      "characters_with_whitespace": 4089,
+      "characters_without_whitespace": 2181,
+      "nonblank_lines": 121,
+      "utf8_bytes": 4089
     },
     {
       "id": "JI04",
@@ -1143,11 +1143,11 @@
       "style": "functional",
       "contract_id": "J13",
       "source_file": "source/lmx/J13.lm3",
-      "characters": 212,
-      "characters_with_whitespace": 297,
-      "nonblank_lines": 12,
-      "utf8_bytes": 297,
-      "sha256": "ae42a0ed3092df4e2345a28b707c6d41ae80919a66d15ddde21c188489f09906"
+      "characters": 269,
+      "characters_with_whitespace": 369,
+      "nonblank_lines": 14,
+      "utf8_bytes": 369,
+      "sha256": "e61e51250b7af46d99a4a1f5e7d19009c68c1c14ee1b9f3e211eddf56873f459"
     },
     {
       "id": "J13",
@@ -1181,11 +1181,11 @@
       "style": "functional",
       "contract_id": "J14",
       "source_file": "source/lmx/J14.lm3",
-      "characters": 276,
-      "characters_with_whitespace": 385,
-      "nonblank_lines": 14,
-      "utf8_bytes": 385,
-      "sha256": "75269c7a72468431ca59b98b0e538b4229509057ac6ef8450b460c4cf990093c"
+      "characters": 355,
+      "characters_with_whitespace": 479,
+      "nonblank_lines": 16,
+      "utf8_bytes": 479,
+      "sha256": "17f86047454110c8606bad4e1ece0ca9dd7b22c9deb85494b3b779d55407c4db"
     },
     {
       "id": "J14",
@@ -1219,11 +1219,11 @@
       "style": "functional",
       "contract_id": "J15",
       "source_file": "source/lmx/J15.lm3",
-      "characters": 143,
-      "characters_with_whitespace": 219,
-      "nonblank_lines": 12,
-      "utf8_bytes": 219,
-      "sha256": "0bd2db7dd002cca5d135e8585633174c61a415d077b1a325e2d61c03103c12d5"
+      "characters": 189,
+      "characters_with_whitespace": 273,
+      "nonblank_lines": 13,
+      "utf8_bytes": 273,
+      "sha256": "ab19f883ed5514fb3965486998536be3d13d1500cf51c77e609dda9291b9c42b"
     },
     {
       "id": "J15",
@@ -1371,11 +1371,11 @@
       "style": "functional",
       "contract_id": "J19",
       "source_file": "source/lmx/J19.lm3",
-      "characters": 263,
-      "characters_with_whitespace": 353,
-      "nonblank_lines": 13,
-      "utf8_bytes": 353,
-      "sha256": "d2cb67904c6b934127cae2c2b9201b9206199b9e27387d9ee5daf330f10a501d"
+      "characters": 315,
+      "characters_with_whitespace": 413,
+      "nonblank_lines": 14,
+      "utf8_bytes": 413,
+      "sha256": "ee108a957fe0cddad7283fa559d649c75e854ac277f80849085e675e1c30277a"
     },
     {
       "id": "J19",
@@ -1561,11 +1561,11 @@
       "style": "functional",
       "contract_id": "J24",
       "source_file": "source/lmx/J24.lm3",
-      "characters": 307,
-      "characters_with_whitespace": 511,
-      "nonblank_lines": 21,
-      "utf8_bytes": 511,
-      "sha256": "9bc19e3ff32c0faf1e3d2320da060a61ebc7a3b6424cc04375e12f9e9c4e5c7e"
+      "characters": 396,
+      "characters_with_whitespace": 547,
+      "nonblank_lines": 22,
+      "utf8_bytes": 547,
+      "sha256": "beead931d18a2e4f429af4c0b7da25da5ccd871c67b8672908e30701e580c69f"
     },
     {
       "id": "J24",

@@ -70,7 +70,7 @@ MapAnchorCreate:
         throws: copy(MapThrows)
         if: role != 1 && role != 2 && role != 3
             throw: MapFailure("mark role")
-        private: @: mark (copy(MapAnchorModel))
+        @: mark (copy(MapAnchorModel))
         mark\id := MapTree\allocateId(document)
         mark\kind := 3
         mark\document := document
@@ -113,8 +113,8 @@ MapAnchorRemove:
         throws: copy(MapThrows)
         if: mark\deleted != 0
             return: mark
-        private: @: document mark\document
-        private: int: position MapCursor\position(mark\cursor)
+        @: document mark\document
+        int: position MapCursor\position(mark\cursor)
         MapTree\begin(document; origin)
         if: mark\span != MapNil && mark\span\deleted = 0
             MapTag\remove(mark\span; origin)
@@ -122,7 +122,7 @@ MapAnchorRemove:
             mark\partner\partner := MapNil
             mark\partner\span := MapNil
             mark\partner\pairId := 0
-        private: int: index MapVector\indexOf(document\entries; mark)
+        int: index MapVector\indexOf(document\entries; mark)
         if: index >= 0
             MapVector\remove(document\entries; index)
         mark\deleted := 1
@@ -138,13 +138,13 @@ MapMarkBucket:
     return: @
     get:
         throws: copy(MapThrows)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(state\buckets)
-            private: @: bucket MapVector\get(state\buckets; i)
+            @: bucket MapVector\get(state\buckets; i)
             if: bucket\key = key
                 return: bucket
             i += 1
-        private: @: bucket (copy(MapMarkBucketModel))
+        @: bucket (copy(MapMarkBucketModel))
         bucket\key := key
         MapVector\push(state\buckets; bucket)
         return: bucket
@@ -156,7 +156,7 @@ MapMarkOpen:
     return: @
     open:
         throws: copy(MapThrows)
-        private: @: active (copy(MapActiveMarkModel))
+        @: active (copy(MapActiveMarkModel))
         active\anchor := mark
         active\previous := state\latest
         if: state\latest != MapNil
@@ -180,7 +180,7 @@ MapMarkFindOpen:
     find:
         throws: copy(MapThrows)
         if: mark\explicitPairId != 0
-            private: @: active state\latest
+            @: active state\latest
             while: active != MapNil
                 if: active\anchor\explicitPairId = mark\explicitPairId
                     return: active
@@ -188,7 +188,7 @@ MapMarkFindOpen:
             return: MapNil
         if: mark\closeKey = MapNil
             return: state\latest
-        private: @: bucket MapMarkBucket\get(state; mark\closeKey)
+        @: bucket MapMarkBucket\get(state; mark\closeKey)
         return: bucket\latest
 
 MapMarkUnlink:
@@ -222,15 +222,15 @@ MapMarkClose:
     return: @
     close:
         throws: copy(MapThrows)
-        private: @: active MapMarkFindOpen\find(state; mark)
+        @: active MapMarkFindOpen\find(state; mark)
         if: active = MapNil
             MapVector\push(state\unmatchedCloses; mark)
             return: MapNil
-        private: @: beginMark active\anchor
-        private: @: key beginMark\headKey
+        @: beginMark active\anchor
+        @: key beginMark\headKey
         if: key = MapNil
             key := MapKeys\intern(state\document; "mark")
-        private: @: tag MapTag\createAt(state\document; key; beginMark\scanPosition; mark\scanPosition; beginMark\payload; beginBias := 1; endBias := 1; origin := 2; beginCursor := beginMark\cursor; endCursor := mark\cursor)
+        @: tag MapTag\createAt(state\document; key; beginMark\scanPosition; mark\scanPosition; beginMark\payload; beginBias := 1; endBias := 1; origin := 2; beginCursor := beginMark\cursor; endCursor := mark\cursor)
         tag\scope := state\scope
         tag\beginVar := beginMark
         tag\endVar := mark
@@ -252,10 +252,10 @@ MapMarkOrder:
     return: @
     ordered:
         throws: copy(MapThrows)
-        private: @: result MapVector\create()
-        private: int: i 0
+        @: result MapVector\create()
+        int: i 0
         while: i < MapVector\size(marks)
-            private: @: mark MapVector\get(marks; i)
+            @: mark MapVector\get(marks; i)
             i += 1
             # Cursor.attributes may contain unrelated user annotations. Only
             # registered Var records in this document are interpreted as marks.
@@ -263,9 +263,9 @@ MapMarkOrder:
                 continue
             if: mark\deleted != 0 || mark\scope != scope
                 continue
-            private: int: position 0
+            int: position 0
             while: position < MapVector\size(result)
-                private: @: previous MapVector\get(result; position)
+                @: previous MapVector\get(result; position)
                 if: previous\sourceOrdinal > mark\sourceOrdinal || (previous\sourceOrdinal = mark\sourceOrdinal && previous\id > mark\id)
                     break
                 position += 1
@@ -279,7 +279,7 @@ MapMarkScan:
     return: @
     scan:
         throws: copy(MapThrows)
-        private: @: state (copy(MapMarkScanModel))
+        @: state (copy(MapMarkScanModel))
         state\document := document
         state\scope := scope
         state\revision := document\revision
@@ -287,8 +287,8 @@ MapMarkScan:
         state\intervals := MapVector\create()
         state\unmatchedCloses := MapVector\create()
         state\unclosed := MapVector\create()
-        private: int: begin 0
-        private: int: end MapTree\length(document)
+        int: begin 0
+        int: end MapTree\length(document)
         if: scope != MapNil
             MapSpan\bounds(scope)
             if: scope\document != document
@@ -297,9 +297,9 @@ MapMarkScan:
             end := MapCursor\position(scope\tail)
         # Old derived pairings are discarded, not the original Var anchors.
         MapTree\begin(document; 2)
-        private: int: i 0
+        int: i 0
         while: i < MapVector\size(document\entries)
-            private: @: mark MapVector\get(document\entries; i)
+            @: mark MapVector\get(document\entries; i)
             if: mark\scope = scope
                 if: mark\span != MapNil && mark\span\deleted = 0
                     MapTag\remove(mark\span; 2)
@@ -307,13 +307,13 @@ MapMarkScan:
                 mark\partner := MapNil
                 mark\pairId := 0
             i += 1
-        private: @: cursor MapCursor\create(document; begin; 0)
-        private: int: position begin
+        @: cursor MapCursor\create(document; begin; 0)
+        int: position begin
         while: 1
-            private: @: marks MapMarkOrder\ordered(MapCursor\annotationsAt(cursor); document; scope)
+            @: marks MapMarkOrder\ordered(MapCursor\annotationsAt(cursor); document; scope)
             i := 0
             while: i < MapVector\size(marks)
-                private: @: mark MapVector\get(marks; i)
+                @: mark MapVector\get(marks; i)
                 mark\scanPosition := position
                 if: mark\role = 1
                     MapMarkOpen\open(state; mark)
@@ -329,7 +329,7 @@ MapMarkScan:
                 break
             position += 1
         MapCursor\release(cursor)
-        private: @: active state\first
+        @: active state\first
         while: active != MapNil
             MapVector\push(state\unclosed; active\anchor)
             active := active\next

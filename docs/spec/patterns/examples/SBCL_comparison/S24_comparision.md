@@ -44,7 +44,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 435 | 828 | 39 |
-| LMX — функциональный | 528 | 970 | 45 |
+| LMX — функциональный | 576 | 1029 | 46 |
 | Common Lisp / SBCL | 251 | 305 | 8 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -105,6 +105,7 @@ ProducerMessage:
     @: worker
     @: collector
     Send:
+        @: worker
         int: state
         int: value
         return: int
@@ -116,8 +117,8 @@ ProducerMessage:
             return: state
     ---
     start:
-        throws: copy(foldl\throws) copy(record\throws)
-        (foldl items (0 record) Send\send)
+        throws: copy(foldl\throws) copy(record\throws) copy(partial\throws)
+        foldl(items; (0 record); partial(Send\send; (worker)))
         post:
             ask:
                 worker\Finish\finish()
@@ -149,7 +150,7 @@ CollectorMessage:
         success := 1
 ```
 
-[Полный исходник](source/lmx/S24.lm3). 528 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S24.lm3). 576 непробельных символов; 46 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 
@@ -174,13 +175,15 @@ CollectorMessage:
 
 В первичный исходник включены producer и worker. Симметричный хостовый bootstrap вынесен в source/common-lisp/S24_host.lisp; он создаёт mailbox/thread и ждёт завершения. Это действующие API SBCL, а не модель в одном потоке.
 
-Message имеют отдельные арены; host заранее передаёт адреса worker и collector и данные items. Адресованные методы приведены полностью: WorkerMessage/Add/add, WorkerMessage/Finish/finish, CollectorMessage/accept. post не считается синхронным join. Producer сохраняется до обработки его pending reply, worker заканчивается только после finish, collector — после результата. Полный L3 bootstrap и parser fixture post в текущем пакете отсутствуют, поэтому пример исключён из суммарных отношений размеров.
+Message имеют отдельные арены; host заранее передаёт адреса worker и collector и данные items. Адресованные методы приведены полностью: WorkerMessage/Add/add, WorkerMessage/Finish/finish, CollectorMessage/accept. post не считается синхронным join. Producer сохраняется до обработки его pending reply, worker заканчивается только после finish, collector — после результата. Полный L3 bootstrap и parser fixture post в текущем пакете отсутствуют, поэтому пример исключён из суммарных отношений размеров. Send получает worker явным захваченным префиксом partial; foldl передаёт оставшиеся state и value. Это не динамическая передача поля worker.
 
 ## Общие операции и реализации
 
 - `foldl`: [тело ядра](../../LMX_Fn_Receivers/src/collections.lmx); отдельное сравнение [SI01](library_comparisons/SI01_comparision.md).
 
 - `record`: [тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); отдельное сравнение [SI02](library_comparisons/SI02_comparision.md).
+
+- `partial`: [тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); отдельное сравнение [SI05](library_comparisons/SI05_comparision.md).
 
 Common Lisp-клиент использует указанные native/standard средства и не импортирует сравнительные реализации.
 

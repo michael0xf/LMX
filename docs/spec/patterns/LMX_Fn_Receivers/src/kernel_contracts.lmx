@@ -52,12 +52,14 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # descriptions preserve complete Structure/callable/Array requirements.
 # []T, [N]T and @T are prefix constructors producing canonical TypeRef values.
 # []: variable is AnyArray; []@: variable has the Structure/[]@ requirement.
-# signatureData creates ordinary declarations, without universal required/private.
+# signatureData creates ordinary declarations, without adding required or dynamic automatically.
 # callable publishes ordinary owner -> DATA -> CODE with genuine parent links.
 # Its policy maps external positions to real source declarations, keeps bound
-# records and current-call provenance, and retains private ONLY where applicable.
+# records and current-call provenance, and retains receiving dynamic ONLY where declared.
+# Caller sources need no marker for reads/autofill. Direct dynamic writes retain
+# source dynamic permission and ordinary lexical write rules; own places stay own.
 # The source policy is not copied from an unrelated named signature template.
-# Private state and inputPolicy are explicit ordinary graph fields; invocation
+# State and inputPolicy are explicit ordinary graph fields; invocation
 # slots are transient service data, not hidden native fields.
 # Builder parses nothing per call and never borrows an incompatible native ABI.
 #
@@ -74,7 +76,7 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # The view exposes inputTypes (public positions), failures and source operation.
 # The target source namespace keeps captured positions and initializer origins.
 # Ordinary binding is selected at the documented adapter call boundary; helper
-# locals are private, and no arbitrary caller/factory context can be injected.
+# locals introduce no artificial language call frame; no factory context can be injected.
 #
 # frameSlot(frame,index,0) only observes: supplied/ready/declaration/state/
 # requirement/ownPlace/transparentPlace and, iff ready, value. It reads no default.

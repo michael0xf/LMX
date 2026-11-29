@@ -24,7 +24,7 @@ O(V+E) времени, O(V) основной дополнительной пам
 
 TopoCount, TopoEnqueue и TopoRemove записаны один раз. Процедурная форма явно обходит строки и очередь. Функциональная использует map для строк и начальных вершин, foldl для каждого ряда рёбер и collect до исчерпания очереди. Обе формы вызывают один общий Topological\run, который различает none и some(empty array). Python None и Java null в fixture означают отсутствие, а не пустой успешный результат.
 
-Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе, а динамически передаваемые рабочие переменные не помечены private.
+Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе. Рабочие данные передаются явными аргументами; callback получает ссылку на состояние через связанный префикс partial.
 
 | Стиль | Обычный вызов после запуска |
 | --- | --- |
@@ -38,50 +38,61 @@ TopoCount, TopoEnqueue и TopoRemove записаны один раз. Проц�
 [Исходник](examples/lmx/common/102_topological_sort.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
 
 ```lmx
+TopoState:
+    @: graph
+    int: n
+    @: degree
+    @: queue
+    int: head 0
+    int: tail 0
+
 Topological:
     @: graph
     @: traverse
     return: @FxMaybe
     run:
         throws: copy(AlgorithmArray\make\throws) copy(FxSeqAllocate\make\throws) copy(FxApply\apply\throws) FxRecordArity
-        int: n length(graph)
-        @: degree AlgorithmArray\make([]int; n; (0 record))
-        @: queue FxSeqAllocate\make([]int; n)
-        int: head 0
-        int: tail 0
-        FxApply\apply(traverse; ())
-        if: tail != n
+        @: state (copy(TopoState))
+        state\graph := graph
+        state\n := length(graph)
+        state\degree := AlgorithmArray\make([]int; state\n; (0 record))
+        state\queue := FxSeqAllocate\make([]int; state\n)
+        FxApply\apply(traverse; FxOne\make(state))
+        if: state\tail != state\n
             return: none()
-        return: some(queue)
+        return: some(state\queue)
 
 TopoCount:
+    @: state
     int: ignored
     int: vertex
     return: int
     run:
         throws: ReceiverIndex
-        degree[vertex] += 1
+        state\degree[vertex] += 1
         return: 0
 
 TopoEnqueue:
+    @: state
     int: vertex
     return: int
     run:
         throws: ReceiverIndex
-        if: degree[vertex] = 0
-            queue[tail] := vertex
-            tail += 1
+        if: state\degree[vertex] = 0
+            state\queue[state\tail] := vertex
+            state\tail += 1
         return: vertex
 
 TopoRemove:
+    @: state
     int: tail
     int: vertex
     return: int
     run:
         throws: ReceiverIndex
-        degree[vertex] -= 1
-        if: degree[vertex] = 0
-            queue[tail] := vertex
+        state\degree[vertex] -= 1
+        if: state\degree[vertex] = 0
+            state\queue[tail] := vertex
             tail += 1
         return: tail
 ```
@@ -92,27 +103,28 @@ TopoRemove:
 
 ```lmx
 TopoProcedural:
+    @: state
     return: int
     run:
         throws: copy(TopoCount\run\throws) copy(TopoEnqueue\run\throws) copy(TopoRemove\run\throws)
         int: i 0
-        while: i < n
-            @: row graph[i]
+        while: i < state\n
+            @: row state\graph[i]
             int: j 0
             while: j < length(row)
-                TopoCount\run(0; row[j])
+                TopoCount\run(state; 0; row[j])
                 j += 1
             i += 1
         i := 0
-        while: i < n
-            TopoEnqueue\run(i)
+        while: i < state\n
+            TopoEnqueue\run(state; i)
             i += 1
-        while: head < tail
-            @: row graph[queue[head]]
-            head += 1
+        while: state\head < state\tail
+            @: row state\graph[state\queue[state\head]]
+            state\head += 1
             int: j 0
             while: j < length(row)
-                tail := TopoRemove\run(tail; row[j])
+                state\tail := TopoRemove\run(state; state\tail; row[j])
                 j += 1
         ---
         return: 0
@@ -124,30 +136,33 @@ TopoProcedural:
 
 ```lmx
 TopoRow:
+    @: state
     @: row
     return: int
     count:
-        throws: copy(foldl\throws)
-        return: \foldl(row; (0 record); TopoCount\run)
+        throws: copy(foldl\throws) copy(partial\throws)
+        return: \foldl(row; (0 record); partial(TopoCount\run; (state)))
 
 TopoVisit:
+    @: state
     return: int
     next:
-        throws: copy(foldl\throws) Stop ReceiverIndex
-        if: head = tail
+        throws: copy(foldl\throws) copy(partial\throws) Stop ReceiverIndex
+        if: state\head = state\tail
             throw: Stop()
-        int: vertex queue[head]
-        head += 1
-        tail := \foldl(graph[vertex]; (tail record); TopoRemove\run)
+        int: vertex state\queue[state\head]
+        state\head += 1
+        state\tail := \foldl(state\graph[vertex]; (state\tail record); partial(TopoRemove\run; (state)))
         return: vertex
 
 TopoFunctional:
+    @: state
     return: int
     run:
-        throws: copy(map\throws) copy(range\throws) copy(collect\throws)
-        map(graph; TopoRow\count)
-        map(range(0; n); TopoEnqueue\run)
-        collect(TopoVisit\next)
+        throws: copy(map\throws) copy(range\throws) copy(collect\throws) copy(partial\throws)
+        map(state\graph; partial(TopoRow\count; (state)))
+        map(range(0; state\n); partial(TopoEnqueue\run; (state)))
+        collect(partial(TopoVisit\next; (state)))
         return: 0
 ```
 
@@ -220,8 +235,8 @@ final class TopologicalExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1228 | 77 |
-| LMX — функциональный | 1333 | 76 |
+| LMX — процедурный | 1528 | 88 |
+| LMX — функциональный | 1768 | 89 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 

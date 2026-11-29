@@ -1,5 +1,8 @@
 # Callable adapters: implementation proposal against the current specification
 
+**Receiver-side dynamic declarations (2026-11-29).** An unmarked receiving field/name is lexical by default. Only its `dynamic` declaration permits lookup in the caller namespace. Reading/autofill from a caller field needs no caller modifier. Direct dynamic writing to that selected caller place requires `dynamic` on the caller field and the same write, admission, const/immutable and lifetime rules as lexical access by a nested method. Own arguments and locals remain own places; there is no copy-back on return. This preserves the existing call/namespace/place mechanism and inverts only the modifier policy. `dynamic: x` is a full declaration with a computed type: in parent/DATA it contributes an ordinary formal argument, while in CODE it is an ordinary local declaration. LMX has no separate declaration with a computed type that is ineligible for dynamic binding: these properties belong to the same `dynamic` declaration. This concerns type computation, not computing the value of an explicitly typed variable. Preserve its position and real type computation; never discard that argument or substitute `@` for its type. `dynamic: int: x` retains the ordinary declared `int` place. Existing actual/default, source-owner, admission and place-ownership rules still apply. See [the normative declaration contract](../../LMX_semantics.en.md#dynamic-binding).
+
+
 **Status, 2026-11-22:** concrete LMX algorithms are supplied; the five call-phase hooks must be connected to the real kernel. No LMX kernel was included or executed. This is an implementation attempt, not a claim that the runtime acceptance matrix passes.
 
 The authoritative contract is the integrated [semantics, adapter behavior](../../LMX_semantics.en.md#adapter-behavior), [wrapper behavior](../../LMX_semantics.en.md#adapter-wrappers), [uncurry](../../LMX_semantics.en.md#uncurry-contract), and the current [type](../../CORE_SEQUENCES_REGEX.en.md#types) and [sequence](../../CORE_SEQUENCES_REGEX.en.md#sequences) chapters. The implementation uses the current sources in this package. No removed archive attachment or historical implementation directory is needed to build or read it.
@@ -8,7 +11,7 @@ The authoritative contract is the integrated [semantics, adapter behavior](../..
 
 | Earlier mechanism | Current source mechanism |
 | --- | --- |
-| Rebuild all inputs from their types and mark every input required/private | Keep a type shape and a separate source policy referencing actual declarations, position maps and captured values |
+| Rebuild all inputs from their types and mark every input required/dynamic | Keep a type shape and a separate source policy referencing actual declarations, position maps and captured values |
 | Generate an explicit `pN := pN` actual for every target position | Select the source namespace through the mapping; an omitted actual stays absent |
 | Read every public input before entering an engine | Pass a borrowed ordinary call frame; read only the position demanded by an algorithm |
 | Copy a residual initializer without its removed dependencies | Keep the complete source DATA namespace, including captured prefix places and initializer provenance |
@@ -45,19 +48,19 @@ The ordinary `FxInputPolicy` structure contains:
 | `pendingPositions` | Future curry positions, not inputs of the current stage |
 | `sourcePolicy` | Select source declaration policies, or use the explicitly given own declarations |
 
-`FxSourcePolicy\make` checks ranges, duplicates and total coverage in LMX. Public labels remain `p0…` for generated type shapes; explicit names map to positions before source selection. Autofill uses the real candidate's own names and private marks. No policy is inferred from a signature merely because its type shape matches.
+`FxSourcePolicy\make` checks ranges, duplicates and total coverage in LMX. Public labels remain `p0…` for generated type shapes; explicit names map to positions before source selection. Autofill is permitted only by the real receiving candidate's dynamic declaration and uses its own names. An unmarked caller can supply the source. No policy is inferred from a signature merely because its type shape matches.
 
-Only service dependencies are uniformly private. Source inputs retain their actual private/required status. A new types-only interface has ordinary uninitialized declarations; it receives no invented defaults or universal required/private flags.
+Service dependencies are passed explicitly. Source inputs retain their actual receiving dynamic and required declarations. A new types-only interface has ordinary lexical uninitialized declarations; it receives no invented defaults or automatic dynamic/required marks. Caller fields need no modifier for reading/autofill; dynamic writes into a caller place require that field's `dynamic` declaration under the ordinary lexical write rules.
 
 ## 2. The binding point and the real source namespace
 
 A source-preserving adapter has one explicit binding point: preparation of its generated ordinary callable from the current caller. The builder's source map selects the corresponding real source declarations and ordinary places at that point. The chosen target call is prepared there and entered later by the engine; engine temporaries are not a new source for its autofill.
 
-This is a split of the **same selected call**, not a new search that jumps over arbitrary callers. Calls which an engine subsequently makes to a predicate, sink, handler, outer function or reached uncurry stage are additional ordinary calls. They use their actual reached call chain, with service inputs private. A pre-existing A → B → C forwarding chain remains a chain; the adapter does not collect all descendants' free names, turn fallback copies into aliases or recover an outer place through private boundaries.
+This is a split of the **same selected call**, not a new search that jumps over arbitrary callers. Calls which an engine subsequently makes to a predicate, sink, handler, outer function or reached uncurry stage are additional ordinary calls. They use their actual reached call chain, with service inputs passed explicitly and receiving dynamic declarations preserved. A pre-existing A → B → C forwarding chain remains a chain; the adapter does not collect all descendants' free names, turn fallback copies into aliases or recover an outer place by ignoring an unmarked receiving declaration.
 
 The full target namespace retains captured inputs even when they disappear from the public residual signature. For `F(x; y := expression depending on x)` and a captured `x = 5`, a demanded `y` is evaluated in that target activation with that `x`. Its lexical `node`, physical source links and declaration-form provenance remain original. A new invocation gets new own places; writing them changes neither the source default nor future invocations.
 
-The builder must reuse ordinary call preparation, not create a second expanded executable graph. The generated owner/DATA/CODE is real graph data for the new callable. Policy contains graph references and explicit captured values and is retained in the generated owner's ordinary `private\inputPolicy` field. It is not hidden in a native field. The pending activation contains ordinary places, bindings and call transport, not a copied program graph or global closure environment.
+The builder must reuse ordinary call preparation, not create a second expanded executable graph. The generated owner/DATA/CODE is real graph data for the new callable. Policy contains graph references and explicit captured values and is retained in the generated owner's ordinary `inputPolicy` field. It is not hidden in a native field. The pending activation contains ordinary places, bindings and call transport, not a copied program graph or global closure environment.
 
 ## 3. Five narrow phase hooks
 
@@ -85,7 +88,7 @@ The kernel provider must support the place entry through its existing preparatio
 
 The callee still has its own places and admission. Under the required provider contract, a demanded place read may compute the target default once, while an ignored place entry does not compute it. A predicate's assignment to its own formal does not automatically become a write to the source input; shared reference targets and explicitly chosen transparent bindings keep their normal rules.
 
-`guard` and `contract` therefore share one prepared source call with pre/body/post observation. A rejected precondition never enters the source body. A successful precondition can demand an input; the body later sees that same selected input state. Postconditions run after the body and receive its real result as one additional ready actual, if the source has a result. Previously ready primitive actuals retain their received values for pre/post observation, as in the earlier vector implementation; a private assignment to F's own formal does not rewrite that input record. Reference targets remain shared. For a newly supported omitted/deferred input, ordinary demand occurs through its selected source declaration; the wrapper does not compute a hypothetical initial value before a body assignment merely to manufacture an old snapshot.
+`guard` and `contract` therefore share one prepared source call with pre/body/post observation. A rejected precondition never enters the source body. A successful precondition can demand an input; the body later sees that same selected input state. Postconditions run after the body and receive its real result as one additional ready actual, if the source has a result. Previously ready primitive actuals retain their received values for pre/post observation, as in the earlier vector implementation; an assignment to F's own formal does not rewrite that input record. Reference targets remain shared. For a newly supported omitted/deferred input, ordinary demand occurs through its selected source declaration; the wrapper does not compute a hypothetical initial value before a body assignment merely to manufacture an old snapshot.
 
 ## 5. Partial, permutation, curry and fix
 
@@ -121,7 +124,7 @@ Events expose no live frame/cell capability, so retaining a passive event cannot
 
 ## 8. Shared algorithms and other clients
 
-The former independent `FxConcat`, `FxAppend` and `FxSlice` loops now delegate to the common sequence algorithms. `FxConcat` retains two []char inputs and a []char result; `FxAppend` retains a fresh reference-array result by supplying an explicit empty []@ part to generic concat; `FxSlice` retains its reference-vector start/count contract and checked conversion to public slice's begin/end. This unifies implementation without mechanically renaming the private helpers or changing public slice. Their old bodies remain in the historical snapshot.
+The former independent `FxConcat`, `FxAppend` and `FxSlice` loops now delegate to the common sequence algorithms. `FxConcat` retains two []char inputs and a []char result; `FxAppend` retains a fresh reference-array result by supplying an explicit empty []@ part to generic concat; `FxSlice` retains its reference-vector start/count contract and checked conversion to public slice's begin/end. This unifies implementation without mechanically renaming the internal helpers or changing public slice. Their old bodies remain in the historical snapshot.
 
 ### Other clients and bounds
 
@@ -133,7 +136,7 @@ Compilation remains explicit. Newly built owner/DATA/CODE does not borrow an old
 
 ## 9. Verification and remaining integration
 
-[ADAPTER_ACCEPTANCE.md](tests/ADAPTER_ACCEPTANCE.md) links the current specification's A01–A20/B01–B11 observations to the supplied fixture source and future kernel runs. [adapter_acceptance.json](tests/adapter_acceptance.json) records every case as **not run** in I→I, I→N, N→I and N→N. [adapter_semantics.lmx](tests/adapter_semantics.lmx) supplies concrete probes for defaults, demand, dependent prefix, private/autofill, once/trace/guard, exact stage models, final callable and effect order.
+[ADAPTER_ACCEPTANCE.md](tests/ADAPTER_ACCEPTANCE.md) links the current specification's A01–A20/B01–B11 observations to the supplied fixture source and future kernel runs. [adapter_acceptance.json](tests/adapter_acceptance.json) records every case as **not run** in I→I, I→N, N→I and N→N. [adapter_semantics.lmx](tests/adapter_semantics.lmx) supplies concrete probes for defaults, demand, dependent prefix, receiving-dynamic/autofill, once/trace/guard, exact stage models, final callable and effect order.
 
 The remaining work is to connect and test the five phase hooks, generated input-policy preparation, the PA01 distinction between internal places and actual declaration Structures, result lifetime and native lowering against the real kernel. Text checks and finite effect bookkeeping do not establish those properties. The current sources remove the earlier eager vector and coerced-stage algorithms; only real execution can establish that their integration satisfies all required observations.
 

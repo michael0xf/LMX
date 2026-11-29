@@ -62,8 +62,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 489 | 761 | 31 |
-| LMX — функциональный | 699 | 1044 | 42 |
+| LMX — процедурный | 501 | 779 | 32 |
+| LMX — функциональный | 793 | 1159 | 45 |
 | Common Lisp / SBCL | 532 | 881 | 19 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -86,6 +86,7 @@ Event:
             throw: ResourceFailure(phase)
 
 Work:
+    int: mode
     return: int
     use:
         throws: ResourceFailure
@@ -101,13 +102,13 @@ Example:
     return: @
     run:
         Event\events := 0
-        int: result Work\use()
+        int: result Work\use(mode)
         return: (result; Event\events)
         catch: ResourceFailure (int: phase)
             return: (-phase; Event\events)
 ```
 
-[Полный исходник](source/lmx/procedural/S22.lm3). 489 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S22.lm3). 501 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -129,6 +130,7 @@ Event:
             throw: ResourceFailure(phase)
 
 Acquire:
+    int: mode
     return: @
     open:
         throws: copy(Event\run\throws)
@@ -136,6 +138,7 @@ Acquire:
         return: Resource
 
 Action:
+    int: mode
     @: resource
     return: int
     use:
@@ -144,6 +147,7 @@ Action:
         return: resource\value + resource\width
 
 Release:
+    int: mode
     @: resource
     close:
         throws: copy(Event\run\throws)
@@ -153,15 +157,15 @@ Example:
     int: mode
     return: @
     run:
-        throws: copy(bracket\throws)
+        throws: copy(bracket\throws) copy(partial\throws)
         Event\events := 0
-        int: result \(bracket Acquire\open Release\close Action\use)
+        int: result \bracket(partial(Acquire\open; (mode)); partial(Release\close; (mode)); partial(Action\use; (mode)))
         return: (result; Event\events)
         catch: FxCallFailure (@: outcome)
             return: (-Event\failure; Event\events)
 ```
 
-[Полный исходник](source/lmx/S22.lm3). 699 непробельных символов; 42 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S22.lm3). 793 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 
@@ -195,13 +199,13 @@ Example:
 
 Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.
 
-Acquire находится до установления cleanup: неуспешное получение ресурса не вызывает release. Поля value и width оба сохранены. Условие release замещает ранее начатый выход по ошибке action.
-
-Как в CL unwind-protect, acquire/action/release выполнены внутри одного полного Work\use; один общий Event меняет trace и порождает конкретный ResourceFailure. mode приходит динамически из Example. Сохранены два поля ресурса, точный порядок, отсутствие release после сбоя acquire и приоритет ошибки release. Ни generic catch, ни посимвольные проверки имени ошибки не добавлены.
+Acquire предшествует установлению cleanup: сбой получения не вызывает release. Сохранены оба поля ресурса, порядок событий и приоритет ошибки release над ошибкой action. Процедурный Work\use получает mode явно; функциональная форма явно фиксирует mode через partial в acquire/action/release. Event хранит trace и конкретный ResourceFailure. Синхронный bracket не подменяется Message.
 
 ## Общие операции и реализации
 
 - `bracket`: [тело ядра](../../LMX_Fn_Receivers/src/generic_wrappers.lmx).
+
+- `partial`: [тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); отдельное сравнение [SI05](library_comparisons/SI05_comparision.md).
 
 Common Lisp-клиент использует указанные native/standard средства и не импортирует сравнительные реализации.
 

@@ -1,7 +1,7 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/xlsxio_xlsxio.lmx; CallRequest validation is per entry.
 C99Calls_xlsxio_xlsxio:
-    private: @BridgeData\CallRequest: request
+    @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
     capi_11a525c6caed3e82:
@@ -322,13 +322,13 @@ C99Calls_xlsxio_xlsxio:
 
 # capi_11a525c6caed3e82 | xlsxioread_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_11a525c6caed3e82:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -336,13 +336,13 @@ C99Typed_capi_11a525c6caed3e82:
 
 # capi_2eb5cd088f181547 | xlsxioread_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_2eb5cd088f181547:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
+    @: context
+    @BridgeAbi\Pointer: arg_data
     required: context arg_data
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_data
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -350,15 +350,15 @@ C99Typed_capi_2eb5cd088f181547:
 
 # capi_0e69d1224d59f5f8 | xlsxioread_get_version | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_0e69d1224d59f5f8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pmajor
-    private: @BridgeAbi\Pointer: arg_pminor
-    private: @BridgeAbi\Pointer: arg_pmicro
+    @: context
+    @BridgeAbi\Pointer: arg_pmajor
+    @BridgeAbi\Pointer: arg_pminor
+    @BridgeAbi\Pointer: arg_pmicro
     required: context arg_pmajor arg_pminor arg_pmicro
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pmajor
         argumentsVector[1] := arg_pminor
@@ -368,27 +368,27 @@ C99Typed_capi_0e69d1224d59f5f8:
 
 # capi_1c4ef32bf739d583 | xlsxioread_get_version_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1c4ef32bf739d583:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_xlsxio\capi_1c4ef32bf739d583(request := request)
 
 # capi_e87ef7dcf5091c48 | xlsxioread_list_sheets | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e87ef7dcf5091c48:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\Callback: arg_callback
-    private: @BridgeAbi\Pointer: arg_callbackdata
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\Callback: arg_callback
+    @BridgeAbi\Pointer: arg_callbackdata
     required: context arg_handle arg_callback arg_callbackdata
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_callback
@@ -398,13 +398,13 @@ C99Typed_capi_e87ef7dcf5091c48:
 
 # capi_210bdec5f25235a8 | xlsxioread_open | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_210bdec5f25235a8:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filename
+    @: context
+    @BridgeAbi\Pointer: arg_filename
     required: context arg_filename
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_filename
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -412,13 +412,13 @@ C99Typed_capi_210bdec5f25235a8:
 
 # capi_c8d6d5641837eaad | xlsxioread_open_filehandle | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c8d6d5641837eaad:
-    private: @: context
-    private: int: arg_filehandle
+    @: context
+    int: arg_filehandle
     required: context arg_filehandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_filehandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -426,15 +426,15 @@ C99Typed_capi_c8d6d5641837eaad:
 
 # capi_107dec41e596c56e | xlsxioread_open_memory | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_107dec41e596c56e:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_data
-    private: @BridgeAbi\NativeValue: arg_datalen
-    private: int: arg_freedata
+    @: context
+    @BridgeAbi\Pointer: arg_data
+    @BridgeAbi\NativeValue: arg_datalen
+    int: arg_freedata
     required: context arg_data arg_datalen arg_freedata
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_data
         argumentsVector[1] := arg_datalen
@@ -444,18 +444,18 @@ C99Typed_capi_107dec41e596c56e:
 
 # capi_849fdb384d78db55 | xlsxioread_process | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_849fdb384d78db55:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\Pointer: arg_sheetname
-    private: unsigned: arg_flags
-    private: @BridgeAbi\Callback: arg_cell_callback
-    private: @BridgeAbi\Callback: arg_row_callback
-    private: @BridgeAbi\Pointer: arg_callbackdata
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\Pointer: arg_sheetname
+    unsigned: arg_flags
+    @BridgeAbi\Callback: arg_cell_callback
+    @BridgeAbi\Callback: arg_row_callback
+    @BridgeAbi\Pointer: arg_callbackdata
     required: context arg_handle arg_sheetname arg_flags arg_cell_callback arg_row_callback arg_callbackdata
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 6)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_sheetname
@@ -468,13 +468,13 @@ C99Typed_capi_849fdb384d78db55:
 
 # capi_d8589d412f9b74a6 | xlsxioread_sheet_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_d8589d412f9b74a6:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
     required: context arg_sheethandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheethandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -482,13 +482,13 @@ C99Typed_capi_d8589d412f9b74a6:
 
 # capi_df3a4842457b8333 | xlsxioread_sheet_flags | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_df3a4842457b8333:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
     required: context arg_sheethandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheethandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -496,13 +496,13 @@ C99Typed_capi_df3a4842457b8333:
 
 # capi_85ce5360743d7f46 | xlsxioread_sheet_last_column_index | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_85ce5360743d7f46:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
     required: context arg_sheethandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheethandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -510,13 +510,13 @@ C99Typed_capi_85ce5360743d7f46:
 
 # capi_cf1e0de7a69dedbd | xlsxioread_sheet_last_row_index | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cf1e0de7a69dedbd:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
     required: context arg_sheethandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheethandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -524,13 +524,13 @@ C99Typed_capi_cf1e0de7a69dedbd:
 
 # capi_c33f072b8320031d | xlsxioread_sheet_next_cell | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c33f072b8320031d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
     required: context arg_sheethandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheethandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -538,14 +538,14 @@ C99Typed_capi_c33f072b8320031d:
 
 # capi_78083f17b8e27f2e | xlsxioread_sheet_next_cell_datetime | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_78083f17b8e27f2e:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
-    private: @BridgeAbi\Pointer: arg_pvalue
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
+    @BridgeAbi\Pointer: arg_pvalue
     required: context arg_sheethandle arg_pvalue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sheethandle
         argumentsVector[1] := arg_pvalue
@@ -554,14 +554,14 @@ C99Typed_capi_78083f17b8e27f2e:
 
 # capi_f6720120dacee81d | xlsxioread_sheet_next_cell_float | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_f6720120dacee81d:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
-    private: @BridgeAbi\Pointer: arg_pvalue
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
+    @BridgeAbi\Pointer: arg_pvalue
     required: context arg_sheethandle arg_pvalue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sheethandle
         argumentsVector[1] := arg_pvalue
@@ -570,14 +570,14 @@ C99Typed_capi_f6720120dacee81d:
 
 # capi_c91a313c73523c8a | xlsxioread_sheet_next_cell_int | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c91a313c73523c8a:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
-    private: @BridgeAbi\Pointer: arg_pvalue
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
+    @BridgeAbi\Pointer: arg_pvalue
     required: context arg_sheethandle arg_pvalue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sheethandle
         argumentsVector[1] := arg_pvalue
@@ -586,14 +586,14 @@ C99Typed_capi_c91a313c73523c8a:
 
 # capi_47be77d0787c74b8 | xlsxioread_sheet_next_cell_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_47be77d0787c74b8:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
-    private: @BridgeAbi\Pointer: arg_pvalue
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
+    @BridgeAbi\Pointer: arg_pvalue
     required: context arg_sheethandle arg_pvalue
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_sheethandle
         argumentsVector[1] := arg_pvalue
@@ -602,13 +602,13 @@ C99Typed_capi_47be77d0787c74b8:
 
 # capi_93109e54cdf2bc27 | xlsxioread_sheet_next_row | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_93109e54cdf2bc27:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheethandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheethandle
     required: context arg_sheethandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheethandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -616,15 +616,15 @@ C99Typed_capi_93109e54cdf2bc27:
 
 # capi_dba8273eb57c1e31 | xlsxioread_sheet_open | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dba8273eb57c1e31:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\Pointer: arg_sheetname
-    private: unsigned: arg_flags
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\Pointer: arg_sheetname
+    unsigned: arg_flags
     required: context arg_handle arg_sheetname arg_flags
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_sheetname
@@ -634,13 +634,13 @@ C99Typed_capi_dba8273eb57c1e31:
 
 # capi_9d6dda828b04ad51 | xlsxioread_sheetlist_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9d6dda828b04ad51:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheetlisthandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheetlisthandle
     required: context arg_sheetlisthandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheetlisthandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -648,13 +648,13 @@ C99Typed_capi_9d6dda828b04ad51:
 
 # capi_a10b1e417d45444b | xlsxioread_sheetlist_next | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a10b1e417d45444b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_sheetlisthandle
+    @: context
+    @BridgeAbi\NativeValue: arg_sheetlisthandle
     required: context arg_sheetlisthandle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_sheetlisthandle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -662,13 +662,13 @@ C99Typed_capi_a10b1e417d45444b:
 
 # capi_18754a1dc848a110 | xlsxioread_sheetlist_open | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_18754a1dc848a110:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -676,14 +676,14 @@ C99Typed_capi_18754a1dc848a110:
 
 # capi_a4b155b0a97fc12b | xlsxiowrite_add_cell_datetime | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a4b155b0a97fc12b:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\Scalar: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\Scalar: arg_value
     required: context arg_handle arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_value
@@ -692,14 +692,14 @@ C99Typed_capi_a4b155b0a97fc12b:
 
 # capi_a01ed746aff697cb | xlsxiowrite_add_cell_float | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_a01ed746aff697cb:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: double: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    double: arg_value
     required: context arg_handle arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_value
@@ -708,14 +708,14 @@ C99Typed_capi_a01ed746aff697cb:
 
 # capi_941cc99e6c74759c | xlsxiowrite_add_cell_int | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_941cc99e6c74759c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\NativeValue: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\NativeValue: arg_value
     required: context arg_handle arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_value
@@ -724,14 +724,14 @@ C99Typed_capi_941cc99e6c74759c:
 
 # capi_b8cc93078719cbc4 | xlsxiowrite_add_cell_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b8cc93078719cbc4:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\Pointer: arg_value
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\Pointer: arg_value
     required: context arg_handle arg_value
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_value
@@ -740,15 +740,15 @@ C99Typed_capi_b8cc93078719cbc4:
 
 # capi_ab90d0aeee5f2d07 | xlsxiowrite_add_column | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ab90d0aeee5f2d07:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: @BridgeAbi\Pointer: arg_name
-    private: int: arg_width
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    @BridgeAbi\Pointer: arg_name
+    int: arg_width
     required: context arg_handle arg_name arg_width
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_name
@@ -758,13 +758,13 @@ C99Typed_capi_ab90d0aeee5f2d07:
 
 # capi_c7dab37e1f0e013c | xlsxiowrite_close | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c7dab37e1f0e013c:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -772,15 +772,15 @@ C99Typed_capi_c7dab37e1f0e013c:
 
 # capi_7532dd7e7737976d | xlsxiowrite_get_version | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_7532dd7e7737976d:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_pmajor
-    private: @BridgeAbi\Pointer: arg_pminor
-    private: @BridgeAbi\Pointer: arg_pmicro
+    @: context
+    @BridgeAbi\Pointer: arg_pmajor
+    @BridgeAbi\Pointer: arg_pminor
+    @BridgeAbi\Pointer: arg_pmicro
     required: context arg_pmajor arg_pminor arg_pmicro
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 3)
         argumentsVector[0] := arg_pmajor
         argumentsVector[1] := arg_pminor
@@ -790,25 +790,25 @@ C99Typed_capi_7532dd7e7737976d:
 
 # capi_17dde5691e77b755 | xlsxiowrite_get_version_string | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_17dde5691e77b755:
-    private: @: context
+    @: context
     required: context
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_xlsxio\capi_17dde5691e77b755(request := request)
 
 # capi_08dda6b982f5c8e4 | xlsxiowrite_next_row | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_08dda6b982f5c8e4:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
     required: context arg_handle
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 1)
         argumentsVector[0] := arg_handle
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
@@ -816,14 +816,14 @@ C99Typed_capi_08dda6b982f5c8e4:
 
 # capi_1dadf87a7cf6a4cc | xlsxiowrite_open | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_1dadf87a7cf6a4cc:
-    private: @: context
-    private: @BridgeAbi\Pointer: arg_filename
-    private: @BridgeAbi\Pointer: arg_sheetname
+    @: context
+    @BridgeAbi\Pointer: arg_filename
+    @BridgeAbi\Pointer: arg_sheetname
     required: context arg_filename arg_sheetname
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_filename
         argumentsVector[1] := arg_sheetname
@@ -832,14 +832,14 @@ C99Typed_capi_1dadf87a7cf6a4cc:
 
 # capi_9607109599d02be9 | xlsxiowrite_set_detection_rows | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_9607109599d02be9:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: size_t: arg_rows
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    size_t: arg_rows
     required: context arg_handle arg_rows
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_rows
@@ -848,14 +848,14 @@ C99Typed_capi_9607109599d02be9:
 
 # capi_4157a6593ace0f67 | xlsxiowrite_set_row_height | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_4157a6593ace0f67:
-    private: @: context
-    private: @BridgeAbi\NativeValue: arg_handle
-    private: size_t: arg_height
+    @: context
+    @BridgeAbi\NativeValue: arg_handle
+    size_t: arg_height
     required: context arg_handle arg_height
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        private: @: argumentsVector (copy(()))
+        @: argumentsVector (copy(()))
         sys\resize(argumentsVector; 2)
         argumentsVector[0] := arg_handle
         argumentsVector[1] := arg_height

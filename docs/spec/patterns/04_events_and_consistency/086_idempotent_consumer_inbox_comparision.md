@@ -24,7 +24,8 @@ InboxMessage:
             db\addBalance(delta)
     ---
     receiveEvent:
-        db\atomic(body := apply)
+        throws: copy(partial\throws)
+        db\atomic(body := partial(apply; (db; broker; subscriber; eventId; delta)))
         broker\ack(eventId)
 ```
 
@@ -93,7 +94,7 @@ InboxMessage — единственный владелец обработчик�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | <span style="color:#176233"><u>177</u></span> | 13 |
+| LMX | 250 | 14 |
 | Java | 337 | 14 |
 | Go | 405 | 17 |
 

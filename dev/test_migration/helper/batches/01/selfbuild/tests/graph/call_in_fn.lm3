@@ -1,6 +1,5 @@
-# Entry Main. The same two calls, written in the body of a function: `call(args := Pick\Args; code := Pick\PickCode())`
-# and `call(code := Host\add; args := Pick\PickArgs())`. Expected by the norm: inside a callable the receiver call is
-# the same call -- Log\made 2, Log\seen 7, Log\after 1.
+# Entry reached by the ordinary call Entry\main(): the two explicit calls run in the body of a function
+# and the observer writes follow them (Log made 2, seen 7, after 1).
 # Norm: the book #structural-call («The interpreter sends a by-name call, a call through a pointer and both explicit
 # forms of call through one mechanism for binding, admission, frame, execution and result transfer»).
 @: Log (int: made 0; int: seen 0; int: after 0)
@@ -13,6 +12,9 @@ const:
             call(args := Pick\Args; code := Pick\PickCode())
             call(code := Host\add; args := Pick\PickArgs())
             return: 1
-Main:
-    MainRun\main()
-    Log\after := 1
+const:
+    Entry:
+        main:
+            MainRun\main()
+            Log\after := 1
+Entry\main()

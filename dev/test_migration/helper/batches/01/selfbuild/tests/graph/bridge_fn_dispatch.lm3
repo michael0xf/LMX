@@ -1,10 +1,10 @@
-int: r 0
-D:
-    int: seen 0
-    return: int
-    C:
-        node\seen := node\seen + 1
-        return: 7
+const:
+    D:
+        int: seen 0
+        return: int
+        C:
+            node\seen := node\seen + 1
+            return: 7
 const:
     Dispatch:
         return: int
@@ -12,5 +12,7 @@ const:
             return: 3
         Bridge:
             return: base() + D\C()
-Main:
-    node\r := Dispatch\Bridge()
+const:
+    Observed:
+        int: r 0
+Observed\r := Dispatch\Bridge()

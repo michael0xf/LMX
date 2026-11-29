@@ -1,11 +1,9 @@
-batch 01 receipt v2 - helper - 20 cards: A 3, B 15, C 2; A-texts 3
+batch 01 receipt v4 - helper - review 07 applied: A 3, B 15, C 2
 
-selfbuild/tests/graph/bridge_calls_structure.lm3 e86120b758f36cd2a3bb55c41db995f6156cc21b31af66d8449d1da08749c5eb
-selfbuild/tests/graph/bridge_fn_dispatch.lm3 b5a27650918a6c9edd4e15eec06c5eff6ee93e8e30fed0a24911b398e7be5ec0
-selfbuild/tests/graph/call_in_fn.lm3 252bcd6d612c72f177347528190bafc349ca79a75ffe31fe0416af23a8438353
+selfbuild/tests/graph/bridge_calls_structure.lm3 712da2ad9374c395ed4d8ff129a7ba5d7e47dde22402e37a6d8d1abe3d4790d5
+selfbuild/tests/graph/bridge_fn_dispatch.lm3 40902a5f91f4c9b6cf8fec2de3296ca13945de478c03d85aaa5b636f3952f377
+selfbuild/tests/graph/call_in_fn.lm3 c06c40e41d01938c75ef6f0941023f1ca27930f9b062b2b9dc206f67c81ef097
 
-A: области под const: (правило 9), имена областей отличаются от тел (правило 5); BridgeCall, Dispatch(base+Bridge), MainRun.
-private_data_write -> B (правило 21: node = область, пути к корню не определяются; строкам 16/19, 21/24, 26/28, 30-34 нужен пересчёт; черновик 22d38199 сохранён).
-call_named, call_receivers, struct_launch_method, named_arguments -> B (правило 18: состав действующей части ждёт ответа Codex).
-sub_calls -> B: остаются два вопроса (late 58-59, вложенный захват 38-44), накопление решено правилом 16.
-base_sha256 всех 20 исходников - cards.tsv, колонка 2. Опись: sources 1024 (dyn 204, graph 820), кандидатов 871, golden 737.
+bridge_*: rule 25 Observed variant - const: Observed int: r 0; the former Main action in R0 code writes Observed; observation place change named in cards; expectations 8 (10) + D seen 1 marked pre-run.
+call_in_fn: rules comment removed from the text (rule 15), first line states the current entry form; one role named for @: Log/Host/Pick (declaring records with data, confirmed by usages).
+Both bridge_* and every future Main:-row waits for the same Codex answer - no solution replicated. Batch 02 cards follow.

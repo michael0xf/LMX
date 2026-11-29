@@ -159,23 +159,23 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 135943,
-      "sha256": "bb438536c95b96653a453936ce29976fbdbb1a0f739832a46b468f2a2a3ff281"
+      "bytes": 136026,
+      "sha256": "b588a656faa975d158982e5dbfbd6308faa8899d6dacb952531746dc340e1498"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 219260,
-      "sha256": "3673061150802420e78015956d3baf96626a242aa892e644d713de4d80289851"
+      "bytes": 219383,
+      "sha256": "494879633f8877a3d2ea1be9b92a2e3de061cc85970dd6577e7fec18179fc4d2"
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 588485,
-      "sha256": "512c77449a9fcbac3b65a375804ae5115c7aa8805fad4e1d1af15582b29d4cb8"
+      "bytes": 588993,
+      "sha256": "059f4a7aa335d70093febd28c681437ac4a0ddb34f1d8cb35cb4e8022de7ee53"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 1000463,
-      "sha256": "1b0ac94459076319bea95cb468b8164256219834b0966f6c35d7672635591bcf"
+      "bytes": 1001244,
+      "sha256": "5aa686379dd843985d97cb65ebd90d5116cbf52722a2ab0a7601f6ff179f286e"
     },
     {
       "path": "LMX_semantics_guide.en.md",

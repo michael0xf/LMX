@@ -37,6 +37,12 @@
 после каждой партии. В ожидании ответа продолжай выполнять просьбы
 других агентов.
 
+Закрытые пункты:
+
+| № | Уровень | Коммит | Что остаётся |
+| --- | --- | --- | --- |
+| 1 | L2 | `ad97d592c` | Перенос на L3 после [запуска L3 с аргументами и файлами](../next_core_tasks_v3.md#script-l3-host-io-20261129), приёмка на L3 в этапе 2. [Расписка](application_sandboxes/check_coverage/README.md) |
+
 | № | Команда эталона | Точки подмены | Что сравнить |
 | --- | --- | --- | --- |
 | 1 | `python -X utf8 -B docs/com.mtk.map/validation/check_coverage.py` | `docs/com.mtk.map/validation/README.md` | `coverage_summary.json` и stdout на исходной описи. Затем продублируй одну запись в `docs/com.mtk.map/validation/coverage_storage.json` в копии и сравни отказ. |
@@ -50,6 +56,16 @@
 | 9 | `python -X utf8 -B docs/spec/tools/register_expression_slices_examples.py --check` | `docs/spec/examples/expression_slices/doc_examples/README.md` и его генератор | Тот же шаблон, папка `docs/spec/examples/expression_slices`. |
 | 10 | `python -X utf8 -B docs/tools/normalize_lmx_closers.py docs --markdown --check` | `docs/tools/NORMALIZE_LMX_CLOSERS.md`, `docs/tools/test_normalize_lmx_closers.py` | Режимы предпросмотра, `--check` и `--write --relative-to docs --report closer-normalization.json` в копиях. Перенеси действующие assertions из указанного теста. Повтори `--write` и сравни, что меняется при втором запуске. |
 | 11 | `python -X utf8 -B docs/tools/sync_lmx_documentation_metadata.py --docs docs --core --listings --markdown-mirrors --check` | `docs/tools/SYNC_LMX_METADATA.md` | Повтори с `--report` в предпросмотре и с `--write` на копии. Сравни отчёты и изменённые файлы, включая перенос строк через `--baseline-docs` после сдвига исходной строки в копии. |
+
+**Крайние входы до расписки.** Кроме контролей из таблицы Sonnet запускает
+крайние входы. Проверь их на копиях сам:
+
+- код выхода каждого отказа равен коду эталона;
+- строки с кавычкой, обратной косой чертой и апострофом в выходных файлах и
+  сообщениях;
+- пустые массивы и объекты во входах;
+- запуск по имени из другого каталога;
+- неудачная запись выходного файла.
 
 **Шаблон регистрации для пунктов 5–9.** Запусти `--check` на исходной копии.
 Затем испорти `doc_examples/index.tsv` в указанных папках и сравни отказ

@@ -2,18 +2,17 @@
 
 Ежедневный порядок для агентов: [инструкция использования](USAGE.md).
 
-Один Python/FastMCP сервер предоставляет поиск действующих правил и адаптеры команд
-проекта. Те же операции доступны из CLI. Ядро, исходники, существующий транспорт
-`lmx_uds` и настройки клиентов сервер не меняет. `stdio` запускается клиентом по
-требованию; отдельная постоянно работающая служба Windows не нужна.
+Сервер `lmx-dev.exe` на L2 предоставляет поиск действующих правил и проверки
+проекта. Каждый MCP-клиент запускает процесс через `stdio` по требованию.
+Для поиска, статуса и управления permit у бинарника также есть CLI.
 
 ## Установка и подключение
 
-Из корня проекта, Python 3.11+ (проверено на Windows, Python 3.14.7):
+Соберите `lmx-dev.exe` по [инструкции L2](native/README.md). Из корня проекта
+проверьте конфигурацию сервиса:
 
 ```powershell
-powershell -NoProfile -File tools/lmx_dev/install.ps1
-build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py status
+build2/lmx_dev/native/lmx-dev.exe status
 ```
 
 Для клиента MCP (например, Claude Code) добавьте запись в его конфигурацию:
@@ -22,8 +21,8 @@ build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py status
 {
   "mcpServers": {
     "lmx-dev": {
-      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe",
-      "args": ["C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "serve"]
+      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe",
+      "args": ["--root", "C:/Nyasha_Planet/LMX", "serve"]
     }
   }
 }
@@ -33,30 +32,24 @@ build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py status
 
 ```toml
 [mcp_servers.lmx-dev]
-command = "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe"
-args = ["C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "serve"]
+command = "C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe"
+args = ["--root", "C:/Nyasha_Planet/LMX", "serve"]
 startup_timeout_sec = 30
 tool_timeout_sec = 90000
 ```
 
-**Подключено на этой машине 2026-11-24:** Codex зарегистрировал `lmx-dev` в
-`C:/Users/mtkra/.codex/config.toml`; остальные настройки сохранены. Все 12
-`C:/claude/new/*.bat`, кроме `lmx_uds.bat`, получили ссылку на USAGE и подключение:
-семь CLI-launcher'ов передают `--mcp-config` и `--append-system-prompt`, пять
-SDK-launcher'ов — адресные `LMX_DEV_MCP_CONFIG`/`LMX_DEV_INSTRUCTIONS` общему
-`fable_chat.py`. Общий JSON — [mcp.json](mcp.json). Состав моделей, сессии и
-делегирование не менялись; `lmx_uds.bat` побайтно прежний. Project/user MCP
-настройка Claude не добавлялась, чтобы не подключить исключённого почтальона.
-У работающей сессии может остаться прежний каталог tools; до её обычного
-перезапуска доступен тот же CLI. Сессии ради подключения не перезапускаются.
+На этой машине Codex читает запись `lmx-dev` в `C:/Users/mtkra/.codex/config.toml`.
+Пускатели агентов в `C:/claude/new/` передают общий [mcp.json](mcp.json).
+При возобновлении с тем же ID сессии клиент читает актуальную запись.
+Пускатель `lmx_uds.bat` работает отдельно.
 
 Готовый Windows launcher: `tools/lmx_dev/start.bat`. Вручную запускать его перед
 подключением клиента не требуется. В stdout идут только сообщения MCP;
 служебные сообщения — в stderr, вывод компилятора — в файлы запусков.
 
-## Инструменты и CLI
+## Инструменты и резервный CLI
 
-| MCP | CLI после `python tools/lmx_dev/entry.py` | Что выполняется |
+| MCP | Резервный CLI после `python tools/lmx_dev/entry.py` | Что выполняется |
 | --- | --- | --- |
 | `get_spec_rule(topic, max_chars=2600, include_history=false)` | `spec "R0"` | Дословный раздел текущих Markdown |
 | `check_file(file, phase="syntax", closure="")` | `check file.lm2 --phase syntax [--closure NAME]` | Graph `p0`, только синтаксический разбор |
@@ -89,14 +82,13 @@ STAGE с новыми W4 headers. Smoke/selfHost получают новую ч�
 согласованную стадию, producer pins, списки и описание профиля. Это не механизм
 приёмки произвольного изменённого ядра с прежними generated headers.
 
-Compiler permit по умолчанию **закрыт**. Ведущий проверил три реальные операции
-в отдельном окне и снова закрыл permit; результаты ниже. Python/MCP проверки
-не занимают конвейер LMX. После освобождения окна ведущий выполняет:
+Compiler permit по умолчанию **закрыт**. Поиск правил и чтение статуса не
+занимают конвейер LMX. После освобождения окна ведущий выполняет:
 
 ```powershell
-build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py permit --seconds 300 --reason "Свободное окно; producers используют общий lock"
+build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "Свободное окно конвейера"
 # После адресной работы:
-build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py close-window
+build2/lmx_dev/native/lmx-dev.exe close-window
 ```
 
 Permit связан с хешем конфигурации и сроком начала запуска. Он не доступен как
@@ -148,9 +140,9 @@ Permit открывает ведущий. С `--closure` он допускает
 
 ```powershell
 # только кандидат: проверка без closure (accepted) в этом окне закрыта
-build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure return-at-graph05
+build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "…" --closure return-at-graph05
 # приняты оба, каждый назван явно
-build2/lmx_dev/venv/Scripts/python.exe tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure accepted --closure return-at-graph05
+build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "…" --closure accepted --closure return-at-graph05
 ```
 
 Такой permit содержит `scopedConfigHash`, `closures` и `effectiveHashes` и **не

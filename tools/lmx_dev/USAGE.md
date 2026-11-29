@@ -110,17 +110,20 @@ producers, stage и pins. Нельзя смешивать W3 runtime с W4 heade
 сессии или занятый конвейер самостоятельно. До обновления используй **тот же CLI**:
 
 ```powershell
-$lmxDevPython = 'C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe'
-$lmxDevEntry = 'C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py'
-& $lmxDevPython $lmxDevEntry spec R0
-& $lmxDevPython $lmxDevEntry status
+$lmxDevRoot = 'C:/Nyasha_Planet/LMX'
+$lmxDev = "$lmxDevRoot/build2/lmx_dev/native/lmx-dev.exe"
+& $lmxDev --root $lmxDevRoot spec R0
+& $lmxDev --root $lmxDevRoot status
+# Резервный CLI для проверок, пока MCP недоступен.
+$lmxDevPython = "$lmxDevRoot/build2/lmx_dev/venv/Scripts/python.exe"
+$lmxDevEntry = "$lmxDevRoot/tools/lmx_dev/entry.py"
 & $lmxDevPython $lmxDevEntry check path/to/file.lm2 --phase syntax
 & $lmxDevPython $lmxDevEntry check path/to/file.lm2 --phase static --closure NAME
 ```
 
 CLI применяет ту же блокировку, permit и адаптеры. Это не обход политики.
 Не запускай bat другого агента ради подключения сервиса: так создаётся лишняя
-модельная сессия. MCP-процесс Python запускает сам клиент.
+модельная сессия. Процесс `lmx-dev.exe` запускает сам MCP-клиент.
 
 ## Проверка подключения и отчёт
 

@@ -4086,6 +4086,119 @@ fn: bld_graph_check (char@: repo; char@: stage; char@: base; char@: fe; char@: r
     return: 0
 end: bld_graph_check
 
+# The runnable program of one source of the new path (slice S3 of the structural-call design): `graph_trans emit
+# SOURCE OUT/p.lm1 native` by graph_exe, the L1 by the l1trans of the frontend bundle of fe (cwd stage/src), gcc with
+# the strict flags of a suite `runs` row (-O2 -fstrict-aliasing) and the driver hooks, and the link of OUT/p.o with
+# rt/driver.o and the bundle's l2_libc.o as OUT/p-prod.exe. Every step and the hashes of the inputs and outputs go to
+# OUT/record.txt; a record that exists refuses (a new directory for every attempt). Nothing is run: the program is run
+# apart as `OUT/p-prod.exe 0 entry N -- ARGS`. 0 built, else 1 with the failing step on stderr.
+fn: bld_graph_program (char@: repo; char@: stage; char@: base; char@: fe; char@: rt; char@: graph_exe; char@: source; char@: out) int
+    char@@: a c.calloc(70U, sizeof(char@))
+    int@: res c.calloc(2U, c.sizeof(c.int))
+    c.FILE@: rec 0
+    char@: backend bld_bundle_backend(fe)
+    char@: libc_dir suite_dir_of(fe)
+    char@: libc 0
+    char@: driver 0
+    char@: gcc "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
+    char@: src txt_path(stage, "src")
+    char@: lm1 0
+    char@: cfile 0
+    char@: obj 0
+    char@: exe 0
+    char@: log 0
+    char@: phase "emit"
+    int: n 0
+    int: ok 0
+    if: a = 0 || res = 0 || backend = 0 || libc_dir = 0 || src = 0 || graph_exe = 0 || source = 0 || out = 0
+        return: 1
+    libc := txt_path(libc_dir, "l2_libc.o")
+    driver := txt_path(rt, "driver.o")
+    lm1 := txt_path(out, "p.lm1")
+    cfile := txt_path(out, "p.c")
+    obj := txt_path(out, "p.o")
+    exe := txt_path(out, "p-prod.exe")
+    if: libc = 0 || driver = 0 || lm1 = 0 || cfile = 0 || obj = 0 || exe = 0
+        return: 1
+    if: file_exists(backend) = 0 || file_exists(libc) = 0 || file_exists(driver) = 0 || file_exists(graph_exe) = 0 || file_exists(source) = 0
+        c.fprintf(c.stderr, "GRAPH-PROGRAM needs the frontend bundle %s, the runtime %s, the graph tool %s and the source %s\n", fe, rt, graph_exe, source)
+        return: 1
+    if: file_exists(txt_path(out, "record.txt")) != 0
+        c.fprintf(c.stderr, "GRAPH-PROGRAM %s exists: a new directory for every attempt\n", out)
+        return: 1
+    dir_make(out)
+    rec := os_file_open(txt_path(out, "record.txt"), "wb")
+    if: rec = 0
+        c.fprintf(c.stderr, "GRAPH-PROGRAM cannot write the record in %s\n", out)
+        return: 1
+    log := txt_path(out, "record.txt")
+    ok := (cast: (int) (bld_hash_note(rec, source) = 0 && bld_hash_note(rec, graph_exe) = 0 && bld_hash_note(rec, driver) = 0 && bld_hash_note(rec, libc) = 0))
+    if: ok = 0
+        phase := "input hashes"
+    ---
+    # The graph tool is a driver program: the protocol `exe 0 entry 0`, the tool's own arguments after `--`.
+    if: ok != 0
+        a[0] := graph_exe
+        a[1] := "0"
+        a[2] := "entry"
+        a[3] := "0"
+        a[4] := "--"
+        a[5] := "emit"
+        a[6] := source
+        a[7] := lm1
+        a[8] := "native"
+        log := txt_path(out, "emit.log")
+        ok := (cast: (int) (bld_step(rec, a, 9, out, log, res) = 0))
+    ---
+    if: ok != 0
+        phase := "L1"
+        a[0] := backend
+        a[1] := lm1
+        a[2] := cfile
+        log := txt_path(out, "L1.log")
+        # L1 imports are rooted in the stage's generated src, as in bld_program_k. Output files stay in out.
+        ok := (cast: (int) (bld_step(rec, a, 3, src, log, res) = 0))
+    ---
+    if: ok != 0
+        phase := "CC"
+        log := txt_path(out, "CC.log")
+        a[0] := gcc
+        n := bld_cflags(a, 1, repo, stage, base, "-O2 -fstrict-aliasing", 1, 1, 0)
+        if: n < 0
+            ok := 0
+        else:
+            a[n] := "-c"
+            a[n + 1] := cfile
+            a[n + 2] := "-o"
+            a[n + 3] := obj
+            ok := (cast: (int) (bld_step_t(rec, a, n + 4, out, log, res, 3600000U) = 0))
+        ---
+    ---
+    if: ok != 0
+        phase := "LD"
+        a[0] := gcc
+        a[1] := obj
+        a[2] := driver
+        a[3] := libc
+        a[4] := "-Wl,--strip-debug"
+        a[5] := "-o"
+        a[6] := exe
+        log := txt_path(out, "LD.log")
+        ok := (cast: (int) (bld_step(rec, a, 7, out, log, res) = 0))
+    ---
+    if: ok != 0
+        phase := "output hashes"
+        log := txt_path(out, "record.txt")
+        ok := (cast: (int) (bld_hash_note(rec, lm1) = 0 && bld_hash_note(rec, cfile) = 0 && bld_hash_note(rec, exe) = 0))
+    ---
+    c.fclose(rec)
+    if: ok = 0
+        c.fprintf(c.stderr, "GRAPH-PROGRAM step %s FAIL (%s)\n", phase, log)
+        return: 1
+    c.printf("GRAPH-PROGRAM built %s\n", exe)
+    return: 0
+end: bld_graph_program
+
 # This tool built by the frontend fe from the stage's tools sources as stage/label/lmxtool.exe, linked with the
 # runtime object rt (the parts: text, winargs, sha256, replay, build, suite, the os and docs parts, migrate).
 # Its grown source gets one hour for L2 translation, not the ordinary fifteen minutes.

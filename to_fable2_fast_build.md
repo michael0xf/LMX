@@ -75,10 +75,14 @@ TOOL 0 entry 0 -- build-self R S B FE RT/driver.o LABEL
 TOOL 0 entry 0 -- build-frontend-part R S B FE LABEL MODULE REUSE-MANIFEST ABI-MANIFEST [REUSE-BUNDLE]
 
 TOOL 0 entry 0 -- graph-check R S B FE RT GRAPH-EXE OUT SOURCE EXPECTED [EXPECTED-EXIT [RUNS [ANSWER]]]
+TOOL 0 entry 0 -- graph-program R S B FE RT GRAPH-EXE SOURCE OUT
 TOOL 0 entry 0 -- suite TARGETED-LIST R S B FE RT/driver.o OUT [RT/driver-observe.o]
 ~~~
 
-build-self и suite принимают файл driver.o; build-graph/build-frontend-host и graph-check — каталог RT.
+build-self и suite принимают файл driver.o; build-graph/build-frontend-host, graph-check и graph-program —
+каталог RT. graph-program строит из одного исходника `OUT/p-prod.exe` (emit native, l1trans, gcc, компоновка с
+driver.o и l2_libc.o) и ничего не запускает: запуск отдельный, `OUT/p-prod.exe 0 entry N -- ARGS`; SOURCE и OUT
+задавайте абсолютными путями, OUT новый на каждую попытку.
 У graph-check EXPECTED-EXIT=2 означает отказ построения; не переносить старые ожидания отказа,
 которые отменены текущей нормой.
 

@@ -1,0 +1,613 @@
+# One source form is two acts (the book, "Исходная запись строит полный граф Structure"): the written Structure
+# stays in the body, and reaching the line assigns a reference to it to the place of its head after the admission.
+# The T:/t:/var: forms inside bodies are kept as written; the attempt documents their treatment (rule 36 territory).
+@: Swapped (
+    int: y 7
+    int: a 5
+)
+@: Holder (
+    int: x 2
+)
+@: Thin (
+    int: y 4
+)
+@: ReEnterArea (
+    return: int
+    re_enter(
+        T: (int: a 1)
+        T: (int: y 3)
+        int: seen T\y
+        T := Swapped
+        return: seen
+    )
+)
+@: PublishedArea (
+    int: k
+    return: int
+    published(
+        if: k = 0
+            T: (int: a 1)
+            T: (int: y 3)
+            T := Swapped
+        ---
+        return: T\y
+    )
+)
+@: ReferentArea (
+    return: int
+    referent(
+        t: (int: x 2)
+        t: (int: x 5)
+        int: seen t\x
+        t\x := 6
+        return: seen
+    )
+)
+@: ReachedArea (
+    int: k
+    return: int
+    reached(
+        T: (int: a 1)
+        T: (int: y 3)
+        if: k = 1
+            T := Swapped
+        ---
+        return: T\y
+    )
+)
+@: VerticalArea (
+    return: int
+    vertical(
+        t:
+            int: x 2
+        end: t
+        t:
+            int: x 5
+        end: t
+        return: t\x
+    )
+)
+@: FormalArea (
+    @: t Holder
+    return: int
+    formal(
+        t: (int: x 5)
+        return: t\x
+    )
+)
+@: VarFormsArea (
+    return: int
+    var_forms(
+        var: (int: x 2)
+        var: (int: x 5)
+        return: var\x
+    )
+)
+@: NeighboursArea (
+    int: k
+    return: int
+    neighbours(
+        if: k = 0
+            T: (int: y 3)
+        ---
+        if: k = 1
+            T: (int: y 8)
+        ---
+        if: k = 2
+            T := Swapped
+        ---
+        return: T\y
+    )
+)
+@: HostReadArea (
+    return: int
+    host_read(
+        T:
+            int: y 3
+        end: T
+        return: InnerArea\inner()
+    )
+)
+@: InnerArea (
+    return: int
+    inner(
+        return: T\y
+    )
+)
+@: HostReferenceArea (
+    return: int
+    host_reference(
+        @: q Thin Thin
+        return: InnerReferenceArea\inner_reference()
+    )
+)
+@: InnerReferenceArea (
+    return: int
+    inner_reference(
+        return: q\y
+    )
+)
+@: ImplicitArea (
+    return: int
+    implicit(
+        T:
+            int: y 3
+        end: T
+        @: x T
+        return: x\y
+    )
+)
+@: LocalNamedArea (
+    return: int
+    local_named(
+        L:
+            int: y 1
+            t: (int: x 2)
+            t: (int: x 5)
+        end: L
+        return: L\[0]t\x
+    )
+)
+@: Occ (
+    t: (int: x 2)
+    t: (int: x 5)
+)
+@: OccData (
+    t: (int: x 0)
+)
+@: OccAgain (
+    t: (int: x 0)
+)
+@: OccOther (
+    int: x 8
+)
+@: OccModel (
+    t: (int: x 0)
+    t: (int: x 0)
+)
+@: OccRead (
+    t: (int: x 2)
+    t: (int: x 5)
+)
+@: OccCopy (
+    merge: OccRead
+)
+@: OccNothing (
+)
+@: OccFreeSecondArea (
+    return: int
+    occ_free_second(
+        return: occ_free_holder\[1]t\x
+    )
+)
+@: OccFreeThirdArea (
+    return: int
+    occ_free_third(
+        @: third OccNothing occ_free_holder\[2]t
+        if: third = 0
+            return: 0
+        return: 1
+    )
+)
+@: OccFreeBareArea (
+    return: int
+    occ_free_bare(
+        return: occ_free_holder\t\x
+    )
+)
+@: OccModelWriteArea (
+    @: m OccModel
+    return: int
+    occ_model_write(
+        m\[1]t\x := 9
+        return: m\[1]t\x
+    )
+)
+@: OccFreeArea (
+    return: int
+    occ_free(
+        @: occ_free_holder OccRead OccRead
+        if: OccFreeSecondArea\occ_free_second() != 5
+            return: 117
+        int: refused 0
+        ---
+            int: third OccFreeThirdArea\occ_free_third()
+            catch: satisfies ()
+                refused := 1
+        ---
+        if: refused != 1
+            return: 118
+        refused := 0
+        ---
+            int: bare OccFreeBareArea\occ_free_bare()
+            catch: satisfies ()
+                refused := 1
+        ---
+        if: refused != 1
+            return: 119
+        return: 7
+    )
+)
+@: Spelled (
+    l2_written_7: (int: x 3)
+)
+@: SpelledData (
+    l2_written_7: (int: x 0)
+)
+@: SpelledNone (
+    int: z 0
+)
+@: SpelledBeside (
+    t: (int: x 2)
+    l2_written_1: (int: x 4)
+    t: (int: x 5)
+)
+@: RootedIndexArea (
+    return: int
+    rooted_index(
+        return: node\[1]rooted\x
+    )
+)
+@: SpelledLocalArea (
+    return: int
+    spelled_local(
+        l2_written_1: (int: x 3)
+        l2_written_1: (int: x 4)
+        return: l2_written_1\x
+    )
+)
+@: S (
+    t: (int: x 2)
+    t: (int: x 5)
+)
+@: D (
+    t: (int: x 1)
+)
+@: Twice (
+    var: (int: x 1)
+    var: (int: x 5)
+)
+@: Formed (
+    int: y 1
+    t: (int: x 2)
+    t: (int: x 5)
+)
+@: Answers (
+    int: y 7
+    t: (int: x 9)
+)
+@: ReadYArea (
+    @: h Formed
+    return: int
+    read_y(
+        return: h\y
+    )
+)
+@: ReadFirstArea (
+    @: h Formed
+    return: int
+    read_first(
+        return: h\[0]t\x
+    )
+)
+@: with_var (
+    with_var(
+        ---
+            node\seen := var\i
+            catch: satisfies ()
+                node\seen := 1
+        ---
+        var:
+            int: i 5
+        end: var
+        node\seen := node\seen * 10 + var\i
+    )
+)
+@: RunCodeArea (
+    return: int
+    run_code(
+        call: with_var with_var
+        return: node\seen
+    )
+)
+@: CountArea (
+    @: h Thin
+    return: int
+    count(
+        return: 1
+    )
+)
+@: UsesArea (
+    return: int
+    uses(
+        T:
+            int: a 1
+            int: y 3
+            K:
+                int: z 8
+            end: K
+            fn: twice () int
+                return: y * 2
+            end: twice
+        end: T
+        if: T\K\z != 8
+            return: 97
+        if: T\twice() != 6
+            return: 98
+        T\y := 5
+        if: T\y != 5
+            return: 99
+        @: p T Thin
+        if: p\y != 4
+            return: 100
+        int: k CountArea\count(T)
+        if: k != 1
+            return: 101
+        return: 7
+    )
+)
+@: LoopArea (
+    return: int
+    looped(
+        int: i 0
+        int: sum 0
+        while: i < 3
+            t: (int: x 2)
+            sum := sum + t\x
+            t\x := t\x + 1
+            i := i + 1
+        ---
+        return: sum
+    )
+)
+@: InCatchArea (
+    int: d
+    return: int
+    in_catch(
+        ---
+            int: z 1 / d
+            return: z
+            catch: interpreter ()
+                t: (int: x 6)
+                return: t\x
+        ---
+    )
+)
+@: Has (
+    int: x 1
+)
+@: ReadXArea (
+    @: h Has
+    return: int
+    read_x(
+        return: h\x
+    )
+)
+@: EmptyArea (
+    return: int
+    empty(
+        t: ()
+        t: (int: x 5)
+        return: ReadXArea\read_x(t)
+    )
+)
+@: seen2 (
+    int: i 1
+)
+@: with2 (
+    with2(
+        var: (int: i 1)
+        node\seen2 := var\i
+        var: (int: i 5)
+        node\seen2 := node\seen2 * 10 + var\i
+    )
+)
+@: RunWith2Area (
+    return: int
+    run_with2(
+        call: with2 with2
+        return: node\seen2
+    )
+)
+@: short_two_area (
+    return: int
+    short_two(
+        ---
+            call: Two
+            return: 106
+            catch: call ()
+                return: 7
+        ---
+    )
+)
+@: Hand (
+    t: (int: x 2)
+    A: (int: x 5)
+    t := A
+)
+@: HandData (
+    t: (int: x 1)
+    A: (int: x 7)
+)
+
+int: seen 0
+int: seen2 0
+int: Hb 0
+rooted: (int: x 2)
+rooted: (int: x 5)
+blocked: (int: x 2)
+int: occ_free_holder 0
+int: code 7
+int: first ReEnterArea\re_enter()
+int: second ReEnterArea\re_enter()
+if: first * 10 + second != 33
+    code := 81
+---
+first := PublishedArea\published(0)
+second := PublishedArea\published(1)
+if: code = 7 && first * 10 + second != 77
+    code := 82
+---
+first := ReferentArea\referent()
+second := ReferentArea\referent()
+if: code = 7 && first * 10 + second != 56
+    code := 83
+---
+first := ReachedArea\reached(0)
+second := ReachedArea\reached(1)
+int: third ReachedArea\reached(0)
+if: code = 7 && first * 100 + second * 10 + third != 373
+    code := 84
+---
+if: code = 7 && VerticalArea\vertical() != 5
+    code := 85
+---
+if: code = 7 && FormalArea\formal(Holder) != 5
+    code := 86
+---
+if: code = 7 && Holder\x != 2
+    code := 87
+---
+if: code = 7 && VarFormsArea\var_forms() != 5
+    code := 88
+---
+if: code = 7 && rooted\x != 5
+    code := 89
+---
+if: code = 7
+    call: S D
+    if: D\t\x != 5
+        code := 90
+    ---
+    if: code = 7 && S\[0]t\x != 2
+        code := 91
+    ---
+---
+---
+    if: code = 7
+        code := 92
+        call: Twice Twice
+    ---
+    catch: call ()
+        code := 7
+---
+if: code = 7 && ReadYArea\read_y(Answers) != 7
+    code := 93
+---
+if: code = 7 && ReadFirstArea\read_first(Answers) != 9
+    code := 94
+---
+@: Other Answers
+if: code = 7 && Other\y != 7
+    code := 95
+---
+if: code = 7 && RunCodeArea\run_code() != 15
+    code := 96
+---
+if: code = 7
+    code := UsesArea\uses()
+---
+if: code = 7 && LoopArea\looped() != 9
+    code := 102
+---
+if: code = 7 && InCatchArea\in_catch(0) != 6
+    code := 103
+---
+if: code = 7 && EmptyArea\empty() != 5
+    code := 104
+---
+if: code = 7 && RunWith2Area\run_with2() != 15
+    code := 105
+---
+if: code = 7
+    code := short_two_area\short_two()
+---
+first := NeighboursArea\neighbours(0)
+second := NeighboursArea\neighbours(1)
+third := NeighboursArea\neighbours(2)
+int: fourth NeighboursArea\neighbours(3)
+if: code = 7 && first * 1000 + second * 100 + third * 10 + fourth != 3877
+    code := 108
+---
+if: code = 7 && HostReadArea\host_read() != 3
+    code := 109
+---
+if: code = 7 && HostReferenceArea\host_reference() != 4
+    code := 110
+---
+if: code = 7 && ImplicitArea\implicit() != 3
+    code := 111
+---
+if: code = 7
+    blocked: (int: x 9)
+    if: blocked\x != 9
+        code := 112
+    ---
+---
+if: code = 7 && LocalNamedArea\local_named() != 2
+    code := 113
+---
+if: code = 7
+    call: Hand HandData
+    if: HandData\t\x != 5
+        code := 107
+    ---
+---
+if: code = 7 && (Occ\[0]t\x != 2 || Occ\[1]t\x != 5)
+    code := 114
+---
+if: code = 7
+    Occ\[1]t\x := 6
+    call: Occ OccData
+    if: OccData\t\x != 6 || Occ\[0]t\x != 2
+        code := 115
+    ---
+    OccData\t\x := 7
+    if: Occ\[1]t\x != 7
+        code := 116
+    ---
+---
+if: code = 7
+    code := OccFreeArea\occ_free()
+---
+if: code = 7 && (OccModelWriteArea\occ_model_write(OccRead) != 9 || OccRead\[1]t\x != 9)
+    code := 120
+---
+if: code = 7 && (OccCopy\[0]t\x != 2 || OccCopy\[1]t\x != 5)
+    code := 121
+---
+if: code = 7
+    Occ\[1]t := OccOther
+    call: Occ OccAgain
+    if: OccAgain\t\x != 8 || Occ\[0]t\x != 2
+        code := 122
+    ---
+---
+if: code = 7
+    call: Spelled SpelledData
+    if: SpelledData\l2_written_7\x != 3
+        code := 123
+    ---
+---
+if: code = 7
+    int: spelled_refused 0
+    ---
+        call: Spelled SpelledNone
+        catch: call ()
+            spelled_refused := 1
+    ---
+    if: spelled_refused != 1
+        code := 124
+    ---
+---
+if: code = 7 && (SpelledBeside\l2_written_1\x != 4 || SpelledBeside\[1]t\x != 5)
+    code := 125
+---
+if: code = 7 && SpelledLocalArea\spelled_local() != 4
+    code := 126
+---
+if: code = 7 && RootedIndexArea\rooted_index() != 5
+    code := 127
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

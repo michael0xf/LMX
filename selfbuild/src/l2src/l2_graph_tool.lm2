@@ -969,7 +969,7 @@ fn: lm_graph_emit_structural_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: a
     if: resolved = 0 || target = 0 || c.lmx_graph_kind(g, target) != 4 || c.lmx_graph_fn_result(g, target) != 0
         return: 0
     ---
-    diagnosis := c.lmx_graph_structural_diagnosis(g, scope, (cast: (c.Lmx@) target), actuals)
+    diagnosis := c.lmx_graph_structural_diagnosis(g, scope, (cast: (c.Lmx@) target), actuals, name, (cast: (@) resolved))
     if: diagnosis = 3
         c.fprintf(c.stderr, "graph: %s(A): refused at translation, answer 3: the call is admitted as written and by the fields of its one actual at once, or that actual is obtained by execution and may be so\n", name)
     ---
@@ -2484,7 +2484,7 @@ fn: lm_graph_emit_entry (c.FILE@: f; const: (char@: entry)) int
         while: stop < size && entry[stop] != 92
             stop := stop + 1U
         ---
-        c.fprintf(f, "        if: l2_st = 0\n            l2_st: lmx_graph_application_head(l2_g, l2_es, lmx_graph_intern(\"%.*s\", %zuU), 0, @ l2_ev)\n            l2_ex: (cast: (@: Lmx) l2_ev)\n", (cast: (int) (stop - start)), entry + start, stop - start)
+        c.fprintf(f, "        if: l2_st = 0\n            l2_st: lmx_graph_application_head(l2_g, l2_es, lmx_graph_intern(\"%.*s\", %zuU), 0, @ l2_ev, 0)\n            l2_ex: (cast: (@: Lmx) l2_ev)\n", (cast: (int) (stop - start)), entry + start, stop - start)
         c.fputs("            if: l2_st = 0 && lmx_graph_method(l2_g, l2_ex) != 0\n                l2_st: 3\n", f)
         if: start > 0U
             c.fputs("            if: l2_st = 0 && l2_ex\\parent != l2_es\n                l2_st: 3\n", f)
@@ -2872,7 +2872,7 @@ fn: lm_graph_call_entry (c.LmxGraph@: g; c.Lmx@: file; const: (char@: entry)) in
         while: stop < size && entry[stop] != 92
             stop := stop + 1U
         ---
-        status := c.lmx_graph_application_head(g, scope, c.lmx_graph_intern(entry + start, stop - start), 0, @ target)
+        status := c.lmx_graph_application_head(g, scope, c.lmx_graph_intern(entry + start, stop - start), 0, @ target, 0)
         probe := (cast: (c.Lmx@) target)
         if: status = 0 && c.lmx_graph_method(g, probe) != 0
             status := 3
@@ -5169,7 +5169,9 @@ fn: lm_graph_emit_application (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@
     if: want_result != 0 && lm_graph_head_proven_fn(g, scope, name) = 0
         return: lm_graph_emit_evaluated(g, f, scope, application, temps, want_result, temp)
     temps[0] := temps[0] + 3
-    c.fprintf(f, "        @: void l2_v%d 0\n        if: lmx_graph_application_head(l2_g, lmx_call_code, ", structure)
+    # The flag of the head (lmx_graph_head_bound) is set by the kernel where the head is read, when the code runs; the
+    # launch carries it (S2): the text does not derive the sign again.
+    c.fprintf(f, "        @: void l2_v%d 0\n        int: l2_b%d 0\n        if: lmx_graph_application_head(l2_g, lmx_call_code, ", structure, structure)
     if: name != 0
         status := lm_graph_emit_head(g, f, scope, application)
         c.fputs(", 0", f)
@@ -5178,7 +5180,7 @@ fn: lm_graph_emit_application (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@
         status := lm_graph_emit_address(g, f, scope, application)
         c.fputs(", 0U)", f)
     ---
-    c.fprintf(f, ", @ l2_v%d) != 0\n            %s\n", structure, leave_failure)
+    c.fprintf(f, ", @ l2_v%d, @ l2_b%d) != 0\n            %s\n", structure, structure, leave_failure)
     if: status != 0
         return: status
     if: want_result != 0
@@ -5189,14 +5191,18 @@ fn: lm_graph_emit_application (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@
     c.fprintf(f, "        goto: l2_label%d\n        l2_label%d:\n", finish, other)
     if: status = 0
         if: count = 0U
-            # [code]: the record alone; it selects its data (lmx_graph_call_data, shorthand).
-            c.fprintf(f, "        if: lmx_graph_call_data(l2_g, 0, (cast: (@: Lmx) l2_v%d), 1) != 0\n            %s\n", structure, leave_failure)
+            # [code]: the record alone -- the structural call with no actual: lmx_graph_eval_structural with expression
+            # 0 (its branch to the one preparation) and the flag of its head (S2). lmx_graph_call_data keeps its C
+            # signature for the tests and the entry route (Codex, LMX-OPUS-S2-EXPORT-DECISION-20261129-01).
+            value := temps[0]
+            temps[0] := temps[0] + 1
+            c.fprintf(f, "        LmxWalkValue: l2_cv%d\n        lmx_walk_value_clear(@ l2_cv%d)\n        if: lmx_graph_eval_structural(l2_g, lmx_call_code, (cast: (@: Lmx) l2_v%d), 0, 0, @ l2_cv%d, l2_b%d) != 0\n            %s\n", value, value, structure, value, structure, leave_failure)
         else:
             value := temps[0]
             temps[0] := temps[0] + 1
             c.fprintf(f, "        LmxWalkValue: l2_cv%d\n        lmx_walk_value_clear(@ l2_cv%d)\n        if: lmx_graph_eval_structural(l2_g, lmx_call_code, (cast: (@: Lmx) l2_v%d), (cast: (@: Lmx) ", value, value, structure)
             status := lm_graph_emit_address(g, f, scope, actuals)
-            c.fprintf(f, "), 0, @ l2_cv%d) != 0\n            %s\n", value, leave_failure)
+            c.fprintf(f, "), 0, @ l2_cv%d, l2_b%d) != 0\n            %s\n", value, structure, leave_failure)
         ---
     ---
     c.fprintf(f, "        l2_label%d:\n", finish)

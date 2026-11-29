@@ -1,0 +1,7 @@
+batch 02 receipt - helper - 20 cards (A 2, B 15, C 3); A-texts 1 (callable_over_given_data; graph_call_word text follows in batch 03)
+
+selfbuild/tests/graph/callable_over_given_data.lm3 5658e85f5ce244e4c77a2c9b1d4979966fac2b53b203f5473bf301370bd2ae5f (MIGRATED TEXT in batches/02: end: removed, data-y -> D-y per the file own comment)
+base_sha256 of all 20 - cards.tsv column 2. Classes recomputed per 509351e06 (R0 keeps Structure in real DATA; const:-in-R0 demoted).
+Classification source: workflow wf_c4bb8b06-995 (17 fresh + run-1 results + helper c6_fncall_result).
+
+RUN VERIFICATION (run_texts.py, run-03): callable_over_given_data exit 0, seen 6, x 5, y 6 - PASS. Party accepted as draft (-19).

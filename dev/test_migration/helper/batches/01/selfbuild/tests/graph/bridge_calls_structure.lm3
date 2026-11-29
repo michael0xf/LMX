@@ -1,16 +1,14 @@
-const:
-    D:
-        int: seen 0
-        return: int
-        C:
-            node\seen := node\seen + 1
-            return: 7
-const:
-    BridgeCall:
-        return: int
-        Bridge:
-            return: D\C() + 1
-const:
-    Observed:
-        int: r 0
+@: D (
+    int: seen 0
+    return: int
+    C(
+        node\seen := node\seen + 1
+        return: 7
+    )
+)
+@: BridgeCall (
+    return: int
+    Bridge(return: D\C() + 1)
+)
+@: Observed (int: r 0)
 Observed\r := BridgeCall\Bridge()

@@ -15,3 +15,12 @@ Request ID SONNET-HELPER-TESTMIG-20261129-03. Партия 01, испр.
 1. sub_calls.lm3:58–59 — присваивание `late := 7` ДО объявления `int: late` в прежнем теле: новый вид (поднять объявление? отказ?) — правило не даёт вида однозначно.
 2. sub_calls.lm3:38–44 — вложенный захват: fn wrapper читает `total` из своей data, вложенный sub capture присваивает `total := total + 1` — прежний неявный канал записи в data внешнего fn; правило 17 про чтение, тут запись. Предложение: явный путь `Wrapper\total` во вложенном теле, ожидаю подтверждения.
 3. call_named/call_receivers/struct_launch_method/named_arguments — разметка «старые формы -> история (D)» против «отдельное наблюдение порядка в действующей форме» (правило 18): подтвердить состав действующей части для каждой.
+
+
+## Партия 02 — вопросы (классификация wf wf_c4bb8b06-995, правила до 509351e06; классы пересчитаны по 509351e06)
+
+- B9 (новая группа): absent_head_definition_part.lm2:4 `w: k` — name-tail запись в R0; правило 27 делает её вызовом головы, назначение теста — именованная Structure; перенос записи в настоящие DATA записи R0 (509351e06) не определён для name-tail.
+- B2/B5: assign_launch_data_root.lm2 (11,14: node-пересчёт при корневом слоте seen без дома), data_source_cells.lm2 (11,15,16,27,31: зарезервированное data и голый var в данных), callable_over_given_data.lm3:15 (data-y -> D-y по собственному комментарию файла — текст в batches/02).
+- B4: call_frame_local.lm3, c6_fncall_result.lm3, code_write_words.lm2 (порождаемый текст 433-448), computed_body_ordinary.lm3.
+- B6: assign_in_structure_refused.lm2 (13,16: zz := 5 — отказ на входе или формал), callable_place_fields.lm2, graph_call_values.lm2 (адреса тел c.gv_* в lmx_native_install).
+- Правило 29 (затенение при повторном объявлении): graph_merge_receivers.lm2 (92-103 — наблюдение головы private после merge; правило 20 не покрывает головы записей; machine-ABI gmr_check).

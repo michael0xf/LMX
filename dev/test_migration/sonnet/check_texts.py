@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[3]
 DRIVER = ROOT / "build2/lmx_dev/native/lmx-dev.exe"
@@ -38,12 +39,19 @@ def main():
     for n, source in enumerate(files):
         command = [fwd(DRIVER), "--root", fwd(ROOT), "sandbox-build", "--cwd", fwd(work), "--", fwd(GRAPH), "0", "entry",
                    "0", "--", "check", fwd(source)]
-        done = subprocess.run(command, capture_output=True, timeout=600, stdin=subprocess.DEVNULL)
-        said = (done.stdout + done.stderr).decode("utf-8", "replace")
+        # The slot is shared: a busy slot is no answer about the text, so the call waits and repeats.
+        for attempt in range(120):
+            done = subprocess.run(command, capture_output=True, timeout=600, stdin=subprocess.DEVNULL)
+            said = (done.stdout + done.stderr).decode("utf-8", "replace")
+            if "Pipeline busy" not in said:
+                break
+            time.sleep(5)
         log = re.search(r"sandbox-build log: (.*)", said)
         if log:
             said = Path(log.group(1).strip()).read_text(encoding="utf-8", errors="replace")
         (work / ("%03d.log" % n)).write_text(fwd(source) + "\n" + said, encoding="utf-8", newline="\n")
+        if "Pipeline busy" in said:
+            sys.exit("the sandbox-build slot stayed busy: no result for " + fwd(source))
         why = [re.sub(r"^graph: \S+?\.lm\w:", "line ", line.strip()) for line in said.splitlines()
                if line.startswith("graph:")]
         shown = source.relative_to(ROOT).as_posix() if source.is_relative_to(ROOT) else fwd(source)

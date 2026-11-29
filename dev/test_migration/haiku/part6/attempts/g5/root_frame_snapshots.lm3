@@ -1,9 +1,12 @@
 # Local primitive/reference snapshots survive a child's direct publication.
 # R0's declarations are its own places (the book #root-entry); the root's methods change the graph by
-# `node\...`. The root's sub observe writes R0's places, read by bare name (#binding-caller-place), and the graph's
-# fields, read by `node\...`, to `shared\Observed`. `@value` addresses R0's place, written 3 (#binding-places);
-# that write does not touch the graph field, so `node\value` gives 1.
+# `Observed\...`. The root's sub observe writes R0's places, read by bare name (#binding-caller-place), and the graph's
+# fields, read by `Observed\...`, to `Observed\Observed`. `@value` addresses R0's place, written 3 (#binding-places);
+# that write does not touch the graph field, so `Observed\value` gives 1.
 @: Observed (
+    int: x 1
+    int: right 20
+    int: value 1
     int: snapshot 0
     int: again 0
     int: direct 0
@@ -13,11 +16,10 @@
     int: local_before_publication 0
     int: physical_before_publication 0
 )
-int: x 1
 @: change_case (
     return: int
     change:
-        node\x := 8
+        Observed\x := 8
         return: 0
     end: change
 )
@@ -25,16 +27,14 @@ int: ignored change_case\change()
 int: snapshot x
 int: again snapshot
 int: left 10
-int: right 20
 @int: p @left
 @: move_case (
     move:
-        node\p := @(node\right)
+        Observed\p := @(Observed\right)
     end: move
 )
 move_case\move()
 int: reference_snapshot \p
-int: value 1
 value := 3
 @int: address @value
 int: address_before_publication \address
@@ -43,12 +43,12 @@ int: local_before_publication value
     observe:
         Observed\snapshot := snapshot
         Observed\again := again
-        Observed\direct := node\x
+        Observed\direct := Observed\x
         Observed\reference_snapshot := reference_snapshot
-        Observed\reference_direct := \(node\p)
+        Observed\reference_direct := \(Observed\p)
         Observed\address_before_publication := address_before_publication
         Observed\local_before_publication := local_before_publication
-        Observed\physical_before_publication := node\value
+        Observed\physical_before_publication := Observed\value
     end: observe
 )
 observe_case\observe()

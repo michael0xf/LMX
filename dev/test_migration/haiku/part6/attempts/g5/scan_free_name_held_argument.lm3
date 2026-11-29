@@ -2,9 +2,9 @@
 # 10 * 1000 + 10. An ordinary row by the norm; it does NOT witness the hold -- it passes without any take in the readers (the source is a row of the caller's frame).
 # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
 @: Observed (
+    int: x 10
     int: r 0
 )
-int: x 10
 @: id_case (
     int: v
     return: int
@@ -14,7 +14,7 @@ int: x 10
 )
 @: poke_case (
     poke:
-        node\x := 99
+        Observed\x := 99
     end: poke
 )
 @: probe_case (

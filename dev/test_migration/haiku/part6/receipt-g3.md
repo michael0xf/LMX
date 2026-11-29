@@ -25,7 +25,7 @@
 | private_binding.lm3 | PASS | build 2 | нет .expected | B | правило 13/20 (private: не переписан) | строка 4: private: (int: x 10) |
 | private_data_write.lm3 | PASS | PASS | значения расходятся: private_result 2121 ≠ 2110 | B | правило 20: назначение — private; без private поле вызывающего затеняет Library: 2121 вместо 2110 (история) | read: return: x при x=21 у вызывающего |
 | private_path_write.lm3 | PASS | PASS | значения расходятся: private_result 2121 ≠ 2133 | B | правило 20: назначение — private; без private значения 2121 вместо 2133 (история) | read: return: x при x=21 у вызывающего |
-| received_assignment_preflight_refused.lm3 | run 3 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 14: node\before := 1 |
+| received_assignment_preflight_refused.lm3 | run 3 | run answered 5 | after rule 16: run answered 5 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 13: fn: prepared |
 | received_assignment_snapshots.lm3 | PASS | run 5 | нет .expected | B | правило 18 (путь data\ не определён) | строка 26: @: Number State\data\number |
 
 ## Классы A в batches
@@ -58,6 +58,6 @@
 - edd1517450ad0adda3e51a56325aa8bd7748af8a7936898b3d40fb69a1269f15  part6/attempts/g3/private_binding.lm3  (класс B)
 - d06fdd4b4ee9679a4faa15f80b20331b88de248dd89646b2f2cc70ddb91a70d7  part6/attempts/g3/private_data_write.lm3  (класс B)
 - d06fdd4b4ee9679a4faa15f80b20331b88de248dd89646b2f2cc70ddb91a70d7  part6/attempts/g3/private_path_write.lm3  (класс B)
-- d33db2d8190fced59ba0c979918f3907cd7db147d0ce1fc8971d33b6660adece  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
+- 1f4939875ef48d1d6ba73c2e8cf073e3bed1d36e6614c79c31b3c6f0be310511  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
 - fb1b47ccc3a7c405b4436db38fffa841d81544a5e8cc038f73ff0503ed2fafa5  part6/attempts/g3/received_assignment_snapshots.lm3  (класс B)
-- 73e3be82017802b15dee1b7ee1e567a1521078721eae4c21feb36c5b3b92e71c  part6/attempts/g3/decision.tsv
+- e4221b60f3d40cc16264b17795c4845afd6558a8c1c001cabe5aeb09fcb39ed3  part6/attempts/g3/decision.tsv

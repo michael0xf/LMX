@@ -1,56 +1,69 @@
-# Расписка Haiku: part 6, партия g6 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g6 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 20 (A 0, B 20, C 0); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 8, B 7, C 5; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| scan_free_name_written.lm3 | B | Q-N | fn:12 sub:18 node:19 main:18,22 root_block:6 |
-| scan_structure_below_use.lm3 | B | Q-N | sub:8 node:11 main:8,15 root_block:3 |
-| scan_unknown_after_effect.lm3 | B | Q-N | sub:8 node:9 main:8,14 root_block:3 |
-| scan_unreached_branch_unknown.lm3 | B | Q-N | sub:9 node:10 main:9,16 root_block:4 |
-| scan_variable_below_read.lm3 | B | Q-N | sub:9 node:10 main:9,15 root_block:4 |
-| select_autofill_after.lm3 | B | Q-N | fn:7 sub:9 node:12 main:9,14 root_block:3 |
-| select_both_one_decl.lm3 | B | Q-N | fn:7 sub:11 node:8 main:11,17 root_block:2 |
-| select_both_one_field.lm3 | B | Q-N | fn:8 sub:12 node:9 main:12,17 root_block:3 |
-| select_computed_opened.lm3 | B | Q-N | fn:7 sub:9 node:13 main:9,15 root_block:3 |
-| select_form_before_effect.lm3 | B | Q-N | fn:7,11 sub:13 node:8 main:13,15 root_block:3 |
-| select_group_receiver.lm3 | B | Q-N | fn:7 sub:9 node:12 main:9,14 root_block:3 |
-| select_named_reverse_effects.lm3 | B | Q-N | fn:8,12,16 sub:18 node:9,13,19 main:18,21 root_block:3 |
-| select_named_whole.lm3 | B | Q-N | fn:7,9 sub:11 node:14 main:11,16 root_block:2 |
-| select_nested_carried.lm3 | B | Q-N | fn:8,13,15,17,19,21,23 sub:25 node:9,26 main:25,28 root_block:3 |
-| select_nested_inner_ambiguous.lm3 | B | Q-N | fn:8,13,15,17,19 sub:21 node:9,22 main:21,24 root_block:3 |
-| select_opened_name_field.lm3 | B | Q-N | fn:8 sub:12 node:9 main:12,17 root_block:3 |
-| select_opened_one.lm3 | B | Q-N | fn:6 sub:8 node:11 main:8,13 root_block:2 |
-| select_opened_two.lm3 | B | Q-N | fn:6 sub:8 node:11 main:8,13 root_block:2 |
-| select_opened_value_field.lm3 | B | Q-N | fn:8,10 sub:12 node:15 main:12,17 root_block:3 |
-| select_operator_long.lm3 | B | Q-N | fn:10,14 sub:18 node:11,15 main:18,20 root_block:5 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| scan_free_name_written.lm3 | PASS | PASS | значения совпали | A | - | - |
+| scan_structure_below_use.lm3 | PASS | PASS | значения совпали | A | - | - |
+| scan_unknown_after_effect.lm3 | run 3 | run 3 | нет .expected | C | - | - |
+| scan_unreached_branch_unknown.lm3 | PASS | PASS | значения совпали | A | - | - |
+| scan_variable_below_read.lm3 | run 3 | run 3 | нет .expected | C | - | - |
+| select_autofill_after.lm3 | PASS | PASS | значения совпали | A | - | - |
+| select_both_one_decl.lm3 | run 3 | run 5 | нет .expected | B | код/фаза/значения: база run 3, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_both_one_field.lm3 | run 3 | run 5 | нет .expected | B | код/фаза/значения: база run 3, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_computed_opened.lm3 | run 4 | run 4 | нет .expected | C | - | - |
+| select_form_before_effect.lm3 | run 5 | run 5 | нет .expected | C | - | - |
+| select_group_receiver.lm3 | PASS | PASS | значения совпали | A | - | - |
+| select_named_reverse_effects.lm3 | PASS | PASS | значения совпали | A | - | - |
+| select_named_whole.lm3 | PASS | run 4 | нет .expected | B | код/фаза/значения: база PASS, попытка run 4; нет .expected | не локализован (старые формы не найдены) |
+| select_nested_carried.lm3 | PASS | run 5 | нет .expected | B | код/фаза/значения: база PASS, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_nested_inner_ambiguous.lm3 | run 3 | run 5 | нет .expected | B | код/фаза/значения: база run 3, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_opened_name_field.lm3 | run 3 | run 4 | нет .expected | B | код/фаза/значения: база run 3, попытка run 4; нет .expected | не локализован (старые формы не найдены) |
+| select_opened_one.lm3 | PASS | PASS | значения совпали | A | - | - |
+| select_opened_two.lm3 | PASS | PASS | значения совпали | A | - | - |
+| select_opened_value_field.lm3 | PASS | run 4 | нет .expected | B | код/фаза/значения: база PASS, попытка run 4; нет .expected | не локализован (старые формы не найдены) |
+| select_operator_long.lm3 | run 4 | run 4 | нет .expected | C | - | - |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
-- b03ee45c55558f63b28a19ba30769dd8463542ac156c8b0999e9f77a2d945864  selfbuild/tests/graph/scan_free_name_written.lm3
-- 593615b901f050afc4679655f7be83aa87395abd2a99ffc57a1f1b3c8e03c1fb  selfbuild/tests/graph/scan_structure_below_use.lm3
-- 5a92971455f7178d89612a61a46374f8d4c14c68e4abee7bd69946cb3ab008f6  selfbuild/tests/graph/scan_unknown_after_effect.lm3
-- c2f948ca5e4bc8b02e527c8bce0290725480cd5769d6954b89e15a4957429c6f  selfbuild/tests/graph/scan_unreached_branch_unknown.lm3
-- a1e2923147a7a228588a6bf4915301cff29e50f1c258b2cf14201dfe7f306bc7  selfbuild/tests/graph/scan_variable_below_read.lm3
-- a919d6494824e017dc565afcae5f7dfbf2ece67be3607cd3c4f54662569c94cb  selfbuild/tests/graph/select_autofill_after.lm3
-- 73991df3ec3b6f8982752ffa6c644d4017ed7372821f3ff65250b7a9de40c9de  selfbuild/tests/graph/select_both_one_decl.lm3
-- e3e2603722ef1dd701c3244d714b75e7711f3345158182eef8e03872af55e534  selfbuild/tests/graph/select_both_one_field.lm3
-- 236dc2afe5a4298adfb1e32a5ba29436cbec2986cf0513bd63307758efe34104  selfbuild/tests/graph/select_computed_opened.lm3
-- df41c618d67cc01565f34731405404119dd97b710ff9fe8cf6c068940775745f  selfbuild/tests/graph/select_form_before_effect.lm3
-- a9063ff8c93f9b81b89255fffb2c816dbe30d27eee56c436c67aa85a7cb4033f  selfbuild/tests/graph/select_group_receiver.lm3
-- 967af72cc4022adcec46429a3d1844b1baf180af9e77056328e0e8f78290f23b  selfbuild/tests/graph/select_named_reverse_effects.lm3
-- b2d76db652099e5ef9c5b00e7de41571b495ffcba642d0a4f2ab238d261acf63  selfbuild/tests/graph/select_named_whole.lm3
-- f9a2f320f0ea38ce74601a5147ca93e208ba6c3d46cfcde60c55b1118dd0e153  selfbuild/tests/graph/select_nested_carried.lm3
-- 6a0d42a233c250e630a21e9e69943b5159389faecb7648cec2da2719c307c2de  selfbuild/tests/graph/select_nested_inner_ambiguous.lm3
-- d30c8f4efb65410124e65ca31dacf39f14333c9a834f1c77227b67fe51a29a6c  selfbuild/tests/graph/select_opened_name_field.lm3
-- 1bd2b98121af7b7f91c06292325732a55367311aeb04ba3f0cd4b5adeadc51dc  selfbuild/tests/graph/select_opened_one.lm3
-- 2e46da199851a0094db4621592335b7a87d5f3761d2b516efbaee46d4996a833  selfbuild/tests/graph/select_opened_two.lm3
-- 1501edc3f94128cf49025cb99703395763ce373e780c4888ee0602020619320c  selfbuild/tests/graph/select_opened_value_field.lm3
-- b78203d5433ee3f4331a9f596fbd27bde548062616f62b2ccd074eaa7b130789  selfbuild/tests/graph/select_operator_long.lm3
+- 864d2fa23470c41c3a1f9587cc81c8b5b85bfe3e7448cf0675642fa5e9c39144  batches/g6/selfbuild/tests/graph/scan_free_name_written.lm3
+- 4037bb7c911335dbbfb59b3de0c9b0dd64cc9a8d981b3a9a02b91b49b750eeba  batches/g6/selfbuild/tests/graph/scan_structure_below_use.lm3
+- 74f9229a118cabe84907e597d7d5408277de239900a015868503017eb8ee85c8  batches/g6/selfbuild/tests/graph/scan_unreached_branch_unknown.lm3
+- 1ad498eaa50bec36561911aed54e3b510ba552e8b7030638c0fd36f6c5eed9d9  batches/g6/selfbuild/tests/graph/select_autofill_after.lm3
+- 434a9ba4124d95ee230672a33ad12ac87bbcfaf97da6527051619b1236edbf9f  batches/g6/selfbuild/tests/graph/select_group_receiver.lm3
+- ebfbfec55f392986a7b0b7fd343e7337da2720159d7e5db2099df94c9f0d72b7  batches/g6/selfbuild/tests/graph/select_named_reverse_effects.lm3
+- e575175fae5a4061770eb741a89c6253458f6a82265da41919cbaa4beb1f8ebb  batches/g6/selfbuild/tests/graph/select_opened_one.lm3
+- 0dc27a855441da452e2aeaf8a9b38b93f842f2bba538f201e871a0db3407b76e  batches/g6/selfbuild/tests/graph/select_opened_two.lm3
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-N: node из перенесённого тела (правило 21)
+Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль
+(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.
+
+## Попытки (SHA-256)
+
+- 864d2fa23470c41c3a1f9587cc81c8b5b85bfe3e7448cf0675642fa5e9c39144  part6/attempts/g6/scan_free_name_written.lm3  (класс A)
+- 4037bb7c911335dbbfb59b3de0c9b0dd64cc9a8d981b3a9a02b91b49b750eeba  part6/attempts/g6/scan_structure_below_use.lm3  (класс A)
+- bd006feabb0fbe99a0e2f2fbc7d54e94328c51c5fefec087e4774e05b93cb61e  part6/attempts/g6/scan_unknown_after_effect.lm3  (класс C)
+- 74f9229a118cabe84907e597d7d5408277de239900a015868503017eb8ee85c8  part6/attempts/g6/scan_unreached_branch_unknown.lm3  (класс A)
+- 09f696563d6b597f7a5785204622b6a43be716c87c25825e56515eb3956228d6  part6/attempts/g6/scan_variable_below_read.lm3  (класс C)
+- 1ad498eaa50bec36561911aed54e3b510ba552e8b7030638c0fd36f6c5eed9d9  part6/attempts/g6/select_autofill_after.lm3  (класс A)
+- 566d087498d8278e5cc853dd02a80d29686c6f5fa8428b113497d5a908b297ae  part6/attempts/g6/select_both_one_decl.lm3  (класс B)
+- eeee8ef14b8d292093d755b135ee92eeae5f89cfe93ea3d69f093c0fe0c0e6b6  part6/attempts/g6/select_both_one_field.lm3  (класс B)
+- 650a1ba9efbda1279ef7f165f4242499b22fc25fb2af94f08c3ac50552055125  part6/attempts/g6/select_computed_opened.lm3  (класс C)
+- 35f45b6b538d1cd04ed1a4680348fc461248ca6107207e24c4fa51151310a23b  part6/attempts/g6/select_form_before_effect.lm3  (класс C)
+- 434a9ba4124d95ee230672a33ad12ac87bbcfaf97da6527051619b1236edbf9f  part6/attempts/g6/select_group_receiver.lm3  (класс A)
+- ebfbfec55f392986a7b0b7fd343e7337da2720159d7e5db2099df94c9f0d72b7  part6/attempts/g6/select_named_reverse_effects.lm3  (класс A)
+- ac4251fd269a779a6a7cdb5801d7e308dea09637cb33fed79b994ce704c53d40  part6/attempts/g6/select_named_whole.lm3  (класс B)
+- a755e7c8b1e113a848afa5cc6dc86975e7f1a10228d7115cd1c9b264ca926e1d  part6/attempts/g6/select_nested_carried.lm3  (класс B)
+- b3592a37073773f35d4c9c6f29b3e542abbf720afea76ba2344274f96a695de8  part6/attempts/g6/select_nested_inner_ambiguous.lm3  (класс B)
+- 5d56c02b2e91df873b7dc8314afbdfa69ee6ebfd5b3c51b911d8e06e17def416  part6/attempts/g6/select_opened_name_field.lm3  (класс B)
+- e575175fae5a4061770eb741a89c6253458f6a82265da41919cbaa4beb1f8ebb  part6/attempts/g6/select_opened_one.lm3  (класс A)
+- 0dc27a855441da452e2aeaf8a9b38b93f842f2bba538f201e871a0db3407b76e  part6/attempts/g6/select_opened_two.lm3  (класс A)
+- 1ac3d6cce56ccfc823123053fdf5b0592c4cccb30339b735380f9d2fbef7d8eb  part6/attempts/g6/select_opened_value_field.lm3  (класс B)
+- 730cb80a985091c961d79cc4f4039912e6bb800702b05f6765bf7f5c6118e522  part6/attempts/g6/select_operator_long.lm3  (класс C)
+- c7f2b637a9f4bdf0329d1e18d77ed27a28f472b16be1bb1fc394aaeb60ea4162  part6/attempts/g6/decision.tsv

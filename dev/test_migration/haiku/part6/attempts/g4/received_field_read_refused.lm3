@@ -2,13 +2,13 @@
 # The reads run in the root's sub main, which names the root by `node[0]`; `before` and `Holder` are the root's
 # places, denoted transparently (#binding-caller-place).
 @: Observed (
+    int: calls 0
     int: before 0
 )
-int: calls 0
 @: touch_case (
     return: int
     touch:
-        node\calls := node\calls + 1
+        Observed\calls := Observed\calls + 1
         return: 7
     end: touch
 )

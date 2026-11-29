@@ -1,11 +1,13 @@
+@: Observed (
+    int: touches 0
+)
 # Calling an unknown computed name before its producer refuses before actuals.
-int: touches 0
 int: before 0
 int: after 0
 @: touch_case (
     return: int
     touch:
-        node\touches := node\touches + 1
+        Observed\touches := Observed\touches + 1
         return: 1
     end: touch
 )

@@ -1,3 +1,6 @@
+@: Observed (
+    int: r 0
+)
 # Entry Main. A path write of a body reaches the right-hand side of a retained declaration of the call's data: the
 # declaration keeps its identity, its operand becomes the address of the written cell, its initializer is not
 # executed, and the read of the place goes through to the written value. `cf_description` declares `cf_pending`
@@ -24,7 +27,6 @@ end: Counter
         return: cf_pending
     end: cf_description
 )
-int: r 0
 Main:
-    node\r := cf_description_case\cf_description()
+    Observed\r := cf_description_case\cf_description()
 

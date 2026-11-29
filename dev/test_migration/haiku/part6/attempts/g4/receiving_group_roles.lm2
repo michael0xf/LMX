@@ -1,16 +1,16 @@
 # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
 @: Observed (
     int: effects 0
+    int: effects 0
     int: arithmetic 0
     int: called 0
     int: indexed 0
     int: via_whole 0
 )
-int: effects 0
 @: produce_case (
     return: int
     produce:
-        node\effects := node\effects + 1
+        Observed\effects := Observed\effects + 1
         return: 4
     end: produce
 )
@@ -89,7 +89,7 @@ int: done 1
 
 @: main_case (
     main:
-        Observed\effects := node\effects
+        Observed\effects := Observed\effects
         Observed\arithmetic := arithmetic
         Observed\called := called
         Observed\indexed := indexed

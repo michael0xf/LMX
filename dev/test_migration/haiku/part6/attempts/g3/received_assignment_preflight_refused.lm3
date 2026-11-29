@@ -1,7 +1,9 @@
+@: Observed (
+    int: before 0
+)
 # Computed own data shadows the free numeric fallback before assignment.
 # The new method is not a writable place; refuse it before reading the RHS.
 int: p 7
-int: before 0
 @: outer_case (
     prepared:
         name: p
@@ -11,7 +13,7 @@ int: before 0
     fn: prepared
     return: int
     outer:
-        node\before := 1
+        Observed\before := 1
         p := (missing)
         return: 0
     end: outer

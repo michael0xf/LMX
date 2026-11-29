@@ -1,0 +1,167 @@
+name	kind	source	pin	entry
+admission_structure_snapshot	graph	tests/graph/admission_structure_snapshot.lm3	1	
+anonymous_code_value	graph	tests/graph/anonymous_code_value.lm3	1	
+bind_inline_new_local	graph	tests/graph/bind_inline_new_local.lm3	1	
+bind_inner_read	graph	tests/graph/bind_inner_read.lm3	1	
+bind_place_address_own	graph	tests/graph/bind_place_address_own.lm3	1	
+bind_place_autofill_kind_read	graph	tests/graph/bind_place_autofill_kind_read.lm3	1	
+bind_place_autofill_receiver_private	graph	tests/graph/bind_place_autofill_receiver_private.lm3	1	
+bind_place_chain_reference_pass	graph	tests/graph/bind_place_chain_reference_pass.lm3	1	
+bind_place_code_autofill_own	graph	tests/graph/bind_place_code_autofill_own.lm3	1	
+bind_place_code_autofill_source_private	graph	tests/graph/bind_place_code_autofill_source_private.lm3	1	
+bind_place_const	graph	tests/graph/bind_place_const.lm3	1	
+bind_place_free_write	graph	tests/graph/bind_place_free_write.lm3	1	
+bind_place_reference	graph	tests/graph/bind_place_reference.lm3	1	
+bind_place_required_connected	graph	tests/graph/bind_place_required_connected.lm3	1	
+bind_place_stale_caller	graph	tests/graph/bind_place_stale_caller.lm3	1	
+bind_private_formal_explicit	graph	tests/graph/bind_private_formal_explicit.lm3	1	
+bind_private_receiver_write	graph	tests/graph/bind_private_receiver_write.lm3	1	
+bind_same_level_repeat	graph	tests/graph/bind_same_level_repeat.lm3	1	
+bridge_explicit_wide	graph	tests/graph/bridge_explicit_wide.lm3	1	
+bridge_reference_store	graph	tests/graph/bridge_reference_store.lm3	1	
+c6_effect_after_selection	graph	tests/graph/c6_effect_after_selection.lm3	1	
+c6_no_effect_ambiguous	graph	tests/graph/c6_no_effect_ambiguous.lm3	1	
+c6_receiver_result	graph	tests/graph/c6_receiver_result.lm3	1	
+call_named	graph	tests/graph/call_named.lm3	1	
+callable_data_path_write	graph	tests/graph/callable_data_path_write.lm3	1	
+callable_if_write	graph	tests/graph/callable_if_write.lm3	1	
+caller_data_dynamic	graph	tests/graph/caller_data_dynamic.lm3	1	
+checks_data_pointer_nulled	graph	tests/graph/checks_data_pointer_nulled.lm3	1	
+checks_index_read_past	graph	tests/graph/checks_index_read_past.lm3	1	
+checks_pointer_null_path_write	graph	tests/graph/checks_pointer_null_path_write.lm3	1	
+checks_pointer_takes_number	graph	tests/graph/checks_pointer_takes_number.lm3	1	
+checks_reference_structure_takes_int	graph	tests/graph/checks_reference_structure_takes_int.lm3	1	
+close_two_levels	graph	tests/graph/close_two_levels.lm3	1	
+code_data	graph	tests/graph/code_data.lm3	1	
+codebody_lexical	graph	tests/graph/codebody_lexical.lm3	1	
+computed_body_closed_refused	graph	tests/graph/computed_body_closed_refused.lm3	1	
+computed_body_inline	graph	tests/graph/computed_body_inline.lm3	1	
+computed_body_mixed_refused	graph	tests/graph/computed_body_mixed_refused.lm3	1	
+computed_body_reentry	graph	tests/graph/computed_body_reentry.lm3	1	
+computed_data_named	graph	tests/graph/computed_data_named.lm3	1	
+construction_path_ambiguous	graph	tests/graph/construction_path_ambiguous.lm3	1	
+construction_private_ref	graph	tests/graph/construction_private_ref.lm3	2	
+construction_shape_presence	graph	tests/graph/construction_shape_presence.lm3	1	
+copy_binding_walk	graph	tests/graph/copy_binding_walk.lm3	2	
+copy_held_state	graph	tests/graph/copy_held_state.lm3	1	
+copy_scope_unentered	graph	tests/graph/copy_scope_unentered.lm3	1	
+data_part_occurrence_index	graph	tests/graph/data_part_occurrence_index.lm3	1	
+declaration_site_overlap	graph	tests/graph/declaration_site_overlap.lm3	1	
+declare_forms	graph	tests/graph/declare_forms.lm3	1	
+declared_model_interface	graph	tests/graph/declared_model_interface.lm3	1	
+declarg_a03_absent_name_alone	graph	tests/graph/declarg_a03_absent_name_alone.lm3	1	
+declarg_a03c_absent_computed_untyped	graph	tests/graph/declarg_a03c_absent_computed_untyped.lm3	1	
+declarg_a03n_literal_and_computed_forms_same_kind	graph	tests/graph/declarg_a03n_literal_and_computed_forms_same_kind.lm3	1	
+declarg_a05m_outer_named_literal	graph	tests/graph/declarg_a05m_outer_named_literal.lm3	1	
+declarg_a08_both_named_reversed	graph	tests/graph/declarg_a08_both_named_reversed.lm3	1	
+declarg_a17_structure_passed_as_value	graph	tests/graph/declarg_a17_structure_passed_as_value.lm3	1	
+declarg_outer_name_literal_length	graph	tests/graph/declarg_outer_name_literal_length.lm3	1	
+declsel_b01	graph	tests/graph/declsel_b01.lm3	1	
+declsel_b04	graph	tests/graph/declsel_b04.lm3	1	
+declsel_b08	graph	tests/graph/declsel_b08.lm3	1	
+declsel_b11	graph	tests/graph/declsel_b11.lm3	1	
+declsel_c02	graph	tests/graph/declsel_c02.lm3	1	
+declsel_c06	graph	tests/graph/declsel_c06.lm3	1	
+declsel_c09_by_name	graph	tests/graph/declsel_c09_by_name.lm3	1	
+declsel_c12	graph	tests/graph/declsel_c12.lm3	1	
+declsel_g03	graph	tests/graph/declsel_g03.lm3	1	
+declsel_t02	graph	tests/graph/declsel_t02.lm3	1	
+declsel_t03	graph	tests/graph/declsel_t03.lm3	1	
+declsel_t07	graph	tests/graph/declsel_t07.lm3	1	
+declsel_t11	graph	tests/graph/declsel_t11.lm3	1	
+deferred_binding_priority	graph	tests/graph/deferred_binding_priority.lm3	1	
+deferred_reference_read_refused	graph	tests/graph/deferred_reference_read_refused.lm3	1	
+descriptor	graph	tests/graph/descriptor.lm3	1	
+entry_body	graph	tests/graph/entry_body.lm3	1	Case\run
+entry_outer	graph	tests/graph/entry_outer.lm3	1	Case\run
+expr_c01	graph	tests/graph/expr_c01.lm3	1	
+expr_c10	graph	tests/graph/expr_c10.lm3	1	
+expr_c20	graph	tests/graph/expr_c20.lm3	1	
+expr_c29	graph	tests/graph/expr_c29.lm3	1	
+expr_d08b	graph	tests/graph/expr_d08b.lm3	1	
+expr_d13d	graph	tests/graph/expr_d13d.lm3	1	
+expr_n01	graph	tests/graph/expr_n01.lm3	1	
+expr_p03	graph	tests/graph/expr_p03.lm3	1	
+expr_p16	graph	tests/graph/expr_p16.lm3	1	
+expr_u02	graph	tests/graph/expr_u02.lm3	1	
+finally_body_error	graph	tests/graph/finally_body_error.lm3	1	
+fn_alias_call	graph	tests/graph/fn_alias_call.lm3	1	
+fn_new_name	graph	tests/graph/fn_new_name.lm3	1	
+formal_descriptor_refused	graph	tests/graph/formal_descriptor_refused.lm3	1	
+formal_qualified_structure_refused	graph	tests/graph/formal_qualified_structure_refused.lm3	1	
+frame_computed_description	graph	tests/graph/frame_computed_description.lm3	1	
+grouped_actual_contract	graph	tests/graph/grouped_actual_contract.lm3	1	
+head_result_refused	graph	tests/graph/head_result_refused.lm3	1	
+holder_name_atom	graph	tests/graph/holder_name_atom.lm3	1	
+init_arith	graph	tests/graph/init_arith.lm3	1	
+k3_reference_places	graph	tests/graph/k3_reference_places.lm3	1	
+known_data_deferred	graph	tests/graph/known_data_deferred.lm3	1	
+known_data_own_mask	graph	tests/graph/known_data_own_mask.lm3	1	
+level2_record_body	graph	tests/graph/level2_record_body.lm3	1	
+level2_record_node	graph	tests/graph/level2_record_node.lm3	1	
+level2_record_structure_argument_block	graph	tests/graph/level2_record_structure_argument_block.lm3	1	
+literal_typed_unheld	graph	tests/graph/literal_typed_unheld.lm3	1	
+marks_code_dynamic_public	graph	tests/graph/marks_code_dynamic_public.lm3	1	
+marks_const_supplied	graph	tests/graph/marks_const_supplied.lm3	1	
+marks_data_dynamic_public	graph	tests/graph/marks_data_dynamic_public.lm3	1	
+marks_immutable_data	graph	tests/graph/marks_immutable_data.lm3	1	
+marks_independent_supplied	graph	tests/graph/marks_independent_supplied.lm3	1	
+marks_private_supplied	graph	tests/graph/marks_private_supplied.lm3	1	
+marks_required_code	graph	tests/graph/marks_required_code.lm3	1	
+merge_arguments	graph	tests/graph/merge_arguments.lm3	1	
+merge_nested_part	graph	tests/graph/merge_nested_part.lm3	1	
+named_arguments	graph	tests/graph/named_arguments.lm3	1	
+node_inner_read	graph	tests/graph/node_inner_read.lm3	1	
+node_structure_given	graph	tests/graph/node_structure_given.lm3	1	
+occurrence_index	graph	tests/graph/occurrence_index.lm3	1	
+ordinary_nested_duplicate_refused	graph	tests/graph/ordinary_nested_duplicate_refused.lm3	1	
+own_publication	graph	tests/graph/own_publication.lm3	1	
+path_context_alias_chain	graph	tests/graph/path_context_alias_chain.lm2	1	
+path_write_double_field	graph	tests/graph/path_write_double_field.lm3	1	
+physical_reference_records	graph	tests/graph/physical_reference_records.lm3	1	
+place_reference_unknown	graph	tests/graph/place_reference_unknown.lm3	1	
+precedence	graph	tests/graph/precedence.lm3	2	
+r0_exit_text	graph	tests/graph/r0_exit_text.lm3	1	
+received_structure_values	graph	tests/graph/received_structure_values.lm3	1	
+receiver_colon_refused	graph	tests/graph/receiver_colon_refused.lm3	1	
+receiver_name_refused	graph	tests/graph/receiver_name_refused.lm3	1	
+receiving_qualified_read	graph	tests/graph/receiving_qualified_read.lm3	1	
+reference_alias	graph	tests/graph/reference_alias.lm3	1	
+reference_work	graph	tests/graph/reference_work.lm3	1	
+root_computed_namespace	graph	tests/graph/root_computed_namespace.lm3	1	
+root_occurrence_index	graph	tests/graph/root_occurrence_index.lm3	1	
+saved_address	graph	tests/graph/saved_address.lm3	1	
+sc_input_autofill_root	graph	tests/graph/sc_input_autofill_root.lm3	1	Main
+sc_input_not_caller_place	graph	tests/graph/sc_input_not_caller_place.lm3	1	Main
+sc_nested_end_of_body	graph	tests/graph/sc_nested_end_of_body.lm3	1	Main
+sc_nested_missing_field	graph	tests/graph/sc_nested_missing_field.lm3	1	Main
+sc_nested_statement	graph	tests/graph/sc_nested_statement.lm3	1	Main
+sc_result_at_name	graph	tests/graph/sc_result_at_name.lm3	1	Main
+sc_result_bare_return	graph	tests/graph/sc_result_bare_return.lm3	1	Main
+sc_result_once	graph	tests/graph/sc_result_once.lm3	1	Main
+sc_result_scalar_call	graph	tests/graph/sc_result_scalar_call.lm3	1	Main
+sc_tail_extra	graph	tests/graph/sc_tail_extra.lm3	1	Main
+sc_tail_later_wrong	graph	tests/graph/sc_tail_later_wrong.lm3	1	Main
+sc_tail_scalar_description	graph	tests/graph/sc_tail_scalar_description.lm3	1	Main
+sc_tail_wrong_type	graph	tests/graph/sc_tail_wrong_type.lm3	1	Main
+sc_typed_place_unsigned	graph	tests/graph/sc_typed_place_unsigned.lm3	1	Main
+scan_free_name_address_first_use	graph	tests/graph/scan_free_name_address_first_use.lm3	1	
+scan_structure_below_use	graph	tests/graph/scan_structure_below_use.lm3	1	
+select_autofill_after	graph	tests/graph/select_autofill_after.lm3	1	
+select_form_before_effect	graph	tests/graph/select_form_before_effect.lm3	1	
+select_nested_carried	graph	tests/graph/select_nested_carried.lm3	1	
+select_opened_two	graph	tests/graph/select_opened_two.lm3	1	
+select_receiver_sole_ref	graph	tests/graph/select_receiver_sole_ref.lm3	1	
+select_required_none	graph	tests/graph/select_required_none.lm3	1	
+selector_admission	graph	tests/graph/selector_admission.lm3	1	
+selector_collision	graph	tests/graph/selector_collision.lm3	1	
+selector_lookahead	graph	tests/graph/selector_lookahead.lm3	1	
+send_exit	graph	tests/graph/send_exit.lm3	1	
+slot_atom_replace	graph	tests/graph/slot_atom_replace.lm3	1	
+slot_fact_growth	graph	tests/graph/slot_fact_growth.lm3	1	
+struct_index_admit	graph	tests/graph/struct_index_admit.lm3	1	
+struct_launch_operand_root	graph	tests/graph/struct_launch_operand_root.lm3	1	
+trailer_return_fn_body	graph	tests/graph/trailer_return_fn_body.lm3	1	
+trailer_return_named	graph	tests/graph/trailer_return_named.lm3	1	
+uninit_reference_missing	graph	tests/graph/uninit_reference_missing.lm3	1	
+var_copy_nesting	graph	tests/graph/var_copy_nesting.lm3	1	

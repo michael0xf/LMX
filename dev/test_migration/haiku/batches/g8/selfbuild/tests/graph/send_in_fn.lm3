@@ -1,0 +1,19 @@
+# The same letter sent by the body of an fn that the root calls: the fn is a native method in the native and the forced
+# mode and the statement `send` stands in its body. The process ends with the code of the letter, 3 - 2 = 1; the return
+# of the fn and the `return` of the root are not reached.
+@: two_case (
+    return: int
+    two:
+        return: 2
+    end: two
+)
+@: leave_case (
+    return: int
+    leave:
+        int: base 3
+        send: exit(exit_code: base - two_case\two(); stdout: ""; stderr: "")
+        return: 0
+    end: leave
+)
+int: left leave_case\leave()
+return

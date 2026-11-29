@@ -43,8 +43,10 @@ Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-M
 
 Задания: [Helper](TASK-HELPER.md), [Haiku](TASK-HAIKU.md).
 
-Мои 58 кандидатов: `os_twins` 22, `os` 17, `cdoor` 5, `lib` 5, `bits` 3,
-`rr2` 2, `suite` 2, `sha` 1 и один файл в корне `selfbuild/tests/`.
+Из моих 58 кандидатов 54 имеют одноимённый вариант в `tests/l2`: пары в
+[pairs.tsv](pairs.tsv). Обе копии каждой пары переводит Haiku одним итоговым
+текстом. У меня остаются три машинных модуля `selfbuild/tests/cdoor/`,
+`selfbuild/tests/os/unit_os_prologue.lm2`, списки и приёмка.
 
 ## Порядок
 

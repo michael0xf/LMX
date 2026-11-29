@@ -1,4 +1,4 @@
-# CONTROL for declsel_b06: the named actual placed on its own position (b := 2; a := 5); the call passes: seen 25.
+# CONTROL for declsel_b06: the named actual placed on its own position (b := 2; a := 5); the call passes: seen 52 (a := 5, b := 2).
 @: Observed (
     int: seen 0
 )

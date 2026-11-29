@@ -1,0 +1,19 @@
+# CONTROL for declsel_b08: no declaration among the arguments (the same name and value passed by a named actual b := 2); the call passes: seen 2 (formal b = 2, return: b).
+@: Observed (
+    int: seen 0
+)
+@: GArea (
+    int: a
+    int: b
+    return: int
+    g(
+        return: b
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := GArea\g(b := 2)
+    )
+)
+MainArea\main()

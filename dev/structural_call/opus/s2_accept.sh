@@ -4,9 +4,10 @@
 # controls (dev/structural_call/opus/s2-controls/). Expectations, written before the run (DIR NAME CODE): a code is the
 # value the program sends as its exit; R is a refusal (interp: "run answered N", N != 0, no exit letter; native: the
 # binary stops R0 and exits 1); T is judged by the trace alone (v1: the exit depends on the caller-frame debt of section
-# 8), its exit is recorded. Each native binary with an expected code is run with that code (exit 0) and with the next one
+# 8), its exit is recorded; v2 is judged so too (Fable, FABLE-OPUS-S2-V2-ROUTE-20261129-01: its answer comes from the
+# caller's frame, the binding-step debt), and the pair v4/v4t shows the S2 bound by the exit code. Each native binary with an expected code is run with that code (exit 0) and with the next one
 # (non-zero). Interp runs need no lock; the native builds (graph-program) take machine.lock.d.
-#   bash s2_accept.sh LABEL
+#   bash s2_accept.sh LABEL [RECEIPTS]
 # LABEL is the candidate of s2_build.sh (build2/opus-s2/stage-LABEL).
 set -u
 LABEL=$1
@@ -22,7 +23,7 @@ FE=$S/$TAG-feh01/l2trans.exe
 RT=$S/$TAG-rt02
 GRAPH=$S/$TAG-graph02/graph_trans-prod.exe
 C=$R/dev/structural_call/opus
-A=$R/build2/opus-s2/$LABEL/accept
+A=$R/build2/opus-s2/$LABEL/${2:-accept}
 EXPECT="s1-controls a1_short_before R
 s1-controls a2_path_before 5
 s1-controls a3_short_after 5
@@ -46,12 +47,14 @@ s2-controls ptr_const R
 s2-controls ptr_positive 7
 s2-controls call2_args 251
 s2-controls v1_later_in_record T
-s2-controls v2_later_after R
+s2-controls v2_later_after T
 s2-controls v2t_later_before 7
 s2-controls v3_shadow_in_record 2
 s2-controls stmt_named_const 12
 s2-controls stmt_named_plain 12
-s2-controls stmt_bare_const 12"
+s2-controls stmt_bare_const 12
+s2-controls v4_caller_other_data R
+s2-controls v4t_caller_other_data_before 7"
 [ -x "$GRAPH" ] || { echo "S2-ACCEPT-REFUSED: no graph tool $GRAPH"; exit 5; }
 [ -e "$A" ] && { echo "S2-ACCEPT-REFUSED: the receipts exist $A"; exit 5; }
 mkdir -p "$A"

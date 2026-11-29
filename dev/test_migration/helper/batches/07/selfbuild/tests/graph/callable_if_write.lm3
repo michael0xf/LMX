@@ -1,0 +1,21 @@
+# The control bodies are no callables (the author 2026-11-11, LMX_blog/2026-11-11.md#callable-parts-visibility): a write
+# from the body of if in a method's code changes the method's variable.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (int: seen 0)
+@: FArea (
+    return: int
+    f(
+        int: v 0
+        if: 1
+            v := 5
+        end: if
+        return: v
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

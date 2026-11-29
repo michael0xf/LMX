@@ -1,0 +1,31 @@
+# CONTROL 2 for c6_sub_argument (cause proof): the sub kept as the actual, the int pair made visible
+# (swapped order, rule 29); the call still refuses 5 - the refusal is about the sub having no result,
+# independent of the judged pair.
+@: Observed (int: seen 0; int: r 0)
+@: SSArea (
+    s(
+        Observed\seen := Observed\seen + 1
+    )
+)
+@: FArea (
+    u8: a
+    return: int
+    f(
+        return: 2
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(SSArea\s())
+    )
+)
+MainArea\main()

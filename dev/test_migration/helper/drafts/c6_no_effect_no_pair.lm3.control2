@@ -1,0 +1,25 @@
+# CONTROL 2 for c6_no_effect_no_pair (cause proof): only the one-argument reference pair left; the same
+# call f(tick()) still refuses 4 - the pair refuses by admission (an int value into @: s), so under the
+# shadowing order the call is refused whichever pair is judged.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    @: s
+    return: int
+    f(
+        return: 1
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick())
+    )
+)
+MainArea\main()

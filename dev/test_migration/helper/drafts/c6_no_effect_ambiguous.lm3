@@ -1,0 +1,39 @@
+# DRAFT (class B, example for the card; not an acting text)
+# Witness c6_no_effect_ambiguous -- f(tick()) with two admitted signatures: refusal 3, seen 0
+# Norm: fable R102 (выбор ничего не исполняет; автор 2026-11-07 «Имена и форму вызова проверять до вычисления
+# аргументов»; книга #named-actuals «Вызываемое выбирается один раз, до аргументов»)
+# The two pairs stay two declarations of one name: the second shadows the first (rule 29), the visible
+# pair is the two-argument one, so the call of one argument refuses by arity (4) - the former refusal 3
+# (ambiguity of two admitted pairs) is unreachable: the mechanism is removed by rule 29.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        Observed\r := a * 10 + b
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick())
+    )
+)
+MainArea\main()

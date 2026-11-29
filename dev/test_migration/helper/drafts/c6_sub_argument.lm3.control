@@ -1,0 +1,30 @@
+# CONTROL for c6_sub_argument (positive): the sub actual is replaced by the literal 7 and the int pair
+# is made the visible one (u8 refuses int literals today); the call passes: exit 0, r 7, seen 0.
+@: Observed (int: seen 0; int: r 0)
+@: SSArea (
+    s(
+        Observed\seen := Observed\seen + 1
+    )
+)
+@: FArea (
+    u8: a
+    return: int
+    f(
+        return: 2
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(7)
+    )
+)
+MainArea\main()

@@ -1,6 +1,6 @@
-candidates 125
-by tree {'current': 52, 'imported': 50, 'previous-l1': 23}
+candidates 128
+by tree {'current': 55, 'imported': 50, 'previous-l1': 23}
 imported by manifest {'no': 27, 'yes': 23}
-audit categories {'legacy_wrapper_parse_tree_positive': 30, 'intentional_negative_parser_or_lowering': 2, 'legacy_internal_type_lowering_positive': 20}
+audit categories {'legacy_wrapper_parse_tree_positive': 30, 'intentional_negative_parser_or_lowering': 2, 'old_message_parse_tree_positive': 3, 'legacy_internal_type_lowering_positive': 20}
 previous-l1 divergence names 23
 manifest cases 131

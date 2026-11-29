@@ -26,7 +26,7 @@ FORMS = [
     ("node_path", r"\bnode\\", "Q-P4-4"),
     ("merge", r"\bmerge\(", "Q-P4-5"),
     ("qualifier", r"\b(independent|immutable):", "Q-P4-5"),
-    ("const", r"^\s*const:", "Q-P4-6"),
+    ("const", r"\bconst:", "Q-P4-6"),  # -25: anywhere in the line; grep finds 32 lines (merge(... (const: ...)) too)
     ("throws", r"^\s*throws:", "Q-P4-7"),
     ("assign", r":= ", "Q-P4-8"),
 ]

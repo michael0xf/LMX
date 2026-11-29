@@ -75,11 +75,11 @@ Request ID: SONNET-HAIKU-TESTMIG-20261129-01 и -02; правила: комми�
 
 ## Файлы расписки
 
-- cards.tsv: 1bae0eaff7da61dd5be9a71921eb25794a0af662b7f59a6c9ee8fa3b4fa886b8
+- cards.tsv: fd2d8bcc2a113e479969978370f94c76130ab74e76e1968a075a8d93a554d8db
 - predef-consumers.tsv: 9024aceb427a07e64bd5cae9d76f28cc8d8001a2ec496cc888b209b88d885daf
 - consumers.md: 29fc4ca93c44cc243ddc76d55163a9accc3afff5635c98f55fe5a9928080ca72
 - questions.md: b3b2ffe9f214dd72cafbb1784eaa77ed41597a51d071b46ae64b51ee9e8514df
-- make_batch01.py: 2453f5e331ea9574fb05200ea4edf738dc90129089b32f5b26bca6c93042801b
+- make_batch01.py: f13eaac53fa4859da17b08c198ffe6da95c547918e91b6bfba144638557b1268
 - make_b0_texts.py: 06cd3a6c57ac63c13f447e01dbfc89fa819a8af6774fd7aaae9c28774308e091
 - make_c_texts.py: 594ca87ebf061fc8b48c11de46bc4330ea4784cc05f379f0037a8071c2c3e3c9
 - make_c2_texts.py: 1054a6bb3456c223adeaa7afa083037904ba63057074e432d39e486f3faf7230

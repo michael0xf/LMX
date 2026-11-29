@@ -18,6 +18,14 @@ REPO = Path("C:/Nyasha_Planet/LMX")
 BASE = "2b3f59f0a"
 HERE = Path(__file__).resolve().parent
 FILES_TSV = REPO / "dev/test_migration/sonnet/files.tsv"
+# -25 (Sonnet): three current sources with fn 0 and sub 0: the old message head receiveMessage. Each has an exit 0 P0 tree
+# in expectations.json. The audit does not list them, so the category is assigned here (Haiku, not the audit).
+EXTRA_CURRENT = [
+    "tests/parser/current/receiveMessage_colon_paren.lmx",
+    "tests/parser/current/receiveMessage_paren.lmx",
+    "tests/parser/current/receiveMessage_vertical.lmx",
+]
+EXTRA_CATEGORY = "old_message_parse_tree_positive"
 
 
 def gshow(path):
@@ -40,7 +48,7 @@ def candidates():
         fn = int(r["fn"] or 0)
         sub = int(r["sub"] or 0)
         if p.startswith(("tests/parser/current/", "tests/parser/imported/")):
-            if r["kind"] == "source" and (fn or sub):
+            if r["kind"] == "source" and (fn or sub or p in EXTRA_CURRENT):
                 out.append({"path": p, "fn": fn, "sub": sub, "registered": r["registered"]})
         elif p.startswith("tests/parser/previous-l1/"):
             out.append({"path": p, "fn": fn, "sub": sub, "registered": r["registered"]})
@@ -73,6 +81,8 @@ def main():
             for v in o:
                 walk(v)
     walk(audit)
+    for p in EXTRA_CURRENT:
+        audit_cat.setdefault(p, EXTRA_CATEGORY)
 
     expectations = json.loads(gtext("tests/parser/current/expectations.json"))
     exp_count = Counter(e["path"] for e in expectations)

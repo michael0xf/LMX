@@ -73,6 +73,8 @@ def main():
                 cls = "D"
                 if r["audit_category"] == "legacy_wrapper_parse_tree_positive":
                     question = "Q-P2-3: роль — история (дерево старой обёртки fn:, замены нет); решает Codex"
+                elif r["audit_category"] == "old_message_parse_tree_positive":
+                    question = "Q-P2-3: роль — история (дерево старого имени receiveMessage; правило 10 меняет текст, а не контрольное дерево D); решает Codex"
                 else:
                     question = "Q-P2-3: роль — замена (внутреннее понижение старой формы); решает Codex"
                 area = "—"

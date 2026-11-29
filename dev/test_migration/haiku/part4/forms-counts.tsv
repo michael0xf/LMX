@@ -211,7 +211,7 @@ tests/doc_examples/src/LMX_examples_and_analogies.ru.b07.lm3	0	0	0	0	1	0	0	0	2
 tests/doc_examples/src/LMX_examples_and_analogies.ru.b08.lm3	0	0	0	0	1	0	0	0	2
 tests/doc_examples/src/LMX_examples_and_analogies.ru.b10.lm3	0	0	0	0	0	0	0	0	0
 tests/doc_examples/src/LMX_examples_and_analogies.ru.b11.lm3	0	0	0	0	0	0	0	0	4
-tests/doc_examples/src/LMX_examples_and_analogies.ru.b12.lm3	0	0	0	2	0	0	0	0	0
+tests/doc_examples/src/LMX_examples_and_analogies.ru.b12.lm3	0	0	0	2	0	0	1	0	0
 tests/doc_examples/src/LMX_examples_and_analogies.ru.b13.lm3	0	0	0	0	0	0	0	0	4
 tests/doc_examples/src/LMX_examples_and_analogies.ru.b15.lm3	0	0	0	4	0	0	0	1	1
 tests/doc_examples/src/LMX_examples_and_analogies.ru.b17.lm3	0	0	0	0	0	0	0	0	1
@@ -427,7 +427,7 @@ tests/doc_examples/src/examples__julia_comparison__library_comparisons__shared_d
 tests/doc_examples/src/examples__libraries__lmx__Application.lm3	0	0	0	0	0	0	0	0	0
 tests/doc_examples/src/examples__libraries__lmx__CharacterRange.lm3	0	0	0	0	0	0	0	0	0
 tests/doc_examples/src/examples__libraries__lmx__Cycles.lm3	0	0	0	0	0	0	0	0	0
-tests/doc_examples/src/examples__libraries__lmx__EvaluationModes.lm3	0	0	0	0	0	0	0	0	0
+tests/doc_examples/src/examples__libraries__lmx__EvaluationModes.lm3	0	0	0	0	0	0	1	0	0
 tests/doc_examples/src/examples__library_comparisons__h01_apply_comparision.b02.lm3	1	0	0	0	0	0	0	1	2
 tests/doc_examples/src/examples__library_comparisons__h06_pipe_comparision.b02.lm3	4	0	0	0	0	0	0	1	4
 tests/doc_examples/src/examples__library_comparisons__h07_evaluation_modes_comparision.b02.lm3	5	0	0	0	0	0	0	3	9

@@ -1,0 +1,40 @@
+# Backquoted identifiers and plain names have the same canonical address.
+# Перевод (правило 48, попытка 2): арность читается из DATA области (дом формалов в областной форме).
+@: Observed (
+    int: result 0
+    int: arity 0
+    int: escaped_arity 0
+    int: escaped_result 0
+)
+@: DescriptionArea (
+    `char`: `letter`
+    `int`: `count` 4
+    return: int
+    `description`(
+        return: 0
+    )
+)
+@: IdentityArea (
+    `int`: `value`
+    return: int
+    `identity`(
+        return: `value`
+    )
+)
+@: EscapedArea (
+    `int`: `a``b`
+    return: int
+    escaped(
+        return: `a``b`
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\result := IdentityArea\`identity`(7)
+        Observed\arity := length(DescriptionArea\data)
+        Observed\escaped_arity := length(EscapedArea\data)
+        Observed\escaped_result := EscapedArea\escaped(8)
+    end: main
+)
+main_case\main()

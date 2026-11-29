@@ -1,0 +1,19 @@
+# Witness: fn twice (const: int: a 1) -- a formal under const with default; twice() is 2.
+# Перевод (форма batch-20): const-формал в DATA области (пин: seen 2).
+@: Observed (
+    int: seen 0
+)
+@: TwiceArea (
+    const: int: a 1
+    return: int
+    twice(
+        return: a * 2
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := TwiceArea\twice()
+    end: main
+)
+main_case\main()

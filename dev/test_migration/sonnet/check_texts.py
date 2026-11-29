@@ -16,6 +16,11 @@ DRIVER = ROOT / "build2/lmx_dev/native/lmx-dev.exe"
 GRAPH = ROOT / "build2/coder-grammar-20261127/stage-p0a4-02/coder-p0a402-graph02/graph_trans-prod.exe"
 
 
+def no_slot(said):
+    """The sandbox-build slot gave no run: busy, or refused for lack of memory. Not a result."""
+    return "Pipeline busy" in said or '"execution":"unavailable"' in said
+
+
 def fwd(path):
     return str(path).replace("\\", "/")
 
@@ -52,14 +57,14 @@ def main():
         for attempt in range(120):
             done = subprocess.run(command, capture_output=True, timeout=600, stdin=subprocess.DEVNULL)
             said = (done.stdout + done.stderr).decode("utf-8", "replace")
-            if "Pipeline busy" not in said:
+            if not no_slot(said):
                 break
             time.sleep(5)
         log = re.search(r"sandbox-build log: (.*)", said)
         if log:
             said = Path(log.group(1).strip()).read_text(encoding="utf-8", errors="replace")
         (work / ("%03d.log" % n)).write_text(fwd(source) + "\n" + said, encoding="utf-8", newline="\n")
-        if "Pipeline busy" in said:
+        if no_slot(said):
             sys.exit("the sandbox-build slot stayed busy: no result for " + fwd(source))
         why = [re.sub(r"^graph: \S+?\.lm\w:", "line ", line.strip()) for line in said.splitlines()
                if line.startswith("graph:")]

@@ -1,0 +1,17 @@
+# An os block has each branch once.
+os:
+    win:
+        const:
+            os_one_case:
+                return: int
+                os_one:
+                    return: 1
+    win:
+        const:
+            os_one_case:
+                return: int
+                os_one:
+                    return: 2
+end: os
+send: exit(exit_code: os_one_case\os_one(); stdout: ""; stderr: "")
+return

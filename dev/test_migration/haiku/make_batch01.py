@@ -96,19 +96,19 @@ BATCH = [
     ("lib/lib_owner.lm2", "B",
      "владелец ссылок: экземпляры библиотек связываются в владельца (строка links); экспорт машинного модуля",
      "Q4", "не назначено (Q4)"),
-    ("native_closure_values.lm2", "B0",
+    ("native_closure_values.lm2", "B",
      "нативные замыкания: 13 fn; predef заголовков l2src; вход в корне",
      "Q1, Q6", "closure_values_case"),
-    ("child/reserve_values.lm2", "B0",
+    ("child/reserve_values.lm2", "B",
      "нативный конструктор дочернего потока: fn с указательными параметрами; predef заголовков l2src",
      "Q1, Q6", "child_binding_case"),
-    ("mail/post_transport.lm2", "B0",
+    ("mail/post_transport.lm2", "B",
      "нативный почтовый ящик: fn post_produce с сырыми аргументами; predef заголовков l2src",
      "Q1, Q6", "post_transport_case"),
-    ("manager/running_values.lm2", "B0",
+    ("manager/running_values.lm2", "B",
      "нативные полосы: fn lane_body и lane_thread; predef заголовков l2src",
      "Q1, Q6", "running_lanes_case"),
-    ("call/status_transport.lm2", "B0",
+    ("call/status_transport.lm2", "B",
      "нативный транспорт: fn; predef заголовков l2src",
      "Q1, Q6", "status_transport_case"),
     ("timing/values.lm2", "E",
@@ -120,6 +120,24 @@ BATCH = [
     ("os_twins/sub_call_unit.lm2", "A",
      "форма sub: и fn в паре близнецов; регистрация suite.tsv",
      "Q1, Q2", "sub_call_state, tick_case, count_case (под const:; накопление — явный путь, правило 16)"),
+]
+
+BATCH += [
+    ("os/os_branch_twice_refused.lm2", "C",
+     "причина отказа: второй `win:` в os-блоке, строка 7, колонка 5 (в тексте строка 9); класс C из партии 02",
+     "Q1", "os_one_case (под const: в ветви)"),
+    ("os/os_implements_refused.lm2", "C",
+     "причина отказа: satisfies is false в аргументе функции, строка 21 колонка 30 (в тексте строка 27 колонка 23); A и B под const: (правило 22)",
+     "Q1, Q10", "os_take_case (под const: в ветвях)"),
+    ("os/os_item_refused.lm2", "B",
+     "правило 28 (6adc2d133): объявления под const: в выбранной ветви идут обычным конвейером; os_item_refused — историческое ожидание",
+     "правило 28, историческое ожидание", "os_one_case"),
+    ("os/os_second_block_refused.lm2", "C",
+     "причина отказа: второй os-блок, строка 12 колонка 1 (в тексте строка 16 колонка 1)",
+     "Q1", "os_one_case, os_two_case"),
+    ("os/os_unselected_invalid.lm2", "C",
+     "запуск 7 из ветви win; невыбранная ветвь default переведена как структура (дубль os_one_case сохранён: не читается)",
+     "Q1, Q10", "os_one_case"),
 ]
 
 TYPE_RU = {"runs": "запуск", "refuses": "отказ", "links": "владелец", "twins": "близнец"}
@@ -141,6 +159,76 @@ COMMENT_NOTES.update({
     "os/os_unknown_name_refused.lm2": "класс C, текст готов (make_c_texts.py); ожидание до прогона: подстрока «os_unknown_name_refused.lm2:9:29: unknown method» (было 6:21); const: в ветвях os: — Q10",
     "os/os_branch_head_refused.lm2": "класс C, текст готов (make_c_texts.py); ожидание до прогона: подстрока «os_branch_head_refused.lm2:9:5: an os branch is win or default» (было 7:5); const: в ветвях os: — Q10",
 })
+
+
+COMMENT_NOTES.update({
+    "os/os_branch_twice_refused.lm2": "класс C, текст готов (make_c2_texts.py); ожидание до прогона: подстрока «os_branch_twice_refused.lm2:9:5: an os block has each branch once» (было 7:5); const: в ветвях — Q10",
+        "os/os_implements_refused.lm2": "класс C, текст готов (make_c2_texts.py); ожидание до прогона: подстрока «os_implements_refused.lm2:27:23: satisfies is false in function argument» (было 21:30); A, B под const: (правило 22)",
+    "os/os_item_refused.lm2": "класс B (правило 28, 6adc2d133): историческое ожидание «os_item_refused.lm2:4:9»; текст не пишется",
+    "os/os_second_block_refused.lm2": "класс C, текст готов (make_c2_texts.py); ожидание до прогона: подстрока «os_second_block_refused.lm2:16:1: a second os block is not supported yet (the program reads one os block)» (было 12:1)",
+    "os/os_unselected_invalid.lm2": "запуск 7 без изменений; невыбранная ветвь default переведена, дубль os_one_case не читается (Q10)",
+    "native_closure_values.lm2": "класс B: нативный C-вход fn: main (int: argc; @@: argv char) — точка входа программы (вопрос Q15)",
+    "child/reserve_values.lm2": "класс B: нативный C-вход fn: main (вопрос Q15)",
+    "mail/post_transport.lm2": "класс B: нативный C-вход fn: main (вопрос Q15)",
+    "manager/running_values.lm2": "класс B: нативный C-вход fn: main (вопрос Q15)",
+    "call/status_transport.lm2": "класс B: нативный C-вход fn: main (вопрос Q15)",
+})
+
+
+BATCH += [  # libraries: class B by Q4 (C ABI, machine export), cards were missing for lib_b, lib_c, lib_m
+    ("lib/lib_b.lm2", "B", "библиотека (C ABI): класс B по Q4", "Q4", "—"),
+    ("lib/lib_c.lm2", "B", "библиотека (C ABI): класс B по Q4", "Q4", "—"),
+    ("lib/lib_m.lm2", "B", "библиотека (машинный экспорт): класс B по Q4", "Q4", "—"),
+]
+
+BATCH2 = [  # partia 02 (SONNET-HAIKU-TESTMIG-20261129-10..13; rules 22, 25, 26, 28, 29 ce4d92b17)
+    ("os/os_implements.lm2", "A", "правило 22: A и B в const:; ветви os с take_case", "Q10 (правило 28)", "take_case, A, B"),
+    ("os/os_signatures_differ.lm2", "A", "разные сигнатуры в ветвях; throws в CODE (правило 4)", "Q10 (правило 28)", "size_case, pair_case, check_case"),
+    ("os/os_throws.lm2", "A", "throws в ветвях; run_case с --- и catch", "Q10 (правило 28)", "check_case, run_case"),
+    ("os_twins/sub_call_os.lm2", "A", "sub в ветви; состояние sub_call_state (правило 25)", "Q10 (правило 28)", "sub_call_state, tick_case, count_case"),
+    ("os_twins/hidden_input_os.lm2", "A", "чтение корневого поля base в теле ветви", "Q10 (правило 28)", "get_case"),
+    ("os_twins/hidden_input_unit.lm2", "A", "чтение корневого поля base в теле области", "нет", "get_case"),
+    ("os_twins/recursion_os.lm2", "A", "рекурсия в ветви через fact_case (правило 6)", "Q10 (правило 28)", "fact_case"),
+    ("os_twins/recursion_unit.lm2", "A", "рекурсия через fact_case (правило 6)", "нет", "fact_case"),
+    ("os_twins/root_path_read_os.lm2", "A", "явный State, mix_case в ветвях (правило 26)", "Q10 (правило 28)", "State, mix_case"),
+    ("os_twins/root_path_read_unit.lm2", "A", "явный State, mix_case (правило 26)", "нет", "State, mix_case"),
+    ("suite/entry_large.lm2", "A", "run_case; вход без изменений", "нет", "run_case"),
+    ("suite/entry_negative.lm2", "A", "run_case; вход без изменений", "нет", "run_case"),
+    ("os/os_duplicate_refused.lm2", "A", "правило 29 (ce4d92b17): повторное объявление затеняет; короткое имя даёт второе (2)", "Q14 (физическое вхождение по индексу)", "os_one_case (две области с одним именем)"),
+    ("os/os_bodies.lm2", "B", "вызов более раннего метода ветви в более позднее объявление той же ветви", "Q19, Q10 (правило 28)", "—"),
+    ("os/os_callable_result.lm2", "B", "результат метода — callable (fn-заголовок в месте результата)", "Q17", "—"),
+    ("os/os_requirements.lm2", "B", "формалы callable: inc: g и op(fn: ...)", "Q17", "—"),
+    ("os_twins/callable_value_os.lm2", "B", "callable как значение: os_note: q; node-запись в корень", "Q17, Q18", "—"),
+    ("os_twins/callable_value_unit.lm2", "B", "callable как значение в корне; node-запись", "Q17", "—"),
+    ("os_twins/calls_unit_below_os.lm2", "B", "вызов метода, объявленного ниже (helper)", "Q18", "—"),
+    ("os_twins/calls_unit_below_unit.lm2", "B", "вызов метода, объявленного ниже (helper)", "Q18", "—"),
+    ("os_twins/forward_header_os.lm2", "B", "forward-заголовок выше определения", "Q18", "—"),
+    ("os_twins/forward_header_unit.lm2", "B", "forward-заголовок выше определения", "Q18", "—"),
+    ("os_twins/method_above_os.lm2", "B", "метод выше вызывает метод ниже", "Q18", "—"),
+    ("os_twins/method_above_unit.lm2", "B", "метод выше вызывает метод ниже", "Q18", "—"),
+    ("os_twins/named_call_below_os.lm2", "B", "именованная Structure вызывает метод ниже; node-запись в корень", "Q18", "—"),
+    ("os_twins/named_call_below_unit.lm2", "B", "именованная Structure вызывает метод ниже; node-запись в корень", "Q18", "—"),
+    ("os_twins/root_colon_above_os.lm2", "B", "вызов os_bump: 3 выше объявления", "Q18", "—"),
+    ("os_twins/root_colon_above_unit.lm2", "B", "вызов os_bump: 3 выше объявления", "Q18", "—"),
+    ("os_twins/root_vertical_above_os.lm2", "B", "вертикальный вызов выше объявления", "Q18", "—"),
+    ("os_twins/root_vertical_above_unit.lm2", "B", "вертикальный вызов выше объявления", "Q18", "—"),
+    ("rr2/unit_rr2_qualified_merge_callable.lm2", "B", "callable-поле Box и merge в методе", "Q17, Q22", "—"),
+    ("rr2/unit_rr2_qualified_merge_immutable.lm2", "B", "merge в теле метода, квалификаторы, запись через результат", "Q22", "—"),
+    ("cdoor/define_struct_tm.lm2", "B", "@c.L2Tm с точечным типом; запись полей через указатель", "Q20", "—"),
+    ("sha/sha256_vectors.lm2", "B", "внешний вызов sha256_bytes из другого модуля; формал @: data char", "Q21", "—"),
+]
+BATCH_NO = {entry[0]: "02" for entry in BATCH2}
+ROUND02_TEXTS = [  # translated texts of batch 02 (make_b2_texts.py)
+    "os/os_implements.lm2", "os/os_signatures_differ.lm2", "os/os_throws.lm2", "os_twins/sub_call_os.lm2",
+    "os_twins/hidden_input_os.lm2", "os_twins/hidden_input_unit.lm2", "os_twins/recursion_os.lm2",
+    "os_twins/recursion_unit.lm2", "os_twins/root_path_read_os.lm2", "os_twins/root_path_read_unit.lm2",
+    "suite/entry_large.lm2", "suite/entry_negative.lm2", "os/os_duplicate_refused.lm2",
+]
+ROUND02_COPIES = [  # selfbuild copies with the same code as the batch 02 text
+    "os/os_implements.lm2", "os/os_signatures_differ.lm2", "os/os_throws.lm2", "os_twins/sub_call_os.lm2",
+    "os_twins/hidden_input_os.lm2", "os_twins/hidden_input_unit.lm2", "os_twins/recursion_os.lm2",
+    "os_twins/recursion_unit.lm2", "suite/entry_large.lm2", "suite/entry_negative.lm2",
+]
 
 
 def registry():
@@ -231,7 +319,7 @@ def main():
     rows = registry()
     cards = []
     counts = {}
-    for path, cls, reason, questions, area in BATCH:
+    for path, cls, reason, questions, area in BATCH + BATCH2:
         rel = f"{LIST_ROOT}/{path}"
         data = show(rel)
         text = data.decode("utf-8")
@@ -251,7 +339,7 @@ def main():
             "class": cls,
             "area_names": area,
             "question": questions,
-            "batch": "01",
+            "batch": BATCH_NO.get(path, "01"),
         })
     with (OUT / "cards.tsv").open("w", encoding="utf-8", newline="\n") as handle:
         writer = csv.DictWriter(handle, fieldnames=["path", "base_sha256", "registration", "expected", "forms", "class",
@@ -272,10 +360,17 @@ def main():
     for path in ("cdoor/c_call_one_actual.lm2", "bits/bit_values.lm2", "os_twins/sub_call_unit.lm2",
                  "os/os_select_only.lm2", "os/os_walk_values.lm2", "rr2/unit_rr2_qualified_merge_root.lm2",
                  "bits/bit_mixed_refused.lm2", "bits/bit_reference_refused.lm2", "os/os_unknown_name_refused.lm2",
-                 "os/os_branch_head_refused.lm2"):
+                 "os/os_branch_head_refused.lm2", "os/os_branch_twice_refused.lm2",
+                 "os/os_implements_refused.lm2", "os/os_second_block_refused.lm2",
+                 "os/os_unselected_invalid.lm2"):
         data = show(f"{LIST_ROOT}/{path}")
         written = (OUT / "batches/01" / LIST_ROOT / path).read_bytes()
         batch_lines.append((f"{LIST_ROOT}/{path}", sha(data), sha(written), "правка по правилу 9 (make_b0_texts.py)"))
+
+    for path in ROUND02_TEXTS:
+        data = show(f"{LIST_ROOT}/{path}")
+        written = (OUT / "batches/02" / LIST_ROOT / path).read_bytes()
+        batch_lines.append((f"{LIST_ROOT}/{path}", sha(data), sha(written), "партия 02 (make_b2_texts.py)"))
 
     consumers = predef_consumers()
     with (OUT / "predef-consumers.tsv").open("w", encoding="utf-8", newline="\n") as handle:
@@ -303,11 +398,18 @@ def main():
     receipt += ["", "## Пары части 6 (batches/06/selfbuild/tests/, сведённые пары)", "",
                 "| путь | SHA-256 текста |", "| --- | --- |"]
     for sb in ("bits/bit_values.lm2", "cdoor/c_call_one_actual.lm2", "os/os_select_only.lm2", "os_twins/sub_call_unit.lm2",
-               "os/os_walk_values.lm2"):
+               "os/os_walk_values.lm2", "bits/bit_mixed_refused.lm2", "bits/bit_reference_refused.lm2",
+               "os/os_unknown_name_refused.lm2", "os/os_branch_head_refused.lm2", "os/os_branch_twice_refused.lm2",
+               "os/os_implements_refused.lm2",
+               "os/os_second_block_refused.lm2", "os/os_unselected_invalid.lm2"):
+        target = OUT / "batches/06/selfbuild/tests" / sb
+        receipt.append(f"| selfbuild/tests/{sb} | {sha(target.read_bytes())} |")
+    for sb in ROUND02_COPIES:
         target = OUT / "batches/06/selfbuild/tests" / sb
         receipt.append(f"| selfbuild/tests/{sb} | {sha(target.read_bytes())} |")
     receipt += ["", "## Файлы расписки", ""]
     for name in ("cards.tsv", "predef-consumers.tsv", "consumers.md", "questions.md", "make_batch01.py", "make_b0_texts.py",
+                 "make_c_texts.py", "make_c2_texts.py", "make_b2_texts.py", "make_selfbuild_walk.py",
                  "walk_predef.py", "reach-predef.tsv", "reach-predef-summary.txt", "pairs06.py", "pairs-06.md"):
         path = OUT / name
         if path.exists():

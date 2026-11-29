@@ -1,0 +1,51 @@
+# The same method names with other signatures in the branches (L2 section 20; the author, LMX_blog/2026-10-23.md):
+# another result type (os_size), other formal types, names and order (os_pair), declared throw exits in one branch
+# only (os_check). Nothing compares the branches: the root's calls are admitted by the selected branch's
+# declarations alone -- on win os_size(3) is 3 and os_pair(2 1) is 2 + 1 -- and the default branch, whose os_pair
+# takes (size_t: k; int: m), is not translated here. Exit 3 + 3 + 1 = 7.
+os:
+    win:
+        const:
+            size_case:
+                int: n
+                return: int
+                os_size:
+                    return: n
+            pair_case:
+                int: n
+                size_t: k
+                return: int
+                os_pair:
+                    return: n + (cast: (int) k)
+            check_case:
+                int: n
+                return: int
+                os_check:
+                    throws: Bad
+                    if: n < 0
+                        throw: Bad(n)
+                    return: n
+    default:
+        const:
+            size_case:
+                int: n
+                return: unsigned
+                os_size:
+                    return: (cast: (unsigned) n)
+            pair_case:
+                size_t: k
+                int: m
+                return: int
+                os_pair:
+                    return: m
+            check_case:
+                char: c
+                return: int
+                os_check:
+                    return: 0
+end: os
+int: a size_case\os_size(3)
+int: b pair_case\os_pair(2 1)
+int: code (a + b + 1)
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

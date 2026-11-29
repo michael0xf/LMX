@@ -142,6 +142,21 @@ Cursor/MIX и `py.*`. План — [следующий срез общего P0]
    candidate : exit 1 | L1 1 lines | l2trans parse error 6 at 2:11: surface head without a name after its prefix
 ```
 
+## Широкие проверки набора
+
+Последовательность `seq05` того же набора после публикации, по [политике компонентной сборки](../../../to_fable2_fast_build.md):
+на копии стадии (`stage-p0a3-03-wide`) и на чистой стадии `stage-p0a3-03-pure`, сделанной из неё, 23:00–00:06; стадия
+зарегистрированной связки `foreign-heads-p0a303` осталась нетронутой. Ожидание каждой строки: равно базе
+`coder-p0a205` (расписки базы — `p0mix-a2/a2-05/accept/`). Все части равны базе.
+
+| Проверка | Результат | Расписка (`p0mix-a3/a3-03/accept/`) |
+| --- | --- | --- |
+| Полный список (`tests/full-suite.tsv`) | SUITE 237 rows, 48 failures (EXIT 30, L2 16, RUN 2); 1643 строки вердиктов равны базе как мультимножество; 48 строк отказов равны как мультимножество после свёртки пути каталога приёмки | `full/failures.tsv`, `full-compare.out` |
+| Самопроверки ядра | SUITE 17 rows, 0 failures | `selftests/` |
+| Набор графа | 665 вердиктов; сравнение с вердиктами базы: equal 665, changed 0, missing 0 (зелёные с обеих сторон 502, красные 163) | `graph-verdicts-vs-p0a205.tsv`, `graph/graph-compare.tsv` |
+| Самосборка: `bootstrap quick` на чистой стадии `stage-p0a3-03-pure` | BOOTSTRAP quick 0 failures; два поколения целиком | `g12/bootstrap-quick.log` |
+| Фиксированная точка G1 = G2 | SAME ×5, EXE-SAME ×3 (PE без двух меток времени: 0 различающихся байт); потреблённые входы 372 = 372, манифесты равны | `g12-compare.out` |
+
 ## Расписки
 
 Кандидат 3 — стадия `build2/coder-grammar-20261127/stage-p0a3-03`, метка `coder-p0a303`, собран от набора `coder-p0a205`

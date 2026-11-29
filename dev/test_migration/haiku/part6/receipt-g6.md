@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g6 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 8, B 7, C 5; B без попытки: 0.
+Итог: A 8, B 3, C 5; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -19,13 +19,13 @@
 | select_form_before_effect.lm3 | run 5 | run 5 | control exits 0 | C | control select_form_before_effect.control.lm3 exits 0; cause: unknown name z before the effect | line 22: f(tick(); z := 3) |
 | select_group_receiver.lm3 | PASS | PASS | значения совпали | A | - | - |
 | select_named_reverse_effects.lm3 | PASS | PASS | значения совпали | A | - | - |
-| select_named_whole.lm3 | PASS | run answered 4 | нет .expected | B | повторное имя области (f_case дважды): правило 29 затеняет перегрузку; перевод не выбирает нужную (-54); вердикт: exit 0 ok; попытка 4, переименование 5 | f_case повторно (d55/select_named_whole.rn.lm3) |
-| select_nested_carried.lm3 | PASS | run answered 5 | нет .expected | B | повторное имя области (f_case дважды): правило 29 затеняет перегрузку; перевод не выбирает нужную (-54); вердикт: k_case, h_case, g_case повторно; вердикт exit 0 ok (-54) | k_case, h_case, g_case повторно |
-| select_nested_inner_ambiguous.lm3 | run 3 | run answered 5 | нет .expected | B | повторное имя области (f_case дважды): правило 29 затеняет перегрузку; перевод не выбирает нужную (-54); вердикт: h_case, g_case повторно; вердикт exit 0 ans3 (отказ 3 ожидается) (-54) | h_case, g_case повторно |
+| select_named_whole.lm3 | PASS | история (черновик удалён) | история | D | история: перегрузка по сигнатуре под одним именем снята (правило 29, -56): тест выбора между объявлениями f не переписывается переименованием; черновик удалён | - |
+| select_nested_carried.lm3 | PASS | история (черновик удалён) | история | D | история: перегрузка по сигнатуре под одним именем снята (правило 29, -56): тест выбора между объявлениями f не переписывается переименованием; черновик удалён | - |
+| select_nested_inner_ambiguous.lm3 | run 3 | история (черновик удалён) | история | D | история: перегрузка по сигнатуре под одним именем снята (правило 29, -56): тест выбора между объявлениями f не переписывается переименованием; черновик удалён | - |
 | select_opened_name_field.lm3 | run 3 | run answered 4 | нет .expected | B | вердикт exit 0 ans3 (отказ 3 ожидается); попытка 4, не локализовано (-54) | не найден |
 | select_opened_one.lm3 | PASS | PASS | значения совпали | A | - | - |
 | select_opened_two.lm3 | PASS | PASS | значения совпали | A | - | - |
-| select_opened_value_field.lm3 | PASS | run answered 4 | нет .expected | B | повторное имя области (f_case дважды): правило 29 затеняет перегрузку; перевод не выбирает нужную (-54); вердикт: exit 0 ok; попытка 4, переименование 4 | f_case повторно |
+| select_opened_value_field.lm3 | PASS | история (черновик удалён) | история | D | история: перегрузка по сигнатуре под одним именем снята (правило 29, -56): тест выбора между объявлениями f не переписывается переименованием; черновик удалён | - |
 | select_operator_long.lm3 | run 4 | run 4 | control exits 0 | C | control select_operator_long.control.lm3 (int formal, operator kept) exits 0; cause: long formal admission | line 17: fn f (long: a) |
 
 ## Классы A в batches
@@ -61,12 +61,8 @@
 - 35f45b6b538d1cd04ed1a4680348fc461248ca6107207e24c4fa51151310a23b  part6/attempts/g6/select_form_before_effect.lm3  (класс C)
 - 434a9ba4124d95ee230672a33ad12ac87bbcfaf97da6527051619b1236edbf9f  part6/attempts/g6/select_group_receiver.lm3  (класс A)
 - ebfbfec55f392986a7b0b7fd343e7337da2720159d7e5db2099df94c9f0d72b7  part6/attempts/g6/select_named_reverse_effects.lm3  (класс A)
-- ac4251fd269a779a6a7cdb5801d7e308dea09637cb33fed79b994ce704c53d40  part6/attempts/g6/select_named_whole.lm3  (класс B)
-- a755e7c8b1e113a848afa5cc6dc86975e7f1a10228d7115cd1c9b264ca926e1d  part6/attempts/g6/select_nested_carried.lm3  (класс B)
-- b3592a37073773f35d4c9c6f29b3e542abbf720afea76ba2344274f96a695de8  part6/attempts/g6/select_nested_inner_ambiguous.lm3  (класс B)
 - 5d56c02b2e91df873b7dc8314afbdfa69ee6ebfd5b3c51b911d8e06e17def416  part6/attempts/g6/select_opened_name_field.lm3  (класс B)
 - e575175fae5a4061770eb741a89c6253458f6a82265da41919cbaa4beb1f8ebb  part6/attempts/g6/select_opened_one.lm3  (класс A)
 - 0dc27a855441da452e2aeaf8a9b38b93f842f2bba538f201e871a0db3407b76e  part6/attempts/g6/select_opened_two.lm3  (класс A)
-- 1ac3d6cce56ccfc823123053fdf5b0592c4cccb30339b735380f9d2fbef7d8eb  part6/attempts/g6/select_opened_value_field.lm3  (класс B)
 - 730cb80a985091c961d79cc4f4039912e6bb800702b05f6765bf7f5c6118e522  part6/attempts/g6/select_operator_long.lm3  (класс C)
-- 76f761b68837038354205cb2728f4822b3c1a5654e66ac264aeea51a94cc1798  part6/attempts/g6/decision.tsv
+- 75659a9aadffc70774155f702c1a15cf3f7c3a6c08bb41c3f8c485fc33e1c9ce  part6/attempts/g6/decision.tsv

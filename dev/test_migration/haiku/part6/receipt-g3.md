@@ -9,9 +9,9 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | path_write_native_level2.lm2 | PASS | run 3 | нет .expected | B | ограничение интерпретатора: присваивание адреса в ссылочное поле записи через путь (Source\p := @(Target\y)) даёт 3; объявление @int: p @Target\y в записи проходит (d53/ref_decl_record.min.lm3); старая база PASS | Source\p := @(Target\y) в main (d53/loc/m1.lm3) |
 | path_write_replaces_one_cell.lm3 | PASS | PASS | значения совпали | A | - | - |
-| physical_reference_int_refused.lm3 | run 3 | run answered 4 | дамп совпадает с .expected | B | вопрос к набору: перевод даёт отказ 4 (как в комментарии базы; база 3 из-за старой формы); дамп совпадает с .expected (before 1, after 0, calls 0); вердикт exit 1 ans3 (-54/-55) | Bad\Types() при @int: p (d55/phys_int.lm3) |
+| physical_reference_int_refused.lm3 | run 3 | run answered 4 | дамп совпадает с .expected | B | код 4 совпадает с pin (graph-full: 1 1 4) и с комментарием базы; контроль не найден (варианты Bad @int: p 99 дают 3, @int: q @Bad\p дают 4); дамп = .expected (-56) | Types: @int: p (d55/phys_int.lm3) |
 | physical_reference_records.lm3 | run 3 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: first_i := \(data\ip) |
-| physical_reference_structure_refused.lm3 | run 3 | run answered 3 | дамп совпадает с .expected | B | вопрос к набору: перевод даёт отказ 3 (как база и вердикт); дамп совпадает с .expected (before 1, after 0, touches 1, p_checked 1, s 99); решение о ожидании набора | Bad\Types() при @A: s (d55/phys_struct.lm3) |
+| physical_reference_structure_refused.lm3 | run 3 | run answered 3 | дамп совпадает с .expected | B | ответ 3 против pin 4 (graph-full: 1 1 4); дамп = .expected (before 1, after 0, touches 1, p_checked 1, s 99) -- B (-56) | Bad\Types() при @A: s (d55/phys_struct.lm3) |
 | place_missing_selector_reached.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 20: p(v := data\other) |
 | place_reference_launch.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 35: int: seen main\data\seen |
 | place_reference_unknown.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: p(v := data\other) |
@@ -59,4 +59,4 @@
 - d06fdd4b4ee9679a4faa15f80b20331b88de248dd89646b2f2cc70ddb91a70d7  part6/attempts/g3/private_path_write.lm3  (класс B)
 - 1f4939875ef48d1d6ba73c2e8cf073e3bed1d36e6614c79c31b3c6f0be310511  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
 - fb1b47ccc3a7c405b4436db38fffa841d81544a5e8cc038f73ff0503ed2fafa5  part6/attempts/g3/received_assignment_snapshots.lm3  (класс B)
-- cd0f2f5bb323c1314007b7120d5bc5d4986abbb6944a73f9429ef066d191c37b  part6/attempts/g3/decision.tsv
+- 32c0e88b60dd9cf306280bf356ae1d044825630125b6cd73475d9ab8f7a66be2  part6/attempts/g3/decision.tsv

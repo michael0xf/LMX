@@ -1,0 +1,17 @@
+# Формы fncall(F) и формал F с полями return/code сохранены как написаны (предмет — раскрытие fncall).
+@: Observed (
+    int: seen 0
+)
+@: Self (
+    return: int
+    Self(
+        return: 7
+    )
+)
+@: MainArea (
+    F(Self\return; Self\code)
+    main(
+        Observed\seen := fncall(F)
+    )
+)
+MainArea\main()

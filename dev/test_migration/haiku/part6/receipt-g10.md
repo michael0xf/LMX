@@ -12,7 +12,7 @@
 
 ## Хэши (SHA-256)
 
-- 548262af25a1592a1d8f8e2f2fe3a08789a6dcd59354aeb8a5a48b1ff93a7534  dev/test_migration/haiku/part6/cards.tsv
+- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
 - d6470ded897f3fed0d3739e24176f56334994c7b94c86f7097f9c2bca276f1f1  selfbuild/tests/graph/whole_empty.lm3
 - 5fcd71a6e57f48a6e902971a2c46a4be6da773241eedb3dff240cff978bf55d7  selfbuild/tests/graph/whole_kind.lm3
 - 0887504365d993a1c0286faaa3e23dffcea36f3d865942e1ea6d11fdf7e3bb7e  selfbuild/tests/graph/whole_missing.lm3

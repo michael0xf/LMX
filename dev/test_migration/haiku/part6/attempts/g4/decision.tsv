@@ -12,7 +12,7 @@ selfbuild/tests/graph/receiver_name_refused.lm3	receiver_name_refused.lm3	run 5	
 selfbuild/tests/graph/receiving_bare_read.lm3	receiving_bare_read.lm3	run 3	run 5	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 15: node\calls := node\calls + 1
 selfbuild/tests/graph/receiving_group_roles.lm2	receiving_group_roles.lm2	run 3	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 13: node\effects := node\effects + 1
 selfbuild/tests/graph/receiving_names.lm2	receiving_names.lm2	PASS	PASS	значения расходятся	B	код/фаза/значения: база PASS, попытка PASS; значения расходятся	не локализован (старые формы не найдены)
-selfbuild/tests/graph/receiving_unknown_door.lm2	receiving_unknown_door.lm2	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/receiving_unknown_door.lm2	receiving_unknown_door.lm2	PASS	PASS	контроль: вызов из корня даёт run answered 3 (неизвестное имя)	A	-	-
 selfbuild/tests/graph/receiving_whole_read.lm3	receiving_whole_read.lm3	run 3	run 4	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 11: node\calls := node\calls + 1
 selfbuild/tests/graph/receiving_whole_read_list.lm3	receiving_whole_read_list.lm3	run 5	run 4	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 11: node\calls := node\calls + 1
 selfbuild/tests/graph/reference_alias.lm3	reference_alias.lm3	PASS	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 26: c1 := f1\data\calls

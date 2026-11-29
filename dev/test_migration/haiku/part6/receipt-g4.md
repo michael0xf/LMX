@@ -20,7 +20,7 @@
 | receiving_bare_read.lm3 | run 3 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 15: node\calls := node\calls + 1 |
 | receiving_group_roles.lm2 | run 3 | run 3 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 13: node\effects := node\effects + 1 |
 | receiving_names.lm2 | PASS | PASS | значения расходятся | B | код/фаза/значения: база PASS, попытка PASS; значения расходятся | не локализован (старые формы не найдены) |
-| receiving_unknown_door.lm2 | PASS | PASS | значения совпали | A | - | - |
+| receiving_unknown_door.lm2 | PASS | PASS | контроль: вызов из корня даёт run answered 3 (неизвестное имя) | A | - | - |
 | receiving_whole_read.lm3 | run 3 | run 4 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 11: node\calls := node\calls + 1 |
 | receiving_whole_read_list.lm3 | run 5 | run 4 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 11: node\calls := node\calls + 1 |
 | reference_alias.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 26: c1 := f1\data\calls |
@@ -30,7 +30,7 @@
 
 ## Классы A в batches
 
-- 7018c722739f6f2b403597ee3e8c6cbd82b51567ed62d35b4b610c659fee222b  batches/g4/selfbuild/tests/graph/receiving_unknown_door.lm2
+- 3cb53cfe4b948ed6514dc49ad1136a2fc8a24e3121eb046f0f53c0344b7333e3  batches/g4/selfbuild/tests/graph/receiving_unknown_door.lm2
 
 ## Контроли класса C
 
@@ -52,11 +52,11 @@
 - d3571a2d5241192450c3e4c1194d8c5da4599ff4e121bb54f00bd70fdaf6468b  part6/attempts/g4/receiving_bare_read.lm3  (класс B)
 - d843cc10bb65f6b62b4d71f747fbe02f9a130b8ad15ba25d6df6b4b23409f8c9  part6/attempts/g4/receiving_group_roles.lm2  (класс B)
 - 6f8ba0b87fc543606ee9005cee3f816f77675f5256fe90a420ef98efac98548d  part6/attempts/g4/receiving_names.lm2  (класс B)
-- 7018c722739f6f2b403597ee3e8c6cbd82b51567ed62d35b4b610c659fee222b  part6/attempts/g4/receiving_unknown_door.lm2  (класс A)
+- 3cb53cfe4b948ed6514dc49ad1136a2fc8a24e3121eb046f0f53c0344b7333e3  part6/attempts/g4/receiving_unknown_door.lm2  (класс A)
 - b1f708e0c2b5d09b1c504d3b703cee9903eee83e21bfc0adb10d7f5a3109ec7c  part6/attempts/g4/receiving_whole_read.lm3  (класс B)
 - 767c8a7519f6ec7b2d0382165ce4bec36e3f914b55671870ab6d8dc8fdb3db0f  part6/attempts/g4/receiving_whole_read_list.lm3  (класс B)
 - a2d2cd12570254de45f4e59405d54ac6b3c44658f94180f35755c1b0a0fd9baa  part6/attempts/g4/reference_alias.lm3  (класс B)
 - 246cd22307fa1a12f69502ca1aa47aa1c480adf6568b826046b58c131c81f78b  part6/attempts/g4/reference_int_work.lm3  (класс B)
 - 3ba82c528dd91ae8967e364a7c9d309291b0d0e3de003f39c382b11f9f03254a  part6/attempts/g4/reference_model_refused.lm3  (класс B)
 - 56c734bd17e829feb7edf37352854adc3866c7ac26562b2eb987ba6e12a6e401  part6/attempts/g4/reference_number_refused.lm3  (класс B)
-- 079372290e587b37a79b10aedd2bd88700a5e34bbb8de5f3d2223914b647bd62  part6/attempts/g4/decision.tsv
+- 7a083872d892f1bb9542a21fa7fb71394cd2763905364df9fe35e6d436101649  part6/attempts/g4/decision.tsv

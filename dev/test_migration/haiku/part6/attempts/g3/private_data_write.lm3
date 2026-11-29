@@ -1,22 +1,26 @@
-# The field marker must survive the ordinary GraphTool image. Its value is readable lexically and explicitly;
-# no dynamic source takes it, and where a method sees it lexically no dynamic source replaces it (book #binding-decisions).
-@: Library (
-    private: (int: x 10)
-    fn: read () int
-    return: x
-)
+# The field marker is removed (rule 13); the lexical binding of Library and the explicit read Library\x (rule 20).
+# Values kept: CodePrivate 21 * 100 + 10 = 2110, DataPrivate 2110, Library\x 10.
 @: Observed (
     int: private_result 0
     int: public_result 0
     int: library_source 0
     int: header_result 0
 )
+@: Library (
+    int: x 10
+    @: read_case (
+        return: int
+        read:
+            return: x
+        end: read
+    )
+)
 @: CodePrivate_case (
     return: int
     CodePrivate:
-        private: (int: x 20)
+        int: x 20
         x := 21
-        return: x * 100 + Library\read()
+        return: x * 100 + Library\read_case\read()
     end: CodePrivate
 )
 @: CodePublic_case (
@@ -24,15 +28,14 @@
     CodePublic:
         int: x 20
         x := 21
-        return: x * 100 + Library\read()
+        return: x * 100 + Library\read_case\read()
     end: CodePublic
 )
 @: DataPrivate_case (
-    private: (int: x 20)
+    int: x 20
     return: int
     DataPrivate:
-        x := 21
-        return: x * 100 + Library\read()
+        return: x * 100 + Library\read_case\read()
     end: DataPrivate
 )
 @: main_case (
@@ -44,4 +47,3 @@
     end: main
 )
 main_case\main()
-

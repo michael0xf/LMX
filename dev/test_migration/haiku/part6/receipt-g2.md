@@ -29,7 +29,7 @@
 
 ## Хэши (SHA-256)
 
-- 548262af25a1592a1d8f8e2f2fe3a08789a6dcd59354aeb8a5a48b1ff93a7534  dev/test_migration/haiku/part6/cards.tsv
+- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
 - 9243ba332d4356081a44422738a4853d8c9b17584d09c290c5aac29e161e02da  selfbuild/tests/graph/node_unexecuted.lm3
 - 205e02c9dbf9007c17e7256c3496c504b94469e22678b1aedc00c817e8c14c21  selfbuild/tests/graph/node_vs_dynamic.lm3
 - e64d99b02177b9b5c2aa9ff93964074279370c57c18ed2c11034a4c651b681b0  selfbuild/tests/graph/node_write.lm3
@@ -56,4 +56,4 @@
 - Q-N: node из перенесённого тела (правило 21)
 - Q-O: публикация при ошибке: наблюдение в тексте не записано
 - Q-R: отказ: ожидание = наблюдаемая база прежнего текста на run_texts (класс C)
-- Q-X: база не проходит при положительном назначении (код по базе; класс B)
+- Q-X: база не проходит; назначение положительное или неясно (класс B)

@@ -94,9 +94,17 @@ def main():
             route = forms_left[0][1]
             example = f"строка {forms_left[0][2]}: {forms_left[0][3]}"
         elif base_status == "PASS" and att_status == "PASS" and vs != "значения расходятся":
-            dec = "A"
-            route = "-"
-            example = "-"
+            control = list(att_dir.glob(Path(name).stem + ".control.*"))
+            if vs == "нет .expected" and not control:
+                dec = "B"
+                route = "наблюдения нет: ни .expected, ни контроля (правило -40)"
+                example = "не локализован: проба/контроль не написаны"
+            else:
+                dec = "A"
+                route = "-"
+                example = "-"
+                if control and vs == "нет .expected":
+                    vs = "контроль " + control[0].name
         elif base_status != "PASS" and att_status != "PASS" and base_ans == att_ans:
             dec = "C"
             route = "-"

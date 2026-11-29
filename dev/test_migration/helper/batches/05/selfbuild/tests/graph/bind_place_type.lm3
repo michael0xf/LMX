@@ -1,0 +1,45 @@
+# One LMX type T in every binding mode (§3): typeof(@x) is int (2) for autofill, the transparent place and the
+# fallback copy; the transport pointer is not seen. (typeof of an int place refuses: base row typeof_value.)
+@: Observed (int: seen 0)
+@: OwnArea (
+    int: x
+    return: int
+    own(
+        return: typeof(@x)
+    )
+)
+@: FreeArea (
+    return: int
+    free(
+        return: typeof(@x)
+    )
+)
+@: RelayArea (
+    return: int
+    relay(
+        return: FreeArea\free()
+    )
+)
+@: MiddleArea (
+    return: int
+    middle(
+        return: RelayArea\relay()
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: a OwnArea\own()
+        int: b FreeArea\free()
+        int: c MiddleArea\middle()
+        return: a * 10000 + b * 100 + c
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

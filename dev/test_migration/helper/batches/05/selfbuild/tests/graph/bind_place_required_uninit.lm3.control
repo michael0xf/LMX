@@ -1,0 +1,24 @@
+# CONTROL: the refused construction is fixed - exit 0 with the former value expected.
+# the line refuses 5, as a read of it does.
+@: Observed (int: seen 0)
+@: ConnectedArea (
+    return: int
+    connected(
+        required: value
+        return: 1
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: value 3
+        return: ConnectedArea\connected()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

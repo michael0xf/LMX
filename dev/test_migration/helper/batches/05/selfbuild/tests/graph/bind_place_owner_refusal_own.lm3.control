@@ -1,0 +1,17 @@
+# CONTROL: the refused construction is fixed - exit 0 with the former value expected.
+@: Observed (int: seen 0)
+@: CallerArea (
+    int: missing 4
+    int: x missing + 1
+    return: int
+    caller(
+        return: x
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

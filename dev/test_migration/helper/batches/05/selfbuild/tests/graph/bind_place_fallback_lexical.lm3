@@ -1,0 +1,30 @@
+# The former binding stays the lowest source with its own copy (R01, R02, book #binding-fallback): the immediate caller relay has
+# no x, so inner copies outer's x; the write changes the copy, outer keeps 5.
+@: Observed (int: seen 0)
+@: InnerArea (
+    return: int
+    inner(
+        x := 9
+        return: x
+    )
+)
+@: RelayArea (
+    return: int
+    relay(
+        return: InnerArea\inner()
+    )
+)
+@: OuterArea (
+    return: int
+    outer(
+        int: x 5
+        int: r RelayArea\relay()
+        return: x * 100 + r
+    )
+)
+@: MainArea (
+    main(
+        Observed\seen := OuterArea\outer()
+    )
+)
+MainArea\main()

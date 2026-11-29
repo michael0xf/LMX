@@ -1,0 +1,24 @@
+# A failure in the initializer of a caller's place read transparently is the caller's failure (Р110 item 4):
+# missing is not the caller's name -- the reader's own missing is not seen -- the read refuses 3.
+@: Observed (int: seen 0)
+@: ReaderArea (
+    return: int
+    reader(
+        int: missing 4
+        return: x
+    )
+)
+@: CallerArea (
+    int: x missing + 1
+    return: int
+    caller(
+        return: ReaderArea\reader()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

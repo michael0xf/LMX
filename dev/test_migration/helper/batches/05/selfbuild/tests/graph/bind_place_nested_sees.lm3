@@ -1,0 +1,31 @@
+# A write through the transparent place is seen at once by a nested call and by the caller; no copy-out (#binding-caller-place).
+@: Observed (int: seen 0)
+@: ProbeArea (
+    return: int
+    probe(
+        return: x
+    )
+)
+@: CalleeArea (
+    return: int
+    callee(
+        x := 9
+        int: inside ProbeArea\probe()
+        return: inside
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r CalleeArea\callee()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

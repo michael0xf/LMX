@@ -1,0 +1,37 @@
+receipt sprint -40 (промежуточная) - helper - пересмотр отложенных B по поправке -40
+
+Применено: число в full-suite — ожидаемый код, не вход (правило 22 уточнено e649da82e). Карточки партий 09-12
+с причиной «машинный вход 7 (правило 22)» пересматриваются; 14 переносов сделано, остальные 20 — следующая
+очередь (sprint40_status.md ведётся). Причины «машинный вход» у rows machine (predef/c.-имена, самопроверки
+ядра) остаются настоящими.
+
+Перенесено и ПРОШЛО (--exit по числу строки):
+- formal_default_none_refused (11) — A: --exit 7 PASS (run-393); отрицательный контроль --exit 81 ловит FAIL
+  (run-396: exit 7, expected 81) — механика send: exit / --exit подтверждена.
+- data_field_top_and_nested_control (11) — A: run-440, 12 = 5+5+2.
+- declaration_site (+ declaration_site_part, части объединены в один текст) (11) — A: run-450, 5 и 2.
+
+Перенесено, наблюдения расхождений (черновики drafts/*.dyn-refusal, класс B, «нативная игла недоступна»):
+- absent_head_return_refused (09): запуск отвечает 3 (отказ результата Structure-как-int на выполнении).
+- common_numeric_array (11): 3 — транспорт Array (индекс сквозь @: формал) отказывает.
+- comma_boundary (11): 5 — ссылочный уровень @@:/deref/индексы на корне.
+- free_name_chain (12): 5 — голое имя не находит привязку по цепочке активаций (3/65/65 недостижимы).
+- free_result_convert (12): exit 82 — неявный convert при возврате не поймал вызывающим.
+- free_graph_address (12): 5 — адрес свободного имени @ quote отказывает.
+- assign_typed_known (10): 4 — повторная типизированная запись отказывает.
+- call_throws_obligation (10): 3 — обязанность throws при call расходится.
+- address_of_local (10): 3 — адресация @/@@ через свободное имя.
+
+Причины B исправлены на настоящие (без текста):
+- composed_declares_structure (11): правило 36 — Structure в теле метода (box недостижим; корень переводится).
+- free_held_model (12): правило 38 — callable результат fn: () int.
+
+ОЧЕРЕДЬ (20 файлов, продолжаю до новых партий): absent_head_definition, assign_known, bound_order_axby,
+bound_typed_reception, call_launch_throws_obligation, callable_place_signature, copy_name_codes,
+entry_admission_order, formal_defaults, free_c_abi, free_entry_binding, free_field_places, free_held_receive,
+free_index_places, free_machine_ops, free_model_admit, free_slot_rebind, free_value_consumers, free_value_types,
+construction_private_ref (карточка 02).
+
+Итог спринта на сейчас: 3 A / 11 B-наблюдений / 2 B-причины исправлены / 20 в очереди.
+Хэши: cards.tsv ecc7289168614e4a353409b566637388f270caae706c91c420d8edb027c6231b.
+Прогоны: run-393…396, 416, 440, 450, 471, 472, 476, 498, 505, 520, 521 (значения/коды из логов тех же файлов).

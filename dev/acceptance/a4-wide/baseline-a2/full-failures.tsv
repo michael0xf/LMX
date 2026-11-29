@@ -1,0 +1,48 @@
+EXIT	callable_place_fields forced root0: gives 7	driver exit 1	callable_place_fields-forced/run-root0.log
+EXIT	callable_place_fields forced root1: gives 7	driver exit 1	callable_place_fields-forced/run-root1.log
+EXIT	callable_place_fields native root0: gives 7	driver exit 1	callable_place_fields-native/run-root0.log
+EXIT	callable_place_fields native root1: gives 7	driver exit 1	callable_place_fields-native/run-root1.log
+EXIT	explicit_data_var_field forced root0: gives 7	driver exit 1	explicit_data_var_field-forced/run-root0.log
+EXIT	explicit_data_var_field forced root1: gives 7	driver exit 1	explicit_data_var_field-forced/run-root1.log
+EXIT	explicit_data_var_field native root0: gives 7	driver exit 1	explicit_data_var_field-native/run-root0.log
+EXIT	explicit_data_var_field native root1: gives 7	driver exit 1	explicit_data_var_field-native/run-root1.log
+EXIT	free_c_abi forced root0: gives 7	driver exit 1	free_c_abi-forced/run-root0.log
+EXIT	free_c_abi forced root1: gives 7	driver exit 1	free_c_abi-forced/run-root1.log
+EXIT	free_c_abi native root0: gives 7	driver exit 1	free_c_abi-native/run-root0.log
+EXIT	free_c_abi native root1: gives 7	driver exit 1	free_c_abi-native/run-root1.log
+EXIT	held_structure_places native root0: gives 7	driver exit 1	held_structure_places-native/run-root0.log
+EXIT	held_structure_places native root1: gives 7	driver exit 1	held_structure_places-native/run-root1.log
+EXIT	numeric_unavailable_norow forced root0: gives 7	driver exit 1	numeric_unavailable_norow-forced/run-root0.log
+EXIT	numeric_unavailable_norow forced root1: gives 7	driver exit 1	numeric_unavailable_norow-forced/run-root1.log
+EXIT	numeric_unavailable_norow native root0: gives 7	driver exit 1	numeric_unavailable_norow-native/run-root0.log
+EXIT	numeric_unavailable_norow native root1: gives 7	driver exit 1	numeric_unavailable_norow-native/run-root1.log
+EXIT	place_map forced root0: gives 7	driver exit 1	place_map-forced/run-root0.log
+EXIT	place_map forced root1: gives 7	driver exit 1	place_map-forced/run-root1.log
+EXIT	place_map native root0: gives 7	driver exit 1	place_map-native/run-root0.log
+EXIT	place_map native root1: gives 7	driver exit 1	place_map-native/run-root1.log
+EXIT	place_write_form forced root0: gives 7	driver exit 1	place_write_form-forced/run-root0.log
+EXIT	place_write_form forced root1: gives 7	driver exit 1	place_write_form-forced/run-root1.log
+EXIT	place_write_form native root0: gives 7	driver exit 1	place_write_form-native/run-root0.log
+EXIT	place_write_form native root1: gives 7	driver exit 1	place_write_form-native/run-root1.log
+EXIT	unit_n4_inline_named_incompatible forced root0: gives 7	driver exit 1	unit_n4_inline_named_incompatible-forced/run-root0.log
+EXIT	unit_n4_inline_named_incompatible forced root1: gives 7	driver exit 1	unit_n4_inline_named_incompatible-forced/run-root1.log
+EXIT	unit_n4_inline_named_incompatible native root0: gives 7	driver exit 1	unit_n4_inline_named_incompatible-native/run-root0.log
+EXIT	unit_n4_inline_named_incompatible native root1: gives 7	driver exit 1	unit_n4_inline_named_incompatible-native/run-root1.log
+L2	immutable_reached_write forced: built	step 1 kind 0 exit 1	immutable_reached_write-forced/p.L2.log
+L2	immutable_reached_write native: built	step 1 kind 0 exit 1	immutable_reached_write-native/p.L2.log
+L2	source_occurrences forced: built	step 1 kind 0 exit 1	source_occurrences-forced/p.L2.log
+L2	source_occurrences native: built	step 1 kind 0 exit 1	source_occurrences-native/p.L2.log
+L2	structure_path_write forced: built	step 1 kind 0 exit 1	structure_path_write-forced/p.L2.log
+L2	structure_path_write native: built	step 1 kind 0 exit 1	structure_path_write-native/p.L2.log
+L2	sub_parts forced: built	step 1 kind 0 exit 1	sub_parts-forced/p.L2.log
+L2	sub_parts native: built	step 1 kind 0 exit 1	sub_parts-native/p.L2.log
+L2	var_own_fields forced: built	step 1 kind 0 exit 1	var_own_fields-forced/p.L2.log
+L2	var_own_fields native: built	step 1 kind 0 exit 1	var_own_fields-native/p.L2.log
+L2	var_own_nested forced: built	step 1 kind 0 exit 1	var_own_nested-forced/p.L2.log
+L2	var_own_nested native: built	step 1 kind 0 exit 1	var_own_nested-native/p.L2.log
+L2	written_form forced: built	step 1 kind 0 exit 1	written_form-forced/p.L2.log
+L2	written_form native: built	step 1 kind 0 exit 1	written_form-native/p.L2.log
+L2	written_path_form forced: built	step 1 kind 0 exit 1	written_path_form-forced/p.L2.log
+L2	written_path_form native: built	step 1 kind 0 exit 1	written_path_form-native/p.L2.log
+RUN	held_structure_places forced root0: gives 7	driver exit 3	held_structure_places-forced/run-root0.log
+RUN	held_structure_places forced root1: gives 7	driver exit 3	held_structure_places-forced/run-root1.log

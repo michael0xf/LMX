@@ -1,0 +1,106 @@
+fn: dev_sandbox_process (c.DevHeap@: heap; c.DevJson@: settings; char@: work; int: argc; char@@: argv; c.DevJson@: result) int
+    int: available c.devp_memory_mb()
+    double: minimum dev_number(dev_get(settings, "memory_start_mb"), (cast: (double) 0))
+    if: available >= 0 && (cast: (double) available) < minimum
+        dev_failed(heap, result, "Insufficient available RAM/commit for a sandbox build.", 0)
+        return: 1
+    ---
+    char@: runs dev_prop(settings, "runs", "")
+    if: runs[0] = '\0'
+        dev_failed(heap, result, "Configure the run directory before starting a sandbox build.", 1)
+        return: 1
+    char@: base dev_join_path(heap, runs, "sandbox-builds")
+    char@: suffix c.devp_run_suffix()
+    if: suffix = 0
+        dev_failed(heap, result, "Cannot name the sandbox build log.", 1)
+        return: 1
+    char@: run_dir dev_join_path(heap, base, suffix)
+    c.free(suffix)
+    if: c.devp_makedirs(base) != 0 || c.devp_mkdir(run_dir) != 0
+        dev_failed(heap, result, "Cannot create a fresh sandbox build log directory.", 1)
+        return: 1
+    char@: log_path dev_join_path(heap, run_dir, "output.log")
+    dev_pair(heap, result, "log", log_path)
+    char@: command win_cmdline(argv, argc)
+    char@@: environment c.devp_environment()
+    int: state 4
+    char@: exit_text dev_alloc(heap, 32U)
+    if: command != 0 && environment != 0
+        c.fprintf(c.stderr, "sandbox-build log: %s\n", log_path)
+        c.fflush(c.stderr)
+        int: floor_mb (cast: (int) dev_number(dev_get(settings, "memory_floor_mb"), (cast: (double) 0)))
+        state := c.devp_run(argv, command, environment, work, log_path, (cast: (double) 86400), floor_mb, 0, exit_text)
+    ---
+    c.devp_free_environment(environment)
+    c.free(command)
+    if: state = 0
+        int: child_code (cast: (int) c.strtol(exit_text, 0, 10))
+        dev_add(heap, result, "exitCode", dev_signed(heap, child_code))
+        dev_pair(heap, result, "execution", "completed")
+        if: child_code = 0
+            dev_pair(heap, result, "result", "passed")
+            return: 0
+        ---
+        dev_pair(heap, result, "result", "failed")
+        if: child_code > 0
+            return: child_code
+        return: 1
+    ---
+    if: state = 2 || state = 3
+        char@: stopped "timeout"
+        if: state = 3
+            stopped := "resourceLimit"
+        dev_pair(heap, result, "execution", stopped)
+        dev_pair(heap, result, "result", "indeterminate")
+    else:
+        dev_failed(heap, result, "Could not start or finish the sandbox build process tree.", 1)
+    ---
+    return: 1
+end: dev_sandbox_process
+
+fn: dev_sandbox_cli (c.DevHeap@: heap; char@: config_path; int: argc; char@@: argv; int: first; c.DevJson@@: answer) int
+    if: first + 3 >= argc || txt_eq(argv[first], "--cwd") = 0 || txt_eq(argv[first + 2], "--") = 0
+        return: 2
+    c.DevJson@: result dev_new(heap, 2)
+    answer[0] := result
+    dev_pair(heap, result, "operation", "sandbox-build")
+    dev_pair(heap, result, "execution", "unavailable")
+    dev_pair(heap, result, "result", "notRun")
+    char@: work dev_absolute(heap, argv[first + 1])
+    char@: program argv[first + 3]
+    char@: folded dev_fold(heap, program, c.strlen(program))
+    if: os_path_kind(work) != 2 || os_path_kind(program) != 1 || c.devp_is_absolute(program) = 0 || txt_ends(folded, ".bat") || txt_ends(folded, ".cmd")
+        dev_failed(heap, result, "Use an existing working directory and an absolute executable path.", 1)
+        return: 1
+    ---
+    char@: raw 0
+    size_t: bytes 0U
+    c.DevJson@: settings dev_load_json(heap, config_path, @ raw, @ bytes)
+    char@: issue dev_validate_config(heap, settings)
+    if: raw = 0 || issue != 0
+        dev_failed(heap, result, dev_cat(heap, "Cannot use the LMX configuration: ", config_path), 1)
+        return: 1
+    ---
+    char@: core_lock dev_prop(settings, "lock", "")
+    if: core_lock[0] = '\0'
+        dev_failed(heap, result, "Configure the main pipeline lock before starting a sandbox build.", 1)
+        return: 1
+    ---
+    char@: canonical dev_absolute(heap, core_lock)
+    char@: lock dev_join_path(heap, dev_parent_path(heap, canonical), "sandbox-build.lock.d")
+    dev_pair(heap, result, "cwd", work)
+    dev_pair(heap, result, "lock", lock)
+    # Core markers and compiler permits apply to the main pipeline. All application
+    # builds share this sibling lock, irrespective of their working directory.
+    int: locked dev_pipeline_lock(heap, 0, lock, @ issue)
+    if: locked != 0
+        dev_failed(heap, result, issue, locked = 2)
+        return: 1
+    ---
+    int: rc dev_sandbox_process(heap, settings, work, argc - first - 3, argv + first + 3, result)
+    issue := dev_pipeline_unlock(heap, lock)
+    if: issue != 0
+        dev_failed(heap, result, issue, 1)
+        return: 1
+    return: rc
+end: dev_sandbox_cli

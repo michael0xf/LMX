@@ -79,6 +79,19 @@ build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "Проверк�
 build2/lmx_dev/native/lmx-dev.exe close-window
 ```
 
+## Прикладные сборки
+
+`sandbox-build --cwd DIR -- ABSOLUTE-EXE [ARGS...]` запускает прикладную
+команду в указанном рабочем каталоге. Для всех проектов указывайте один
+`--root` с рабочей конфигурацией LMX. Слот общий для этих проектов, а
+конвейер ядра использует собственный `machine.lock.d`.
+
+Команда захватывает `sandbox-build.lock.d` рядом с lock ядра. При занятом
+слоте возвращается `unavailable/notRun`. Логи лежат под `runs/sandbox-builds`,
+путь к логу выводится до выполнения команды. Применяются пороги памяти
+рабочей конфигурации. При аварийном завершении самого `lmx-dev.exe` владелец
+остаточного lock записан в `lmx-dev-owner.json`. [Схема](../../../dev/APPLICATION_SCRIPT_SANDBOX.md)
+
 ## Ошибки и переключение
 
 У ошибки сервера есть сообщение `LMX-DEV L2 SERVER ERROR`, номер инцидента

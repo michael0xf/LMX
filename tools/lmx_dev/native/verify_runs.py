@@ -216,6 +216,65 @@ async def wait_until(predicate, seconds=10):
         await asyncio.sleep(.02)
 
 
+async def verify_sandbox_build(native, path, settings):
+    folder = path.parent
+    core_lock = Path(settings["lock"])
+    application_lock = core_lock.with_name("sandbox-build.lock.d")
+    core_marker = Path(settings["busy_markers"][0])
+    left = folder / "app one"
+    right = folder / "app two"
+    left.mkdir()
+    right.mkdir()
+    entry = folder / "fixture build.py"
+    entry.write_text(
+        "from pathlib import Path\nimport sys, time\n"
+        "Path('started.txt').write_text(sys.argv[1], encoding='utf-8')\n"
+        "if sys.argv[2] == 'wait':\n"
+        "    while not Path('finish').exists():\n"
+        "        time.sleep(0.02)\n"
+        "print(sys.argv[2])\nraise SystemExit(2 if sys.argv[2] == 'fail' else 0)\n",
+        encoding="utf-8",
+    )
+
+    async def start(work, kind):
+        return await asyncio.create_subprocess_exec(
+            *native, "--root", str(ROOT), "--config", str(path), "sandbox-build", "--cwd", str(work),
+            "--", sys.executable, "-B", str(entry), "a value with spaces \u0394", kind,
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+        )
+
+    core_lock.mkdir()
+    core_marker.touch()
+    try:
+        process = await start(left, "wait")
+        try:
+            await wait_until((left / "started.txt").exists)
+            assert application_lock.is_dir()
+            attempt = await start(right, "fail")
+            output, stderr = await asyncio.wait_for(attempt.communicate(), 12)
+            assert attempt.returncode == 1, (output, stderr)
+            refused = json.loads(output)
+            assert refused["execution"] == "unavailable" and refused["result"] == "notRun"
+            assert "Pipeline busy" in refused["message"] and not (right / "started.txt").exists()
+        finally:
+            (left / "finish").touch()
+            output, stderr = await asyncio.wait_for(process.communicate(), 12)
+        assert process.returncode == 0, (output, stderr)
+        assert (left / "started.txt").read_text(encoding="utf-8") == "a value with spaces \u0394"
+        assert Path(json.loads(output)["log"]).read_text(encoding="utf-8").strip() == "wait"
+        assert not application_lock.exists() and core_lock.exists()
+
+        process = await start(right, "fail")
+        output, stderr = await asyncio.wait_for(process.communicate(), 12)
+        assert process.returncode == 2 and b"usage:" not in stderr, (output, stderr)
+        assert json.loads(output)["exitCode"] == 2 and not application_lock.exists()
+        assert core_lock.exists()
+    finally:
+        core_marker.unlink()
+        core_lock.rmdir()
+    print("Sandbox slot: core plus one application, third refused, argv/log/exit preserved, lock released.")
+
+
 async def cancellation(left, right, settings, args, folder, native, config):
     lock = Path(settings["lock"])
     runs = Path(settings["runs"])
@@ -288,6 +347,7 @@ async def run(binary):
                 permit.unlink(missing_ok=True)
 
         persist(False)
+        await verify_sandbox_build(native, path, settings)
         async with session(python, path) as left, session(native, path) as right:
             await verify_permit_cli(python, native, left, right, path, settings)
             await same(left, right, "bootstrap", {}, ("unavailable", "notRun"), "notRun")

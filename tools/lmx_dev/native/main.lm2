@@ -309,7 +309,7 @@ fn: dev_serve (char@: repo; char@: config) int
 end: dev_serve
 
 fn: dev_usage () int
-    c.fputs("usage: lmx-dev [--root DIR] [--config FILE] COMMAND\n  serve | status | spec TOPIC [--max-chars N] [--include-history]\n  permit --seconds N --reason TEXT [--closure NAME ...]\n  close-window\n", c.stderr)
+    c.fputs("usage: lmx-dev [--root DIR] [--config FILE] COMMAND\n  serve | status | spec TOPIC [--max-chars N] [--include-history]\n  permit --seconds N --reason TEXT [--closure NAME ...]\n  close-window\n  sandbox-build --cwd DIR -- ABSOLUTE-EXE [ARGS...]\n", c.stderr)
     return: 2
 end: dev_usage
 
@@ -347,6 +347,17 @@ fn: dev_main (int: argc; char@@: argv) int
     config := dev_absolute(@ heap, config)
     if: txt_eq(command, "serve") && i = argc
         rc := dev_serve(repo, config)
+        dev_release(@ heap)
+        return: rc
+    ---
+    if: txt_eq(command, "sandbox-build")
+        rc := dev_sandbox_cli(@ heap, config, argc, argv, i, @ answer)
+        if: rc = 2 && answer = 0
+            rc := dev_usage()
+        if: answer != 0
+            dev_write(c.stdout, answer, 0)
+            c.fputc(10, c.stdout)
+        ---
         dev_release(@ heap)
         return: rc
     ---

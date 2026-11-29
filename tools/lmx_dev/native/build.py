@@ -85,7 +85,7 @@ def run():
             unicode_part(unicode_source)
             l1 = temp / "lmx-dev.lm1"
             generated = temp / "lmx-dev.c"
-            app_parts = ("main.lm2", "data.lm2", "spec.lm2", "status.lm2", "pipeline.lm2",
+            app_parts = ("main.lm2", "data.lm2", "spec.lm2", "status.lm2", "pipeline.lm2", "sandbox.lm2",
                          "runner.lm2", "run_files.lm2", "diagnostics.lm2", "incidents.lm2")
             for name in app_parts:
                 shutil.copyfile(SOURCE / name, temp / name)

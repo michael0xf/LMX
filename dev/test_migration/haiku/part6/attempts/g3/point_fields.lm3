@@ -27,30 +27,26 @@
     @: OnlyUsed (
         int: y 4
     )
-    int: reordered 0
-    int: defaulted 0
-    int: nested 0
+    @: take_case (
+        @: p Point
+        int: q 2
+        return: int
+        take:
+            return: p\y * 10 + q
+        end: take
+    )
     main:
-        @: take_case (
-            @Point: p
-            int: q 2
-            return: int
-            take:
-                return: p\y * 10 + q
-            end: take
-        )
-        data\reordered := take_case\take(Reordered, 1)
-        data\defaulted := take_case\take(OnlyUsed)
-        data\nested := take_case\take(Reordered, bump_case\bump(1))
+        Observed\reordered := take_case\take(Reordered, 1)
+        Observed\defaulted := take_case\take(OnlyUsed)
+        Observed\nested := take_case\take(Reordered, bump_case\bump(1))
     end: main
 )
 main_case\main()
-int: reordered main\data\reordered
-int: defaulted main\data\defaulted
-int: nested main\data\nested
-int: only_used_len length(main\data\OnlyUsed)
-int: reordered_len length(main\data\Reordered)
-
+int: reordered Observed\reordered
+int: defaulted Observed\defaulted
+int: nested Observed\nested
+int: only_used_len length(main_case\OnlyUsed)
+int: reordered_len length(main_case\Reordered)
 @: observe_case (
     observe:
         Observed\reordered := reordered
@@ -61,4 +57,3 @@ int: reordered_len length(main\data\Reordered)
     end: observe
 )
 observe_case\observe()
-

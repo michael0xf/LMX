@@ -8,26 +8,23 @@
         int: y 0
         int: x 0
     )
-    int: r 0
+    @: take_case (
+        @: p Point
+        int: q
+        return: int
+        take:
+            return: p\y * 10 + q
+        end: take
+    )
     main:
-        @: take_case (
-            @Point: p
-            int: q
-            return: int
-            take:
-                return: p\y * 10 + q
-            end: take
-        )
-        data\r := take_case\take(Point, 1)
+        Observed\r := take_case\take(Point, 1)
     end: main
 )
 main_case\main()
-int: r main\data\r
-
+int: r Observed\r
 @: observe_case (
     observe:
         Observed\r := r
     end: observe
 )
 observe_case\observe()
-

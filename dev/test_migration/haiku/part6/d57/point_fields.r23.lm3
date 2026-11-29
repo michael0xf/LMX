@@ -1,0 +1,66 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: reordered 0
+    int: defaulted 0
+    int: nested 0
+)
+@: Observed (
+    int: reordered 0
+    int: defaulted 0
+    int: nested 0
+    int: only_used_len 0
+    int: reordered_len 0
+)
+@: bump_case (
+    int: v
+    return: int
+    bump:
+        return: v + 1
+    end: bump
+)
+@: main_case (
+    @: Point (
+        int: y 0
+        int: x 0
+    )
+    @: Reordered (
+        int: x 999
+        int: extra 17
+        int: y 3
+    )
+    @: OnlyUsed (
+        int: y 4
+    )
+    main:
+        @: take_case (
+            @Point: p
+            int: q 2
+            return: int
+            take:
+                return: p\y * 10 + q
+            end: take
+        )
+        Observed\reordered := take_case\take(Reordered, 1)
+        Observed\defaulted := take_case\take(OnlyUsed)
+        Observed\nested := take_case\take(Reordered, bump_case\bump(1))
+    end: main
+)
+main_case\main()
+int: reordered Observed\reordered
+int: defaulted Observed\defaulted
+int: nested Observed\nested
+int: only_used_len length(main\data\OnlyUsed)
+int: reordered_len length(main\data\Reordered)
+
+@: observe_case (
+    observe:
+        Observed\reordered := reordered
+        Observed\defaulted := defaulted
+        Observed\nested := nested
+        Observed\only_used_len := only_used_len
+        Observed\reordered_len := reordered_len
+    end: observe
+)
+observe_case\observe()
+

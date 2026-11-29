@@ -1,0 +1,50 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d58/point_fields.v58.lm3 
+Observed:
+    int: reordered 31
+    int: defaulted 42
+    int: nested 32
+    int: only_used_len 1
+    int: reordered_len 3
+end: Observed
+bump_case:
+    int: v
+    return: int
+    bump:
+        return: (v + 1)
+    end: bump
+end: bump_case
+main_case:
+    Point:
+        int: y 0
+        int: x 0
+    end: Point
+    Reordered:
+        int: x 999
+        int: extra 17
+        int: y 3
+    end: Reordered
+    OnlyUsed:
+        int: y 4
+    end: OnlyUsed
+    take_case:
+        @: p Point
+        int: q 2
+        return: int
+        take:
+            return: (((p \ y) * 10) + q)
+        end: take
+    end: take_case
+    main: (:= (Observed \ reordered) take_case\take(Reordered; 1)) (:= (Observed \ defaulted) take_case\take(OnlyUsed)) (:= (Observed \ nested) take_case\take(Reordered; bump_case\bump(1)))
+end: main_case
+main_case\main()
+int: reordered (Observed \ reordered)
+int: defaulted (Observed \ defaulted)
+int: nested (Observed \ nested)
+int: only_used_len (length (main_case \ OnlyUsed))
+int: reordered_len (length (main_case \ Reordered))
+observe_case:
+    observe: (:= (Observed \ reordered) reordered) (:= (Observed \ defaulted) defaulted) (:= (Observed \ nested) nested) (:= (Observed \ only_used_len) only_used_len) (:= (Observed \ reordered_len) reordered_len)
+end: observe_case
+observe_case\observe()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2046

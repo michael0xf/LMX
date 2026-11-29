@@ -1,4 +1,7 @@
 # Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: Observed (
+    int: r 0
+)
 @: main_case (
     @: Point (
         int: y 0
@@ -7,19 +10,17 @@
     @: Candidate (
         int: x 5
     )
-    int: r 0
+    @: take_case (
+        @: p Point
+        int: q
+        return: int
+        take:
+            return: p\y * 10 + q
+        end: take
+    )
     main:
-        @: take_case (
-            @Point: p
-            int: q
-            return: int
-            take:
-                return: p\y * 10 + q
-            end: take
-        )
-        r := take_case\take(Candidate, 1)
+        Observed\r := take_case\take(Candidate, 1)
     end: main
 )
 main_case\main()
-int: r main\data\r
-
+int: r Observed\r

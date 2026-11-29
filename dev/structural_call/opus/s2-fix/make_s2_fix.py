@@ -51,6 +51,18 @@ if body.count(old_decl) != 1 or body.count(old_alloc) != 1:
 body = body.replace(old_decl, old_decl + "    size_t: room 0U\n").replace(old_alloc, new_alloc)
 text = text[:start] + body + text[end:]
 
+# The need of lmx_graph_pair_structural, in its comment (Fable, section 26, a recommendation): the next caller sizes the
+# buffers the same way.
+rep("""# refused at admission. 0, or 4 without memory; at run 0 also the answer of a description that gives no value; at run 1
+# also the answer of an evaluation or of a reception.
+fn: lmx_graph_pair_structural (""",
+"""# refused at admission. 0, or 4 without memory; at run 0 also the answer of a description that gives no value; at run 1
+# also the answer of an evaluation or of a reception. values and bindings are the caller's buffers of max(w, n) + 1
+# entries each, w the formal width of data and n the count of actuals: bindings is cleared for n + 1 entries before the
+# binding, and data with no input -- data 0 among them -- take an actual too (lmx_graph_eval_structural,
+# lmx_graph_structural_diagnosis).
+fn: lmx_graph_pair_structural (""")
+
 dst = out / "src/l2src"
 dst.mkdir(parents=True, exist_ok=True)
 io.open(dst / "lmx_graph_run.lm2", "w", encoding="utf-8", newline="").write(text)

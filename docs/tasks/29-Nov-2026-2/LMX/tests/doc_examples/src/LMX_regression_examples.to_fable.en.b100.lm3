@@ -1,0 +1,26 @@
+Sink:
+    int: x
+    return: int
+    has_value:
+        return: x != nil
+
+DynamicSink:
+    dynamic: int: x
+    return: int
+    has_value:
+        return: x != nil
+
+Checks:
+    return: int
+    lexical_receiver:
+        int: x 7
+        return: Sink\has_value()
+    dynamic_receiver:
+        int: x 7
+        return: DynamicSink\has_value()
+    explicit_lexical_receiver:
+        int: x 7
+        return: Sink\has_value(x := x)
+    explicit_dynamic_receiver:
+        int: x 7
+        return: DynamicSink\has_value(x := x)

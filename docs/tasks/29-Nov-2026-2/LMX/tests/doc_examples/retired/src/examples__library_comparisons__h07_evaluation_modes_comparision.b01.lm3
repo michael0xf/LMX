@@ -1,0 +1,49 @@
+FxLazyState:
+    @: operation 0
+    int: status 0
+    @: value 0
+
+FxLazyEngine:
+    private:
+        @: state
+        @: frame
+    return: @
+    run:
+        throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
+        if: state\status = 2
+            return: state\value
+        if: state\status = 1
+            throw: FxLazyCycle()
+        private: int: completed 0
+        finally:
+            if: completed = 0
+                state\status := 0
+        ---
+        state\status := 1
+        private: @: result FxFrameApply\apply(frame)
+        state\value := result
+        state\status := 2
+        completed := 1
+        return: result
+
+FxOnce:
+    private: @: operation
+    return: @
+    once:
+        throws: copy(FxThrows\adapter)
+        private: @: info FxKernel\signature(subject := operation)
+        private: @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        private: @: state (copy(FxLazyState))
+        state\operation := operation
+        private: @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
+        return: FxWrap\make(contract; FxLazyEngine\run; state; failures; FxFullPolicy\make(operation))
+
+FxLazy:
+    private: @: operation
+    return: @
+    lazy:
+        throws: copy(FxThrows\adapter)
+        private: @: info FxKernel\signature(subject := operation)
+        if: length(info\inputTypes) != 0
+            throw: FxArity()
+        return: FxOnce\once(operation := operation)

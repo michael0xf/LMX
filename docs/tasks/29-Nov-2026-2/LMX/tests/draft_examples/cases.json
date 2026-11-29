@@ -1,0 +1,2671 @@
+{
+  "schema": "lmx-draft-examples-cases-v1",
+  "revision": "2026-11-29",
+  "status": "DRAFT_PENDING_PRODUCTION",
+  "execution": {
+    "production_p0": "NOT_RUN",
+    "type_effect_admission": "NOT_RUN",
+    "production_runtime": "NOT_RUN",
+    "native_gate_execution": "NOT_RUN"
+  },
+  "purpose": "Exact test mirrors of all eight changed standalone external draft examples. Expected observations are pending; this manifest is not a production runtime harness.",
+  "normalization": "none: every mirror must be byte-for-byte identical to its canonical source, including all whitespace and final bytes",
+  "canonical_scope": [
+    "docs/runtime_server/examples/01_table_and_tree.lmx",
+    "docs/runtime_server/examples/02_user_ask.lmx",
+    "docs/runtime_server/examples/03_local_messages.lmx",
+    "docs/com.mtk.map/examples/message_case.lmx",
+    "docs/com.mtk.map/examples/tag_cases.lmx",
+    "docs/com.mtk.map/p0/example.lmx",
+    "docs/com.mtk.map/p0/cases.lmx",
+    "docs/core_catalog/core/wrapper_examples.lm3"
+  ],
+  "arity_contract": "The mapping records every written immediate DATA field, with written type/default, plus required inputs and declared return. It does not invent untyped @ inputs, flatten enclosing State into a Receiver, or equate declared arity with mandatory actual count.",
+  "argument_representation": "Argument JSON values are fixture descriptions or exact scalar inputs for future ordinary LMX calls. They are test metadata, not an executable protocol or a replacement LMX program.",
+  "authorities": {
+    "language": {
+      "path": "docs/spec/LMX_semantics.en.md"
+    },
+    "runtime_acceptance": {
+      "path": "docs/runtime_server/ACCEPTANCE.md",
+      "fragment": "runtime-acceptance"
+    },
+    "runtime_api": {
+      "path": "docs/runtime_server/API.md"
+    },
+    "runtime_inputs": {
+      "path": "docs/runtime_server/ACCEPTANCE.md",
+      "fragment": "runtime-test-inputs"
+    },
+    "map_readme": {
+      "path": "docs/com.mtk.map/README.md"
+    },
+    "map_validation": {
+      "path": "docs/com.mtk.map/validation/README.md"
+    },
+    "tag_cases": {
+      "path": "docs/com.mtk.map/validation/tag_cases.json"
+    },
+    "p0_cases": {
+      "path": "docs/com.mtk.map/validation/p0_cases.json"
+    },
+    "p0_contract": {
+      "path": "docs/com.mtk.map/p0/README.md"
+    },
+    "wrapper_architecture": {
+      "path": "docs/core_catalog/ARCHITECTURE.ru.md"
+    }
+  },
+  "gates": {
+    "production_lmx": {
+      "status": "NOT_RUN",
+      "description": "Accepted production P0, TYPE/effect admission, ordinary call/parent/node semantics, and L3 runtime for the current source bytes. Static mirrors do not establish this gate.",
+      "authorities": [
+        "language"
+      ]
+    },
+    "runtime_server": {
+      "status": "NOT_RUN",
+      "description": "Load the six runtime_server src modules and bind the real Service, runtime/graph ports, model provider and event/receipt endpoints required by the case.",
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ]
+    },
+    "message_delivery": {
+      "status": "NOT_RUN",
+      "description": "Already running owner/source/subscriber Message addresses, retained callbacks and real post/answer delivery; constructing a Structure is not launching a Message.",
+      "authorities": [
+        "runtime_acceptance",
+        "map_readme"
+      ]
+    },
+    "map_library": {
+      "status": "NOT_RUN",
+      "description": "Load the complete com.mtk.map common graph in the documented order, including storage, Cursor, Tag/Var and codecs when used; admit actual exceptions and sys serializers.",
+      "authorities": [
+        "map_readme",
+        "map_validation"
+      ]
+    },
+    "map_file_port": {
+      "status": "NOT_RUN",
+      "description": "Bind MapFilePort on the running file-source owner and use an admitted readable fixture path.",
+      "authorities": [
+        "tag_cases",
+        "map_readme"
+      ]
+    },
+    "p0_library": {
+      "status": "NOT_RUN",
+      "description": "Load the p0 models/reader/hooks/incremental/source operations and ordinary integration examples on the accepted map graph. The arithmetic cases alone do not require a native P0 provider.",
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ]
+    },
+    "common_p0_provider": {
+      "status": "NOT_RUN",
+      "description": "The admitted common P0 adapter uses the same parser, square-bracket delegation, continuation state, bounded marks, revision-checked preparation and publication; no alternate parser is substituted.",
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ]
+    },
+    "c99_sqrt": {
+      "status": "NOT_RUN",
+      "description": "Admit the written L2 block, real double ABI, math.h declaration and platform sqrt symbol through c.*. Bind the actual NumericDomain outcome. No function-name dispatcher or Result envelope is introduced.",
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ]
+    },
+    "native_call_trace": {
+      "status": "NOT_RUN",
+      "description": "A real call trace or equivalent supported observation must distinguish reaching c.sqrt from an earlier NumericDomain throw. Source inspection alone is not execution evidence.",
+      "authorities": [
+        "wrapper_architecture"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "runtime_table",
+      "canonical": "docs/runtime_server/examples/01_table_and_tree.lmx",
+      "mirror": "src/runtime_server/01_table_and_tree.lmx",
+      "sha256": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
+      "bytes": 1397,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "load_dependencies": [],
+      "callables": [
+        {
+          "entry": "LmxServerExampleTotal\\total",
+          "data_parent": "LmxServerExampleTotal",
+          "declared_inputs": [
+            {
+              "name": "rows",
+              "type": "[]@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "rows"
+          ],
+          "declared_return": "int"
+        },
+        {
+          "entry": "LmxServerExampleTableRead\\run",
+          "data_parent": "LmxServerExampleTableRead",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        }
+      ]
+    },
+    {
+      "id": "runtime_ask",
+      "canonical": "docs/runtime_server/examples/02_user_ask.lmx",
+      "mirror": "src/runtime_server/02_user_ask.lmx",
+      "sha256": "39b4f8b94396f91aa92fd86486bfbd661a7be95928c7b8bbc77fd7ab29b0434b",
+      "bytes": 1011,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "load_dependencies": [
+        "docs/runtime_server/src"
+      ],
+      "callables": [
+        {
+          "entry": "Chat\\ask",
+          "data_parent": "Chat",
+          "declared_inputs": [
+            {
+              "name": "service",
+              "type": "@LmxServerService",
+              "initializer": null
+            },
+            {
+              "name": "model",
+              "type": "@LmxServerModelPort",
+              "initializer": null
+            },
+            {
+              "name": "sink",
+              "type": "@LmxServerEventSinkAPI",
+              "initializer": null
+            },
+            {
+              "name": "question",
+              "type": "[]char",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 4,
+          "required_inputs": [
+            "question"
+          ],
+          "declared_return": "@LmxServerAgentJob"
+        },
+        {
+          "entry": "LmxServerExampleSink\\Receiver\\accept",
+          "data_parent": "LmxServerExampleSink\\Receiver",
+          "declared_inputs": [
+            {
+              "name": "event",
+              "type": "@LmxServerEvent",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "event"
+          ],
+          "declared_return": null
+        }
+      ]
+    },
+    {
+      "id": "runtime_messages",
+      "canonical": "docs/runtime_server/examples/03_local_messages.lmx",
+      "mirror": "src/runtime_server/03_local_messages.lmx",
+      "sha256": "289d8a8042f6357cb8786771d0f6477ccd75eb6ccfb2fefa6abc6de8368c32ce",
+      "bytes": 1572,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "load_dependencies": [
+        "docs/runtime_server/src"
+      ],
+      "callables": [
+        {
+          "entry": "LmxServerExampleLocalText\\start",
+          "data_parent": "LmxServerExampleLocalText",
+          "declared_inputs": [
+            {
+              "name": "service",
+              "type": "@LmxServerService",
+              "initializer": null
+            },
+            {
+              "name": "sink",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "source",
+              "type": "[]char",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 3,
+          "required_inputs": [
+            "service",
+            "sink",
+            "source"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "LmxServerExampleLocalGraph\\start",
+          "data_parent": "LmxServerExampleLocalGraph",
+          "declared_inputs": [
+            {
+              "name": "service",
+              "type": "@LmxServerService",
+              "initializer": null
+            },
+            {
+              "name": "sink",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "readyGraph",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 3,
+          "required_inputs": [
+            "service",
+            "sink",
+            "readyGraph"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "LmxServerExampleReceiptSink\\Receiver\\accept",
+          "data_parent": "LmxServerExampleReceiptSink\\Receiver",
+          "declared_inputs": [
+            {
+              "name": "receipt",
+              "type": "@LmxServerReceipt",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "receipt"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "LmxServerExampleReceiptSink\\Failure\\accept",
+          "data_parent": "LmxServerExampleReceiptSink\\Failure",
+          "declared_inputs": [
+            {
+              "name": "cause",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "cause"
+          ],
+          "declared_return": null
+        }
+      ]
+    },
+    {
+      "id": "map_messages",
+      "canonical": "docs/com.mtk.map/examples/message_case.lmx",
+      "mirror": "src/com.mtk.map/examples/message_case.lmx",
+      "sha256": "f140f941c1d9c0ae9eb367964a53747a63a2f74ae2e85bb5e0b674a1430f81a6",
+      "bytes": 1406,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "load_dependencies": [
+        "docs/com.mtk.map/src"
+      ],
+      "callables": [
+        {
+          "entry": "MapMessageExample\\submit",
+          "data_parent": "MapMessageExample",
+          "declared_inputs": [
+            {
+              "name": "owner",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "source",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "request",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "receipt",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "snapshotText",
+              "type": "[]char",
+              "initializer": "\"\""
+            },
+            {
+              "name": "completed",
+              "type": "int",
+              "initializer": "0"
+            }
+          ],
+          "declared_arity": 6,
+          "required_inputs": [
+            "owner",
+            "request"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "MapMessageExample\\accepted",
+          "data_parent": "MapMessageExample",
+          "declared_inputs": [
+            {
+              "name": "owner",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "source",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "request",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "receipt",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "snapshotText",
+              "type": "[]char",
+              "initializer": "\"\""
+            },
+            {
+              "name": "completed",
+              "type": "int",
+              "initializer": "0"
+            }
+          ],
+          "declared_arity": 6,
+          "required_inputs": [
+            "owner",
+            "request"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "MapMessageExample\\readSnapshot",
+          "data_parent": "MapMessageExample",
+          "declared_inputs": [
+            {
+              "name": "owner",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "source",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "request",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "receipt",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "snapshotText",
+              "type": "[]char",
+              "initializer": "\"\""
+            },
+            {
+              "name": "completed",
+              "type": "int",
+              "initializer": "0"
+            }
+          ],
+          "declared_arity": 6,
+          "required_inputs": [
+            "owner",
+            "request"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "MapMessageExample\\snapshotReceived",
+          "data_parent": "MapMessageExample",
+          "declared_inputs": [
+            {
+              "name": "owner",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "source",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "request",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "receipt",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "snapshotText",
+              "type": "[]char",
+              "initializer": "\"\""
+            },
+            {
+              "name": "completed",
+              "type": "int",
+              "initializer": "0"
+            }
+          ],
+          "declared_arity": 6,
+          "required_inputs": [
+            "owner",
+            "request"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "MapLoadExample\\start",
+          "data_parent": "MapLoadExample",
+          "declared_inputs": [
+            {
+              "name": "owner",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "fileOwner",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "path",
+              "type": "[]char",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 3,
+          "required_inputs": [
+            "owner",
+            "fileOwner",
+            "path"
+          ],
+          "declared_return": "int"
+        }
+      ]
+    },
+    {
+      "id": "map_tags",
+      "canonical": "docs/com.mtk.map/examples/tag_cases.lmx",
+      "mirror": "src/com.mtk.map/examples/tag_cases.lmx",
+      "sha256": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
+      "bytes": 7996,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "load_dependencies": [
+        "docs/com.mtk.map/src"
+      ],
+      "callables": [
+        {
+          "entry": "MapExampleDocument\\create",
+          "data_parent": "MapExampleDocument",
+          "declared_inputs": [
+            {
+              "name": "amount",
+              "type": "int",
+              "initializer": "12"
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "amount"
+          ],
+          "declared_return": "@"
+        },
+        {
+          "entry": "MapTagCases\\overlapsAndValues",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\crossingAnchors",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\latestValueAndUnnamedClose",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\isolatedChildAndSnapshot",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\collapsedHalfOpenSpan",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\sameDocumentClone",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\nativeP0Omitted",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "MapTagCases\\run",
+          "data_parent": "MapTagCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        }
+      ]
+    },
+    {
+      "id": "p0_integration",
+      "canonical": "docs/com.mtk.map/p0/example.lmx",
+      "mirror": "src/com.mtk.map/p0/example.lmx",
+      "sha256": "0514a2965a54e49e221017425e10224708d2be4e46cbf9fc331f603e2b919b9a",
+      "bytes": 7787,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "load_dependencies": [
+        "docs/com.mtk.map/src",
+        "docs/com.mtk.map/p0/models.lmx",
+        "docs/com.mtk.map/p0/adapter.lmx",
+        "docs/com.mtk.map/p0/incremental.lmx",
+        "docs/com.mtk.map/p0/subscriber.lmx"
+      ],
+      "callables": [
+        {
+          "entry": "P0MixOpen\\open",
+          "data_parent": "P0MixOpen",
+          "declared_inputs": [
+            {
+              "name": "engine",
+              "type": "@P0MixEngine",
+              "initializer": null
+            },
+            {
+              "name": "engineContext",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "sourceBytes",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 3,
+          "required_inputs": [
+            "engine",
+            "engineContext",
+            "sourceBytes"
+          ],
+          "declared_return": "@"
+        },
+        {
+          "entry": "P0MixEditAtCursor\\replaceByte",
+          "data_parent": "P0MixEditAtCursor",
+          "declared_inputs": [
+            {
+              "name": "session",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "cursor",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "replacement",
+              "type": "int",
+              "initializer": null
+            },
+            {
+              "name": "parserOwner",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 4,
+          "required_inputs": [
+            "session",
+            "cursor",
+            "replacement",
+            "parserOwner"
+          ],
+          "declared_return": "int"
+        },
+        {
+          "entry": "P0MixReceiptBuild\\build",
+          "data_parent": "P0MixReceiptBuild",
+          "declared_inputs": [
+            {
+              "name": "session",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "session"
+          ],
+          "declared_return": "@P0MixReceipt"
+        },
+        {
+          "entry": "P0MixOwner\\Changed\\changed",
+          "data_parent": "P0MixOwner\\Changed",
+          "declared_inputs": [
+            {
+              "name": "documentId",
+              "type": "int",
+              "initializer": null
+            },
+            {
+              "name": "revision",
+              "type": "int",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 2,
+          "required_inputs": [
+            "documentId",
+            "revision"
+          ],
+          "declared_return": "@P0MixReceipt"
+        },
+        {
+          "entry": "P0MixOwner\\Result\\accept",
+          "data_parent": "P0MixOwner\\Result",
+          "declared_inputs": [
+            {
+              "name": "receipt",
+              "type": "@P0MixReceipt",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "receipt"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "P0MixOwner\\Failure\\accept",
+          "data_parent": "P0MixOwner\\Failure",
+          "declared_inputs": [
+            {
+              "name": "cause",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "cause"
+          ],
+          "declared_return": null
+        },
+        {
+          "entry": "P0MixOwnerCreate\\create",
+          "data_parent": "P0MixOwnerCreate",
+          "declared_inputs": [
+            {
+              "name": "session",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "session"
+          ],
+          "declared_return": "@"
+        },
+        {
+          "entry": "P0MixScanChild\\scan",
+          "data_parent": "P0MixScanChild",
+          "declared_inputs": [
+            {
+              "name": "session",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "markBinding",
+              "type": "@",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 2,
+          "required_inputs": [
+            "session",
+            "markBinding"
+          ],
+          "declared_return": "@"
+        }
+      ]
+    },
+    {
+      "id": "p0_cases",
+      "canonical": "docs/com.mtk.map/p0/cases.lmx",
+      "mirror": "src/com.mtk.map/p0/cases.lmx",
+      "sha256": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
+      "bytes": 3107,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ],
+      "load_dependencies": [
+        "docs/com.mtk.map/src",
+        "docs/com.mtk.map/p0/models.lmx",
+        "docs/com.mtk.map/p0/adapter.lmx",
+        "docs/com.mtk.map/p0/incremental.lmx",
+        "docs/com.mtk.map/p0/subscriber.lmx"
+      ],
+      "callables": [
+        {
+          "entry": "P0MixFixtureChange\\add",
+          "data_parent": "P0MixFixtureChange",
+          "declared_inputs": [
+            {
+              "name": "changes",
+              "type": "@",
+              "initializer": null
+            },
+            {
+              "name": "beforeRevision",
+              "type": "int",
+              "initializer": null
+            },
+            {
+              "name": "begin",
+              "type": "int",
+              "initializer": null
+            },
+            {
+              "name": "oldEnd",
+              "type": "int",
+              "initializer": null
+            },
+            {
+              "name": "newEnd",
+              "type": "int",
+              "initializer": null
+            },
+            {
+              "name": "kind",
+              "type": "int",
+              "initializer": "1"
+            }
+          ],
+          "declared_arity": 6,
+          "required_inputs": [
+            "changes",
+            "beforeRevision",
+            "begin",
+            "oldEnd",
+            "newEnd"
+          ],
+          "declared_return": "@"
+        },
+        {
+          "entry": "P0MixCases\\rebasedInsertions",
+          "data_parent": "P0MixCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "P0MixCases\\deletionThenInsertion",
+          "data_parent": "P0MixCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "P0MixCases\\metadataOnly",
+          "data_parent": "P0MixCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "P0MixCases\\validCheckpointBeforeInvalidTail",
+          "data_parent": "P0MixCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        },
+        {
+          "entry": "P0MixCases\\run",
+          "data_parent": "P0MixCases",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "int"
+        }
+      ]
+    },
+    {
+      "id": "c_sqrt_wrapper",
+      "canonical": "docs/core_catalog/core/wrapper_examples.lm3",
+      "mirror": "src/core_catalog/wrapper_examples.lm3",
+      "sha256": "1c268c0633a13100958dc6150faf403834cb39adcd396a87524624b0a1c3113f",
+      "bytes": 859,
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "load_dependencies": [],
+      "callables": [
+        {
+          "entry": "mathExample\\sqrtContext\\sqrt",
+          "data_parent": "mathExample\\sqrtContext",
+          "declared_inputs": [
+            {
+              "name": "value",
+              "type": "double",
+              "initializer": null
+            }
+          ],
+          "declared_arity": 1,
+          "required_inputs": [
+            "value"
+          ],
+          "declared_return": "double"
+        },
+        {
+          "entry": "SqrtExampleClient\\run",
+          "data_parent": "SqrtExampleClient",
+          "declared_inputs": [],
+          "declared_arity": 0,
+          "required_inputs": [],
+          "declared_return": "double"
+        }
+      ],
+      "aliases": [
+        {
+          "entry": "mathExample\\sqrt",
+          "target": "mathExample\\sqrtContext\\sqrt",
+          "written_target": "sqrtContext\\sqrt"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "RT01_total_and_sharing",
+      "source_id": "runtime_table",
+      "entry": "LmxServerExampleTableRead\\run",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The ordinary call returns 540: 2*150 + 3*80.",
+          "Workspace orders and review evidence still reference the same LmxServerExampleOrders node; traversal does not invent a table registry."
+        ],
+        "return_value": 540
+      }
+    },
+    {
+      "id": "RT02_empty_total",
+      "source_id": "runtime_table",
+      "entry": "LmxServerExampleTotal\\total",
+      "arguments": {
+        "rows": []
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The empty array produces the initialized total 0 without reading a row."
+        ],
+        "return_value": 0
+      }
+    },
+    {
+      "id": "RA01_ask_job",
+      "source_id": "runtime_ask",
+      "entry": "Chat\\ask",
+      "arguments": {
+        "service": {
+          "fixture": "admitted real Service"
+        },
+        "model": {
+          "fixture": "admitted model provider"
+        },
+        "sink": {
+          "fixture": "retained event sink"
+        },
+        "question": "Inspect Work and explain its state."
+      },
+      "setup": [
+        "Install the three provider references in the ordinary Chat owner graph before use; observe the real provider request and retained Job."
+      ],
+      "requires": [
+        "production_lmx",
+        "runtime_server",
+        "message_delivery"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The call produces the declared LmxServerAgentJob using the provided real service/model/sink references.",
+          "The delegated request uses exactly the supplied question, roundLimit=4 and timeoutMs=30000.",
+          "Instantiating Chat alone performs no model call; asynchronous work follows the actual Agent/Job contract."
+        ]
+      }
+    },
+    {
+      "id": "RA02_event_sink",
+      "source_id": "runtime_ask",
+      "entry": "LmxServerExampleSink\\Receiver\\accept",
+      "arguments": {
+        "event": {
+          "fixture": "one actual LmxServerEvent"
+        }
+      },
+      "setup": [
+        "Use a fresh ordinary copy of LmxServerExampleSink with its documented State."
+      ],
+      "requires": [
+        "production_lmx",
+        "runtime_server"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "For a fresh retained sink owner, State.count changes from 0 to 1.",
+          "State.last refers to the supplied event; state lives in the enclosing owner, not extra Receiver formals."
+        ]
+      }
+    },
+    {
+      "id": "RM01_submit_text",
+      "source_id": "runtime_messages",
+      "entry": "LmxServerExampleLocalText\\start",
+      "arguments": {
+        "service": {
+          "fixture": "admitted real Service"
+        },
+        "sink": {
+          "fixture": "retained receipt sink"
+        },
+        "source": {
+          "fixture": "one complete admitted LMX document"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "runtime_server",
+        "message_delivery"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "post asks the service submitText entry with the exact whole source.",
+          "After actual delivery, the reply reaches sink Receiver.accept and the full actual receipt is retained.",
+          "The caller does not synchronously wait for completion."
+        ]
+      },
+      "related_entries": [
+        "LmxServerExampleReceiptSink\\Receiver\\accept"
+      ]
+    },
+    {
+      "id": "RM02_submit_graph",
+      "source_id": "runtime_messages",
+      "entry": "LmxServerExampleLocalGraph\\start",
+      "arguments": {
+        "service": {
+          "fixture": "admitted real Service"
+        },
+        "sink": {
+          "fixture": "retained receipt sink"
+        },
+        "readyGraph": {
+          "fixture": "already constructed command graph in admitted live arena"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "runtime_server",
+        "message_delivery"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "submitGraph receives the same admitted readyGraph reference, without serializing or pre-evaluating it.",
+          "After actual delivery, the returned receipt reaches the retained sink."
+        ]
+      },
+      "related_entries": [
+        "LmxServerExampleReceiptSink\\Receiver\\accept"
+      ]
+    },
+    {
+      "id": "RM03_receipt_sink",
+      "source_id": "runtime_messages",
+      "entry": "LmxServerExampleReceiptSink\\Receiver\\accept",
+      "arguments": {
+        "receipt": {
+          "fixture": "actual receipt with the current outcome representation"
+        }
+      },
+      "setup": [
+        "Use a retained sink owner and receipts that have passed the real receipt contract."
+      ],
+      "requires": [
+        "production_lmx",
+        "runtime_server"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "State.last retains the complete supplied receipt.",
+          "Repeat with supported value, failure, no-result, suspension and turn-boundary outcomes: none is flattened to @0."
+        ]
+      }
+    },
+    {
+      "id": "RM04_failure_sink",
+      "source_id": "runtime_messages",
+      "entry": "LmxServerExampleReceiptSink\\Failure\\accept",
+      "arguments": {
+        "cause": {
+          "fixture": "the actual port failure cause"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "runtime_server"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "State.failure retains exactly the supplied cause in the existing owner."
+        ]
+      }
+    },
+    {
+      "id": "RM05_post_failure",
+      "source_id": "runtime_messages",
+      "entry": "LmxServerExampleLocalText\\start",
+      "arguments": {
+        "service": {
+          "fixture": "admitted service whose real port reports LmxServerPortFailure"
+        },
+        "sink": {
+          "fixture": "retained receipt/failure sink"
+        },
+        "source": {
+          "fixture": "complete admitted source"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "runtime_server",
+        "message_delivery"
+      ],
+      "authorities": [
+        "runtime_acceptance",
+        "runtime_api"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The declared LmxServerPortFailure branch forwards the same cause to sink Failure.accept.",
+          "No successful receipt is fabricated to replace the failure."
+        ]
+      },
+      "related_entries": [
+        "LmxServerExampleReceiptSink\\Failure\\accept"
+      ]
+    },
+    {
+      "id": "MM01_submit_reply",
+      "source_id": "map_messages",
+      "entry": "MapMessageExample\\submit",
+      "arguments": {
+        "owner": {
+          "fixture": "running document owner"
+        },
+        "request": {
+          "fixture": "admitted owner apply request"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "message_delivery"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "After the real owner apply reply is delivered, accepted stores the actual receipt and sets completed=1 in the retained example owner.",
+          "Creating the example Structure alone starts no Message."
+        ]
+      },
+      "related_entries": [
+        "MapMessageExample\\accepted"
+      ],
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/message_cases/0/fixture",
+          "equals": "examples/message_case.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MM02_snapshot_reply",
+      "source_id": "map_messages",
+      "entry": "MapMessageExample\\readSnapshot",
+      "arguments": {
+        "owner": {
+          "fixture": "running document owner"
+        },
+        "request": {
+          "fixture": "retained admitted request field"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "message_delivery"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "After the snapshot reply is delivered, snapshotText equals sys\\toLmx of that actual reply.",
+          "Serialization occurs in snapshotReceived after the reply, with the declared ordinary callback context."
+        ]
+      },
+      "related_entries": [
+        "MapMessageExample\\snapshotReceived"
+      ]
+    },
+    {
+      "id": "MM03_file_transfer",
+      "source_id": "map_messages",
+      "entry": "MapLoadExample\\start",
+      "arguments": {
+        "owner": {
+          "fixture": "current destination document owner"
+        },
+        "fileOwner": {
+          "fixture": "running file-source owner with MapFilePort"
+        },
+        "path": {
+          "fixture": "admitted readable snapshot path"
+        }
+      },
+      "setup": [
+        "Invoke inside the destination document owner Message; let the real file source reply through its documented protocol."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "message_delivery",
+        "map_file_port"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The ordinary method returns the request ID allocated by MapTransfer.start.",
+          "The pending transfer retains a valid destination after the method releases its temporary Cursor.",
+          "The outgoing file request contains path/request identity and no document Cursor."
+        ]
+      }
+    },
+    {
+      "id": "MT01_overlapsAndValues",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\overlapsAndValues",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The crossing query yields two values.",
+          "The local size attribute is 42 and absent from the outer index.",
+          "Renaming removes the old dictionary membership."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/0/entry",
+          "equals": "MapTagCases\\overlapsAndValues"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/0/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT02_crossingAnchors",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\crossingAnchors",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "Named closers preserve two crossing intervals and pair a with c, b with d.",
+          "The scanned endpoints remain at the asserted positions and the derived scan leaves source revision unchanged."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/1/entry",
+          "equals": "MapTagCases\\crossingAnchors"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/1/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT03_latestValueAndUnnamedClose",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\latestValueAndUnnamedClose",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The named closing value pairs b with c; the unnamed closer pairs a with d."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/2/entry",
+          "equals": "MapTagCases\\latestValueAndUnnamedClose"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/2/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT04_isolatedChildAndSnapshot",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\isolatedChildAndSnapshot",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "Child pairing remains isolated; the outer unclosed anchor stays unclosed.",
+          "sourceTokenChar=4 remains distinct from rawByteOffset=6.",
+          "Snapshot round trip restores pair/child-scope identity in the new target document."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/3/entry",
+          "equals": "MapTagCases\\isolatedChildAndSnapshot"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/3/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT05_collapsedHalfOpenSpan",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\collapsedHalfOpenSpan",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "After erase/insert, both retained Cursor objects survive and the collapsed endpoints have equal positions."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/4/entry",
+          "equals": "MapTagCases\\collapsedHalfOpenSpan"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/4/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT06_sameDocumentClone",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\sameDocumentClone",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The cloned tag and attribute are new objects while the external Item reference still denotes the original target."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/5/entry",
+          "equals": "MapTagCases\\sameDocumentClone"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/5/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT07_nativeP0Omitted",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\nativeP0Omitted",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The portable snapshot has 0 native annotation items, 1 real anchor and 1 scope.",
+          "Restoring leaves child p0Root=MapNil and restores document length 12."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/6/entry",
+          "equals": "MapTagCases\\nativeP0Omitted"
+        },
+        {
+          "authority": "tag_cases",
+          "pointer": "/cases/6/fixture",
+          "equals": "examples/tag_cases.lmx"
+        }
+      ]
+    },
+    {
+      "id": "MT08_aggregate",
+      "source_id": "map_tags",
+      "entry": "MapTagCases\\run",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library"
+      ],
+      "authorities": [
+        "map_readme",
+        "tag_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "All seven ordinary cases return 1 and the declared sum returns 7; any thrown MapFailure prevents a passing aggregate."
+        ],
+        "return_value": 7
+      },
+      "related_entries": [
+        "MapTagCases\\overlapsAndValues",
+        "MapTagCases\\crossingAnchors",
+        "MapTagCases\\latestValueAndUnnamedClose",
+        "MapTagCases\\isolatedChildAndSnapshot",
+        "MapTagCases\\collapsedHalfOpenSpan",
+        "MapTagCases\\sameDocumentClone",
+        "MapTagCases\\nativeP0Omitted"
+      ]
+    },
+    {
+      "id": "PC01_rebasedInsertions",
+      "source_id": "p0_cases",
+      "entry": "P0MixCases\\rebasedInsertions",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The later prefix insertion rebases the earlier dirty suffix: begin=0, end=14, sourceChanged=1."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "p0_cases",
+          "pointer": "/cases/0",
+          "equals": "Later prefix insertion moves the earlier dirty suffix endpoint from 12 to 14."
+        }
+      ]
+    },
+    {
+      "id": "PC02_deletionThenInsertion",
+      "source_id": "p0_cases",
+      "entry": "P0MixCases\\deletionThenInsertion",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The surviving deletion boundary rebases to begin=1, end=7."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "p0_cases",
+          "pointer": "/cases/1",
+          "equals": "Deletion contributes a surviving boundary which a later prefix insertion moves."
+        }
+      ]
+    },
+    {
+      "id": "PC03_metadataOnly",
+      "source_id": "p0_cases",
+      "entry": "P0MixCases\\metadataOnly",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "Metadata-only changes produce sourceChanged=0, metadataChanged=1 and present=0."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "p0_cases",
+          "pointer": "/cases/2",
+          "equals": "Metadata-only edits do not create a source splice."
+        }
+      ]
+    },
+    {
+      "id": "PC04_validCheckpointBeforeInvalidTail",
+      "source_id": "p0_cases",
+      "entry": "P0MixCases\\validCheckpointBeforeInvalidTail",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The selected valid checkpoint Cursor remains at position 2 despite invalid later midpoints."
+        ],
+        "return_value": 1
+      },
+      "expectation_links": [
+        {
+          "authority": "p0_cases",
+          "pointer": "/cases/3",
+          "equals": "Invalid binary-search midpoints do not hide the nearest earlier valid checkpoint."
+        }
+      ]
+    },
+    {
+      "id": "PC05_aggregate",
+      "source_id": "p0_cases",
+      "entry": "P0MixCases\\run",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_cases",
+        "p0_contract"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The four ordinary cases return the declared sum 4.",
+          "These cases need the real LMX runtime but do not need the native P0 provider."
+        ],
+        "return_value": 4
+      },
+      "related_entries": [
+        "P0MixCases\\rebasedInsertions",
+        "P0MixCases\\deletionThenInsertion",
+        "P0MixCases\\metadataOnly",
+        "P0MixCases\\validCheckpointBeforeInvalidTail"
+      ],
+      "expectation_links": [
+        {
+          "authority": "p0_cases",
+          "pointer": "/ordinary_entry",
+          "equals": "P0MixCases\\run"
+        },
+        {
+          "authority": "p0_cases",
+          "pointer": "/expected_return",
+          "equals": 4
+        }
+      ]
+    },
+    {
+      "id": "PI01_open_valid",
+      "source_id": "p0_integration",
+      "entry": "P0MixOpen\\open",
+      "arguments": {
+        "engine": {
+          "fixture": "admitted common P0 adapter"
+        },
+        "engineContext": {
+          "fixture": "valid adapter context"
+        },
+        "sourceBytes": {
+          "fixture": "admitted UTF-8 source byte sequence"
+        }
+      },
+      "setup": [
+        "Choose syntactically valid source and a provider that completes successful preparation/publication."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library",
+        "common_p0_provider"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The provider consumes the source through P0MixReader and prepares the exact committed source revision.",
+          "Successful publication installs the root/checkpoints/bindings, validTree=1, parsedRevision=observedRevision=semanticRevision=document.revision.",
+          "Publication/cleanup/acknowledgement use the admitted common parser pipeline; constructing the fixture starts no replacement R0."
+        ]
+      }
+    },
+    {
+      "id": "PI02_open_invalid",
+      "source_id": "p0_integration",
+      "entry": "P0MixOpen\\open",
+      "arguments": {
+        "engine": {
+          "fixture": "admitted common P0 adapter"
+        },
+        "engineContext": {
+          "fixture": "valid adapter context"
+        },
+        "sourceBytes": {
+          "fixture": "admitted UTF-8 source byte sequence"
+        }
+      },
+      "setup": [
+        "Use actual invalid source accepted as document bytes, so the real provider produces a diagnostic rather than a valid prepared tree."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library",
+        "common_p0_provider"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "For a prepared result with syntaxValid=0 at the matching revision, the returned session has stale=1 and a copied diagnostic.",
+          "observedRevision records document.revision; no successful root publication is reported."
+        ]
+      }
+    },
+    {
+      "id": "PI03_revision_mismatch",
+      "source_id": "p0_integration",
+      "entry": "P0MixOpen\\open",
+      "arguments": {
+        "engine": {
+          "fixture": "admitted common P0 adapter"
+        },
+        "engineContext": {
+          "fixture": "valid adapter context"
+        },
+        "sourceBytes": {
+          "fixture": "admitted UTF-8 source byte sequence"
+        }
+      },
+      "setup": [
+        "Use the provider integration fault/admission check for a mismatched prepared revision; observe publication separately."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library",
+        "common_p0_provider"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "A prepared sourceRevision different from the committed document revision throws P0MixFailure before engine.publish.",
+          "The setup must exercise the revision contract on a real admitted provider integration; no passing stale tree is invented."
+        ],
+        "outcome": "P0MixFailure"
+      }
+    },
+    {
+      "id": "PI04_replace_and_notify",
+      "source_id": "p0_integration",
+      "entry": "P0MixEditAtCursor\\replaceByte",
+      "arguments": {
+        "session": {
+          "fixture": "ready session inside its document owner"
+        },
+        "cursor": {
+          "fixture": "live Cursor at an existing source byte"
+        },
+        "replacement": 65,
+        "parserOwner": {
+          "fixture": "matching retained owner endpoint"
+        }
+      },
+      "setup": [
+        "journalExclusive=1, no source transaction is open, Cursor belongs to session.document, and parserOwner.State.session is the same session."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library",
+        "common_p0_provider",
+        "message_delivery"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "One existing byte is replaced, with the Cursor identity retained.",
+          "The ordinary return is the committed change.revision.",
+          "The posted Changed notification carries exactly change.documentId and change.revision to the matching owner; its receipt is delivered asynchronously."
+        ]
+      },
+      "related_entries": [
+        "P0MixOwner\\Changed\\changed",
+        "P0MixOwner\\Result\\accept"
+      ]
+    },
+    {
+      "id": "PI05_invalid_byte",
+      "source_id": "p0_integration",
+      "entry": "P0MixEditAtCursor\\replaceByte",
+      "arguments": {
+        "session": {
+          "fixture": "ready session inside its document owner"
+        },
+        "cursor": {
+          "fixture": "live Cursor at an existing source byte"
+        },
+        "replacement": 256,
+        "parserOwner": {
+          "fixture": "matching retained owner endpoint"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The byte range guard throws P0MixFailure before MapCursor.replace and before posting a notification; the document is unchanged."
+        ],
+        "outcome": "P0MixFailure"
+      }
+    },
+    {
+      "id": "PI06_receipt_projection",
+      "source_id": "p0_integration",
+      "entry": "P0MixReceiptBuild\\build",
+      "arguments": {
+        "session": {
+          "fixture": "valid current session"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The new receipt contains documentId, revision, parsedRevision, validTree and stale from the supplied session.",
+          "Its ready field equals P0MixStatus.ready(session); the receipt does not include the mutable session or P0 graph."
+        ]
+      }
+    },
+    {
+      "id": "PI07_owner_creation",
+      "source_id": "p0_integration",
+      "entry": "P0MixOwnerCreate\\create",
+      "arguments": {
+        "session": {
+          "fixture": "admitted owner-local session"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The returned ordinary copy retains the same session in State.session.",
+          "Construction alone launches no Message or scheduler."
+        ]
+      }
+    },
+    {
+      "id": "PI08_changed_endpoint",
+      "source_id": "p0_integration",
+      "entry": "P0MixOwner\\Changed\\changed",
+      "arguments": {
+        "documentId": {
+          "fixture": "the retained session document ID"
+        },
+        "revision": {
+          "fixture": "a real pending committed revision"
+        }
+      },
+      "setup": [
+        "Call in the running document owner with the admitted current session and actual journal/provider state."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library",
+        "common_p0_provider",
+        "message_delivery"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The endpoint processes the notification using its retained State.session and the actual two scalar arguments.",
+          "The returned P0MixReceipt reflects the session after P0MixChangedMessage.changed."
+        ]
+      },
+      "related_entries": [
+        "P0MixReceiptBuild\\build"
+      ]
+    },
+    {
+      "id": "PI09_receipt_endpoint",
+      "source_id": "p0_integration",
+      "entry": "P0MixOwner\\Result\\accept",
+      "arguments": {
+        "receipt": {
+          "fixture": "actual P0MixReceipt"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The enclosing owner State.lastReceipt retains the supplied receipt."
+        ]
+      }
+    },
+    {
+      "id": "PI10_failure_endpoint",
+      "source_id": "p0_integration",
+      "entry": "P0MixOwner\\Failure\\accept",
+      "arguments": {
+        "cause": {
+          "fixture": "actual declared failure cause"
+        }
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The enclosing owner State.lastFailure retains the supplied cause."
+        ]
+      }
+    },
+    {
+      "id": "PI11_child_scan",
+      "source_id": "p0_integration",
+      "entry": "P0MixScanChild\\scan",
+      "arguments": {
+        "session": {
+          "fixture": "ready session for the current P0 revision"
+        },
+        "markBinding": {
+          "fixture": "a binding with its own child MIX document"
+        }
+      },
+      "setup": [
+        "Use a current ready P0 tree and crossing/outer anchors that distinguish the selected child scope."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "MapAnchors.scan receives session.document and exactly markBinding.childDocument as scope.",
+          "Pairing stays inside the independent child MIX scope, without consuming outer anchors."
+        ]
+      }
+    },
+    {
+      "id": "PI12_stale_scan_refusal",
+      "source_id": "p0_integration",
+      "entry": "P0MixScanChild\\scan",
+      "arguments": {
+        "session": {
+          "fixture": "ready session for the current P0 revision"
+        },
+        "markBinding": {
+          "fixture": "a binding with its own child MIX document"
+        }
+      },
+      "setup": [
+        "Use a session whose source revision is not yet represented by a current valid P0 tree."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "If P0MixStatus.ready(session)=0, the method throws P0MixFailure before MapAnchors.scan."
+        ],
+        "outcome": "P0MixFailure"
+      }
+    },
+    {
+      "id": "PI13_missing_child_refusal",
+      "source_id": "p0_integration",
+      "entry": "P0MixScanChild\\scan",
+      "arguments": {
+        "session": {
+          "fixture": "ready session for the current P0 revision"
+        },
+        "markBinding": {
+          "fixture": "a binding with its own child MIX document"
+        }
+      },
+      "setup": [
+        "Use a ready session and an admitted binding whose childDocument is MapNil."
+      ],
+      "requires": [
+        "production_lmx",
+        "map_library",
+        "p0_library"
+      ],
+      "authorities": [
+        "p0_contract",
+        "p0_cases"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "With ready(session)=1 and childDocument=MapNil, the method throws P0MixFailure before scanning."
+        ],
+        "outcome": "P0MixFailure"
+      }
+    },
+    {
+      "id": "CW01_alias_positive",
+      "source_id": "c_sqrt_wrapper",
+      "entry": "mathExample\\sqrt",
+      "arguments": {
+        "value": 9.0
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "c99_sqrt"
+      ],
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The published alias selects the written sqrtContext.sqrt body with one double input.",
+          "The ordinary double result is exactly 3.0; no Result envelope or numeric dispatch table is inserted."
+        ],
+        "return_value": 3.0
+      },
+      "related_entries": [
+        "mathExample\\sqrtContext\\sqrt"
+      ]
+    },
+    {
+      "id": "CW02_zero",
+      "source_id": "c_sqrt_wrapper",
+      "entry": "mathExample\\sqrt",
+      "arguments": {
+        "value": 0.0
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "c99_sqrt"
+      ],
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The strict value<0 guard does not reject zero, and the native sqrt result is 0.0."
+        ],
+        "return_value": 0.0
+      }
+    },
+    {
+      "id": "CW03_negative_domain",
+      "source_id": "c_sqrt_wrapper",
+      "entry": "mathExample\\sqrt",
+      "arguments": {
+        "value": -1.0
+      },
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "c99_sqrt",
+        "native_call_trace"
+      ],
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The written LMX guard throws NumericDomain.",
+          "The observed execution reaches no c.sqrt call for this negative input."
+        ],
+        "outcome": "NumericDomain"
+      }
+    },
+    {
+      "id": "CW04_missing_required",
+      "source_id": "c_sqrt_wrapper",
+      "entry": "mathExample\\sqrt",
+      "arguments": {},
+      "setup": [
+        "Do not prefill the DATA value and do not provide a dynamic receiving declaration or caller fallback."
+      ],
+      "requires": [
+        "production_lmx",
+        "c99_sqrt"
+      ],
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "On a fresh callable context without a value, required:value refuses admission before the wrapper can call c.sqrt.",
+          "The exact required-input diagnostic belongs to the production kernel; this case does not rename it NumericDomain."
+        ],
+        "outcome": "Required input refusal"
+      }
+    },
+    {
+      "id": "CW05_client",
+      "source_id": "c_sqrt_wrapper",
+      "entry": "SqrtExampleClient\\run",
+      "arguments": {},
+      "setup": [],
+      "requires": [
+        "production_lmx",
+        "c99_sqrt"
+      ],
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "The unchanged nullary client calls mathExample.sqrt with literal 9.0 and returns 3.0.",
+          "Its declared NumericDomain catch is present but is not reached by this positive-input case. The separate negative alias case does not count as execution of the client catch."
+        ],
+        "return_value": 3.0
+      }
+    }
+  ],
+  "limits": [
+    "All production P0, TYPE/effect, runtime and native-gate executions remain NOT_RUN.",
+    "Existing tag/p0 expectations retain their own NOT_RUN status; exact mirrors do not upgrade it.",
+    "No full binding inventory, implementation-only adapters, historical retired sources or unmodified examples are duplicated.",
+    "The source client hardcodes sqrt(9.0); exercising its NumericDomain catch would need an additional call scenario, not a success claim for this positive-input mirror."
+  ]
+}

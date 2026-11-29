@@ -1,0 +1,17 @@
+FxFindFirst:
+    @: items
+    @: accepts
+    required: items accepts
+    return: @
+    findFirst:
+        throws: copy(FxThrows\predicate)
+        FxSeqInfo\get(items)
+        int: count length(items)
+        int: i 0
+        while: i < count
+            @: value FxSeqRead\read(items; i)
+            @: accepted FxApply\apply(accepts; FxOne\make(value))
+            if: FxSeqPredicate\truth(accepted) != 0
+                return: FxSome\some(value := value)
+            i += 1
+        return: FxNone\none()

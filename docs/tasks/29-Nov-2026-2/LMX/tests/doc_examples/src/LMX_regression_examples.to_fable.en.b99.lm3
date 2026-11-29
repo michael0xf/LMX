@@ -1,0 +1,18 @@
+First:
+    int: marker 4
+
+Second:
+    int: marker 9
+
+Actions:
+    dynamic: @: selected
+    Methods:
+        replace:
+            selected := Second
+
+Checks:
+    return: int
+    demo:
+        dynamic: @: selected First
+        Actions\Methods\replace()
+        return: selected\marker

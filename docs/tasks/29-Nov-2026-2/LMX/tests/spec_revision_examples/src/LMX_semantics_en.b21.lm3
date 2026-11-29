@@ -1,0 +1,10 @@
+Context:
+    dynamic: int: x
+    Worker:
+        work:
+            x := 9
+
+Caller:
+    run:
+        dynamic: int: x 5
+        Context\Worker\work()

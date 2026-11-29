@@ -1,0 +1,35 @@
+ArrayViewFields:
+    @: source
+    @: owner
+    @: sourceRegion
+    @: shape
+    @: strides
+    int: offset 0
+    int: writable 0
+    []char: addressUnit "element"
+    []char: lifetime "retained"
+    []char: reallocation "reject"
+    @: read
+
+ArrayViewContext:
+    @: baseParent
+    @: source
+    @: owner
+    @: sourceRegion
+    @: shape
+    @: strides
+    @: read
+    int: offset 0
+    required: baseParent source owner sourceRegion shape strides read
+    return: @
+    make:
+        throws: copy(merge\throws) copy(`:=`\throws)
+        @: context (merge(baseParent; ArrayViewFields))
+        context\source := source
+        context\owner := owner
+        context\sourceRegion := sourceRegion
+        context\shape := shape
+        context\strides := strides
+        context\offset := offset
+        context\read := read
+        return: context

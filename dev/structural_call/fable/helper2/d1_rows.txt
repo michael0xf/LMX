@@ -1,0 +1,381 @@
+SUMMARY (lines):
+dev(l2src_sandbox copy)    QUAL=179  LIT=7    prose=223
+dev(other)                 QUAL=0    LIT=0    prose=9
+docs                       QUAL=27   LIT=0    prose=355
+l2src(toplevel)            QUAL=98   LIT=0    prose=104
+selfbuild                  QUAL=29   LIT=18   prose=146
+tests(other)               QUAL=3    LIT=0    prose=3
+tests/doc_examples         QUAL=4    LIT=0    prose=0
+tools                      QUAL=5    LIT=0    prose=30
+
+ALL QUAL + LIT rows:
+dev/l2src_sandbox/l2_driver.lm2:992 [QUAL] # R0's graph is independent: the host above it is Message supervision, not a lexical space.
+dev/l2src_sandbox/l2_frontend_context.lm2:308 [LIT] if: c.lm_compiler_frame_head(f\value, "independent") != 0 && c.lm_compiler_tree_branch_root(f\value, t) != 0
+dev/l2src_sandbox/l2_frontend_helpers.lm2:651 [LIT] if: lm_compiler_frame_head(n, "independent") = 0 && lm_compiler_frame_head(n, "const") = 0 && lm_compiler_frame_head(n, "immutable") = 0
+dev/l2src_sandbox/l2_frontend_helpers.lm2:1730 [LIT] return: (cast: (const: @: char) ("independent"))
+dev/l2src_sandbox/l2_frontend_helpers.lm2:3039 [LIT] if: lm_compiler_text_eq(h, "independent") != 0
+dev/l2src_sandbox/l2_frontend_types.lm2:385 [LIT] if: c.lm_compiler_text_eq(t, "immutable") || c.lm_compiler_text_eq(t, "independent") || c.lm_compiler_text_eq(t, "implements") || c.lm_compiler_text_eq(t, "test") ||
+dev/l2src_sandbox/l2_frontend_values.lm2:522 [LIT] if: c.lm_compiler_frame_head(source_node, "independent") != 0
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:2243 [QUAL] # retaining by reference only `independent: const: immutable` branches --
+dev/l2src_sandbox/lmx_merge_owned.lm2:1230 [QUAL] # copied lexical chain keeps each independent: const: immutable branch itself -- its exact
+dev/l2src_sandbox/lmx_merge_owned.lm2:1585 [QUAL] # RR2d: the qualifiers, in the native emission's order.  independent: the fresh root free of its lexical parent.
+dev/l2src_sandbox/lmx_root.lm2:163 [QUAL] # The graph hanging in a Thread is independent: its parent is 0 (author, LMX_blog 2026-09-22 --
+dev/l2src_sandbox/lmx_root.lm2:1327 [QUAL] # independent: const: immutable branch in the host's arena: a Structure whose one field is a char
+dev/l2src_sandbox/lmx_walk_values.lm2:2196 [LIT] if: receiving_head_is(name, "const") != 0 || receiving_head_is(name, "immutable") != 0 || receiving_head_is(name, "independent") != 0
+dev/l2src_sandbox/tests/graph_shape_t7_copy_parent.lm2:7 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_array_empty.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_array_field.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_addr_flat_refused.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_addr_refused.lm2:9 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_branch.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:11 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:21 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:31 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:41 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:51 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:61 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:71 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:81 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:91 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:101 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:111 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:121 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:131 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:141 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:151 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:161 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:171 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:181 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:191 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:201 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:211 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:221 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:231 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:241 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:251 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:261 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:271 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:281 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:291 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:301 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:311 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:321 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:331 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:341 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:351 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:361 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:371 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:381 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:391 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:401 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:411 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:421 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:431 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:441 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:451 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:461 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:471 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:481 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:491 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:501 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:511 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:521 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:531 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:541 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:551 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:561 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:571 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:581 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:591 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:601 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:611 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:621 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:631 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:641 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:651 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:661 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:671 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:681 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_many.lm2:691 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_multi_profile_merge_refused.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_multi_profile_merge_refused.lm2:14 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_num_fields.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_physical_profiles.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_physical_profiles.lm2:16 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_profile_partial_refused.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_shape.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_shape.lm2:17 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_two.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_two.lm2:11 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_xref.lm2:10 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_eternal_xref.lm2:23 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_factory_eternal_copy.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_field_path_unit_qualified.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_k03_ref_branch_later.lm2:11 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_k03_vis_branch_merge_above.lm2:8 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_k03_vis_branch_merge_root_above.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_m2_eternal_original_call.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_eternal_pair.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_eternal_pair.lm2:16 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_in_method.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_compose.lm2:7 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_copy.lm2:9 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_keep.lm2:2 [QUAL] # profiles): Model's code binds h to E and reads E\e, a qualified independent: const: immutable branch.  The
+dev/l2src_sandbox/tests/unit_merge_parent_keep.lm2:7 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_letter.lm2:8 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_letter_keep.lm2:3 [QUAL] # MainLetter's h references E, a qualified independent: const: immutable branch: the payload's h references E
+dev/l2src_sandbox/tests/unit_merge_parent_letter_keep.lm2:7 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_named.lm2:7 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_t7.lm2:7 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_parent_t7_required.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_site.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_site.lm2:11 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_site.lm2:21 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_merge_value_retained.lm2:2 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_n4_eternal_code_data.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_n4_eternal_dirty_path.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_n4_split_immutable_code.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_n4_split_immutable_code_assigns.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_n4_split_immutable_data_read.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_n4_split_immutable_data_refused.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_ns2_eternal_mutable_refused.lm2:8 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_ns2_eternal_ref.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_ns2_eternal_ref.lm2:18 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_ns2_eternal_typed_mutable_refused.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_ns_eternal_redecl_check.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_ns_eternal_redecl_write_refused.lm2:2 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_alias_mutable.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_alias_write.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_alias_write.lm2:13 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_array_write.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_external_mutable_nocall.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_interior_byte_write.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_library_a.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_library_b.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_method_control_path.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_method_leaf_mutable.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_method_leaf_path.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_method_read_only.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_method_saved_write_uncalled.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_model_mutable_actual.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_mutable_holder_rebind.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_nested_source_write_refused.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_places_mutable.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_pointer_write.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_raw_index_write.lm2:4 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_source_call.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_source_init_call_refused.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_source_write_refused.lm2:1 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_static_referent_write_refused.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_static_referent_write_refused.lm2:12 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_qualified_typed_ref_mutable_refused.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_rn_eternal_merge_refused.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_rr2_merge_op_typed_root.lm2:13 [QUAL] U: independent: const: immutable: merge(Model  int: w 9)
+dev/l2src_sandbox/tests/unit_rr2_qualified_anon.lm2:8 [QUAL] c: independent: const: immutable: (int: v 1; int: w 6)
+dev/l2src_sandbox/tests/unit_rr2_qualified_existing_refused.lm2:8 [QUAL] a: independent: const: immutable: Integer
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_alias_write.lm2:12 [QUAL] a: independent: const: immutable: merge(Integer  int: value 7)
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_callable.lm2:16 [QUAL] h: independent: const: immutable: merge(Box  int: v 5)
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_decl.lm2:3 [QUAL] # over a merge in a declaration's tail, in a method -- `a: independent: const: immutable: merge(Integer  int: value
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_decl.lm2:15 [QUAL] a: independent: const: immutable: merge(Integer  int: value 7)
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_decl.lm2:18 [QUAL] b: independent: const: immutable: merge(Integer; (int: value 9))
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_decl.lm2:27 [QUAL] e: independent: merge(Integer  int: value 4)
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_root.lm2:14 [QUAL] a: independent: const: immutable: merge(Integer)
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_root_alias_write.lm2:12 [QUAL] a: independent: const: immutable: merge(Integer)
+dev/l2src_sandbox/tests/unit_rr2_qualified_merge_write_refused.lm2:8 [QUAL] a: independent: const: immutable: merge(Integer  int: value 7)
+dev/l2src_sandbox/tests/unit_rr2_return_merge.lm2:3 [QUAL] # `independent: const: immutable:` or bare, is the method's result -- the merge declares a hidden row the method
+dev/l2src_sandbox/tests/unit_rr2_return_merge.lm2:11 [QUAL] return: independent: const: immutable: merge(Integer  int: value newValue)
+dev/l2src_sandbox/tests/unit_rr2_return_merge.lm2:17 [QUAL] return: independent: merge(Integer; (int: value newValue))
+dev/l2src_sandbox/tests/unit_rr2_return_merge_plain.lm2:13 [QUAL] return: independent: const: immutable: merge(q; Extra)
+dev/l2src_sandbox/tests/unit_s1_merge_profiles_uncaught.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_s1_merge_profiles_uncaught.lm2:15 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_s2_vis_branch_below.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_s2_vis_branch_direct_after.lm2:5 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_s2_vis_branch_refused.lm2:6 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_s7_part_branch_refused_part.lm2:3 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_source_array_field_parent.lm2:8 [QUAL] independent:
+dev/l2src_sandbox/tests/unit_source_literal_parent.lm2:8 [QUAL] independent:
+docs/core_catalog/core/language_forms.lmx:185 [QUAL] []char: forms "`adopt`, `independent: msg newParent`"
+docs/spec/patterns/03_domain_and_persistence/examples/lmx/018_data_mapper.lm3:1 [QUAL] independent: AccountData:
+docs/spec/patterns/03_domain_and_persistence/examples/lmx/023_dto.lm3:1 [QUAL] independent: AccountDto:
+docs/spec/patterns/04_events_and_consistency/examples/lmx/057_claim_check.lm3:1 [QUAL] independent: TicketData:
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:3147 [QUAL] independent: RxSlotPatch:
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:4501 [QUAL] independent: AndData:
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10418 [QUAL] independent: RxStructureSample:
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10423 [QUAL] independent: RxAdditionSample:
+docs/spec/patterns/LMX_Fn_Receivers/examples/structure_examples.lmx:3 [QUAL] independent: RxStructureSample:
+docs/spec/patterns/LMX_Fn_Receivers/examples/structure_examples.lmx:8 [QUAL] independent: RxAdditionSample:
+docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx:411 [QUAL] independent: AndData:
+docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx:70 [QUAL] independent: RxSlotPatch:
+docs/tasks/27-Nov-2026/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:3100 [QUAL] independent: RxSlotPatch:
+docs/tasks/27-Nov-2026/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:4454 [QUAL] independent: AndData:
+docs/tasks/27-Nov-2026/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10371 [QUAL] independent: RxStructureSample:
+docs/tasks/27-Nov-2026/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10376 [QUAL] independent: RxAdditionSample:
+docs/tasks/28-Nov-2026/doc/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:3147 [QUAL] independent: RxSlotPatch:
+docs/tasks/28-Nov-2026/doc/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:4501 [QUAL] independent: AndData:
+docs/tasks/28-Nov-2026/doc/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10418 [QUAL] independent: RxStructureSample:
+docs/tasks/28-Nov-2026/doc/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10423 [QUAL] independent: RxAdditionSample:
+docs/tasks/29-Nov-2026-2/LMX/docs/core_catalog/core/language_forms.lmx:185 [QUAL] []char: forms "`adopt`, `independent: msg newParent`"
+docs/tasks/29-Nov-2026-2/LMX/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:3050 [QUAL] independent: RxSlotPatch:
+docs/tasks/29-Nov-2026-2/LMX/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:4365 [QUAL] independent: AndData:
+docs/tasks/29-Nov-2026-2/LMX/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10096 [QUAL] independent: RxStructureSample:
+docs/tasks/29-Nov-2026-2/LMX/docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10101 [QUAL] independent: RxAdditionSample:
+docs/tasks/29-Nov-2026-2/LMX/docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx:405 [QUAL] independent: AndData:
+docs/tasks/29-Nov-2026-2/LMX/docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx:66 [QUAL] independent: RxSlotPatch:
+l2src/tests/unit_array_empty.lm2:1 [QUAL] independent:
+l2src/tests/unit_array_field.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_addr_flat_refused.lm2:4 [QUAL] independent:
+l2src/tests/unit_eternal_addr_refused.lm2:9 [QUAL] independent:
+l2src/tests/unit_eternal_branch.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:11 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:21 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:31 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:41 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:51 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:61 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:71 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:81 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:91 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:101 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:111 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:121 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:131 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:141 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:151 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:161 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:171 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:181 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:191 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:201 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:211 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:221 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:231 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:241 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:251 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:261 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:271 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:281 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:291 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:301 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:311 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:321 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:331 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:341 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:351 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:361 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:371 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:381 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:391 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:401 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:411 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:421 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:431 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:441 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:451 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:461 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:471 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:481 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:491 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:501 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:511 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:521 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:531 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:541 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:551 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:561 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:571 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:581 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:591 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:601 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:611 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:621 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:631 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:641 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:651 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:661 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:671 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:681 [QUAL] independent:
+l2src/tests/unit_eternal_many.lm2:691 [QUAL] independent:
+l2src/tests/unit_eternal_multi_profile_merge_refused.lm2:4 [QUAL] independent:
+l2src/tests/unit_eternal_multi_profile_merge_refused.lm2:14 [QUAL] independent:
+l2src/tests/unit_eternal_num_fields.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_physical_profiles.lm2:4 [QUAL] independent:
+l2src/tests/unit_eternal_physical_profiles.lm2:16 [QUAL] independent:
+l2src/tests/unit_eternal_profile_partial_refused.lm2:3 [QUAL] independent:
+l2src/tests/unit_eternal_shape.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_shape.lm2:17 [QUAL] independent:
+l2src/tests/unit_eternal_two.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_two.lm2:11 [QUAL] independent:
+l2src/tests/unit_eternal_xref.lm2:1 [QUAL] independent:
+l2src/tests/unit_eternal_xref.lm2:14 [QUAL] independent:
+l2src/tests/unit_field_path_unit_qualified.lm2:1 [QUAL] independent:
+l2src/tests/unit_merge_eternal_pair.lm2:5 [QUAL] independent:
+l2src/tests/unit_merge_eternal_pair.lm2:15 [QUAL] independent:
+l2src/tests/unit_merge_in_method.lm2:1 [QUAL] independent:
+l2src/tests/unit_merge_site.lm2:1 [QUAL] independent:
+l2src/tests/unit_merge_site.lm2:11 [QUAL] independent:
+l2src/tests/unit_merge_site.lm2:21 [QUAL] independent:
+l2src/tests/unit_s1_merge_profiles_uncaught.lm2:5 [QUAL] independent:
+l2src/tests/unit_s1_merge_profiles_uncaught.lm2:15 [QUAL] independent:
+l2src/tests/unit_s2_vis_branch_refused.lm2:6 [QUAL] independent:
+l2src/tests/unit_s7_part_branch_refused_part.lm2:3 [QUAL] independent:
+selfbuild/src/l2src/l2_driver.lm2:1161 [QUAL] # R0's graph is independent: the host above it is Message supervision, not a lexical space.
+selfbuild/src/l2src/l2_frontend_context.lm2:324 [LIT] if: c.lm_compiler_frame_head(f\value, "independent") != 0 && c.lm_compiler_tree_branch_root(f\value, t) != 0
+selfbuild/src/l2src/l2_frontend_core.lm2:9993 [LIT] if: c.lm_compiler_text_eq(c.lm_compiler_app_head(cur), "independent") != 0 && c.lm_compiler_count_active(c.lm_compiler_app_actuals(cur)) = 0
+selfbuild/src/l2src/l2_frontend_core.lm2:9995 [LIT] if: c.lm_compiler_frame_head(cur, "independent") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0
+selfbuild/src/l2src/l2_frontend_emit.lm2:2709 [QUAL] # program's qualified branches (l2_emit_keep), so the copied lexical chain keeps each independent: const:
+selfbuild/src/l2src/l2_frontend_emit.lm2:9300 [QUAL] # operands' are, so the copied lexical chain keeps each independent: const: immutable branch itself (docs
+selfbuild/src/l2src/l2_frontend_helpers.lm2:722 [LIT] if: lm_compiler_frame_head(n, "independent") = 0 && lm_compiler_frame_head(n, "const") = 0 && lm_compiler_frame_head(n, "immutable") = 0
+selfbuild/src/l2src/l2_frontend_helpers.lm2:2156 [LIT] return: (cast: (const: char@) ("independent"))
+selfbuild/src/l2src/l2_frontend_helpers.lm2:3440 [LIT] if: lm_compiler_text_eq(h, "independent") != 0
+selfbuild/src/l2src/l2_frontend_resolve.lm2:387 [LIT] if: c.lm_compiler_text_eq(ah, "independent") != 0
+selfbuild/src/l2src/l2_frontend_resolve.lm2:760 [LIT] if: c.lm_compiler_text_eq(h, "[]") != 0 || c.lm_compiler_address_depth(h) != 0 || c.lm_compiler_text_eq(h, "const") != 0 || c.lm_compiler_text_eq(h, "immutable") != 
+selfbuild/src/l2src/l2_frontend_resolve.lm2:904 [LIT] if: ((frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U || (frame\flags & 8192U) != 0U) && depth = 0 && n = 1 && first\value\kind = c.LM_P0_NODE_FRAME && c.lm_compiler_head_
+selfbuild/src/l2src/l2_frontend_resolve.lm2:950 [LIT] if: c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) (frame\head)), "independent") != 0
+selfbuild/src/l2src/l2_frontend_types.lm2:472 [LIT] if: c.lm_compiler_text_eq(t, "immutable") || c.lm_compiler_text_eq(t, "independent") || c.lm_compiler_text_eq(t, "satisfies") || c.lm_compiler_text_eq(t, "test") || 
+selfbuild/src/l2src/l2_frontend_values.lm2:888 [LIT] if: c.lm_compiler_text_eq(head, "const") = 0 && c.lm_compiler_text_eq(head, "immutable") = 0 && c.lm_compiler_text_eq(head, "independent") = 0
+selfbuild/src/l2src/l2_frontend_values.lm2:938 [LIT] if: c.lm_compiler_frame_head(source_node, "independent") != 0
+selfbuild/src/l2src/lmx_graph.lm2:1909 [LIT] if: head = lmx_graph_intern("const", 5U) || head = lmx_graph_intern("immutable", 9U) || head = lmx_graph_intern("independent", 11U) || head = lmx_graph_intern("priva
+selfbuild/src/l2src/lmx_graph_copy_owned.lm2:2569 [QUAL] # retaining by reference only `independent: const: immutable` branches --
+selfbuild/src/l2src/lmx_ids.lm2:169 [LIT] bad := bad + lmx_ids_seed_word(ids, "independent", 11U, c.LMX_ID_INDEPENDENT)
+selfbuild/src/l2src/lmx_merge_owned.lm2:1338 [QUAL] # copied lexical chain keeps each independent: const: immutable branch itself -- its exact
+selfbuild/src/l2src/lmx_merge_owned.lm2:1686 [QUAL] # RR2d: the qualifiers, in the native emission's order.  independent: the fresh root free of its lexical parent.
+selfbuild/src/l2src/lmx_root.lm2:164 [QUAL] # The graph hanging in a Thread is independent: its parent is 0 (author, LMX_blog 2026-09-22 --
+selfbuild/src/l2src/lmx_root.lm2:1365 [QUAL] # independent: const: immutable branch in the host's arena: a Structure whose one field is a char
+selfbuild/tests/dyn/graph_call_word.lm2:83 [LIT] if: state\receivers[29U] != c.lmx_graph_intern("independent", 11U)
+selfbuild/tests/dyn/graph_call_word.lm2:359 [LIT] if: gw_call("independent") != 1
+selfbuild/tests/dyn/graph_call_word.lm2:361 [LIT] if: gw_receiver("independent") != 1
+selfbuild/tests/graph/formal_declarations.lm2:24 [QUAL] fn: qualified (const: (@: p int); immutable: (int: fixed); independent: (@: handle c.FILE)) int
+selfbuild/tests/graph/marks_chain_code.lm3:14 [QUAL] independent: const: immutable: int: c 3
+selfbuild/tests/graph/marks_chain_data.lm3:11 [QUAL] independent: const: immutable: int: c 3
+selfbuild/tests/graph/marks_code_dynamic_read.lm3:21 [QUAL] independent: int: g 7
+selfbuild/tests/graph/marks_data_dynamic_read.lm3:18 [QUAL] independent: int: g 7
+selfbuild/tests/graph/marks_independent_code.lm3:12 [QUAL] independent: int: a 1; int: b 2
+selfbuild/tests/graph/marks_independent_code.lm3:14 [QUAL] independent:
+selfbuild/tests/graph/marks_independent_code.lm3:17 [QUAL] independent: int: g 7
+selfbuild/tests/graph/marks_independent_data.lm3:9 [QUAL] independent: int: a 1; int: b 2
+selfbuild/tests/graph/marks_independent_data.lm3:11 [QUAL] independent:
+selfbuild/tests/graph/marks_independent_data.lm3:14 [QUAL] independent: int: g 7
+selfbuild/tests/graph/marks_independent_supplied.lm3:11 [QUAL] independent: int: a 1; int: b 2
+selfbuild/tests/graph/marks_independent_supplied.lm3:13 [QUAL] independent:
+selfbuild/tests/graph/marks_independent_supplied.lm3:16 [QUAL] independent: int: g 7
+selfbuild/tests/rr2/unit_rr2_qualified_merge_callable.lm2:16 [QUAL] h: independent: const: immutable: merge(Box  int: v 5)
+selfbuild/tests/rr2/unit_rr2_qualified_merge_root.lm2:14 [QUAL] a: independent: const: immutable: merge(Integer)
+selfbuild/tools/build.lm2:1491 [QUAL] if: c.fputs("# records with their backing and reference-valued elements.\n# Pointer cells (@: T): the cell is copied and so is its pointee, through the same map\n# (
+selfbuild/tools/build.lm2:1495 [QUAL] if: c.fputs("# A branch qualified `independent: immutable` (with optional `const`) is retained only when its\n# address resolves to one of the exact physical profile
+selfbuild/tools/build.lm2:1856 [QUAL] if: c.fputs("r CLOSED.\n    int: state\nend: LmxRoot\n\n# THE HOST ROOT (author 2026-09-24, LMX_blog/2026-09-24.md): R0's parent is a full Thread made by\n# the same
+selfbuild/tools/build.lm2:1860 [QUAL] if: c.fputs("wns_text\nend: LmxRootExit\n\n# THE HOST'S TWO BUILDERS.  The settings builder makes the host's eternal settings in the host's\n# arena: an independent:
+selfbuild/tools/build.lm2:1916 [QUAL] if: c.fputs("#             evaluate the actual target (the code) once, then the explicitly\n#             passed data at slot 1 (`call: code data`; empty: the code\n
+tests/doc_examples/retired/src/04_events_and_consistency__057_claim_check_comparision.b01.lm3:1 [QUAL] independent: TicketData:
+tests/doc_examples/src/03_domain_and_persistence__018_data_mapper_comparision.b01.lm3:1 [QUAL] independent: AccountData:
+tests/doc_examples/src/03_domain_and_persistence__023_dto_comparision.b01.lm3:1 [QUAL] independent: AccountDto:
+tests/doc_examples/src/04_events_and_consistency__057_claim_check_comparision.b02.lm3:1 [QUAL] independent: TicketData:
+tests/l2/lib/qualified_pointer_owner.lm2:20 [QUAL] p: independent: const: immutable: merge: Point
+tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2:16 [QUAL] h: independent: const: immutable: merge(Box  int: v 5)
+tests/l2/rr2/unit_rr2_qualified_merge_root.lm2:14 [QUAL] a: independent: const: immutable: merge(Integer)
+tools/l2/build.lm2:1006 [QUAL] if: c.fputs("# records with their backing and reference-valued elements.\n# Pointer cells (@: T): the cell is copied and so is its pointee, through the same map\n# (
+tools/l2/build.lm2:1010 [QUAL] if: c.fputs("# A branch qualified `independent: immutable` (with optional `const`) is retained only when its\n# address resolves to one of the exact physical profile
+tools/l2/build.lm2:1367 [QUAL] if: c.fputs("r CLOSED.\n    int: state\nend: LmxRoot\n\n# THE HOST ROOT (author 2026-09-24, LMX_blog/2026-09-24.md): R0's parent is a full Thread made by\n# the same
+tools/l2/build.lm2:1371 [QUAL] if: c.fputs("wns_text\nend: LmxRootExit\n\n# THE HOST'S TWO BUILDERS.  The settings builder makes the host's eternal settings in the host's\n# arena: an independent:
+tools/l2/build.lm2:1427 [QUAL] if: c.fputs("#             evaluate the actual target (the code) once, then the explicitly\n#             passed data at slot 1 (`call: code data`; empty: the code\n

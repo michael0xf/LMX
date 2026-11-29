@@ -1,0 +1,292 @@
+== dev (418)
+dev/l2src_sandbox/l2_driver.lm2:946 check((cast: (int) (value != 0 && original != 0 && value != original)), "copied callable has independent mutable own storage")
+dev/l2src_sandbox/l2_driver.lm2:963 check((cast: (int) ((copied_array_fields\data) != 0 && (copied_array_fields\data) != (source_array_fields\data))), "nonempty copied Array has independent backing")
+dev/l2src_sandbox/l2_driver.lm2:992 # R0's graph is independent: the host above it is Message supervision, not a lexical space.
+dev/l2src_sandbox/l2_frontend_context.lm2:308 if: c.lm_compiler_frame_head(f\value, "independent") != 0 && c.lm_compiler_tree_branch_root(f\value, t) != 0
+dev/l2src_sandbox/l2_frontend_helpers.lm2:651 if: lm_compiler_frame_head(n, "independent") = 0 && lm_compiler_frame_head(n, "const") = 0 && lm_compiler_frame_head(n, "immutable") = 0
+dev/l2src_sandbox/l2_frontend_helpers.lm2:1730 return: (cast: (const: @: char) ("independent"))
+dev/l2src_sandbox/l2_frontend_helpers.lm2:3039 if: lm_compiler_text_eq(h, "independent") != 0
+dev/l2src_sandbox/l2_frontend_types.lm2:385 if: c.lm_compiler_text_eq(t, "immutable") || c.lm_compiler_text_eq(t, "independent") || c.lm_compiler_text_eq(t, "implements") || c.lm_compiler_text_eq(t, "test") || c.lm
+dev/l2src_sandbox/l2_frontend_values.lm2:522 if: c.lm_compiler_frame_head(source_node, "independent") != 0
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:1107 # independent requires zero at its own receiver.  Otherwise the root's own parent is a
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:1111 # required to lie in a sealed profile.  `immutable` without `independent` seals the value
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:1311 # interpret its stored address as another independently admitted value.
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:2243 # retaining by reference only `independent: const: immutable` branches --
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:3201 # Execution projections are independent of that reception policy. Every copied
+dev/l2src_sandbox/lmx_graph_copy_owned.lm2:3729 # if physically owned by the destination, `immutable` without `independent` keeps its live lexical parent (RR2c-2b;
+dev/l2src_sandbox/lmx_implements.lm2:607 # rows of the same pair contribute one union, independently of order.
+dev/l2src_sandbox/lmx_implements.lm2:1709 # independent of whether a correspondence is pending, cached or positional.
+dev/l2src_sandbox/lmx_implements.lm2:1861 # Compose TWO coordinate relations, independently of where their evidence
+dev/l2src_sandbox/lmx_implements.lm2:3716 # view of its copy, independently for both halves of the original code map.
+dev/l2src_sandbox/lmx_list_owned.lm2:1 # THE GROWABLE LIST (S8.2): an independent dynamic container, not an Array. Its public shape is VoidDynamicArray
+dev/l2src_sandbox/lmx_merge_owned.lm2:533 # independent immutable references still bypass copying unchanged.
+dev/l2src_sandbox/lmx_merge_owned.lm2:874 # the root free of a lexical parent when the value is independent, and seals (lmx_arena_seal_profile) before it
+dev/l2src_sandbox/lmx_merge_owned.lm2:1142 # copied -- or 0.  Retention is the independent immutable branch's (docs #composition, #eternal): the operand's profile
+dev/l2src_sandbox/lmx_merge_owned.lm2:1145 # qualified value under a lexical parent (`immutable` without `independent`) is copied as any value is, and so is every
+dev/l2src_sandbox/lmx_merge_owned.lm2:1230 # copied lexical chain keeps each independent: const: immutable branch itself -- its exact
+dev/l2src_sandbox/lmx_merge_owned.lm2:1297 # opaque pointer type ids, then L, O and the qualifier bits (1 independent, 2 const -- the
+dev/l2src_sandbox/lmx_merge_owned.lm2:1299 # are the native emission's (l2_emit_stmts): independent frees the fresh root of its lexical parent; immutable copies
+dev/l2src_sandbox/lmx_merge_owned.lm2:1419 # Three independent counts: each is checked against what nargs leaves before it is used, so no product or sum wraps.
+dev/l2src_sandbox/lmx_merge_owned.lm2:1585 # RR2d: the qualifiers, in the native emission's order.  independent: the fresh root free of its lexical parent.
+dev/l2src_sandbox/lmx_pool.lm2:328 # growing array" and "a pool shared across many independent requests" (lmx_scratch,
+dev/l2src_sandbox/lmx_pool.lm2:578 # was selected independently when the array was opened/made and is never inferred here.
+dev/l2src_sandbox/lmx_reparent.lm2:47 # profile whose root has a lexical parent is not independent. Its contents
+dev/l2src_sandbox/lmx_reparent.lm2:211 # Other Message records are independently supervised values;
+dev/l2src_sandbox/lmx_root.lm2:163 # The graph hanging in a Thread is independent: its parent is 0 (author, LMX_blog 2026-09-22 --
+dev/l2src_sandbox/lmx_root.lm2:1327 # independent: const: immutable branch in the host's arena: a Structure whose one field is a char
+dev/l2src_sandbox/lmx_source_names.lm2:1 # The independent spelling of graph occurrences. The walker reads the receiver head of a fn occurrence from this
+dev/l2src_sandbox/lmx_source_names.lm2:182 # Retire both independently owned ends and the record.
+dev/l2src_sandbox/lmx_thread.lm2:455 fn: lmx_walk_independent (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: lmx_call_arena c.LmxArena; @: lmx_call_code c.Lmx; @: lmx_input_valu
+dev/l2src_sandbox/lmx_thread.lm2:471 end: lmx_walk_independent
+dev/l2src_sandbox/lmx_thread.lm2:657 # 0, because the graph hanging in a Thread is independent (parent = 0).  Ordinary
+dev/l2src_sandbox/lmx_thread.lm2:955 # synchronous cascade until the independent top watchdog terminates the process.
+dev/l2src_sandbox/lmx_value_owned.lm2:212 # follow it in the same typed arena pool and have independent stable addresses.
+dev/l2src_sandbox/lmx_value_owned.lm2:299 # The exact ABI of an L2 graph reference cell, independent of the pool/profile that owns this particular address.
+dev/l2src_sandbox/lmx_walk_values.lm2:896 # Stable written-source order, independent of the PRIM ABI input-slot order.
+dev/l2src_sandbox/lmx_walk_values.lm2:2196 if: receiving_head_is(name, "const") != 0 || receiving_head_is(name, "immutable") != 0 || receiving_head_is(name, "independent") != 0
+dev/l2src_sandbox/tests/graph_shape_array_place_selectors.lm2:1 # Unique Array field names and element indices are independent parts of one
+dev/l2src_sandbox/tests/graph_shape_decl_exact.lm2:1 # A constant nonzero result leaves topology mutations observationally independent.
+dev/l2src_sandbox/tests/graph_shape_inert_pap.lm2:1 # One source body is constructed independently in its model and PAP view.
+dev/l2src_sandbox/tests/graph_shape_inert_t7.lm2:2 # Two T7 views of one P0 body must retain independent anonymous containers.
+dev/l2src_sandbox/tests/graph_shape_method_ref.lm2:2 # Point stays an independent unit-level definition before the method.
+dev/l2src_sandbox/tests/graph_shape_t7_copy_parent.lm2:7 independent:
+dev/l2src_sandbox/tests/graph_shape_t7_copy_parent.lm2:15 end: independent
+dev/l2src_sandbox/tests/repro_fnptr_value.lm2:12 # its own, independent of the other):
+dev/l2src_sandbox/tests/unit_arrarr_field.lm2:1 # `T: []: []: x` (author, Q15): two levels of independent one-dimensional
+dev/l2src_sandbox/tests/unit_arrarr_field_depth3.lm2:1 # R5-1: `T: []: ... []: name` at any depth of two or more -- three levels of independent Arrays, the declared
+dev/l2src_sandbox/tests/unit_array_empty.lm2:1 independent:
+dev/l2src_sandbox/tests/unit_array_empty.lm2:9 end: independent
+dev/l2src_sandbox/tests/unit_array_field.lm2:1 independent:
+dev/l2src_sandbox/tests/unit_array_field.lm2:10 end: independent
+dev/l2src_sandbox/tests/unit_cache_reentry.lm2:1 # Reentry uses one declared occurrence and independent working values.
+== docs (382)
+docs/com.mtk.map/p0/example.lmx:175 # A bounded LMX mark is an independent scan scope over the same source.
+docs/com.mtk.map/p0/models.lmx:2 # MapNil is the qualified immutable independent sentinel from ../src/contracts.
+docs/com.mtk.map/src/bunch_metadata.lmx:2 # A Tag spanning two independent documents is refused before the physical cut.
+docs/com.mtk.map/src/contracts.lmx:9 const: @: MapNil (independent(immutable((int: absent 1))))
+docs/com.mtk.map/src/contracts.lmx:139 # head/tail remain ordinary parent cursors; ID is independent of current offset.
+docs/com.mtk.map/src/values.lmx:292 # independent step may legally use the same object or Link again.
+docs/com.mtk.map/validation/p0_host_oracle.lm2:140 # Python independent_envelope(length, edits) for the two edits e[0..2] and e[3..5]; out[0..1] = (min, max).
+docs/com.mtk.map/validation/p0_host_oracle.lm2:141 fn: p0_independent (size_t: ln; size_t@: e; size_t@: out) int
+docs/com.mtk.map/validation/p0_host_oracle.lm2:169 end: p0_independent
+docs/com.mtk.map/validation/p0_host_oracle.lm2:233 if: p0_independent(initial, e, want) != 0
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:35 @: p6 (("d";(("abi_symbol";("s";"drflac_oggbs__seek_to_next_frame"));("availability";("s";"disabled_example"));("canonical_header";("s";"dr_flac.h"));("classification";("
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:36 @: p7 (("d";(("abi_symbol";("s";"drflac_read_pcm_frames_f32__decode_left_side__reference"));("availability";("s";"disabled_example"));("canonical_header";("s";"dr_flac.h"
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:37 @: p8 (("d";(("abi_symbol";("s";"drflac_read_pcm_frames_s16__decode_right_side"));("availability";("s";"implementation_helper"));("canonical_header";("s";"dr_flac.h"));("
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:257 @: capi_1a197fed8024b5e0 ("drflac_read_pcm_frames_f32__decode_independent_stereo";"static DRFLAC_INLINE void drflac_read_pcm_frames_f32__decode_independent_stereo ( drfla
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:258 @: capi_2780322165f7d6b9 ("drflac_read_pcm_frames_f32__decode_independent_stereo__neon";"static DRFLAC_INLINE void drflac_read_pcm_frames_f32__decode_independent_stereo__
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:259 @: capi_6036387cf82e90de ("drflac_read_pcm_frames_f32__decode_independent_stereo__reference";"static DRFLAC_INLINE void drflac_read_pcm_frames_f32__decode_independent_ste
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:260 @: capi_8ce47aa328382012 ("drflac_read_pcm_frames_f32__decode_independent_stereo__scalar";"static DRFLAC_INLINE void drflac_read_pcm_frames_f32__decode_independent_stereo
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:261 @: capi_8f811e60402ec503 ("drflac_read_pcm_frames_f32__decode_independent_stereo__sse2";"static DRFLAC_INLINE void drflac_read_pcm_frames_f32__decode_independent_stereo__
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:281 @: capi_60f44e220365faae ("drflac_read_pcm_frames_s16__decode_independent_stereo";"static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_stereo ( drfla
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:282 @: capi_0f2bdb5f11643474 ("drflac_read_pcm_frames_s16__decode_independent_stereo__neon";"static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_stereo__
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:283 @: capi_9fe949086b141cee ("drflac_read_pcm_frames_s16__decode_independent_stereo__reference";"static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_ste
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:284 @: capi_4aeca0658caee368 ("drflac_read_pcm_frames_s16__decode_independent_stereo__scalar";"static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_stereo
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:285 @: capi_64281dc632b6451e ("drflac_read_pcm_frames_s16__decode_independent_stereo__sse2";"static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_stereo__
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:305 @: capi_149521883faaf416 ("drflac_read_pcm_frames_s32__decode_independent_stereo";"static DRFLAC_INLINE void drflac_read_pcm_frames_s32__decode_independent_stereo ( drfla
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:306 @: capi_7193c2c85f49e03e ("drflac_read_pcm_frames_s32__decode_independent_stereo__neon";"static DRFLAC_INLINE void drflac_read_pcm_frames_s32__decode_independent_stereo__
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:307 @: capi_26347ef6dc342b70 ("drflac_read_pcm_frames_s32__decode_independent_stereo__reference";"static DRFLAC_INLINE void drflac_read_pcm_frames_s32__decode_independent_ste
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:308 @: capi_7a15af3a3126ad53 ("drflac_read_pcm_frames_s32__decode_independent_stereo__scalar";"static DRFLAC_INLINE void drflac_read_pcm_frames_s32__decode_independent_stereo
+docs/core_catalog/adapter_plans/media_dr_flac.lmx:309 @: capi_0d98685e8b3d8da6 ("drflac_read_pcm_frames_s32__decode_independent_stereo__sse2";"static DRFLAC_INLINE void drflac_read_pcm_frames_s32__decode_independent_stereo__
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:163 @: p53 (("d";(("abi_symbol";("s";"ma_dr_flac_open_relaxed"));("availability";("s";"implementation_helper"));("canonical_header";("s";"miniaudio.h"));("classification";("s
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:164 @: p54 (("d";(("abi_symbol";("s";"ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo__neon"));("availability";("s";"implementation_helper"));("canonical_header";("
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1932 @: capi_dcdeda06e34e53d6 ("ma_dr_flac_read_pcm_frames_f32__decode_independent_stereo";"static MA_INLINE void ma_dr_flac_read_pcm_frames_f32__decode_independent_stereo ( m
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1933 @: capi_14791bdfabe6dab5 ("ma_dr_flac_read_pcm_frames_f32__decode_independent_stereo__neon";"static MA_INLINE void ma_dr_flac_read_pcm_frames_f32__decode_independent_ster
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1934 @: capi_add492be6aac0004 ("ma_dr_flac_read_pcm_frames_f32__decode_independent_stereo__reference";"static MA_INLINE void ma_dr_flac_read_pcm_frames_f32__decode_independent
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1935 @: capi_3537bda1c739d0a1 ("ma_dr_flac_read_pcm_frames_f32__decode_independent_stereo__scalar";"static MA_INLINE void ma_dr_flac_read_pcm_frames_f32__decode_independent_st
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1936 @: capi_11247971e67b36b0 ("ma_dr_flac_read_pcm_frames_f32__decode_independent_stereo__sse2";"static MA_INLINE void ma_dr_flac_read_pcm_frames_f32__decode_independent_ster
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1956 @: capi_0d180898712b9f9a ("ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo ( m
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1957 @: capi_56161de628d33ca0 ("ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo__neon";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s16__decode_independent_ster
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1958 @: capi_5e91b500d12bf60b ("ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo__reference";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s16__decode_independent
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1959 @: capi_3e443028000edc08 ("ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo__scalar";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s16__decode_independent_st
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1960 @: capi_f87c4ab2b54e7b6f ("ma_dr_flac_read_pcm_frames_s16__decode_independent_stereo__sse2";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s16__decode_independent_ster
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1980 @: capi_78bcb2d91c5862e8 ("ma_dr_flac_read_pcm_frames_s32__decode_independent_stereo";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s32__decode_independent_stereo ( m
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1981 @: capi_7e050bd61efd4eb8 ("ma_dr_flac_read_pcm_frames_s32__decode_independent_stereo__neon";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s32__decode_independent_ster
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1982 @: capi_7a316fbd42f04cfa ("ma_dr_flac_read_pcm_frames_s32__decode_independent_stereo__reference";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s32__decode_independent
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1983 @: capi_af18c08ebdd601ec ("ma_dr_flac_read_pcm_frames_s32__decode_independent_stereo__scalar";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s32__decode_independent_st
+docs/core_catalog/adapter_plans/media_miniaudio.lmx:1984 @: capi_204d0dcf2a29158d ("ma_dr_flac_read_pcm_frames_s32__decode_independent_stereo__sse2";"static MA_INLINE void ma_dr_flac_read_pcm_frames_s32__decode_independent_ster
+docs/core_catalog/catalog/acoustic_jansson.lmx:32 @: l0 (("ifndef JANSSON_H";"if defined(__GNUC__) || defined(__clang__)");("Function-like macro has no independent C symbol; role: declaration_annotation.");("ifndef JANSS
+docs/core_catalog/catalog/acoustic_liquid_dsp.lmx:123 @: l0 (("ifndef __LIQUID_H__";"ifdef __GNUC__");("Function-like macro has no independent C symbol; role: declaration_annotation.");("ifndef __LIQUID_H__";"elif defined(_M
+docs/core_catalog/catalog/archives_cmp.lmx:34 @: l0 (("ifndef CMP_H_INCLUDED");("Callback typedef parameter(s): cmp_reader, cmp_skipper, cmp_writer. Use an actor-owned trampoline/lifetime contract.");("LMX::cmp");();
+docs/core_catalog/catalog/archives_lzma_sdk.lmx:54 @: l0 (("ifndef ZIP7_INC_AES_H");("Callback type/slot, not an exported callable.");("LMX::lzma_sdk");("isolated header preprocessing; dependency includes masked");("Targe
+docs/core_catalog/catalog/archives_lzma_sdk.lmx:55 @: l1 (("Function-like macro has no independent C symbol; role: runtime_operation.";"Contains a platform guard; verify selected platform branch before generating the shim
+docs/core_catalog/catalog/archives_lzma_sdk.lmx:56 @: l2 (("ifndef ZIP7_INC_LZMA_DEC_H");("ifndef ZIP7_INC_LZMA_ENC_H");("ifndef ZIP7_7Z_TYPES_H";"ifdef _MSC_VER";"if _MSC_VER > 1200");("Function-like macro has no indepen
+docs/core_catalog/catalog/archives_lzma_sdk.lmx:57 @: l3 (("ifndef ZIP7_INC_XZ_ENC_H");("Callback typedef parameter(s): Xz_Func_BcFilterStateBase_Filter. Use an actor-owned trampoline/lifetime contract.");("ifndef ZIP7_7Z
+docs/core_catalog/catalog/archives_mpack.lmx:46 @: l0 (("ifndef MPACK_PLATFORM_H";"ifndef MPACK_ALIGNOF";"if defined(__STDC_VERSION__)";"if __STDC_VERSION__ >= 201112L");("Function-like macro has no independent C symbo
+docs/core_catalog/catalog/archives_mpack.lmx:47 @: l1 (("ifndef MPACK_PLATFORM_H";"if !MPACK_NO_BUILTINS";"if defined(__GNUC__) || defined(__clang__)";"ifndef MPACK_UNLIKELY");("ifndef MPACK_PLATFORM_H";"ifndef MPACK_U
+docs/core_catalog/catalog/archives_nanopb.lmx:38 @: l0 (("ifndef PB_H_INCLUDED");("Function-like macro has no independent C symbol; role: configuration_or_alias.");("LMX::nanopb");("Function-like macro has no independen
+docs/core_catalog/catalog/archives_zstd.lmx:38 @: l0 (("if defined(ZDICT_STATIC_LINKING_ONLY) && !defined(ZSTD_ZDICT_H_STATIC)";"ifdef ZDICT_DISABLE_DEPRECATE_WARNINGS");("Function-like macro has no independent C symb
+docs/core_catalog/catalog/base_cmpfit.lmx:28 @: l0 (("ifndef MPFIT_H");("Callback type/slot, not an exported callable.");("LMX::cmpfit");("ifndef MPFIT_H";"if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
+docs/core_catalog/catalog/base_cquadpack.lmx:31 @: l0 (();("Use lmx_* names from collection include/ facade; upstream symbol is renamed by CMake.";"Callback typedef parameter(s): dq_function_type. Use an actor-owned tr
+docs/core_catalog/catalog/base_curl.lmx:44 @: l0 (("ifndef CURLINC_CURL_H");("Function-like macro has no independent C symbol; role: runtime_operation.");("LMX::curl");("Function-like macro has no independent C sy
+docs/core_catalog/catalog/base_curl.lmx:45 @: l1 (("Callback typedef parameter(s): curl_free_callback, curl_read_callback, curl_seek_callback. Use an actor-owned trampoline/lifetime contract.");("ifndef CURLINC_MU
+== l2src (202)
+l2src/tests/repro_fnptr_value.lm2:12 # its own, independent of the other):
+l2src/tests/unit_arrarr_field.lm2:1 # `T: []: []: x` (author, Q15): two levels of independent one-dimensional
+l2src/tests/unit_array_empty.lm2:1 independent:
+l2src/tests/unit_array_empty.lm2:9 end: independent
+l2src/tests/unit_array_field.lm2:1 independent:
+l2src/tests/unit_array_field.lm2:10 end: independent
+l2src/tests/unit_colon_method_fresh_per_activation.lm2:8 # repeated activation of the same own-field slot from two independent call
+l2src/tests/unit_colon_method_fresh_per_activation.lm2:10 # exercises two independent activations of the same Model: fresh declaration
+l2src/tests/unit_eternal_addr_flat_refused.lm2:4 independent:
+l2src/tests/unit_eternal_addr_flat_refused.lm2:12 end: independent
+l2src/tests/unit_eternal_addr_refused.lm2:9 independent:
+l2src/tests/unit_eternal_addr_refused.lm2:17 end: independent
+l2src/tests/unit_eternal_branch.lm2:1 independent:
+l2src/tests/unit_eternal_branch.lm2:9 end: independent
+l2src/tests/unit_eternal_many.lm2:1 independent:
+l2src/tests/unit_eternal_many.lm2:9 end: independent
+l2src/tests/unit_eternal_many.lm2:11 independent:
+l2src/tests/unit_eternal_many.lm2:19 end: independent
+l2src/tests/unit_eternal_many.lm2:21 independent:
+l2src/tests/unit_eternal_many.lm2:29 end: independent
+l2src/tests/unit_eternal_many.lm2:31 independent:
+l2src/tests/unit_eternal_many.lm2:39 end: independent
+l2src/tests/unit_eternal_many.lm2:41 independent:
+l2src/tests/unit_eternal_many.lm2:49 end: independent
+l2src/tests/unit_eternal_many.lm2:51 independent:
+l2src/tests/unit_eternal_many.lm2:59 end: independent
+l2src/tests/unit_eternal_many.lm2:61 independent:
+l2src/tests/unit_eternal_many.lm2:69 end: independent
+l2src/tests/unit_eternal_many.lm2:71 independent:
+l2src/tests/unit_eternal_many.lm2:79 end: independent
+l2src/tests/unit_eternal_many.lm2:81 independent:
+l2src/tests/unit_eternal_many.lm2:89 end: independent
+l2src/tests/unit_eternal_many.lm2:91 independent:
+l2src/tests/unit_eternal_many.lm2:99 end: independent
+l2src/tests/unit_eternal_many.lm2:101 independent:
+l2src/tests/unit_eternal_many.lm2:109 end: independent
+l2src/tests/unit_eternal_many.lm2:111 independent:
+l2src/tests/unit_eternal_many.lm2:119 end: independent
+l2src/tests/unit_eternal_many.lm2:121 independent:
+l2src/tests/unit_eternal_many.lm2:129 end: independent
+l2src/tests/unit_eternal_many.lm2:131 independent:
+l2src/tests/unit_eternal_many.lm2:139 end: independent
+l2src/tests/unit_eternal_many.lm2:141 independent:
+l2src/tests/unit_eternal_many.lm2:149 end: independent
+l2src/tests/unit_eternal_many.lm2:151 independent:
+l2src/tests/unit_eternal_many.lm2:159 end: independent
+l2src/tests/unit_eternal_many.lm2:161 independent:
+l2src/tests/unit_eternal_many.lm2:169 end: independent
+l2src/tests/unit_eternal_many.lm2:171 independent:
+l2src/tests/unit_eternal_many.lm2:179 end: independent
+l2src/tests/unit_eternal_many.lm2:181 independent:
+l2src/tests/unit_eternal_many.lm2:189 end: independent
+l2src/tests/unit_eternal_many.lm2:191 independent:
+l2src/tests/unit_eternal_many.lm2:199 end: independent
+l2src/tests/unit_eternal_many.lm2:201 independent:
+l2src/tests/unit_eternal_many.lm2:209 end: independent
+l2src/tests/unit_eternal_many.lm2:211 independent:
+l2src/tests/unit_eternal_many.lm2:219 end: independent
+l2src/tests/unit_eternal_many.lm2:221 independent:
+l2src/tests/unit_eternal_many.lm2:229 end: independent
+== selfbuild (193)
+selfbuild/src/l2src/l2_driver.lm2:1115 check((cast: (int) (value != 0 && original != 0 && value != original)), "copied callable has independent mutable own storage")
+selfbuild/src/l2src/l2_driver.lm2:1132 check((cast: (int) ((copied_array_fields\data) != 0 && (copied_array_fields\data) != (source_array_fields\data))), "nonempty copied Array has independent backing")
+selfbuild/src/l2src/l2_driver.lm2:1161 # R0's graph is independent: the host above it is Message supervision, not a lexical space.
+selfbuild/src/l2src/l2_frontend_context.lm2:324 if: c.lm_compiler_frame_head(f\value, "independent") != 0 && c.lm_compiler_tree_branch_root(f\value, t) != 0
+selfbuild/src/l2src/l2_frontend_core.lm2:3885 # Register original bodies at the collection fixed point, independently
+selfbuild/src/l2src/l2_frontend_core.lm2:4178 # The activation offers its current independent Value. The canonical
+selfbuild/src/l2src/l2_frontend_core.lm2:4773 # are independent of a same-name input.
+selfbuild/src/l2src/l2_frontend_core.lm2:9992 # K03 S5: `independent` written bare is its application with no argument, as `independent()`: no construction.
+selfbuild/src/l2src/l2_frontend_core.lm2:9993 if: c.lm_compiler_text_eq(c.lm_compiler_app_head(cur), "independent") != 0 && c.lm_compiler_count_active(c.lm_compiler_app_actuals(cur)) = 0
+selfbuild/src/l2src/l2_frontend_core.lm2:9994 return: (cast: (int) (c.lm_compiler_error(path, item, "independent takes one qualified construction")))
+selfbuild/src/l2src/l2_frontend_core.lm2:9995 if: c.lm_compiler_frame_head(cur, "independent") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0
+selfbuild/src/l2src/l2_frontend_core.lm2:9998 return: (cast: (int) (c.lm_compiler_error(path, item, "independent takes one qualified construction")))
+selfbuild/src/l2src/l2_frontend_core.lm2:10001 return: (cast: (int) (c.lm_compiler_error(path, item, "independent branch requires const")))
+selfbuild/src/l2src/l2_frontend_core.lm2:10004 return: (cast: (int) (c.lm_compiler_error(path, item, "independent branch requires immutable")))
+selfbuild/src/l2src/l2_frontend_core.lm2:10007 return: (cast: (int) (c.lm_compiler_error(path, item, "independent qualifies Structure construction")))
+selfbuild/src/l2src/l2_frontend_core.lm2:12250 # value has exact typed out-storage, independently of declared exits.
+selfbuild/src/l2src/l2_frontend_core.lm2:12641 # Capture transport independently of whether any formal needs a Structure view.
+selfbuild/src/l2src/l2_frontend_core.lm2:13858 # header a lexical read would wrongly reject an independent copy.
+selfbuild/src/l2src/l2_frontend_emit.lm2:370 # a colliding second field. MAIN-to-part visibility remains independent.
+selfbuild/src/l2src/l2_frontend_emit.lm2:1908 # Admission belongs to the receiving model, independently of the source's
+selfbuild/src/l2src/l2_frontend_emit.lm2:1956 # Protection belongs to the resolved declaration, independently of the
+selfbuild/src/l2src/l2_frontend_emit.lm2:2709 # program's qualified branches (l2_emit_keep), so the copied lexical chain keeps each independent: const:
+selfbuild/src/l2src/l2_frontend_emit.lm2:4797 # signature projection, independent of machine pointer representation.
+selfbuild/src/l2src/l2_frontend_emit.lm2:5410 # The receiving operation is independent of the source's class.
+selfbuild/src/l2src/l2_frontend_emit.lm2:9300 # operands' are, so the copied lexical chain keeps each independent: const: immutable branch itself (docs
+selfbuild/src/l2src/l2_frontend_emit.lm2:18468 # A qualified root has NO structural parent: that is what independent
+selfbuild/src/l2src/l2_frontend_emit.lm2:18500 # remains independent and its exact profile is recoverable from its address.
+selfbuild/src/l2src/l2_frontend_helpers.lm2:722 if: lm_compiler_frame_head(n, "independent") = 0 && lm_compiler_frame_head(n, "const") = 0 && lm_compiler_frame_head(n, "immutable") = 0
+selfbuild/src/l2src/l2_frontend_helpers.lm2:2156 return: (cast: (const: char@) ("independent"))
+selfbuild/src/l2src/l2_frontend_helpers.lm2:3440 if: lm_compiler_text_eq(h, "independent") != 0
+selfbuild/src/l2src/l2_frontend_lower.lm2:499 # A source statement is retained independently of its physical receiving
+selfbuild/src/l2src/l2_frontend_lower.lm2:2477 # Store a captured result in this activation's independent working cell.
+selfbuild/src/l2src/l2_frontend_lower.lm2:3191 # A capture scan consumes that verdict; only later independent operands
+selfbuild/src/l2src/l2_frontend_lower.lm2:3225 # read of that whole value. Only independently written value operands
+selfbuild/src/l2src/l2_frontend_lower.lm2:4141 # word -- `[]`, `@`, `const`, `immutable`, `independent` -- declares whatever its candidate: a candidate that is
+selfbuild/src/l2src/l2_frontend_lower.lm2:8220 # remains the caller's live local, independently of the source graph.
+selfbuild/src/l2src/l2_frontend_lower.lm2:11993 # and dispatches by its actual native word, independently of selector syntax.
+selfbuild/src/l2src/l2_frontend_lower.lm2:12289 # The optional output names the actual full Value, independently of pointer
+selfbuild/src/l2src/l2_frontend_lower.lm2:15823 # The same admitted independent-immutable profiles that merge retains
+selfbuild/src/l2src/l2_frontend_lower.lm2:15869 # An independent or retained qualified root has no such graft.
+selfbuild/src/l2src/l2_frontend_lower.lm2:19664 # independent refuses executable lexical reads, not dependencies
+selfbuild/src/l2src/l2_frontend_lower.lm2:19670 return: (cast: (int) (c.lm_compiler_error(src_cell[0], stmt, "an independent merge result cannot read its lexical context")))
+selfbuild/src/l2src/l2_frontend_lower.lm2:19673 # independent and immutable work on the result, so no later step joins the source's entry to the result.
+selfbuild/src/l2src/l2_frontend_lower.lm2:19688 # RR2c-2a: independent frees the fresh root of its lexical parent; immutable copies the completed result
+selfbuild/src/l2src/l2_frontend_lower.lm2:22222 # its width. The kernel proves the result-to-source admission and composes the descriptor before the independent and
+selfbuild/src/l2src/l2_frontend_resolve.lm2:387 if: c.lm_compiler_text_eq(ah, "independent") != 0
+selfbuild/src/l2src/l2_frontend_resolve.lm2:760 if: c.lm_compiler_text_eq(h, "[]") != 0 || c.lm_compiler_address_depth(h) != 0 || c.lm_compiler_text_eq(h, "const") != 0 || c.lm_compiler_text_eq(h, "immutable") != 0 || 
+selfbuild/src/l2src/l2_frontend_resolve.lm2:904 if: ((frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U || (frame\flags & 8192U) != 0U) && depth = 0 && n = 1 && first\value\kind = c.LM_P0_NODE_FRAME && c.lm_compiler_head_word(
+selfbuild/src/l2src/l2_frontend_resolve.lm2:950 if: c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) (frame\head)), "independent") != 0
+selfbuild/src/l2src/l2_frontend_resolve.lm2:2254 # is kept independently of the root category. Bracket indexing (M\[N]x for a second
+selfbuild/src/l2src/l2_frontend_resolve.lm2:2733 # transactional store below installs independently owned trees.
+selfbuild/src/l2src/l2_frontend_resolve.lm2:3761 # A named receiving contract is independent of predicted candidate flow.
+selfbuild/src/l2src/l2_frontend_resolve.lm2:5531 # Its written contract is independent of the place consuming its result.
+selfbuild/src/l2src/l2_frontend_types.lm2:472 if: c.lm_compiler_text_eq(t, "immutable") || c.lm_compiler_text_eq(t, "independent") || c.lm_compiler_text_eq(t, "satisfies") || c.lm_compiler_text_eq(t, "test") || c.lm_
+selfbuild/src/l2src/l2_frontend_values.lm2:888 if: c.lm_compiler_text_eq(head, "const") = 0 && c.lm_compiler_text_eq(head, "immutable") = 0 && c.lm_compiler_text_eq(head, "independent") = 0
+selfbuild/src/l2src/l2_frontend_values.lm2:938 if: c.lm_compiler_frame_head(source_node, "independent") != 0
+selfbuild/src/l2src/l2_graph_tool.lm2:276 # order these writes independently of the source-address hash buckets.
+selfbuild/src/l2src/lmx_gc_graph.lm2:217 # independently of the current Value's presence or semantic Model.
+selfbuild/src/l2src/lmx_graph.lm2:1909 if: head = lmx_graph_intern("const", 5U) || head = lmx_graph_intern("immutable", 9U) || head = lmx_graph_intern("independent", 11U) || head = lmx_graph_intern("private", 
+selfbuild/src/l2src/lmx_graph.lm2:2489 # declaration under the known qualifiers const/immutable/independent/private; the field itself when no qualifier stands in it. The walk of lmx_graph_receiving_view,
+== tests/doc_examples (4)
+tests/doc_examples/retired/src/04_events_and_consistency__057_claim_check_comparision.b01.lm3:1 independent: TicketData:
+tests/doc_examples/src/03_domain_and_persistence__018_data_mapper_comparision.b01.lm3:1 independent: AccountData:
+tests/doc_examples/src/03_domain_and_persistence__023_dto_comparision.b01.lm3:1 independent: AccountDto:
+tests/doc_examples/src/04_events_and_consistency__057_claim_check_comparision.b02.lm3:1 independent: TicketData:
+== tests/l2 (6)
+tests/l2/lib/qualified_pointer_owner.lm2:2 # The owner is native in both executions; only the independently compiled callee switches to walk.
+tests/l2/lib/qualified_pointer_owner.lm2:20 p: independent: const: immutable: merge: Point
+tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2:16 h: independent: const: immutable: merge(Box  int: v 5)
+tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2:2 # `immutable` over a merge WITHOUT `independent`, in a method -- the value is built under its own profile, proved and
+tests/l2/rr2/unit_rr2_qualified_merge_root.lm2:5 # `const` alone, each read; a later merge over the independent branch retains it, over the parented one copies it.
+tests/l2/rr2/unit_rr2_qualified_merge_root.lm2:14 a: independent: const: immutable: merge(Integer)
+== tools (35)
+tools/l2/build.lm2:794 if: c.fputs("#           void*[]. This inline pair is storage, not another graph value.\n#\n# A child VALUE is the address of that child in the typed array/range of its t
+tools/l2/build.lm2:802 if: c.fputs("    LMX_TYPE_ARRAY_OF_DESC 11\n    # k.4 (2026-09-25): the LmxMethod pool/array is gone with LmxMethod itself; reserved.\n    LMX_TYPE_RESERVED_12 12\n    # 
+tools/l2/build.lm2:806 if: c.fputs("enum: LmxKind\n    # not a classifiable high-level value\n    LMX_KIND_NONE 0\n    # primitive pool entry, e.g. all_chars_array\n    LMX_KIND_PRIMITIVE 1\n  
+tools/l2/build.lm2:956 if: c.fputs("    fn: lmx_implements_receiving_views (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending; size_t: count; @: LmxImplUses use
+tools/l2/build.lm2:1006 if: c.fputs("# records with their backing and reference-valued elements.\n# Pointer cells (@: T): the cell is copied and so is its pointee, through the same map\n# (the a
+tools/l2/build.lm2:1008 if: c.fputs("# Q38/Q42/Q44 (the author, 2026-09-27/28; steps/copier-q42.md): every Structure the walk\n# reaches is copied, wherever its parent lies -- a method occurrenc
+tools/l2/build.lm2:1010 if: c.fputs("# A branch qualified `independent: immutable` (with optional `const`) is retained only when its\n# address resolves to one of the exact physical profiles sup
+tools/l2/build.lm2:1052 if: c.fputs("eachable\n# from two operands is therefore copied ONCE and both references point at that\n# one copy; cross-operand aliases and cycles keep their shape; ever
+tools/l2/build.lm2:1054 if: c.fputs("th identical kind/type, an\n# unprofiled independent root, foreign ownership, and sealing all take the copy path.\n# A retained foreign address must already 
+tools/l2/build.lm2:1066 if: c.fputs("unt; size_t: use_slots; @@: LmxMergePair overrides; size_t: override_count; @: Lmx dst_profile; @@: Lmx out; @: LmxCopyMap relocated_out) int\n    # A fresh 
+tools/l2/build.lm2:1074 if: c.fputs("and producer, never its receiving model.\n    # A retained result preserves its held layout; a fresh result gets its own.\n    # к.b (-202): each operand's l
+tools/l2/build.lm2:1076 if: c.fputs("d dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n    # Sele
+tools/l2/build.lm2:1252 if: c.fputs("define: LMX_CHILD_INVALID 1\n\n# One reserved child: its optional physical result cell, Message, arena and Thread binding.\n# `arena` is here so that droppin
+tools/l2/build.lm2:1284 if: c.fputs(": LmxThreadCurrent () @: LmxThread\n# The interpreter is a replaceable L2 boundary until the L3 interpreter has a stable ABI.\n# It receives only the Thread.
+tools/l2/build.lm2:1298 if: c.fputs("_thread_init (@: LmxArena arena; @: LmxThread t; @: Lmx graph; @: LmxPost mail; @: LmxSchedule slot) int\n    fn: lmx_thread_enter (@: LmxThread t) int\n    
+tools/l2/build.lm2:1363 if: c.fputs("ction of its own.\n    LmxOrphanLedger: orphans\n    # The orphan-retention policy value (19.29.8): how long a FAILED orphan may keep its\n    # handoff-safe
+tools/l2/build.lm2:1367 if: c.fputs("r CLOSED.\n    int: state\nend: LmxRoot\n\n# THE HOST ROOT (author 2026-09-24, LMX_blog/2026-09-24.md): R0's parent is a full Thread made by\n# the same mech
+tools/l2/build.lm2:1371 if: c.fputs("wns_text\nend: LmxRootExit\n\n# THE HOST'S TWO BUILDERS.  The settings builder makes the host's eternal settings in the host's\n# arena: an independent: cons
+tools/l2/build.lm2:1423 if: c.fputs("predef: \"l2src/lmx.h.lm1\"\npredef: \"l2src/lmx_value.h.lm1\"\npredef: \"l2src/lmx_arena.h.lm1\"\npredef: \"l2src/lmx_scratch.h.lm1\"\n\n# One activation ov
+tools/l2/build.lm2:1427 if: c.fputs("#             evaluate the actual target (the code) once, then the explicitly\n#             passed data at slot 1 (`call: code data`; empty: the code\n#    
+tools/l2/build.lm2:1439 if: c.fputs("# such step of the selected body runs at the activation's entry, after its inputs are open and before the entry load\n# and the body, outside every pad of th
+tools/l2/build.lm2:1441 if: c.fputs("    # source is the code's data schema and node is the passed Structure; PLACE\n    # or the implements record maps their fields. For a method with explicit\
+tools/l2/build.lm2:1754 # independent spelling of graph occurrences) declare their functions themselves: the row record and the prototypes the
+tools/l2/build.lm2:1946 thread_names[40]: "lmx_walk_independent"
+tools/l2/build.lm2:2763 if: c.fputs("predef: \"l1src/p0.h.lm1\"\n\n# Translation-owned contracts. These records are not runtime graph objects.\n# A constructor has one ordinary operand contract;
+tools/l2/build.lm2:2765 if: c.fputs("    # A reference's declared structural pointee, independent of model's\n    # machine pointer ABI and of the current/null cell value. Source-owned\n    # de
+tools/l2/build.lm2:2767 if: c.fputs("# Translation-only source projection, made before candidate evaluation. schema\n# names complete candidate metadata, not the required receiving model. layout
+tools/l2/build.lm2:2769 if: c.fputs("end: L2ValueSource\n\n# The text the emitter builds (FIXED-BLOCKS-AUDIT, the expression text): `data` holds `len` bytes and a NUL in\n# `cap` bytes -- its ow
+tools/l2/build.lm2:2771 if: c.fputs("    @: LmP0Node source\n    @: L2ValueSpan body\n    int: body_n\n    # A container's own trailer is distinct from the Frame's trailer.\n    # Anonymous Stru
+tools/l2/build.lm2:2773 if: c.fputs("    L2ValueSpan: value\n    L2ApplicationActuals: arguments\n    int: signature\n    int: held\n    int: bound\n    @: L2ApplicationSite allocated_next\nend:
+tools/l2/build.lm2:2789 if: c.fputs("# A dynamic callable selector belongs to the source fact's method and must\n# later use the existing callable-class closure, never the prototype's body.\nstr
+tools/l2/build.lm2:2791 if: c.fputs("    # read. A path's root contributes only its path observation. A whole read\n    # has a resolved root and zero steps; it is NOT a prepared path view or\n 
+tools/l2/build.lm2:2793 if: c.fputs("    # reconstructed invocation of the field's declared signature.\n    @: L2ConsumerCallUse calls\n    @: L2UsePlanLevel below\n    @: L2UsePlanEdge next\nen
+tools/l2/build.lm2:2799 if: c.fputs("struct: L2GraphPlace\n    size_t: id\n    int: method\n    size_t: child\n    @: L2GraphPlace parent\n    @: L2GraphPlace allocated_next\nend: L2GraphPlace\n
+tools/l2/lmxtool.lm2:922 # and a file of 2^32 + 1 zero bytes, against digests measured by two independent implementations (Python's

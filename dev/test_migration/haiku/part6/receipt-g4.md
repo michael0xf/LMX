@@ -1,58 +1,62 @@
-# Расписка Haiku: part 6, партия g4 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g4 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 20 (A 0, B 14, C 6); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 1, B 19, C 0; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| received_field_read_refused.lm3 | B | Q-N | fn:9 sub:15 node:2,10,16 main:15,20 root_block:4 |
-| received_structure_values.lm3 | B | Q-N | fn:4,26 sub:12 node:5 data:16,17,19,20,21,37,41,47 |
-| receiver_actual_order.lm3 | B | Q-N | fn:6,10,15 node:7,11 |
-| receiver_args_refused.lm3 | C | Q-R | fn:5 |
-| receiver_code_refused.lm3 | C | Q-R | fn:5 |
-| receiver_colon_refused.lm3 | C | Q-R | fn:2 |
-| receiver_data_refused.lm3 | C | Q-R | fn:5 |
-| receiver_forms.lm3 | B | Q-N | fn:8,9 sub:12 node:13 main:12,16 root_block:3 |
-| receiver_inert_group.lm3 | B | Q-N | fn:8 sub:11 node:12 main:11,15 root_block:3 |
-| receiver_name_refused.lm3 | C | Q-R | fn:6 |
-| receiving_bare_read.lm3 | B | Q-N | fn:11 sub:14 node:12 main:14,16 |
-| receiving_group_roles.lm2 | B | Q-N | fn:11,14,21,29,33,34,35,36 sub:44 node:12,45,46 main:44,51 root_block:2 |
-| receiving_names.lm2 | B | Q-N | fn:14 sub:32 node:33 main:32,42 root_block:3 |
-| receiving_unknown_door.lm2 | C | Q-R | fn:2,3 |
-| receiving_whole_read.lm3 | B | Q-N | fn:6 node:7 |
-| receiving_whole_read_list.lm3 | B | Q-N | fn:6 node:7 |
-| reference_alias.lm3 | B | Q-E | fn:3 sub:6 data:20,21,25,26,27,28,29,30,31,32 main:6,24 |
-| reference_int_work.lm3 | B | Q-E | sub:2 data:5,10,11,12,14,17,18,19,20,21 main:2,16 |
-| reference_model_refused.lm3 | B | Q-E | sub:2,4 data:11 main:4,10 |
-| reference_number_refused.lm3 | B | Q-N | fn:3 sub:6 node:4 main:6,11 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| received_field_read_refused.lm3 | run 4 | run 3 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 11: node\calls := node\calls + 1 |
+| received_structure_values.lm3 | run 5 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 25: data\held := (missing_path) |
+| receiver_actual_order.lm3 | run 5 | run 3 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 9: node\effects := node\effects + 1 |
+| receiver_args_refused.lm3 | run 3 | run 3 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 5: fn: f missing_args() int (return: 7) |
+| receiver_code_refused.lm3 | run 3 | PASS | значения совпали | B | код/фаза/значения: база run 3, попытка PASS; значения совпали | не локализован (старые формы не найдены) |
+| receiver_colon_refused.lm3 | run 3 | run 3 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 2: fn: name: old; args: (); return: int; code: (return: 7) |
+| receiver_data_refused.lm3 | run 3 | PASS | значения совпали | B | код/фаза/значения: база run 3, попытка PASS; значения совпали | не локализован (старые формы не найдены) |
+| receiver_forms.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 7: fn: name := direct; args := (int: x); return := int; data := (int: bias 7); code := (retur |
+| receiver_inert_group.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 7: fn: name := f; args := (); return := int; code := (missing_code()) |
+| receiver_name_refused.lm3 | run 5 | run 5 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 6: fn: name := (missing_name: 7); args := held_args; return := int; code := (return: 7) |
+| receiving_bare_read.lm3 | run 3 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 15: node\calls := node\calls + 1 |
+| receiving_group_roles.lm2 | run 3 | run 3 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 13: node\effects := node\effects + 1 |
+| receiving_names.lm2 | PASS | PASS | значения расходятся | B | код/фаза/значения: база PASS, попытка PASS; значения расходятся | не локализован (старые формы не найдены) |
+| receiving_unknown_door.lm2 | PASS | PASS | значения совпали | A | - | - |
+| receiving_whole_read.lm3 | run 3 | run 4 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 11: node\calls := node\calls + 1 |
+| receiving_whole_read_list.lm3 | run 5 | run 4 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 11: node\calls := node\calls + 1 |
+| reference_alias.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 26: c1 := f1\data\calls |
+| reference_int_work.lm3 | run 3 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 5: @int: q @(data\x) |
+| reference_model_refused.lm3 | run 5 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: int: seen main\data\x\v |
+| reference_number_refused.lm3 | run 2 | run 2 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 6: node\calls := node\calls + 1 |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 548262af25a1592a1d8f8e2f2fe3a08789a6dcd59354aeb8a5a48b1ff93a7534  dev/test_migration/haiku/part6/cards.tsv
-- 0e00ff52dba51dfeb61de988053a5aca641cc0cbea71551d306736c121c84f7c  selfbuild/tests/graph/received_field_read_refused.lm3
-- 07892db2c0e77ff2c7dd91d89ecea18a61dcbfc05ee5a6e7bc40baed6f4a731e  selfbuild/tests/graph/received_structure_values.lm3
-- ca7844d03715ea3f4632a259ef35f8fa64baea5471793f92b2ce2c84f803f5ef  selfbuild/tests/graph/receiver_actual_order.lm3
-- d99a9002bbc5e5db8d6f43215d78b6d3bb3770eb840dfd206b33f0fc04746e39  selfbuild/tests/graph/receiver_args_refused.lm3
-- 187654bbe724ec7b66a090f8294af7b50d97ef8d4044d1e52bf7bc65c246dbd7  selfbuild/tests/graph/receiver_code_refused.lm3
-- 31699adaf00b84f48da06fe848b516212971cd10452c7daf48bd8b06c8f0b80e  selfbuild/tests/graph/receiver_colon_refused.lm3
-- 8431f40f5e1ee5190f8510d30e9de1fbf10fdbac97c217963717cd8f0d36e43f  selfbuild/tests/graph/receiver_data_refused.lm3
-- 720149dd1cbd333fd235160cb2618d58d108b3d3189f766567e7eafab21d6e26  selfbuild/tests/graph/receiver_forms.lm3
-- d92a55d165fdabf66c4269a42275b7e813618c4489820c7fec51902e63be6330  selfbuild/tests/graph/receiver_inert_group.lm3
-- 9e22450cf40bf6ac623defc91acffc12fedf8ef3c9d75bbf9c427e61b2e8a7d6  selfbuild/tests/graph/receiver_name_refused.lm3
-- 162d245c90a18b8c8deedec84a64824dc4c31fb53e22278a1405958614f332cc  selfbuild/tests/graph/receiving_bare_read.lm3
-- 77b4223451a1701734b3a75338a545604b9efddf1b13b042e81efeb8e59e3f8c  selfbuild/tests/graph/receiving_group_roles.lm2
-- 280af9a6c3932648fd7f8a0ba718a91ce922353329f5b0a4eb73e03f0ad70998  selfbuild/tests/graph/receiving_names.lm2
-- 92215562d61d53adf8eb1b39a5ead1f6ba82074aca41dc02d325c12f7b58d870  selfbuild/tests/graph/receiving_unknown_door.lm2
-- b912ba8dcdeb350f1448455df09a1e5d32f4c01cc78a7cd349de1a54fff126f5  selfbuild/tests/graph/receiving_whole_read.lm3
-- 6dc301d57abb1184780544a6d093af85402973411b122476424cc8112474762b  selfbuild/tests/graph/receiving_whole_read_list.lm3
-- 7c12a9195caaf13f09b9455a5dda284b24589fd939132fd6154d3978b0d25932  selfbuild/tests/graph/reference_alias.lm3
-- 85d989ef77706bc4405a6fc6619a8b1dc00510a57ff43ec7ac96f89a14a2eebc  selfbuild/tests/graph/reference_int_work.lm3
-- 7ab4f52c00f8eb4ff6915941dc0d5d1d2d62169032b115b3834f048f7a0b0b9d  selfbuild/tests/graph/reference_model_refused.lm3
-- 3f68132d98ae911a0b43260d3d0606ebca22ad02f1757e12765e29f2887fbd70  selfbuild/tests/graph/reference_number_refused.lm3
+- 7018c722739f6f2b403597ee3e8c6cbd82b51567ed62d35b4b610c659fee222b  batches/g4/selfbuild/tests/graph/receiving_unknown_door.lm2
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-E: вход sub: main или main() (правило 22)
-- Q-N: node из перенесённого тела (правило 21)
-- Q-R: отказ: ожидание = наблюдаемая база прежнего текста на run_texts (класс C)
+Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль
+(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.
+
+## Попытки (SHA-256)
+
+- 8c3aea0a7c5a50e2853fb0e04c344b7547f024fe0db51501da416924cd51d8b9  part6/attempts/g4/received_field_read_refused.lm3  (класс B)
+- d294ff5e4ce781f0f00efe5cda8ea174d0a376e2ee7ff49511f958813f42a206  part6/attempts/g4/received_structure_values.lm3  (класс B)
+- 07cffaa6639b7a16318e5cc03c68cde645bad14367b8de973486530efe821cdc  part6/attempts/g4/receiver_actual_order.lm3  (класс B)
+- dc8fdb46956b0fe9beacd80483003e431d0d662d4aded7ba93d3527e60ebd826  part6/attempts/g4/receiver_args_refused.lm3  (класс B)
+- 6e75b9d342c74d7c3a8a22cdf1e1aa8436b498ef0bec16ae383143a8e33b686c  part6/attempts/g4/receiver_code_refused.lm3  (класс B)
+- 02423f7a1353440e6469b41dd82b098b39d5eac62f17d944f08952f1e30d905b  part6/attempts/g4/receiver_colon_refused.lm3  (класс B)
+- de796842eed59424cb54f9031bf15d1074f2cbbb54f3a91a2c614b531910049c  part6/attempts/g4/receiver_data_refused.lm3  (класс B)
+- 430e5d7a231d22be77c4293e8a7acc71169d4cc02bf9a733b5391fa1762877a6  part6/attempts/g4/receiver_forms.lm3  (класс B)
+- 04ae28d2a7c388d8cea07a68f8210a99d6228fb3fbd185c244ceec3b9d14bb44  part6/attempts/g4/receiver_inert_group.lm3  (класс B)
+- 50268981c462f893311e307f96953c348b996c295b9d9c345f1dd757d88a40dc  part6/attempts/g4/receiver_name_refused.lm3  (класс B)
+- d3571a2d5241192450c3e4c1194d8c5da4599ff4e121bb54f00bd70fdaf6468b  part6/attempts/g4/receiving_bare_read.lm3  (класс B)
+- d843cc10bb65f6b62b4d71f747fbe02f9a130b8ad15ba25d6df6b4b23409f8c9  part6/attempts/g4/receiving_group_roles.lm2  (класс B)
+- 6f8ba0b87fc543606ee9005cee3f816f77675f5256fe90a420ef98efac98548d  part6/attempts/g4/receiving_names.lm2  (класс B)
+- 7018c722739f6f2b403597ee3e8c6cbd82b51567ed62d35b4b610c659fee222b  part6/attempts/g4/receiving_unknown_door.lm2  (класс A)
+- b1f708e0c2b5d09b1c504d3b703cee9903eee83e21bfc0adb10d7f5a3109ec7c  part6/attempts/g4/receiving_whole_read.lm3  (класс B)
+- 767c8a7519f6ec7b2d0382165ce4bec36e3f914b55671870ab6d8dc8fdb3db0f  part6/attempts/g4/receiving_whole_read_list.lm3  (класс B)
+- a2d2cd12570254de45f4e59405d54ac6b3c44658f94180f35755c1b0a0fd9baa  part6/attempts/g4/reference_alias.lm3  (класс B)
+- 246cd22307fa1a12f69502ca1aa47aa1c480adf6568b826046b58c131c81f78b  part6/attempts/g4/reference_int_work.lm3  (класс B)
+- 3ba82c528dd91ae8967e364a7c9d309291b0d0e3de003f39c382b11f9f03254a  part6/attempts/g4/reference_model_refused.lm3  (класс B)
+- 56c734bd17e829feb7edf37352854adc3866c7ac26562b2eb987ba6e12a6e401  part6/attempts/g4/reference_number_refused.lm3  (класс B)
+- 079372290e587b37a79b10aedd2bd88700a5e34bbb8de5f3d2223914b647bd62  part6/attempts/g4/decision.tsv

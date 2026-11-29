@@ -1,0 +1,19 @@
+# A provisional C-door description is a proof barrier, not a registered place.
+@: cold_case (
+    return: int
+    cold:
+        @: p_case (
+            int: x
+            return: x
+            return: int
+            p:
+            end: p
+        )
+        c.Custom: p
+        if: 0
+            p_case\p(unknown := 1)
+        return: 0
+    end: cold
+)
+int: done 1
+

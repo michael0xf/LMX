@@ -1,0 +1,18 @@
+# A numeric receiving context refuses merge before its operands have effects.
+int: calls 0
+@: tap_case (
+    return: int
+    tap:
+        node\calls := node\calls + 1
+        return: 0
+    end: tap
+)
+@: main_case (
+    A()
+    int: dest 0
+    main:
+        dest := merge(A; tap_case\tap())
+    end: main
+)
+main_case\main()
+

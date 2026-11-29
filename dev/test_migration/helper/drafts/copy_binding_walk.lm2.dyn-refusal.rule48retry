@@ -1,0 +1,28 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правила 47/48 (-52): всё вложено в DATA кейса binding_case (порядок point_fields); пути от видимых имён
+# (LeafArea\leaf\data\count, held\data\count); main кейса пишет Observed напрямую.
+@: Observed (
+    int: source_call 0
+    int: held_call 0
+    int: source_count 0
+    int: held_count 0
+)
+@: binding_case (
+    @: LeafArea (
+        return: int
+        leaf(
+            int: count 0
+            data\count := data\count + 1
+            return: data\count
+        )
+    )
+    @: held LeafArea\leaf
+    main(
+        Observed\source_call := LeafArea\leaf()
+        Observed\held_call := held()
+        Observed\source_count := LeafArea\leaf\data\count
+        Observed\held_count := held\data\count
+    )
+)
+
+binding_case\main()

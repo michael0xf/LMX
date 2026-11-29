@@ -1,0 +1,39 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правила 47/48 (-52): кейс callable_case, всё в DATA, пути от видимых имён.
+@: Observed (
+    int: first 0
+    int: second 0
+    int: third 0
+    int: held 0
+    int: copied 0
+    int: source 0
+    int: independent 0
+    int: again 0
+    int: source_again 0
+)
+@: callable_case (
+    @: LeafArea (
+        return: int
+        leaf(
+            int: count 0
+            data\count := data\count + 1
+            return: data\count
+        )
+    )
+    main(
+        Observed\first := LeafArea\leaf()
+        Observed\second := LeafArea\leaf()
+        Observed\third := LeafArea\leaf()
+        @: descriptor merge(LeafArea\leaf)
+        Observed\held := descriptor\data\count
+        fn: clone descriptor;
+        Observed\copied := clone()
+        Observed\source := LeafArea\leaf\data\count
+        descriptor\data\count := 20
+        Observed\independent := clone\data\count
+        Observed\again := clone()
+        Observed\source_again := LeafArea\leaf()
+    )
+)
+
+callable_case\main()

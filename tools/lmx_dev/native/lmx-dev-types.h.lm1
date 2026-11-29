@@ -1,0 +1,47 @@
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<time.h>"
+
+struct: DevMemory
+    @: void item
+    @: DevMemory next
+end: DevMemory
+
+struct: DevHeap
+    @: DevMemory first
+end: DevHeap
+
+struct: DevJson
+    int: kind
+    @: char bytes
+    size_t: count
+    @: DevMember first
+    @: DevMember last
+end: DevJson
+
+struct: DevMember
+    @: char key
+    @: DevJson item
+    @: DevMember next
+end: DevMember
+
+struct: DevSection
+    @: char key
+    @: char id
+    @: char file
+    @: char anchor
+    @: char title
+    @: char role
+    @: char body
+    size_t: body_count
+    size_t: first_line
+    size_t: last_line
+    @: DevJson related
+    @: DevSection next
+end: DevSection
+
+struct: DevIndex
+    @: DevSection first
+    @: DevSection last
+    @: DevJson rules
+    @: char revision
+    @: char error
+end: DevIndex

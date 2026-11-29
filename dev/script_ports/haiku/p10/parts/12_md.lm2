@@ -1,0 +1,343 @@
+# Position after the terminator of the physical line that starts at pos (LF, CRLF or a lone CR).
+fn: p10_line_end (char@: buf; size_t: n; size_t: pos) size_t
+    size_t: e pos
+    while: e < n && buf[e] != 10 && buf[e] != 13
+        e := e + 1U
+    ---
+    if: e < n && buf[e] = 13 && e + 1U < n && buf[e + 1U] = 10
+        return: e + 2U
+    ---
+    if: e < n
+        return: e + 1U
+    ---
+    return: e
+end: p10_line_end
+
+# Opening fence of the line [s, e): ^([ \t]*)(`{3,}|~{3,})[ \t]*([A-Za-z0-9_-]*)[^\r\n]*. Returns 1 for a fence and sets
+# the indentation length, the fence character and length, and the language start and length.
+fn: p10_open_fence (char@: buf; size_t: s; size_t: e; size_t@: ilen; int@: fch; size_t@: flen; size_t@: lstart; size_t@: llen) int
+    size_t: k s
+    while: k < e && (buf[k] = 32 || buf[k] = 9)
+        k := k + 1U
+    ---
+    ilen[0] := k - s
+    if: k >= e
+        return: 0
+    ---
+    int: c (cast: (int) buf[k])
+    if: c != 96 && c != 126
+        return: 0
+    ---
+    size_t: f k
+    while: f < e && (cast: (int) buf[f]) = c
+        f := f + 1U
+    ---
+    if: f - k < 3U
+        return: 0
+    ---
+    flen[0] := f - k
+    fch[0] := c
+    size_t: t f
+    while: t < e && (buf[t] = 32 || buf[t] = 9)
+        t := t + 1U
+    ---
+    lstart[0] := t
+    while: t < e && ((buf[t] >= 65 && buf[t] <= 90) || (buf[t] >= 97 && buf[t] <= 122) || (buf[t] >= 48 && buf[t] <= 57) || buf[t] = 95 || buf[t] = 45)
+        t := t + 1U
+    ---
+    llen[0] := t - lstart[0]
+    return: 1
+end: p10_open_fence
+
+# Closing fence of the line [s, e): the indentation literal, then at least flen fence characters, spaces and tabs,
+# then CR and LF only.
+fn: p10_close_fence (char@: buf; size_t: s; size_t: e; char@: indent; size_t: ilen; int: fch; size_t: flen) int
+    if: s + ilen > e
+        return: 0
+    ---
+    size_t: z 0U
+    while: z < ilen
+        if: buf[s + z] != indent[z]
+            return: 0
+        ---
+        z := z + 1U
+    ---
+    size_t: k s + ilen
+    size_t: run 0U
+    while: k < e && (cast: (int) buf[k]) = fch
+        k := k + 1U
+        run := run + 1U
+    ---
+    if: run < flen
+        return: 0
+    ---
+    while: k < e && (buf[k] = 32 || buf[k] = 9)
+        k := k + 1U
+    ---
+    while: k < e && (buf[k] = 10 || buf[k] = 13)
+        k := k + 1U
+    ---
+    if: k = e
+        return: 1
+    ---
+    return: 0
+end: p10_close_fence
+
+# The language of a fence is one of lmx, lm1, lm2, lm3 in any letter case.
+fn: p10_source_language (char@: buf; size_t: start; size_t: len) int
+    if: len != 3U
+        return: 0
+    ---
+    unsigned: a ((cast: (unsigned) buf[start]) & 255U)
+    unsigned: b ((cast: (unsigned) buf[start + 1U]) & 255U)
+    unsigned: c ((cast: (unsigned) buf[start + 2U]) & 255U)
+    if: (a = 108U || a = 76U) && (b = 109U || b = 77U) && (c = 120U || c = 88U || c = 49U || c = 50U || c = 51U)
+        return: 1
+    ---
+    return: 0
+end: p10_source_language
+
+# Sink helpers: items are written to a growable buffer, and a finished JSON list is "[]" when empty.
+fn: p10_put_sp (char@@: sb; size_t@: sl; size_t@: sc; size_t: count) int
+    size_t: z 0U
+    while: z < count
+        p4_put_byte(sb, sl, sc, 32U)
+        z := z + 1U
+    ---
+    return: 0
+end: p10_put_sp
+
+fn: p10_bool_text (int: flag) char@
+    if: flag != 0
+        return: "true"
+    ---
+    return: "false"
+end: p10_bool_text
+
+fn: p10_reason_text (int: why) char@
+    if: why = 1
+        return: "EOF closes the same forms"
+    ---
+    if: why = 2
+        return: "physical blank line closes the same forms"
+    ---
+    return: "next ordinary item closes by a zero/one-level transition"
+end: p10_reason_text
+
+fn: p10_sep (char@@: sb; size_t@: sl; size_t@: sc) int
+    if: sl[0] > 0U
+        p4_puts(sb, sl, sc, ",\n")
+    ---
+    return: 0
+end: p10_sep
+
+fn: p10_put_record (char@@: sb; size_t@: sl; size_t@: sc; size_t: ind; size_t: line; char@: code; int: why) int
+    p10_sep(sb, sl, sc)
+    p10_put_sp(sb, sl, sc, ind)
+    p4_puts(sb, sl, sc, "{\n")
+    p10_put_sp(sb, sl, sc, ind + 2U)
+    p4_puts(sb, sl, sc, "\"line\": ")
+    p4_put_size(sb, sl, sc, line)
+    p4_puts(sb, sl, sc, ",\n")
+    p10_put_sp(sb, sl, sc, ind + 2U)
+    p4_puts(sb, sl, sc, "\"closer\": ")
+    p4_put_json(sb, sl, sc, code)
+    p4_puts(sb, sl, sc, ",\n")
+    p10_put_sp(sb, sl, sc, ind + 2U)
+    p4_puts(sb, sl, sc, "\"reason\": ")
+    p4_put_json(sb, sl, sc, p10_reason_text(why))
+    p4_puts(sb, sl, sc, "\n")
+    p10_put_sp(sb, sl, sc, ind)
+    p4_puts(sb, sl, sc, "}")
+    return: 0
+end: p10_put_record
+
+fn: p10_put_str_item (char@@: sb; size_t@: sl; size_t@: sc; size_t: ind; char@: s) int
+    p10_sep(sb, sl, sc)
+    p10_put_sp(sb, sl, sc, ind)
+    p4_put_json(sb, sl, sc, s)
+    return: 0
+end: p10_put_str_item
+
+# The records of one normalized text, appended to a list sink at item indentation ind.
+fn: p10_put_records (char@@: sb; size_t@: sl; size_t@: sc; size_t: ind; size_t@: rl; char@@: rc; int@: rr; size_t: nrec) int
+    size_t: k 0U
+    while: k < nrec
+        p10_put_record(sb, sl, sc, ind, rl[k], rc[k], rr[k])
+        k := k + 1U
+    ---
+    return: 0
+end: p10_put_records
+
+fn: p10_put_strs (char@@: sb; size_t@: sl; size_t@: sc; size_t: ind; char@@: ws; size_t: nws) int
+    size_t: k 0U
+    while: k < nws
+        p10_put_str_item(sb, sl, sc, ind, ws[k])
+        k := k + 1U
+    ---
+    return: 0
+end: p10_put_strs
+
+# A finished JSON list whose key has indentation keyind; the items are the list sink contents.
+fn: p10_finish_list (char@@: out; size_t@: ol; size_t@: oc; char@: items; size_t: il; size_t: keyind) int
+    if: il = 0U
+        p4_puts(out, ol, oc, "[]")
+        return: 0
+    ---
+    p4_puts(out, ol, oc, "[\n")
+    p4_put(out, ol, oc, items, il)
+    p4_puts(out, ol, oc, "\n")
+    p10_put_sp(out, ol, oc, keyind)
+    p4_puts(out, ol, oc, "]")
+    return: 0
+end: p10_finish_list
+
+# One markdown unit as a JSON object at indentation 8 (keys at 10, items at 12); its key order follows the
+# normalize_text detail: removed, then projection and preserved (normal) or preserved and projection (early).
+fn: p10_put_unit (char@@: ub; size_t@: ubl; size_t@: ubc; size_t: fence_line; int: early; size_t@: rl; char@@: rc; int@: rr; size_t: nrec; char@@: ws; size_t: nws; int: proj) int
+    char@: ru 0
+    size_t: rul 0U
+    size_t: ruc 0U
+    p10_put_records(@ ru, @ rul, @ ruc, 12U, rl, rc, rr, nrec)
+    char@: pu 0
+    size_t: pul 0U
+    size_t: puc 0U
+    p10_put_strs(@ pu, @ pul, @ puc, 12U, ws, nws)
+    p10_sep(ub, ubl, ubc)
+    p10_put_sp(ub, ubl, ubc, 8U)
+    p4_puts(ub, ubl, ubc, "{\n")
+    p10_put_sp(ub, ubl, ubc, 10U)
+    p4_puts(ub, ubl, ubc, "\"removed\": ")
+    p10_finish_list(ub, ubl, ubc, ru, rul, 10U)
+    p4_puts(ub, ubl, ubc, ",\n")
+    if: early = 0
+        p10_put_sp(ub, ubl, ubc, 10U)
+        p4_puts(ub, ubl, ubc, "\"projection_equal\": ")
+        p4_puts(ub, ubl, ubc, p10_bool_text(proj))
+        p4_puts(ub, ubl, ubc, ",\n")
+        p10_put_sp(ub, ubl, ubc, 10U)
+        p4_puts(ub, ubl, ubc, "\"preserved_code_unit\": ")
+        p10_finish_list(ub, ubl, ubc, pu, pul, 10U)
+        p4_puts(ub, ubl, ubc, ",\n")
+    else:
+        p10_put_sp(ub, ubl, ubc, 10U)
+        p4_puts(ub, ubl, ubc, "\"preserved_code_unit\": ")
+        p10_finish_list(ub, ubl, ubc, pu, pul, 10U)
+        p4_puts(ub, ubl, ubc, ",\n")
+        p10_put_sp(ub, ubl, ubc, 10U)
+        p4_puts(ub, ubl, ubc, "\"projection_equal\": ")
+        p4_puts(ub, ubl, ubc, p10_bool_text(proj))
+        p4_puts(ub, ubl, ubc, ",\n")
+    ---
+    p10_put_sp(ub, ubl, ubc, 10U)
+    p4_puts(ub, ubl, ubc, "\"fence_line\": ")
+    p4_put_size(ub, ubl, ubc, fence_line)
+    p4_puts(ub, ubl, ubc, "\n")
+    p10_put_sp(ub, ubl, ubc, 8U)
+    p4_puts(ub, ubl, ubc, "}")
+    return: 0
+end: p10_put_unit
+
+# normalize_markdown(): the text is copied to out, and every fence tagged lmx, lm1, lm2 or lm3 without indentation is
+# normalized as one unit (its object goes to the units sink; its records and warnings go to the file-level sinks at
+# indentation 8). Returns 0, or 2 when a unit cannot be normalized.
+fn: p10_markdown (char@: buf; size_t: n; char@@: out; size_t@: outn; size_t@: outc; char@@: ub; size_t@: ubl; size_t@: ubc; char@@: tr; size_t@: trl; size_t@: trc; char@@: tp; size_t@: tpl; size_t@: tpc; int@: proj_all; size_t@: nrec_all; size_t@: nwarn_all) int
+    size_t: pos 0U
+    size_t: cur 0U
+    proj_all[0] := 1
+    nrec_all[0] := 0U
+    nwarn_all[0] := 0U
+    while: pos < n
+        size_t: s pos
+        size_t: e p10_line_end(buf, n, s)
+        size_t: ilen 0U
+        int: fch 0
+        size_t: flen 0U
+        size_t: lstart 0U
+        size_t: llen 0U
+        if: p10_open_fence(buf, s, e, @ ilen, @ fch, @ flen, @ lstart, @ llen) = 0
+            p4_put(out, outn, outc, buf + s, e - s)
+            pos := e
+            cur := cur + 1U
+            continue
+        ---
+        # the first later line that closes this fence (the body is the lines between)
+        size_t: q e
+        size_t: nbody 0U
+        int: found 0
+        size_t: cs 0U
+        size_t: ce 0U
+        while: q < n
+            size_t: qe p10_line_end(buf, n, q)
+            if: p10_close_fence(buf, q, qe, buf + s, ilen, fch, flen) != 0
+                found := 1
+                cs := q
+                ce := qe
+                break
+            ---
+            nbody := nbody + 1U
+            q := qe
+        ---
+        if: found = 0
+            p4_put(out, outn, outc, buf + s, n - s)
+            pos := n
+            break
+        ---
+        p4_put(out, outn, outc, buf + s, e - s)
+        size_t: open_line cur + 1U
+        if: ilen = 0U && p10_source_language(buf, lstart, llen) != 0
+            size_t: bodylen cs - e
+            char@: body c.malloc(bodylen + 2U)
+            if: body = 0
+                return: 2
+            ---
+            size_t: bz 0U
+            while: bz < bodylen
+                body[bz] := buf[e + bz]
+                bz := bz + 1U
+            ---
+            body[bodylen] := 0
+            char@: rev 0
+            size_t: revn 0U
+            size_t: nrec 0U
+            char@@: wl 0
+            size_t: nwl 0U
+            size_t: cwl 0U
+            size_t@: rl c.calloc(bodylen + 2U, c.sizeof(c.size_t))
+            char@@: rc c.calloc(bodylen + 2U, c.sizeof(c.size_t))
+            int@: rr c.calloc(bodylen + 2U, 4U)
+            int: early 0
+            int: uproj 0
+            if: rl = 0 || rc = 0 || rr = 0
+                return: 2
+            ---
+            int: st p10_norm_text(body, bodylen, open_line, @ rev, @ revn, rl, rc, rr, @ nrec, @ wl, @ nwl, @ cwl, @ early, @ uproj)
+            if: st = 2
+                return: 2
+            ---
+            p4_put(out, outn, outc, rev, revn)
+            p10_put_unit(ub, ubl, ubc, open_line, early, rl, rc, rr, nrec, wl, nwl, uproj)
+            p10_put_records(tr, trl, trc, 8U, rl, rc, rr, nrec)
+            p10_put_strs(tp, tpl, tpc, 8U, wl, nwl)
+            c.free(rl)
+            c.free(rc)
+            c.free(rr)
+            c.free(wl)
+            if: rev != body
+                c.free(rev)
+            ---
+            c.free(body)
+            if: uproj = 0
+                proj_all[0] := 0
+            ---
+            nrec_all[0] := nrec_all[0] + nrec
+            nwarn_all[0] := nwarn_all[0] + nwl
+        else:
+            p4_put(out, outn, outc, buf + e, cs - e)
+        ---
+        p4_put(out, outn, outc, buf + cs, ce - cs)
+        pos := ce
+        cur := cur + nbody + 2U
+    ---
+    return: 0
+end: p10_markdown

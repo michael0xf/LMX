@@ -1,0 +1,4 @@
+@: O (int: x 1; int: r 0; int: n 2; int: k 0)
+fn: half () int
+    return: 0
+O\r := half()

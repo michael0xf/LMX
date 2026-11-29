@@ -1,0 +1,53 @@
+# Cases of the LMX test program
+
+Each row is one check call of docs/tools/test_normalize_lmx_closers.py (44 in all, 25 test methods).
+The files in `cases/` are `<case>.in` (source), `<case>.out` (expected output), `<case>.records` (removed
+closers as the report writes them) and `<case>.warnings` (preserved code units as the report writes them).
+Every case also expects projection_equal true.
+
+| case | test method | kind | removed closers |
+| --- | --- | --- | --- |
+| 01_one_level | test_one_level | lmx | 1 |
+| 02_multilevel_cut_stays | test_multilevel_cut_stays | lmx | 0 |
+| 03_anonymous_group_marker_stays | test_anonymous_group_marker_stays | lmx | 0 |
+| 04_eof_closes | test_eof_closes | lmx | 1 |
+| 05_blank_closes | test_blank_closes | lmx | 1 |
+| 06_blank_line_n_t | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 1 |
+| 07_blank_line_n_xa0 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 08_blank_line_n_x85 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 09_blank_line_n_u2028 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 10_blank_line_n_x0c | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 11_blank_line_r_t | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 1 |
+| 12_blank_line_r_xa0 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 13_blank_line_r_x85 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 14_blank_line_r_u2028 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 15_blank_line_r_x0c | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 16_blank_line_r_n_t | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 1 |
+| 17_blank_line_r_n_xa0 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 18_blank_line_r_n_x85 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 19_blank_line_r_n_u2028 | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 20_blank_line_r_n_x0c | test_only_spaces_and_tabs_form_a_blank_physical_line | lmx | 0 |
+| 21_unicode_separator_payload | test_unicode_separator_is_payload_in_comments_literals_and_markdown | lmx | 1 |
+| 22_unicode_separator_markdown | test_unicode_separator_is_payload_in_comments_literals_and_markdown | markdown | no count asserted |
+| 23_root_cutter_one_blank_with_comments | test_root_cutter_before_exactly_one_blank_with_comments | lmx | 1 |
+| 24_root_cutter_with_comments_before_eof | test_root_cutter_with_comments_before_eof | lmx | 1 |
+| 25_root_comment_without_blank | test_root_comment_without_blank_does_not_replace_multilevel_cut | lmx | 0 |
+| 26_checked_named_close | test_checked_named_close | lmx | 1 |
+| 27_unknown_end_target_stays | test_unknown_end_target_stays | lmx | 0 |
+| 28_literals_payload_1 | test_literals_are_payload | lmx | 0 |
+| 29_literals_payload_2 | test_literals_are_payload | lmx | 0 |
+| 30_literals_payload_3 | test_literals_are_payload | lmx | 0 |
+| 31_raw_block_payload | test_raw_block_and_comment_are_payload | lmx | 0 |
+| 32_star_block_payload | test_raw_block_and_comment_are_payload | lmx | 0 |
+| 33_comment_survives | test_comment_survives | lmx | 1 |
+| 34_cascaded_eof | test_cascaded_eof | lmx | 2 |
+| 35_multilevel_named_cut_stays | test_multilevel_named_cut_stays | lmx | 0 |
+| 36_paired_form_conservatively_preserved | test_paired_form_conservatively_preserved | lmx | 0 |
+| 37_comment_is_not_blank_boundary | test_comment_is_not_blank_boundary | lmx | 1 |
+| 38_crlf_preserved | test_crlf_preserved | lmx | 1 |
+| 39_mix_left_to_real_parser | test_mix_left_to_real_parser | lmx | 0 |
+| 40_column_zero_joined_dot_token_1 | test_column_zero_joined_dot_token_is_conservative | lmx | 0 |
+| 41_column_zero_joined_dot_token_2 | test_column_zero_joined_dot_token_is_conservative | lmx | 0 |
+| 42_canonical_dotted_cut | test_canonical_dotted_cut_still_normalizes | lmx | 1 |
+| 43_markdown_rule_and_other_languages | test_markdown_rule_and_other_languages_unchanged | markdown | 1 |
+| 44_markdown_non_lmx_outer_fence | test_markdown_non_lmx_outer_fence_is_not_reentered | markdown | no count asserted |

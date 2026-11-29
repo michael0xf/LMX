@@ -1,0 +1,6 @@
+(
+    Values:
+        double: r 0.0
+)
+double: x 1.5
+Values\r := x

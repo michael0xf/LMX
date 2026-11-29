@@ -1,0 +1,220 @@
+
+# Indentation helper: two spaces per depth.
+fn: rs_ind (char@@: out; size_t@: len; size_t@: cap; int: depth) int
+    int: i 0
+    while: i < depth
+        if: rs_buf_str(out, len, cap, "  ") != 0
+            return: 1
+        ---
+        i := i + 1
+    ---
+    return: 0
+end: rs_ind
+
+# The next member of an object at its source position. pos stands right
+# after the opening brace or a comma (a leading comma is skipped). 0 member
+# read, 1 closed, -1 invalid.
+fn: rs_obj_next (char@: d; size_t: n; size_t: pos; size_t@: key_from; size_t@: key_to; size_t@: val_from; size_t@: val_to; size_t@: member_after) int
+    char@: decoded 0
+    size_t: klen 0U
+    pos := dj_ws(d, n, pos)
+    if: pos < n && d[pos] = 44
+        pos := dj_ws(d, n, pos + 1U)
+    ---
+    if: pos >= n
+        return: -1
+    ---
+    if: d[pos] = 125
+        return: 1
+    ---
+    if: dj_string(d, n, pos, @ decoded, @ klen, key_to) != 0
+        return: -1
+    ---
+    c.free(decoded)
+    key_from[0] := pos
+    pos := dj_ws(d, n, key_to[0])
+    if: pos >= n || d[pos] != 58
+        return: -1
+    ---
+    val_from[0] := dj_ws(d, n, pos + 1U)
+    if: dj_span(d, n, val_from[0], val_to) = 0
+        return: -1
+    ---
+    member_after[0] := dj_ws(d, n, val_to[0])
+    return: 0
+end: rs_obj_next
+
+# The LAST occurrence of the decoded key equal to the one at `kf`: its value
+# span. 0 found, 1 none, -1 invalid.
+fn: rs_jobj_last_value (char@: d; size_t: n; size_t: obj_at; size_t: kf; size_t@: val_from; size_t@: val_to) int
+    size_t: kf2 0U
+    size_t: kt2 0U
+    size_t: vf2 0U
+    size_t: vt2 0U
+    size_t: ma2 0U
+    int: st 0
+    int: found 0
+    st := rs_obj_next(d, n, obj_at + 1U, @ kf2, @ kt2, @ vf2, @ vt2, @ ma2)
+    while: st = 0
+        int: eq rs_jkey_eq(d, n, kf, kf2)
+        if: eq < 0
+            return: 0 - 1
+        ---
+        if: eq != 0
+            val_from[0] := vf2
+            val_to[0] := vt2
+            found := 1
+        ---
+        st := rs_obj_next(d, n, ma2, @ kf2, @ kt2, @ vf2, @ vt2, @ ma2)
+    ---
+    if: st != 1
+        return: 0 - 1
+    ---
+    if: found = 0
+        return: 1
+    ---
+    return: 0
+end: rs_jobj_last_value
+
+# Emit a value the way json.dumps(indent=2, ensure_ascii=False) renders the
+# parsed value: strings decoded then re-escaped, numbers normalized, object
+# keys deduped (first position, last value), empty containers inline.
+fn: rs_jemit (char@: d; size_t: n; size_t: at; int: depth; char@@: out; size_t@: len; size_t@: cap) int
+    size_t: p dj_ws(d, n, at)
+    size_t: kf 0U
+    size_t: kt 0U
+    size_t: vf 0U
+    size_t: vt 0U
+    size_t: ma 0U
+    size_t: pos 0U
+    int: first 1
+    int: st 0
+    size_t: mi 0U
+    if: p >= n
+        return: 1
+    ---
+    if: d[p] = 34
+        char@: dec 0
+        size_t: dlen 0U
+        size_t: aft 0U
+        if: rs_jstr_decode(d, n, p, @ dec, @ dlen, @ aft) != 0
+            return: 1
+        ---
+        int: rc rs_jstr_encode(out, len, cap, dec, dlen)
+        c.free(dec)
+        return: rc
+    ---
+    if: d[p] = 123
+        if: rs_buf_str(out, len, cap, "{") != 0
+            return: 1
+        ---
+        st := rs_obj_next(d, n, p + 1U, @ kf, @ kt, @ vf, @ vt, @ ma)
+        while: st = 0
+            size_t: dkf 0U
+            size_t: dkt 0U
+            size_t: dvf 0U
+            size_t: dvt 0U
+            size_t: dma 0U
+            int: dup rs_jobj_find_key(d, n, p, kf, mi, @ dkf, @ dkt, @ dvf, @ dvt, @ dma)
+            if: dup < 0
+                return: 1
+            ---
+            if: dup = 0
+                if: first != 0
+                    if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                        return: 1
+                    ---
+                    first := 0
+                else:
+                    if: rs_buf_str(out, len, cap, ",\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                        return: 1
+                    ---
+                ---
+                char@: kdec 0
+                size_t: kdlen 0U
+                size_t: kaft 0U
+                if: rs_jstr_decode(d, n, kf, @ kdec, @ kdlen, @ kaft) != 0
+                    return: 1
+                ---
+                if: rs_jstr_encode(out, len, cap, kdec, kdlen) != 0
+                    c.free(kdec)
+                    return: 1
+                ---
+                c.free(kdec)
+                if: rs_buf_str(out, len, cap, ": ") != 0
+                    return: 1
+                ---
+                size_t: lvf 0U
+                size_t: lvt 0U
+                int: last rs_jobj_last_value(d, n, p, kf, @ lvf, @ lvt)
+                if: last != 0
+                    return: 1
+                ---
+                if: rs_jemit(d, n, lvf, depth + 1, out, len, cap) != 0
+                    return: 1
+                ---
+            ---
+            mi := mi + 1U
+            st := rs_obj_next(d, n, ma, @ kf, @ kt, @ vf, @ vt, @ ma)
+        ---
+        if: st != 1
+            return: 1
+        ---
+        if: first = 0
+            if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth) != 0
+                return: 1
+            ---
+        ---
+        return: rs_buf_str(out, len, cap, "}")
+    ---
+    if: d[p] = 91
+        if: rs_buf_str(out, len, cap, "[") != 0
+            return: 1
+        ---
+        pos := dj_ws(d, n, p + 1U)
+        if: pos < n && d[pos] = 93
+            return: rs_buf_str(out, len, cap, "]")
+        ---
+        while: 1
+            if: first != 0
+                if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                    return: 1
+                ---
+                first := 0
+            else:
+                if: rs_buf_str(out, len, cap, ",\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                    return: 1
+                ---
+            ---
+            if: rs_jemit(d, n, pos, depth + 1, out, len, cap) != 0
+                return: 1
+            ---
+            if: dj_span(d, n, pos, @ vt) = 0
+                return: 1
+            ---
+            if: dj_array_next(d, n, vt, @ pos) != 0
+                return: 1
+            ---
+            if: d[pos] = 93
+                if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth) != 0
+                    return: 1
+                ---
+                return: rs_buf_str(out, len, cap, "]")
+            ---
+        ---
+    ---
+    if: dj_span(d, n, p, @ vt) = 0
+        return: 1
+    ---
+    char: c0 d[p]
+    if: c0 = 116
+        return: rs_buf_str(out, len, cap, "true")
+    ---
+    if: c0 = 102
+        return: rs_buf_str(out, len, cap, "false")
+    ---
+    if: c0 = 110
+        return: rs_buf_str(out, len, cap, "null")
+    ---
+    return: rs_jnum(d, p, vt, out, len, cap)
+end: rs_jemit

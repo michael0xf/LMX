@@ -1,0 +1,4 @@
+@: Observed (int: r 0; int: s 0)
+int: x -2
+Observed\r := x
+Observed\s := 0 - x

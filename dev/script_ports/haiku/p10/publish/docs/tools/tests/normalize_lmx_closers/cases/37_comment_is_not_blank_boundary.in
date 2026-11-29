@@ -1,0 +1,7 @@
+Root:
+    Item:
+        int: x 1
+    ---
+    # note
+    Next:
+        int: y 2

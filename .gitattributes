@@ -75,3 +75,6 @@ third_party/lmx_c99_compact/vendor/sdl3/test/win32/sdlprocdump.c -text
 steps/witnesses/used-scope-20261020/operand-places152-inputs.tar.xz -text
 # A receipt of mixed encodings (a UTF-8 file with one UTF-16LE line its detached launcher wrote), kept byte for byte.
 steps/witnesses/fix301-20261107/records/pins/boot163a-detached.terminal.txt -text
+# Script ports keep the line ends their porters gave them, byte for byte: 17 files of haiku's ports carry CRLF on
+# purpose, and their SHA-256 are named in the port receipts (sonnet, OPUS-SONNET-DEV-LAYOUT-20261129-10).
+dev/script_ports/** -text

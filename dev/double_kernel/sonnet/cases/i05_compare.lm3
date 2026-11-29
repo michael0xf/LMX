@@ -1,0 +1,8 @@
+@: Observed (int: lt 0; int: eq 0; int: gt 0)
+int: x 1
+if: x < 2
+    Observed\lt := 1
+if: x = 1
+    Observed\eq := 1
+if: x > 1
+    Observed\gt := 1

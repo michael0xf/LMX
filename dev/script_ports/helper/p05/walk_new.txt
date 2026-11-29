@@ -1,0 +1,176 @@
+        size_t: mi 0U
+        size_t: wkf 0U
+        size_t: wkt 0U
+        size_t: wvf 0U
+        size_t: wvt 0U
+        size_t: wma 0U
+        int: have_sha 0
+        int: have_md 0
+        int: have_block 0
+        int: have_line 0
+        int: have_sms 0
+        int: wst rs_obj_next(cases_data, cases_len, case_from[i] + 1U, @ wkf, @ wkt, @ wvf, @ wvt, @ wma)
+        while: wst = 0
+            size_t: dkf 0U
+            size_t: dkt 0U
+            size_t: dvf 0U
+            size_t: dvt 0U
+            size_t: dma 0U
+            int: dup rs_jobj_find_key(cases_data, cases_len, case_from[i], wkf, mi, @ dkf, @ dkt, @ dvf, @ dvt, @ dma)
+            if: dup < 0
+                return: 1
+            ---
+            if: dup != 0
+                char@: kdec 0
+                size_t: kdlen 0U
+                size_t: kaft 0U
+                if: rs_jstr_decode(cases_data, cases_len, wkf, @ kdec, @ kdlen, @ kaft) != 0
+                    return: 1
+                ---
+                int: special 0
+                char@: myval 0
+                size_t: mylen 0U
+                int: quoted 1
+                int: lastv 0
+                size_t: lvf 0U
+                size_t: lvt 0U
+                if: kdlen = 2U && c.memcmp(kdec, "id", 2U) = 0
+                    special := 1
+                    myval := ids[i]
+                    mylen := id_lens[i]
+                ---
+                if: special = 0 && kdlen = 6U && c.memcmp(kdec, "source", 6U) = 0
+                    special := 1
+                    myval := fpath
+                    mylen := c.strlen(fpath)
+                ---
+                if: special = 0 && kdlen = 6U && c.memcmp(kdec, "sha256", 6U) = 0
+                    special := 1
+                    myval := hexes[i]
+                    mylen := 64U
+                    have_sha := 1
+                ---
+                if: special = 0 && kdlen = 8U && c.memcmp(kdec, "markdown", 8U) = 0
+                    special := 1
+                    myval := "spec/examples/operator_depth/README.md"
+                    mylen := 38U
+                    have_md := 1
+                ---
+                if: special = 0 && kdlen = 5U && c.memcmp(kdec, "block", 5U) = 0
+                    special := 1
+                    quoted := 0
+                    myval := fnum
+                    mylen := c.strlen(fnum)
+                    have_block := 1
+                ---
+                if: special = 0 && kdlen = 4U && c.memcmp(kdec, "line", 4U) = 0
+                    special := 1
+                    quoted := 0
+                    myval := flnum
+                    mylen := c.strlen(flnum)
+                    have_line := 1
+                ---
+                if: special = 0 && kdlen = 19U && c.memcmp(kdec, "source_markdown_sync", 19U) = 0
+                    special := 1
+                    myval := "PASS"
+                    mylen := 4U
+                    have_sms := 1
+                ---
+                if: special = 0
+                    lastv := rs_jobj_last_value(cases_data, cases_len, case_from[i], wkf, @ lvf, @ lvt)
+                    if: lastv != 0
+                        return: 1
+                    ---
+                ---
+                if: first != 0
+                    if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n      ") != 0
+                        return: 1
+                    ---
+                    first := 0
+                else:
+                    if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      ") != 0
+                        return: 1
+                    ---
+                ---
+                if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0
+                    return: 1
+                ---
+                if: rs_jstr_encode(@ rbuf, @ rlen, @ rcap, kdec, kdlen) != 0
+                    return: 1
+                ---
+                if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\": ") != 0
+                    return: 1
+                ---
+                if: special != 0
+                    if: quoted != 0
+                        if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0 || rs_buf_put(@ rbuf, @ rlen, @ rcap, myval, mylen) != 0 || rs_buf_str(@ rbuf, @ rlen, @ rcap, "\"") != 0
+                            return: 1
+                        ---
+                    else:
+                        if: rs_buf_put(@ rbuf, @ rlen, @ rcap, myval, mylen) != 0
+                            return: 1
+                        ---
+                    ---
+                else:
+                    if: rs_jemit(cases_data, cases_len, lvf, 3, @ rbuf, @ rlen, @ rcap) != 0
+                        return: 1
+                    ---
+                ---
+                c.free(kdec)
+            ---
+            mi := mi + 1U
+            wst := rs_obj_next(cases_data, cases_len, wma, @ wkf, @ wkt, @ wvf, @ wvt, @ wma)
+        ---
+        if: wst != 1
+            return: 1
+        ---
+        # the appended members, in the receipt literal order, only the ones
+        # the case did not carry itself
+        if: first != 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n      \"sha256\": \"") != 0
+                return: 1
+            ---
+            first := 0
+        else:
+            if: have_sha = 0
+                if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"sha256\": \"") != 0
+                    return: 1
+                ---
+            ---
+        ---
+        if: have_sha = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, hexs) != 0
+                return: 1
+            ---
+        ---
+        if: have_md = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\",\n      \"markdown\": \"spec/examples/operator_depth/README.md\"") != 0
+                return: 1
+            ---
+        ---
+        if: have_block = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"block\": ") != 0 || rs_buf_put(@ rbuf, @ rlen, @ rcap, fnum, c.strlen(fnum)) != 0
+                return: 1
+            ---
+        ---
+        if: have_line = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"line\": ") != 0 || rs_buf_put(@ rbuf, @ rlen, @ rcap, flnum, c.strlen(flnum)) != 0
+                return: 1
+            ---
+        ---
+        if: have_sms = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"source_markdown_sync\": \"PASS\"") != 0
+                return: 1
+            ---
+        ---
+        if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n    }") != 0
+            return: 1
+        ---
+        rc_data[i] := rbuf
+        rc_len[i] := rlen
+        c.free(fpath)
+        c.free(fnum)
+        c.free(flnum)
+        i := i + 1U
+    ---
+    # remove the DBG prints left from bisecting (kept harmless earlier)

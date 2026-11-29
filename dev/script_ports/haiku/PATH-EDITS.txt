@@ -1,0 +1,54 @@
+# Path edits in dev/script_ports/haiku (haiku, LMX-PORTS-HAIKU-RECEIPT-20261129-SONNET-03).
+# Only path lines changed. Before = sha256 as moved (MOVE-MANIFEST.txt section 1). After = sha256 now.
+# Line endings: every moved file is LF-only; no line-ending changes were made.
+# CASES in p01/port_compare.py is P01 / "cases" again (build2); the earlier dev-side CASES edit was reverted.
+p01/port_compare.py: replacements 1; before 404e0c461b08f57e38c8928d58271d3bf5bc0acf6098d985f773e50bf6a9134a; after 0a16d9ec633427f2886d5dfbb78351fc87d9a15d054e43124716add7df3dda33
+  «P01 = Path.cwd().resolve() /» -> «SRC_P01 = Path(__file__).resolve().parent / P01 = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p01") /»
+p01/port_matrix.py: replacements 1; before 58b5195865503f72c12b44bc8c25c1ad7dbacf0cbff99a5853ffe428e5b0802c; after 9c0d25bbe8a21b0fdadd27961e8b94b778e16f7df0439d93e5b87e9dbf98914b
+  «P01 = Path.cwd().resolve() /» -> «P01 = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p01") /»
+p02/port_static_matrix.py: replacements 1; before 59eeeee274e4a35f9f650cf6b7063a366aa98fd248e1412662c0a3985181092e; after b5265e4a90f84f4ebcd6780ae25b81a429d96a527fa884dda1d3681901e7bb38
+  «P02 = Path.cwd().resolve() /» -> «P02 = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p02") /»
+p01/app/port_build.py: replacements 2; before 91b6265489d7a59fb65e9a2216e36971cc268a3ab39b21fab70c4095ea710e11; after 2ca7918c770c4651317314b06285696cb8beb3f53b32d46fbee7ac3cc5ffcab3
+  «APP = Path.cwd().resolve() / PIN = json.loads((APP / "toolchain.json").read_text(encoding="utf-8")) /» -> «SRC = Path(__file__).resolve().parent / APP = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p01/app") / PIN = json.loads((SRC / "toolchain.json").read_text(encoding="utf-8")) /»
+  «l2 = APP / "check_coverage.lm2" /» -> «l2 = SRC / "check_coverage.lm2" /»
+p02/app/port_build.py: replacements 1; before 963039950e3ed0feabed788ca1fa1f855172bdef9deed5ac5625a74ee5a50f03; after 78001676fdfe1c086cb971dffc0870614e638f0769e5f2c7617106cff8680a15
+  «APP = Path.cwd().resolve() / PIN = json.loads((APP / "toolchain.json").read_text(encoding="utf-8")) /» -> «SRC = Path(__file__).resolve().parent / APP = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p02/app") / PIN = json.loads((SRC / "toolchain.json").read_text(encoding="utf-8")) /»
+p02/app/tidy_static.py: replacements 1; before 3d08b2df6f74e04f92f51a49dc64acea5c4e5a8e10c793760d99dc3b49a23472; after 169219902acf579302949c0f1f9992be36a012168dc938d71e45cd53770c1963
+  «SRC = Path('static_check.lm2') / DST = Path('static_check.lm2') /» -> «SRC = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p02/app/static_check.lm2') / DST = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p02/app/static_check.lm2') /»
+p02/app/assemble_static.py: replacements 8; before e765b0f08c08f0831cac489787694ae3903c0acd3c0ff65a62f8d454569b9a65; after 380c1bd31abc5298e4261bea8270f94026c9899c4f95c30fc7b66fdd4193db53
+  «Path('sc_core.lm2')» -> «(Path(__file__).resolve().parent / 'sc_core.lm2')»
+  «Path('sc_tail.lm2')» -> «(Path(__file__).resolve().parent / 'sc_tail.lm2')»
+  «Path('sc_v2.lm2')» -> «(Path(__file__).resolve().parent / 'sc_v2.lm2')»
+  «Path('sc_v3.lm2')» -> «(Path(__file__).resolve().parent / 'sc_v3.lm2')»
+  «Path('os_block_static.lm2')» -> «(Path(__file__).resolve().parent / 'os_block_static.lm2')»
+  «Path('os_filetime_win.txt')» -> «(Path(__file__).resolve().parent / 'os_filetime_win.txt')»
+  «Path('os_filetime_def.txt')» -> «(Path(__file__).resolve().parent / 'os_filetime_def.txt')»
+  «Path('static_check.lm2').write_text(» -> «Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p02/app/static_check.lm2').write_text(»
+p03/app/assemble_p0.py: replacements 2; before e0fbbe90f492d8407b0807ac52fce701be8b1a22f276a327f13ab1c6d638104f; after ea441f7cc0a8b0196c74b8321e10ed59e6e6d5d443fc23ab7c035b0515936256
+  «DST = Path('p0_host_oracle.lm2')» -> «DST = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p03/app/p0_host_oracle.lm2')»
+  «CORE = Path('p0_core.lm2')» -> «CORE = (Path(__file__).resolve().parent / 'p0_core.lm2')»
+p04/app/assemble_p4.py: replacements 2; before 7a1b61d850ad6d51339635f8aab29bd715c56ea30dbd51b1c47ebc9a2e20eb97; after cff5f1adcbc1d620c62d11a22ed2a333ebb9ac13d73d285676f072761a6f08fc
+  «DST = Path('check_lmx_sources.lm2')» -> «DST = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p04/app/check_lmx_sources.lm2')»
+  «CORE = Path('p4_core.lm2')» -> «CORE = (Path(__file__).resolve().parent / 'p4_core.lm2')»
+p04/app/patch_round2.py: replacements 1; before e38fb8daa4845755a9d97a6addf46db694ffd3512f974f8bf2f628c85dc8f705; after 847c823b666bca80a749966aee4c78b72db68d3de64672def8063bc42db635d1
+  «CORE = Path("p4_core.lm2")» -> «CORE = Path(__file__).resolve().parent / "p4_core.lm2"»
+p10/app/assemble_p10.py: replacements 2; before 45fb83812eb2b6a6b79ba27353ce135b59d9642b1389e77ae9f46e2665efe761; after 597778ed4d2373ac659d1df6b15abcee4b3667fa012ae87abfb612686b3150ea
+  «P4 = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p04/app/p4_core.lm2')» -> «P4 = Path(__file__).resolve().parents[2] / 'p04' / 'app' / 'p4_core.lm2'»
+  «DST = HERE / 'normalize_lmx_closers.lm2'» -> «DST = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2')»
+p10/app/assemble_p10_test.py: replacements 2; before 488e8015227930d0bcf069f0af2e965d5c66a583513f623ba5527969f5ee094f; after 7c1ef77249d09208ea4c467089072176d5a562484cda29d6b85ad90ab79a1bfc
+  «SRC = HERE / "normalize_lmx_closers.lm2"» -> «SRC = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2")»
+  «DST = HERE / "normalize_lmx_closers_test.lm2"» -> «DST = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers_test.lm2")»
+p10/app/assemble_publish.py: replacements 1; before 6e116a4776c5fbb3fa73bb9008271296554305297d257172e07e54f9c6b2483c; after 5edfea613a1d0afa543e829c6ccf655c6368c02412b9ce739fb9910d69177065
+  «ASSEMBLED = HERE / "normalize_lmx_closers.lm2"» -> «ASSEMBLED = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2")»
+p10/app/make_variant.py: replacements 2; before 7e5b7e6144cf0821c3bbe96b80144d32fcf45fd8d8a9312d25fad6c2b020ccd6; after 4ca3a79e2b2d0a6978df2aa4b86a65a3b6e676d0754a5cddc51dc42ad5186ba1
+  «SRC = HERE / 'normalize_lmx_closers.lm2'» -> «SRC = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2')»
+  «BACKUP = HERE / 'full_variant_backup.lm2'» -> «BACKUP = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/full_variant_backup.lm2')»
+p10/tools/make_bisect.py: replacements 1; before 50f237bd88433edc860a7dbfcf4349b44265eb205242fb520ecf6661adf7da71; after 50b50636adfba612f3eb4590797f4bc0455cb868122592b0e07e4cf060e146d5
+  «target = APP / 'normalize_lmx_closers.lm2'» -> «target = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2')»
+p10/tools/make_bisect22.py: replacements 1; before 3755091b16a0125aebafcf8af6320ef8d625cda3f873c2e5b0ba74cb1b73ee00; after 6c6cd7b4fa8fa5b8bb98f392821209ec91d09103f243e702282fb68b8abac1fe
+  «target = APP / 'normalize_lmx_closers.lm2'» -> «target = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2')»
+p10/tools/make_trunc.py: replacements 1; before e1b3d638fe810b2ce645a260e50e66d25d1fefa4528bc4747e99fe922fd40dde; after 198f77aee21b4c8a7f48a122191be0467a8fb561be2e73d9c9cd63a436e3d2b8
+  «target = APP / 'normalize_lmx_closers.lm2'» -> «target = Path('C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/app/normalize_lmx_closers.lm2')»
+p10/p10_gen_cases.py: replacements 1; before b4dc59fe815243a9ae0e6c76a7ebfcfcf28f726df7501a67dd7ed7023fa618d9; after 97708ff2cb5b5fa02209acc525c515c5921db43194818ea7ad1562744176b651
+  «TOOLS = HERE / "ref-b86" / "docs" / "tools"» -> «TOOLS = Path("C:/Nyasha_Planet/LMX/build2/haiku-ports-20261129/p10/ref-b86/docs/tools")»
+# total replacements 31 in 18 files

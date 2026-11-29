@@ -1,0 +1,9 @@
+Root:
+    Item:
+        int: x 1
+# root cutter
+# retained comment
+
+# next root field
+Next:
+    int: y 2

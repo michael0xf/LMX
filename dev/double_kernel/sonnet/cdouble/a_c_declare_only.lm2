@@ -1,0 +1,7 @@
+fn: probe_value (c.double: v) int
+    c.double: a v
+    return: 0
+end: probe_value
+fn: main () int
+    return: probe_value((cast: (c.double) 7))
+end: main

@@ -1,0 +1,3 @@
+        fn: os_filetime () size_t
+            return: 0U
+        end: os_filetime

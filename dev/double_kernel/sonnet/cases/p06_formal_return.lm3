@@ -1,0 +1,5 @@
+@: Observed (double: r 0.0)
+fn: twice (double: a) double
+    return: a + a
+double: x 1.25
+Observed\r := twice(x)

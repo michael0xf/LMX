@@ -1,0 +1,13 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g3/path_write_replaces_one_cell.lm3 
+Holder:
+    int: x 1
+end: Holder
+Source:
+    int: x 9
+end: Source
+main_case:
+    main: (:= (Holder [] 0) (@ (Source \ x))) (:= (Source \ x) 9)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-647

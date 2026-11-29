@@ -29,7 +29,7 @@ QUESTIONS = {
     "Q-O": "публикация при ошибке: наблюдение в тексте не записано",
     "Q-M": "имя тела совпадает с меткой модификатора (правило 5)",
     "Q-A": "механический перенос fn: в область (класс A)",
-    "Q-X": "база не проходит при положительном назначении (код по базе; класс B)",
+    "Q-X": "база не проходит; назначение положительное или неясно (класс B)",
 }
 
 # manual overrides: name -> (class, question, area_names, note)
@@ -71,6 +71,16 @@ OVERRIDE = {
     "sub_void_value.lm3": ("C", "Q-R", "-", "отказ: sub как значение"),
     "receiver_colon_refused.lm3": ("C", "Q-R", "-", "отказ: старая форма colon-фрейма"),
     "post_error.lm3": ("B", "Q-O", "-", "ошибка 1/0 в until; наблюдение в тексте не записано"),
+    # batch g3 (base observed after -37)
+    "physical_reference_int_refused.lm3": ("C", "Q-R", "-", "отказ по имени; база run answered 3"),
+    "physical_reference_records.lm3": ("B", "Q-X", "-", "положительное назначение; база код 3"),
+    "physical_reference_structure_refused.lm3": ("C", "Q-R", "-", "отказ по имени; база run answered 3"),
+    "place_missing_selector_reached.lm3": ("C", "Q-R", "-", "намеренный сбой запуска по заголовку; база код 3"),
+    "place_reference_unknown.lm3": ("C", "Q-R", "-", "отказ по имени; база код 3"),
+    "point_missing.lm3": ("B", "Q-X", "-", "назначение неясно (заголовок про DATA main); база код 4"),
+    "point_required.lm3": ("B", "Q-X", "-", "назначение неясно (заголовок про DATA main); база код 5"),
+    "post_loop.lm3": ("B", "Q-X", "-", "положительное назначение (результаты сохраняются); база код 5"),
+    "received_assignment_preflight_refused.lm3": ("C", "Q-R", "-", "отказ по имени; база код 3"),
     "own_initializer.lm3": ("B", "Q-X", "-", "инициализатор данных; база код 5"),
     "own_publication.lm3": ("B", "Q-N", "-", "node, data, корневой блок"),
     "p0_argument_structure.lm3": ("B", "Q-N", "-", "node, data, корневой блок"),
@@ -104,6 +114,18 @@ BASE_OBS = {
     "node_structure.lm3": "база: PASS, дамп = .expected",
     "node_structure_given.lm3": "база: PASS, дамп = .expected",
 }
+BASE_OBS.update({
+    "physical_reference_int_refused.lm3": "база: run answered 3",
+    "physical_reference_records.lm3": "база: run answered 3",
+    "physical_reference_structure_refused.lm3": "база: run answered 3",
+    "place_missing_selector_reached.lm3": "база: run answered 3",
+    "place_reference_unknown.lm3": "база: run answered 3",
+    "point_missing.lm3": "база: run answered 4",
+    "point_required.lm3": "база: run answered 5",
+    "post_error.lm3": "база: run answered 6",
+    "post_loop.lm3": "база: run answered 5",
+    "received_assignment_preflight_refused.lm3": "база: run answered 3",
+})
 C_REFUS_ONLY = {"physical_reference_int_refused.lm3", "physical_reference_structure_refused.lm3",
                 "receiver_args_refused.lm3", "receiver_code_refused.lm3", "receiver_data_refused.lm3",
                 "receiver_name_refused.lm3", "receiving_unknown_door.lm2"}

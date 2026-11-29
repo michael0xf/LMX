@@ -1,60 +1,63 @@
-# Расписка Haiku: part 6, партия g3 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g3 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 20 (A 0, B 18, C 2); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 2, B 15, C 3; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| path_write_native_level2.lm2 | B | Q-N | sub:15 node:16 main:15,20 root_block:6 |
-| path_write_replaces_one_cell.lm3 | B | Q-N | sub:10 node:11 main:10,14 root_block:4 |
-| physical_reference_int_refused.lm3 | C | Q-R | fn:15 |
-| physical_reference_records.lm3 | B | Q-E | sub:3 data:20,21,25,26,28,29,30,31 main:3,27 |
-| physical_reference_structure_refused.lm3 | C | Q-R | fn:20 |
-| place_missing_selector_reached.lm3 | B | Q-D | data:5,6,20 |
-| place_reference_launch.lm3 | B | Q-E | fn:19 sub:3 data:27,28,29,30,31 main:3,26 |
-| place_reference_unknown.lm3 | B | Q-D | data:4,6,17 |
-| point_fields.lm3 | B | Q-N | fn:11,27 sub:13,39 node:40 data:29,30,31,33,34,35,36,37 main:13,32 root_block:3 |
-| point_missing.lm3 | B | Q-E | fn:10 sub:2 data:14 main:2,13 |
-| point_required.lm3 | B | Q-E | fn:8 sub:2 data:12 main:2,11 |
-| point_take.lm3 | B | Q-N | fn:13 sub:7,19 node:20 data:15,17 main:7,16 root_block:3 |
-| post_error.lm3 | B | Q-O | fn:1 |
-| post_loop.lm3 | B | Q-E | fn:3,10,14,25,33,38,45 sub:52 data:93,98,100,105,106,107,108,109,110,111,112,113,114,115,116,117 main:52,104 |
-| precedence.lm3 | B | Q-N | sub:12 node:13 main:12,15 root_block:3 |
-| private_binding.lm3 | B | Q-N | fn:6,17,23,29 sub:33 node:18,24,30,34 main:33,40 root_block:1 private:5,19,29 dynamic:3 |
-| private_data_write.lm3 | B | Q-N | fn:6,15,20,25 sub:29 node:16,21,26,30 main:29,35 root_block:1 private:5,17,25 dynamic:3 |
-| private_path_write.lm3 | B | Q-N | fn:6,15,20,25 sub:28 node:16,21,26,29 main:28,35 root_block:1 private:5,17,25 dynamic:3 |
-| received_assignment_preflight_refused.lm3 | B | Q-N | fn:5,11 node:13 |
-| received_assignment_snapshots.lm3 | B | Q-N | fn:3,8,12,14,17 node:9,10,15,16,18 data:23,24,26,28,29,30 dynamic:1 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| path_write_native_level2.lm2 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
+| path_write_replaces_one_cell.lm3 | PASS | PASS | значения совпали | A | - | - |
+| physical_reference_int_refused.lm3 | run 3 | run 3 | нет .expected | C | - | - |
+| physical_reference_records.lm3 | run 3 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: first_i := \(data\ip) |
+| physical_reference_structure_refused.lm3 | run 3 | run 3 | нет .expected | C | - | - |
+| place_missing_selector_reached.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 20: p(v := data\other) |
+| place_reference_launch.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 35: int: seen main\data\seen |
+| place_reference_unknown.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: p(v := data\other) |
+| point_fields.lm3 | PASS | run 5 | нет .expected | B | правило 18 (путь data\ не определён) | строка 42: data\reordered := take_case\take(Reordered, 1) |
+| point_missing.lm3 | run 4 | run 5 | нет .expected | B | правило 18 (путь data\ не определён) | строка 24: int: r main\data\r |
+| point_required.lm3 | run 5 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: int: r main\data\r |
+| point_take.lm3 | PASS | run 5 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: data\r := take_case\take(Point, 1) |
+| post_error.lm3 | run 6 | run 6 | нет .expected | C | - | - |
+| post_loop.lm3 | run 5 | build 2 | нет .expected | B | правило 18 (путь data\ не определён) | строка 125: condition_calls := condition\data\calls |
+| precedence.lm3 | PASS | PASS | значения совпали | A | - | - |
+| private_binding.lm3 | PASS | build 2 | нет .expected | B | правило 13/20 (private: не переписан) | строка 4: private: (int: x 10) |
+| private_data_write.lm3 | PASS | PASS | значения совпали | B | правило 13/20 (private: не переписан) | строка 4: private: (int: x 10) |
+| private_path_write.lm3 | PASS | PASS | значения совпали | B | правило 13/20 (private: не переписан) | строка 4: private: (int: x 10) |
+| received_assignment_preflight_refused.lm3 | run 3 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 14: node\before := 1 |
+| received_assignment_snapshots.lm3 | PASS | run 5 | нет .expected | B | правило 18 (путь data\ не определён) | строка 26: @: Number State\data\number |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 548262af25a1592a1d8f8e2f2fe3a08789a6dcd59354aeb8a5a48b1ff93a7534  dev/test_migration/haiku/part6/cards.tsv
-- 7d1feb5fc01e0ef2b5283582eba8b815768aba0c170e9db403b8ab11dc45b3ce  selfbuild/tests/graph/path_write_native_level2.lm2
-- 854f769da786cacca6ed794d95c25ea5795b299fd338be40bfee3047a50949de  selfbuild/tests/graph/path_write_replaces_one_cell.lm3
-- c12b26ab185b6437bc3912bb8434d0ca0f7fd9e9c8e566f1cab6414a8b46bdaa  selfbuild/tests/graph/physical_reference_int_refused.lm3
-- ac6f5cfcfe2070f9101617c486e99b5bca1ccceb5ba1872824e9d0bd5ea6ae60  selfbuild/tests/graph/physical_reference_records.lm3
-- 371f0407bf862c51c78a08351029b3ccf9d3d1429b41b9a608f2976aae30cd6d  selfbuild/tests/graph/physical_reference_structure_refused.lm3
-- 101dd7a05dfff5985059141d8f955c5d7990cc04bd90a503754478b8149f5af5  selfbuild/tests/graph/place_missing_selector_reached.lm3
-- 27864003ac5a4138fe400d01fa49dd35151c4c7ce85e0ca8bd9f6716b091661d  selfbuild/tests/graph/place_reference_launch.lm3
-- 81df2ad0d877e7b4e4b99ea0892e9cff90177675de7edcb55ae43cdf2702441c  selfbuild/tests/graph/place_reference_unknown.lm3
-- 9431bd0ce467090d0d36a6d79ee943f3b9efe9e4e406689828f4e54aa37af67a  selfbuild/tests/graph/point_fields.lm3
-- feb5da6abd8c677c12106f85328478cf9481429e97645e5b1112a9d65f7b9912  selfbuild/tests/graph/point_missing.lm3
-- 5ebf677176cccf010e4a5474e5b77753a66a4c2cffed8ece07a6f81ae4da709d  selfbuild/tests/graph/point_required.lm3
-- 95e7975fcf2464c62ed3362867f2851e2923eb9c5f9ba72a93a6d935c0397171  selfbuild/tests/graph/point_take.lm3
-- 3c234de04ff336f067681bdb5a9484145df384445ae41f7d2a9bd3b1f47a370c  selfbuild/tests/graph/post_error.lm3
-- bfa538df95c2f7a49b632d097f2711a653baa2b2c6506a70d60cae2b508f040a  selfbuild/tests/graph/post_loop.lm3
-- bdebcf312b0ee2ce81d1a57fa8c9a32fc74b0911cab000a54bcfbba2d5c5b25c  selfbuild/tests/graph/precedence.lm3
-- a5ebf6f223d37a8b4d0c7cb38536d897dd322caf6da72b674297289e48353430  selfbuild/tests/graph/private_binding.lm3
-- 4245c3ff91b3bb7f82b4cba3f9a79c2f25beb22b6a05232350110d88e1008d60  selfbuild/tests/graph/private_data_write.lm3
-- 318deb1adf3bfa6b54271c07b250f35a143afed780a409c4d3a2b4aec1b8d5b3  selfbuild/tests/graph/private_path_write.lm3
-- 7723b95764cf950e49376a0bffde9c8efeb054f7658accb1fdccaf710157bac9  selfbuild/tests/graph/received_assignment_preflight_refused.lm3
-- d93f5d90ef0343289de496f7688aa80a3de527c2c954e20d24aa07cb37d95f04  selfbuild/tests/graph/received_assignment_snapshots.lm3
+- 8533266ec2daca60ea8f20c3adf044e25f390d9b5be6db5d82a9da185c702bb0  batches/g3/selfbuild/tests/graph/path_write_replaces_one_cell.lm3
+- 0c3bb56b4f2eedebee613f5b14a636acc9034af98ec09334ca76d4813e1cae87  batches/g3/selfbuild/tests/graph/precedence.lm3
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-D: путь data\ с неоднозначным Structure (правило 18; класс B по данным правила B)
-- Q-E: вход sub: main или main() (правило 22)
-- Q-N: node из перенесённого тела (правило 21)
-- Q-O: публикация при ошибке: наблюдение в тексте не записано
-- Q-R: отказ: ожидание = наблюдаемая база прежнего текста на run_texts (класс C)
+Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль
+(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.
+
+## Попытки (SHA-256)
+
+- ab1cb14e9d2970b4e1d12f14515e8061946f2ecc3edf74ebd9852b953f3422fc  part6/attempts/g3/path_write_native_level2.lm2  (класс B)
+- 8533266ec2daca60ea8f20c3adf044e25f390d9b5be6db5d82a9da185c702bb0  part6/attempts/g3/path_write_replaces_one_cell.lm3  (класс A)
+- 11f4f211d3929a1b613ffc88392eec183841b3de5e274e546282cd4fb9cf0667  part6/attempts/g3/physical_reference_int_refused.lm3  (класс C)
+- 3fe1963314e6a3780c7490d5b2c096b919598d00f8b05a0c044e1f38561804d6  part6/attempts/g3/physical_reference_records.lm3  (класс B)
+- a84508cdfd3cf06083c1b0a2c10b7e40da9174bac2767d657c6c0a64229a9ca6  part6/attempts/g3/physical_reference_structure_refused.lm3  (класс C)
+- 06cb32c4f2a0dd099ac816a76909d8cae4bd2e34659b5073fd6aa6ea980d753e  part6/attempts/g3/place_missing_selector_reached.lm3  (класс B)
+- 54cd5034dd2ffa2558937c95a6a2a47e4b9f33c7e2cf6d0ff61088fd4e1020aa  part6/attempts/g3/place_reference_launch.lm3  (класс B)
+- 5bcf13ddaddcc6a1add6dddfd8c59db223f647a5bc07911f003d3dd0851f16c2  part6/attempts/g3/place_reference_unknown.lm3  (класс B)
+- 82479a72731dfee134d73b3fe0c1b0700765690402949e4b2518a7624839cacd  part6/attempts/g3/point_fields.lm3  (класс B)
+- aaf6107fb45f784aff49653db37a67b8faa647e108545f96302bd7bc42795296  part6/attempts/g3/point_missing.lm3  (класс B)
+- c0a2787f2eb971e8bd1b8f3865bb8ffa67dd636a05833426c60916fe9896ce67  part6/attempts/g3/point_required.lm3  (класс B)
+- 574a97125009d079f5f3006864fb1d94a3d54762dbbe545dd3136fdf53faf8e8  part6/attempts/g3/point_take.lm3  (класс B)
+- 9a719e0f86ba5c648c862015ac5132aec47d73779c454e0507ccd045be0d81a9  part6/attempts/g3/post_error.lm3  (класс C)
+- c40a77cd18940d96f6ce96886408135e9bef363811cfb2d24038c2e7092c4777  part6/attempts/g3/post_loop.lm3  (класс B)
+- 0c3bb56b4f2eedebee613f5b14a636acc9034af98ec09334ca76d4813e1cae87  part6/attempts/g3/precedence.lm3  (класс A)
+- edd1517450ad0adda3e51a56325aa8bd7748af8a7936898b3d40fb69a1269f15  part6/attempts/g3/private_binding.lm3  (класс B)
+- 9dbbc77c72cc021f063e0b707047c8043696c59c0f089dc1e327b7863fc4e174  part6/attempts/g3/private_data_write.lm3  (класс B)
+- 3582eb369e5fa5624eb121fb6473d43c44e18411c0e7e499cf3b54ec0d722aaf  part6/attempts/g3/private_path_write.lm3  (класс B)
+- d33db2d8190fced59ba0c979918f3907cd7db147d0ce1fc8971d33b6660adece  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
+- fb1b47ccc3a7c405b4436db38fffa841d81544a5e8cc038f73ff0503ed2fafa5  part6/attempts/g3/received_assignment_snapshots.lm3  (класс B)
+- 82c2f1be08ba65d4caf4bfe9247ece6fffdaad1c506175a33d141d70da111b80  part6/attempts/g3/decision.tsv

@@ -1,0 +1,21 @@
+path	name	base	attempt	values	class	route	minimal_example
+selfbuild/tests/graph/path_write_native_level2.lm2	path_write_native_level2.lm2	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/path_write_replaces_one_cell.lm3	path_write_replaces_one_cell.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/physical_reference_int_refused.lm3	physical_reference_int_refused.lm3	run 3	run 3	нет .expected	C	-	-
+selfbuild/tests/graph/physical_reference_records.lm3	physical_reference_records.lm3	run 3	run 4	нет .expected	B	правило 18 (путь data\ не определён)	строка 21: first_i := \(data\ip)
+selfbuild/tests/graph/physical_reference_structure_refused.lm3	physical_reference_structure_refused.lm3	run 3	run 3	нет .expected	C	-	-
+selfbuild/tests/graph/place_missing_selector_reached.lm3	place_missing_selector_reached.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 20: p(v := data\other)
+selfbuild/tests/graph/place_reference_launch.lm3	place_reference_launch.lm3	PASS	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 35: int: seen main\data\seen
+selfbuild/tests/graph/place_reference_unknown.lm3	place_reference_unknown.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 17: p(v := data\other)
+selfbuild/tests/graph/point_fields.lm3	point_fields.lm3	PASS	run 5	нет .expected	B	правило 18 (путь data\ не определён)	строка 42: data\reordered := take_case\take(Reordered, 1)
+selfbuild/tests/graph/point_missing.lm3	point_missing.lm3	run 4	run 5	нет .expected	B	правило 18 (путь data\ не определён)	строка 24: int: r main\data\r
+selfbuild/tests/graph/point_required.lm3	point_required.lm3	run 5	run 4	нет .expected	B	правило 18 (путь data\ не определён)	строка 21: int: r main\data\r
+selfbuild/tests/graph/point_take.lm3	point_take.lm3	PASS	run 5	нет .expected	B	правило 18 (путь data\ не определён)	строка 21: data\r := take_case\take(Point, 1)
+selfbuild/tests/graph/post_error.lm3	post_error.lm3	run 6	run 6	нет .expected	C	-	-
+selfbuild/tests/graph/post_loop.lm3	post_loop.lm3	run 5	build 2	нет .expected	B	правило 18 (путь data\ не определён)	строка 125: condition_calls := condition\data\calls
+selfbuild/tests/graph/precedence.lm3	precedence.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/private_binding.lm3	private_binding.lm3	PASS	build 2	нет .expected	B	правило 13/20 (private: не переписан)	строка 4: private: (int: x 10)
+selfbuild/tests/graph/private_data_write.lm3	private_data_write.lm3	PASS	PASS	значения совпали	B	правило 13/20 (private: не переписан)	строка 4: private: (int: x 10)
+selfbuild/tests/graph/private_path_write.lm3	private_path_write.lm3	PASS	PASS	значения совпали	B	правило 13/20 (private: не переписан)	строка 4: private: (int: x 10)
+selfbuild/tests/graph/received_assignment_preflight_refused.lm3	received_assignment_preflight_refused.lm3	run 3	run 5	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 14: node\before := 1
+selfbuild/tests/graph/received_assignment_snapshots.lm3	received_assignment_snapshots.lm3	PASS	run 5	нет .expected	B	правило 18 (путь data\ не определён)	строка 26: @: Number State\data\number

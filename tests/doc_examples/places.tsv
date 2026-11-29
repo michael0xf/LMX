@@ -14,7 +14,7 @@ LMX_Fn_Receivers__API.b08	docs/spec/ARROW_EXAMPLES.md	block	12	112
 ARROW_EXAMPLES.b12	docs/spec/ARROW_EXAMPLES.md	block	13	119
 ARROW_EXAMPLES.b16	docs/spec/ARROW_EXAMPLES.md	block	14	146
 ARROW_EXAMPLES.b14	docs/spec/ARROW_EXAMPLES.md	block	15	167
-01_iterator_comparison.b01	docs/spec/patterns/01_iterator_comparison.md	block	1	43
+01_iterator_comparison.b02	docs/spec/patterns/01_iterator_comparison.md	block	1	43
 01_ui_and_navigation__001_mvc_comparision.b01	docs/spec/patterns/01_ui_and_navigation/001_mvc_comparision.md	block	1	16
 01_ui_and_navigation__002_mvp_comparision.b01	docs/spec/patterns/01_ui_and_navigation/002_mvp_comparision.md	block	1	16
 01_ui_and_navigation__003_mvvm_comparision.b01	docs/spec/patterns/01_ui_and_navigation/003_mvvm_comparision.md	block	1	16
@@ -328,7 +328,7 @@ ARROW_EXAMPLES.b14	docs/spec/ARROW_EXAMPLES.md	block	15	167
 22_mediator_comparison.b01	docs/spec/patterns/22_mediator_comparison.md	block	1	41
 23_interpreter_comparison.b01	docs/spec/patterns/23_interpreter_comparison.md	block	1	50
 23_interpreter_comparison.b04	docs/spec/patterns/23_interpreter_comparison.md	block	2	71
-01_iterator_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.en.md	block	1	46
+01_iterator_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.en.md	block	1	46
 02_strategy_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.en.md	block	2	90
 03_factory_method_node_prototype_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.en.md	block	3	123
 04_adapter_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.en.md	block	4	164
@@ -337,7 +337,7 @@ ARROW_EXAMPLES.b14	docs/spec/ARROW_EXAMPLES.md	block	15	167
 07_command_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.en.md	block	7	264
 08_template_method_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.en.md	block	8	300
 09_visitor_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.en.md	block	9	335
-01_iterator_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	1	52
+01_iterator_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	1	52
 02_strategy_comparison.b02	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	2	96
 03_factory_method_node_prototype_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	3	129
 04_adapter_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	4	170
@@ -444,7 +444,7 @@ LMX_regression_examples.to_fable.en.b44	docs/spec/patterns/LMX_regression_exampl
 LMX_regression_examples.to_fable.en.b71	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	11	405
 LMX_regression_examples.to_fable.en.b78	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	12	430
 LMX_regression_examples.to_fable.en.b13	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	13	459
-LMX_regression_examples.to_fable.en.b14	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	14	493
+LMX_regression_examples.to_fable.en.b115	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	14	493
 LMX_regression_examples.to_fable.en.b15	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	15	545
 LMX_regression_examples.to_fable.en.b16	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	16	555
 LMX_regression_examples.to_fable.en.b17	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	17	560

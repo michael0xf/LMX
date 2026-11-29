@@ -490,6 +490,16 @@ At invocation, use the already selected map. Do not expand the chosen actual a s
 ### D-01 — Repeated declaration arguments: negative, zero and positive elements
 
 ```lmx
+cycles:
+    @: iteration
+    @: body
+    iterate:
+        while: 1
+            iteration()
+            catch: Stop ()
+                break
+            body()
+
 stream:
     int: calls 0
     return: int
@@ -511,16 +521,6 @@ stream:
             total += item
             total += item
         return: total
-
-cycles:
-    @: iteration
-    @: body
-    iterate:
-        while: 1
-            iteration()
-            catch: Stop ()
-                break
-            body()
 ```
 Run `stream\demo()`. Expect **22** and `stream\calls = 4`.
 

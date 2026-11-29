@@ -685,12 +685,12 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 <a id="call-frame-20261115"></a>
 ### Call-local declarations and passed forms
 
-Independent calls have independent namespaces. Preparation reads relevant data/code roots
-without scanning future branches or graph references, executing unused initializers, or
-exposing a future local early. Variables/const become visible from their initial declaration;
-Structure/callable names retain bidirectional visibility. A reference variable holding a callable
-retains variable visibility. Before an inner declaration is active, ordinary outer resolution
-applies. A genuinely nested declaration creates a distinct place and shadows the outer one;
+Each independent call has its own namespace. At method entry the runtime only binds the arguments and starts CODE.
+The walker resolves bare names in order in both DATA and CODE, including the names of Structures and callables.
+Direct paths from already available Structures can link to later fields and form cycles during clean-graph construction.
+A variable, including a reference to a callable, is visible from its declaration.
+Until an inner declaration is reached, ordinary outer lookup applies.
+A genuinely nested declaration creates a distinct place and shadows the outer one;
 same-level redeclaration uses the existing place, reevaluates a written RHS, and does not zero
 an existing value when RHS is absent. Leaving the inner scope restores the outer binding.
 
@@ -860,16 +860,13 @@ optional DATA: the actual source parent(C), if present
 prepare the ordinary activation and Thread/control context
 if actual DATA is present:
     perform the ordinary DATA/input pass for this call's actuals
-prepare C's ordinary CODE namespace with its normal visibility rules
 execute C's reached records in written order through ordinary dispatch
 perform ordinary cleanup and result/exit handling
 the enclosing Thread retains its ordinary turn handling
 ```
 
-Namespace preparation does not evaluate unused initializers, expose a future
-local early, or recursively execute nested Structures. Local declarations become
-active under the existing sequential rules; callable/Structure names retain
-their existing visibility. For R0, the optional DATA is absent and there are no
+CODE introduces each local declaration when execution reaches it.
+For R0, the optional DATA is absent and there are no
 user actuals. Its local variables, arbitrary ordinary calls, handlers, control
 transfers, and exits still use the same workers. DATA-consuming actuals of those
 ordinary calls keep their receiving contracts.

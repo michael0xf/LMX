@@ -111,9 +111,9 @@ def check(project: Path, bundle: Path):
     manifest_path = bundle / "cases.json"
     manifest = json.loads(manifest_path.read_text())
     errors = []
-    fingerprints = {str(manifest_path.relative_to(project)): digest(manifest_path.read_bytes())}
+    fingerprints = {manifest_path.relative_to(project).as_posix(): digest(manifest_path.read_bytes())}
     for support in (bundle / "check_sync.py", bundle / "README.md"):
-        fingerprints[str(support.relative_to(project))] = digest(support.read_bytes())
+        fingerprints[support.relative_to(project).as_posix()] = digest(support.read_bytes())
 
     def require(condition, message):
         if not condition:
@@ -140,7 +140,7 @@ def check(project: Path, bundle: Path):
         require(len(raw) == source["bytes"], "canonical size mismatch: " + ident)
         require(source.get("execution") == NOT_RUN, "source execution must remain NOT_RUN: " + ident)
         for path in (canonical, mirror):
-            fingerprints[str(path.relative_to(project))] = digest(path.read_bytes())
+            fingerprints[path.relative_to(project).as_posix()] = digest(path.read_bytes())
         signatures = {}
         for signature in source["callables"]:
             entry = signature["entry"]
@@ -167,13 +167,13 @@ def check(project: Path, bundle: Path):
             require(safe_path(project, dependency).exists(), "missing load dependency: " + dependency)
         for authority in source["authorities"]:
             require(authority in manifest["authorities"], "unknown source authority: " + authority)
-    actual_mirrors = {str(p.relative_to(bundle)) for p in (bundle / "src").rglob("*") if p.is_file()}
+    actual_mirrors = {p.relative_to(bundle).as_posix() for p in (bundle / "src").rglob("*") if p.is_file()}
     require(actual_mirrors == expected_mirrors, "mirror file set differs from explicit source list")
     require(canonical_set == set(manifest["canonical_scope"]), "canonical scope list differs")
     for ident, authority in manifest["authorities"].items():
         path = safe_path(project, authority["path"])
         raw = path.read_bytes()
-        fingerprints[str(path.relative_to(project))] = digest(raw)
+        fingerprints[path.relative_to(project).as_posix()] = digest(raw)
         if authority.get("fragment"):
             require('id="' + authority["fragment"] + '"' in raw.decode("utf-8"),
                     "missing explicit authority anchor: " + ident)
@@ -242,7 +242,7 @@ def main():
         report = {"status": "STATIC_SYNC_FAIL", "execution": NOT_RUN, "errors": [str(error)]}
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in report.items() if k != "input_sha256"}, ensure_ascii=False, indent=2))
     raise SystemExit(0 if report["status"] == "STATIC_SYNC_PASS" else 1)
 

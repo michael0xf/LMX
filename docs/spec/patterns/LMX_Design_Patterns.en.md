@@ -43,6 +43,16 @@ The order follows the companion files and serves navigation, rather than ranking
 ## 1. Iterator — a user-defined loop
 
 ```lmx
+cycles:
+    @: iteration
+    @: body
+    iterate:
+        while: 1
+            iteration()
+            catch: Stop ()
+                break
+            body()
+
 numbers:
     int: position 0
     return: int
@@ -59,16 +69,6 @@ numbers:
             item *= 2
             total += item
         return: total
-
-cycles:
-    @: iteration
-    @: body
-    iterate:
-        while: 1
-            iteration()
-            catch: Stop ()
-                break
-            body()
 ```
 **Call:** `numbers\demo()`. **Expected result: 12.**
 

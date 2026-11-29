@@ -1,4 +1,10 @@
 id	doc	kind	block	line	revision	validity
+01_iterator_comparison.b01	docs/spec/patterns/01_iterator_comparison.md	block	1	43	2026-11-29:196c65c6f977844a	historical_not_active
+01_iterator_comparison.b01	docs/spec/patterns/01_iterator_comparison.md	block	1	43	baseline:ac975acc230fead7	historical_not_active
+01_iterator_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.en.md	block	1	46	2026-11-29:196c65c6f977844a	historical_not_active
+01_iterator_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.en.md	block	1	46	baseline:ac975acc230fead7	historical_not_active
+01_iterator_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	1	52	2026-11-29:196c65c6f977844a	historical_not_active
+01_iterator_comparison.b01	docs/spec/patterns/LMX_Design_Patterns.ru.md	block	1	52	baseline:ac975acc230fead7	historical_not_active
 02_architecture_and_boundaries__005_layered_architecture_comparision.b02	docs/spec/patterns/02_architecture_and_boundaries/005_layered_architecture_comparision.md	block	1	16	2026-11-27:95ffe03e58cdb683	historical_not_active
 02_architecture_and_boundaries__005_layered_architecture_comparision.b02	docs/spec/patterns/02_architecture_and_boundaries/005_layered_architecture_comparision.md	block	1	16	baseline:ac975acc230fead7	historical_not_active
 02_architecture_and_boundaries__005_layered_architecture_comparision.b02	docs/spec/patterns/02_architecture_and_boundaries/examples/lmx/005_layered_architecture.lm3	file	-	1	2026-11-27:95ffe03e58cdb683	historical_not_active
@@ -496,6 +502,9 @@ LMX_regression_examples.to_fable.en.b11	docs/spec/patterns/LMX_regression_exampl
 LMX_regression_examples.to_fable.en.b11	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	11	394	baseline:2026-11-24	historical_not_active
 LMX_regression_examples.to_fable.en.b12	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	12	419	2026-11-24:635fa180325dfc38	historical_not_active
 LMX_regression_examples.to_fable.en.b12	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	12	419	baseline:2026-11-24	historical_not_active
+LMX_regression_examples.to_fable.en.b14	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	14	482	2026-11-27:95ffe03e58cdb683	historical_not_active
+LMX_regression_examples.to_fable.en.b14	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	14	482	baseline:ac975acc230fead7	historical_not_active
+LMX_regression_examples.to_fable.en.b14	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	14	493	2026-11-29:196c65c6f977844a	historical_not_active
 LMX_regression_examples.to_fable.en.b20	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	20	596	2026-11-24:635fa180325dfc38	historical_not_active
 LMX_regression_examples.to_fable.en.b20	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	20	596	baseline:2026-11-24	historical_not_active
 LMX_regression_examples.to_fable.en.b22	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	block	22	655	2026-11-24:635fa180325dfc38	historical_not_active

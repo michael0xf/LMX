@@ -262,8 +262,8 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 
 **Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. Ordinary admission, const/immutable, initialization and lifetime conditions remain. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
-Variables and const declarations become visible sequentially. Named Structures
-and callables retain their bidirectional visibility. A nested declaration
+All declarations — variables, const, named Structures and callables — become visible from their declaration onward
+on the lexical level and below; bare-name two-way visibility is removed. A nested declaration
 shadows the outer same-name declaration. A repeated declaration at the same
 level uses the existing place: a reached RHS is still evaluated and admitted,
 and an absent RHS does not clear the value.

@@ -686,9 +686,9 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 ### Call frame
 
 Each independent call has its own namespace. The inputs are described by the data of the selected
-Structure (`parent(C)`); `args` in `call` contains the explicit supplied material. Preparation
-collects the relevant roots without executing initializers, visiting unreachable branches, or
-writing bindings into source data. An explicit value replaces its default source in the namespace,
+Structure (`parent(C)`). `args` in `call` contains the explicitly supplied material.
+At entry the runtime only binds the arguments and transfers control to CODE. The body executes
+its reached instructions in order. An explicit value replaces its default source in the namespace,
 so that default does not execute. Ready terminal declarations use their stored values; a computed
 initializer remains a description until its contract requires it. Reading an own computed input
 obtains its value through the common mechanism. Explicit source-graph paths remain different:
@@ -746,9 +746,9 @@ place-declaration receiver. Receiving an ordinary reference to a Structure does 
 its fields into the root namespace. These restrictions preserve ordinary independent call frames
 while supporting the accepted declaration/body relationship.
 
-Variables and const are visible from their initial declaration onward in their scope and below.
-Names of Structures and callables retain bidirectional visibility; a function-pointer variable does not.
-A new branch name does not escape its branch.
+In DATA and CODE all lexical names are visible from their declaration onward in their scope and below, including Structures, callables, variables, and `const`.
+A direct path such as `S\[i]field` from an available `S` can link to a later field during clean-graph construction.
+In CODE a declaring receiver introduces a local name when reached. A branch-local name stays within its branch.
 
 <a id="shadowing-levels"></a>
 A declaration at a nested level shadows an outer declaration of the same name: an inner `Text x` shadows an outer `int x`

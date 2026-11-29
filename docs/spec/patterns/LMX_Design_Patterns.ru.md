@@ -49,6 +49,16 @@
 В Python Numbers хранит позицию, iterate принимает шаг и обработчик, demo накапливает total. В LMX сохраняются эти роли: numbers содержит next и demo, а cycles — пользовательский iterate. Переданная форма объявления связывает текущий item с телом.
 
 ```lmx
+cycles:
+    @: iteration
+    @: body
+    iterate:
+        while: 1
+            iteration()
+            catch: Stop ()
+                break
+            body()
+
 numbers:
     int: position 0
     return: int
@@ -65,16 +75,6 @@ numbers:
             item *= 2
             total += item
         return: total
-
-cycles:
-    @: iteration
-    @: body
-    iterate:
-        while: 1
-            iteration()
-            catch: Stop ()
-                break
-            body()
 ```
 **Вызов:** `numbers\demo()`. **Ожидаемый результат: 12.**
 

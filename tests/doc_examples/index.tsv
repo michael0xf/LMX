@@ -1,6 +1,6 @@
 id	kind	places	p0	build	run	class	step_or_fix	note
 #graph	-	-	label=fable-e6-graph02	-	-	-	-	graph_trans-prod.exe sha256=f417ecda2554a8be284dd3ab1623d4cbf1596540e10b67c5a056f086dce8fd6e
-01_iterator_comparison.b01	program	3	0	DP01#1: ok	DP01#1: answered 5, seen None, ожидание 12	parser-debt:21.9	21.9 (а)	вызов cycles/iterate с аргументом-объявлением int: item numbers; next() (решение fable_pc)
+01_iterator_comparison.b02	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 01_ui_and_navigation__001_mvc_comparision.b01	fragment	2	0	-	-	-	-	-
 01_ui_and_navigation__002_mvp_comparision.b01	fragment	2	0	-	-	-	-	-
 01_ui_and_navigation__003_mvvm_comparision.b01	fragment	2	0	-	-	-	-	-
@@ -257,8 +257,8 @@ LMX_regression_examples.to_fable.en.b111	fragment	1	-	-	-	не проверен	
 LMX_regression_examples.to_fable.en.b112	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_regression_examples.to_fable.en.b113	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_regression_examples.to_fable.en.b114	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+LMX_regression_examples.to_fable.en.b115	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_regression_examples.to_fable.en.b13	fragment	1	0	-	-	-	-	-
-LMX_regression_examples.to_fable.en.b14	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b15	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b16	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b17	fragment	1	0	-	-	-	-	-

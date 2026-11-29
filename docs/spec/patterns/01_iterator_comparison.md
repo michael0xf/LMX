@@ -40,6 +40,16 @@
 ## 1. LMX
 
 ```lmx
+cycles:
+    @: iteration
+    @: body
+    iterate:
+        while: 1
+            iteration()
+            catch: Stop ()
+                break
+            body()
+
 numbers:
     int: position 0
     return: int
@@ -56,16 +66,6 @@ numbers:
             item *= 2
             total += item
         return: total
-
-cycles:
-    @: iteration
-    @: body
-    iterate:
-        while: 1
-            iteration()
-            catch: Stop ()
-                break
-            body()
 ```
 Внешний вызов: `numbers\demo()`. Он не входит в подсчёт.
 

@@ -1707,7 +1707,7 @@ working frontend and its fixtures (`tests/dyn`, `tests/os_twins`) read the forme
 binding of an atom at the moment the declaration is executed and the replacement of the content on a repetition were
 removed by slice 355 (sub-step 5а).
 
-Slice 355 (original reference: `../steps/witnesses/data-registry-atom-20261111/notes.md`) executed in the clean graph the registry of data,
+Historical visibility check from before the 29 November revision. Slice 355 (original reference: `../steps/witnesses/data-registry-atom-20261111/notes.md`) executed in the clean graph the registry of data,
 the atom-pointer with no expansion and visibility in data in both directions (sub-step 5а of
 section M11 of the plan; the author's decisions of 2026-11-11 --
 a mention is not expanded (original reference: `../LMX_blog/2026-11-11.md#known-name-not-expanded`),
@@ -1780,6 +1780,8 @@ closed by `end:` is read with an extra form `end: Name` -- this is the second pa
 Structure in parentheses into the tail of the form, as in `Add((int: v 7))` (the debt of section M8); the supply by head
 in the parts of `fn` and `sub` is removed by sub-step 5е; the word of the receiver `call` or `fncall` in the place of an operand finds the row of the contract, as `fn` did before (a state of the implementation, Р23); a head that is an empty reference (answer 8 by Р22) is shown by no fixture: `@: p 0` answers 4, `@: p` answers 5 on its own row. The working frontend does not execute these rules -- step 8.
 
+The following paragraph records the state of slices 354–356 on November 11. The [language book](LMX_semantics.en.md#declaration-visibility) gives the current visibility rule.
+
 The author's decision of 2026-11-11 on the roles `data` and `code` (journal (original reference: `../LMX_blog/2026-11-11.md#data-code-roles`);
 the book -- the roles `data` and `code` (original reference: `LMX_semantics.en.md#data-code-roles`);
 section M11 of the plan) is executed by the clean graph so far only in part: the
@@ -1831,8 +1833,10 @@ the parser nor by the builder: in `Struct1: Struct2` one atom stands under `Stru
 continues into its fields, and the `parent` of `Struct2` itself -- its place in the tree -- does not change; the
 slot of the atom is rewritten by index (`Struct1[0] := …`), and a mutable reference is declared by a receiver
 (`Model: @: ptr knownModel`). The dump prints the tree -- the atom, not the referent (the executor's reading --
-answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`), Р2). Named Structures and callables retain bidirectional visibility;
-variables and const are sequential under M14 of2026-11-15. Cyclic references to named Structures are no error. The data stands before the code in every form: the
+answers (original reference: `../LMX_blog/q/fable-self-answers-20261110.md`), Р2). All names — variables, const, named Structures and callables — are visible from their declaration onward on the
+lexical level and below; bare-name two-way visibility is removed (author clarification). A written forward reference
+or cycle is built by direct hops from an accessible base over fields/slots, e.g. `S\[n]x`, and is collected by the
+ordinary clean-graph construction; a cycle of such hops is no error. The data stands before the code in every form: the
 two-argument launch is `call: data code`. A Structure launched over itself -- `call(code)` and the root of
 a unit -- has no rules of its own: its forms are read in both roles by the general rules, and an uncertainty is an
 error; a structural form that execution has reached is an error when its head names neither a callable nor a

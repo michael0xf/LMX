@@ -666,8 +666,12 @@ declaration can explicitly obtain and assign a new value. A resulting reference 
 needed and then calls the selected function. A direct source path `D\field` only inspects the written source record;
 it neither obtains a transformed namespace result nor runs a receiver.
 
-Variables and const become visible sequentially in their scopes. Structure/callable declarations retain
-bidirectional visibility; a function-pointer variable does not. A new branch local does not escape the branch.
+Variables, const, and Structure/callable declarations become visible from their declaration onward on the lexical
+level and below; bare-name two-way visibility exists neither in DATA nor in CODE. A new branch local does not escape
+the branch. Previously written code does not resolve a bare name to a later declaration; a written forward reference
+or cycle is built only by direct hops from an accessible base over fields/slots, e.g. `S\[n]x`; the ordinary
+clean-graph construction collects them. At entry the runtime fills only the arguments and executes CODE; a headed
+record (`K: ...`) in CODE is a call.
 In CODE, a reached same-level declaration int: x `bump()` evaluates/adopts the new RHS and updates the same place.
 In DATA, repeated physical declarations remain separate occurrences addressed with `S\[n]x`.
 
@@ -708,9 +712,19 @@ Structure, ordinary admission refuses it; there is no retry based on the declara
 automatic substitution of the initializer's result. A receiving `int` variable is not turned into a Structure
 receiver merely by a coinciding name.
 
-The following complete example was supplied by the author to clarify the rule:
+The following complete example was supplied by the author to clarify the rule; the order of the definitions is rearranged (first `cycles`, then `numbers`), so the bare name `cycles` in `numbers\demo` resolves by declaration order:
 
 ~~~lmx
+cycles:
+    @: iteration
+    @: body
+    iterate:
+        while: 1
+            iteration()
+            catch: Stop ()
+                break
+            body()
+
 numbers:
     int: position 0
     return: int
@@ -727,16 +741,6 @@ numbers:
             item *= 2
             total += item
         return: total
-
-cycles:
-    @: iteration
-    @: body
-    iterate:
-        while: 1
-            iteration()
-            catch: Stop ()
-                break
-            body()
 ~~~
 
 The call to `cycles\iterate` supplies two Structures positionally. The first, `int: item numbers\next()`, goes to

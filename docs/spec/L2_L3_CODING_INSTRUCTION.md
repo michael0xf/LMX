@@ -144,7 +144,7 @@ The same structural form is interpreted by role:
 | --- | --- | --- |
 | `A()` | Empty Structure declaration | Invoke A with an empty actual tail |
 | `A: ()` | A with one empty anonymous Structure | Invoke A with the written structural actual |
-| `A: B` | A containing a reference to B | Invoke A with actual B |
+| `A: B` | A containing a reference to an already visible B | Invoke A with actual B |
 | `int: i 5` | A primitive declaration | Declare/update the corresponding execution place |
 | `i := value` | A retained written form unless consumed by its declared contract | Write an already known writable place |
 
@@ -345,9 +345,9 @@ A transparent place uses the caller's actual cell; admitted writes and initializ
 
 ## 9. Visibility and evaluation timing
 
-Variables and const declarations are visible sequentially; named Structures and
-callables are visible in both directions. Namespace preparation does not expose
-future CODE locals or walk unentered branches.
+All declarations — variables, const, named Structures and callables — are visible from their declaration onward on
+the lexical level and below; the namespace walker never looks forward, and bare names do not resolve to a later
+declaration. Namespace preparation does not expose future CODE locals or walk unentered branches.
 
 A nested declaration shadows the outer same-name declaration and may have a
 different type. A same-level repeat uses the existing place. Leaving the nested

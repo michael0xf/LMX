@@ -4,7 +4,13 @@
 
 Правило допуска типов действует и для формалов Array. В `lmx-dev` его можно найти по `types.admission`, а пример с передачей матрицы в `[]int` — по `array.admission`. [Правило](docs/spec/LMX_semantics.ru.md#admission) · [Примеры](docs/spec/ARRAY_STORAGE.ru.md#array-admission).
 
-**Очередь от 27 ноября с приоритетом от 28 ноября.** После начатых шагов [буквальных имён и строковых ключей](next_core_tasks_v3.md#identifier-bytes-priority-20261128) взять [подготовку общего P0 для Cursor/MIX и `py.*`](next_core_tasks_v3.md#p0-mix-python-priority-20261128). Сначала завершить грамматику, P0 и разбор Expression, включая `prefix` и `infix`. Затем завершить ядро и все проектные скрипты на L3. До приёмки ядра ни одна сборка не включает `third_party`. Сразу после приёмки ядра выполнить [API для агентов, каталог L3Thread до компиляции и MCP на LMX](docs/runtime_server/README.md#runtime-service). Полный runtime SLJIT и остальные расширения следуют после приёмки API. [План v3](next_core_tasks_v3.md#grammar-complete-20261127) · [Тензорная спецификация](docs/spec/TENSOR_EXPRESSIONS.md).
+**Текущий порядок v3.** Сначала [структурный вызов](next_core_tasks_v3.md#call-semantics-first-20261129),
+сразу за ним [вся семантика вызовов и связывания](next_core_tasks_v3.md#call-binding-complete-20261129).
+Затем [перевод всего тестового корпуса](next_core_tasks_v3.md#test-current-semantics-20261129)
+и [всех поддерживаемых исходников](next_core_tasks_v3.md#project-source-semantics-migration-20261129).
+Sonnet возобновляет прикладные порты после приёмки исходников.
+
+**Остальная очередь от 27 ноября с приоритетом от 28 ноября.** После начатых шагов [буквальных имён и строковых ключей](next_core_tasks_v3.md#identifier-bytes-priority-20261128) взять [подготовку общего P0 для Cursor/MIX и `py.*`](next_core_tasks_v3.md#p0-mix-python-priority-20261128). Сначала завершить грамматику, P0 и разбор Expression, включая `prefix` и `infix`. Затем завершить ядро и все проектные скрипты на L3. До приёмки ядра ни одна сборка не включает `third_party`. Сразу после приёмки ядра выполнить [API для агентов, каталог L3Thread до компиляции и MCP на LMX](docs/runtime_server/README.md#runtime-service). Полный runtime SLJIT и остальные расширения следуют после приёмки API. [План v3](next_core_tasks_v3.md#grammar-complete-20261127) · [Тензорная спецификация](docs/spec/TENSOR_EXPRESSIONS.md).
 
 
 **Прикладные сборки параллельно ядру.** Используйте [инструкцию агентам по переносу скриптов на LMX](dev/APPLICATION_SCRIPT_SANDBOX.md) перед запуском через `lmx-dev sandbox-build`.

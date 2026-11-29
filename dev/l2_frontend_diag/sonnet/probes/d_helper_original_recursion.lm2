@@ -1,0 +1,23 @@
+include: "<stdio.h>" "<stdlib.h>"
+fn: probe_round (c.double: a; int: prec; char@: tmp; int@: found) int
+    c.snprintf(tmp, 64U, "%.*e", prec - 1, a)
+    char@: endp 0
+    c.double: back (cast: (c.double) c.strtod(tmp, @ endp))
+    if: back = a
+        found[0] := prec
+    else:
+        if: prec < 17
+            probe_round(a, prec + 1, tmp, found)
+        ---
+    ---
+    return: 0
+end: probe_round
+fn: main () int
+    char@: tmp c.malloc(64U)
+    int: found 0
+    probe_round((cast: (c.double) 7), 1, tmp, @ found)
+    if: found != 1
+        return: 1
+    ---
+    return: 0
+end: main

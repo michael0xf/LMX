@@ -1,0 +1,5 @@
+# The signature declaration of the norm in an L2 unit.
+SumSignature :: (int: a; int: b; return: int)
+fn: main () int
+    return: 0
+end: main

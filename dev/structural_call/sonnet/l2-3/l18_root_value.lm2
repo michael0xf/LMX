@@ -1,0 +1,13 @@
+# No fn at all: root code of the unit calls the structural callable.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Observed\seen := SumContext\sum(first := 2; second := 3)

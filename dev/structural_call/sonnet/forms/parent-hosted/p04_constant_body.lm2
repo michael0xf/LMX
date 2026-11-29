@@ -1,0 +1,13 @@
+# p04_constant_body: Observed\seen is 4 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+Data:
+    int: k 3
+    read:
+        Observed\seen := 4
+    end: read
+end: Data
+call(Data\read)
+send: exit(exit_code: Observed\seen + 20; stdout: ""; stderr: "")
+return

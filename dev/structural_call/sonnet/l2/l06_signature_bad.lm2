@@ -1,0 +1,5 @@
+# A wrong right side of :: must not pass silently.
+S :: 5
+fn: main () int
+    return: 0
+end: main

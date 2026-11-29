@@ -1,0 +1,5 @@
+[]int: a
+[]char: k
+@int: p
+@char: q
+[]char: s "abc"

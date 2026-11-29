@@ -1,0 +1,13 @@
+# Hidden input: the body reads a name its DATA does not declare (caller place), #binding-caller-place.
+Observed:
+    int: seen 0
+end: Observed
+Reader:
+    return: int
+    run:
+        return: k + 1
+    end: run
+end: Reader
+Main:
+    int: k 4
+    Observed\seen := Reader\run()

@@ -1,0 +1,14 @@
+# L2 spec #fn-signature, the direct call by the candidate's own names: 5.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Main:
+    Observed\seen := SumContext\sum(first := 2; second := 3)

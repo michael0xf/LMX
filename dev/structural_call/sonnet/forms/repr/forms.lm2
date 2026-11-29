@@ -1,0 +1,8 @@
+Main:
+    Step\add()
+    Step\add(x := 2)
+    SumContext\sum(2 3)
+    call(Step\add)
+    call((2) Step\add)
+    r := call((2 3) SumContext\sum)
+    add(2 3)

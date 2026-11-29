@@ -1,0 +1,468 @@
+--- steps/handoff/coder-20261129/coder-tools-20261129/one_build.sh	2026-11-29 03:16:42.097248200 -0300
++++ dev/acceptance/a4-wide/one_build.sh	2026-11-29 12:38:37.278584600 -0300
+@@ -1,10 +1,12 @@
+ #!/bin/bash
++# opus, 2026-11-29 (LMX-A4-WIDE-RECOVERY-20261129-02, LMX-A4-WIDE-SOURCES-IN-DEV-20261129-04): a copy of coder's script
++# from steps/handoff/coder-20261129/coder-tools-20261129/, changed only in the paths of the removed infrastructure.
+ # coder: one build of the tool under the commit watchdog and the machine lock (taken once: when another producer
+ # holds it, the script refuses). Nothing is removed.
+ #   bash one_build.sh STAGE TOOL_EXE LABEL ACC_DIR -- TOOL_ARGS...
+ CF=C:/Nyasha_Planet/LMX/build2/codex_fix250generationchain01
+ T=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
+-PS="powershell -NoProfile -ExecutionPolicy Bypass -File $T/accept-tools/guarded_build.ps1"
++PS="powershell -NoProfile -ExecutionPolicy Bypass -File C:/Nyasha_Planet/LMX/dev/acceptance/guarded_build.ps1"
+ S=$1; TOOL=$2; L=$3; A=$4; shift 5
+ [ "$1" = "--" ] && shift
+ LOCK=$T/machine.lock.d
+--- steps/handoff/coder-20261129/coder-tools-20261129/gen_accept.sh	2026-11-29 03:16:41.910588000 -0300
++++ dev/acceptance/a4-wide/gen_accept.sh	2026-11-29 12:44:14.533592700 -0300
+@@ -1,4 +1,6 @@
+ #!/bin/bash
++# opus, 2026-11-29 (LMX-A4-WIDE-RECOVERY-20261129-02, LMX-A4-WIDE-SOURCES-IN-DEV-20261129-04): a copy of coder's script
++# from steps/handoff/coder-20261129/coder-tools-20261129/, changed only in the paths of the removed infrastructure.
+ # coder: the suite checks of a built candidate set (the labels TAG-tool01, TAG-feh01, TAG-rt02 of the stage), each
+ # one under the memory watchdog and the machine lock (one_build.sh); nothing is removed.
+ #   bash gen_accept.sh STAGE TAG ACC_DIR full|selftests
+@@ -6,7 +8,7 @@
+ #   selftests  the kernel self-tests: the dyn/graph_* rows and arena_hot_subsequence of the full list (the list is
+ #              written into the stage's tests/ under the name of the run and stays)
+ CF=C:/Nyasha_Planet/LMX/build2/codex_fix250generationchain01
+-T=C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble
++T=C:/Nyasha_Planet/LMX/dev/acceptance/a4-wide
+ R=C:/Nyasha_Planet/LMX
+ B=$CF/cold-candidate48/full48/g2/frontend
+ S=$1; TAG=$2; A=$3; WHAT=$4
+@@ -23,7 +25,8 @@
+     ;;
+   selftests)
+     LIST=$S/tests/selftests-$TAG.tsv
+-    grep "dyn/graph_\|dyn/arena_hot_subsequence" $R/selfbuild/tests/full-suite.tsv > "$LIST"
++    # opus (Codex -DEV-REVIEW-20261129-07): the list is cut from the pinned stage's own full list, not the changing tree.
++    grep "dyn/graph_\|dyn/arena_hot_subsequence" $S/tests/full-suite.tsv > "$LIST"
+     echo "rows in the list: $(wc -l < "$LIST")"
+     bash "$T/one_build.sh" "$S" "$TOOL" selftests "$A" -- 0 entry 0 -- suite "$LIST" "$R" "$S" "$B" "$FE" "$RT/driver.o" "$A/selftests" "$RT/driver-observe.o"
+     RC=$?
+--- steps/handoff/coder-20261129/coder-tools-20261129/graph_set.sh	2026-11-29 03:16:41.916376600 -0300
++++ dev/acceptance/a4-wide/graph_set.sh	2026-11-29 12:44:12.641732100 -0300
+@@ -1,10 +1,13 @@
+ #!/bin/bash
++# opus, 2026-11-29 (LMX-A4-WIDE-RECOVERY-20261129-02, LMX-A4-WIDE-SOURCES-IN-DEV-20261129-04): a copy of coder's script
++# from steps/handoff/coder-20261129/coder-tools-20261129/, changed only in the paths of the removed infrastructure.
+ # coder: only the graph fixture set of a chain (the tail of d5_wide.sh): under the machine lock, nothing beside it,
+ # the 665 rows in four parallel parts, then the comparison with a base run of verdicts.
+ #   bash graph_set.sh STAGE TAG ACC_DIR BASE_GRAPH_DIR
+ CF=C:/Nyasha_Planet/LMX/build2/codex_fix250generationchain01
+ T=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
+-TMP=C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble
++TMP=C:/Nyasha_Planet/LMX/dev/acceptance/a4-wide
++REC=C:/Nyasha_Planet/LMX/dev/acceptance/a4-wide
+ S=$1; TAG=$2; A=$3; BASE=$4
+ TOOL=$S/$TAG-tool01/lmxtool-tool.exe
+ FE=$S/$TAG-feh01/l2trans.exe
+@@ -15,13 +18,22 @@
+ unlock() { rmdir $T/machine.lock.d; }
+ lock
+ echo "set: tool $(sha256sum $TOOL | cut -c1-8) frontend $(sha256sum $FE | cut -c1-8) runtime $(sha256sum $RT/driver.o | cut -c1-8) / $(sha256sum $RT/driver-observe.o | cut -c1-8) graph $(sha256sum $GRAPH | cut -c1-8)"
+-echo "graph set start $(date '+%H:%M:%S'), four parts"
++echo "graph set start $(date '+%H:%M:%S'), four parts, one after another"
++FAILED=0
+ for p in 1 2 3 4; do
+-    python -I $TMP/rows_set.py $T/w21-7-g1g2-20261125/graph-full-$p.tsv $A/graph-rows $S "$TOOL" "$FE" "$RT" "$GRAPH" $S/tests/graph > $A/graph-rows-part$p.out 2>&1 &
++    python -I $TMP/rows_set.py $REC/graph-full-$p.tsv $A/graph-rows $S "$TOOL" "$FE" "$RT" "$GRAPH" $S/tests/graph > $A/graph-rows-part$p.out 2>&1
++    RC=$?
++    echo "part $p rc $RC"
++    [ $RC = 0 ] || FAILED=1
+ done
+-wait
+ for p in 1 2 3 4; do echo "part $p: $(tail -n 1 $A/graph-rows-part$p.out | cut -c1-100)"; done
+ unlock
+-echo "graph set end $(date '+%H:%M:%S'): $(ls $A/graph-rows/*.verdict | wc -l) verdicts"
+-python -I $TMP/verdict_cmp.py $BASE $A/graph-rows $A/graph-compare.tsv 2>&1 | cut -c1-200 | head -n 60
++echo "graph set end $(date '+%H:%M:%S'): $(ls $A/graph-rows/*.verdict 2>/dev/null | wc -l) verdicts"
++python -I $TMP/verdict_cmp.py $BASE $A/graph-rows $A/graph-compare.tsv > $A/verdict-cmp.out 2>&1
++RC=$?
++cut -c1-200 $A/verdict-cmp.out | head -n 60
++echo "verdict_cmp rc $RC"
++[ $RC = 0 ] || FAILED=1
+ echo "done $(date '+%H:%M:%S')"
++# opus: any part that did not end with 0, or a comparison that did not, is the answer of this script.
++exit $FAILED
+--- steps/handoff/coder-20261129/coder-tools-20261129/g12_generations.sh	2026-11-29 03:16:41.786703700 -0300
++++ dev/acceptance/a4-wide/g12_generations.sh	2026-11-29 12:38:37.280182400 -0300
+@@ -1,4 +1,6 @@
+ #!/bin/bash
++# opus, 2026-11-29 (LMX-A4-WIDE-RECOVERY-20261129-02, LMX-A4-WIDE-SOURCES-IN-DEV-20261129-04): a copy of coder's script
++# from steps/handoff/coder-20261129/coder-tools-20261129/, changed only in the paths of the removed infrastructure.
+ # The wide check of the stage border (G1/G2): whole source-built generations by the tool's own bootstrap, the variant
+ # A of Sol (CODER-G1G2-PROCEDURE-20261125-01-PRELIM). G0 (the accepted tool with the accepted frontend) builds G1;
+ # the tool of G1 with the frontend of G1 builds G2 -- `bootstrap quick`: every generation whole (runtime with the
+@@ -11,7 +13,7 @@
+ T=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
+ R=C:/Nyasha_Planet/LMX
+ B=$CF/cold-candidate48/full48/g2/frontend
+-PS="powershell -NoProfile -ExecutionPolicy Bypass -File $T/accept-tools/guarded_build.ps1"
++PS="powershell -NoProfile -ExecutionPolicy Bypass -File C:/Nyasha_Planet/LMX/dev/acceptance/guarded_build.ps1"
+ S=$1; SMOKE=$2; A=$3; T0=$4; FE0=$5; LABEL=selfhost
+ LOCK=$T/machine.lock.d
+ if [ ! -x "$T0" ] || [ ! -x "$FE0" ] || [ ! -d "$S/src" ] || [ ! -f "$SMOKE" ] || [ -e "$S/$LABEL" ]; then
+--- steps/handoff/coder-20261129/coder-tools-20261129/g12_compare.sh	2026-11-29 03:16:41.770960600 -0300
++++ dev/acceptance/a4-wide/g12_compare.sh	2026-11-29 12:38:37.280182400 -0300
+@@ -1,4 +1,6 @@
+ #!/bin/bash
++# opus, 2026-11-29 (LMX-A4-WIDE-RECOVERY-20261129-02, LMX-A4-WIDE-SOURCES-IN-DEV-20261129-04): a copy of coder's script
++# from steps/handoff/coder-20261129/coder-tools-20261129/, changed only in the paths of the removed infrastructure.
+ # The fixed-point comparisons of the two generations of `bootstrap quick` (W3 and W4 compared the same eight files):
+ # by the tool's own commands -- `same` is the byte equality of the whole files, `exe-same` the equality of two PE images
+ # apart from two four-byte linker stamps (the COFF TimeDateStamp at e_lfanew + 8 and the optional header's CheckSum at
+@@ -24,7 +26,7 @@
+ for g in g1 g2; do echo "[$g]" >> $O; sed 's#  .*/#  #' $S/selfhost/$g/bundle.sha256 >> $O; done
+ echo "--- pe_mask_cmp.py of the three images:" >> $O
+ for f in tool/lmxtool-tool.exe frontend/l2trans.exe frontend/l1trans.exe; do
+-  echo "$f: $(python $T/accept-tools/pe_mask_cmp.py $ONE/$f $TWO/$f)" >> $O
++  echo "$f: $(python -I C:/Nyasha_Planet/LMX/dev/acceptance/pe_mask_cmp.py $ONE/$f $TWO/$f)" >> $O
+ done
+ echo "--- consumed inputs of the two generations:" >> $O
+ for g in g1 g2; do
+--- steps/handoff/coder-20261129/coder-tools-20261129/seq05.sh	2026-11-29 03:16:42.251881400 -0300
++++ dev/acceptance/a4-wide/seq05.sh	2026-11-29 12:44:06.383820900 -0300
+@@ -1,24 +1,46 @@
+ #!/bin/bash
++# opus, 2026-11-29 (Codex LMX-A4-WIDE-RECOVERY-20261129-02, -DEV-REVIEW-20261129-07): coder's seq05.sh from
++# steps/handoff/coder-20261129/coder-tools-20261129/, with the paths of the removed infrastructure replaced and the
++# answer of every step kept: each RC is printed (FULL-RC, SELFTESTS-RC, GRAPH-SET-RC, GENERATIONS-RC, COMPARE-RC) and
++# compared with the answer the base gave (the full list 1 -- its 48 known failures --, every other step 0); an
++# unexpected answer stops the sequence at once and is the exit of this script (10 + the number of the step).
+ # coder: the whole check sequence of a built candidate set (labels TAG-tool01/feh01/rt02 of the stage) in one go,
+ # each step under the memory watchdog and the machine lock, nothing removed:
+ #   full list -> kernel self-tests -> graph fixture set (against BASE_GRAPH verdicts) -> bootstrap quick from the
+ #   candidate set as the base (two whole generations on a pure stage) -> the fixed-point comparison.
+ #   bash seq05.sh STAGE TAG ACC_DIR BASE_GRAPH_DIR PURE_STAGE SMOKE_LIST
+ CF=C:/Nyasha_Planet/LMX/build2/codex_fix250generationchain01
+-T=C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble
++T=C:/Nyasha_Planet/LMX/dev/acceptance/a4-wide
+ S=$1; TAG=$2; A=$3; BASE=$4; PURE=$5; SMOKE=$6
+ TOOL=$S/$TAG-tool01/lmxtool-tool.exe
+ FE=$S/$TAG-feh01/l2trans.exe
+ mkdir -p $A
++# check STEP_NUMBER LABEL EXPECTED RC: print the RC; stop the sequence on an unexpected one.
++check() {
++    echo "$2-RC $4"
++    if [ "$4" != "$3" ]; then
++        echo "SEQ05-STOPPED: $2 answered $4, expected $3"
++        date '+SP %H:%M:%S sequence stopped'
++        exit $((10 + $1))
++    fi
++}
+ date '+SP %H:%M:%S full list start'
+-bash "$T/gen_accept.sh" "$S" "$TAG" "$A" full; echo "FULL-RC $?"
++bash "$T/gen_accept.sh" "$S" "$TAG" "$A" full
++check 1 FULL 1 $?
+ date '+SP %H:%M:%S selftests start'
+-bash "$T/gen_accept.sh" "$S" "$TAG" "$A" selftests; echo "SELFTESTS-RC $?"
++bash "$T/gen_accept.sh" "$S" "$TAG" "$A" selftests
++check 2 SELFTESTS 0 $?
+ date '+SP %H:%M:%S graph set start'
+-bash "$T/graph_set.sh" "$S" "$TAG" "$A/graph" "$BASE" > $A/graph-set.out 2>&1; echo "GRAPH-SET-RC $?"
+-head -n 8 $A/graph-set.out | cut -c1-200
++bash "$T/graph_set.sh" "$S" "$TAG" "$A/graph" "$BASE" > $A/graph-set.out 2>&1
++RC=$?
++head -n 12 $A/graph-set.out | cut -c1-200
++check 3 GRAPH-SET 0 $RC
+ date '+SP %H:%M:%S bootstrap quick start'
+-bash "$T/g12_generations.sh" "$PURE" "$SMOKE" "$A/g12" "$TOOL" "$FE"; echo "GENERATIONS-RC $?"
+-bash "$T/g12_compare.sh" "$PURE" "$A/g12" "$PURE/selfhost/g2/tool/lmxtool-tool.exe" > $A/g12-compare.out 2>&1; echo "COMPARE-RC $?"
++bash "$T/g12_generations.sh" "$PURE" "$SMOKE" "$A/g12" "$TOOL" "$FE"
++check 4 GENERATIONS 0 $?
++bash "$T/g12_compare.sh" "$PURE" "$A/g12" "$PURE/selfhost/g2/tool/lmxtool-tool.exe" > $A/g12-compare.out 2>&1
++RC=$?
+ grep -a -E 'same|SAME|DIFFER|differ|difference' $A/g12-compare.out | cut -c1-200 | head -20
++check 5 COMPARE 0 $RC
+ date '+SP %H:%M:%S sequence end'
++exit 0
+--- steps/handoff/coder-20261129/coder-tools-20261129/a4_wide.sh	2026-11-29 03:16:41.428616200 -0300
++++ dev/acceptance/a4-wide/a4_wide_run.sh	2026-11-29 12:44:53.351833900 -0300
+@@ -1,50 +1,50 @@
+ #!/bin/bash
+-# coder: the wide checks of the set of the slice P0/MIX A4 after its publication, in two steps (as for
+-# A3): the stages are PINNED from the tree at the commit before any later slice touches the tree; the sequence itself
+-# runs when the machine lock is free.
+-#   prepare: a copy of the registered stage (the bootstrap quick writes into the stage it is given) and a pure stage
+-#            made from the copy with the files of the tree in place, the smoke list of the wide runs added.
+-#   run:     the whole sequence seq05.sh (full list, kernel self-tests, graph set, bootstrap quick, G1 = G2) under the
+-#            memory watchdog and the machine lock. The lock is held from start to end (about 65 minutes): announce it.
+-#   bash a4_wide.sh prepare|run
++# The wide checks of the set coder-p0a402 (the slice P0/MIX A4) after its publication 59867c678, rerun after the build2
++# cleanup of 2026-11-29 removed the infrastructure of coder's sequence (opus; Codex LMX-A4-WIDE-RECOVERY-20261129-02,
++# -SOURCES-IN-DEV-20261129-04, -DEV-INPUT-PATHS-20261129-05). Derived from coder's a4_wide.sh `run`: the stages pinned
++# at 12:27 by `a4_wide.sh prepare` (stage-p0a4-02-wide, stage-p0a4-02-pure) are not changed here; the receipts go to a
++# fresh accept-r1/; the sequence is dev/acceptance/a4-wide/seq05.sh (coder's, with the paths of the removed tools
++# replaced, every RC kept). The bases are the Git inputs of dev/acceptance/a4-wide/ (Codex 4789472f5): the verdicts
++# of the graph set baseline-a2/graph-verdicts.tsv (written out as one .verdict file a row for the informational
++# comparison of graph_set.sh), the full list baseline-a2/full-*.txt|tsv (read by the closing check), the smoke list
++# service-smoke.tsv. The closing check a4_witness_wide.py --check refuses on any failed step, whatever seq05.sh
++# answered.
++#   bash a4_wide_run.sh
+ set -u
+-T=C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble
+ R=C:/Nyasha_Planet/LMX
++T=$R/dev/acceptance/a4-wide
+ B=$R/build2/coder-grammar-20261127
+-S=$B/stage-p0a4-01
+-W=$B/stage-p0a4-01-wide
+-P=$B/stage-p0a4-01-pure
+-A=$B/p0mix-a4/a4-01/accept
+-SMOKE=$B/stage-g12-1j/tests/service-smoke.tsv
+-FILES="src/l2src/l2_graph_tool.lm2 tools/suite.lm2 inputs.sha256"
+-[ -d "$S/src" ] || { echo "A4-WIDE-REFUSED: no stage $S"; exit 5; }
+-[ -f "$SMOKE" ] || { echo "A4-WIDE-REFUSED: no smoke list $SMOKE"; exit 5; }
+-case "${1:-}" in
+-prepare)
+-    [ -e "$W" ] && { echo "A4-WIDE-REFUSED: the copy exists $W"; exit 5; }
+-    [ -e "$P" ] && { echo "A4-WIDE-REFUSED: the pure stage exists $P"; exit 5; }
+-    date '+SP %H:%M:%S copy of the stage'
+-    cp -a "$S" "$W" || { echo "A4-WIDE-REFUSED: the copy"; exit 6; }
+-    date '+SP %H:%M:%S pure stage'
+-    python -I "$T/d7_stage.py" "$W" "$P" "$R/selfbuild" $FILES || { echo "A4-WIDE-REFUSED: the pure stage"; exit 6; }
+-    cp "$SMOKE" "$P/tests/service-smoke.tsv" || { echo "A4-WIDE-REFUSED: the smoke list"; exit 6; }
+-    echo "pinned: copy $W | pure stage $P ($(ls $P | tr '\n' ' '))"
+-    same=1
+-    for f in $FILES; do cmp -s "$P/$f" "$R/selfbuild/$f" || { echo "DIFFERS: $f"; same=0; }; done
+-    [ $same = 1 ] && echo "the pure stage holds the two sources and the manifest of the tree at this moment"
+-    date '+SP %H:%M:%S A4 wide stages pinned'
+-    echo "A4-WIDE-PINNED"
+-    ;;
+-run)
+-    [ -d "$P/src" ] || { echo "A4-WIDE-REFUSED: the pure stage is not pinned $P"; exit 5; }
+-    [ -e "$A/full.log" ] && { echo "A4-WIDE-REFUSED: receipts of an earlier run are in $A"; exit 5; }
+-    mkdir -p "$A"
+-    bash "$T/seq05.sh" "$W" coder-p0a401 "$A" "$B/stage-p0a2-fu-02/coder-p0a2f02-graph02" "$P" "$P/tests/service-smoke.tsv"
++W=$B/stage-p0a4-02-wide
++P=$B/stage-p0a4-02-pure
++A=$B/p0mix-a4/a4-02/accept-r1
++BASELINE=$T/baseline-a2/graph-verdicts.tsv
++SMOKE=$T/service-smoke.tsv
++BASE=$A/baseline-graph-rows
++GUARD_SHA=e0cd3c74db34b1d75fa6ac812d772bb475036c5e64b0cc211a2398944a0f4253
++SMOKE_SHA=ffcc9ba23313c60d292e03562dc00ed49f1773ad468804202604e6a016f304d2
++refuse() { echo "A4-WIDE-REFUSED: $1"; exit 5; }
++[ -d "$W/src" ] || refuse "no wide stage $W"
++[ -d "$P/src" ] || refuse "no pure stage $P"
++[ -e "$A" ] && refuse "the output folder exists $A"
++[ -f "$BASELINE" ] || refuse "no base verdicts $BASELINE"
++[ "$(sha256sum $R/dev/acceptance/guarded_build.ps1 | cut -c1-64)" = "$GUARD_SHA" ] || refuse "the guard is not the restored one"
++[ -f $R/dev/acceptance/pe_mask_cmp.py ] || refuse "no pe_mask_cmp.py"
++[ "$(sha256sum $SMOKE | cut -c1-64)" = "$SMOKE_SHA" ] || refuse "the smoke list of dev is not the pinned one"
++cmp -s "$SMOKE" "$P/tests/service-smoke.tsv" || refuse "the smoke list of the pure stage differs from dev's"
++rows=$(awk 'FNR > 1' $T/graph-full-1.tsv $T/graph-full-2.tsv $T/graph-full-3.tsv $T/graph-full-4.tsv | wc -l | tr -d ' ')
++[ "$rows" = "665" ] || refuse "the graph rows: $rows, not 665"
++mkdir -p "$A" "$BASE"
++awk -F '\t' -v dir="$BASE" 'NR > 1 && NF >= 2 { print $2 > (dir "/" $1 ".verdict"); close(dir "/" $1 ".verdict") }' "$BASELINE"
++made=$(ls "$BASE" | wc -l | tr -d ' ')
++[ "$made" = "665" ] || refuse "the base verdicts written out: $made, not 665"
++{
++    date '+SP %H:%M:%S A4 wide rerun start'
++    bash "$T/seq05.sh" "$W" coder-p0a402 "$A" "$BASE" "$P" "$SMOKE"
+     echo "SEQ05-EXIT $?"
+-    date '+SP %H:%M:%S A4 wide end'
+-    echo "A4-WIDE-DONE"
+-    ;;
+-*)
+-    echo "usage: bash a4_wide.sh prepare|run"; exit 2
+-    ;;
+-esac
++    date '+SP %H:%M:%S A4 wide rerun end'
++} > "$A/seq05.out" 2>&1
++python -I "$T/a4_witness_wide.py" "$R" --check > "$A/check.out" 2>&1
++RC=$?
++cat "$A/check.out"
++echo "A4-WIDE-RUN check exit $RC"
++exit $RC
+--- dev/p0mix_a4/opus/a4_witness_wide2.py	2026-11-29 09:35:10.658235800 -0300
++++ dev/acceptance/a4-wide/a4_witness_wide.py	2026-11-29 12:45:40.539001400 -0300
+@@ -1,17 +1,25 @@
+-# Working tool of coder: the section of the wide checks of the set coder-p0a402 inserted into the published witness of
+-# the slice P0/MIX A4, every number read from the receipts. The generator refuses to write when a receipt is not the
+-# one expected before the run.   python -I a3_witness_wide.py REPO
++# The wide checks of the set coder-p0a402 (the slice P0/MIX A4): the closing check of the receipts and the section of
++# the published witness, every number read from the receipts. Derived from coder's a3/a4_witness_wide.py (handover
++# steps/handoff/coder-20261129/) for the rerun after the build2 cleanup (opus, LMX-A4-WIDE-RECOVERY-20261129-02): the
++# receipts are in the fresh accept-r1/, the tools in dev/acceptance/a4-wide/. Any refusal of a step -- exit 126/127,
++# a missing log, guard or verdict, a count other than the base's -- stops it, whatever seq05.sh answered.
++#   python -I a4_witness_wide.py REPO --check     the closing check only (prints A4-WIDE-CHECK PASS)
++#   python -I a4_witness_wide.py REPO             the check, then the section written into the witness
++import importlib.util
+ import io
++import os
+ import re
+ import subprocess
+ import sys
++from collections import Counter
+ 
+ repo = sys.argv[1]
+-T = "C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/"
++CHECK_ONLY = len(sys.argv) > 2 and sys.argv[2] == "--check"
++T = repo + "/dev/acceptance/a4-wide/"
+ B = repo + "/build2/coder-grammar-20261127/"
+ A = B + "p0mix-a4/a4-02/"
+-ACC = A + "accept/"
+-BASE_ACC = B + "p0mix-a2/fu-02/accept/"
++ACC = A + "accept-r1/"
++BASEDIR = T + "baseline-a2/"
+ W = repo + "/steps/witnesses/p0-graph-parts-20261129/notes.md"
+ 
+ 
+@@ -31,19 +39,61 @@
+ 
+ 
+ # ---- the receipts -------------------------------------------------------------------------------------------------
+-log = text_of(A + "seq05.out")
++log = text_of(ACC + "seq05.out")
+ if "SEQ05-EXIT 0" not in log:
+     stop("the sequence did not end with 0")
+ starts = re.findall(r"SP (\d\d:\d\d:\d\d) full list start", log)
+ ends = re.findall(r"SP (\d\d:\d\d:\d\d) sequence end", log)
+ if len(starts) != 1 or len(ends) != 1:
+     stop("the times of the sequence")
+-full = run("python", "-I", T + "full_cmp2.py", BASE_ACC, ACC)
+-need_full = ["verdict lines: old 1643 | new 1643 | equal as multisets: True",
+-             "failures: old 48 | new 48 | equal as multisets: True",
+-             "by class (new): {'EXIT': 30, 'RUN': 2, 'L2': 16}"]
+-if any(item not in full for item in need_full):
+-    stop("the full list is not the base's:\n" + full[-600:])
++# Every step's own answer (Codex -DEV-REVIEW-20261129-07): the full list answers 1 as on the base (its 48 known
++# failures), every other step 0; seq05.sh stops at the first other answer (SEQ05-STOPPED).
++if "SEQ05-STOPPED" in log:
++    stop("the sequence stopped: %r" % re.findall(r"^SEQ05-STOPPED.*$", log, re.M))
++for label, want in (("FULL", "1"), ("SELFTESTS", "0"), ("GRAPH-SET", "0"), ("GENERATIONS", "0"), ("COMPARE", "0")):
++    got = re.findall(r"^%s-RC (\d+)$" % label, log, re.M)
++    if got != [want]:
++        stop("%s-RC: %r, expected [%r]" % (label, got, want))
++# The guards ended normally: the exit line with the expected code, no refusal to start, no stop by the watchdog.
++for path, want in (("full.log.guard", "1"), ("selftests.log.guard", "0"), ("g12/bootstrap-quick.guard", "0")):
++    guard = text_of(ACC + path)
++    if "NOT-STARTED" in guard or "STOPPED-BY-WATCHDOG" in guard:
++        stop("the guard %s: %r" % (path, guard[-300:]))
++    if not re.search(r"^exit %s at \d\d:\d\d:\d\d; minutes " % want, guard.replace("\r", ""), re.M):
++        stop("the guard %s does not end with exit %s: %r" % (path, want, guard[-300:]))
++for path in ("full.log", "selftests.log", "graph-set.out", "g12/bootstrap-quick.log", "g12-compare.out"):
++    text_of(ACC + path)
++# The bases are in Git (Codex LMX-A4-WIDE-BASELINES-IN-GIT-20261129-06): dev/acceptance/a4-wide/baseline-a2/. The
++# candidate's lines are normalized by the functions of full_cmp2.py itself, the base's are stored normalized.
++spec = importlib.util.spec_from_file_location("full_cmp2", T + "full_cmp2.py")
++full_cmp2 = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(full_cmp2)
++base_verdicts = [line for line in text_of(BASEDIR + "full-verdicts.txt").split("\n") if line.strip()]
++base_failures = [line for line in text_of(BASEDIR + "full-failures.tsv").split("\n") if line.strip()]
++text_of(ACC + "full.log")
++text_of(ACC + "full/failures.tsv")
++new_verdicts = full_cmp2.verdicts(ACC + "full.log")
++new_failures = full_cmp2.failures(ACC + "full/failures.tsv")
++classes = dict(Counter(row.split("\t")[0] for row in new_failures))
++# The comparison written for the receipt (full-compare.out): multisets and classes, independent of the order of output.
++with io.open(ACC + "full-compare.out", "w", encoding="utf-8", newline="\n") as handle:
++    handle.write("verdict lines: base %d | new %d | equal as multisets: %s\n" % (
++        len(base_verdicts), len(new_verdicts), Counter(new_verdicts) == Counter(base_verdicts)))
++    for line in sorted((Counter(base_verdicts) - Counter(new_verdicts)).elements())[:20]:
++        handle.write("   - %s\n" % line[:200])
++    for line in sorted((Counter(new_verdicts) - Counter(base_verdicts)).elements())[:20]:
++        handle.write("   + %s\n" % line[:200])
++    handle.write("failures: base %d | new %d | equal as multisets: %s\n" % (
++        len(base_failures), len(new_failures), Counter(new_failures) == Counter(base_failures)))
++    handle.write("by class (new): %s\n" % ", ".join("%s %d" % (k, classes[k]) for k in sorted(classes)))
++if len(base_verdicts) != 1643 or len(base_failures) != 48:
++    stop("the bases of the full list: %d verdict lines, %d failures" % (len(base_verdicts), len(base_failures)))
++if Counter(new_verdicts) != Counter(base_verdicts) or Counter(new_failures) != Counter(base_failures) \
++        or classes != {"EXIT": 30, "RUN": 2, "L2": 16}:
++    gone = sorted((Counter(base_verdicts) - Counter(new_verdicts)).elements())[:10]
++    came = sorted((Counter(new_verdicts) - Counter(base_verdicts)).elements())[:10]
++    stop("the full list is not the base's: verdicts %d/%d, failures %d/%d, classes %r; - %r; + %r" % (
++        len(new_verdicts), len(base_verdicts), len(new_failures), len(base_failures), classes, gone, came))
+ if not re.findall(r"SUITE 237 rows, 48 failures", text_of(ACC + "full.log")):
+     stop("the line of the full list")
+ if not re.findall(r"SUITE 17 rows, 0 failures", text_of(ACC + "selftests.log")):
+@@ -52,19 +102,38 @@
+ parts = re.findall(r"part \d: rows (\d+), failed \(tool exit not 0\) (\d+)", graph_set)
+ if len(parts) != 4:
+     stop("the four parts of the graph set")
+-verdicts = run("python", "-I", T + "verdict_cmp.py", BASE_ACC + "graph/graph-rows", ACC + "graph/graph-rows",
+-               ACC + "graph-verdicts-vs-p0a2f02.tsv")
+-rows = [line.split("\t") for line in text_of(ACC + "graph-verdicts-vs-p0a2f02.tsv").split("\n") if line.strip()]
++# The graph set: first the exact equality of the two sets of names, then every verdict line equal to the base's.
++base_graph = {}
++for line in text_of(BASEDIR + "graph-verdicts.tsv").split("\n")[1:]:
++    if line.strip():
++        name, verdict = line.split("\t", 1)
++        base_graph[name] = verdict.strip()
++rows_dir = ACC + "graph/graph-rows/"
++new_names = set(name[:-8] for name in os.listdir(rows_dir) if name.endswith(".verdict")) if os.path.isdir(rows_dir) else set()
++if len(base_graph) != 665 or new_names != set(base_graph):
++    stop("the names of the graph set: base %d, candidate %d, only in the base %r, only in the candidate %r" % (
++        len(base_graph), len(new_names), sorted(set(base_graph) - new_names)[:10], sorted(new_names - set(base_graph))[:10]))
++rows = []
++for name in sorted(base_graph):
++    new = text_of(rows_dir + name + ".verdict").strip()
++    rows.append((name, "equal" if new == base_graph[name] else "changed", base_graph[name], new))
++with io.open(ACC + "graph-verdicts-vs-a2-baseline.tsv", "w", encoding="utf-8", newline="\n") as handle:
++    for name, group, old, new in rows:
++        handle.write("%s\t%s\t%s\t%s\n" % (name, group, old.split(" | ")[1], new.split(" | ")[1]))
+ equal = [row for row in rows if row[1] == "equal"]
+ changed = [row for row in rows if row[1] == "changed"]
+-green = [row for row in equal if "interp=PASS native=PASS forced=PASS" in row[2]]
+-if len(rows) != 665 or len(changed) or len(equal) != 665 or len(parts) and sum(int(p[0]) for p in parts) != 665:
+-    stop("the graph set against the base: rows %d equal %d changed %d; %r" % (len(rows), len(equal), len(changed), verdicts[-300:]))
++green = [row for row in equal if "interp=PASS native=PASS forced=PASS" in row[3]]
++if len(rows) != 665 or len(changed) or len(equal) != 665 or sum(int(p[0]) for p in parts) != 665 \
++        or len(green) != 502 or len(equal) - len(green) != 163:
++    stop("the graph set against the base: rows %d equal %d changed %d; first changed %r" % (
++        len(rows), len(equal), len(changed), changed[:3]))
+ quick = text_of(ACC + "g12/bootstrap-quick.log")
+ if "BOOTSTRAP quick 0 failures" not in quick:
+     stop("bootstrap quick")
+-smoke = re.findall(r"smoke (\d+) rows, 0 failures", quick)
+-compare = text_of(A + "accept/g12-compare.out")
++smoke = re.findall(r"^SUITE (10) rows, 0 failures", quick, re.M)
++if not smoke or "PASS generation: the smoke list with the new frontend and runtime" not in quick:
++    stop("the 10 pinned smoke rows in bootstrap quick")
++compare = text_of(ACC + "g12-compare.out")
+ need_compare = ["G12-COMPARE exit 0", "difference of the two manifests (empty = agree): 0 lines"]
+ if any(item not in compare for item in need_compare) or compare.count("PE-MASKED differing bytes: 0") != 3 \
+         or len(re.findall(r"^SAME 1 ", compare, re.M)) != 5 or len(re.findall(r"^EXE-SAME 1 ", compare, re.M)) != 3:
+@@ -73,6 +142,11 @@
+ if len(inputs) != 2 or inputs[0] != inputs[1]:
+     stop("the consumed inputs of the two generations: %r" % inputs)
+ 
++print("A4-WIDE-CHECK PASS: full 237/48 equal to the base; selftests 17/0; graph rows %d equal %d changed %d; "
++      "bootstrap quick 0 failures; G1 = G2 (SAME 5, EXE-SAME 3, PE-masked 0); inputs %s" % (len(rows), len(equal),
++                                                                                          len(changed), inputs))
++if CHECK_ONLY:
++    sys.exit(0)
+ witness = text_of(W)
+ if "## Широкие проверки набора" in witness:
+     stop("the witness holds the section already")
+@@ -87,11 +161,24 @@
+ зарегистрированной связки `graph-parts-p0a402` осталась нетронутой. Ожидание каждой строки: равно базе
+ `coder-p0a2f02` (расписки базы — `p0mix-a2/fu-02/accept/`). Все части равны базе.
+ 
+-| Проверка | Результат | Расписка (`p0mix-a4/a4-02/accept/`) |
++Первая попытка в 12:28 не исполнила ни одной проверки: уборка `build2` 29 ноября безвозвратно удалила инфраструктуру
++последовательности (memory guard `guarded_build.ps1`, `pe_mask_cmp.py`, `gen_accept.sh`, `graph_set.sh`, списки строк
++набора графа `w21-7-g1g2-20261125/graph-full-*.tsv`, список дыма `stage-g12-1j`). Повтор — со сценариями из
++`dev/acceptance/a4-wide/` (копии сценариев coder из передачи, изменены только пути) и восстановленными входами:
++guard восстановлен Codex в точности по записи его создания и правки в журнале Fable, PE-компаратор реализован
++заново и сверяет две области, как `exe-same` (оба в `dev/acceptance/`); 665 строк набора графа — Codex по
++журналам базы A2 (`dev/acceptance/a4-wide/graph-full-1..4.tsv`, происхождение — `row-provenance.tsv`); четыре части
++набора шли одна за другой, а не параллельно; список дыма — тот, что закрепляет конфигурация lmx-dev
++(`codex-w3-generation-smoke10.tsv`, 10 строк, sha `ffcc9ba2`; в Git — `dev/acceptance/a4-wide/service-smoke.tsv`).
++Базы сравнения — в Git: `dev/acceptance/a4-wide/baseline-a2/` (665 вердиктов набора графа, 1643 нормализованные
++строки полного списка, 48 строк его отказов). Код ответа каждого этапа сверен отдельно (полный список 1 из-за 48
++прежних отказов, остальные 0), как и штатное завершение каждого guard.
++
++| Проверка | Результат | Расписка (`p0mix-a4/a4-02/accept-r1/`) |
+ | --- | --- | --- |
+ | Полный список (`tests/full-suite.tsv`) | SUITE 237 rows, 48 failures (EXIT 30, L2 16, RUN 2); 1643 строки вердиктов равны базе как мультимножество; 48 строк отказов равны как мультимножество после свёртки пути каталога приёмки | `full/failures.tsv`, `full-compare.out` |
+ | Самопроверки ядра | SUITE 17 rows, 0 failures | `selftests/` |
+-| Набор графа | 665 вердиктов; сравнение с вердиктами базы: equal %d, changed %d, missing 0 (зелёные с обеих сторон %d, красные %d) | `graph-verdicts-vs-p0a2f02.tsv`, `graph/graph-compare.tsv` |
++| Набор графа | 665 вердиктов; сравнение с вердиктами базы: equal %d, changed %d, missing 0 (зелёные с обеих сторон %d, красные %d) | `graph-verdicts-vs-a2-baseline.tsv`, `graph/graph-compare.tsv` |
+ | Самосборка: `bootstrap quick` на чистой стадии `stage-p0a4-02-pure` | BOOTSTRAP quick 0 failures%s; два поколения целиком | `g12/bootstrap-quick.log` |
+ | Фиксированная точка G1 = G2 | SAME ×5, EXE-SAME ×3 (PE без двух меток времени: 0 различающихся байт); потреблённые входы %s = %s, манифесты равны | `g12-compare.out` |
+ 

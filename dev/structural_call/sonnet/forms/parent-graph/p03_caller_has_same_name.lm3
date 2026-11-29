@@ -1,0 +1,17 @@
+# p03_caller_has_same_name: Observed\seen is 3 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+Data:
+    int: k 3
+    read:
+        Observed\seen := k
+    end: read
+end: Data
+fn: go () int
+    int: k 9
+    call(Data\read)
+    return: 0
+end: go
+Main:
+    int: z go()

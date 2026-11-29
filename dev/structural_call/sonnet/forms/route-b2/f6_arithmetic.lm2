@@ -1,0 +1,4 @@
+# f6_arithmetic
+int: code 3
+send: exit(exit_code: code + 4; stdout: ""; stderr: "")
+return

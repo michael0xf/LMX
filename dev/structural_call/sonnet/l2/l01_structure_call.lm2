@@ -1,0 +1,15 @@
+# Structural callable body beside a historical entry: SumContext\sum(2 3).
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    end: sum
+end: SumContext
+fn: main () int
+    if: SumContext\sum(2 3) != 5
+        return: 1
+    ---
+    return: 0
+end: main

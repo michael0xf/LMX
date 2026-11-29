@@ -1,0 +1,15 @@
+# Plain reference, named actuals by the candidate's own names.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    end: sum
+end: SumContext
+Main:
+    @: sumPtr SumContext\sum
+    Observed\seen := sumPtr(a := 2; b := 3)

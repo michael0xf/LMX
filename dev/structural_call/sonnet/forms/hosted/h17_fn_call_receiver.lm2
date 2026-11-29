@@ -1,0 +1,14 @@
+# h17_fn_call_receiver: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+fn: add (int: a; int: b) int
+    return: a + b
+end: add
+Observed\seen := call((2 3) add)
+int: code 7
+if: Observed\seen != 5
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

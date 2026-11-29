@@ -1,0 +1,6 @@
+runs	q5_const_declare_only.lm2	7	n
+runs	q6_const_data_only.lm2	7	n
+runs	q7_const_data_read.lm2	3	n
+runs	q8_independent_declare_only.lm2	7	n
+runs	q9_private_structure_call.lm2	5	n
+runs	q10_const_no_actuals.lm2	5	n

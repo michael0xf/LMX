@@ -1,0 +1,17 @@
+# Recursion of a structural callable: 5! = 120.
+Observed:
+    int: seen 0
+end: Observed
+Fact:
+    int: n
+    return: int
+    run:
+        int: r 1
+        if: n > 1
+            r := n * Fact\run(n - 1)
+        ---
+        return: r
+    end: run
+end: Fact
+Main:
+    Observed\seen := Fact\run(5)

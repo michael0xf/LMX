@@ -1,0 +1,20 @@
+# h14_local_initializer: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+int: r SumContext\sum(2 3)
+Observed\seen := r
+int: code 7
+if: Observed\seen != 5
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

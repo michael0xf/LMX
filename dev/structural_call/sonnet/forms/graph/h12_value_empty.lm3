@@ -1,0 +1,14 @@
+# h12_value_empty: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumDef:
+    int: first 2
+    int: second 3
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumDef
+Main:
+    Observed\seen := SumDef\sum()

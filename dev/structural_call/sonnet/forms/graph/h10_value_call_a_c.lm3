@@ -1,0 +1,14 @@
+# h10_value_call_a_c: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Main:
+    Observed\seen := call((2 3) SumContext\sum)

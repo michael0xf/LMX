@@ -1,0 +1,15 @@
+# h14_local_initializer: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+Main:
+    int: r SumContext\sum(2 3)
+    Observed\seen := r

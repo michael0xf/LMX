@@ -1,0 +1,13 @@
+# A structural callable without a DATA wrapper: a unit Structure with a result description, called by name.
+return_holder:
+    return: int
+    five:
+        return: 5
+    end: five
+end: return_holder
+fn: main () int
+    if: return_holder\five() != 5
+        return: 1
+    ---
+    return: 0
+end: main

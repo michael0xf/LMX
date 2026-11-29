@@ -1,0 +1,12 @@
+# v4_empty_no_data: exit code Counter steps + 20.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    add:
+        Counter\steps := Counter\steps + 5
+    end: add
+end: Step
+Step\add()
+send: exit(exit_code: Counter\steps + 20; stdout: ""; stderr: "")
+return

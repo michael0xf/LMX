@@ -1,0 +1,7 @@
+# The unbracketed constructor form of the norm.
+f :: int -> int int
+Observed:
+    int: seen 0
+end: Observed
+Main:
+    Observed\seen := 1

@@ -1,0 +1,8 @@
+# f4_local_assigned_path
+Observed:
+    int: seen 7
+end: Observed
+int: code 0
+code := Observed\seen
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

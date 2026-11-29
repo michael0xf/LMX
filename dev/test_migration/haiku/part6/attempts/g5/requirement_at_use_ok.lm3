@@ -4,18 +4,23 @@
 # marker data\entered := 1, then `int: x tick()`, then carries the local's value into the data. The pair is
 # compatible: entered 1, tick 1, x 7. The marker and the last write are explicit paths: a bare-name assignment to an
 # input place of the called Structure writes the place of the activation, not the graph.
-int: ticks 0
+@: Observed (
+    int: ticks 0
+)
 @: tick_case (
     return: int
-    tick:
-        node\ticks := node\ticks + 1
+    tick(
+        Observed\ticks := Observed\ticks + 1
         return: 7
-    end: tick
+    )
 )
 @: D (
     int: entered 0
     int: x 0
-    C(data\entered := 1; int: x tick_case\tick(); data\x := x)
+    C(
+        D\entered := 1
+        int: x tick_case\tick()
+        D\x := x
+    )
 )
 D\C()
-

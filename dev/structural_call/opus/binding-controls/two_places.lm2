@@ -1,0 +1,14 @@
+# two_places (Fable, section 20.5): two places of one name in the DATA of D, both written before Run. By the rule of
+# repeated declarations (B11) the bare v takes the last one: 2.
+@: D (
+    return: int
+    int: v 1
+    int: v 2
+    Run(
+        return: v
+    )
+)
+int: a 0
+a := D\Run()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

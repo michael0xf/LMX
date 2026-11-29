@@ -1,0 +1,19 @@
+# fwd_through_caller (Fable, section 20.2): Early reads Later by its bare name, and Later is written below Early. The
+# caller Call is written below Later. By the acceptance rule (atoms only back and up the lexical tree) and the book
+# (#binding-fallback: an unmarked name does not search the callers), a refusal of the name Later, no entry into Later.
+@: D (
+    return: int
+    Early(
+        return: Later()
+    )
+    Later(
+        return: 7
+    )
+    Call(
+        return: Early()
+    )
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -324,6 +324,13 @@ area:
     затеняет первую), вложенный метод объявляется в DATA области до тела, а не внутри CODE, чтения
     `main\data\X` заменяются путём `main_case\X`.
 
+    То же для DATA любого прежнего `fn`/`sub`, не только `main`: `f1\data\X` →
+    `f1_case\X`, чтение через ссылку `h\data\X` → `h\X` (ссылка `h` берёт область, вызов —
+    `h\f1(2)`). Запись места, значение которого читают после вызова, идёт явным путём
+    (`Observed\r1 := …`, `f1_case\calls := …`): на образце `reference_alias` запись `r1` простым
+    именем из тела оставляет место DATA равным 0. Образец с проходящими значениями —
+    `examples/reference_alias.lm3`.
+
 Правила 9, 16 и 18–20 — ответы Codex `SONNET-CODEX-TESTMIG-QUESTIONS-20261129-01`,
 правила 22–24 — ответы `SONNET-CODEX-TESTMIG-QUESTIONS-20261129-02`, правило 25 — ответ
 `SONNET-CODEX-TESTMIG-QUESTIONS-20261129-03` ([абзац о `node`](../../../docs/spec/LMX_semantics.ru.md),

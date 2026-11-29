@@ -1,0 +1,13 @@
+# Plan M9, step 4, the limit: a literal that no number type of the translation holds has no value the receiver could
+# receive at run time; the translation refuses the literal where it stands.  A literal that a wider type holds is the
+# run-time refusal: receiver_literal_range.
+@: FArea (
+    return: int
+    f(
+        int: 342348523485629384569384
+        return: 7
+    )
+)
+
+send: exit(exit_code: FArea\f(); stdout: ""; stderr: "")
+return

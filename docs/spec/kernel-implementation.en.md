@@ -535,7 +535,7 @@ including receiving-DATA assignment rules and receiving dynamic permission. A gr
 identify an activation; use the existing frame/hidden-argument transport. This retains neither an
 ended frame nor a permanent result cache and creates no new lifetime extension.
 
-`@: ptr Struct` stores an ordinary reference; `@Struct` in an address expression explicitly
+In `@: ptr Struct`, `ptr` holds a void pointer to the Structure `Struct`. `@Struct` in an address expression explicitly
 produces its numeric address, as in `int: value 1 + @Struct`. `@x` still addresses the actual
 selected logical place. `sys\name(identificator)` consumes a written identifier without resolving
 its value or requiring a declaration, and returns the canonical spelling as an ordinary
@@ -550,6 +550,8 @@ role. The descriptive contract is `PrioritySignature :: ([]char: name; return: i
 
 <a id="call-receivers"></a>
 ### Structural call
+
+The selected `C` executes. In every call form DATA comes solely from `parent(C)` and describes the inputs and result. In the two-argument form `args` supplies values for the target’s inputs. During DATA traversal, a modifier preserves the root declaration role of the receiver or Structure it modifies. An explicit path follows every written edge. [DATA traversal and namespace](LMX_semantics.en.md#data-root-declaration-execution).
 
 | Form after unique selection | Executed C | Explicit material | DATA |
 |---|---|---|---|
@@ -620,7 +622,7 @@ A fn-constrained reference matches explicit actual labels against fn's public na
 to positions, and supplies the candidate at the same indexes. The candidate's own names are not
 extra public aliases. Actual evaluation remains in written order; defaults, requiredness,
 throws, and hidden binding use the candidate's real declarations and names. Values in the fn
-template do not overlay parent(C). A two-argument `@: p Model` initially refers to Model itself;
+template do not overlay parent(C). In `@: p Model`, `p` holds a void pointer to the value `Model`;
 separating requirement and implementation uses the typed head in `@Requirement: p Candidate`.
 
 An ordinary explicit structural model instead requires its entire specified tree, including
@@ -856,7 +858,7 @@ sketch names existing stages, not new exported operations or a root-specific API
 
 ```text
 selected CODE: C
-optional DATA: the actual source parent(C), if present
+optional DATA: the parent of the invoked target (also for pointer calls and calls with actuals)
 prepare the ordinary activation and Thread/control context
 if actual DATA is present:
     perform the ordinary DATA/input pass for this call's actuals

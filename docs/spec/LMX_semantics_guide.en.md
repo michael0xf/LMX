@@ -408,8 +408,7 @@ parts a particular repository build already implements.
 <a id="structural-call"></a>
 ### Structural call: `call`, `C()` and `C(args)`
 
-The selected Structure `C` is executed: it is read in the code role, and its data role is executed by its actual
-parent `parent(C)`. There is no special word for data, no separate data parameter of `call`, and no substitution of
+The selected Structure `C` executes. In every call form DATA comes solely from `parent(C)` and describes the inputs and result. Within DATA, a modifier preserves the root declaration role of the record it modifies. There is no special word for data, no separate data parameter of `call`, and no substitution of
 data by the call itself.
 
 | Form | Executed | Actual arguments | Data |
@@ -436,6 +435,46 @@ Receiving actuals neither changes source data nor runs entry initializers. Calls
 same mechanism. Known native-to-native calls may still go directly through C without graph packaging.
 [Full contract and named arguments](LMX_semantics.en.md#call-receivers),
 [structural call](LMX_semantics.en.md#structural-call).
+
+<a id="data-name-and-explicit-path"></a>
+**A bare name and an explicit path to the same Structure**
+
+```lmx
+@: D (
+    return: int
+    const:
+        Inner(return: 7)
+    end: const
+    Call(return: Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return
+```
+
+In the second program, replace only the declaration of `D`. The lines from `int: a 0` through `return` are the same.
+
+```lmx
+@: D (
+    return: int
+    Inner(return: 7)
+    Call(return: Inner())
+)
+```
+
+Both programs give `a = 7` and exit code `7`. In both, `Inner` is declared in the DATA `D` before `Call` and is visible in its lexical namespace. In the first, `const` applies its constraint to the declaration and preserves its root meaning. `D\Call()` selects the field `Call` by an explicit step. While `Call` runs as CODE, the bare call `Inner()` executes the declared `Inner`. Its `return: 7` satisfies the `return: int` in `D`.
+
+For the two explicit-path checks, keep `const:` and the outer `a := D\Call()` as in the first program. Inside `Call`, the base name `D` must resolve to the original Structure `D`.
+
+| Replacement `Call` line | Observation |
+| --- | --- |
+| `Call(return: D\Inner())` | `D` has no direct field named `Inner`. The path fails at field selection, before a body has been selected. |
+| `Call(return: D\const\Inner())` | The path goes through `const` and selects the same `Inner` as the bare name. The call’s DATA is the `const` record, which has no `return` description. Result admission fails before `Inner` executes. |
+
+Calling `a := D\const\Inner()` directly from R0 also fails for lack of a result description. In the version without `const`, `Inner` is a direct physical field of `D`.
+
+For an ordinary call through a pointer variable `p`, DATA comes from the target’s `parent`. In the first graph let two pointers receive the same `Inner`, one by its visible bare name and one by `D\const\Inner`. While both hold the same address, calls through either receive the `const` record as DATA. In the version without the modifier the target is a direct child of `D` and its `parent` is `D`. The scope of `p` and how it acquired the address do not change this result. For example, with `@: p 0` declared in `D`, `p := Inner` followed by `return: p()` fails result admission before `Inner` executes when the target is under `const`. The two-argument `call` uses the same target parent. Its `args` parameter fills the target’s inputs. [DATA declaration semantics](LMX_semantics.en.md#data-root-declaration-execution).
 
 <a id="root-entry"></a>
 R0 is a procedural entry without DATA and without user arguments. It receives no artificial D = C binding,
@@ -474,8 +513,8 @@ SumContext:
 ~~~
 
 The typed head `@SumSignature` supplies the requirement; its two fields are the reference name
-and actual candidate. The ordinary universal-reference initializer `@: p Model` instead
-initially refers to Model itself; it does not select a separate implementation.
+and actual candidate. In `@: p Model`, `@` declares `p` as a void pointer to the value `Model` itself.
+Selecting an implementation by signature uses the typed head.
 
 The candidate's DATA is still SumContext. Fn-match compares two int input positions and an int result, so lhs/rhs
 may differ from the signature's a/b. A call through the typed reference uses its public labels:

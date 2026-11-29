@@ -169,7 +169,7 @@ repair one operation by changing the syntax or storage meaning of another.
 
 ## 4. Structural call, DATA, and return
 
-For a selected executable Structure C, DATA is `parent(C)`:
+Each call form executes the selected target `C` with `parent(C)` as its only DATA. A pointer call uses the dereferenced target. `call(A C)` fills the target’s inputs from `A`. A modifier in DATA preserves the root declaration role of the record it modifies. Keep all receiver edges when following an explicit path. [DATA traversal and namespace](LMX_semantics.en.md#data-root-declaration-execution).
 
 | Form | Actuals |
 | --- | --- |
@@ -395,7 +395,7 @@ Use `sys\name(identifier)` for the written spelling without resolving the
 identifier's value. `sys\priority(name)` queries the same operand properties
 used for expression analysis. Separate `sys\operand` registration is removed.
 
-Normal reference passing remains `@: ptr Struct`. Prefix `@Struct` explicitly
+In `@: ptr Struct`, `ptr` is a void pointer whose value refers to the Structure `Struct`. Prefix `@Struct` explicitly
 obtains a numeric address. Machine-address operations retain the existing
 memory/profile restrictions; no automatic address-taking is added to pass
 methods or Structures.

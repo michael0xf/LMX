@@ -163,8 +163,7 @@ tables. No-argument forms use the current data role where that role exists.
 
 ### 3.1 Structural call and lexical context
 
-A callable is an ordinary Structure `C` selected for execution as CODE. Its
-DATA is its actual `parent(C)`. The call forms are:
+A callable is an ordinary Structure `C` selected for execution as CODE. Every call takes its DATA and result description from the invoked target’s `parent(C)`. Explicit actuals fill the target’s inputs. A modifier in DATA preserves the root declaration role of its contents. [DATA traversal and namespace](LMX_semantics.en.md#data-root-declaration-execution).
 
 | Form | Executed Structure | Explicit actuals |
 | --- | --- | --- |
@@ -454,7 +453,7 @@ The method's ordinary return value is the operator result. Expression storage
 adapts that value to a typed record if a later consumer requires an address;
 a bare machine temporary is not misrepresented as a tagged value record.
 
-`@: ptr Struct` passes the ordinary reference. `@Struct` explicitly requests a
+In `@: ptr Struct`, the place `ptr` holds a void pointer to the Structure `Struct`. `@Struct` explicitly requests a
 numeric address, as in `int: value 1 + @Struct`. Reference passing adds no
 automatic `@`. `@x` still selects the addressed logical place by its ordinary
 variable and memory contract.

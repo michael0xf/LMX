@@ -506,7 +506,7 @@ Execution uses the selected source Structure `C` in the code role (its data is `
 <a id="structural-call"></a>
 ### Structural call and the `call` receiver
 
-The selected Structure `C` is executed: it is read in the code role, and its data role is performed by its actual parent `D = parent(C)`. The forms after an unambiguous selection:
+The selected `C` executes. In every call form DATA comes solely from `parent(C)` and describes the inputs and result. In the two-argument form `args` supplies values for the target’s inputs. During DATA traversal, a modifier preserves the root declaration role of the receiver or Structure it modifies. An explicit path follows every written edge. [DATA traversal and namespace](LMX_semantics.en.md#data-root-declaration-execution).
 
 | Form | Executed Structure | Actuals | Data |
 |---|---|---|---|
@@ -603,8 +603,7 @@ SumContext:
 
 The head `@SumSignature` supplies the named requirement; its two arguments are the
 reference name and the candidate.
-`@: p Model` retains its ordinary two-argument meaning: it initially refers to Model itself; it
-does not choose a separate implementation. `sumPtr(a := 2; b := 3)` supplies 2 and 3 to the first
+In `@: p Model`, the `@` head declares a void pointer `p` and the value `Model` supplies its target. This declaration alone does not select a signature implementation. `sumPtr(a := 2; b := 3)` supplies 2 and 3 to the first
 and second input positions of `SumContext\sum`. A direct call uses the candidate's own names,
 `SumContext\sum(first := 2; second := 3)`. Both produce 5; `SumContext()` executes the different
 Structure SumContext and does not search automatically for `sum`.
@@ -685,8 +684,7 @@ Source lookup does not merge namespaces or modify the lexical graph. Explicit pa
 <a id="call-frame-20261115"></a>
 ### Call frame
 
-Each independent call has its own namespace. The inputs are described by the data of the selected
-Structure (`parent(C)`). `args` in `call` contains the explicitly supplied material.
+Each independent call has its own namespace. An ordinary call through a pointer variable takes DATA from the target’s `parent` regardless of the variable’s scope or how it acquired the address. In the two-argument `call`, `args` supplies values for the inputs, and the target’s `parent` describes the result. `args` in `call` contains the explicitly supplied material.
 At entry the runtime only binds the arguments and transfers control to CODE. The body executes
 its reached instructions in order. An explicit value replaces its default source in the namespace,
 so that default does not execute. Ready terminal declarations use their stored values; a computed
@@ -1062,11 +1060,11 @@ and dereferenced writes are not assignment through a bare Structure or function 
 and are not prohibited by that rule.
 
 A reference place is declared with the name first among the receiver's arguments:
-`@: p 0`, `@: p Model`, `@Model: p 0`, or `@Model: p Other`. The first argument is a
+`@: p 0`, `@: p myModel`, `@Model: p 0`, or `@Model: p myModel`. The first argument is a
 place-name atom and is not invoked; a supplied initializer uses the resolved receiver's ordinary
-contract. A two-argument `@: p Model` initially refers to Model itself. A full requirement
-belongs in the typed head `@Model`; `@Model: p Other` supplies its candidate and
-`@Model: p 0` supplies an initialized null. The former three-argument requirement/candidate
+contract. In `@: p myModel`, `@` declares `p` as a void pointer to the Structure `myModel`.
+In `@Model: p myModel`, the place name and target are the same, and the head requires the target to satisfy `Model`.
+The value in `@Model: p 0` is null. The former three-argument requirement/candidate
 form is withdrawn.
 
 A nested `@: p Model: Other` is not the typed declaration `@Model: p Other`. In a CODE-consuming
@@ -1199,8 +1197,7 @@ locals retain their machine representation and known type.
 
 The method returns its ordinary declared logical type. An int result is int in both an ordinary
 call and operator use; an @ result remains a reference in both. Expression does not universally
-remove a reference layer to reinterpret the target as an arbitrary result. `@: ptr Struct` stores
-an ordinary reference, whereas `int: value 1 + @Struct` explicitly uses the numerical address.
+remove a reference layer to reinterpret the target as an arbitrary result. In `@: ptr Struct`, `ptr` holds a void pointer to the Structure `Struct`. The expression `int: value 1 + @Struct` explicitly uses the numerical address.
 Prefix `\ptr` only dereferences; it does not execute code. `@x` continues to address the selected
 logical place under §18 and never adds lifetime.
 

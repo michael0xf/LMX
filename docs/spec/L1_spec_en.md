@@ -158,7 +158,7 @@ same words as [L2 §11](L2_spec_en.md#call).
 <a id="structural-call"></a>
 ### Structural call and the `call` receiver
 
-The selected Structure `C` is executed: it is read in the code role, and its data role is performed by its actual parent `D = parent(C)`. The forms after an unambiguous selection:
+The selected `C` executes. In every call form DATA comes solely from `parent(C)` and describes the inputs and result. In the two-argument form `args` supplies values for the target’s inputs. During DATA traversal, a modifier preserves the root declaration role of the receiver or Structure it modifies. An explicit path follows every written edge. [DATA traversal and namespace](LMX_semantics.en.md#data-root-declaration-execution).
 
 | Form | Executed Structure | Actuals | Data |
 |---|---|---|---|

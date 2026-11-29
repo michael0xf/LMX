@@ -1,0 +1,60 @@
+"""Parse check of migrated test texts: `graph_trans check FILE` for each, in the lmx-dev sandbox-build slot.
+
+    python -I -B dev/test_migration/sonnet/check_texts.py <file or directory> [...]
+
+Prints every text that does not parse, with the parser's line, and the count. Exit 1 when any text fails. A text that
+parses is not thereby accepted: nothing runs. Logs and check.tsv go to build2/test_migration/check-NN/.
+"""
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+DRIVER = ROOT / "build2/lmx_dev/native/lmx-dev.exe"
+GRAPH = ROOT / "build2/coder-grammar-20261127/stage-p0a4-02/coder-p0a402-graph02/graph_trans-prod.exe"
+
+
+def fwd(path):
+    return str(path).replace("\\", "/")
+
+
+def main():
+    files = []
+    for given in sys.argv[1:]:
+        path = Path(given).resolve()
+        found = sorted(path.rglob("*")) if path.is_dir() else [path]
+        files += [p for p in found if p.suffix in (".lm2", ".lm3", ".lmx")]
+    if not files:
+        sys.exit(__doc__)
+    out = ROOT / "build2/test_migration"
+    out.mkdir(parents=True, exist_ok=True)
+    number = 1
+    while (out / ("check-%02d" % number)).exists():
+        number += 1
+    work = out / ("check-%02d" % number)
+    work.mkdir()
+    rows = []
+    for n, source in enumerate(files):
+        command = [fwd(DRIVER), "--root", fwd(ROOT), "sandbox-build", "--cwd", fwd(work), "--", fwd(GRAPH), "0", "entry",
+                   "0", "--", "check", fwd(source)]
+        done = subprocess.run(command, capture_output=True, timeout=600, stdin=subprocess.DEVNULL)
+        said = (done.stdout + done.stderr).decode("utf-8", "replace")
+        log = re.search(r"sandbox-build log: (.*)", said)
+        if log:
+            said = Path(log.group(1).strip()).read_text(encoding="utf-8", errors="replace")
+        (work / ("%03d.log" % n)).write_text(fwd(source) + "\n" + said, encoding="utf-8", newline="\n")
+        why = [re.sub(r"^graph: \S+?\.lm\w:", "line ", line.strip()) for line in said.splitlines()
+               if line.startswith("graph:")]
+        shown = source.relative_to(ROOT).as_posix() if source.is_relative_to(ROOT) else fwd(source)
+        rows.append((done.returncode, shown, " | ".join(why)))
+    (work / "check.tsv").write_text("".join("%d\t%s\t%s\n" % row for row in rows), encoding="utf-8", newline="\n")
+    for code, name, why in rows:
+        if code != 0:
+            print(code, name, why)
+    parsed = sum(1 for row in rows if row[0] == 0)
+    print("parsed %d of %d; %s" % (parsed, len(rows), fwd(work / "check.tsv")))
+    sys.exit(0 if parsed == len(rows) else 1)
+
+
+main()

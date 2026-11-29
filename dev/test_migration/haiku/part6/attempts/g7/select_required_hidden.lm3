@@ -1,0 +1,28 @@
+# book #selection-examples: f(int a) and f(int a; required int b), the caller has b: f(5) selects the first; the hidden b does
+# not rescue the second (the book, #required-receiver).
+@: Observed (
+    int: seen 0
+)
+@: f_case (
+    int: a
+    return: int
+    f:
+        return: a
+    end: f
+)
+@: f_case (
+    int: a
+    required: int: b
+    return: int
+    f:
+        return: a * 10 + b
+    end: f
+)
+@: main_case (
+    int: b 6
+    main:
+        Observed\seen := f_case\f(5)
+    end: main
+)
+main_case\main()
+

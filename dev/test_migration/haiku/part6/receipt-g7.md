@@ -1,58 +1,66 @@
-# Расписка Haiku: part 6, партия g7 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g7 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 20 (A 1, B 19, C 0); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 5, B 13, C 2; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| select_operator_u8.lm3 | B | Q-N | fn:10,14 sub:18 node:11,15 main:18,20 root_block:5 |
-| select_receiver_sole_ref.lm3 | B | Q-N | fn:8 sub:10 node:14 main:10,16 root_block:3 |
-| select_receiver_two_ref.lm3 | B | Q-N | fn:8 sub:10 node:14 main:10,16 root_block:3 |
-| select_required_default.lm3 | B | Q-N | fn:6 sub:8 node:9 main:8,11 root_block:2 |
-| select_required_hidden.lm3 | B | Q-N | fn:7,9 sub:11 node:14 main:11,16 root_block:3 |
-| select_required_none.lm3 | B | Q-N | fn:7 sub:9 node:12 main:9,14 root_block:3 |
-| select_sub_two_decls.lm3 | B | Q-N | fn:11,15 sub:8,17 node:9,12 main:17,19 root_block:3 |
-| select_w_e_two_decls.lm3 | B | Q-N | fn:7,11 sub:15 node:8,12 main:15,19 root_block:2 |
-| select_whole_w.lm3 | B | Q-N | fn:7 sub:9 node:12 main:9,14 root_block:2 |
-| selector_admission.lm3 | B | Q-N | fn:10 sub:16 node:11,17,18 main:16,20 root_block:2 |
-| selector_admission_missing.lm3 | B | Q-N | fn:6 node:7 |
-| selector_call_heads.lm3 | B | Q-N | sub:17 node:18 main:17,22 root_block:2 |
-| selector_collision.lm3 | B | Q-N | sub:32 node:33 main:32,44 root_block:2 |
-| selector_colon.lm3 | B | Q-N | fn:10 sub:20 node:11,21 data:18 main:20,24 root_block:2 |
-| selector_component.lm3 | B | Q-N | sub:14 node:15 main:14,19 root_block:2 |
-| selector_escaped.lm3 | B | Q-N | fn:6 sub:9 node:10 main:9,12 root_block:2 |
-| selector_lookahead.lm3 | B | Q-N | sub:11 node:12 main:11,15 root_block:2 |
-| selector_root.lm3 | B | Q-N | fn:9 sub:17 node:18 main:17,23 root_block:2 |
-| self_record_dispatch.lm3 | B | Q-N | sub:4,6,8 node:5 data:21,22 main:8,20 |
-| send_exit.lm3 | A | Q-A | fn:4 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| select_operator_u8.lm3 | run 4 | run 4 | control exits 0 | C | control select_operator_u8.control.lm3 (u8 formal replaced by int) exits 0; cause: u8 formal admission | line 15: fn f (u8: a) |
+| select_receiver_sole_ref.lm3 | run 3 | run 5 | нет .expected | B | код/фаза/значения: база run 3, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_receiver_two_ref.lm3 | PASS | run 5 | нет .expected | B | код/фаза/значения: база PASS, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_required_default.lm3 | PASS | PASS | значения совпали | A | - | - |
+| select_required_hidden.lm3 | PASS | run 5 | нет .expected | B | код/фаза/значения: база PASS, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| select_required_none.lm3 | run 5 | PASS | значения расходятся | B | код/фаза/значения: база run 5, попытка PASS; значения расходятся | не локализован (старые формы не найдены) |
+| select_sub_two_decls.lm3 | run 5 | run 5 | control exits 0 | C | control select_sub_two_decls.control.lm3 (sub actual replaced by 1, both descriptions kept) exits 0; cause: sub without value as actual | line 20: f(s()) |
+| select_w_e_two_decls.lm3 | run 3 | PASS | значения расходятся | B | код/фаза/значения: база run 3, попытка PASS; значения расходятся | не локализован (старые формы не найдены) |
+| select_whole_w.lm3 | PASS | run 5 | нет .expected | B | код/фаза/значения: база PASS, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
+| selector_admission.lm3 | PASS | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 13: node\calls := node\calls + 1 |
+| selector_admission_missing.lm3 | run 4 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 10: node\calls := node\calls + 1 |
+| selector_call_heads.lm3 | PASS | PASS | значения совпали | A | - | - |
+| selector_collision.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
+| selector_colon.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: int: called data\effects |
+| selector_component.lm3 | PASS | PASS | значения совпали | A | - | - |
+| selector_escaped.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 5: fn: `a``b\c[0]+d` (int: x) int (return: x + 3) |
+| selector_lookahead.lm3 | PASS | PASS | значения совпали | A | - | - |
+| selector_root.lm3 | run 3 | run 3 | нет .expected | B | rule 9/22: names in backquotes (R\Q) not converted; code 3 not localized | line 8: @: backquoted R\Q record |
+| self_record_dispatch.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 30: int: seen main\data\seen |
+| send_exit.lm3 | PASS | PASS | значения совпали | A | - | - |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
-- f9683d66eb001772cba890743e4f958c470d4efbfb2528427d628a261661672b  selfbuild/tests/graph/select_operator_u8.lm3
-- be6274d14591f35459861a036e695cbb177a86c7add1637fdb197feb6e77a198  selfbuild/tests/graph/select_receiver_sole_ref.lm3
-- fb153baa591b50294ee3eefd2dcc8ec609f4cfafadc7745c7186e524d3929ef2  selfbuild/tests/graph/select_receiver_two_ref.lm3
-- ad5af7339af8574b4c38e6d2d4a5e37b1c93e768fea75fb031ed56c444c94416  selfbuild/tests/graph/select_required_default.lm3
-- 28187419dd9a3c4c9ef551c5dfbf8d32fa69ade2d1ef9d318f6fe86e91bb8255  selfbuild/tests/graph/select_required_hidden.lm3
-- aa95feaedfa8b0eb410a7587e892c397c2a1f8b9350251f008c844e95956626b  selfbuild/tests/graph/select_required_none.lm3
-- 3928f9fb418d596cd8fc4ae86f04bf9cc8bcd81c427ec0afb7b95a14e3a8d395  selfbuild/tests/graph/select_sub_two_decls.lm3
-- 6eea3d52a6c1174a35048a972b0936e951f61c0f99ee192fbc7097798fdbdb04  selfbuild/tests/graph/select_w_e_two_decls.lm3
-- 7a876be949bd1a3d8b62404ed796c6d1b259a55fdebbb3f16aedac629a054f34  selfbuild/tests/graph/select_whole_w.lm3
-- 5460e6a47dbcef73f2be7c1301a1f47ec83dc67f96c2d216c91044c6b9f6e6f5  selfbuild/tests/graph/selector_admission.lm3
-- 5669824dd5387d34c9c2d470f65d962237655bcf541118fa87a7fa91f74450b5  selfbuild/tests/graph/selector_admission_missing.lm3
-- 2fc4d5eb350715945d4c976bb39a7f41019725a050a6e8238a2377f6ff7452f4  selfbuild/tests/graph/selector_call_heads.lm3
-- 250a90fe1901444866531f16cbefd3d3a388ad9f8cf3b3ed98040e9992b370e7  selfbuild/tests/graph/selector_collision.lm3
-- 1ebaace40bb3eace7767bb5793644331fc5041f6e1daf5b1c98a972fbd3d64ae  selfbuild/tests/graph/selector_colon.lm3
-- 1c627eb6ca674aa411698337210f3e34f45ccad9c6ab2d4c631d6a83a17ef619  selfbuild/tests/graph/selector_component.lm3
-- 56792e0d9985105a937f7bc89c7f43afeec73ae63572d4ccfbd4c43e765e9665  selfbuild/tests/graph/selector_escaped.lm3
-- 5de6f4d96a387228c4d13cd2514fdafcb8cb334a9eef75b8cc7ecdb62cca188e  selfbuild/tests/graph/selector_lookahead.lm3
-- 913486f974af0b64e1b16b2d7a4276c82a0a6e89a342fd15759be5a4c38f2388  selfbuild/tests/graph/selector_root.lm3
-- 218e8bbe80ab49147fe52b349c86f0ed3ffdfe0a27bb1143111fd86925ba89d2  selfbuild/tests/graph/self_record_dispatch.lm3
-- b2c6c6a70149a0103f539d08a319d372944ca5292630c75b42be833e000a70d5  selfbuild/tests/graph/send_exit.lm3
-- a7d7fac4f848e92b12cee5bf407eaa8110ff2ff45cdf76f06ef9f386fbcfeda4  dev/test_migration/haiku/batches/g7/selfbuild/tests/graph/send_exit.lm3
+- 681466f9da0e6a4e0a8217c5ea026c16b0fbea8560cd0ceddf724cd2af69f2f8  batches/g7/selfbuild/tests/graph/select_required_default.lm3
+- 574e82529b3e3d12b14c49919dc7eab2e2526b8d46d31d8bfeebd53815033ce6  batches/g7/selfbuild/tests/graph/selector_call_heads.lm3
+- e5d4a78de97eaeefa889c8394294d17b3e8e60c03c551ceaa6eeff1b47aff0fe  batches/g7/selfbuild/tests/graph/selector_component.lm3
+- 80ca2af4dee75a226d03ab7cd878090176dca4b94d0a68911fd6e4f99ba38e45  batches/g7/selfbuild/tests/graph/selector_lookahead.lm3
+- 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  batches/g7/selfbuild/tests/graph/send_exit.lm3
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-A: механический перенос fn: в область (класс A)
-- Q-N: node из перенесённого тела (правило 21)
+- select_operator_u8.lm3: select_operator_u8.control.lm3 (см. маршрут)
+- select_sub_two_decls.lm3: select_sub_two_decls.control.lm3 (см. маршрут)
+
+## Попытки (SHA-256)
+
+- 4cf4fc634106867105524659610e560c6cb44dacbd50718d50ea808615ec5641  part6/attempts/g7/select_operator_u8.lm3  (класс C)
+- e6ba7202e510ec85af4678a3f52baeb5c1d64f8e20f1480e5b8f36fb06f8ad39  part6/attempts/g7/select_receiver_sole_ref.lm3  (класс B)
+- 58ea9d762d879e5a9b1faeb0fa68c4dc39dadb04394535b1d15b347fbc072e87  part6/attempts/g7/select_receiver_two_ref.lm3  (класс B)
+- 681466f9da0e6a4e0a8217c5ea026c16b0fbea8560cd0ceddf724cd2af69f2f8  part6/attempts/g7/select_required_default.lm3  (класс A)
+- 434788740fc9b4dad6cb1b4eeeb3195d906a9888eeadbfe9bb63e3ce03eac196  part6/attempts/g7/select_required_hidden.lm3  (класс B)
+- fa9657c49c5fa1e91d2ba1f24d3085cf9f961d6d2bda5f2aebb8a5d3f4ba81a9  part6/attempts/g7/select_required_none.lm3  (класс B)
+- 739fa15e44851b1322a4051c56cccce72d0405ae6adf6d51ee07c01d15e5a6be  part6/attempts/g7/select_sub_two_decls.lm3  (класс C)
+- 4580a03d3cd1b46d4b37db5bbf8932ac4b3415fedf0eb49fb149a8a4f4e6cc1f  part6/attempts/g7/select_w_e_two_decls.lm3  (класс B)
+- 9b9bd7ee6e56f33b339d56067c16d80ad94b40b14ad530a5d27b675efd6875d1  part6/attempts/g7/select_whole_w.lm3  (класс B)
+- d0cb520c161d0bbdee8c4865c4d50c82572f82bf6c6d12d9a0c02280ef17bce8  part6/attempts/g7/selector_admission.lm3  (класс B)
+- 1e9fe813dfeb084f0198fe975c9feccd1cceecdfdec18d9bb811c28a84309541  part6/attempts/g7/selector_admission_missing.lm3  (класс B)
+- 574e82529b3e3d12b14c49919dc7eab2e2526b8d46d31d8bfeebd53815033ce6  part6/attempts/g7/selector_call_heads.lm3  (класс A)
+- 3358da39c15f888370ff2d8d869a2bbfbe11a45f851487b2ca364c626bf776d2  part6/attempts/g7/selector_collision.lm3  (класс B)
+- 6d40b20edc9d5381f19dcbf37b41cd64dc47fac4b67b75f2f957dceb03db9ee0  part6/attempts/g7/selector_colon.lm3  (класс B)
+- e5d4a78de97eaeefa889c8394294d17b3e8e60c03c551ceaa6eeff1b47aff0fe  part6/attempts/g7/selector_component.lm3  (класс A)
+- 0179a95d779edf43d5b714be65255b7cfaf73a31c6521e399e10979fed1db467  part6/attempts/g7/selector_escaped.lm3  (класс B)
+- 80ca2af4dee75a226d03ab7cd878090176dca4b94d0a68911fd6e4f99ba38e45  part6/attempts/g7/selector_lookahead.lm3  (класс A)
+- c97cd1d36cf6762ebce37fe939a2858793db8e3ccfb5ab5a99826b6a554f6642  part6/attempts/g7/selector_root.lm3  (класс B)
+- 09bb19ee47e0a0e1a5d67bba9d226a457f0b2b05609fcfcd6d62844968db6558  part6/attempts/g7/self_record_dispatch.lm3  (класс B)
+- 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  part6/attempts/g7/send_exit.lm3  (класс A)
+- 1e7719592ac76b36c4c8942ac7a3dcf3f57b9aa43e3a3408d4df86a1b718f16b  part6/attempts/g7/decision.tsv

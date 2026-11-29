@@ -33,7 +33,11 @@ OLD = [
 ]
 
 
+EXPECTED_EXIT = {"send_exit.lm3": "1", "send_in_fn.lm3": "1", "post_error.control.lm3": "1"}
+
+
 def run(path, exit_code="0"):
+    exit_code = EXPECTED_EXIT.get(Path(path).name, exit_code)
     out = subprocess.run(["python", "-I", "-B", str(RUN), "--exit", exit_code, "--graph", str(path)],
                          capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     lines = out.split("\n")
@@ -76,6 +80,13 @@ def main():
     att_dir.mkdir(parents=True, exist_ok=True)
     names = [Path(r["path"]).name for r in cards]
     subprocess.run(["python", "-I", "-B", str(CONV), str(att_dir)] + names, cwd=str(GRAPH), capture_output=True)
+    import rule16
+    for n in names:
+        ap = att_dir / n
+        if ap.exists():
+            new_text, moved = rule16.transform(ap.read_text(encoding="utf-8"))
+            if moved:
+                ap.write_text(new_text, encoding="utf-8", newline=chr(10))
     rows = []
     for r in cards:
         name = Path(r["path"]).name
@@ -105,7 +116,7 @@ def main():
                 example = "-"
                 if control and vs == "нет .expected":
                     vs = "контроль " + control[0].name
-        elif base_status != "PASS" and att_status != "PASS" and base_ans == att_ans:
+        elif base_status != "PASS" and att_status != "PASS" and base_ans == att_ans and base_ans != "none":
             dec = "C"
             route = "-"
             example = "-"

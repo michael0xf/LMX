@@ -1,0 +1,18 @@
+# book #selection-examples: only f(required int b = 9): f() is admitted by the own default (the book #required-receiver).
+@: Observed (
+    int: seen 0
+)
+@: f_case (
+    required: int: b 9
+    return: int
+    f:
+        return: b
+    end: f
+)
+@: main_case (
+    main:
+        Observed\seen := f_case\f()
+    end: main
+)
+main_case\main()
+

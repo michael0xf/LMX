@@ -18,7 +18,7 @@
 | root_computed_namespace.lm3 | PASS | PASS | значения совпали | B | правило 18 (путь data\ не определён) | строка 24: int: made_calls make\data\calls |
 | root_frame_snapshots.lm3 | PASS | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; code changed: base PASS, attempt run answered 3 | not localized after rule 16 |
 | root_occurrence_index.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 11: int: seen data\[1]x |
-| root_repeat_refused.lm3 | PASS | PASS | значения совпали | A | - | - |
+| root_repeat_refused.lm3 | PASS | PASS | значения совпали | A | rule 15: comment quoted node[0] and shared path replaced | - |
 | saved_address.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
 | sc_nested_emitted_body.lm3 | run 4 | run answered 4 | after rule 16: run answered 4 | B | rule 16 applied; правило 12 (@: имя Тип не переписан) | line 7: @: result 0 |
 | sc_result_as_actual.lm3 | run 3 | run answered 3 | answer 3 unchanged after removing separator | B | rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing separator keeps 3) | line of Main: record (unconverted) |
@@ -31,7 +31,7 @@
 ## Классы A в batches
 
 - 0d557105a387d95766969aeff34da2875a226f4f008eb5d448e7beefd8cc4b83  batches/g5/selfbuild/tests/graph/root_closed_names.lm3
-- de9331115be15471de7e49e7014fd9b6984d4ad46ab942a535f88f2a9c0f75a9  batches/g5/selfbuild/tests/graph/root_repeat_refused.lm3
+- e42b9d02f8c84f7554798ca71344ed273824f5a5ac9ea7d2c3613b8999363a05  batches/g5/selfbuild/tests/graph/root_repeat_refused.lm3
 
 ## Контроли класса C
 
@@ -51,7 +51,7 @@
 - 796e8f8c89b53ebb758ba0a63d1555ff2a35833e2bcaf4bc54eebf27a3785e84  part6/attempts/g5/root_computed_namespace.lm3  (класс B)
 - f0e180c893fb813f4044f12ab5e3c8813f5414dec868712fe286e1b8c71d8103  part6/attempts/g5/root_frame_snapshots.lm3  (класс B)
 - fee7eeed1a5d8e6e753afa4f2b41b661060afa63981e2e6049a4ac23c16be296  part6/attempts/g5/root_occurrence_index.lm3  (класс B)
-- de9331115be15471de7e49e7014fd9b6984d4ad46ab942a535f88f2a9c0f75a9  part6/attempts/g5/root_repeat_refused.lm3  (класс A)
+- e42b9d02f8c84f7554798ca71344ed273824f5a5ac9ea7d2c3613b8999363a05  part6/attempts/g5/root_repeat_refused.lm3  (класс A)
 - 5aba64d473fd5643730305967ac5dd317e81002d77eca014dbbb191914e292ad  part6/attempts/g5/saved_address.lm3  (класс B)
 - a2bb1706590fe93b5a42efb6357d50e009cd08984ace08b159d5dc30173c381c  part6/attempts/g5/sc_nested_emitted_body.lm3  (класс B)
 - 7474860d2b84759536ebc0a76c3100d1acace80504289624db3e12a2b609f1eb  part6/attempts/g5/sc_result_as_actual.lm3  (класс B)
@@ -60,4 +60,4 @@
 - 1073a6d72e7beac394b1b266f185874f2268dab5e837e98e480d7e29a88188cd  part6/attempts/g5/scan_free_name_address_first_use.lm3  (класс B)
 - a684c27777e864b41bd12ee52afd4926e5105fcf45a364325ee97641465e3283  part6/attempts/g5/scan_free_name_held.lm3  (класс B)
 - 38a5eaddd4182b7f46cf6bd8de6363889ff68fc83b2d39156f7c1951e8c10271  part6/attempts/g5/scan_free_name_held_argument.lm3  (класс B)
-- ca7e1d6ec51b9871c585dc17f917805db4e072a81b510c52945c91f1fe1006c8  part6/attempts/g5/decision.tsv
+- c914f78a1d8fbbcb327d9cbafad30a380e8724daf264d1107f75e0e90f4415ff  part6/attempts/g5/decision.tsv

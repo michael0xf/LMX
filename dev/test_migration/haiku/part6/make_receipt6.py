@@ -51,8 +51,13 @@ def main():
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
             lines.append(f"- {sha(dst)}  batches/{batch}/selfbuild/tests/graph/{r['name']}")
-    lines += ["", "## Контроли класса C", "", "Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль",
-              "(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.", ""]
+    lines += ["", "## Контроли класса C", ""]
+    for r in rows:
+        if r["class"] == "C":
+            stem = Path(r["name"]).stem
+            ctrl = sorted(p.name for p in att.glob(stem + ".control.*"))
+            lines.append(f"- {r['name']}: " + (", ".join(ctrl) + " (см. маршрут)" if ctrl else "контроль не написан (класс C открыт)"))
+    lines.append("")
     lines += ["## Попытки (SHA-256)", ""]
     for r in rows:
         p = att / r["name"]

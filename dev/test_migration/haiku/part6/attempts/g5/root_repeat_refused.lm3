@@ -1,6 +1,6 @@
 # Declared again at the root, x is the same place (the book #shadowing-levels: a repeated declaration on the same
 # level works with its existing place, and its RHS is assigned), so `int: seen x` gives 2. The root's sub main
-# writes seen to `shared\Observed\seen`; it names the root by `node[0]`.
+# writes seen to Observed\seen, the named record of rule 16; the node path is not used.
 @: Observed (
     int: seen 0
 )

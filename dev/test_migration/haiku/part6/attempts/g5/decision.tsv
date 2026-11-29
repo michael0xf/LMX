@@ -10,7 +10,7 @@ selfbuild/tests/graph/root_computed_early_refused.lm3	root_computed_early_refuse
 selfbuild/tests/graph/root_computed_namespace.lm3	root_computed_namespace.lm3	PASS	PASS	значения совпали	B	правило 18 (путь data\ не определён)	строка 24: int: made_calls make\data\calls
 selfbuild/tests/graph/root_frame_snapshots.lm3	root_frame_snapshots.lm3	PASS	run answered 3	after rule 16: run answered 3	B	rule 16 applied; code changed: base PASS, attempt run answered 3	not localized after rule 16
 selfbuild/tests/graph/root_occurrence_index.lm3	root_occurrence_index.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 11: int: seen data\[1]x
-selfbuild/tests/graph/root_repeat_refused.lm3	root_repeat_refused.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/root_repeat_refused.lm3	root_repeat_refused.lm3	PASS	PASS	значения совпали	A	rule 15: comment quoted node[0] and shared path replaced	-
 selfbuild/tests/graph/saved_address.lm3	saved_address.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
 selfbuild/tests/graph/sc_nested_emitted_body.lm3	sc_nested_emitted_body.lm3	run 4	run answered 4	after rule 16: run answered 4	B	rule 16 applied; правило 12 (@: имя Тип не переписан)	line 7: @: result 0
 selfbuild/tests/graph/sc_result_as_actual.lm3	sc_result_as_actual.lm3	run 3	run answered 3	answer 3 unchanged after removing separator	B	rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing separator keeps 3)	line of Main: record (unconverted)

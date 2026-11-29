@@ -1,0 +1,34 @@
+# The sole actual calls a sub (no result): its description gives no value -- the answer of the actual, 5, for
+# every pair, before anything runs (two declarations: an int description would be ambiguous). Killer of mS10.
+@: Observed (
+    int: seen 0
+    int: r 0
+)
+@: s_case (
+    s:
+        Observed\seen := Observed\seen + 1
+    end: s
+)
+@: f_case (
+    int: a
+    return: int
+    f:
+        Observed\r := a
+        return: a
+    end: f
+)
+@: f_case (
+    int: a
+    int: b
+    return: int
+    f:
+        return: 2
+    end: f
+)
+@: main_case (
+    main:
+        f_case\f(s_case\s())
+    end: main
+)
+main_case\main()
+

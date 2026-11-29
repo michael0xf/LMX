@@ -1,4 +1,4 @@
-# The declaration of a Structure is visible in both directions too: `length(Pt)` stands above the declaration of Pt in the data part of the same body.
+# The declaration of a Structure is visible from its line on (rule 36: nothing is visible forward): `length(Pt)` stands above the declaration of Pt in the data part of the same body.
 # наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
 @: Observed (
     int: seen 0

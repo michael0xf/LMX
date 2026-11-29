@@ -1,0 +1,21 @@
+path	name	base	attempt	values	class	route	minimal_example
+selfbuild/tests/graph/select_operator_u8.lm3	select_operator_u8.lm3	run 4	run 4	control exits 0	C	control select_operator_u8.control.lm3 (u8 formal replaced by int) exits 0; cause: u8 formal admission	line 15: fn f (u8: a)
+selfbuild/tests/graph/select_receiver_sole_ref.lm3	select_receiver_sole_ref.lm3	run 3	run 5	нет .expected	B	код/фаза/значения: база run 3, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_receiver_two_ref.lm3	select_receiver_two_ref.lm3	PASS	run 5	нет .expected	B	код/фаза/значения: база PASS, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_required_default.lm3	select_required_default.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/select_required_hidden.lm3	select_required_hidden.lm3	PASS	run 5	нет .expected	B	код/фаза/значения: база PASS, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_required_none.lm3	select_required_none.lm3	run 5	PASS	значения расходятся	B	код/фаза/значения: база run 5, попытка PASS; значения расходятся	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_sub_two_decls.lm3	select_sub_two_decls.lm3	run 5	run 5	control exits 0	C	control select_sub_two_decls.control.lm3 (sub actual replaced by 1, both descriptions kept) exits 0; cause: sub without value as actual	line 20: f(s())
+selfbuild/tests/graph/select_w_e_two_decls.lm3	select_w_e_two_decls.lm3	run 3	PASS	значения расходятся	B	код/фаза/значения: база run 3, попытка PASS; значения расходятся	не локализован (старые формы не найдены)
+selfbuild/tests/graph/select_whole_w.lm3	select_whole_w.lm3	PASS	run 5	нет .expected	B	код/фаза/значения: база PASS, попытка run 5; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/selector_admission.lm3	selector_admission.lm3	PASS	run 5	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 13: node\calls := node\calls + 1
+selfbuild/tests/graph/selector_admission_missing.lm3	selector_admission_missing.lm3	run 4	run 5	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 10: node\calls := node\calls + 1
+selfbuild/tests/graph/selector_call_heads.lm3	selector_call_heads.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/selector_collision.lm3	selector_collision.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/selector_colon.lm3	selector_colon.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 17: int: called data\effects
+selfbuild/tests/graph/selector_component.lm3	selector_component.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/selector_escaped.lm3	selector_escaped.lm3	PASS	PASS	значения совпали	B	правила 1–3 (fn: не переписан)	строка 5: fn: `a``b\c[0]+d` (int: x) int (return: x + 3)
+selfbuild/tests/graph/selector_lookahead.lm3	selector_lookahead.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/selector_root.lm3	selector_root.lm3	run 3	run 3	нет .expected	B	rule 9/22: names in backquotes (R\Q) not converted; code 3 not localized	line 8: @: backquoted R\Q record
+selfbuild/tests/graph/self_record_dispatch.lm3	self_record_dispatch.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 30: int: seen main\data\seen
+selfbuild/tests/graph/send_exit.lm3	send_exit.lm3	PASS	PASS	значения совпали	A	-	-

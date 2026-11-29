@@ -1,7 +1,7 @@
 # Расписка Haiku: часть 2 (три receiveMessage) и часть 4 (счётчики) — SONNET-HAIKU-TESTMIG-20261129-25
 
 Часть 2: карточки 128 (C 2, D 53, E 73); current 55 (52 fn/sub и 3 receiveMessage_*). Три карточки: receiveMessage_colon_paren, receiveMessage_paren, receiveMessage_vertical — класс D (expectations.json: exit 0, точное P0-дерево старого имени). Категория назначена в build_part2.py (аудит их не перечисляет).
-Часть 4: const: 32 строк в 18 файлах (было 30/16). Колонка const в build_part4.py: const: (раньше ^\s*const: не видел const: внутри merge(...)). Счётчики считают все 491 файлов tests/doc_examples/src, включая .lm3; карточек 491 (класс B).
+Часть 4: const: 32 строк в 18 файлах (было 30/16). Колонка const в build_part4.py: \bconst: (раньше ^\s*const: не видел const: внутри merge(...)). Счётчики считают все 491 файлов tests/doc_examples/src, включая .lm3; карточек 491 (класс B).
 
 SHA-256 изменённых файлов:
 - 55444652816ecc8dc5030d653fc68dc54b36caad96672fe8d4aa6c89a183654d  part2/cards-part2.tsv

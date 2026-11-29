@@ -1,0 +1,11 @@
+selector_colon.lm3	base run answered 3	
+self_record_dispatch.lm3	base run answered 3	
+slot_atom_copy.lm3	base run answered 3	
+slot_atom_replace.lm3	base run answered 3	
+struct_index.lm3	base run answered 3	
+struct_index_admit.lm3	base run answered 3	L13: int: seen main\data\S\j
+struct_index_range.lm3	base run answered 7	
+struct_launch_args.lm3	base run answered 5	
+struct_launch_given.lm3	base run answered 3	
+struct_launch_method.lm3	base run answered 3	
+struct_launch_operand_root.lm3	base run answered 3	

@@ -8,9 +8,9 @@
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
 | send_in_fn.lm3 | PASS | PASS | значения совпали | A | - | - |
-| slot_atom_copy.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); правило 23 (copied_number, copied_length, source_length) | - |
+| slot_atom_copy.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | slot_atom_lexical.lm3 | PASS | PASS | значения совпали с .expected: seen 7 (data\seen в теле -> Observed\seen, -59) | A | - | - |
-| slot_atom_replace.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); правило 23 (first, second, third) | - |
+| slot_atom_replace.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | slot_atom_rhs.lm3 | run 3 | run 3 | нет .expected | B | правило 18: индексная запись в слот Structure (Holder\Slots[0] := …) даёт 3; без неё PASS | slot_atom_rhs.min_nomerge.lm3: @: Holder (A(int: value 1); Choices((int: value 7)); Slots(A)) и Holder\Slots[0] := Holder\Choices[0] в main; база slot_atom_rhs.lm3 |
 | slot_bounds_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 22: путевая запись в корне Holder\Slots[1] := … (код вне тела) даёт 3; без неё PASS (контроль slot_bounds_rhs_refused.nohold.lm3); в теле main PASS, граница не наблюдается | строка 11: Holder\Slots[1] := merge(Holder\Choices[rhs_case\rhs()]) |
 | slot_fact_growth.lm3 | PASS | run 3 | не сравнивались | B | перевод по правилу 48 (-64): DATA main в main_case, суммы в Observed; ответ 3 при вердикте успеха (exit 0); пробы sum+1, без p:=Grid[i], без первого цикла — всё 3; не локализовано | while и Grid[i] := ... в main_case |
@@ -20,11 +20,11 @@
 | struct_actual_default_suppressed.lm3 | run 3 | PASS | значения совпали (.expected) | A | - | - |
 | struct_actual_named_data.lm3 | run 3 | PASS | значения совпали (.expected) | A | - | - |
 | struct_actual_named_unknown_refused.lm3 | run 3 | run 5 | код 5 как в комментарии; контроль PASS | B | правило 9/27: именованный фактический аргумент data без входа даёт отказ 5 (контроль с x проходит) | Step\add(data := bump_case\bump()) (контроль: имя x проходит) |
-| struct_index.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); правило 23 (многие поля main) | - |
-| struct_index_admit.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); main%B%data%B%S%B%j | - |
-| struct_index_range.lm3 | run 7 | run 7 | не сравнивались | B | ответ 7 совпал с базой 7; контроль не построен, C не выставлен (-59) | - |
-| struct_launch_args.lm3 | run 5 | run 5 | не сравнивались | B | ответ 5 совпал с базой 5; контроль не построен, C не выставлен (-59) | - |
-| struct_launch_given.lm3 | run 3 | run 3 | не сравнивались | B | ответ 3 совпал с базой; контроль не построен, C не выставлена (-59) | - |
+| struct_index.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
+| struct_index_admit.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); контроль (int: seen 0 вместо main\data\S\j) PASS: причина — чтение main\data\S\j; перевод main_case\S\j даёт 3 | - |
+| struct_index_range.lm3 | run 7 | run 7 | не сравнивались | B | ответ 7 совпал с базой; вердикт не найден; однострочная проба не даёт PASS (-65) | - |
+| struct_launch_args.lm3 | run 5 | run 5 | не сравнивались | B | ответ 5 совпал с базой; вердикт не найден; однострочная проба не даёт PASS (-65) | - |
+| struct_launch_given.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | struct_launch_literal.lm3 | run 3 | PASS | значения совпали (.expected) | A | - | - |
 | struct_launch_method.lm3 | PASS | run 3 | расходятся (SAME 2, DIFF 2) | B | правило 18: launch метода с DATA вызова; база PASS, попытка 3; значения расходятся (2 совпали, 2 нет) (-59) | - |
 
@@ -61,4 +61,4 @@
 - e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
 - 788db06396b20c6182255d3a8d67885a5290b8c99938b3e108c78eb09fd1d202  part6/attempts/g8/struct_launch_literal.lm3  (класс A)
 - f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
-- e8c18b8ee50b1ef86bc8d18044e19379f3498cee9c40864cc1660c666b9a6393  part6/attempts/g8/decision.tsv
+- dbb4d670908646f0d59b79a156b473c0f07536c58fbc64986700380212c96aba  part6/attempts/g8/decision.tsv

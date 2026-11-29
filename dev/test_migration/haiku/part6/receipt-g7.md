@@ -20,12 +20,12 @@
 | selector_admission_missing.lm3 | run 4 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 10: node\calls := node\calls + 1 |
 | selector_call_heads.lm3 | PASS | PASS | значения совпали: 11, 12, 13 | A | правило 9: Box сама является областью (Box(int: x; return: int; pick(return: x + 1))), пути прежние; правило 1 во второй версии не применяется ame), 9 (область в DATA записи Box); прежний A был ошибкой: fn: внутри скобок не проверялся | - |
 | selector_collision.lm3 | PASS | run answered 3 | нет .expected | B | вердикт exit 0 ok (успех); попытка 3, не локализовано (-54) | не найден |
-| selector_colon.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); data%B%effects в корне | - |
+| selector_colon.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | selector_component.lm3 | PASS | PASS | значения совпали | A | - | - |
 | selector_escaped.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 5: fn: `a``b\c[0]+d` (int: x) int (return: x + 3) |
 | selector_lookahead.lm3 | PASS | PASS | значения совпали | A | - | - |
 | selector_root.lm3 | run 3 | run 3 | нет .expected | B | rule 9/22: names in backquotes (R\Q) not converted; code 3 not localized | line 8: @: backquoted R\Q record |
-| self_record_dispatch.lm3 | run 3 | run 3 | не сравнивались | B | ответ совпал с базой (3); контроль не построен, C не выставлен (-59); main%B%data%B%seen и main%B%data%B%D%B%Step%B%n | - |
+| self_record_dispatch.lm3 | run 3 | run 3 | не сравнивались | B | вердикт набора exit 1 ans3: тест на успех, отказ не замысел (C не ставлю) (-65); однострочная проба: ни одна строка не даёт PASS | - |
 | send_exit.lm3 | PASS | PASS | значения совпали | A | - | - |
 
 ## Классы A в batches
@@ -61,4 +61,4 @@
 - c97cd1d36cf6762ebce37fe939a2858793db8e3ccfb5ab5a99826b6a554f6642  part6/attempts/g7/selector_root.lm3  (класс B)
 - 09bb19ee47e0a0e1a5d67bba9d226a457f0b2b05609fcfcd6d62844968db6558  part6/attempts/g7/self_record_dispatch.lm3  (класс B)
 - 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  part6/attempts/g7/send_exit.lm3  (класс A)
-- bfe796c817ab1c0635bc344efcd69a582d7c7bb6cb44b321ab76452c4477ab44  part6/attempts/g7/decision.tsv
+- f4f0d6cbf2061447e90114323319238519c5ace55692fcfc584e8fff94af7ba7  part6/attempts/g7/decision.tsv

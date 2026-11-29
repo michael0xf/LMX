@@ -25,22 +25,26 @@
 ```sh
 docs/com.mtk.map/validation/static_check.exe
 docs/com.mtk.map/validation/check_coverage.exe
-python docs/com.mtk.map/validation/p0_host_oracle.py
+docs/com.mtk.map/validation/p0_host_oracle.exe
 ```
 
 Команды перезаписывают только собственные JSON-отчёты. Первая не реализует
 грамматику P0 и не проверяет TYPE/effect admission. Вторая сравнивает точные
-source/class/method/line ключи. Третья исполняет Python host oracle;
-его Unicode-проверки читают уже существующие parser fixtures.
+source/class/method/line ключи. Третья проверяет модель вычислений dirty ranges
+и checkpoint (host oracle, не P0); её Unicode-проверки читают уже существующие
+parser fixtures.
 
-Первые две проверки выполняют программы для Windows, собранные из
-[static_check.lm2](static_check.lm2) и [check_coverage.lm2](check_coverage.lm2)
-(уровень L2; перенос на L3 остаётся открытым). Каждая берёт каталог своего
-файла и пишет туда свой отчёт. Прежние [static_check.py](static_check.py) и
-[check_coverage.py](check_coverage.py) сохранены как эталоны сравнения до
+Все три проверки выполняют программы для Windows, собранные из
+[static_check.lm2](static_check.lm2),
+[check_coverage.lm2](check_coverage.lm2) и
+[p0_host_oracle.lm2](p0_host_oracle.lm2) (уровень L2; перенос на L3 остаётся
+открытым). Каждая берёт каталог своего файла и пишет туда свой отчёт. Прежние
+[static_check.py](static_check.py), [check_coverage.py](check_coverage.py) и
+[p0_host_oracle.py](p0_host_oracle.py) сохранены как эталоны сравнения до
 приёмки на L3. Сборка, сравнение и отличия:
 [статическая проверка](../../../dev/application_sandboxes/static_check/README.md),
-[покрытие](../../../dev/application_sandboxes/check_coverage/README.md).
+[покрытие](../../../dev/application_sandboxes/check_coverage/README.md),
+[оракул P0](../../../dev/application_sandboxes/p0_host_oracle/README.md).
 
 [MapJavaInventory.java](MapJavaInventory.java) — исходник извлечения AST.
 Он вызывает `JavacTask.parse()` без подстановки отсутствующих внешних

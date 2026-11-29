@@ -1,0 +1,895 @@
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>" "<time.h>"
+
+# Port of docs/com.mtk.map/validation/p0_host_oracle.py on L2.
+# The script runs its arithmetic and checkpoint checks, reads expectations.json and the six fixtures,
+# writes validation/p0_host_report.json and prints one summary line. Every refusal exits 1.
+# Messages are short; the Python traceback is not reproduced.
+
+# Unsigned byte at position i of a string, as the static check reads it.
+fn: byte_at (char@: s; size_t: i) unsigned
+    unsigned: b 0U
+    b := (cast: (unsigned) s[i]) & 255U
+    return: b
+end: byte_at
+
+# UTC timestamp in the format of datetime.isoformat(); microseconds are included, the fraction is omitted at zero.
+fn: gen_stamp () char@
+    size_t: ft os_filetime()
+    size_t: unix100 0U
+    if: ft > 116444736000000000U
+        unix100 := ft - 116444736000000000U
+    ---
+    size_t: secs unix100 / 10000000U
+    size_t: micro (unix100 % 10000000U) / 10U
+    size_t: days secs / 86400U
+    size_t: rem secs % 86400U
+    size_t: z days + 719468U
+    size_t: era z / 146097U
+    size_t: doe z - era * 146097U
+    size_t: yoe (doe - doe / 1460U + doe / 36524U - doe / 146096U) / 365U
+    size_t: y yoe + era * 400U
+    size_t: doy doe - (365U * yoe + yoe / 4U - yoe / 100U)
+    size_t: mp (5U * doy + 2U) / 153U
+    size_t: d doy - (153U * mp + 2U) / 5U + 1U
+    size_t: m 0U
+    if: mp < 10U
+        m := mp + 3U
+    else:
+        m := mp - 9U
+    ---
+    if: m <= 2U
+        y := y + 1U
+    ---
+    char@: buf c.malloc(80U)
+    if: buf = 0
+        return: 0
+    ---
+    if: micro = 0U
+        c.snprintf(buf, 80U, "%04zu-%02zu-%02zuT%02zu:%02zu:%02zu+00:00", y, m, d, rem / 3600U, (rem % 3600U) / 60U, rem % 60U)
+    else:
+        c.snprintf(buf, 80U, "%04zu-%02zu-%02zuT%02zu:%02zu:%02zu.%06zu+00:00", y, m, d, rem / 3600U, (rem % 3600U) / 60U, rem % 60U, micro)
+    ---
+    return: buf
+end: gen_stamp
+
+# ---- arithmetic of two edits: the same checks as the Python script ----
+
+# Python shift(position, edit, right) for one edit (bgn, fin, nw).
+fn: p0_shift (size_t: position; size_t: bgn; size_t: fin; size_t: nw; int: right) size_t
+    if: position < bgn
+        return: position
+    ---
+    if: position > fin
+        return: position - fin + nw
+    ---
+    if: position = fin && fin > bgn
+        return: nw
+    ---
+    if: right != 0
+        return: nw
+    ---
+    return: bgn
+end: p0_shift
+
+# Python envelope() on the edits e[0..2] and e[3..5]; the dirty interval is written to out[0..1].
+fn: p0_envelope (size_t@: e; size_t@: out) int
+    size_t: lo e[0]
+    size_t: hi e[2]
+    size_t: mn p0_shift(lo, e[3], e[4], e[5], 0)
+    if: e[3] < mn
+        mn := e[3]
+    ---
+    size_t: mx p0_shift(hi, e[3], e[4], e[5], 1)
+    if: e[5] > mx
+        mx := e[5]
+    ---
+    out[0] := mn
+    out[1] := mx
+    return: 0
+end: p0_envelope
+
+# Python boundary_tables(length, edit): left and right images of the old boundaries, length + 1 entries each.
+fn: p0_boundary (size_t: ln; size_t: bgn; size_t: fin; size_t: nw; size_t@: lft; size_t@: rgt) int
+    size_t: added nw - bgn
+    size_t: removed fin - bgn
+    size_t: kl 0U
+    size_t: kr 0U
+    size_t: i 0U
+    while: i < bgn
+        lft[kl] := i
+        rgt[kr] := i
+        kl := kl + 1U
+        kr := kr + 1U
+        i := i + 1U
+    ---
+    if: removed > 0U
+        size_t: r 0U
+        while: r < removed
+            lft[kl] := bgn
+            kl := kl + 1U
+            r := r + 1U
+        ---
+        lft[kl] := nw
+        kl := kl + 1U
+        r := 0U
+        while: r <= removed
+            rgt[kr] := nw
+            kr := kr + 1U
+            r := r + 1U
+        ---
+    else:
+        lft[kl] := bgn
+        kl := kl + 1U
+        rgt[kr] := nw
+        kr := kr + 1U
+    ---
+    i := fin + 1U
+    while: i <= ln
+        lft[kl] := i + added - removed
+        rgt[kr] := i + added - removed
+        kl := kl + 1U
+        kr := kr + 1U
+        i := i + 1U
+    ---
+    if: kl != ln + 1U || kr != ln + 1U
+        return: 1
+    ---
+    return: 0
+end: p0_boundary
+
+# Python independent_envelope(length, edits) for the two edits e[0..2] and e[3..5]; out[0..1] = (min, max).
+fn: p0_independent (size_t: ln; size_t@: e; size_t@: out) int
+    size_t@: lft c.calloc(32U, c.sizeof(c.size_t))
+    size_t@: rgt c.calloc(32U, c.sizeof(c.size_t))
+    if: lft = 0 || rgt = 0
+        return: 1
+    ---
+    if: p0_boundary(ln, e[0], e[1], e[2], lft, rgt) != 0
+        return: 1
+    ---
+    size_t: nxtlen ln + e[2] - e[1]
+    if: p0_boundary(nxtlen, e[3], e[4], e[5], lft, rgt) != 0
+        return: 1
+    ---
+    size_t: a0 lft[e[0]]
+    size_t: z0 rgt[e[2]]
+    size_t: mn a0
+    if: e[3] < mn
+        mn := e[3]
+    ---
+    size_t: mx z0
+    if: e[5] > mx
+        mx := e[5]
+    ---
+    out[0] := mn
+    out[1] := mx
+    c.free(lft)
+    c.free(rgt)
+    return: 0
+end: p0_independent
+
+# Python possible_edits: an edit that changes nothing is not generated.
+fn: p0_allowed (size_t: bgn; size_t: fin; size_t: added) int
+    if: bgn = fin && added = 0U
+        return: 0
+    ---
+    return: 1
+end: p0_allowed
+
+# Python arithmetic loop over all pairs of edits for initial lengths 0..6, plus the two module-level assertions.
+fn: p0_arithmetic (size_t@: count) int
+    size_t@: e c.calloc(6U, c.sizeof(c.size_t))
+    size_t@: have c.calloc(2U, c.sizeof(c.size_t))
+    size_t@: want c.calloc(2U, c.sizeof(c.size_t))
+    if: e = 0 || have = 0 || want = 0
+        return: 1
+    ---
+    e[0] := 8U
+    e[1] := 8U
+    e[2] := 12U
+    e[3] := 0U
+    e[4] := 0U
+    e[5] := 2U
+    if: p0_envelope(e, have) != 0 || have[0] != 0U || have[1] != 14U
+        return: 1
+    ---
+    e[0] := 4U
+    e[1] := 8U
+    e[2] := 4U
+    e[3] := 1U
+    e[4] := 1U
+    e[5] := 4U
+    if: p0_envelope(e, have) != 0 || have[0] != 1U || have[1] != 7U
+        return: 1
+    ---
+    count[0] := 0U
+    size_t: initial 0U
+    while: initial < 7U
+        size_t: b1 0U
+        while: b1 <= initial
+            size_t: f1 b1
+            while: f1 <= initial
+                size_t: a1 0U
+                while: a1 < 3U
+                    if: p0_allowed(b1, f1, a1) != 0
+                        size_t: n1 b1 + a1
+                        size_t: nxtlen initial + n1 - f1
+                        size_t: b2 0U
+                        while: b2 <= nxtlen
+                            size_t: f2 b2
+                            while: f2 <= nxtlen
+                                size_t: a2 0U
+                                while: a2 < 3U
+                                    if: p0_allowed(b2, f2, a2) != 0
+                                        e[0] := b1
+                                        e[1] := f1
+                                        e[2] := n1
+                                        e[3] := b2
+                                        e[4] := f2
+                                        e[5] := b2 + a2
+                                        if: p0_envelope(e, have) != 0
+                                            return: 1
+                                        ---
+                                        if: p0_independent(initial, e, want) != 0
+                                            return: 1
+                                        ---
+                                        if: have[0] != want[0] || have[1] != want[1]
+                                            return: 1
+                                        ---
+                                        count[0] := count[0] + 1U
+                                    ---
+                                    a2 := a2 + 1U
+                                ---
+                                f2 := f2 + 1U
+                            ---
+                            b2 := b2 + 1U
+                        ---
+                    ---
+                    a1 := a1 + 1U
+                ---
+                f1 := f1 + 1U
+            ---
+            b1 := b1 + 1U
+        ---
+        initial := initial + 1U
+    ---
+    return: 0
+end: p0_arithmetic
+
+# ---- checkpoints: the Python preceding() against the direct definition, over every flag set up to 8 points ----
+
+# Python preceding(points, flags, before) with points[i] = i; flag i is bit i of mask. Returns the index or -1.
+fn: p0_preceding (size_t: n; size_t: mask; size_t: before) int
+    size_t: lo 0U
+    size_t: hi n
+    while: lo < hi
+        size_t: mid lo + (hi - lo) / 2U
+        if: mid < before || mid = 0U
+            lo := mid + 1U
+        else:
+            hi := mid
+        ---
+    ---
+    while: lo > 0U
+        lo := lo - 1U
+        if: ((mask >> lo) & 1U) != 0U
+            return: (cast: (int) lo)
+        ---
+    ---
+    return: -1
+end: p0_preceding
+
+# Python checkpoint loop; count receives the number of combinations checked.
+fn: p0_checkpoints (size_t@: count) int
+    count[0] := 0U
+    size_t: n 1U
+    while: n <= 8U
+        size_t: limit 1U
+        size_t: k 0U
+        while: k < n
+            limit := limit * 2U
+            k := k + 1U
+        ---
+        size_t: mask 0U
+        while: mask < limit
+            size_t: before 0U
+            while: before <= n
+                int: got p0_preceding(n, mask, before)
+                int: last -1
+                size_t: i 0U
+                while: i < n
+                    if: ((mask >> i) & 1U) != 0U && (i < before || i = 0U)
+                        last := (cast: (int) i)
+                    ---
+                    i := i + 1U
+                ---
+                if: got != last
+                    return: 1
+                ---
+                count[0] := count[0] + 1U
+                before := before + 1U
+            ---
+            mask := mask + 1U
+        ---
+        n := n + 1U
+    ---
+    return: 0
+end: p0_checkpoints
+
+# ---- text and paths ----
+
+# Python raw.index("{") in codepoints and in UTF-8 bytes; the first brace is the only one in each fixture.
+fn: p0_offsets (char@: raw; size_t: n; size_t@: cp; size_t@: by) int
+    size_t: i 0U
+    while: i < n && raw[i] != 123
+        i := i + 1U
+    ---
+    if: i >= n
+        return: 1
+    ---
+    size_t: points 0U
+    size_t: k 0U
+    while: k < i
+        unsigned: b (cast: (unsigned) raw[k]) & 255U
+        if: (b & 192U) != 128U
+            points := points + 1U
+        ---
+        k := k + 1U
+    ---
+    cp[0] := points
+    by[0] := i
+    return: 0
+end: p0_offsets
+
+# Byte substring test, as the Python "in" on decoded text (UTF-8 is self-synchronising).
+fn: p0_contains (char@: hay; size_t: hn; char@: needle; size_t: nn) int
+    if: nn > hn
+        return: 0
+    ---
+    size_t: i 0U
+    while: i + nn <= hn
+        if: c.memcmp(hay + i, needle, nn) = 0
+            return: 1
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: p0_contains
+
+# Index of name in names[0..n), or n when absent.
+fn: p0_find (char@@: names; size_t: n; char@: name) size_t
+    size_t: k 0U
+    while: k < n
+        if: c.strcmp(names[k], name) = 0
+            return: k
+        ---
+        k := k + 1U
+    ---
+    return: n
+end: p0_find
+
+# Python Path(path).name and PROJECT / path on Windows: drive, rootful, "." dropped, trailing separators dropped.
+# fixture receives the path to open; name receives the last component ("" when there is none).
+fn: p0_resolve (char@: root; char@: path; size_t: n; char@@: fixture; char@@: name) int
+    size_t: at 0U
+    char@: drive 0
+    size_t: rootful 0U
+    if: n >= 2U && path[1] = 58 && ((path[0] >= 65 && path[0] <= 90) || (path[0] >= 97 && path[0] <= 122))
+        drive := txt_ndup(path, 2U)
+        at := 2U
+    ---
+    if: at < n && (path[at] = 47 || path[at] = 92)
+        rootful := 1U
+    ---
+    char@: buf c.calloc(n + 2U, 1U)
+    size_t: bl 0U
+    size_t: nt 0U
+    size_t: ls 0U
+    size_t: le 0U
+    size_t: i at
+    while: i <= n
+        size_t: s i
+        while: i < n && path[i] != 47 && path[i] != 92
+            i := i + 1U
+        ---
+        size_t: e i
+        size_t: seg e - s
+        if: seg > 0U && (seg != 1U || path[s] != 46)
+            if: nt > 0U
+                buf[bl] := 92
+                bl := bl + 1U
+            ---
+            size_t: k 0U
+            while: k < seg
+                buf[bl] := path[s + k]
+                bl := bl + 1U
+                k := k + 1U
+            ---
+            nt := nt + 1U
+            ls := s
+            le := e
+        ---
+        i := i + 1U
+    ---
+    buf[bl] := 0
+    # the name is the last component; it is empty when that component holds a NUL byte, so no fixture matches it
+    if: nt > 0U && c.memchr(path + ls, 0, le - ls) = 0
+        name[0] := txt_ndup(path + ls, le - ls)
+    else:
+        name[0] := ""
+    ---
+    # a path with a NUL byte anywhere cannot be opened: the empty fixture path makes the run refuse
+    if: c.memchr(path, 0, n) != 0
+        fixture[0] := ""
+        return: 0
+    ---
+    char@: prefix 0
+    if: drive != 0
+        if: rootful != 0
+            prefix := txt_cat(drive, "\\")
+        else:
+            prefix := drive
+        ---
+    else:
+        if: rootful != 0
+            prefix := txt_cat(txt_ndup(root, 2U), "\\")
+        else:
+            prefix := txt_cat(root, "\\")
+        ---
+    ---
+    fixture[0] := txt_cat(prefix, buf)
+    return: 0
+end: p0_resolve
+
+# Member value of an object as a decoded string (last duplicate wins). 0 ok, 1 absent, 2 not a string or malformed.
+# The decoder allocates the rest of the document per call; the copy keeps only the decoded bytes.
+fn: p0_member (char@: data; size_t: count; size_t: object_at; char@: key; char@@: out; size_t@: outlen) int
+    size_t: vat 0U
+    size_t: vafter 0U
+    int: found dj_property(data, count, object_at, key, @ vat, @ vafter)
+    if: found < 0
+        return: 2
+    ---
+    if: found = 0
+        return: 1
+    ---
+    char@: tmp 0
+    size_t: tl 0U
+    size_t: after2 0U
+    if: dj_string(data, count, vat, @ tmp, @ tl, @ after2) != 0
+        return: 2
+    ---
+    out[0] := txt_ndup(tmp, tl)
+    c.free(tmp)
+    outlen[0] := tl
+    return: 0
+end: p0_member
+
+# Python re.findall(r"MIX at (\d+)") and int(): the first match, with \d as Unicode decimal digits.
+# value receives the number, or a value no fixture can equal when the digits are too long; 1 found, 0 absent.
+fn: p0_first_mix (char@: text; size_t: n; size_t@: value) int
+    size_t: i 0U
+    while: i + 7U <= n
+        if: c.memcmp(text + i, "MIX at ", 7U) = 0
+            size_t: j i + 7U
+            unsigned: pt 0U
+            size_t: w dt_point(text, n, j, @ pt)
+            int: d -1
+            if: w > 0U
+                d := dt_decimal(pt)
+            ---
+            if: w > 0U && d >= 0
+                size_t: acc 0U
+                int: big 0
+                while: w > 0U && d >= 0
+                    if: acc > 100000000000000U
+                        big := 1
+                    ---
+                    if: big = 0
+                        acc := acc * 10U + (cast: (size_t) d)
+                    ---
+                    j := j + w
+                    w := 0U
+                    d := -1
+                    if: j < n
+                        w := dt_point(text, n, j, @ pt)
+                    ---
+                    if: w > 0U
+                        d := dt_decimal(pt)
+                    ---
+                ---
+                if: big != 0
+                    acc := 1000000000000000000U
+                ---
+                value[0] := acc
+                return: 1
+            ---
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: p0_first_mix
+
+# Writes a JSON string with ensure_ascii=False escapes, as json.dumps does. Paths reaching this function are
+# valid UTF-8 without NUL, so no sentinel byte is handled.
+fn: json_out (c.FILE@: out; char@: s) int
+    c.fputc(34, out)
+    size_t: i 0U
+    while: s[i] != 0
+        unsigned: b byte_at(s, i)
+        if: b = 34U
+            c.fputc(92, out)
+            c.fputc(34, out)
+        ---
+        if: b = 92U
+            c.fputc(92, out)
+            c.fputc(92, out)
+        ---
+        if: b = 10U
+            c.fprintf(out, "\\n")
+        ---
+        if: b = 13U
+            c.fprintf(out, "\\r")
+        ---
+        if: b = 9U
+            c.fprintf(out, "\\t")
+        ---
+        if: b = 8U
+            c.fprintf(out, "\\b")
+        ---
+        if: b = 12U
+            c.fprintf(out, "\\f")
+        ---
+        if: b < 32U && b != 8U && b != 9U && b != 10U && b != 12U && b != 13U
+            c.fprintf(out, "\\u%04x", (cast: (unsigned) b))
+        ---
+        if: b >= 32U && b != 34U && b != 92U
+            c.fputc((cast: (int) b), out)
+        ---
+        i := i + 1U
+    ---
+    c.fputc(34, out)
+    return: 0
+end: json_out
+
+# ---- the run ----
+
+# Python main body: arithmetic, checkpoints, expectations, the six fixtures, the report, then one stdout line.
+fn: p0_run (char@: base; char@: root) int
+    size_t@: arith c.calloc(1U, c.sizeof(c.size_t))
+    size_t@: cps c.calloc(1U, c.sizeof(c.size_t))
+    if: arith = 0 || cps = 0
+        return: 1
+    ---
+    if: p0_arithmetic(arith) != 0
+        c.fprintf(c.stderr, "p0_host_oracle: an arithmetic check failed\n")
+        return: 1
+    ---
+    if: p0_checkpoints(cps) != 0
+        c.fprintf(c.stderr, "p0_host_oracle: a checkpoint check failed\n")
+        return: 1
+    ---
+    char@: exp_path txt_cat(root, "\\tests\\parser\\current\\expectations.json")
+    size_t: dlen 0U
+    char@: data file_read(exp_path, @ dlen)
+    if: data = 0
+        c.fprintf(c.stderr, "p0_host_oracle: cannot read expectations.json\n")
+        return: 1
+    ---
+    size_t: dbeg 0U
+    size_t: dafter 0U
+    if: dj_document(data, dlen, @ dbeg, @ dafter) != 3
+        c.fprintf(c.stderr, "p0_host_oracle: expectations.json is not one JSON array\n")
+        return: 1
+    ---
+    # every entry needs a string path; the last entry with a basename wins
+    size_t: cap dlen + 1U
+    char@@: ent_name c.calloc(cap, sizeof(char@))
+    char@@: ent_path c.calloc(cap, sizeof(char@))
+    size_t@: ent_len c.calloc(cap, c.sizeof(c.size_t))
+    size_t@: ent_pos c.calloc(cap, c.sizeof(c.size_t))
+    if: ent_name = 0 || ent_path = 0 || ent_len = 0 || ent_pos = 0
+        return: 1
+    ---
+    size_t: ent_n 0U
+    size_t: row dj_ws(data, dlen, dbeg + 1U)
+    while: row < dafter && data[row] != 93
+        size_t: after_elem 0U
+        if: dj_span(data, dlen, row, @ after_elem) != 2
+            c.fprintf(c.stderr, "p0_host_oracle: an entry is not a JSON object\n")
+            return: 1
+        ---
+        char@: pstr 0
+        size_t: plen 0U
+        if: p0_member(data, dlen, row, "path", @ pstr, @ plen) != 0
+            c.fprintf(c.stderr, "p0_host_oracle: an entry lacks a string path\n")
+            return: 1
+        ---
+        char@: fx 0
+        char@: nm 0
+        p0_resolve(root, pstr, plen, @ fx, @ nm)
+        size_t: k 0U
+        int: found 0
+        while: k < ent_n && found = 0
+            if: c.strcmp(ent_name[k], nm) = 0
+                ent_path[k] := pstr
+                ent_len[k] := plen
+                ent_pos[k] := row
+                found := 1
+            ---
+            k := k + 1U
+        ---
+        if: found = 0
+            ent_name[ent_n] := nm
+            ent_path[ent_n] := pstr
+            ent_len[ent_n] := plen
+            ent_pos[ent_n] := row
+            ent_n := ent_n + 1U
+        ---
+        if: dj_array_next(data, dlen, after_elem, @ row) != 0
+            c.fprintf(c.stderr, "p0_host_oracle: expectations.json is not valid JSON\n")
+            return: 1
+        ---
+    ---
+    # the six fixtures, in the order of the script
+    char@@: fx_name c.calloc(6U, sizeof(char@))
+    char@@: fx_raw c.calloc(6U, sizeof(char@))
+    size_t@: fx_want c.calloc(6U, c.sizeof(c.size_t))
+    char@@: row_path c.calloc(6U, sizeof(char@))
+    size_t@: row_cp c.calloc(6U, c.sizeof(c.size_t))
+    size_t@: row_by c.calloc(6U, c.sizeof(c.size_t))
+    if: fx_name = 0 || fx_raw = 0 || fx_want = 0 || row_path = 0 || row_cp = 0 || row_by = 0
+        return: 1
+    ---
+    fx_name[0] := "string_mark_empty.lmx"
+    fx_raw[0] := "\"a{}b\""
+    fx_want[0] := 2U
+    fx_name[1] := "string_mark_character_number.lmx"
+    fx_raw[1] := "\"жёлтый{a}\""
+    fx_want[1] := 7U
+    fx_name[2] := "string_mark_non_bmp_character.lmx"
+    fx_raw[2] := "\"🙂{a}\""
+    fx_want[2] := 2U
+    fx_name[3] := "string_mark_c_prefix.lmx"
+    fx_raw[3] := "L\"ab{c}\""
+    fx_want[3] := 4U
+    fx_name[4] := "string_mark_triple.lmx"
+    fx_raw[4] := "\"\"\"a{b}\"\"\""
+    fx_want[4] := 4U
+    fx_name[5] := "string_mark_backslash_brace.lmx"
+    fx_raw[5] := "\"a\\{b}c\""
+    fx_want[5] := 3U
+    size_t: k 0U
+    while: k < 6U
+        size_t: rawlen c.strlen(fx_raw[k])
+        size_t: cp 0U
+        size_t: by 0U
+        if: p0_offsets(fx_raw[k], rawlen, @ cp, @ by) != 0
+            c.fprintf(c.stderr, "p0_host_oracle: a fixture has no brace\n")
+            return: 1
+        ---
+        if: cp != fx_want[k]
+            c.fprintf(c.stderr, "p0_host_oracle: a fixture coordinate differs\n")
+            return: 1
+        ---
+        size_t: idx p0_find(ent_name, ent_n, fx_name[k])
+        if: idx >= ent_n
+            c.fprintf(c.stderr, "p0_host_oracle: no entry for a fixture\n")
+            return: 1
+        ---
+        char@: fpath 0
+        char@: dummy 0
+        p0_resolve(root, ent_path[idx], ent_len[idx], @ fpath, @ dummy)
+        if: fpath[0] = 0
+            c.fprintf(c.stderr, "p0_host_oracle: a fixture path contains a NUL byte\n")
+            return: 1
+        ---
+        size_t: flen 0U
+        char@: fixture file_read(fpath, @ flen)
+        if: fixture = 0
+            c.fprintf(c.stderr, "p0_host_oracle: cannot read a fixture\n")
+            return: 1
+        ---
+        if: dj_utf8(fixture, flen) != 0
+            c.fprintf(c.stderr, "p0_host_oracle: a fixture is not UTF-8\n")
+            return: 1
+        ---
+        if: p0_contains(fixture, flen, fx_raw[k], rawlen) = 0
+            c.fprintf(c.stderr, "p0_host_oracle: the raw token is not in a fixture\n")
+            return: 1
+        ---
+        size_t: sl 0U
+        char@: sv 0
+        if: p0_member(data, dlen, ent_pos[idx], "stdout_exact", @ sv, @ sl) != 0
+            c.fprintf(c.stderr, "p0_host_oracle: an entry lacks a string stdout_exact\n")
+            return: 1
+        ---
+        size_t: got 0U
+        if: p0_first_mix(sv, sl, @ got) = 0
+            c.fprintf(c.stderr, "p0_host_oracle: no MIX at number in stdout_exact\n")
+            return: 1
+        ---
+        if: got != fx_want[k]
+            c.fprintf(c.stderr, "p0_host_oracle: a MIX at number differs from the fixture\n")
+            return: 1
+        ---
+        row_path[k] := ent_path[idx]
+        row_cp[k] := cp
+        row_by[k] := by
+        k := k + 1U
+    ---
+    # report: written only after every check has passed
+    char@: stamp gen_stamp()
+    char@: report_path txt_cat(base, "\\validation\\p0_host_report.json")
+    c.FILE@: fout os_file_open(report_path, "w")
+    if: fout = 0
+        c.fprintf(c.stderr, "p0_host_oracle: cannot write p0_host_report.json\n")
+        return: 1
+    ---
+    c.fprintf(fout, "{\n")
+    c.fprintf(fout, "  \"generated_utc\": \"%s\",\n", stamp)
+    c.fprintf(fout, "  \"status\": \"HOST_ORACLE_PASS\",\n")
+    c.fprintf(fout, "  \"runtime\": \"LMX host arithmetic and inspection of supplied fixtures only\",\n")
+    c.fprintf(fout, "  \"two_edit_combinations\": %zu,\n", arith[0])
+    c.fprintf(fout, "  \"checkpoint_combinations\": %zu,\n", cps[0])
+    c.fprintf(fout, "  \"coordinate_fixture_checks\": [\n")
+    size_t: w 0U
+    while: w < 6U
+        c.fprintf(fout, "    {\n")
+        c.fprintf(fout, "      \"fixture\": ")
+        json_out(fout, row_path[w])
+        c.fprintf(fout, ",\n")
+        c.fprintf(fout, "      \"source_token_codepoints\": %zu,\n", row_cp[w])
+        c.fprintf(fout, "      \"source_token_utf8_bytes\": %zu,\n", row_by[w])
+        c.fprintf(fout, "      \"existing_expected_p0\": %zu\n", fx_want[w])
+        if: w + 1U < 6U
+            c.fprintf(fout, "    },\n")
+        else:
+            c.fprintf(fout, "    }\n")
+        ---
+        w := w + 1U
+    ---
+    c.fprintf(fout, "  ],\n")
+    c.fprintf(fout, "  \"not_run\": [\n")
+    c.fprintf(fout, "    \"LMX case execution\",\n")
+    c.fprintf(fout, "    \"production P0 parser\",\n")
+    c.fprintf(fout, "    \"incremental node reuse\",\n")
+    c.fprintf(fout, "    \"Message execution\"\n")
+    c.fprintf(fout, "  ]\n")
+    c.fprintf(fout, "}\n")
+    int: bad c.ferror(fout) != 0
+    if: c.fclose(fout) != 0
+        bad := 1
+    ---
+    if: bad != 0
+        c.fprintf(c.stderr, "p0_host_oracle: cannot write p0_host_report.json\n")
+        return: 1
+    ---
+    c.fprintf(c.stdout, "{\"status\": \"HOST_ORACLE_PASS\", \"two_edit_combinations\": %zu, \"checkpoint_combinations\": %zu, \"coordinate_fixtures\": 6}\n", arith[0], cps[0])
+    return: 0
+end: p0_run
+
+# Command line: the script takes no arguments; BASE is the docs/com.mtk.map folder of this executable, PROJECT two levels up.
+fn: p0_cli (int: argc; char@@: argv) int
+    char@: full os_self()
+    size_t: full_bytes 0U
+    if: full = 0 && argc > 0
+        if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+            full := 0
+        ---
+    ---
+    if: full = 0
+        c.fprintf(c.stderr, "Cannot resolve the executable path.\n")
+        return: 1
+    ---
+    char@: validation os_path_dirname(full)
+    char@: base os_path_dirname(validation)
+    char@: docs os_path_dirname(base)
+    char@: root os_path_dirname(docs)
+    c.free(full)
+    int: rc p0_run(base, root)
+    return: rc
+end: p0_cli
+
+os:
+    win:
+        include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: text 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                return: 0
+            return: text
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            if: wide = 0
+                return: 0
+            unsigned: got c.GetCurrentDirectoryW(count, wide)
+            char@: text 0
+            if: got != 0U && got < count
+                text := os_from_native((cast: (@) wide))
+            c.free(wide)
+            return: text
+        end: os_cwd
+        fn: os_self () char@
+            unsigned: cap 260U
+            unsigned: n 0U
+            c.WCHAR@: w 0
+            char@: s 0
+            while: cap < 65536U
+                w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
+                if: w = 0
+                    return: 0
+                ---
+                n := c.GetModuleFileNameW(0, w, cap)
+                if: n > 0U && n < cap
+                    s := os_from_native((cast: (@) w))
+                    c.free(w)
+                    return: s
+                ---
+                c.free(w)
+                if: n = 0U
+                    return: 0
+                ---
+                cap := 2U * cap
+            return: 0
+        end: os_self
+        fn: os_filetime () size_t
+            char@: raw c.malloc(16U)
+            if: raw = 0
+                return: 0U
+            ---
+            c.GetSystemTimeAsFileTime((cast: (@) raw))
+            size_t: v 0U
+            size_t: k 8U
+            while: k > 0U
+                k := k - 1U
+                v := v * 256U + (cast: (size_t) byte_at(raw, k))
+            ---
+            c.free(raw)
+            return: v
+        end: os_filetime
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            int: argc 0
+            c.WCHAR@@: wide c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+            if: wide = 0 || argc < 1
+                return: 1
+            char@@: argv c.calloc((cast: (size_t) argc), sizeof(char@))
+            if: argv = 0
+                c.LocalFree(wide)
+                return: 1
+            int: i 0
+            while: i < argc
+                if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
+                    break
+                i := i + 1
+            ---
+            int: rc 1
+            if: i = argc
+                rc := p0_cli(argc, argv)
+            while: i > 0
+                i := i - 1
+                c.free(argv[i])
+            ---
+            c.free(argv)
+            c.LocalFree(wide)
+            return: rc
+        end: main
+    default:
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: os_self () char@
+            return: 0
+        end: os_self
+        fn: os_filetime () size_t
+            return: 0U
+        end: os_filetime
+        fn: main (int: argc; char@@: argv) int
+            return: p0_cli(argc, argv)
+        end: main
+end: os

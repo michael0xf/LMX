@@ -1,0 +1,29 @@
+# Witness: head_signature_refused -- приёмник с одним формалом получает лишний: отказ 5, touch() не вычисляется.
+# Перевод (правило 48, попытка 2): fn БЕЗ ТЕЛА (как в оригинале) — пустое тело.
+@: Observed (
+    int: effects 0
+    int: before 0
+    int: after 0
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 7
+    )
+)
+@: main_case (
+    @: Holder (
+        int: value
+        return: int
+        missing(
+        )
+    )
+    main:
+        int: k 0
+        Observed\before := 1
+        Holder\missing(TouchArea\touch())
+        Observed\after := 1
+    end: main
+)
+main_case\main()

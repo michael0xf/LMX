@@ -1,0 +1,28 @@
+# CONTROL for head_arity_refused: step принимает формал; тот же вызов проходит: effects 1.
+@: Observed (
+    int: effects 0
+    int: got 0
+)
+@: Holder (
+    int: v
+    return: int
+    step(
+        v := Observed\effects + 1
+        Observed\effects := v
+        return: v
+    )
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 7
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\got := Holder\step(TouchArea\touch())
+    end: main
+)
+main_case\main()

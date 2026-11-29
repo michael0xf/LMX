@@ -1,0 +1,21 @@
+path	name	base	attempt	values	class	route	minimal_example
+selfbuild/tests/graph/send_in_fn.lm3	send_in_fn.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/slot_atom_copy.lm3	slot_atom_copy.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 24: int: copied_number main\data\copied_number
+selfbuild/tests/graph/slot_atom_lexical.lm3	slot_atom_lexical.lm3	PASS	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 19: data\seen := patch_case\patch(9)
+selfbuild/tests/graph/slot_atom_replace.lm3	slot_atom_replace.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 21: int: first main\data\first
+selfbuild/tests/graph/slot_atom_rhs.lm3	slot_atom_rhs.lm3	run 3	run 3	нет .expected	B	код 3 не локализован: удаление корневых путевых записей, дубля calls и объявления Holder ответа не меняет (открытый вопрос)	не найден
+selfbuild/tests/graph/slot_bounds_rhs_refused.lm3	slot_bounds_rhs_refused.lm3	run 3	run 3	нет .expected	B	правило 22: путевая запись в корне Holder\Slots[1] := … (код вне тела) даёт 3; без неё PASS (контроль slot_bounds_rhs_refused.nohold.lm3); в теле main PASS, граница не наблюдается	строка 11: Holder\Slots[1] := merge(Holder\Choices[rhs_case\rhs()])
+selfbuild/tests/graph/slot_fact_growth.lm3	slot_fact_growth.lm3	PASS	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 27: data\sum := data\sum + \p
+selfbuild/tests/graph/slot_typed_refused.lm3	slot_typed_refused.lm3	run 3	run 3	нет .expected	B	правило 18: индексная запись State\Typed[0] := @j в теле main даёт 3 (проверено по отдельности; State\B тоже 3); корневые записи тоже 3	в теле: State\Typed[0] := @j (файл slot_typed_refused.only_addr.lm3)
+selfbuild/tests/graph/slot_typed_rhs_refused.lm3	slot_typed_rhs_refused.lm3	run 3	run 3	нет .expected	B	код 3 не локализован: правило 12 проверено (@A: p дает тот же 3); корневые записи и дубликат не меняют ответ (открытый вопрос)	не найден
+selfbuild/tests/graph/struct_actual_declaration.lm3	struct_actual_declaration.lm3	run 3	run 3	нет .expected	B	правила 9/22 (именованная запись Name: не переписана)	строка 21: Counter:
+selfbuild/tests/graph/struct_actual_default_suppressed.lm3	struct_actual_default_suppressed.lm3	run 3	run 3	нет .expected	B	правила 9/22 (именованная запись Name: не переписана)	строка 16: Counter:
+selfbuild/tests/graph/struct_actual_named_data.lm3	struct_actual_named_data.lm3	run 3	run 3	нет .expected	B	правила 9/22 (именованная запись Name: не переписана)	строка 20: Box:
+selfbuild/tests/graph/struct_actual_named_unknown_refused.lm3	struct_actual_named_unknown_refused.lm3	run 3	run 3	нет .expected	B	правила 9/22 (именованная запись Name: не переписана)	строка 19: Box:
+selfbuild/tests/graph/struct_index.lm3	struct_index.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 58: int: v_first main\data\first
+selfbuild/tests/graph/struct_index_admit.lm3	struct_index_admit.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 13: int: seen main\data\S\j
+selfbuild/tests/graph/struct_index_range.lm3	struct_index_range.lm3	run 7	run 7	нет .expected	B	правило 18 (путь data\ не определён)	строка 14: int: t main\data\t
+selfbuild/tests/graph/struct_launch_args.lm3	struct_launch_args.lm3	run 5	run 5	нет .expected	B	правило 18 (путь data\ не определён)	строка 21: int: seen main\data\seen
+selfbuild/tests/graph/struct_launch_given.lm3	struct_launch_given.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 17: data\x := data\x + 10
+selfbuild/tests/graph/struct_launch_literal.lm3	struct_launch_literal.lm3	run 3	run 3	нет .expected	B	правила 9/22 (именованная запись Name: не переписана)	строка 15: Observed:
+selfbuild/tests/graph/struct_launch_method.lm3	struct_launch_method.lm3	PASS	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 15: Own(int: n 5; data\n := data\n + 1)

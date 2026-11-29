@@ -10,7 +10,8 @@ selfbuild/tests/graph/select_w_e_two_decls.lm3	select_w_e_two_decls.lm3	run 3	PA
 selfbuild/tests/graph/select_whole_w.lm3	select_whole_w.lm3	PASS	run 5	нет .expected	B	код/фаза/значения: база PASS, попытка run 5; нет .expected	не локализован (старые формы не найдены)
 selfbuild/tests/graph/selector_admission.lm3	selector_admission.lm3	PASS	run 5	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 13: node\calls := node\calls + 1
 selfbuild/tests/graph/selector_admission_missing.lm3	selector_admission_missing.lm3	run 4	run 5	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 10: node\calls := node\calls + 1
-selfbuild/tests/graph/selector_call_heads.lm3	selector_call_heads.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/selector_call_heads.lm3	selector_call_heads.lm3	PASS	PASS	значения совпали: 11, 12, 13	A	правило 9: Box сама является областью (Box(int: x; return: int; pick(return: x + 1))), пути прежние; правило 1 во второй версии не применяется
+ame), 9 (область в DATA записи Box); прежний A был ошибкой: fn: внутри скобок не проверялся	-
 selfbuild/tests/graph/selector_collision.lm3	selector_collision.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
 selfbuild/tests/graph/selector_colon.lm3	selector_colon.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 17: int: called data\effects
 selfbuild/tests/graph/selector_component.lm3	selector_component.lm3	PASS	PASS	значения совпали	A	-	-

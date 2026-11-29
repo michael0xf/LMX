@@ -24,12 +24,14 @@ OLD = [
     ("private", r"\bprivate:", "правило 13/20 (private: не переписан)"),
     ("data", r"\bdata\\", "правило 18 (путь data\\ не определён)"),
     ("shared", r"\bshared\\|\bnode\b", "правило 16/21 (node или shared-состояние)"),
-    ("fn", r"^\s*fn:", "правила 1–3 (fn: не переписан)"),
-    ("sub", r"^\s*sub:", "правила 1–3 (sub: не переписан)"),
+    ("fn", r"(?<![\w.])fn:", "правила 1–3 (fn: не переписан)"),
+    ("sub", r"(?<![\w.])sub:", "правила 1–3 (sub: не переписан)"),
     ("rootblock", r"^\($", "правила 9/22 (корневой блок `(` не переписан)"),
     ("typed", r"^\s*@: \w+ \w+", "правило 12 (@: имя Тип не переписан)"),
     ("call", r"^\s*call[:(]|:=:", "вызов call: или :=: (правило 18, форма не переписана)"),
-    ("dynamic", r"\bdynamic\b", "правило 17 (dynamic)"),
+    ("record", r"^[A-Z][A-Za-z_0-9]*:\s*$", "правила 9/22 (именованная запись Name: не переписана)"),
+    ("typed_inline", r"@:\s+[a-z_][A-Za-z_0-9]*\s+[A-Z][A-Za-z_0-9]*\b", "правило 12 (@: имя Тип внутри записи не переписан)"),
+    ("dynamic", r"\bdynamic\b","правило 17 (dynamic)"),
 ]
 
 
@@ -80,6 +82,7 @@ def main():
     att_dir.mkdir(parents=True, exist_ok=True)
     names = [Path(r["path"]).name for r in cards]
     subprocess.run(["python", "-I", "-B", str(CONV), str(att_dir)] + names, cwd=str(GRAPH), capture_output=True)
+    sys.path.insert(0, str(HERE))
     import rule16
     for n in names:
         ap = att_dir / n

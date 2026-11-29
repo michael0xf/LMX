@@ -18,7 +18,8 @@
 | select_whole_w.lm3 | PASS | run 5 | нет .expected | B | код/фаза/значения: база PASS, попытка run 5; нет .expected | не локализован (старые формы не найдены) |
 | selector_admission.lm3 | PASS | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 13: node\calls := node\calls + 1 |
 | selector_admission_missing.lm3 | run 4 | run 5 | нет .expected | B | правило 16/21 (node или shared-состояние) | строка 10: node\calls := node\calls + 1 |
-| selector_call_heads.lm3 | PASS | PASS | значения совпали | A | - | - |
+| selector_call_heads.lm3 | PASS | PASS | значения совпали: 11, 12, 13 | A | правило 9: Box сама является областью (Box(int: x; return: int; pick(return: x + 1))), пути прежние; правило 1 во второй версии не применяется | None |
+| - | None | None | None | None | None | None |
 | selector_collision.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
 | selector_colon.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: int: called data\effects |
 | selector_component.lm3 | PASS | PASS | значения совпали | A | - | - |
@@ -31,7 +32,7 @@
 ## Классы A в batches
 
 - 681466f9da0e6a4e0a8217c5ea026c16b0fbea8560cd0ceddf724cd2af69f2f8  batches/g7/selfbuild/tests/graph/select_required_default.lm3
-- 574e82529b3e3d12b14c49919dc7eab2e2526b8d46d31d8bfeebd53815033ce6  batches/g7/selfbuild/tests/graph/selector_call_heads.lm3
+- 219157a09e3188b2b0a9855ec62c44a72687f464d52c4c1ba289bff3873d7b66  batches/g7/selfbuild/tests/graph/selector_call_heads.lm3
 - e5d4a78de97eaeefa889c8394294d17b3e8e60c03c551ceaa6eeff1b47aff0fe  batches/g7/selfbuild/tests/graph/selector_component.lm3
 - 80ca2af4dee75a226d03ab7cd878090176dca4b94d0a68911fd6e4f99ba38e45  batches/g7/selfbuild/tests/graph/selector_lookahead.lm3
 - 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  batches/g7/selfbuild/tests/graph/send_exit.lm3
@@ -54,7 +55,7 @@
 - 9b9bd7ee6e56f33b339d56067c16d80ad94b40b14ad530a5d27b675efd6875d1  part6/attempts/g7/select_whole_w.lm3  (класс B)
 - d0cb520c161d0bbdee8c4865c4d50c82572f82bf6c6d12d9a0c02280ef17bce8  part6/attempts/g7/selector_admission.lm3  (класс B)
 - 1e9fe813dfeb084f0198fe975c9feccd1cceecdfdec18d9bb811c28a84309541  part6/attempts/g7/selector_admission_missing.lm3  (класс B)
-- 574e82529b3e3d12b14c49919dc7eab2e2526b8d46d31d8bfeebd53815033ce6  part6/attempts/g7/selector_call_heads.lm3  (класс A)
+- 219157a09e3188b2b0a9855ec62c44a72687f464d52c4c1ba289bff3873d7b66  part6/attempts/g7/selector_call_heads.lm3  (класс A)
 - 3358da39c15f888370ff2d8d869a2bbfbe11a45f851487b2ca364c626bf776d2  part6/attempts/g7/selector_collision.lm3  (класс B)
 - 6d40b20edc9d5381f19dcbf37b41cd64dc47fac4b67b75f2f957dceb03db9ee0  part6/attempts/g7/selector_colon.lm3  (класс B)
 - e5d4a78de97eaeefa889c8394294d17b3e8e60c03c551ceaa6eeff1b47aff0fe  part6/attempts/g7/selector_component.lm3  (класс A)
@@ -63,4 +64,4 @@
 - c97cd1d36cf6762ebce37fe939a2858793db8e3ccfb5ab5a99826b6a554f6642  part6/attempts/g7/selector_root.lm3  (класс B)
 - 09bb19ee47e0a0e1a5d67bba9d226a457f0b2b05609fcfcd6d62844968db6558  part6/attempts/g7/self_record_dispatch.lm3  (класс B)
 - 62bc63c062c318e75cc03bef1cdf8d09250664b9ef996321def31c2ad0486b4a  part6/attempts/g7/send_exit.lm3  (класс A)
-- 1e7719592ac76b36c4c8942ac7a3dcf3f57b9aa43e3a3408d4df86a1b718f16b  part6/attempts/g7/decision.tsv
+- 90cbc758e70f3246dde42876501b1731f4b65c7143b5368506e25f6e11b74135  part6/attempts/g7/decision.tsv

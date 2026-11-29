@@ -1,0 +1,31 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    A(int: value 1)
+    B(int: value 7)
+    Slots(A)
+    int: seen 0
+    main:
+        @: patch_case (
+            int: A
+            return: int
+            patch:
+                Slots[0] := B
+                return: Slots[0]\value
+            end: patch
+        )
+        data\seen := patch_case\patch(9)
+    end: main
+)
+main_case\main()
+int: seen main\data\seen
+
+@: observe_case (
+    observe:
+        Observed\seen := seen
+    end: observe
+)
+observe_case\observe()
+

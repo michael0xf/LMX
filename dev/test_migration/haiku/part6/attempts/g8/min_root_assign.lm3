@@ -1,0 +1,7 @@
+int: after 0
+after := 1
+@: main_case (
+    main:
+    end: main
+)
+main_case\main()

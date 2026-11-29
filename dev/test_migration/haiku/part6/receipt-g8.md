@@ -1,60 +1,60 @@
-# Расписка Haiku: part 6, партия g8 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g8 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 20 (A 1, B 19, C 0); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 1, B 19, C 0; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| send_in_fn.lm3 | A | Q-A | fn:4,6 |
-| slot_atom_copy.lm3 | B | Q-E | sub:1,27 data:22,23,24,26,29,31 main:1,21 |
-| slot_atom_lexical.lm3 | B | Q-N | fn:12 sub:6,19 node:20 data:15,17 main:6,16 root_block:2 |
-| slot_atom_replace.lm3 | B | Q-E | sub:2 data:19,20,21 main:2,18 |
-| slot_atom_rhs.lm3 | B | Q-N | fn:10 sub:17 node:11,12,18,19 main:17,21 root_block:2 |
-| slot_bounds_rhs_refused.lm3 | B | Q-N | fn:4 node:5 |
-| slot_fact_growth.lm3 | B | Q-N | sub:9,38 node:39 data:28,31,32,34,35,36 main:9,33 root_block:3 |
-| slot_typed_refused.lm3 | B | Q-N | sub:15 node:16 main:15,18 root_block:3 |
-| slot_typed_rhs_refused.lm3 | B | Q-N | fn:12 sub:19 node:13,20,21 main:19,24 root_block:2 |
-| struct_actual_declaration.lm3 | B | Q-N | fn:12 node:13,26,28 |
-| struct_actual_default_suppressed.lm3 | B | Q-N | fn:7 node:8 |
-| struct_actual_named_data.lm3 | B | Q-N | fn:11 node:12,25,27 |
-| struct_actual_named_unknown_refused.lm3 | B | Q-N | fn:10 node:11,23,25 |
-| struct_index.lm3 | B | Q-E | fn:36 sub:5 data:51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72 main:5,50 |
-| struct_index_admit.lm3 | B | Q-E | sub:3 data:11 main:3,10 |
-| struct_index_range.lm3 | B | Q-E | sub:4 data:12 main:4,11 |
-| struct_launch_args.lm3 | B | Q-E | fn:10 sub:5 data:15 main:5,14 |
-| struct_launch_given.lm3 | B | Q-D | data:1,17 |
-| struct_launch_literal.lm3 | B | Q-D | fn:28 data:6 |
-| struct_launch_method.lm3 | B | Q-N | fn:21 sub:15,33 node:34 data:1,16,17,27,29,30,31 main:15,28 root_block:2 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| send_in_fn.lm3 | PASS | PASS | значения совпали | A | - | - |
+| slot_atom_copy.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 24: int: copied_number main\data\copied_number |
+| slot_atom_lexical.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 19: data\seen := patch_case\patch(9) |
+| slot_atom_replace.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: int: first main\data\first |
+| slot_atom_rhs.lm3 | run 3 | run 3 | нет .expected | B | код 3 не локализован: удаление корневых путевых записей, дубля calls и объявления Holder ответа не меняет (открытый вопрос) | не найден |
+| slot_bounds_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 22: путевая запись в корне Holder\Slots[1] := … (код вне тела) даёт 3; без неё PASS (контроль slot_bounds_rhs_refused.nohold.lm3); в теле main PASS, граница не наблюдается | строка 11: Holder\Slots[1] := merge(Holder\Choices[rhs_case\rhs()]) |
+| slot_fact_growth.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 27: data\sum := data\sum + \p |
+| slot_typed_refused.lm3 | run 3 | run 3 | нет .expected | B | правило 18: индексная запись State\Typed[0] := @j в теле main даёт 3 (проверено по отдельности; State\B тоже 3); корневые записи тоже 3 | в теле: State\Typed[0] := @j (файл slot_typed_refused.only_addr.lm3) |
+| slot_typed_rhs_refused.lm3 | run 3 | run 3 | нет .expected | B | код 3 не локализован: правило 12 проверено (@A: p дает тот же 3); корневые записи и дубликат не меняют ответ (открытый вопрос) | не найден |
+| struct_actual_declaration.lm3 | run 3 | run 3 | нет .expected | B | правила 9/22 (именованная запись Name: не переписана) | строка 21: Counter: |
+| struct_actual_default_suppressed.lm3 | run 3 | run 3 | нет .expected | B | правила 9/22 (именованная запись Name: не переписана) | строка 16: Counter: |
+| struct_actual_named_data.lm3 | run 3 | run 3 | нет .expected | B | правила 9/22 (именованная запись Name: не переписана) | строка 20: Box: |
+| struct_actual_named_unknown_refused.lm3 | run 3 | run 3 | нет .expected | B | правила 9/22 (именованная запись Name: не переписана) | строка 19: Box: |
+| struct_index.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 58: int: v_first main\data\first |
+| struct_index_admit.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 13: int: seen main\data\S\j |
+| struct_index_range.lm3 | run 7 | run 7 | нет .expected | B | правило 18 (путь data\ не определён) | строка 14: int: t main\data\t |
+| struct_launch_args.lm3 | run 5 | run 5 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: int: seen main\data\seen |
+| struct_launch_given.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: data\x := data\x + 10 |
+| struct_launch_literal.lm3 | run 3 | run 3 | нет .expected | B | правила 9/22 (именованная запись Name: не переписана) | строка 15: Observed: |
+| struct_launch_method.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 15: Own(int: n 5; data\n := data\n + 1) |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
-- e4b339faee0b18959fdc581e0068eef7f2ce778c1ae488abc8c9cea4d160f264  selfbuild/tests/graph/send_in_fn.lm3
-- 3223032d6d5e5585dab63e068ebec4699375dc21d07bd1b61428c07e51e6c024  selfbuild/tests/graph/slot_atom_copy.lm3
-- 083c34aa286ee3d4c47ce642e12c2e8b674579325002c3dbd53224b2e857e64f  selfbuild/tests/graph/slot_atom_lexical.lm3
-- 372df74bfae3f06cb8e31b2e9255e6f96fcbf4ed9f3e767e2e1aab9d56e7d942  selfbuild/tests/graph/slot_atom_replace.lm3
-- 281b4879b8ecb627d9e793c2efe78d1589e24816691b5666d24f0320f6c15ec9  selfbuild/tests/graph/slot_atom_rhs.lm3
-- 11c9d71523478ea9fca3cdfd15f08b049efa9937820dce7aa68170d0d0fc063a  selfbuild/tests/graph/slot_bounds_rhs_refused.lm3
-- 45075c1e4c488a56c71454ca90c192bee000b4fc3b227462e4f8c6d967cca572  selfbuild/tests/graph/slot_fact_growth.lm3
-- 7f3b9886a9c609339a0c256c11dd0378a5a9976f0aa50c1d2dc26679068de11a  selfbuild/tests/graph/slot_typed_refused.lm3
-- 83098f6797845a063a9140f408b723bbebc263ef6dd5d3e4199feb8eff5fbc15  selfbuild/tests/graph/slot_typed_rhs_refused.lm3
-- f79a67d8da5186f802a2039d14653699bef60721cf60e1364ee0bf25d35050b2  selfbuild/tests/graph/struct_actual_declaration.lm3
-- b8afb6587067f427394c20d120ef26c1c236c4447263f6b8ed8cf629e270366b  selfbuild/tests/graph/struct_actual_default_suppressed.lm3
-- abe2894d04208e974d3edb9273fd1b9e303802122cd984e800aaeaf2cf5c3e52  selfbuild/tests/graph/struct_actual_named_data.lm3
-- 2decd4a413a4c30a4d2acf8a868bb54039b4a01a3e2b9006fd0ce41abf9bf0cd  selfbuild/tests/graph/struct_actual_named_unknown_refused.lm3
-- 40f2d6a7c1e7f29ee5ad4eda523c61abb026a02b115ccaab9589208b17d1572e  selfbuild/tests/graph/struct_index.lm3
-- 5150ccf5883a2b9ea30bb5952838b59cab566a4210b533744f814ba1f108a85d  selfbuild/tests/graph/struct_index_admit.lm3
-- 31c60cb0229e03eef948501d94db04cd0cc47479249df635e5fe4f05e1b826b4  selfbuild/tests/graph/struct_index_range.lm3
-- a19f156d746e9186f7828b9f15550fcb9b5f14aff35e6e27bec9f08e392fa3fa  selfbuild/tests/graph/struct_launch_args.lm3
-- 2224fd41c95967d98db5b4845b39ce71da906b1d859d8710454458a90f73b455  selfbuild/tests/graph/struct_launch_given.lm3
-- a03ce7af86227a726029a560c3ec798ecbd90741c098a55557b510223b82b21f  selfbuild/tests/graph/struct_launch_literal.lm3
-- 4decf05733a301febd991fb788b494497538e02b01a96070995e5d20d2980c38  selfbuild/tests/graph/struct_launch_method.lm3
-- 2b5c704ba607fa78acbb559f6e85a6bf4bea8933f9603ffd8d245d1197fe6385  dev/test_migration/haiku/batches/g8/selfbuild/tests/graph/send_in_fn.lm3
+- e6c1b8a1bbf61c9fb7ce1d8aed23119a69dcefd37ebca7d2b527e13a5dd023a4  batches/g8/selfbuild/tests/graph/send_in_fn.lm3
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-A: механический перенос fn: в область (класс A)
-- Q-D: путь data\ с неоднозначным Structure (правило 18; класс B по данным правила B)
-- Q-E: вход sub: main или main() (правило 22)
-- Q-N: node из перенесённого тела (правило 21)
+
+## Попытки (SHA-256)
+
+- e6c1b8a1bbf61c9fb7ce1d8aed23119a69dcefd37ebca7d2b527e13a5dd023a4  part6/attempts/g8/send_in_fn.lm3  (класс A)
+- 36bc73da6d2f2e6d21bbaa0ff9005e55a54416243b7f268ed76d8473ddf6ce68  part6/attempts/g8/slot_atom_copy.lm3  (класс B)
+- 61b91ac636474179aa235cf13abf5ffeaad056a1a0caf9e5cb44bc9f792ea2bc  part6/attempts/g8/slot_atom_lexical.lm3  (класс B)
+- 20a5fa56c238308a18d080f244dcba78819a23d55e6aea5b969ed00829ccc28c  part6/attempts/g8/slot_atom_replace.lm3  (класс B)
+- 1201f9f91fb3d2e415890811b90371ecf1565d8c8949473b4962c50a55588f46  part6/attempts/g8/slot_atom_rhs.lm3  (класс B)
+- ab9f28f5e7549065886fc135c03e1cda90a0713b80d6be80b78524b970bf189b  part6/attempts/g8/slot_bounds_rhs_refused.lm3  (класс B)
+- 65dc7b7e86827f27e8227c309f0d4b56fec1d46402c82a5821672c722fb2b95f  part6/attempts/g8/slot_fact_growth.lm3  (класс B)
+- 450978e61b0b27ae296109e01b132a13ac754953eba7ae355d82f75f3228a9b6  part6/attempts/g8/slot_typed_refused.lm3  (класс B)
+- 8cb37872f7f6dcfe0ea82aac60d03cf10ec381316ceb0d596406a6674d419592  part6/attempts/g8/slot_typed_rhs_refused.lm3  (класс B)
+- d8ddbdf5f16d67579810901a6a988ea80d1499f69880c59b037621a4f4c3c202  part6/attempts/g8/struct_actual_declaration.lm3  (класс B)
+- b63559af925a25dbd499e9c0785db05a5c74ba91e2282348bee8ad7e6a707fba  part6/attempts/g8/struct_actual_default_suppressed.lm3  (класс B)
+- 455b4754c356dfad415eb0f5fc1a9ebeead6338ba1ab36c7b3797ec473f156d2  part6/attempts/g8/struct_actual_named_data.lm3  (класс B)
+- 66315502719aec0829f5572798e73e4dcdb974016a7b4f614f1710490afc5643  part6/attempts/g8/struct_actual_named_unknown_refused.lm3  (класс B)
+- 00d6fc0c6eab0d7c378e5c65b0da40ab6fb04b79b353edbe1cfe63b8c1cf0fa7  part6/attempts/g8/struct_index.lm3  (класс B)
+- 565f82fa9353a4f58c6986950974d9eec67cab93418947cac655971cc0f7baaf  part6/attempts/g8/struct_index_admit.lm3  (класс B)
+- 830c43e23b658b2108712ff29329dc346ee4655146e5e38eb1a8a434e9178723  part6/attempts/g8/struct_index_range.lm3  (класс B)
+- dd0682becb3d17f80d9e3cb123b1e556051de10a9eb60f1222c5f324e937713c  part6/attempts/g8/struct_launch_args.lm3  (класс B)
+- e3682454197292158d80103210be20c3affe204fca3b6ccf2259eb59031cf2ac  part6/attempts/g8/struct_launch_given.lm3  (класс B)
+- 545afaafc373cddce0cd2f133eef41e3ec926bd103433aeff32e5e2e49396597  part6/attempts/g8/struct_launch_literal.lm3  (класс B)
+- f2cecf0c1f3c8a0f4fc62f16be697be141ff797e6616e78b5086e88149575318  part6/attempts/g8/struct_launch_method.lm3  (класс B)
+- d1451703aeb9b5058919fd9aaad0f0a8e6e1bbd60719c77af1d49abc759ff9dd  part6/attempts/g8/decision.tsv

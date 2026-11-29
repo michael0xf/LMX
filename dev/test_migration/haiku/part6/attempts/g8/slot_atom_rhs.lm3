@@ -1,0 +1,27 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: calls 0
+    int: calls 0
+    int: seen 0
+)
+int: seen 0
+@: Holder (A(int: value 1); B(int: value 7); C(int: value 9); Choices((int: value 7)); Slots(A))
+@: rhs_case (
+    return: int
+    rhs:
+        Observed\Holder[0] := Observed\Holder\C
+        Observed\calls := Observed\calls + 1
+        return: 0
+    end: rhs
+)
+Holder\Slots[0] := merge(Holder\Choices[rhs_case\rhs()])
+seen := Holder\Slots[0]\value
+
+@: main_case (
+    main:
+        Observed\calls := Observed\calls
+        Observed\seen := seen
+    end: main
+)
+main_case\main()
+

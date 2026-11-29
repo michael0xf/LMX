@@ -1,0 +1,24 @@
+# book #selection-examples: W and E both fit one declaration: two candidates, ambiguity (the book, #declaration-selection); nothing runs.
+@: Observed (
+    int: seen 0
+)
+@: Model ()
+@: f_case (
+    @Model: s
+    @Model: t
+    return: int
+    f:
+        Observed\seen := 1
+        return: 1
+    end: f
+)
+@: main_case (
+    A(int: x 1)
+    B(int: y 2)
+    S(@A: s; @B: t)
+    main:
+        f_case\f(S)
+    end: main
+)
+main_case\main()
+

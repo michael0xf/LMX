@@ -10,7 +10,7 @@
         return: a
     end: f
 )
-@: f_case (
+@: f2_case (
     int: a
     required: int: b
     return: int

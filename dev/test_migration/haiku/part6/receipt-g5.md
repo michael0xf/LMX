@@ -12,19 +12,19 @@
 | requirement_at_use_ok.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x) |
 | requirement_at_use_refused.lm3 | run 4 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x) |
 | retained_declaration_rhs_write.lm3 | run 3 | run answered 3 | answer 3 unchanged after removing data line | B | rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing the data line keeps 3) | line of Main: record (unconverted) |
-| root_callable_before_line.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
+| root_callable_before_line.lm3 | PASS | run 3 | нет .expected | B | раннее обращение из R0 (-51): P_case объявлен ниже вызова int: got P_case\P(); при переносе области выше вызова PASS (d53/root_callable_above.check.lm3) | int: got P_case\P() выше @: P_case |
 | root_closed_names.lm3 | PASS | PASS | значения совпали | A | - | - |
 | root_computed_early_refused.lm3 | run 3 | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 22: fn: Prepared |
 | root_computed_namespace.lm3 | PASS | PASS | значения совпали | B | правило 18 (путь data\ не определён) | строка 24: int: made_calls make\data\calls |
 | root_frame_snapshots.lm3 | PASS | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; code changed: base PASS, attempt run answered 3 | not localized after rule 16 |
 | root_occurrence_index.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 11: int: seen data\[1]x |
 | root_repeat_refused.lm3 | PASS | PASS | значения совпали | A | rule 15: comment quoted node[0] and shared path replaced | - |
-| saved_address.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
+| saved_address.lm3 | PASS | run 3 | нет .expected | B | ограничение: корневое объявление ссылочного места @int: p (с @i или 0) даёт 3; в записи R проходит (d53/ref_decl_record.min.lm3); база PASS со старой формой @: p int @i | @int: p 0 в корне (d53/ref_decl_root.min.lm3) |
 | sc_nested_emitted_body.lm3 | run 4 | run answered 4 | after rule 16: run answered 4 | B | rule 16 applied; правило 12 (@: имя Тип не переписан) | line 7: @: result 0 |
 | sc_result_as_actual.lm3 | run 3 | run answered 3 | answer 3 unchanged after removing separator | B | rules 22 and 9: entry record Main and separator not converted; answer 3 not localized (removing separator keeps 3) | line of Main: record (unconverted) |
-| scan_callable_below_call.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
-| scan_free_name_address_assigned.lm3 | PASS | run 4 | нет .expected | B | код/фаза/значения: база PASS, попытка run 4; нет .expected | не локализован (старые формы не найдены) |
-| scan_free_name_address_first_use.lm3 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
+| scan_callable_below_call.lm3 | PASS | run 3 | нет .expected | B | раннее обращение внутри main (-51): later_case объявлен ниже вызова; при переносе выше PASS (d53/scan_callable_above.check.lm3) | a later_case\later() выше @: later_case |
+| scan_free_name_address_assigned.lm3 | PASS | run 4 | нет .expected | B | ограничение: ссылочное место @int: p в CODE области (3) и чтение \p; как saved_address | @int: p в CODE функции |
+| scan_free_name_address_first_use.lm3 | PASS | run 3 | нет .expected | B | ограничение: @int: p @x в CODE функции (3); как saved_address | @int: p @x в CODE функции |
 | scan_free_name_held.lm3 | PASS | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; code changed: base PASS, attempt run answered 3 | not localized after rule 16 |
 | scan_free_name_held_argument.lm3 | PASS | run answered 3 | after rule 16: run answered 3 | B | rule 16 applied; code changed: base PASS, attempt run answered 3 | not localized after rule 16 |
 
@@ -35,8 +35,6 @@
 
 ## Контроли класса C
 
-Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль
-(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.
 
 ## Попытки (SHA-256)
 
@@ -60,4 +58,4 @@
 - 1073a6d72e7beac394b1b266f185874f2268dab5e837e98e480d7e29a88188cd  part6/attempts/g5/scan_free_name_address_first_use.lm3  (класс B)
 - a684c27777e864b41bd12ee52afd4926e5105fcf45a364325ee97641465e3283  part6/attempts/g5/scan_free_name_held.lm3  (класс B)
 - 38a5eaddd4182b7f46cf6bd8de6363889ff68fc83b2d39156f7c1951e8c10271  part6/attempts/g5/scan_free_name_held_argument.lm3  (класс B)
-- c914f78a1d8fbbcb327d9cbafad30a380e8724daf264d1107f75e0e90f4415ff  part6/attempts/g5/decision.tsv
+- c66e3cff583e372685fe60b2d258a7965669cdeb7ea398afc07eb9db07e48075  part6/attempts/g5/decision.tsv

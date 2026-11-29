@@ -1,6 +1,6 @@
 # Расписка Haiku: part 6, партия g4 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Итог: A 0, B 18, C 2; B без попытки: 0.
+Итог: A 0, B 17, C 3; B без попытки: 0.
 Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
 попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
 Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
@@ -11,9 +11,9 @@
 | received_structure_values.lm3 | run 5 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 25: data\held := (missing_path) |
 | receiver_actual_order.lm3 | run 5 | run answered 5 | after rule 16: run answered 5 | B | rule 16 applied; правила 1–3 (fn: не переписан) | line 23: fn: f bad_case\bad() int later_code_case\later_code() |
 | receiver_args_refused.lm3 | run 3 | run 3 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 5: fn: f missing_args() int (return: 7) |
-| receiver_code_refused.lm3 | run 3 | PASS | значения совпали | B | код/фаза/значения: база run 3, попытка PASS; значения совпали | не локализован (старые формы не найдены) |
+| receiver_code_refused.lm3 | run 3 | run 3 |  | C | фрагмент сохранён: неизвестный код missing_code() в теле f; вызов f_case\f() добавлен, иначе код не вычисляется; отказ 3 сохранён; контроль (return: 7) PASS (-54) | тело f: missing_code() (attempts/g4/receiver_code_refused.lm3) |
 | receiver_colon_refused.lm3 | run 3 | run 3 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 2: fn: name: old; args: (); return: int; code: (return: 7) |
-| receiver_data_refused.lm3 | run 3 | PASS | значения совпали | B | код/фаза/значения: база run 3, попытка PASS; значения совпали | не локализован (старые формы не найдены) |
+| receiver_data_refused.lm3 | run 3 | PASS |  | B | ограничение: неизвестное именованное значение в DATA области не вычисляется (PASS); корневой вариант отказывает 3, но фрагмент другой (-54) | int: d missing_data() в DATA области f_case: PASS (d54/v_data2.lm3); база 3 |
 | receiver_forms.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 7: fn: name := direct; args := (int: x); return := int; data := (int: bias 7); code := (retur |
 | receiver_inert_group.lm3 | PASS | PASS | значения совпали | B | правила 1–3 (fn: не переписан) | строка 7: fn: name := f; args := (); return := int; code := (missing_code()) |
 | receiver_name_refused.lm3 | run 5 | run 5 | нет .expected | B | правила 1–3 (fn: не переписан) | строка 6: fn: name := (missing_name: 7); args := held_args; return := int; code := (return: 7) |
@@ -33,8 +33,9 @@
 
 ## Контроли класса C
 
-Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль
-(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.
+- received_field_read_refused.lm3: received_field_read_refused.control.lm3 (см. маршрут)
+- receiver_code_refused.lm3: receiver_code_refused.control.lm3 (см. маршрут)
+- reference_number_refused.lm3: reference_number_refused.control.lm3 (см. маршрут)
 
 ## Попытки (SHA-256)
 
@@ -42,9 +43,9 @@
 - d294ff5e4ce781f0f00efe5cda8ea174d0a376e2ee7ff49511f958813f42a206  part6/attempts/g4/received_structure_values.lm3  (класс B)
 - 67fcfa49fa0dc7462cfe5b88908dea6ca90a55501da1b1b8ae46a7f9c26994ed  part6/attempts/g4/receiver_actual_order.lm3  (класс B)
 - dc8fdb46956b0fe9beacd80483003e431d0d662d4aded7ba93d3527e60ebd826  part6/attempts/g4/receiver_args_refused.lm3  (класс B)
-- 6e75b9d342c74d7c3a8a22cdf1e1aa8436b498ef0bec16ae383143a8e33b686c  part6/attempts/g4/receiver_code_refused.lm3  (класс B)
+- b5fff9f77ef2c6b3ea96e21b7a705df10aa4f37de43352303756281ec5c22970  part6/attempts/g4/receiver_code_refused.lm3  (класс C)
 - 02423f7a1353440e6469b41dd82b098b39d5eac62f17d944f08952f1e30d905b  part6/attempts/g4/receiver_colon_refused.lm3  (класс B)
-- de796842eed59424cb54f9031bf15d1074f2cbbb54f3a91a2c614b531910049c  part6/attempts/g4/receiver_data_refused.lm3  (класс B)
+- a550173d6b3f0dd4898d418b72223fd2cdf5b29774605fb96ba7b267d9bbece4  part6/attempts/g4/receiver_data_refused.lm3  (класс B)
 - 430e5d7a231d22be77c4293e8a7acc71169d4cc02bf9a733b5391fa1762877a6  part6/attempts/g4/receiver_forms.lm3  (класс B)
 - 04ae28d2a7c388d8cea07a68f8210a99d6228fb3fbd185c244ceec3b9d14bb44  part6/attempts/g4/receiver_inert_group.lm3  (класс B)
 - 50268981c462f893311e307f96953c348b996c295b9d9c345f1dd757d88a40dc  part6/attempts/g4/receiver_name_refused.lm3  (класс B)
@@ -58,4 +59,4 @@
 - 246cd22307fa1a12f69502ca1aa47aa1c480adf6568b826046b58c131c81f78b  part6/attempts/g4/reference_int_work.lm3  (класс B)
 - 3ba82c528dd91ae8967e364a7c9d309291b0d0e3de003f39c382b11f9f03254a  part6/attempts/g4/reference_model_refused.lm3  (класс B)
 - d3162444001e68f56a2e88f5698c2e66237b73c56336ab20556fb651269c0718  part6/attempts/g4/reference_number_refused.lm3  (класс C)
-- 09560317c6feb6730faccc06da9f249210e58a4f385c0d3d68ac7a449548c9fb  part6/attempts/g4/decision.tsv
+- 55911f867f9d23d0a97a056a2d340034d04aef1abacbaedd24a310262ab4d750  part6/attempts/g4/decision.tsv

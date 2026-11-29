@@ -15,7 +15,7 @@
 @: main_case (
     A(int: x 1)
     B(int: y 2)
-    S(@: s A; @: t B)
+    S(@A: s; @B: t)
     main:
         f_case\f(S)
     end: main

@@ -5,7 +5,8 @@ before := 1
 @: f_case (
     return: int
     f:
+        missing_code()
     end: f
 )
+int: r f_case\f()
 after := 2
-

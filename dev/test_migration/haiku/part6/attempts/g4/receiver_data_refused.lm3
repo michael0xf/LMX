@@ -3,9 +3,11 @@ int: before 0
 int: after 0
 before := 1
 @: f_case (
+    int: d missing_data()
     return: int
     f:
+        return: 7
     end: f
 )
+int: r f_case\f()
 after := 2
-

@@ -7,11 +7,11 @@
 
 | исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
 | --- | --- | --- | --- | --- | --- | --- |
-| path_write_native_level2.lm2 | PASS | run 3 | нет .expected | B | код/фаза/значения: база PASS, попытка run 3; нет .expected | не локализован (старые формы не найдены) |
+| path_write_native_level2.lm2 | PASS | run 3 | нет .expected | B | ограничение интерпретатора: присваивание адреса в ссылочное поле записи через путь (Source\p := @(Target\y)) даёт 3; объявление @int: p @Target\y в записи проходит (d53/ref_decl_record.min.lm3); старая база PASS | Source\p := @(Target\y) в main (d53/loc/m1.lm3) |
 | path_write_replaces_one_cell.lm3 | PASS | PASS | значения совпали | A | - | - |
-| physical_reference_int_refused.lm3 | run 3 | run 3 | не локализовано в Types | B | правила 9/22: записи A(int: v 7), @Missing: s, Main: не переписаны; код 3 не от Types (проверено удалением Types: run 3 остаётся) | строка 13: A(int: v 7) |
+| physical_reference_int_refused.lm3 | run 3 | run answered 4 | дамп совпадает с .expected | B | вопрос к набору: перевод даёт отказ 4 (как в комментарии базы; база 3 из-за старой формы); дамп совпадает с .expected (before 1, after 0, calls 0); вердикт exit 1 ans3 (-54/-55) | Bad\Types() при @int: p (d55/phys_int.lm3) |
 | physical_reference_records.lm3 | run 3 | run 4 | нет .expected | B | правило 18 (путь data\ не определён) | строка 21: first_i := \(data\ip) |
-| physical_reference_structure_refused.lm3 | run 3 | run 3 | не локализовано в Types | B | правила 9/22: записи A:, Main: не переписаны; код 3 не от Types (проверено удалением Types: run 3 остаётся) | строка 6: A: |
+| physical_reference_structure_refused.lm3 | run 3 | run answered 3 | дамп совпадает с .expected | B | вопрос к набору: перевод даёт отказ 3 (как база и вердикт); дамп совпадает с .expected (before 1, after 0, touches 1, p_checked 1, s 99); решение о ожидании набора | Bad\Types() при @A: s (d55/phys_struct.lm3) |
 | place_missing_selector_reached.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 20: p(v := data\other) |
 | place_reference_launch.lm3 | PASS | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 35: int: seen main\data\seen |
 | place_reference_unknown.lm3 | run 3 | run 3 | нет .expected | B | правило 18 (путь data\ не определён) | строка 17: p(v := data\other) |
@@ -35,16 +35,15 @@
 
 ## Контроли класса C
 
-Контроли к отказным текстам класса C не написаны в этом проходе: нужен контроль
-(та же программа с исправленной конструкцией, выход 0 и прежнее значение). Это открытый пункт партии.
+- post_error.lm3: post_error.control.lm3 (см. маршрут)
 
 ## Попытки (SHA-256)
 
 - ab1cb14e9d2970b4e1d12f14515e8061946f2ecc3edf74ebd9852b953f3422fc  part6/attempts/g3/path_write_native_level2.lm2  (класс B)
 - 8533266ec2daca60ea8f20c3adf044e25f390d9b5be6db5d82a9da185c702bb0  part6/attempts/g3/path_write_replaces_one_cell.lm3  (класс A)
-- 11f4f211d3929a1b613ffc88392eec183841b3de5e274e546282cd4fb9cf0667  part6/attempts/g3/physical_reference_int_refused.lm3  (класс B)
+- 025527ed23e88722f3feaaaf2abe8e058ae5279a496f35d12c7fda76f548a58f  part6/attempts/g3/physical_reference_int_refused.lm3  (класс B)
 - 3fe1963314e6a3780c7490d5b2c096b919598d00f8b05a0c044e1f38561804d6  part6/attempts/g3/physical_reference_records.lm3  (класс B)
-- a84508cdfd3cf06083c1b0a2c10b7e40da9174bac2767d657c6c0a64229a9ca6  part6/attempts/g3/physical_reference_structure_refused.lm3  (класс B)
+- 9afdb89540623a26fdfdb70450dbf39e8c18510536d392cc018eac1b0e9234f1  part6/attempts/g3/physical_reference_structure_refused.lm3  (класс B)
 - 06cb32c4f2a0dd099ac816a76909d8cae4bd2e34659b5073fd6aa6ea980d753e  part6/attempts/g3/place_missing_selector_reached.lm3  (класс B)
 - 54cd5034dd2ffa2558937c95a6a2a47e4b9f33c7e2cf6d0ff61088fd4e1020aa  part6/attempts/g3/place_reference_launch.lm3  (класс B)
 - 5bcf13ddaddcc6a1add6dddfd8c59db223f647a5bc07911f003d3dd0851f16c2  part6/attempts/g3/place_reference_unknown.lm3  (класс B)
@@ -60,4 +59,4 @@
 - d06fdd4b4ee9679a4faa15f80b20331b88de248dd89646b2f2cc70ddb91a70d7  part6/attempts/g3/private_path_write.lm3  (класс B)
 - 1f4939875ef48d1d6ba73c2e8cf073e3bed1d36e6614c79c31b3c6f0be310511  part6/attempts/g3/received_assignment_preflight_refused.lm3  (класс B)
 - fb1b47ccc3a7c405b4436db38fffa841d81544a5e8cc038f73ff0503ed2fafa5  part6/attempts/g3/received_assignment_snapshots.lm3  (класс B)
-- e4221b60f3d40cc16264b17795c4845afd6558a8c1c001cabe5aeb09fcb39ed3  part6/attempts/g3/decision.tsv
+- cd0f2f5bb323c1314007b7120d5bc5d4986abbb6944a73f9429ef066d191c37b  part6/attempts/g3/decision.tsv

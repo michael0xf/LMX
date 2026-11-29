@@ -1,0 +1,19 @@
+@: Observed (
+    int: seen 0
+)
+@: Model ()
+@: f_case (
+    @Model: s
+    return: int
+    f:
+        return: length(s)
+    end: f
+)
+@: main_case (
+    A(int: a 1)
+    B(int: b 2)
+    main:
+        Observed\seen := f_case\f(merge(A; B))
+    end: main
+)
+main_case\main()

@@ -14,7 +14,7 @@
 )
 @: main_case (
     A(int: x 1)
-    S(@: s A)
+    S(@A: s)
     main:
         f_case\f(S)
     end: main

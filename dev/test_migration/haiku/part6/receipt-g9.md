@@ -16,7 +16,7 @@
 | trailer_return_fn_body.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
 | trailer_return_fn_data.lm3 | PASS | run 5 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 11: data\value := data\value + 1 |
 | trailer_return_fn_empty.lm3 | PASS | run 5 | значения совпали (.expected) | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
-| trailer_return_fn_structure_type.lm3 | PASS | run 5 | нет .expected | B | код 5 после переноса концевого return в тело остаётся; не локализован (формал int(x) и строка int: в области) | не локализован |
+| trailer_return_fn_structure_type.lm3 | PASS | run answered 5 | нет .expected | B | вердикт exit 0 ok (успех); попытка 5, не локализовано (-54) | не найден |
 | trailer_return_named.lm3 | PASS | PASS | значения совпали | B | вызов call: или :=: (правило 18, форма не переписана) | строка 11: call: Point |
 | trailer_return_sub.lm3 | PASS | PASS | значения совпали | D | история снятой формы (правило 41): терминальный return на уровне заголовка fn/sub; перевод в область его убирает (-48) | - |
 | typeof.lm3 | PASS | build 2 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 18: int: t_box typeof(main\data\Box) |
@@ -60,4 +60,4 @@
 - b3514c06b616f10362f3b2f76580bb8abd34f62a1272d755dc2ab578df41f1e1  part6/attempts/g9/uninit_reference_wrong.lm3  (класс C)
 - 84f0bf1dc63715f31c16764f42e2b1012dd857af7cea6e4fbdf0c614c2e7fd36  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
 - 810c36abf9068d688448fd7e62b1a490d69a2ab5c5c3acdfef89ebb975fb16e9  part6/attempts/g9/whole_arguments.lm3  (класс B)
-- 5f67dbe126f49565968f1494908c30ebdbc6b592e0c66d23cc7f58ffa3613f40  part6/attempts/g9/decision.tsv
+- 99d6e008ead943c3f5bc5bf9b39b2dcdba9927ea73ae0ab08aa156c49f5daa13  part6/attempts/g9/decision.tsv

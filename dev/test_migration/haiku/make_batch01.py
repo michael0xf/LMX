@@ -319,10 +319,23 @@ def predef_consumers():
     return rows
 
 
+# -23 (Sonnet): the cause is written as "интерпретатор не исполняет: ..." (native is not checked).
+# Each cause is the one of the first refusing prefix (rework/att/bisect.py), except where noted.
 UNSUPPORTED_NOTE = {
-    "bits/bit_values.lm2": "беззнаковые формалы и беззнаковые значения времени выполнения",
+    "bits/bit_values.lm2": "беззнаковые значения (формал unsigned и значение времени выполнения)",
     "cdoor/c_call_one_actual.lm2": "скалярные ссылки @Тип: имя значение",
-    "os/os_select_only.lm2": "блок os: (вызов и без вызова)",
+    "cdoor/c_call_one_actual_root.lm2": "скалярная ссылка @char: s в строке 6 (префикс до неё проходит)",
+    "cdoor/define_struct_tm.lm2": "define: в строке 7 (с struct и с int, с шапкой и без неё дают 3)",
+    "os/os_select_only.lm2": "блок os: (ответ 3 и без вызова)",
+    "os/os_walk_values.lm2": "блок os: (первый отказ префикса, строка 10)",
+    "os/os_signatures_differ.lm2": "блок os: (первый отказ префикса, строка 6)",
+    "os/os_throws.lm2": "блок os: (первый отказ префикса, строка 3)",
+    "os/os_implements.lm2": "блок os: (первый отказ префикса, строка 12)",
+    "os_twins/sub_call_os.lm2": "блок os: (первый отказ префикса, строка 7)",
+    "os_twins/hidden_input_os.lm2": "блок os: (первый отказ префикса, строка 5)",
+    "os_twins/recursion_os.lm2": "блок os: (первый отказ префикса, строка 4)",
+    "os_twins/root_path_read_os.lm2": "блок os: (первый отказ префикса, строка 10)",
+    "os_twins/root_path_read_unit.lm2": "голое имя Structure State как фактический аргумент вызова mix_case и os_mix (код 5; при целочисленном формале код 4)",
 }
 
 PASSED_RUN = {"os_twins/sub_call_unit.lm2", "os_twins/hidden_input_unit.lm2", "os_twins/recursion_unit.lm2",
@@ -332,14 +345,12 @@ PASSED_RUN = {"os_twins/sub_call_unit.lm2", "os_twins/hidden_input_unit.lm2", "o
 def rework_note(path):
     """Rules 9 and 36 (509351e06): a const: area in R0 code (or in an os branch) is a declaration in DATA now."""
     if path in UNSUPPORTED_NOTE:
-        return "; разбор да, исполнение не подтверждено (неподдержано интерпретатором: " + UNSUPPORTED_NOTE[path] + "; -22, receipt-rework-22.md)"
+        return "; разбор да, исполнение не подтверждено; интерпретатор не исполняет: " + UNSUPPORTED_NOTE[path] + " (-23, receipt-rework-23.md)"
     for root in ("batches/01", "batches/02"):
         f = OUT / root / LIST_ROOT / path
         if f.exists():
             text = f.read_text(encoding="utf-8").split("\n")
             if any(l.startswith("@: ") for l in text) and not any(l.strip() == "const:" for l in text):
-                if path == "os_twins/root_path_read_unit.lm2":
-                    return "; разбор да, исполнение не подтверждено, фактический Structure отвечает 5 (наименьший пример: rework/run/t4_state_arg_plus.lm2; -21)"
                 if path in PASSED_RUN:
                     return "; переделано по правилам 9, 14 и 36: разбор да; интерпретатор прошёл (-20)"
                 return "; переделано по правилам 9, 14 и 36: разбор да, исполнение не подтверждено"

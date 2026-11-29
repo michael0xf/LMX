@@ -1,0 +1,25 @@
+# A repeat of a declaration of the same level without a value is the same place (book #shadowing-levels); there is no new place
+# and no autofill (Р114): 3, not the caller's 7.
+@: Observed (int: seen 0)
+@: WorkArea (
+    return: int
+    work(
+        int: x 3
+        int: x
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 7
+        return: WorkArea\work()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

@@ -1,0 +1,24 @@
+batch 04 receipt - helper - 20 files (graph family admission/ambig/atom/bind_place_code+chain/computed)
+
+CHECKER: parsed 11 of 11 texts in batches/04 (check-46). RUN (run_texts.py): 8 exit 0 PASS + 3 refusal texts PASS with --exit (4/3/5 as their headers prescribe).
+B 7 + C 1: no texts (unviable under rules 13/20/27), listed in cards.tsv batch=04 with reasons.
+
+A (11, texts in batches/04): bind_place_chain_fallback, admission_structure_type_refused (--exit 4, answered 4),
+atom_unknown_refused (--exit 3, answered 3), bind_place_code_autofill_kind (--exit 5, answered 5),
+bind_place_code_autofill_nested, bind_place_code_autofill_own, bind_place_code_autofill_read, bind_place_code_autofill_repeat,
+bind_place_computed_context, bind_place_computed_default, bind_place_computed_once. Observed comparison vs .expected: values pinned at acceptance (runner PASS = exit 0 + parse; .expected dumps carry the value pins).
+B (7): admission_structure_index/snapshot/values + atom_path_write (rule 27: nested declarations in main code need a home in real DATA);
+bind_place_chain_reference_pass/read (rules 27/21: multi-declaration collector group split undefined);
+bind_place_code_autofill_private/source_private (rules 13/20: private removed, run 5).
+C (1): ambig_place_structure - negative ambiguity test (answer 3), old fn-with-data-block form is the subject; original kept in drafts/.
+
+Per-text self-check before receipt: no fn:/sub: leftovers in batches (grep 0), root call single MainArea-main (grep 0 doubled), group fields ; separated, sibling calls Area-qualified.
+
+
+REVIEW -28 FIXES (v2):
+- atom_unknown_refused translated: @: MainArea (Struct1(Nothing)) + root int: seen MainArea-Struct1-Nothing-v, no call (old main had no code). RUN --exit 3 PASS (answer 3 kept). CONTROL: Struct1(Nothing(int: v 9)) -> exit 0 PASS, Nothing.v 9 in the dump.
+- admission_structure_type_refused CAUSE (sonnet -29): int: calls 0 stood BEFORE the formal - Candidate went into calls (rule 3: formals first, then fields). FIXED: @: value Model first, int: calls 0 after. RUN: bad candidate --exit 4 PASS with ReadArea calls 0; CONTROL @: Candidate (int: v 3) -> exit 0 PASS with ReadArea calls 1.
+- CARD NOTES: the @: value Model form is kept - with @Model: value the interpreter answers 4 even for the good candidate (observation, native unchecked); the calls counter moved from the root into ReadArea.
+- FORMALS-FIRST SCAN over batches 01-04: 0 violations (scan: every @: Name (...) record - first formal vs first typed field order).
+- CLASSES batch 04 final: A 11 / B 7 / C 1 (non-A 8 per sonnet counting).
+- SELF-CHECK rule corrected: grep over the FULL output, never head-truncated.

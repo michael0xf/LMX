@@ -1,0 +1,31 @@
+# A transparent read of a computed caller place computes it once in that place, by the caller's rule
+# (Р110 item 4).
+@: Observed (int: ticks 0; int: seen 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\ticks := Observed\ticks + 1
+        return: 40
+    )
+)
+@: CalleeArea (
+    return: int
+    callee(
+        return: x
+    )
+)
+@: CallerArea (
+    int: x TickArea\tick()
+    return: int
+    caller(
+        int: a CalleeArea\callee()
+        return: a + x
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

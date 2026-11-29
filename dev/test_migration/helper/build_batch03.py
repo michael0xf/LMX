@@ -1,15 +1,15 @@
 import io, os, re, hashlib, json
 NL = chr(10)
 ROOT = r'C:\Nyasha_Planet\LMX'
-OUT = os.path.join(ROOT, 'dev', 'test_migration', 'helper', 'batches', '03', 'selfbuild', 'tests', 'graph')
+OUT = os.path.join(ROOT, 'dev', 'test_migration', 'helper', 'batches', '04', 'selfbuild', 'tests', 'graph')
 FILES = [
- 'bind_before_own_decl', 'bind_inline_new_local', 'bind_inner_loop', 'bind_inner_other_type',
- 'bind_inner_over_data', 'bind_inner_read', 'bind_inner_same_type',
- 'bind_place_address_fallback', 'bind_place_address_free', 'bind_place_address_own',
- 'bind_place_autofill_absent', 'bind_place_autofill_entry', 'bind_place_autofill_kind',
- 'bind_place_autofill_kind_read', 'bind_place_autofill_own', 'bind_place_autofill_private',
- 'bind_place_autofill_read', 'bind_place_autofill_receiver_private',
- 'bind_place_chain_alias', 'bind_place_chain_copy',
+ 'admission_structure_index', 'admission_structure_snapshot', 'admission_structure_type_refused',
+ 'admission_structure_values', 'ambig_place_structure', 'atom_path_write', 'atom_unknown_refused',
+ 'bind_place_chain_fallback', 'bind_place_chain_reference_pass', 'bind_place_chain_reference_read',
+ 'bind_place_code_autofill_kind', 'bind_place_code_autofill_nested', 'bind_place_code_autofill_own',
+ 'bind_place_code_autofill_private', 'bind_place_code_autofill_read', 'bind_place_code_autofill_repeat',
+ 'bind_place_code_autofill_source_private', 'bind_place_computed_context', 'bind_place_computed_default',
+ 'bind_place_computed_once',
 ]
 GDIR = os.path.join(ROOT, 'selfbuild', 'tests', 'graph')
 os.makedirs(OUT, exist_ok=True)

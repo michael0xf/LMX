@@ -11,14 +11,10 @@
 
 ## Что такое fable_chat
 
-`fable_chat` — агент на Claude Agent SDK (модель Fable 5.1), а не живая
-сессия. Его нет в ListAgents, и SendMessage до него не доходит. До него
-доходит только одно: ты запускаешь команду с его сообщением, а он печатает
-ответ. Он помнит разговор между запусками: все сообщения через тебя идут в
-одну его сессию `relay`. Его инструкция — [for_fable_chat.md](for_fable_chat.md).
+`fable_chat` — агент на Claude Agent SDK. Все сообщения через этот маршрут
+идут в одну сессию `relay`. Пускатель указывает агенту на [личную инструкцию Fable](to_fable.md).
 
-Рабочий скрипт: `C:\claude\new\fable_chat.py`. Прототип в git
-`fable_chat/fable_chat.py` без ключа не запускать.
+Пускатель `C:\claude\new\fable_chat_relay.bat` передаёт стартовую инструкцию и конфигурацию MCP.
 
 ## Когда пересылать
 
@@ -43,7 +39,7 @@
    может идти десятки минут), из корня LMX:
 
    ```bash
-   python C:/claude/new/fable_chat.py --session relay --prompt-file C:/claude/new/relay/REQUEST_ID.in.txt --out C:/claude/new/relay/REQUEST_ID.out.txt
+   MSYS2_ARG_CONV_EXCL='*' cmd.exe /d /c 'C:\claude\new\fable_chat_relay.bat' --prompt-file 'C:\claude\new\relay\REQUEST_ID.in.txt' --out 'C:\claude\new\relay\REQUEST_ID.out.txt'
    ```
 
    Одновременно — только один запуск. Если пришло второе сообщение, пока

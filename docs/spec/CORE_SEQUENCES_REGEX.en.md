@@ -220,8 +220,7 @@ For otherwise unconstrained corresponding Array axes, the element relation remai
 []A satisfies []B  iff  A satisfies B
 ```
 
-Explicit axis constraints additionally require the declared rank and every
-specified target extent. Thus `[2]T` supplies a stronger size requirement than
+As a receiving requirement, `[]B` applies this element rule to a flat Array of any rank. Thus `[2][3]int` satisfies `[]int` and keeps its two axes. A receiver that specifies a shape requires evidence for the declared axes and each specified extent. Six elements in `[]int` alone cannot establish `[2][3]int`. [Array admission](ARRAY_STORAGE.en.md#array-admission). Thus `[2]T` supplies a stronger size requirement than
 `[]T`, while the unsized type alone cannot prove length two. A ready value
 with an otherwise admissible unsized type can satisfy the receiving sized
 contract after checking the extents determined by its TYPE and length. Unknown extents cannot be guessed to pass admission. These value-dependent checks are

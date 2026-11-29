@@ -1471,7 +1471,7 @@ TypeRef describes the normalized left requirement, including declared rank and
 explicit extents only. Initializer rows never specialize that type. Capacity is
 independent: capacity=length needs no second descriptor, while a larger reserve
 uses only its optional capacity entry. No user or Lmx field is added.
-[Storage contract](ARRAY_STORAGE.en.md#side-metadata).
+[Storage contract](ARRAY_STORAGE.en.md#side-metadata). At a receiving place `[]T` admits a more specific flat Array of T of any rank. [Type admission](ARRAY_STORAGE.en.md#array-admission).
 
 Standalone `[items]` in VALUE position is an anonymous Array constructor.
 Typed declaration initializers use the same parse, with element admission

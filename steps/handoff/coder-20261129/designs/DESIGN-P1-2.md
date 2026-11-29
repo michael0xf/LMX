@@ -3,6 +3,12 @@
 From: coder. Written 14:05 SP 2026-11-28, while the wide checks of П1.1 (`coder-p108`) run. No code before the
 answer of Sol. The facts are in `DESIGN-P1-2-facts.md` (measured on `coder-p108`, Graph `d95ca7d6`).
 
+## Author's decision on Q1 and Q1c, 29 November 2026
+
+Use [directed type admission](../../../../docs/spec/LMX_semantics.en.md#admission) and the [Array cases](../../../../docs/spec/ARRAY_STORAGE.en.md#array-admission). The proposal below records the design and measurements of 28 November. Its blanket rank comparison in §3/Q1 and the proposed unconditional refusal in row 9/Q1c are superseded.
+
+For П1.2, `len_int(M\m)` with `[2][3]int: m [1 2 3 4 5 6]` must receive the original matrix at `[]int: a`, keep its TypeRef and return 6. The equivalent flat requirement `[](1)int` admits it too. A sized flat formal `[6]int` additionally checks the guaranteed linear length of 6. A flat `[]int` of length 6 and a `[3][2]int` must both refuse at `[2][3]int` before the body. Apply the same relation to the char controls. For a sized one-axis formal, check the actual extent when it depends on the value. Row 9's one-axis `Sizes\sizes` currently has length 3, so `fixed(Sizes\sizes)` should return 3. A length-two control must refuse. These are acceptance criteria.
+
 ## 1. Why this is the next prerequisite
 
 The pair of the names — `sys\place(owner; key; occurrence)` and `sys\field(owner; key; description)` — receives the

@@ -66,6 +66,8 @@ already been performed. See [grammar §15](LMX_grammar.en.md#levels).
 <a id="admission-stages"></a>
 ## Admission and build checks
 
+The flat formal `[]int: a` admits a `[2][3]int` matrix, and `length(a)` is 6. See [the direction of type admission](LMX_semantics.en.md#admission) and [the converse example](ARRAY_STORAGE.en.md#array-admission).
+
 | Stage or execution path | What happens |
 |---|---|
 | Graph construction, known candidate | Applicable interface requirements are checked without executing the candidate body, initializers, or `test`. |

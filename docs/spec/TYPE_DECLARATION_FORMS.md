@@ -482,6 +482,8 @@ does not allocate its Array, pointee, or a chain of intermediate objects.
 
 ### Admission, shape inference, and the indexing distinction
 
+Constructing `[]T` gives one open axis. Receiving `[]T` admits any more specific flat Array of compatible T elements, including a matrix. At `[]int: a`, a `[2][3]int` retains its TypeRef and `length(a)` is 6. A flat sized formal `[6]int` additionally requires length 6, which the matrix supplies. A flat `[]int` of length 6 cannot establish a `[2][3]int` shape. [Directed Array admission](ARRAY_STORAGE.en.md#array-admission).
+
 Explicit size constraints belong to the complete derived requirement. They
 refine its unsized counterpart: a conforming `[2]T` satisfies `[]T`, while an
 unsized `[]T` declaration alone does not prove that a particular value satisfies

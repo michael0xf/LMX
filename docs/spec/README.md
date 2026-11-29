@@ -2,6 +2,8 @@
 
 **Working contracts.** [Grammar](LMX_grammar.en.md), [semantics](LMX_semantics.en.md) and the [L2 specification](L2_spec_en.md) define the language. [Identifier and string-key bytes](reference/field-name-keys.md) gives byte examples for field access, tables and serialization. [Source to graph](LMX_semantics.en.md#from-lmx-contract) covers source files and messages before translation.
 
+**A more specific type always satisfies a more general type. The converse does not hold.** A `[2][3]int` supplies the flat `[]int` required by a formal. [Type admission](LMX_semantics.en.md#admission) · [Array examples](ARRAY_STORAGE.en.md#array-admission).
+
 [Prefix type forms](TYPE_DECLARATION_FORMS.md), [TypeRef and typed-record layout](TYPE_REFERENCES.md) and [Array storage](ARRAY_STORAGE.en.md) define types, instance capacity, View geometry and initializer admission. [Tensor expressions](TENSOR_EXPRESSIONS.md) includes the 529-operation catalogue. [Square regions](BRACKET_SUBPARSER.en.md), [Expression notation](LMX_grammar.en.md#expression-notation) and [grouping](EXPRESSION_ALGORITHM.md) specify how the same source becomes one graph. [Matrix backend profiles](../core_catalog/matrix/README.ru.md) state the conditions for each library entry.
 
 [Interpreter and native execution](INTERPRETER_AND_NATIVE.md) describes the common operations and execution ABI. The [implementation plans](../../projects/README.md) track delivery and acceptance. [Array and matrix verification records](validation/array-matrix-receipts.md) identify the snapshot, inputs and scope of each published result.

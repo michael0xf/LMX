@@ -7,6 +7,7 @@
     "docs/spec/TYPE_DECLARATION_FORMS.md": "normative",
     "docs/spec/OPERATION_FORMS.md": "normative",
     "docs/spec/CORE_SEQUENCES_REGEX.en.md": "normative",
+    "docs/spec/ARRAY_STORAGE.en.md": "normative",
     "docs/spec/GENERIC_OPERATIONS.md": "normative",
     "docs/spec/kernel-implementation.en.md": "implementation",
     "docs/spec/LMX_semantics_guide.en.md": "explanation",
@@ -23,6 +24,8 @@
     "next_core_tasks_v3.md": "implementation"
   },
   "rules": [
+    {"id":"types.admission", "source":"docs/spec/LMX_semantics.en.md#admission", "aliases":["type refinement","допуск типов","более конкретизированные типы"], "related":["array.admission","docs/spec/LMX_semantics.ru.md#admission"]},
+    {"id":"array.admission", "source":"docs/spec/ARRAY_STORAGE.en.md#array-admission", "aliases":["flat array formal","допуск массивов","матрица в []int"], "related":["types.admission"]},
     {"id":"program.root_startup", "source":"docs/spec/LMX_semantics.en.md#source-entry-profiles", "aliases":["R0","Main","root startup","запуск корня"], "related":["program.root_data"]},
     {"id":"program.root_data", "source":"docs/spec/LMX_semantics.en.md#root-entry", "aliases":["R0 data","корень без data"]},
     {"id":"types.prefix","source": "docs/spec/TYPE_DECLARATION_FORMS.md#prefix-types-declarations-and-square-initializers","aliases": ["prefix-types","префиксные типы","@int:","[]int","@Model: p","[5]type","type[5]","struct\\[5]type","type[5]: args","@type"]},

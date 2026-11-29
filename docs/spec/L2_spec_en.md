@@ -401,8 +401,10 @@ retain their roles: `Struct[2]:= [a b]` is assignment, not a declaration colon.
 [Complete sized-axis and derivation contract](ARRAY_STORAGE.en.md#sized-postfix).
 
 Compatibility is directed admission between complete descriptions, with declared
-rank/size constraints and value-dependent checks where applicable. A general flat
-consumer can accept compatible dimensions without erasing the actual TypeRef.
+rank/size constraints and value-dependent checks where applicable. A flat formal
+`[]T` admits compatible Arrays of any rank. A `[2][3]int` at `[]int: a` retains
+its TypeRef and `length(a)` is 6. Six elements in `[]int` alone do not prove the
+reverse requirement. [Array admission](ARRAY_STORAGE.en.md#array-admission).
 Ready-value admission does not copy or retag an Array to the receiving requirement.
 Pointer equality means the same canonical type, not every permitted admission.
 A proof concerning mutable length is not a permanent result of a type-pair check.

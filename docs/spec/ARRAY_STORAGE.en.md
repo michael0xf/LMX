@@ -313,21 +313,30 @@ invent its first size. Flat operations need no missing shape. An operation that
 actually needs unavailable dimensions receives the ordinary translator/interpreter
 diagnostic, not a new throw family or guessed factorization.
 
+<a id="array-admission"></a>
 ### 2.2. Compatibility, references, and `typeof`
 
-Compatibility remains directed ordinary admission between complete descriptions.
-Canonical pointer identity proves the same type, but is not the full compatibility
-test. Exact size constraints refine the corresponding unsized requirements;
-otherwise admissible shapes must meet every explicitly required dimension.
-Value-dependent conditions use the current length and actual complete type,
-not a permanent successful check on an earlier value.
+The constructor `[]T` has one open axis. At a receiving place the same normalized
+requirement describes a flat sequence of T elements. A more specific Array with
+several axes also meets it. This follows from [general type admission](LMX_semantics.en.md#admission)
+for any compatible element type. The equivalent spelling `[](1)T` has the same type and admission rule.
 
-A generic flat sequence consumer accepts the applicable one-dimensional and
-multidimensional Arrays without changing their type or layout. Explicit rank or
-size requirements still apply to consumers that declare them. An existing ready
-Array admitted through a compatible declaration or alias is neither copied nor
-retagged: its type remains the constructor's complete requirement. No alias or
-initializer-driven specialization is introduced.
+| Actual value | Receiving requirement | Result |
+|---|---|---|
+| `[2][3]int: m [1 2 3 4 5 6]` | `[]int: a` | The formal receives the matrix itself. `length(a)` is 6, `a[3]` is 4, and `typeof(a)` returns the matrix TypeRef. |
+| The same matrix | `[6]int` | Admitted. The flat sequence has the required length of 6. |
+| The same matrix | `[][3]int` | Admitted. The second axis has extent 3. |
+| `[]int: v [1 2 3 4 5 6]` | `[2][3]int` | Refused. The total does not establish two axes with those extents. |
+| `[3][2]int` | `[2][3]int` | Refused. Axis order and extents are part of the receiving requirement. |
+
+Admission preserves the object, its storage, element stride and actual shape.
+The receiving place can rely on the guarantees it declares. An extent required at
+that place must follow from the actual type and current length under the
+[shape derivation rules](#array-profiles). For example, checking the current length
+of a one-axis `[]int` against 3 establishes the extent for this value at a `[3]int`
+place. That result does not generalize to the type pair.
+
+#### TypeRef after admission
 
 `typeof` and `sys\typeof` return TypeRef. A saved result is therefore declared
 as a reference, not int:

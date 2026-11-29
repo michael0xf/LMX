@@ -277,8 +277,7 @@ no general rollback. A length-dependent cached fact or native backing pointer st
 needs a valid proof/lifetime after mutation; the type reference remains unchanged.
 
 Compatibility is directed admission of complete descriptors, not pointer equality.
-It can accept a more specific Array through a generic flat requirement without
-retagging. Copy preserves the complete type and normal alias/copy behavior.
+Check only the guarantees required by the receiving descriptor. The flat formal `[]T` imposes no exact-rank check on the actual. Pass the original `[2][3]int` to `[]int` with its TypeRef, storage and linear length 6. In the reverse direction, six elements alone cannot establish the matrix shape. [Array admission](ARRAY_STORAGE.en.md#array-admission). Copy preserves the complete type and normal alias/copy behavior.
 Restoration interns that requirement in its destination context and relocates the
 references; reserve may be discarded without changing type. Same-context attach
 preserves identity/TypeRef and transfers an optional capacity association. Release

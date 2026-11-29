@@ -2,6 +2,12 @@
 
 [Русский](README.ru.md) · [English](README.en.md)
 
+**Правило допуска типов**
+
+> более конкретизированные типы всегда подходят более общим. Наоборот -- нет.
+
+[Смысл правила](docs/spec/LMX_semantics.ru.md#admission) · [Type admission](docs/spec/LMX_semantics.en.md#admission) · [Пример с матрицей](docs/spec/ARRAY_STORAGE.ru.md#array-admission)
+
 [Семантика](docs/spec/LMX_semantics.ru.md) · [Semantics](docs/spec/LMX_semantics.en.md)
 
 [Грамматика](docs/spec/LMX_grammar.ru.md) · [Grammar](docs/spec/LMX_grammar.en.md)

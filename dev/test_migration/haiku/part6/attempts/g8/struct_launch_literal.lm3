@@ -12,19 +12,17 @@
 # S2) -- in a callable's code and at the root. The sum takes 5 + 3 = 8, then 8 + 4 = 12: Observed\seen 8,
 # Observed\after 12. The former `call((int: v 3); Add)` supplied the literal as data; no form of call supplies data.
 # Norm: the book #structural-call (`C(args)`: written actual arguments by the common algorithm), #declaration-selection.
-Observed:
+@: Observed (
     int: seen 0
     int: after 0
-end: Observed
-Total:
+)
+@: Total (
     int: sum 0
-end: Total
-Host:
+)
+@: Host (
     int: v 0
-    Add:
-        Total\sum := Total\sum + v
-    end: Add
-end: Host
+    Add(Total\sum := Total\sum + v)
+)
 @: f_case (
     return: int
     f:
@@ -33,8 +31,11 @@ end: Host
         return: Total\sum
     end: f
 )
-Main:
-    Observed\seen := f_case\f()
-    Host\Add((int: v 4))
-    Observed\after := Total\sum
-
+@: main_case (
+    main:
+        Observed\seen := f_case\f()
+        Host\Add((int: v 4))
+        Observed\after := Total\sum
+    end: main
+)
+main_case\main()

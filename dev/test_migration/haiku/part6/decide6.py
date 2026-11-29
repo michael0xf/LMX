@@ -84,10 +84,13 @@ def main():
     subprocess.run(["python", "-I", "-B", str(CONV), str(att_dir)] + names, cwd=str(GRAPH), capture_output=True)
     sys.path.insert(0, str(HERE))
     import rule16
+    COLL = {}
     for n in names:
         ap = att_dir / n
         if ap.exists():
-            new_text, moved = rule16.transform(ap.read_text(encoding="utf-8"))
+            new_text, moved, coll = rule16.transform(ap.read_text(encoding="utf-8"))
+            if coll:
+                COLL[n] = coll
             if moved:
                 ap.write_text(new_text, encoding="utf-8", newline=chr(10))
     rows = []
@@ -127,6 +130,9 @@ def main():
             dec = "B"
             route = f"код/фаза/значения: база {base_ans}, попытка {att_ans}; {vs}"
             example = "не локализован (старые формы не найдены)"
+        if name in COLL and dec == "B":
+            route = "правило 16: коллизия имени (поле уже в Observed): " + ", ".join(COLL[name])
+            example = "поле " + COLL[name][0] + " объявлено в Observed и в корне"
         rows.append([r["path"], name, base_ans, att_ans, vs, dec, route, example])
         print(f"{name:44} base {base_ans:14} att {att_ans:14} {vs:20} {dec} {route[:60]}")
     with (att_dir / "decision.tsv").open("w", encoding="utf-8", newline="\n") as f:

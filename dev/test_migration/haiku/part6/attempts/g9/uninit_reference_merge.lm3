@@ -1,0 +1,27 @@
+@: Observed (
+    int: calls 0
+)
+# A type-only field remains a physical place while the explicit merge
+# producer evaluates its neighboring computed initializer once.
+@: touch_case (
+    return: int
+    touch:
+        Observed\calls := Observed\calls + 1
+        return: 7
+    end: touch
+)
+@: Source (int: x 10)
+@: Fill_case (
+    Fill:
+        @int: p @(Source\x)
+    end: Fill
+)
+@: Mixed merge((@: p int; int: q touch_case\touch()))
+int: before_type typeof(Mixed[0])
+call(Mixed; Fill)
+int: seen \(Mixed\p)
+int: after_type typeof(Mixed[0])
+int: made length(Mixed)
+int: computed Mixed\q
+int: ran data\calls
+

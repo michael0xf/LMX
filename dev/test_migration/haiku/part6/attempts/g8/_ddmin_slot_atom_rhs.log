@@ -1,0 +1,24 @@
+base: run answered 3
+try delete 2 '(' -> build answered 2
+try delete 3 '    Observed:' -> run answered 3
+try delete 3 '        int: calls 0' -> run answered 3
+try delete 3 '        int: seen 0' -> run answered 3
+try delete 3 ')' -> build answered 2
+try delete 4 'int: calls 0' -> run answered 3
+try delete 4 'int: seen 0' -> run answered 3
+try delete 4 '@: Holder (A(int: value 1); B(int: value 7); C(int: value 9)' -> run answered 3
+try delete 4 'fn: rhs () int' -> run answered 3
+try delete 4 '    node\\Holder[0] := node\\Holder\\C' -> run answered 3
+try delete 4 '    node\\calls := node\\calls + 1' -> run answered 3
+try delete 4 '    return: 0' -> run answered 3
+try delete 4 'Holder\\Slots[0] := merge(Holder\\Choices[rhs()])' -> run answered 3
+try delete 4 'seen := Holder\\Slots[0]\\value' -> run answered 3
+try delete 5 'sub: main ()' -> run answered 3
+try delete 5 '    @: shared node[0]' -> run answered 3
+try delete 5 '    shared\\Observed\\calls := node\\calls' -> run answered 3
+try delete 5 '    shared\\Observed\\seen := seen' -> run answered 3
+try delete 5 'main()' -> PASS
+try delete 2 '(' -> build answered 2
+try delete 3 ')' -> build answered 2
+try delete 5 'main()' -> PASS
+DONE

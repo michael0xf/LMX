@@ -1,0 +1,25 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/struct_actual_default_suppressed.lm3 
+Observed:
+    int: calls 1
+end: Observed
+bump_case:
+    return: int
+    bump:
+        :=: (Observed \ calls) ((Observed \ calls) + 1)
+        return: 9
+    end: bump
+end: bump_case
+Counter:
+    int: steps 164
+end: Counter
+Sum:
+    int: a bump_case\bump()
+    int: b 2
+    add: (:= (Counter \ steps) (((Counter \ steps) + (a * 10)) + b))
+end: Sum
+main_case:
+    main: Sum\add(7) Sum\add()
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1228

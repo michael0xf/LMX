@@ -1,0 +1,19 @@
+@: Observed (
+    int: calls 0
+)
+# A Structure reference cannot satisfy the required primitive int reference.
+int: before 0
+int: after 0
+@: Wrong ()
+@: take_case (
+    @int: p
+    return: int
+    take:
+        Observed\calls := Observed\calls + 1
+        return: 7
+    end: take
+)
+before := 1
+int: observed take_case\take(p := @before)
+after := 1
+

@@ -1,8 +1,3 @@
-@: Observed (
-    int: before 0
-    int: calls 0
-    int: after 0
-)
 # Entry Main. A declaration written as an actual is one Structure at its position: the name it declares selects no
 # input, its initializer does not run, and an input that receives an int does not admit it -- one reading reached
 # admission and none is admitted, 4 (step 21.7 K2; the book #declaration-arguments, Р157, Р158; as the call of fn in
@@ -11,6 +6,19 @@
 # Norm: the book #structural-call (a supplied declaration keeps its data-Structure contract and is not reduced to its
 # initializer's result during transmission; its receiving place is chosen by position or an explicit outer actual name,
 # never its internal declaration name); #declaration-arguments.
+@: Observed (
+    int: before 0
+    int: calls 0
+    int: after 0
+)
+@: Counter (
+    int: steps 0
+)
+@: Sum (
+    int: a 1
+    int: b 2
+    add(Counter\steps := Counter\steps + a * 10 + b)
+)
 @: bump_case (
     return: int
     bump:
@@ -18,18 +26,11 @@
         return: 9
     end: bump
 )
-Counter:
-    int: steps 0
-end: Counter
-Sum:
-    int: a 1
-    int: b 2
-    add:
-        Counter\steps := Counter\steps + a * 10 + b
-    end: add
-end: Sum
-Main:
-    Observed\before := 1
-    Sum\add(int: b bump_case\bump())
-    Observed\after := 2
-
+@: main_case (
+    main:
+        Observed\before := 1
+        Sum\add(int: b bump_case\bump())
+        Observed\after := 2
+    end: main
+)
+main_case\main()

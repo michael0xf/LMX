@@ -1,59 +1,66 @@
-# Расписка Haiku: part 6, партия g9 (SONNET-HAIKU-TESTMIG-20261129-36)
+# Расписка Haiku: part 6, партия g9 (SONNET-HAIKU-TESTMIG-20261129-38)
 
-Карточки: 20 (A 0, B 19, C 1); строки в part6/cards.tsv.
-Прогоны базы: run_texts на прежних текстах, наблюдения в колонке expected (база: ...).
-Черновики класса A: разбор check_texts и прогон run_texts с ожиданием строки (см. ниже).
+Итог: A 4, B 13, C 3; B без попытки: 0.
+Процедура: база (run_texts --exit 0 --graph), переписывание conv6.py по правилам 1–3, 6, 9, 12, 16, 22,
+попытка (run_texts --graph), поиск старых форм в попытке, сверка значений именованных записей с .expected.
+Значения сверяются по полям именованных записей (valcmp.py), структурные отличия области не сверяются.
 
-| путь | класс | вопрос | формы (номера строк) |
-| --- | --- | --- | --- |
-| struct_launch_operand.lm3 | B | Q-E | sub:5 main:5,9 |
-| struct_launch_operand_root.lm3 | B | Q-E | sub:3 data:11 main:3,10 |
-| struct_launch_two.lm3 | B | Q-E | fn:11 sub:5 data:16 main:5,15 |
-| sub_calls.lm3 | B | Q-E | fn:44 sub:2,15,23,35,46,53 data:10,12,14,21,22,34,43,50,63 main:15,20 |
-| sub_error.lm3 | B | Q-D | sub:1 data:10 |
-| sub_void_value.lm3 | C | Q-R | fn:4 sub:1 |
-| trailer_return_fn_body.lm3 | B | Q-N | fn:7 sub:12 node:13 main:12,15 root_block:3 |
-| trailer_return_fn_data.lm3 | B | Q-N | fn:8 sub:13 node:14 data:2,9,10 main:13,16 root_block:4 |
-| trailer_return_fn_empty.lm3 | B | Q-N | fn:9,11 sub:16 node:17 main:16,20 root_block:4 |
-| trailer_return_fn_structure_type.lm3 | B | Q-N | fn:8 sub:12 node:13 main:12,15 root_block:4 |
-| trailer_return_named.lm3 | B | Q-E | sub:3 main:3,11 |
-| trailer_return_sub.lm3 | B | Q-N | sub:8,10 node:11 root_block:4 |
-| typeof.lm3 | B | Q-E | fn:22 sub:8 data:17,18,26 main:8,13 |
-| uninit_reference_merge.lm3 | B | Q-N | fn:4 sub:8 node:5 data:17 |
-| uninit_reference_missing.lm3 | B | Q-N | fn:5 node:6 |
-| uninit_reference_places.lm3 | B | Q-D | fn:23 sub:11,13,15 data:12,14 |
-| uninit_reference_visibility.lm3 | B | Q-N | sub:14,36 node:37,38,39,40,41 data:24,25,26,27,29,31,32,33,34 main:36,42 root_block:7 |
-| uninit_reference_wrong.lm3 | B | Q-N | fn:6 node:7 |
-| var_copy_nesting.lm3 | B | Q-D | fn:12 data:6,12,14 |
-| whole_arguments.lm3 | B | Q-E | fn:2,4,36,38 sub:6 data:52,53,54,55,56,57,58,59,60,61,62,63,64 main:6,51 |
+| исходник | база | попытка | значения | класс | маршрут (правило) | первая строка старой формы или код |
+| --- | --- | --- | --- | --- | --- | --- |
+| struct_launch_operand.lm3 | run 5 | run 5 | нет .expected | C | контроль struct_launch_operand.control.lm3 (int: r 3 вместо launch в операнде) PASS; отказ 5 из-за launch без результата | int: r S() в теле main |
+| struct_launch_operand_root.lm3 | run 5 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 13: int: after main\data\S\k |
+| struct_launch_two.lm3 | run 5 | run 5 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 22: int: seen main\data\seen |
+| sub_calls.lm3 | run 5 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 14: int: first add\data\sum |
+| sub_error.lm3 | run 6 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 13: seen := fails\data\count |
+| sub_void_value.lm3 | run 5 | run 5 | нет .expected | C | контроль sub_void_value.control.lm3 (effect() вместо sink()) PASS; отказ 5 из-за sub без значения как фактического аргумента | int: wrong sink_case\sink(effect_case\effect()) |
+| trailer_return_fn_body.lm3 | PASS | run 5 | значения совпали (.expected) | A | - | - |
+| trailer_return_fn_data.lm3 | PASS | run 5 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 11: data\value := data\value + 1 |
+| trailer_return_fn_empty.lm3 | PASS | run 5 | значения совпали (.expected) | A | - | - |
+| trailer_return_fn_structure_type.lm3 | PASS | run 5 | нет .expected | B | код 5 после переноса концевого return в тело остаётся; не локализован (формал int(x) и строка int: в области) | не локализован |
+| trailer_return_named.lm3 | PASS | PASS | значения совпали | B | вызов call: или :=: (правило 18, форма не переписана) | строка 11: call: Point |
+| trailer_return_sub.lm3 | PASS | PASS | значения совпали | A | - | - |
+| typeof.lm3 | PASS | build 2 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 18: int: t_box typeof(main\data\Box) |
+| uninit_reference_merge.lm3 | run 5 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 26: int: ran data\calls |
+| uninit_reference_missing.lm3 | PASS | PASS | значения совпали | A | - | - |
+| uninit_reference_places.lm3 | run 5 | build 2 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 13: @int: p @(data\x) |
+| uninit_reference_visibility.lm3 | PASS | run 4 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 23: data\before_write := typeof(D[0]) |
+| uninit_reference_wrong.lm3 | run 4 | run 4 | нет .expected | C | контроль uninit_reference_wrong.control.lm3 (вызов take удалён) PASS; пара @int: p и фактический аргумент даёт 4 (контроль с адресом @before тоже 4; контроль со значением в формале PASS) | take_case\take(p := Wrong) при @int: p |
+| var_copy_nesting.lm3 | run 3 | run 3 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 13: Box(int: kk 9; Code(int: r 0; data\r := kk)) |
+| whole_arguments.lm3 | build 5 | run 4 | нет .expected | B | старая форма data\ или main\data\ не переписана (правило 18): переписывание открыто | строка 82: int: whole_both main\data\whole_both |
 
-## Хэши (SHA-256)
+## Классы A в batches
 
-- 512d41979228e3259cd31a568a702129cd3c21cd28ea374eb395b0a03ade11ae  dev/test_migration/haiku/part6/cards.tsv
-- 62334c1cd5022fdb2230c8456ee4e708d5180b182c1158953fcb446f46b6c25a  selfbuild/tests/graph/struct_launch_operand.lm3
-- 40b170110f1a75c6fc30705188e7c65b7f048632bfd95b2c5a4a78c6313adbcd  selfbuild/tests/graph/struct_launch_operand_root.lm3
-- e05d05477e85fef79c7e9585a954ef9baa4b5a43366fc7f0570a350e58565ecf  selfbuild/tests/graph/struct_launch_two.lm3
-- a898202b37f62cbc63046c2612c1717f1602a9e88066bb14f5563f47447dbabd  selfbuild/tests/graph/sub_calls.lm3
-- 04ca22357f6079180d976606023bbd1fe941162afc46fa6b257709a7b0f93763  selfbuild/tests/graph/sub_error.lm3
-- f794cfbd2655f5e890d6a0cb39763081780f0aa4998d2c321cbcac9cdb90da5f  selfbuild/tests/graph/sub_void_value.lm3
-- aed44a698e865c74f0a179c816f9d36a1f6b84242d91e084a4a065c878de284b  selfbuild/tests/graph/trailer_return_fn_body.lm3
-- 7fb884f11bbf0524c320a17f9d2920d7258f057d4247f410bef90588124e1d5b  selfbuild/tests/graph/trailer_return_fn_data.lm3
-- 6d1c0a304bda27b99603749b90e97770336712e02b5c664ea26ae6efb709b71c  selfbuild/tests/graph/trailer_return_fn_empty.lm3
-- 60fa910d02ded371637b8c2cbc36dee050e471b9620ee41ba26443132899bde9  selfbuild/tests/graph/trailer_return_fn_structure_type.lm3
-- b660e4e4be032e8134bd221a6c6cb6b8a4bed30e8eef738ca1276e07218fee45  selfbuild/tests/graph/trailer_return_named.lm3
-- bebe4cb0ef85d9f9125761fde27cd7f53fefc84982a56c25e955c11df145b6e2  selfbuild/tests/graph/trailer_return_sub.lm3
-- 4db9eb8d48146f5007053d9c56313601d0356496adaf4c2f956d79bd5cbcc629  selfbuild/tests/graph/typeof.lm3
-- 5f5862da4e104be0c66339f0276170761f51a348344c950fd94f898ef439e432  selfbuild/tests/graph/uninit_reference_merge.lm3
-- 23c6d708d0da8aea654264dcb87005d8608a22afc0af035cc14e74233ea45a8c  selfbuild/tests/graph/uninit_reference_missing.lm3
-- 052505c351b098171d1e3098a8176894e29c578d183885a159f2a1f9222e32cf  selfbuild/tests/graph/uninit_reference_places.lm3
-- 2e619f72fb61d6ed82bfc2a2a2a6d0f8c19eac8d3e3b6efb0e1e228ad1d8668e  selfbuild/tests/graph/uninit_reference_visibility.lm3
-- 8fd2af7370d240b28acdabd0a8c93235bf9070cb7e23cdfe738d0e352c490670  selfbuild/tests/graph/uninit_reference_wrong.lm3
-- 83bc9474f3a383e584b119b60db76dae22ac12b8de3acfa2c0398229c75b452b  selfbuild/tests/graph/var_copy_nesting.lm3
-- 7459450ab039457b954d20b60debc07201a7eb7d21c70ab83353f7e7b0243da2  selfbuild/tests/graph/whole_arguments.lm3
+- 63803ad1ffcf723e8b9cf323fb2f6084f38b1e27482d2d20c4f2a6ee259a84e7  batches/g9/selfbuild/tests/graph/trailer_return_fn_body.lm3
+- 4e21e4a313dc43805f1e1ebc950698127c72359f2ce7723c3e2d1049998fc8fd  batches/g9/selfbuild/tests/graph/trailer_return_fn_empty.lm3
+- bf6709c137218ac52953c5ed9446066d0a4beefaf059dc6ba13cf143775b0f5d  batches/g9/selfbuild/tests/graph/trailer_return_sub.lm3
+- dd938da557bad4ce2ed80b0feb7cdd785dae4872d5dfe46b504f98df10a60ade  batches/g9/selfbuild/tests/graph/uninit_reference_missing.lm3
 
-## Вопросы группами
+## Контроли класса C
 
-- Q-D: путь data\ с неоднозначным Structure (правило 18; класс B по данным правила B)
-- Q-E: вход sub: main или main() (правило 22)
-- Q-N: node из перенесённого тела (правило 21)
-- Q-R: отказ: ожидание = наблюдаемая база прежнего текста на run_texts (класс C)
+- struct_launch_operand.lm3: struct_launch_operand.control.lm3 (см. маршрут)
+- sub_void_value.lm3: sub_void_value.control.lm3 (см. маршрут)
+- uninit_reference_wrong.lm3: uninit_reference_wrong.control.lm3 (см. маршрут)
+
+## Попытки (SHA-256)
+
+- e1a5275169a8c8ccf0878105768a39062e87d2d88f5e18f76f628f632ff365d9  part6/attempts/g9/struct_launch_operand.lm3  (класс C)
+- f1b9a67ccee70d4de3e44b8b9c52e3e96e3b60b321ab90e069e185407e209943  part6/attempts/g9/struct_launch_operand_root.lm3  (класс B)
+- 8d88a3346bd4360c8bb3ef1d85b7ee0a39ac3adaae5a39cb8ada258f8981cb59  part6/attempts/g9/struct_launch_two.lm3  (класс B)
+- 3a852bddc487f142c76c544ec4c18282cc9331a83cf440e54d727f0cf2f9ad0a  part6/attempts/g9/sub_calls.lm3  (класс B)
+- 1ba6648e5659faebd88cc8ed08e5794bcda88d3785be4c66688113edda98c48a  part6/attempts/g9/sub_error.lm3  (класс B)
+- 39ff05be79f66fda35f86f5eb9797ff9d570e88b4a2ea9ef743a52950bd8fe87  part6/attempts/g9/sub_void_value.lm3  (класс C)
+- 63803ad1ffcf723e8b9cf323fb2f6084f38b1e27482d2d20c4f2a6ee259a84e7  part6/attempts/g9/trailer_return_fn_body.lm3  (класс A)
+- c2290abc9c62fea2494a72b59c128d964ddc83eb76ba25db87eb4c38075cec80  part6/attempts/g9/trailer_return_fn_data.lm3  (класс B)
+- 4e21e4a313dc43805f1e1ebc950698127c72359f2ce7723c3e2d1049998fc8fd  part6/attempts/g9/trailer_return_fn_empty.lm3  (класс A)
+- c59b61425ddbc109fb66b52e5f6aacdbd4c83c2747ff3b7db5ce648de0afda8f  part6/attempts/g9/trailer_return_fn_structure_type.lm3  (класс B)
+- ec1366bfb04bef2e812a24528672e40fe2a5aa77593c55ae739986bc628dbb73  part6/attempts/g9/trailer_return_named.lm3  (класс B)
+- bf6709c137218ac52953c5ed9446066d0a4beefaf059dc6ba13cf143775b0f5d  part6/attempts/g9/trailer_return_sub.lm3  (класс A)
+- 5565988d4d11e1eb6cd9d5ce2a45344624c0b98fb8e5523e5bab20dc01ea4dea  part6/attempts/g9/typeof.lm3  (класс B)
+- c1cfbeb80c2e7d852bb64dd3a4829dfaca55377593750cc887ebea0053815faf  part6/attempts/g9/uninit_reference_merge.lm3  (класс B)
+- dd938da557bad4ce2ed80b0feb7cdd785dae4872d5dfe46b504f98df10a60ade  part6/attempts/g9/uninit_reference_missing.lm3  (класс A)
+- c6be36d2fc977a90adaa3686df0907880704b092d179f17fb86be50789fe1a10  part6/attempts/g9/uninit_reference_places.lm3  (класс B)
+- 34f42b34a0f310468cbe7abd5107fb03309f35df82bbb2f2d44021a8fa34addf  part6/attempts/g9/uninit_reference_visibility.lm3  (класс B)
+- b3514c06b616f10362f3b2f76580bb8abd34f62a1272d755dc2ab578df41f1e1  part6/attempts/g9/uninit_reference_wrong.lm3  (класс C)
+- 84f0bf1dc63715f31c16764f42e2b1012dd857af7cea6e4fbdf0c614c2e7fd36  part6/attempts/g9/var_copy_nesting.lm3  (класс B)
+- 810c36abf9068d688448fd7e62b1a490d69a2ab5c5c3acdfef89ebb975fb16e9  part6/attempts/g9/whole_arguments.lm3  (класс B)
+- aa55a8cc1983e8c05ad35807b75bb7fd35597441524da15a28319f88aebd3663  part6/attempts/g9/decision.tsv

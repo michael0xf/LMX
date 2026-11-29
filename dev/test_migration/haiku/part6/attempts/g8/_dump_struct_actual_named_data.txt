@@ -1,0 +1,27 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/struct_actual_named_data.lm3 
+Observed:
+    int: before 1
+    int: calls 1
+    int: after 2
+end: Observed
+bump_case:
+    return: int
+    bump:
+        :=: (Observed \ calls) ((Observed \ calls) + 1)
+        return: 7
+    end: bump
+end: bump_case
+Box:
+    int: q 5
+end: Box
+Add:
+    int: data 0
+    int: other 5
+    add: (:= (Box \ q) other)
+end: Add
+main_case:
+    main: (:= (Observed \ before) 1) Add\add((:= data bump_case\bump())) (:= (Observed \ after) 2)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1229

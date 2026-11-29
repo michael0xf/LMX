@@ -1,0 +1,53 @@
+# The physical wrapper exists before any value is written. An index alias
+# retains that wrapper while native writes publish to its original cell.
+@: S (int: x 10; int: y 20; @: p int)
+@: Old (
+    @int: spare
+    end: @
+)
+int: before_type typeof(S[2])
+int: old_before_type typeof(Old[0])
+Old[0] := S[2]
+@: WriteX_case (
+    WriteX:
+        @int: p @(data\x)
+    end: WriteX
+)
+@: WriteY_case (
+    WriteY:
+        @int: p @(data\y)
+    end: WriteY
+)
+@: TypeOnly_case (
+    TypeOnly:
+        @int: p
+    end: TypeOnly
+)
+int: code_type typeof(TypeOnly\code[0])
+call(S; WriteX)
+int: first_source \(S\p)
+int: first_alias \(Old\p)
+call(S; TypeOnly)
+int: after_check \(Old\p)
+@: take_case (
+    @int: p
+    int: x 0
+    int: y 0
+    return: int
+    take:
+        p := @(S\y)
+        return: \p + x + y
+    end: take
+)
+int: grouped take_case\take((@(S\x)))
+int: named take_case\take(p := (S\p); x := 1; y := 2)
+int: whole take_case\take(S)
+int: after_formals \(S\p)
+call(S; WriteY)
+int: last_source \(S\p)
+int: last_alias \(Old\p)
+int: after_type typeof(S[2])
+int: old_after_type typeof(Old[0])
+int: source_length length(S)
+int: alias_length length(Old)
+

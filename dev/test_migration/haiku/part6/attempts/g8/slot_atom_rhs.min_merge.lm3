@@ -1,0 +1,4 @@
+@: Holder (A(int: value 1); Choices((int: value 7)); Slots(A))
+sub: main ()
+    Holder\Slots[0] := merge(Holder\Choices[0])
+main()

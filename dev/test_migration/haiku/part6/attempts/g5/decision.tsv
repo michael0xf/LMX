@@ -1,0 +1,21 @@
+path	name	base	attempt	values	class	route	minimal_example
+selfbuild/tests/graph/reference_state_in_frame.lm3	reference_state_in_frame.lm3	PASS	build 2	нет .expected	B	правило 18 (путь data\ не определён)	строка 31: Observed\zero := build\data\h
+selfbuild/tests/graph/reference_work.lm3	reference_work.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 4: main\data\pending := main\data\A
+selfbuild/tests/graph/requirement_at_use_ok.lm3	requirement_at_use_ok.lm3	PASS	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x)
+selfbuild/tests/graph/requirement_at_use_refused.lm3	requirement_at_use_refused.lm3	run 4	run 4	нет .expected	B	правило 18 (путь data\ не определён)	строка 18: C(data\entered := 1; int: x tick_case\tick(); data\x := x)
+selfbuild/tests/graph/retained_declaration_rhs_write.lm3	retained_declaration_rhs_write.lm3	run 3	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 29: node\r := cf_description_case\cf_description()
+selfbuild/tests/graph/root_callable_before_line.lm3	root_callable_before_line.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/root_closed_names.lm3	root_closed_names.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/root_computed_early_refused.lm3	root_computed_early_refused.lm3	run 3	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 8: node\touches := node\touches + 1
+selfbuild/tests/graph/root_computed_namespace.lm3	root_computed_namespace.lm3	PASS	PASS	значения совпали	B	правило 18 (путь data\ не определён)	строка 24: int: made_calls make\data\calls
+selfbuild/tests/graph/root_frame_snapshots.lm3	root_frame_snapshots.lm3	PASS	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 20: node\x := 8
+selfbuild/tests/graph/root_occurrence_index.lm3	root_occurrence_index.lm3	run 3	run 3	нет .expected	B	правило 18 (путь data\ не определён)	строка 11: int: seen data\[1]x
+selfbuild/tests/graph/root_repeat_refused.lm3	root_repeat_refused.lm3	PASS	PASS	значения совпали	A	-	-
+selfbuild/tests/graph/saved_address.lm3	saved_address.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/sc_nested_emitted_body.lm3	sc_nested_emitted_body.lm3	run 4	run 4	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 16: return: node\Box
+selfbuild/tests/graph/sc_result_as_actual.lm3	sc_result_as_actual.lm3	run 3	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 19: node\r := Use_case\Use(D\C())
+selfbuild/tests/graph/scan_callable_below_call.lm3	scan_callable_below_call.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/scan_free_name_address_assigned.lm3	scan_free_name_address_assigned.lm3	PASS	run 4	нет .expected	B	код/фаза/значения: база PASS, попытка run 4; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/scan_free_name_address_first_use.lm3	scan_free_name_address_first_use.lm3	PASS	run 3	нет .expected	B	код/фаза/значения: база PASS, попытка run 3; нет .expected	не локализован (старые формы не найдены)
+selfbuild/tests/graph/scan_free_name_held.lm3	scan_free_name_held.lm3	PASS	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 11: node\x := 99
+selfbuild/tests/graph/scan_free_name_held_argument.lm3	scan_free_name_held_argument.lm3	PASS	run 3	нет .expected	B	правило 16/21 (node или shared-состояние)	строка 17: node\x := 99

@@ -1,0 +1,15 @@
+# Closed atoms remain written data. The receiver creates an anonymous value,
+# whose complete fields stay visible in the root's AFTER dump.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: seen 0
+)
+@: closed (A: B; B: A)
+int: seen length(closed\A)
+@: main_case (
+    main:
+        Observed\seen := seen
+    end: main
+)
+main_case\main()
+

@@ -1,0 +1,12 @@
+# p2_path_const: as z1_bare_const, Call returns D\const\Inner(); the path passes the record const and selects Inner, whose DATA on this path is const without a return: a refusal of the consumed result before Inner is entered (the author, S2).
+@: D (
+    return: int
+    const:
+        Inner(return: 7)
+    end: const
+    Call(return: D\const\Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

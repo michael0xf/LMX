@@ -1,0 +1,24 @@
+# h1 (s1_self_forward, Fable 18.17): a2 without the input base. Before, written above const:, refers forward by
+# selecting itself by name -- D, the declaration that holds it -- and walking to the later field through «\»:
+# D\const\SumContext\sum. The author: a reference through «\» is absolute, as a write and a read by path; «способ
+# сослаться вперёд -- выбрать себя». Expected 5.
+@: D (
+    return: int
+    Before(
+        return: D\const\SumContext\sum(first := 2; second := 3)
+    )
+    const:
+        SumContext:
+            int: first 0
+            int: second 0
+            return: int
+            sum:
+                return: first + second
+            end: sum
+        end: SumContext
+    end: const
+)
+int: a 0
+a := D\Before()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

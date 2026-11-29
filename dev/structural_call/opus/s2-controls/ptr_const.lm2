@@ -1,0 +1,19 @@
+# ptr_const (B12, open): a pointer holds Inner, declared under const: in the DATA of D; Call calls Inner through the
+# pointer's name and consumes the result. The author: the data of a call through a pointer variable is «parent того
+# кого вызываем». Two readings: the DATA is the const record, Inner's physical parent, with no return (a refusal of the
+# consumed result); or the DATA is D, where Inner is declared (7). For the owner of the norm.
+@: D (
+    return: int
+    const:
+        Inner(return: 7)
+    end: const
+    @: p 0
+    Call(
+        p := Inner
+        return: p()
+    )
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

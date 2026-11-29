@@ -150,6 +150,51 @@ fn: lm_graph_build_put (c.LmxGraph@: g; c.Lmx@: parent; size_t: index; @: value)
     return: 0
 end: lm_graph_build_put
 
+# The receiver `independent` gives its written Structure no parent: the Structure given to the record directly or
+# through a chain of modifiers, a nameless group of one declaration being the same argument (R57). A declared place, a
+# `return`, a computed operand (a word of the language such as merge, and `copy`) and any value without a name are no
+# written Structure and stay as they are; the modifier records and the Structure's own fields keep their parents. Called
+# once the fields and the name of the record stand: construction is bottom-up, so nothing puts the Structure again. A
+# declared place is told by lmx_graph_declaration_parts, as lmx_graph_declaration_place_name tells it (that function is
+# no export of the machine header).
+fn: lm_graph_build_detach (c.LmxGraph@: g; c.Lmx@: record) int
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+    c.Lmx@: written 0
+    @: raw void 0
+    @: leaf void 0
+    @: model void 0
+    @: candidate void 0
+    char@: head 0
+    char@: place 0
+    size_t: i 0U
+    int: presence 0
+    int: known 0
+    int: status 0
+    while: i < c.lmx_graph_count(record) && status = 0
+        raw := c.lmx_graph_get_in(g, record, i)
+        if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 1U
+            raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)
+        if: c.lmx_graph_kind(g, raw) = 4
+            head := c.lmx_graph_name_of(g, raw)
+            if: head != 0
+                if: c.lmx_graph_declaration_receiver(head) = 3
+                    status := lm_graph_build_detach(g, (cast: (c.Lmx@) raw))
+                else:
+                    if: head != state\w_return && head != c.lmx_graph_intern("copy", 4U) && c.lmx_graph_language_receiver(head) = 0
+                        presence := 0 - 1
+                        known := 0
+                        place := c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known)
+                        if: known = 0 || place = 0
+                            written := (cast: (c.Lmx@) raw)
+                            written\parent := 0
+                        ---
+                    ---
+            ---
+        i := i + 1U
+    ---
+    return: status
+end: lm_graph_build_detach
+
 # Precedence belongs to the builder. Consumers see a binary Lmx [left, operator-word, right], never a token stream.
 fn: lm_graph_build_power (char@: word) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
@@ -522,6 +567,8 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         ---
         if: own != 0U
             status := lm_graph_put_return(g, result, count, tail, described, status)
+        if: status = 0 && head = c.lmx_graph_intern("independent", 11U)
+            status := lm_graph_build_detach(g, result)
     ---
     c.free((cast: (@) items))
     out[0] := (cast: (@) result)
@@ -1343,6 +1390,8 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
             if: status != 0
                 return: status
             if: c.lmx_graph_name_address(g, (cast: (@) block), head) != 0
+                return: 1
+            if: head = c.lmx_graph_intern("independent", 11U) && lm_graph_build_detach(g, block) != 0
                 return: 1
             out[0] := (cast: (@) block)
             return: 0

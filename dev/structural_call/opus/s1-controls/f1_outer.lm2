@@ -1,0 +1,26 @@
+# f1_outer: as f1_before, and R0 writes its own K (v 5) before D: the reader Before above the first K of D takes
+# the ordinary outer source, 5 (Astra, B11), not a later K of D.
+@: K (int: v 5)
+@: D (
+    return: int
+    Before(
+        return: K\v
+    )
+    const:
+        K:
+            int: v 1
+        end: K
+    end: const
+    Mid(
+        return: K\v
+    )
+    const:
+        K:
+            int: v 2
+        end: K
+    end: const
+)
+int: a 0
+a := D\Before()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

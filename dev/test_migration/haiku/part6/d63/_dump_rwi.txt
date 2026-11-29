@@ -1,0 +1,21 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d63/reference_int_work.v63.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: seen 0
+    int: published 0
+    int: rseen 0
+end: Observed
+main_case:
+    int: x 40
+    int: y 41
+    @int: q (@ x)
+    @int: r (@ x)
+    main: (:= q (@ y)) (:= r (@ y)) (:= (Observed \ seen) (\ q)) (:= (Observed \ published) (\ (main_case \ q))) (:= (Observed \ rseen) (\ r))
+end: main_case
+main_case\main()
+int: seen (Observed \ seen)
+int: published (Observed \ published)
+int: rseen (Observed \ rseen)
+int: q (\ (main_case \ q))
+int: r (\ (main_case \ r))
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2205

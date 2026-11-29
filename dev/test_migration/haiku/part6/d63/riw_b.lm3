@@ -1,0 +1,21 @@
+# Both initialized and implicit int-reference places keep working targets.
+@: Observed (
+    int: seen 0
+    int: published 0
+    int: rseen 0
+)
+@: main_case (
+    int: x 40
+    int: y 41
+    main(
+        Observed\seen := \q
+        Observed\published := \(main_case\q)
+        Observed\rseen := \r
+    )
+)
+main_case\main()
+int: seen Observed\seen
+int: published Observed\published
+int: rseen Observed\rseen
+int: q \(main_case\q)
+int: r \(main_case\r)

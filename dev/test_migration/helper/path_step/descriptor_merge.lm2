@@ -1,0 +1,37 @@
+# DRAFT (перенос descriptor_merge; структурная форма sonnet-02, пункт 1):
+# две области, одна без тела; @: R merge(F1; F2) в кадре; вызов тела из R берёт b из R.
+# Ожидание (вывод по AGENT_RULES #structural-call-migration: «При вызове area\name(…)
+# исполняется name, а DATA берутся из его родителя area» — родитель при пути R\calc — R):
+# построение проходит; Observed\from_r = 17 (b 17 из F2 через merge),
+# Observed\from_f1 = 12 (b 12 из F1, свой родитель).
+@: Observed (
+    int: from_r 0
+    int: from_f1 0
+)
+@: F1 (
+    int: a 0
+    int: b 12
+    return: int
+    calc:
+        return: a * 10 + b
+)
+@: F2 (
+    int: a 0
+    int: b 17
+    return: int
+)
+@: main_case (
+    main:
+        int: k 0
+        CArea\c()
+    end: main
+)
+@: CArea (
+    return: int
+    c:
+        @: R merge(F1; F2)
+        Observed\from_r := R\calc(1)
+        Observed\from_f1 := F1\calc(1)
+        return: 1
+)
+main_case\main()

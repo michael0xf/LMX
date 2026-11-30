@@ -1,0 +1,9 @@
+# u8_print: the declarations are printed as written (u8).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    u8: x 3U
+    u8: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

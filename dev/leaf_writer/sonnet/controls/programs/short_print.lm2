@@ -1,0 +1,9 @@
+# short_print: the declarations are printed as written (short).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    short: x -3
+    short: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

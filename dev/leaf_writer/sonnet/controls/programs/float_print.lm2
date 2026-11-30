@@ -1,0 +1,9 @@
+# float_print: the declarations are printed as written (float).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    float: x 1.5f
+    float: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,9 @@
+# unsigned_print: the declarations are printed as written (unsigned).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    unsigned: x 3U
+    unsigned: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

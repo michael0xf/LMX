@@ -1,0 +1,9 @@
+# ulong_print: the declarations are printed as written (ulong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ulong: x 3UL
+    ulong: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

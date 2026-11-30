@@ -1,0 +1,9 @@
+# uint_print: the declarations are printed as written (uint).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    uint: x 3U
+    uint: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

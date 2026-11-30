@@ -1,0 +1,9 @@
+# int_print: the declarations are printed as written (int).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    int: x -3
+    int: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

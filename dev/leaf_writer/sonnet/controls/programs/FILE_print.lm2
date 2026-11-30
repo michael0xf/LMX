@@ -1,0 +1,8 @@
+# FILE_print: the declarations are printed as written (FILE).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    FILE: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

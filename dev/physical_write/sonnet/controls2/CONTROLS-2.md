@@ -16,7 +16,7 @@ python -I -B dev/physical_write/sonnet/controls2/run_controls2.py
 | s2k04 (исходники — опубликованная база: `lmx_graph_run` `ea55840d`, `l2_graph_tool` `242bc66d`) | `build2/opus-s2/stage-s2k04/opus-s2k04-graph02/` | `b0fea39b` |
 | pwn01 (счётчик Opus поверх базы; его строки `PW-…` показывают достигнутую ветвь) | `build2/opus-s2/stage-pwn01/opus-pwn01-graph02/` | `c2fc201b` |
 
-Каждый прогон — слот `lmx-dev sandbox-build`. Таблица — `BASE.tsv` (sha256 `591ef461`), логи —
+Каждый прогон — слот `lmx-dev sandbox-build`. Таблица — `BASE.tsv` (sha256 `591ef461` для первых 23 строк, `e1dddb07` с двумя добавленными), логи —
 `build2/sonnet-physw/controls2/<метка>/<каталог>/`. «exit N» — код выхода программы, «run N» —
 `graph: run answered N`. Результаты s2k04 и pwn01 совпадают во всех строках.
 
@@ -40,7 +40,8 @@ python -I -B dev/physical_write/sonnet/controls2/run_controls2.py
 | int_path_group | поле int, группа | exit 47 | `PW-ROUTE path` | не должно меняться |
 
 Ожидаемые исходы записаны позже, после приёмки черновика 2: `EXPECTED.tsv` и `EXPECTED.md`. Тогда же в `reach/`
-добавлены две программы с путём по слову головы; в `BASE.tsv` и в таблицах этой записки их нет.
+добавлены две программы с путём по слову головы: их исходы на базе есть в `BASE.tsv` и в `EXPECTED.md`, в таблицах
+этой записки их нет. Таблица `BASE.tsv` после этого содержит 25 строк.
 
 ## Выпущенный код (только перевод в L1, без сборки)
 

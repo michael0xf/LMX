@@ -14,8 +14,8 @@ programs	int_path_group	same	exit 47	exit 47	exit 47	a group of one expression g
 reach	immutable_path_write	outside	refusal, graph unchanged	run 4	run 4	paths follow the written edges (docs/short/SEMANTICS.md, section 2): D\x is no field of D; #assign-known
 reach	const_path_write	outside	refusal, graph unchanged	run 4	run 4	paths follow the written edges (docs/short/SEMANTICS.md, section 2): D\x is no field of D; #assign-known
 reach	immutable_size_path_write	outside	refusal, graph unchanged	run 4	run 4	paths follow the written edges (docs/short/SEMANTICS.md, section 2): D\x is no field of D; #assign-known
-reach	immutable_head_path_write	outside	exit 47	run 3	run 3 (probe)	#receiver-replacement: D\const\value := 8 stores 8; the head word step is outside the slice
-reach	const_head_path_write	outside	exit 47	run 3	not run	#receiver-replacement: D\const\value := 8 stores 8; the head word step is outside the slice
+reach	immutable_head_path_write	outside	exit 47	run 3	run 3	#receiver-replacement: D\const\value := 8 stores 8; the head word step is outside the slice
+reach	const_head_path_write	outside	exit 47	run 3	run 3	#receiver-replacement: D\const\value := 8 stores 8; the head word step is outside the slice
 reach	immutable_head_read	outside	exit 41	run 3	run 3	a read through the head word gives the value
 reach	immutable_short_read	outside	refusal	run 5	run 5	paths follow the written edges (docs/short/SEMANTICS.md, section 2): D\x is no field of D; #assign-known
 reach	immutable_index_read	same	exit 41	exit 41	exit 41	two steps by index: the record, its operand

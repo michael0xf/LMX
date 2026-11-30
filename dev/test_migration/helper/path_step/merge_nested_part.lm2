@@ -3,6 +3,7 @@
 # композиция P: u из A, v из B.
 # Ожидание: построение проходит; Observed: u = 2, v = 3, x = 1, counts = 2/1/2/1.
 # (вывод из текста черновика)
+# Порядок по видимости (-02R): имена видны назад и вверх — CArea объявлена до main_case.
 @: Observed (
     int: u 0
     int: v 0
@@ -11,12 +12,6 @@
     int: a_p_count 0
     int: b_count 0
     int: b_p_count 0
-)
-@: main_case (
-    main:
-        int: k 0
-        CArea\nested()
-    end: main
 )
 @: CArea (
     return: int
@@ -37,5 +32,11 @@
         Observed\b_count := length(B)
         Observed\b_p_count := length(B\P)
         return: 1
+)
+@: main_case (
+    main:
+        int: k 0
+        CArea\nested()
+    end: main
 )
 main_case\main()

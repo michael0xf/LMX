@@ -4,6 +4,7 @@
 # исполняется name, а DATA берутся из его родителя area» — родитель при пути R\calc — R):
 # построение проходит; Observed\from_r = 17 (b 17 из F2 через merge),
 # Observed\from_f1 = 12 (b 12 из F1, свой родитель).
+# Порядок по видимости (-02R): имена видны назад и вверх — CArea объявлена до main_case.
 @: Observed (
     int: from_r 0
     int: from_f1 0
@@ -20,12 +21,6 @@
     int: b 17
     return: int
 )
-@: main_case (
-    main:
-        int: k 0
-        CArea\c()
-    end: main
-)
 @: CArea (
     return: int
     c:
@@ -33,5 +28,11 @@
         Observed\from_r := R\calc(1)
         Observed\from_f1 := F1\calc(1)
         return: 1
+)
+@: main_case (
+    main:
+        int: k 0
+        CArea\c()
+    end: main
 )
 main_case\main()

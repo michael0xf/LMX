@@ -3,6 +3,7 @@
 # Plain\R и S:S — данные main_case.
 # Ожидание: построение проходит; Observed\first = 2 (вхождение [0]R: y), Observed\second = 1
 # (вхождение [1]R: x), Observed\plain_len = 2, Observed\s_len = 1. (вывод из текста черновика)
+# Порядок по видимости (-02R): имена видны назад и вверх — CArea объявлена до main_case.
 @: Observed (
     int: first 0
     int: second 0
@@ -14,6 +15,15 @@
 )
 @: B (
     int: y 2
+)
+@: CArea (
+    return: int
+    declare:
+        @: R merge(A; B)
+        @: R merge(B; A)
+        Observed\first := R[0]\y
+        Observed\second := R[1]\x
+        return: 1
 )
 @: main_case (
     Plain:
@@ -27,14 +37,5 @@
         Observed\plain_len := length(Plain\R)
         Observed\s_len := length(S[1])
     end: main
-)
-@: CArea (
-    return: int
-    declare:
-        @: R merge(A; B)
-        @: R merge(B; A)
-        Observed\first := R[0]\y
-        Observed\second := R[1]\x
-        return: 1
 )
 main_case\main()

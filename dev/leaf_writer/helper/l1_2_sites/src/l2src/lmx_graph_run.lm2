@@ -1985,6 +1985,7 @@ end: lmx_graph_scalar_store_cell
 # The same store; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh cell
 # of an immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: it checks no modifier).
 fn: lmx_graph_scalar_store_place (c.LmxGraph@: g; @: cell; @: raw; int: barrier) int
+    c.LmxWalkValue: leaf_value
     c.LmxPool@: pool lmx_graph_scalar_pool(g, cell)
     c.LmxWalkPlace: place
     c.LmxWalkValue: value
@@ -1994,7 +1995,6 @@ fn: lmx_graph_scalar_store_place (c.LmxGraph@: g; @: cell; @: raw; int: barrier)
     # L1.2 part 6, rule 3: a write into a kind-10 element goes through the leaf writer and its
     # answer is passed on; the record and its TypeRef stay.
     if: c.lmx_graph_kind(g, cell) = 10
-        c.LmxWalkValue: leaf_value
         if: c.lmx_walk_value_cell(g\arena, raw, @ leaf_value) != c.LMX_WALK_OK
             return: 4
         return: c.lmx_graph_leaf_store(g, cell, @ leaf_value)
@@ -9756,6 +9756,7 @@ fn: lmx_graph_merge_job_active (c.LmxGraphMergeJob@: job; @@: values; size_t: n)
 end: lmx_graph_merge_job_active
 
 fn: lmx_graph_merge_replay (c.LmxGraph@: g; c.LmxCopyMap@: groups; c.LmxCopyMap@: map; c.LmxCopyStack@: todo; c.LmxGraphMergeLayout@: plan; @@: values; size_t: n; c.LmxGraphMergeJob@: parent; int: force_model) int
+    c.LmxWalkValue: leaf_part
     c.LmxGraphMergeJob: storage
     c.LmxGraphMergeJob@: job @ storage
     c.LmxGraphMergeLayout@: child 0
@@ -9872,7 +9873,6 @@ fn: lmx_graph_merge_replay (c.LmxGraph@: g; c.LmxCopyMap@: groups; c.LmxCopyMap@
                         if: c.lmx_graph_kind(g, place) = 10
                             # L1.2 part 6, rule 3: a leaf place receives through the leaf writer;
                             # the source's value comes by the snapshot (it learns kind 10 too).
-                            c.LmxWalkValue: leaf_part
                             if: c.lmx_graph_scalar_snapshot(g, part, @ leaf_part) != 0
                                 status := 4
                             else:

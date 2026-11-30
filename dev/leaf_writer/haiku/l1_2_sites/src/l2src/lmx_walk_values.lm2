@@ -509,45 +509,16 @@ fn: lmx_walk_leaf_take (c.LmxArena@: arena; @: storage; const: (c.LmxScalarABI@:
     return: c.LMX_WALK_OK
 end: lmx_walk_leaf_take
 
-# A walker value written into an existing leaf (part 3 of the spec, SPEC-L1-2 section 3): the record and its TypeRef
-# stay, the place's type never changes. A value whose SOURCE is a description of another canonical description (field 3)
-# gets the implicit throw convert, LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT (no pair before the conversion table, L1.4).
-# A value of the same canonical description is copied by the row's ABI from its own record. A value without a SOURCE
-# (a literal, a computed number of no known type) is received by the place's row, as the old scalar-cell store received
-# it: lmx_walk_value_receive_scalar with the row's type and ABI; a refusal of receive is the old refusal.
-# An absent leaf and an absent value are refused.
+# A walker value written into an existing leaf (SPEC-L1-2 section 3, Fable 19): the core's arena-level store decides it
+# (lmx_graph_leaf_store_in). The value names its description, the same canonical description copies, and any other is the
+# implicit throw convert, LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT. The graph's refusal 4 is LMX_WALK_INVALID here.
 fn: lmx_walk_leaf_store (c.LmxArena@: arena; @: place; c.LmxWalkValue@: value) int
-    c.Lmx@: held 0
-    c.Lmx@: source 0
-    const: (c.LmxScalarABI@: abi 0)
-    @: storage void 0
-    c.LmxWalkValue: received
     int: status c.LMX_WALK_OK
-    if: arena = 0 || place = 0 || value = 0 || value\present = 0
+    status := (cast: (int) c.lmx_graph_leaf_store_in(arena, place, value))
+    if: status = 4
         return: c.LMX_WALK_INVALID
-    held := lmx_walk_leaf_description(place)
-    if: held = 0 || c.lmx_graph_leaf_absent(held) != 0
-        return: c.LMX_WALK_INVALID
-    abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(held))
-    if: abi = 0 || abi\copy = 0 || lmx_walk_leaf_size(held) != abi\size
-        return: c.LMX_WALK_INVALID
-    source := (cast: (c.Lmx@) value\source_type)
-    if: source != 0 && (c.lmx_types_row_of(source) >= c.lmx_primitive_profile_count || c.lmx_graph_leaf_canonical(source) != c.lmx_graph_leaf_canonical(held))
-        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
-    if: source != 0 && value\kind = c.LMX_WALK_VALUE_FOREIGN && lmx_walk_leaf_size(source) = lmx_walk_leaf_size(held)
-        storage := lmx_walk_value_storage(value)
-    else:
-        status := lmx_walk_value_receive_scalar(value, c.lmx_primitive_profile_scalar_type(c.lmx_types_row_of(held)), abi, @ received)
-        if: status != c.LMX_WALK_OK
-            return: status
-        storage := lmx_walk_value_storage(@ received)
     ---
-    if: storage = 0
-        return: c.LMX_WALK_INVALID
-    status := (cast: (int) abi\copy(place, storage))
-    if: status != 0
-        return: c.LMX_WALK_INVALID
-    return: c.LMX_WALK_OK
+    return: status
 end: lmx_walk_leaf_store
 
 # The ABI of a leaf witness: the row's ABI from its description (a leaf's pool carries no scalar ABI of its own).
@@ -2814,6 +2785,123 @@ fn: lmx_walk_scalar_witness_storage (c.LmxArena@: arena; c.LmxWalkValue@: value;
         return: c.LMX_WALK_INVALID
     return: lmx_walk_value_scalar_storage(arena, value, (cast: (int) expected\type), (cast: (const: c.LmxScalarABI@) expected\scalar_abi))
 
+# A leaf formal's place is its own frame leaf (SPEC-L1-2 section 6; Fable 18): the variable lives in the frame, and the
+# declaration's leaf, the witness, is only the source of the copy. refs[k] names the actual's leaf when there is one, and
+# that leaf is the place, as the FOREIGN route uses refs[k]. Otherwise the frame makes its own leaf, a copy of the declared
+# value (lmx_walk_leaf_take), stores it as refs[k] and owned[k], and that leaf is the place. An absent declaration has no
+# value to copy and is refused, as the store of an absent place is.
+fn: lmx_walk_values_arg_place_leaf (c.LmxArena@: arena; c.LmxWalkValue@: owned; @@: refs; size_t: width; size_t: k; @: witness; c.LmxWalkPlace@: out) int
+    c.LmxWalkValue: copied
+    c.LmxWalkValue@: item 0
+    @: cell void 0
+    int: status c.LMX_WALK_OK
+    if: arena = 0 || owned = 0 || refs = 0 || out = 0 || k >= width || witness = 0
+        return: c.LMX_WALK_INVALID
+    item := owned + k
+    if: refs[k] = 0
+        status := lmx_walk_leaf_take(arena, witness, 0, @ copied)
+        if: status != c.LMX_WALK_OK
+            return: status
+        if: copied\present = 0
+            return: c.LMX_WALK_INVALID
+        cell := copied\ref
+        refs[k] := cell
+        c.memcpy((cast: (@) item), (cast: (const: @) (@ copied)), c.sizeof(c.LmxWalkValue))
+    ---
+    cell := refs[k]
+    if: lmx_walk_is_leaf(arena, cell) = 0
+        return: c.LMX_WALK_INVALID
+    return: lmx_walk_cell_place(arena, cell, cell, out)
+end: lmx_walk_values_arg_place_leaf
+
+# 1 when the address is a leaf that holds a value (not a record of absence): an absent formal given no default takes its
+# frame leaf from such a declaration.
+fn: lmx_walk_leaf_witness_present (c.LmxArena@: arena; @: witness) int
+    if: lmx_walk_is_leaf(arena, witness) = 0
+        return: 0
+    ---
+    return: (cast: (int) (c.lmx_graph_leaf_absent(lmx_walk_leaf_description(witness)) = 0))
+end: lmx_walk_leaf_witness_present
+
+# The number atom a frame variable write takes its right side from, by the origin of the operand in the graph (SPEC-L1-2
+# section 3, Fable 19): a bare cell of the graph has no operation over it (lmx_walk_node gives none), and a two-part literal
+# operation of the frontend names its root cell. Any other operand is an expression or a place: 0. The kind and the type of
+# the cell are not read here; the core's atom entry checks them.
+fn: lmx_walk_atom_operand (c.LmxWalkFrame@: f; @: operand) @
+    c.Lmx@: operand_node (cast: (c.Lmx@) operand)
+    c.VoidArray@: operand_fields 0
+    int: op 0
+    if: f = 0 || operand = 0
+        return: 0
+    ---
+    op := lmx_walk_node(f, operand)
+    # A leaf in operand position is a value of a description, not a number atom of the graph.
+    if: op = c.LMX_WALK_OP_NONE && lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), operand) = 0
+        return: operand
+    ---
+    if: op = c.LMX_WALK_OP_LIT
+        operand_fields := @ operand_node\array
+        if: operand_fields\size != 2U
+            return: 0
+        ---
+        return: c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), operand, 1U)
+    ---
+    return: 0
+end: lmx_walk_atom_operand
+
+# 1 when a SET_ARG writes a number atom into a leaf formal: that write goes through the atom entry (lmx_walk_set_arg_atom),
+# not through the evaluation of the right side to a value.
+fn: lmx_walk_set_arg_is_atom (c.LmxWalkFrame@: f; @: code) int
+    @: witness void 0
+    @: atom void 0
+    if: f = 0 || code = 0
+        return: 0
+    ---
+    witness := c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 3U)
+    atom := lmx_walk_atom_operand(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U))
+    if: atom = 0 || lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), witness) = 0
+        return: 0
+    ---
+    return: 1
+end: lmx_walk_set_arg_is_atom
+
+# The write of a number atom into a leaf formal (SPEC-L1-2 section 3, Fable 19): the place is the formal's frame leaf (the
+# place of a value write, lmx_walk_arg_place_witness); the core's atom entry admits and receives the literal by the row of
+# the place. Its 4 is LMX_WALK_INVALID; a refused literal answers LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT.
+fn: lmx_walk_set_arg_atom (c.LmxWalkFrame@: f; @: code; c.LmxWalkValue@: out) int
+    c.LmxWalkPlace: place
+    c.LmxArena@: arena 0
+    @: witness void 0
+    @: atom void 0
+    size_t: index 0U
+    int: status c.LMX_WALK_OK
+    if: f = 0 || out = 0
+        return: c.LMX_WALK_INVALID
+    ---
+    arena := (cast: (c.LmxArena@) f\arena)
+    index := c.lmx_size_value_known(c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 1U))
+    witness := c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 3U)
+    atom := lmx_walk_atom_operand(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U))
+    if: atom = 0
+        return: c.LMX_WALK_INVALID
+    ---
+    status := lmx_walk_arg_place_witness(f, index, lmx_walk_witness_type(arena, witness), witness, @ place)
+    if: status != c.LMX_WALK_OK
+        return: status
+    ---
+    if: c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
+    ---
+    status := (cast: (int) c.lmx_graph_leaf_store_atom_in(arena, place\address, atom))
+    if: status = 4
+        return: c.LMX_WALK_INVALID
+    ---
+    if: status != c.LMX_WALK_OK
+        return: status
+    ---
+    return: lmx_walk_place_load(arena, @ place, out)
+end: lmx_walk_set_arg_atom
+
 # A written typed ARG/SET_ARG carries the selected physical witness. An
 # absent scalar's ABI comes from that witness, never from FOREIGN's code.
 fn: lmx_walk_arg_place_witness (c.LmxWalkFrame@: f; size_t: k; int: ty; @: witness; c.LmxWalkPlace@: out) int
@@ -2824,10 +2912,9 @@ fn: lmx_walk_arg_place_witness (c.LmxWalkFrame@: f; size_t: k; int: ty; @: witne
     if: f = 0
         return: c.LMX_WALK_INVALID
     arena := (cast: (c.LmxArena@) f\arena)
-    # A leaf witness is the place itself (SPEC-L1-2 section 6): no item of the frame is placed, so the zero-fill of
-    # lmx_walk_values_arg_place does not apply. The place is typed as lmx_walk_cell_place types a leaf.
+    # A leaf formal's place is its frame leaf (see lmx_walk_values_arg_place_leaf): the declaration's leaf is not written.
     if: witness != 0 && lmx_walk_is_leaf(arena, witness) != 0
-        return: lmx_walk_cell_place(arena, witness, witness, out)
+        return: lmx_walk_values_arg_place_leaf(arena, (cast: (c.LmxWalkValue@) f\argown), (cast: (@@) f\args), (cast: (size_t) f\nargs), k, witness, out)
     if: c.lmx_type_base(ty) != c.LMX_TYPE_FOREIGN || witness = 0
         return: lmx_walk_arg_place(f, k, ty, out)
     pool := c.lmx_range_cell_pool(arena, witness)
@@ -9471,7 +9558,9 @@ fn: lmx_walk_eval_result_in (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: ou
             return: lmx_walk_values_arg_read_scalar((cast: (c.LmxArena@) f\arena), (cast: (c.LmxWalkValue@) f\argown), args, (cast: (size_t) f\nargs), index, out)
         ---
         if: args[index] = 0
-            if: c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U) = 0
+            # An absent formal given no default reads as absent, except a leaf formal that holds a value: its place takes the
+            # frame leaf from the declaration (lmx_walk_values_arg_place_leaf), as a write does.
+            if: c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U) = 0 && lmx_walk_leaf_witness_present((cast: (c.LmxArena@) f\arena), c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 3U)) = 0
                 return: c.LMX_WALK_OK
             ---
         ---
@@ -9480,6 +9569,10 @@ fn: lmx_walk_eval_result_in (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: ou
             return: status
         return: lmx_walk_place_load((cast: (c.LmxArena@) f\arena), @ place, out)
     if: op = c.LMX_WALK_OP_SET_ARG
+        # A number atom right side of a write into a leaf formal goes to its entry, not to a value (SPEC-L1-2 section 3).
+        if: lmx_walk_set_arg_is_atom(f, code) != 0
+            return: lmx_walk_set_arg_atom(f, code, out)
+        ---
         index := c.lmx_size_value_known(c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 1U))
         a := lmx_walk_witness_type((cast: (c.LmxArena@) f\arena), c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 3U))
         status := lmx_walk_eval(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U), @ value)

@@ -2824,9 +2824,9 @@ fn: lmx_walk_leaf_witness_present (c.LmxArena@: arena; @: witness) int
 end: lmx_walk_leaf_witness_present
 
 # The number atom a frame variable write takes its right side from, by the origin of the operand in the graph (SPEC-L1-2
-# section 3, Fable 19): a bare cell of the graph has no operation over it (lmx_walk_node gives none), and a two-part literal
-# operation of the frontend names its root cell. Any other operand is an expression or a place: 0. The kind and the type of
-# the cell are not read here; the core's atom entry checks them.
+# section 3, Fable 19): a bare cell of the graph has no operation over it (lmx_walk_node gives none), and a literal
+# operation of the frontend (two or four parts) names its root cell. Any other operand is an expression or a place: 0.
+# The kind and the type of the cell are not read here; the core's atom entry checks them.
 fn: lmx_walk_atom_operand (c.LmxWalkFrame@: f; @: operand) @
     c.Lmx@: operand_node (cast: (c.Lmx@) operand)
     c.VoidArray@: operand_fields 0
@@ -2841,13 +2841,32 @@ fn: lmx_walk_atom_operand (c.LmxWalkFrame@: f; @: operand) @
     ---
     if: op = c.LMX_WALK_OP_LIT
         operand_fields := @ operand_node\array
-        if: operand_fields\size != 2U
+        # Two parts, or four with the sign in part 3 (lmx_walk_atom_negative): the root cell is part 1 in both.
+        if: operand_fields\size != 2U && operand_fields\size != 4U
             return: 0
         ---
         return: c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), operand, 1U)
     ---
     return: 0
 end: lmx_walk_atom_operand
+
+# The sign of a number atom (SPEC-L1-2 section 5: a signed number is one atom): a four-part literal operation keeps its sign
+# cell in part 3; every other atom has sign 0, its sign being in its cell. The caller refuses a sign other than 0 or 1.
+fn: lmx_walk_atom_negative (c.LmxWalkFrame@: f; @: operand) size_t
+    c.Lmx@: operand_node (cast: (c.Lmx@) operand)
+    c.VoidArray@: operand_fields 0
+    if: f = 0 || operand = 0
+        return: 0U
+    ---
+    if: lmx_walk_node(f, operand) != c.LMX_WALK_OP_LIT
+        return: 0U
+    ---
+    operand_fields := @ operand_node\array
+    if: operand_fields\size != 4U
+        return: 0U
+    ---
+    return: c.lmx_size_value_known(c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), operand, 3U))
+end: lmx_walk_atom_negative
 
 # 1 when a SET_ARG writes a number atom into a leaf formal: that write goes through the atom entry (lmx_walk_set_arg_atom),
 # not through the evaluation of the right side to a value.
@@ -2872,8 +2891,10 @@ fn: lmx_walk_set_arg_atom (c.LmxWalkFrame@: f; @: code; c.LmxWalkValue@: out) in
     c.LmxWalkPlace: place
     c.LmxArena@: arena 0
     @: witness void 0
+    @: rhs void 0
     @: atom void 0
     size_t: index 0U
+    size_t: sign 0U
     int: status c.LMX_WALK_OK
     if: f = 0 || out = 0
         return: c.LMX_WALK_INVALID
@@ -2881,8 +2902,13 @@ fn: lmx_walk_set_arg_atom (c.LmxWalkFrame@: f; @: code; c.LmxWalkValue@: out) in
     arena := (cast: (c.LmxArena@) f\arena)
     index := c.lmx_size_value_known(c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 1U))
     witness := c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 3U)
-    atom := lmx_walk_atom_operand(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U))
+    rhs := c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U)
+    atom := lmx_walk_atom_operand(f, rhs)
     if: atom = 0
+        return: c.LMX_WALK_INVALID
+    ---
+    sign := lmx_walk_atom_negative(f, rhs)
+    if: sign > 1U
         return: c.LMX_WALK_INVALID
     ---
     status := lmx_walk_arg_place_witness(f, index, lmx_walk_witness_type(arena, witness), witness, @ place)
@@ -2892,7 +2918,7 @@ fn: lmx_walk_set_arg_atom (c.LmxWalkFrame@: f; @: code; c.LmxWalkValue@: out) in
     if: c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
     ---
-    status := (cast: (int) c.lmx_graph_leaf_store_atom_in(arena, place\address, atom))
+    status := (cast: (int) c.lmx_graph_leaf_store_atom_in(arena, place\address, atom, (cast: (int) sign)))
     if: status = 4
         return: c.LMX_WALK_INVALID
     ---

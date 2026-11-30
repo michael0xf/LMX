@@ -8,9 +8,11 @@ lock, no edits of the kernel, the tool or `selfbuild/`.
 ## Commands and tools
 
 ```
-python -I -B dev/physical_write/sonnet/run_controls.py build2/sonnet-physw/base-03
-SOURCES=dev/physical_write/sonnet/twins python -I -B dev/physical_write/sonnet/run_controls.py build2/sonnet-physw/twins-03
+python -I -B dev/physical_write/sonnet/run_controls.py build2/sonnet-physw/base-04 > build2/sonnet-physw/base-04.txt
+SOURCES=dev/physical_write/sonnet/twins python -I -B dev/physical_write/sonnet/run_controls.py build2/sonnet-physw/twins-04 > build2/sonnet-physw/twins-04.txt
 ```
+
+`base-04.txt` holds the 16 controls and `twins-04.txt` all 27 twins, each on both kernels.
 
 Each run is
 `build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd <out>/<label> -- <graph tool> 0 entry 0 -- run <file>`.
@@ -44,8 +46,8 @@ GRAPH-BEFORE and GRAPH-AFTER of the run. No control is refused by the parser or 
 | bare_name_frame | refusal, graph unchanged | run 3 | run 3 | **already so**, same graph; the name is known in that frame: Call returns `Inner()`, exit 47 (bare_name_calls_inner); an undeclared name answers 3 too (bare_name_unknown); with a declaration in place of the assignment exit 40 (bare_name_replaced) |
 | immutable_record | exit 47 | run 4 | run 4 | same graph |
 | scalar_copy | exit 43 (49: the field follows `d`) | run 4 | run 4 | same graph; the base admits a size_t index: indexed by the local itself the read gives 43 (scalar_index_by_local); without the write 41 (scalar_nowrite) |
-| pointer_field_zero | exit 40 | run 4 | run 4 | the write goes through today (pointer_zero_write_only, exit 41) and the field prints `@: p int 0` as before; the 4 is the read of the null reference, which the program without the write answers too (pointer_field_read_only) |
-| pointer_field_int | exit 47 | run 4 | run 4 | same graph; the write is refused today (pointer_int_write_only, run 4); over an int field the read gives 45 (pointer_field_read_int) |
+| pointer_field_zero | exit 40, and `S` element 0 prints `int: p 0` | run 4, after differs | run 4, after differs | element 0 prints `@: p int 0`; the write goes through today (pointer_zero_write_only, exit 41) and the field prints as before; the 4 is the read of the null reference, which the program without the write answers too (pointer_field_read_only) |
+| pointer_field_int | exit 47, and `S` element 0 prints `int: p 7` | run 4, after differs | run 4, after differs | same graph, element 0 prints `@: p int 0`; the write is refused today (pointer_int_write_only, run 4); over an int field the read gives 45 (pointer_field_read_int) |
 
 ### Rows that must not change
 
@@ -60,7 +62,7 @@ GRAPH-BEFORE and GRAPH-AFTER of the run. No control is refused by the parser or 
 - The real `Array<@>` is in the dry copy `selftest-dry/`: `graph_fn_data_typed.lm2` with two assertions after the
   check 168, and the diff against `selfbuild/tests/dyn/graph_fn_data_typed.lm2`. An index write at 1 answers 7 for the
   `Array<@>` of size 1 (return 180) and for the Structure holder of one element (return 181). `git apply --check` of
-  the diff passes. **Not built and not run.**
+  the diff passes. Sonnet did **not build or run** it; Opus takes it into the counter build.
 
 **Debt.** `[1]@: arr` has no storage: `length(D\arr)` answers 5 (twin array_length), and so does the write past it, in D
 and at the root (array_root); the declaration alone runs (array_declared_only, exit 40). Its initializer is refused:

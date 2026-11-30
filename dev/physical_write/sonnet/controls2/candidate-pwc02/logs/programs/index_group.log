@@ -1,0 +1,50 @@
+C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX sandbox-build --cwd C:/Nyasha_Planet/LMX/build2/sonnet-physw/controls2/pwc02/programs -- C:/Nyasha_Planet/LMX/build2/opus-pw/stage-pwc02/opus-pwc02-graph02/graph_trans-prod.exe 0 entry 0 -- run C:/Nyasha_Planet/LMX/dev/physical_write/sonnet/controls2/programs/index_group.lm2
+GRAPH-BEFORE-BEGIN
+L2:
+    R:
+        int: v 7
+        int: w 8
+    end: R
+    Slots:
+        Cell:
+    end: Slots
+    @: k R
+    :=: (Slots [] 0) (k)
+    int: a 0
+    :=: a (40 + (length (Slots [] 0)))
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    R:
+        int: v 7
+        int: w 8
+    end: R
+    Slots:
+        k:
+    end: Slots
+    @: k R
+    :=: (Slots [] 0) (k)
+    int: a 0
+    :=: a (40 + (length (Slots [] 0)))
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 41, expected 0
+l2_eternal_driver: 1 failed of 42

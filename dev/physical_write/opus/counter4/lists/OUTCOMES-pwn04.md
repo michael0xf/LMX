@@ -31,8 +31,10 @@ changes no verdict. It acts only together with contract 0 of 2.3, where the bare
 `received_structure_values` now reaches the group reader: by 2.3 the group is a Structure, as on base.
 
 The candidate's expected differences from the base stay as Fable computed in 9.19:
-- `received_assignment_snapshots`: 4 at `Literal()` (the satisfies comparison of `node\held := (k)`, int 8 into a pointer);
-- `received_structure_values`: the bare write as on base, then `data\held := (missing_path)` answers 3; `Own()` answers 3;
+- `received_assignment_snapshots`: 4 at `Literal()` (the satisfies comparison of `node\held := (k)`, int 8 into a
+  pointer);
+- `received_structure_values`: the bare write as on base, then `data\held := (missing_path)` answers 3; `Own()`
+  answers 3;
 - both stay FAIL with another verdict; every other verdict file equals the base; a third differing row stops the
   acceptance;
 - self-tests 17/0 with the two rewritten assertions (`graph_fn_data_typed:368`, `graph_scalar_working:437`);

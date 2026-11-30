@@ -2026,11 +2026,11 @@ fn: lmx_graph_known_int (c.LmxGraph@: g; c.Lmx@: code; char@: name; int: mode) i
 end: lmx_graph_known_int
 
 # The contract a path write reads its right side with: one value for the interpreter and the emitter
-# (lm_graph_path_contract in the Graph tool). OPEN (Fable 9.8; with Astra,
-# FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written group by the ordinary evaluation; 2 keeps a
-# written group as written, as the index form reads it. The candidate carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
+# (lm_graph_path_contract in the Graph tool). 0: the right side of an executed `:=` is computed (#assign-known); in the
+# Expression position a group with one full expression gives the value of that expression, and the former kind of the
+# slot takes no part (Astra, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02; Fable 9.14).
 fn: lmx_graph_path_contract () int
-    return: 2
+    return: 0
 end: lmx_graph_path_contract
 
 # The named element of a path write: the element value makes (lmx_graph_element_value, the named form), named by the

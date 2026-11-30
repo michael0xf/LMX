@@ -17,9 +17,9 @@ dev/physical_write/opus/CODE-PLAN.md), over the published sources (the S2 fix, 1
   6. The emitter: one path write for every code -- the place of the step, the right side read with
      lm_graph_path_contract, the kernel's entry; the refusal 2 by the field's kind and the emitted kind check of native
      L3 go; lm_graph_path_context answers 1 for a known path (its answer 0 by the field's own kind goes).
-The reading of the right side of a path write is one parameter (lmx_graph_path_contract, lm_graph_path_contract): OPEN
-with Astra (Fable 9.8, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02); the candidate carries 2 (Fable,
-OPUS-FABLE-PW-CODE-20261130-03). Piece 2 has Fable's changes F1 and F2 of the same letter.
+The reading of the right side of a path write is one parameter (lmx_graph_path_contract, lm_graph_path_contract),
+decided by Astra's answer (FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02, Fable 9.14): 0, the right side is
+computed. Piece 2 has Fable's changes F1 and F2 (OPUS-FABLE-PW-CODE-20261130-03).
 Pieces 7 (the export lists of selfbuild/tools/build.lm2) and 8 (the self-tests) are Sonnet's, on this tree.
 
     python -I make_pw.py REPO OUT_DIR
@@ -69,11 +69,11 @@ def cut(key, start, end, new):
 
 # 4. The entries of the path write in place of the eight functions of the former route.
 ENTRIES = r"""# The contract a path write reads its right side with: one value for the interpreter and the emitter
-# (lm_graph_path_contract in the Graph tool). OPEN (Fable 9.8; with Astra,
-# FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written group by the ordinary evaluation; 2 keeps a
-# written group as written, as the index form reads it. The candidate carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
+# (lm_graph_path_contract in the Graph tool). 0: the right side of an executed `:=` is computed (#assign-known); in the
+# Expression position a group with one full expression gives the value of that expression, and the former kind of the
+# slot takes no part (Astra, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02; Fable 9.14).
 fn: lmx_graph_path_contract () int
-    return: 2
+    return: 0
 end: lmx_graph_path_contract
 
 # The named element of a path write: the element value makes (lmx_graph_element_value, the named form), named by the
@@ -535,11 +535,10 @@ rep("tool", r"""# Native L2 (raw 1) stores a named path write by the unchecked e
 # cannot do (no leaf, no memory).
 fn: lm_graph_emit_assignment_value""",
     r"""# The contract a path write reads its right side with: the value of lmx_graph_path_contract in the kernel, which the
-# interpreter uses. OPEN (Fable 9.8; with Astra, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written
-# group by the ordinary evaluation; 2 keeps a written group as written, as the index form reads it. The candidate
-# carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
+# interpreter uses. 0: the right side of an executed `:=` is computed (#assign-known; Astra,
+# FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02; Fable 9.14).
 fn: lm_graph_path_contract () int
-    return: 2
+    return: 0
 end: lm_graph_path_contract
 
 # The write of a name -- a place of the frame (mode 0) or a known place -- by the kind its contract fixes; a path write

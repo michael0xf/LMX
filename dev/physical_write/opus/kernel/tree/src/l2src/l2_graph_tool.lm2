@@ -1723,11 +1723,10 @@ fn: lm_graph_native_methods (c.LmxGraph@: g; c.Lmx@@: methods; size_t@: count) i
 end: lm_graph_native_methods
 
 # The contract a path write reads its right side with: the value of lmx_graph_path_contract in the kernel, which the
-# interpreter uses. OPEN (Fable 9.8; with Astra, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written
-# group by the ordinary evaluation; 2 keeps a written group as written, as the index form reads it. The candidate
-# carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
+# interpreter uses. 0: the right side of an executed `:=` is computed (#assign-known; Astra,
+# FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02; Fable 9.14).
 fn: lm_graph_path_contract () int
-    return: 2
+    return: 0
 end: lm_graph_path_contract
 
 # The write of a name -- a place of the frame (mode 0) or a known place -- by the kind its contract fixes; a path write

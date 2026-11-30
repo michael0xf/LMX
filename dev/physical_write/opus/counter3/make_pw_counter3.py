@@ -219,6 +219,7 @@ put("tool", r"""    if: kind != 1
                 c.fprintf(c.stderr, "PW3-EMIT-CONTRACT path %d\n", raw)
             if: pw3_group != 0 && pw3_path = 0
                 c.fprintf(c.stderr, "PW3-EMIT-CONTRACT name %d\n", raw)
+            ---
         status := lm_graph_emit_received_operand(g, f, code, statement, 2U, contract, receiving_kind, temps, decl_names, decl_slots, decl_n, @ value)""")
 put("tool", r"""        else:
             status := lm_graph_emit_received_operand(g, f, code, statement, 2U, 2, -1, temps, decl_names, decl_slots, decl_n, @ source)""",
@@ -227,6 +228,7 @@ put("tool", r"""        else:
             int: pw3_index_group (cast: (int) c.lmx_graph_written_group(g, pw3_source))
             if: pw3_index_group != 0
                 c.fprintf(c.stderr, "PW3-EMIT-CONTRACT index\n")
+            ---
             status := lm_graph_emit_received_operand(g, f, code, statement, 2U, 2, -1, temps, decl_names, decl_slots, decl_n, @ source)""")
 
 dst = out / "src/l2src"

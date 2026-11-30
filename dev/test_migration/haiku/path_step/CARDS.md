@@ -4,6 +4,8 @@
 
 Источники: `dev/path_step/opus/counter5/lists/OUTCOMES-pwn05c.md` (таблица исходов), `dev/path_step/opus/counter5/lists/pwn05c-lines.tsv` (строки счётчика), канонические тексты в `selfbuild/tests/graph/*.lm3` и `*.expected`, самопроверки в `selfbuild/tests/dyn/`.
 
+В группе A путь `S\private[0]\x` — новый исход непереведённого текста; при переносе по правилу 13, когда обёртка private убирается, путь остаётся `S\x`.
+
 ## Итог по группам
 
 - A (приватная группа): 5 карточек — construction_private_ref, private_binding, private_data_write, private_path_write, graph_private_binding (самопроверка).

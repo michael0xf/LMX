@@ -1,7 +1,8 @@
 #!/bin/bash
 # opus, 2026-11-30: the candidate of the second physical-write design (make_pw2.py; DESIGN-PHYSICAL-WRITE-2.md draft 5).
 # Its build over the S3 stage with the S3 tool (no exported name changes, so no build-self), the four parts of the graph
-# set and the kernel self-tests, then Sonnet's 25 controls on the candidate's Graph tool. Each heavy step takes
+# set and the kernel self-tests, then Sonnet's 25 controls and the visibility
+# control (Fable; not part of this slice, recorded) on the candidate's Graph tool. Each heavy step takes
 # machine.lock.d itself; a part refuses below 2500 MiB of free commit memory. The chain stops at the first heavy step
 # that does not end with 0 (the controls' result is reported, not a stop). Run it in its own console:
 #   bash run_pwc.sh LABEL > build2/opus-s2/chain-LABEL.out 2>&1
@@ -30,4 +31,5 @@ done
 step $L-selftests $A/$L-selftests.out bash $O/s2_selftests.sh $L || exit 1
 G=$A/stage-$L/opus-$L-graph02/graph_trans-prod.exe
 step $L-controls2 $A/$L-controls2.out python -I -B $R/dev/physical_write/sonnet/controls2/run_candidate2.py $G $L
+step $L-visibility $A/$L-visibility.out python -I -B $R/dev/physical_write/sonnet/controls2/run_visibility.py $G $L
 echo "$L chain done $(date +%H:%M:%S)"

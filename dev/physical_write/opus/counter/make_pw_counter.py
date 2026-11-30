@@ -213,15 +213,20 @@ names = {"run": "lmx_graph_run.lm2", "graph": "lmx_graph.lm2", "tool": "l2_graph
 for key, name in names.items():
     io.open(dst / name, "w", encoding="utf-8", newline="").write(text[key])
 shutil.copyfile(repo / "selfbuild/src/l2src/l2_graph_build.lm2", dst / "l2_graph_build.lm2")
+# The dry self-test of Sonnet (Fable, 9.5 and his check of the controls): two bound assertions in
+# graph_fn_data_typed.lm2, run in the counter window, where they must pass on the base.
+TEST = "tests/dyn/graph_fn_data_typed.lm2"
+(out / "tests/dyn").mkdir(parents=True, exist_ok=True)
+shutil.copyfile(repo / "dev/physical_write/sonnet/selftest-dry/graph_fn_data_typed.lm2", out / TEST)
 lines = (FIX / "inputs.sha256").read_bytes().split(b"\n")
 done = 0
 for i, row in enumerate(lines):
-    for name in names.values():
-        rel = ("src/l2src/" + name).encode()
+    for rel_s, path in [("src/l2src/" + n, dst / n) for n in names.values()] + [(TEST, out / TEST)]:
+        rel = rel_s.encode()
         if row.endswith(b"  " + rel):
-            lines[i] = hashlib.sha256((dst / name).read_bytes()).hexdigest().encode() + b"  " + rel
+            lines[i] = hashlib.sha256(path.read_bytes()).hexdigest().encode() + b"  " + rel
             done += 1
-if done != 3:
+if done != 4:
     raise SystemExit("inputs.sha256: %d rows" % done)
 (out / "inputs.sha256").write_bytes(b"\n".join(lines))
 for name in sorted(names.values()) + ["l2_graph_build.lm2"]:

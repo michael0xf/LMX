@@ -46,11 +46,11 @@ d 1 or in a graph row. So:
 - Contract 0: `lmx_graph_group_expression` of `(int: q touch())` gives 1: its one field is a declaration Frame named by
   its receiver `int`, a word of the language (`lmx_graph_language_receiver`). The group's field is read:
   `lmx_graph_eval_value` of a Frame named `int` answers 2 (`lmx_graph_language_word`, `lmx_graph_run.lm2:8717`).
-- `Own()` answers 2 at the bare write, in interp and forced; `data\held := (missing_path)` is not reached. Native printed
-  no kernel line for this row: its part of the verdict is the base's.
+- `Own()` answers 2 at the bare write, in interp and forced; `data\held := (missing_path)` is not reached. Native
+  printed no kernel line for this row: its part of the verdict is the base's.
 - The norm does not say what a written declaration gives in the Expression position (Fable 9.14: written declarations
-  are classified by their own roles); 2 is the kernel's answer for a form it does not evaluate. The row's program goes to
-  the test migration with its expectation (design, section 3).
+  are classified by their own roles); 2 is the kernel's answer for a form it does not evaluate. The row's program goes
+  to the test migration with its expectation (design, section 3).
 
 Every other verdict file equals the base: 663 rows.
 

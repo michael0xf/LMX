@@ -18,7 +18,8 @@ graph 54ffb461, walk da21b813, emitter 242bc66d; the self-tests graph_fn_data_ty
   lmx_graph_path_int_store, lmx_graph_store_path_reference and lmx_graph_path_reference_store use them.
 - Self-tests: graph_fn_data_typed :368 (the immutable node takes target), graph_scalar_working :437 (Protected answers
   0, the fresh cell of type -FOREIGN holds y's bytes, immutable_x stays).
-No exported name changes, so the export lists and the tool stay.
+tools/build.lm2: walk_value_names grows from 200 to 202 (the two new walker entries), so the build runs
+build-self first (to_fable2_fast_build.md:47).
 
     python -I make_pw2.py REPO OUT_DIR
 writes OUT_DIR/src/l2src/{lmx_graph_run,lmx_graph,lmx_walk_values,l2_graph_tool,l2_graph_build}.lm2,
@@ -39,9 +40,10 @@ SRC = {
     "tool": "src/l2src/l2_graph_tool.lm2",
     "fdt": "tests/dyn/graph_fn_data_typed.lm2",
     "gsw": "tests/dyn/graph_scalar_working.lm2",
+    "tools": "tools/build.lm2",
 }
 BASE = {"run": "ea55840d32444b52", "graph": "54ffb461", "walk": "da21b813", "tool": "242bc66d", "fdt": "2110681b",
-        "gsw": "010bbcb7"}
+        "gsw": "010bbcb7", "tools": "5cf3c719"}
 text = {k: io.open(repo / "selfbuild" / p, encoding="utf-8", newline="").read() for k, p in SRC.items()}
 base = dict(text)
 for k in text:
@@ -456,6 +458,17 @@ put("gsw", r"""    if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protect
     r"""    # A write into the clean graph checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type,
     # immutable mark included, takes y's value; immutable_x, its bytes and its context stay.
     if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 0 || c.memcmp(immutable_x, @ zero, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_data, 0U) = immutable_x || c.lmx_range_type_of(@ arena, c.lmx_graph_get(immutable_data, 0U)) != 0 - c.LMX_TYPE_FOREIGN || c.memcmp(c.lmx_graph_get(immutable_data, 0U), @ precise, abi\size) != 0 || gs_expect""")
+
+# ---------------------------------------------------------------- 2.2, tools/build.lm2: the walker's two new entries
+# The header of lmx_walk_values is built from walk_value_names; lmx_graph_run.lm2 calls the two new walker functions
+# through c., so they get prototypes there (pwc01 refused them, Fable 9.20 note). The list grows from 200 to 202.
+put("tools", "    char@@: walk_value_names c.calloc(200U, sizeof(char@))",
+    "    char@@: walk_value_names c.calloc(202U, sizeof(char@))")
+put("tools", '    walk_value_names[199] := "lmx_walk_place_reference"\n',
+    '    walk_value_names[199] := "lmx_walk_place_reference"\n'
+    '    walk_value_names[200] := "lmx_walk_value_prepare_scalar_place"\n'
+    '    walk_value_names[201] := "lmx_walk_value_store_place"\n')
+put("tools", '"lmx_walk_values", walk_value_names, 200, 1)', '"lmx_walk_values", walk_value_names, 202, 1)')
 
 # ---------------------------------------------------------------- write the tree
 for k, rel in SRC.items():

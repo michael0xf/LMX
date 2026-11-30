@@ -406,6 +406,35 @@
          return: 132
      rejected := c.lmx_graph_lmx(g, 0, 4U)
      wrong := gs_cell(g, "y", narrow_abi, float_source, 0, physical, @ narrow)
+--- a/tools/build.lm2
++++ b/tools/build.lm2
+@@ -2368,7 +2368,7 @@
+     char@@: reparent_names c.calloc(18U, sizeof(char@))
+     char@@: thread_names c.calloc(44U, sizeof(char@))
+     char@@: root_names c.calloc(34U, sizeof(char@))
+-    char@@: walk_value_names c.calloc(200U, sizeof(char@))
++    char@@: walk_value_names c.calloc(202U, sizeof(char@))
+     char@@: checks_names c.calloc(6U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+     char@@: graph_names c.calloc(116U, sizeof(char@))
+@@ -2988,6 +2988,8 @@
+     walk_value_names[197] := "lmx_walk_place_read"
+     walk_value_names[198] := "lmx_walk_place_write"
+     walk_value_names[199] := "lmx_walk_place_reference"
++    walk_value_names[200] := "lmx_walk_value_prepare_scalar_place"
++    walk_value_names[201] := "lmx_walk_value_store_place"
+     post_names[0] := "lmx_post_init"
+     post_names[1] := "lmx_post_api"
+     post_names[2] := "lmx_post_admits"
+@@ -3530,7 +3532,7 @@
+         return: 1
+     # Value, typed-role and throws-boundary operations are now maintained L2.
+     # Its remaining activation engine still predefs this generated module.
+-    return: bld_machine_module(rec, fe, src, base, out, res, "lmx_walk_values", walk_value_names, 200, 1)
++    return: bld_machine_module(rec, fe, src, base, out, res, "lmx_walk_values", walk_value_names, 202, 1)
+ end: bld_kernel_l2
+ 
+ # L3 declaration writer; all executable algorithm bodies are ordinary L2.
 --- a/src/l2src/l2_graph_build.lm2
 +++ b/src/l2src/l2_graph_build.lm2
 @@ -139,7 +139,8 @@

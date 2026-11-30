@@ -1939,8 +1939,8 @@ fn: lmx_graph_scalar_store_cell (c.LmxGraph@: g; @: cell; @: raw) int
     return: lmx_graph_scalar_store_place(g, cell, raw, 1)
 end: lmx_graph_scalar_store_cell
 
-# The same store; barrier 0 leaves out the barrier of immutability -- the path write into the fresh cell of an
-# immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: a path write checks no modifier).
+# The same store; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh cell
+# of an immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: it checks no modifier).
 fn: lmx_graph_scalar_store_place (c.LmxGraph@: g; @: cell; @: raw; int: barrier) int
     c.LmxPool@: pool lmx_graph_scalar_pool(g, cell)
     c.LmxWalkPlace: place
@@ -2032,10 +2032,11 @@ fn: lmx_graph_known_int (c.LmxGraph@: g; c.Lmx@: code; char@: name; int: mode) i
     return: 0
 end: lmx_graph_known_int
 
-# A path write replaces the fragment of the field (the book, #frame-and-graph-assignment: «An explicit
+# A write into the clean graph replaces the fragment of the field (the book, #frame-and-graph-assignment: «An explicit
 # `S\novalue := 5` replaces the graph fragment at S's selected structural place»): cell, named as the field, goes
 # into the slot of the field's leaf -- under its qualifier records at the place lmx_graph_receiving_place gives, as a
-# publication does -- through the one element write lmx_graph_write_slot. The former fragment is not touched:
+# publication does -- through the element write lmx_graph_write_element, which checks no modifier. The former
+# fragment is not touched:
 # another cell that refers to it keeps it. 0, or 1 for no cell, no name or a refused write.
 fn: lmx_graph_replace_leaf (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: cell) int
     c.Lmx@: inner 0
@@ -2045,7 +2046,8 @@ fn: lmx_graph_replace_leaf (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: cell
     return: c.lmx_graph_write_element(g, inner, at, cell)
 end: lmx_graph_replace_leaf
 
-# The kind and the full type of the place a path write replaces (the second physical-write design, 2.4; Fable 9.17):
+# The kind and the full type of the place a write into the clean graph replaces (the second physical-write design, 2.4;
+# Fable 9.17):
 # the record lmx_graph_binding_leaf selects -- through private records only, never under another modifier record. The
 # kind follows the base of its full type: 1 an int, 5 a pointer to an int, 6 a pointer to an Lmx; a place without a value
 # by the type of its written value with the same mark. A declaration record has its declared kind (lmx_graph_own_kind)
@@ -3322,7 +3324,7 @@ fn: lmx_graph_group_expression (c.LmxGraph@: g; c.Lmx@: scope; @: raw) int
         word := c.lmx_graph_name_of(g, child)
         # A declaration form is DATA material, kept by the contract of its head (kernel rules §6.4), not an expression:
         # the content of a group decides how it is read (the second physical-write design, 2.3; Fable 9.19).
-        if: word != 0 && c.lmx_graph_declaration_name(g, child) != 0
+        if: word != 0 && c.lmx_graph_declaration_place_name(g, child) != 0
             return: 0
         if: word != 0
             # A language application still belongs to its existing receiver,

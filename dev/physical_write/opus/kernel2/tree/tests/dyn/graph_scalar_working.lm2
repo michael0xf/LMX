@@ -434,8 +434,8 @@ fn: gs_working_check () int
     c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
     if: gs_immutable_entry(g, copy_code, immutable_data, immutable_x, @ zero, 1) != 0 || c.lmx_graph_launch_value(g, 0, immutable_data, c.lmx_graph_intern("double", 6U), copy_code, @ returned) != 0 || returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\type != c.LMX_TYPE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0
         return: 131
-    # A path write checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type, immutable mark
-    # included, takes y's value; immutable_x, its bytes and its context stay.
+    # A write into the clean graph checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type,
+    # immutable mark included, takes y's value; immutable_x, its bytes and its context stay.
     if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 0 || c.memcmp(immutable_x, @ zero, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_data, 0U) = immutable_x || c.lmx_range_type_of(@ arena, c.lmx_graph_get(immutable_data, 0U)) != 0 - c.LMX_TYPE_FOREIGN || c.memcmp(c.lmx_graph_get(immutable_data, 0U), @ precise, abi\size) != 0 || gs_expect(@ arena, y, abi, alias_source, model_a, physical, @ precise) != 0 || gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0
         return: 132
     rejected := c.lmx_graph_lmx(g, 0, 4U)

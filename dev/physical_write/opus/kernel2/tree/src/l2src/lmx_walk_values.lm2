@@ -3262,8 +3262,9 @@ fn: lmx_walk_value_prepare_scalar_store (c.LmxArena@: arena; c.LmxWalkPlace@: pl
     return: lmx_walk_value_prepare_scalar_place(arena, place, value, out, 1)
 end: lmx_walk_value_prepare_scalar_store
 
-# The same preparation; barrier 0 leaves out the barrier of immutability -- the path write into the fresh cell of an
-# immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: a path write checks no modifier).
+# The same preparation; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh
+# cell of an immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: it checks no
+# modifier).
 fn: lmx_walk_value_prepare_scalar_place (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: value; c.LmxWalkValue@: out; int: barrier) int
     c.LmxWalkValue: received
     c.LmxWalkValue@: received_p @ received

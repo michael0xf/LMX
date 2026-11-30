@@ -2469,8 +2469,9 @@ end: lmx_graph_slot_store
 # The checked element write (runtime replacement, separate from the constructor's raw put): a writable element of a
 # node of this arena, then the same void* store, without a requirement on the stored address,
 # (lmx_graph_slot_store) with the index it has checked. The write takes effect on its element and keeps every native
-# entry (kernel-implementation §6.5). No modifier is checked: an assignment to a field and an array-cell write take
-# this write (the second physical-write design, 2.1; the book #receiver-replacement). 0, or 1.
+# entry (kernel-implementation §6.5). No modifier is checked: a write into the clean graph (S\x := v) and the physical
+# write by the array rules (S[n] := v) take this write (the second physical-write design, 2.1; the book
+# #receiver-replacement). 0, or 1.
 fn: lmx_graph_write_element (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: value) int
     c.LmxArena@: arena 0
     @: cell void 0

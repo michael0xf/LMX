@@ -10,8 +10,8 @@ graph 54ffb461, walk da21b813, emitter 242bc66d; the self-tests graph_fn_data_ty
   barrier; the former functions are barrier 1. lmx_graph_run.lm2: lmx_graph_scalar_store_place (barrier parameter),
   lmx_graph_scalar_store_cell is barrier 1; lmx_graph_store_path_scalar stores into its fresh cell with barrier 0.
 - 2.3 lmx_graph_run.lm2 and l2_graph_tool.lm2: the choice of contract 2 for a place of kind 6 goes from the shared branch
-  of the bare name and the path; lmx_graph_group_expression: a group whose one field is a declaration form is no
-  expression. The index form stays.
+  of the bare name and the path; lmx_graph_group_expression: a group whose one field is a declaration form
+  (lmx_graph_declaration_place_name, the proved declaring contract; Fable 9.20) is no expression. The index form stays.
 - 2.4 lmx_graph_run.lm2: lmx_graph_place_type (the record lmx_graph_binding_leaf selects; the kind by the base of the
   full type; a declaration record by lmx_graph_own_kind); lmx_graph_int_typed and lmx_graph_reference_holding_typed
   make the new record with the full type of the place; lmx_graph_eval_assignment, lmx_graph_store_path_int,
@@ -79,8 +79,9 @@ return: lmx_graph_slot_store(g, holder, index, value)""",
     r"""# The checked element write (runtime replacement, separate from the constructor's raw put): a writable element of a
 # node of this arena, then the same void* store, without a requirement on the stored address,
 # (lmx_graph_slot_store) with the index it has checked. The write takes effect on its element and keeps every native
-# entry (kernel-implementation §6.5). No modifier is checked: an assignment to a field and an array-cell write take
-# this write (the second physical-write design, 2.1; the book #receiver-replacement). 0, or 1.
+# entry (kernel-implementation §6.5). No modifier is checked: a write into the clean graph (S\x := v) and the physical
+# write by the array rules (S[n] := v) take this write (the second physical-write design, 2.1; the book
+# #receiver-replacement). 0, or 1.
 fn: lmx_graph_write_element (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: value) int
     c.LmxArena@: arena 0
     @: cell void 0
@@ -126,8 +127,9 @@ fn: lmx_walk_value_prepare_scalar_store (c.LmxArena@: arena; c.LmxWalkPlace@: pl
     return: lmx_walk_value_prepare_scalar_place(arena, place, value, out, 1)
 end: lmx_walk_value_prepare_scalar_store
 
-# The same preparation; barrier 0 leaves out the barrier of immutability -- the path write into the fresh cell of an
-# immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: a path write checks no modifier).
+# The same preparation; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh
+# cell of an immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: it checks no
+# modifier).
 fn: lmx_walk_value_prepare_scalar_place (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: value; c.LmxWalkValue@: out; int: barrier) int
 """)
 put("walk", r"""    context := c.lmx_value_cell_context(arena, place\address)
@@ -207,8 +209,8 @@ end: lmx_graph_scalar_store_cell""",
     return: lmx_graph_scalar_store_place(g, cell, raw, 1)
 end: lmx_graph_scalar_store_cell
 
-# The same store; barrier 0 leaves out the barrier of immutability -- the path write into the fresh cell of an
-# immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: a path write checks no modifier).
+# The same store; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh cell
+# of an immutable place (lmx_graph_store_path_scalar; the second physical-write design, 2.2: it checks no modifier).
 fn: lmx_graph_scalar_store_place (c.LmxGraph@: g; @: cell; @: raw; int: barrier) int
     c.LmxPool@: pool lmx_graph_scalar_pool(g, cell)
     c.LmxWalkPlace: place
@@ -230,6 +232,15 @@ put("run", r"""    if: lmx_graph_scalar_store_cell(g, fresh, value) != 0 || lmx_
         return: 4""")
 
 # ---------------------------------------------------------------- 2.1 and 2.4, lmx_graph_run.lm2: the path stores
+put("run", r"""# A path write replaces the fragment of the field (the book, #frame-and-graph-assignment: «An explicit
+# `S\novalue := 5` replaces the graph fragment at S's selected structural place»): cell, named as the field, goes
+# into the slot of the field's leaf -- under its qualifier records at the place lmx_graph_receiving_place gives, as a
+# publication does -- through the one element write lmx_graph_write_slot. The former fragment is not touched:""",
+    r"""# A write into the clean graph replaces the fragment of the field (the book, #frame-and-graph-assignment: «An explicit
+# `S\novalue := 5` replaces the graph fragment at S's selected structural place»): cell, named as the field, goes
+# into the slot of the field's leaf -- under its qualifier records at the place lmx_graph_receiving_place gives, as a
+# publication does -- through the element write lmx_graph_write_element, which checks no modifier. The former
+# fragment is not touched:""")
 put("run", r"""fn: lmx_graph_replace_leaf (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: cell) int
     c.Lmx@: inner 0
     size_t: at 0U
@@ -245,7 +256,8 @@ end: lmx_graph_replace_leaf""",
     return: c.lmx_graph_write_element(g, inner, at, cell)
 end: lmx_graph_replace_leaf
 
-# The kind and the full type of the place a path write replaces (the second physical-write design, 2.4; Fable 9.17):
+# The kind and the full type of the place a write into the clean graph replaces (the second physical-write design, 2.4;
+# Fable 9.17):
 # the record lmx_graph_binding_leaf selects -- through private records only, never under another modifier record. The
 # kind follows the base of its full type: 1 an int, 5 a pointer to an int, 6 a pointer to an Lmx; a place without a value
 # by the type of its written value with the same mark. A declaration record has its declared kind (lmx_graph_own_kind)
@@ -420,7 +432,7 @@ put("run", r"""        word := c.lmx_graph_name_of(g, child)
     r"""        word := c.lmx_graph_name_of(g, child)
         # A declaration form is DATA material, kept by the contract of its head (kernel rules §6.4), not an expression:
         # the content of a group decides how it is read (the second physical-write design, 2.3; Fable 9.19).
-        if: word != 0 && c.lmx_graph_declaration_name(g, child) != 0
+        if: word != 0 && c.lmx_graph_declaration_place_name(g, child) != 0
             return: 0
         if: word != 0
             # A language application still belongs to its existing receiver,""")
@@ -437,12 +449,12 @@ put("tool", r"""    if: kind != 1
 
 # ---------------------------------------------------------------- self-tests
 put("fdt", r"""    if: c.lmx_graph_index_write(g, (cast: (@: void) protected_node), 0, (cast: (@: void) target)) = 0 || c.lmx_graph_get_in(g, protected_node, 0U) != scalar || (cast: (c.LmxEntry) c.lmx_native_entry(arena, protected_node)) != (cast: (c.LmxEntry) c.fd_callback)""",
-    r"""    # An array-cell write checks no modifier (the second physical-write design, 2.1): the immutable node takes target,
-    # and its native entry stays.
+    r"""    # The physical write by the array rules checks no modifier (the second physical-write design, 2.1): the immutable
+    # node takes target, and its native entry stays.
     if: c.lmx_graph_index_write(g, (cast: (@: void) protected_node), 0, (cast: (@: void) target)) != 0 || c.lmx_graph_get_in(g, protected_node, 0U) != (cast: (@: void) target) || (cast: (c.LmxEntry) c.lmx_native_entry(arena, protected_node)) != (cast: (c.LmxEntry) c.fd_callback)""")
 put("gsw", r"""    if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 4 || c.memcmp(immutable_x, @ zero, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_data, 0U) != immutable_x || gs_expect""",
-    r"""    # A path write checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type, immutable mark
-    # included, takes y's value; immutable_x, its bytes and its context stay.
+    r"""    # A write into the clean graph checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type,
+    # immutable mark included, takes y's value; immutable_x, its bytes and its context stay.
     if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 0 || c.memcmp(immutable_x, @ zero, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_data, 0U) = immutable_x || c.lmx_range_type_of(@ arena, c.lmx_graph_get(immutable_data, 0U)) != 0 - c.LMX_TYPE_FOREIGN || c.memcmp(c.lmx_graph_get(immutable_data, 0U), @ precise, abi\size) != 0 || gs_expect""")
 
 # ---------------------------------------------------------------- write the tree
@@ -450,7 +462,16 @@ for k, rel in SRC.items():
     dst = out / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
     io.open(dst, "w", encoding="utf-8", newline="").write(text[k])
-(out / "src/l2src/l2_graph_build.lm2").write_bytes((repo / "selfbuild/src/l2src/l2_graph_build.lm2").read_bytes())
+build = io.open(repo / "selfbuild/src/l2src/l2_graph_build.lm2", encoding="utf-8", newline="").read()
+old = "# Only construction assigns a parent while putting a written child; runtime writes go through lmx_graph_write_slot.\n"
+new = ("# Only construction assigns a parent while putting a written child; runtime writes go through lmx_graph_write_element\n"
+       "# (a write into the clean graph, the physical write by the array rules) and lmx_graph_write_slot (a publication).\n")
+if build.count(old) != 1:
+    raise SystemExit("build: comment not unique")
+base["build"] = build
+text["build"] = build.replace(old, new)
+SRC["build"] = "src/l2src/l2_graph_build.lm2"
+io.open(out / SRC["build"], "w", encoding="utf-8", newline="").write(text["build"])
 patch = []
 for k, rel in SRC.items():
     patch.extend(difflib.unified_diff(base[k].splitlines(True), text[k].splitlines(True), "a/" + rel, "b/" + rel))

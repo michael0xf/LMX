@@ -37,8 +37,8 @@
 - `:1559-1573` отсутствие, каноническое описание, приём литерала в новую память;
 - `:1598` `lmx_graph_leaf_write`, `:1640` `lmx_graph_leaf_read`, `:1664` переходник `lmx_graph_leaf_walk_value`,
   `:1700` `lmx_graph_leaf_store`, `:1725` `lmx_graph_leaf_store_literal`;
-- `:1869` `lmx_graph_row_word`, `:1884` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3381`), `dump_formal`
-  (`:3499`), `dump_block` (`:3628`), `dump_at` (`:3840`);
+- `:1869` `lmx_graph_row_word`, `:1884` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3370`), `dump_formal`
+  (`:3488`), `dump_block` (`:3617`), `dump_at` (`:3829`);
 - `:2392` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0).
 
 `lmx_graph_value_int` вид 10 не читает (решение Opus): до L1.3 потребители int берут только вид 1 и прежние ячейки,

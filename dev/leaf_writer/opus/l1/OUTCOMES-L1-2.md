@@ -43,16 +43,11 @@ Opus, 30 ноября 2026. Срез — `dev/leaf_writer/opus/SPEC-L1-2.md` (`d
 | Строка | Запись | Правило | Ожидаемое |
 |---|---|---|---|
 | `path_write_double_field` | `shared\Values\d := 2.5` | числовой атом — вход литерала строки `double` | `d 2.5`, ответ 0 (pwc02: 4) |
-| `frame_place_double` | `d := 2.5`, затем `shared\Values
- := d` | атом — вход литерала; лист в лист того же описания — копия | `r 2.5`, ответ 0 (pwc02: 4) |
+| `frame_place_double` | `d := 2.5`, затем `shared\Values\r := d` | атом — вход литерала; лист в лист того же описания — копия | `r 2.5`, ответ 0 (pwc02: 4) |
 | `sc_typed_place_char` | `node\d := node\c` | `char` в `char` — копия | `d 65`, как pwc02 |
 | `sc_typed_place_unsigned` | `node\b := node\a` | `unsigned` в `unsigned` — копия | `b 4000000000`, как pwc02 |
-| `sc_typed_place_wide_copy` | `node
- := node
-` | `size_t` в `size_t` — копия | `r 3000000000`, как pwc02 |
-| `sc_result_scalar_size_t` | `node
- := D\C()` | результат — лист `size_t`, копия | `r 3000000000`, как pwc02 |
-| `bridge_explicit_wide` | `node
- := Bridge()` | отказ до записи, как pwc02 | ответ 3, как pwc02; печать без суффиксов |
+| `sc_typed_place_wide_copy` | `node\r := node\n` | `size_t` в `size_t` — копия | `r 3000000000`, как pwc02 |
+| `sc_result_scalar_size_t` | `node\r := D\C()` | результат — лист `size_t`, копия | `r 3000000000`, как pwc02 |
+| `bridge_explicit_wide` | `node\r := Bridge()` | отказ до записи, как pwc02 | ответ 3, как pwc02; печать без суффиксов |
 
 Печать этих строк — каноническая (без суффиксов, раздел 6).

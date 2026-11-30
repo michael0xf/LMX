@@ -33,3 +33,7 @@ f32_write	f32	write	exit 42		the general writer stores the value of the second l
 f64_write	f64	write	exit 42		the general writer stores the value of the second literal
 c_int_write	c.int	write	exit 42		the general writer stores the value of the second literal
 c_long_write	c.long	write	exit 42		the general writer stores the value of the second literal
+Boolean_from_i8_write	Boolean	write	refusal		a value of another row is not converted silently
+Boolean_from_Boolean_write	Boolean	write	exit 42		twin: a value of the same row is copied
+bool_from_cBool_write	bool	write	refusal		a value of another row is not converted silently
+bool_from_bool_write	bool	write	exit 42		twin: a value of the same row is copied

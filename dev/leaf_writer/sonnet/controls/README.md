@@ -55,6 +55,9 @@ Sonnet, 30 ноября 2026. Поручение Opus `FABLE-OPUS-GENERAL-LEAF-W
   указателя и `FILE` второго литерала нет, программ нет. Запуск:
   `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py <tool> <метка> write_path`. Эти строки относятся и к
   дизайну записи в поле с местом под значение.
+- Значение другой строки (Fable, ответ по пункту 4.2): `Boolean_from_i8_write` и `bool_from_cBool_write` — запись
+  значения другой строки отклоняется, хотя число лежит в диапазоне места; у каждой есть парная проходящая
+  (`Boolean_from_Boolean_write`, `bool_from_bool_write`, exit 42), отличающаяся только строкой значения.
 
 ## Что учесть
 

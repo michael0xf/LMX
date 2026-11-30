@@ -212,6 +212,16 @@ for receiver in [r[1] for r in rows if r[2] == "1" and r[1] != "FILE"] + ["c.int
     writes[name] = program(name, "a write into the clean graph stores a second literal (%s)" % receiver, text)
     written.append((name, receiver, "write", "exit 42", "", "the general writer stores the value of the second literal"))
 
+# A value of another row is refused, even when it lies in the place's range (Fable, answer on point 4.2; design 5.6;
+# #double-type: a converter is selected explicitly). Each refusal has a twin whose value is of the place's own row.
+for place, other in (("Boolean", "i8"), ("bool", "_Bool")):
+    for source, outcome, rule in ((other, "refusal", "a value of another row is not converted silently"),
+                                  (place, "exit 42", "twin: a value of the same row is copied")):
+        name = "%s_from_%s_write" % (place, source.replace("_Bool", "cBool"))
+        text = "@: S (\n    %s: b 0\n)\n%s: v 1\nS\\b := v\nint: a 42\n" % (place, source) + END
+        writes[name] = program(name, "a write into a %s place receives a value of %s" % (place, source), text)
+        written.append((name, place, "write", outcome, "", rule))
+
 # Frame reads (Opus, 30 November; Fable's review of draft 2, 7.6): the path read received by a declaration of the same
 # type, no comparison, so the rows prove the restorer without the evaluator. A declaration receiving a record without a
 # value is admitted and declares its place without a value; required refuses such a place. Recorded apart (frame_read/).

@@ -21,7 +21,8 @@ RULE = ("a name is visible at a use when the walker has passed its declaration b
         "passed before its CODE is called, so a method calls a sibling described later by its short name "
         "(#declaration-visibility, FABLE-OPUS-VISIBILITY-AT-CALL-20261130-01)")
 PROGRAMS = (("later_sibling", "the control", "exit 7"), ("earlier_sibling", "the twin, order swapped", "exit 7"),
-            ("as_written", "the letter's own form, D: at the root", "exit 7 as the letter states"))
+            ("as_written", "the first letter's form, D: at the root",
+             "a refusal: D: at the root is a call and declares no D (Fable's answer on the form)"))
 
 
 def run(tool, source, work):

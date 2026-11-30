@@ -13,7 +13,7 @@ Command: `python -I -B dev/physical_write/sonnet/controls2/run_visibility.py TOO
 - Expected outcome: exit 7.
 - Observed outcome: exit 7.
 
-`as_written.lm2` (the letter's own form, D: at the root):
+`as_written.lm2` (the first letter's form, D: at the root):
 - Rule: a name is visible at a use when the walker has passed its declaration by then; the whole DATA of an owner is passed before its CODE is called, so a method calls a sibling described later by its short name (#declaration-visibility, FABLE-OPUS-VISIBILITY-AT-CALL-20261130-01).
-- Expected outcome: exit 7 as the letter states.
+- Expected outcome: a refusal: D: at the root is a call and declares no D (Fable's answer on the form).
 - Observed outcome: run 3.

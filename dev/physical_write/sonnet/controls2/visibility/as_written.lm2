@@ -1,6 +1,6 @@
 # as_written: the program of the letter: D is written as D: at the root; end: second is added for the parser.
 # FABLE-OPUS-VISIBILITY-AT-CALL-20261130-01, the book #declaration-visibility.
-# The letter expects exit 7.
+# Not a declaration: D: at the root is a call (Fable's answer on the form), so a refusal is expected.
 D:
     return: int
     first:

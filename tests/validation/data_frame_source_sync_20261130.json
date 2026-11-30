@@ -17,7 +17,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 1,
-      "line": 96,
+      "line": 97,
       "observations": [
         {
           "id": "own-versus-outer",
@@ -57,7 +57,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 2,
-      "line": 132,
+      "line": 133,
       "observations": [
         {
           "id": "three-depths",
@@ -83,7 +83,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 3,
-      "line": 165,
+      "line": 166,
       "observations": [
         {
           "id": "sibling-sharing",
@@ -109,7 +109,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 4,
-      "line": 202,
+      "line": 203,
       "observations": [
         {
           "id": "recursive-shared-data",
@@ -135,7 +135,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 5,
-      "line": 231,
+      "line": 232,
       "observations": [
         {
           "id": "independent-calls",
@@ -165,7 +165,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 6,
-      "line": 259,
+      "line": 260,
       "observations": [
         {
           "id": "inactive-scope",
@@ -197,7 +197,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 7,
-      "line": 296,
+      "line": 297,
       "observations": [
         {
           "id": "explicit-data",
@@ -227,14 +227,14 @@
       "id": "008_raw_graph_modifiers",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3",
-      "source_sha256": "eba1acfbe13f74b6a8f1d964b3948ecc6d9ac416a7c0640a96cf98cb6e03c316",
-      "source_bytes": 386,
+      "source_sha256": "c8891fd570babccd2ca9d820ac1f21e129950f8189f31afc3ff36c6ae00112ab",
+      "source_bytes": 404,
       "parser_source": "tests/parser/current/data_frames/008_raw_graph_modifiers.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/008_raw_graph_modifiers.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 8,
-      "line": 337,
+      "line": 338,
       "observations": [
         {
           "id": "raw-graph-versus-frame",
@@ -245,11 +245,11 @@
             8,
             9
           ],
-          "note_ru": "Собственное const-место Model\\inspect содержит 5; сырой named-slot изменён до 8, затем тот же slot через индекс до 9. Граф восстанавливается до 5."
+          "note_ru": "Собственное const-место Model\\inspect содержит 5; значение поля в графе изменено до 8 по имени, затем до 9 по номеру вхождения имени value. Граф восстанавливается до 5. Физический адресный слот Structure здесь не изменяется."
         }
       ],
       "structural_checks": [
-        "Raw Model\\const\\value and Model\\const[0] select the same stored primitive field.",
+        "Raw Model\\const\\value and Model\\const\\[0]value select the same declared int field. Occurrence selection is not a physical Array<@> slot write.",
         "The admitted frame const value remains 5; no copy-back or publication from the frame is performed."
       ],
       "parser_execution": "NOT_RUN",
@@ -267,7 +267,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 9,
-      "line": 362,
+      "line": 363,
       "observations": [],
       "structural_checks": [
         "empty refers to the arena record with the distinct uninit:int TypeRef and zero-byte value payload; no initialized numeric zero or reserved int payload is invented.",
@@ -290,7 +290,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 10,
-      "line": 377,
+      "line": 378,
       "observations": [
         {
           "id": "r0-data-zero",
@@ -318,7 +318,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 11,
-      "line": 393,
+      "line": 394,
       "observations": [
         {
           "id": "repeat-positional",
@@ -361,7 +361,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 12,
-      "line": 422,
+      "line": 423,
       "observations": [
         {
           "id": "code-local-versus-source",

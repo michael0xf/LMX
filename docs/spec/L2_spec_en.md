@@ -773,7 +773,8 @@ only the repeated C declaration is omitted. After exit from the inner scope the 
 write mode and receiving binding policy. A use before a later own declaration is resolved in the ordinary way
 through the accessible outer context: the future declaration does not block the whole body. Physical repeated
 fields remain and are selected by `S\[n]x`. An explicit path is not restricted by the declaration
-order of a bare name. A read through a path executes nothing; the RHS is executed when its code statement is reached.
+order of a bare name. A read through a path does not execute the selected record; the RHS is executed when its code statement is reached.
+Computed path components obtain their values under their ordinary contracts.
 
 <a id="inline-declaration-control"></a>
 The common algorithm settles the inline control case: a new nested `int: x` without RHS/default
@@ -793,7 +794,7 @@ referenced objects. The transparent caller place is the caller's place itself ([
 place writes to it at once; a retained outer DATA place writes directly to that active owner; `D\x := 0` changes the source graph of the data.
 For computed input `int: x next()`, @x obtains the value and the local cell's address.
 With `(@D\field)` and source `int: field getValue()`, the record of the declaration is addressed, not
-getValue()'s result: an explicit path executes nothing (the author's decision of 2026-11-17; the former rule is withdrawn).
+getValue()'s result: the selected record is not executed (the author's decision of 2026-11-17; the former rule is withdrawn).
 A ready place is addressed directly.
 Lifetime remains ordinary. @f() was a research example, not a separate support or prohibition task.
 
@@ -1013,9 +1014,13 @@ For [group positional assignment](LMX_semantics.en.md#group-assign), `(a b) := c
 An established correspondence maps required model fields to the candidate's actual physical fields,
 including differing field order. It belongs to the reception or traversal that obtained it and is
 retained for those reads, address-taking operations and explicit graph writes. The next traversal
-builds its information from the graph. The arena has no persistent map store and no separate map
-for `call` or DATA; call-local places are not published. The map does not copy the candidate or
-waive another Consumer's checks.
+builds its information from the graph. The arena has no persistent store of these concrete field/namespace maps
+and no separate map for `call` or DATA; call-local places are not published. The map does not copy the candidate
+or waive another Consumer's checks.
+
+The common kernel separately maintains the required table of completed directed TYPE-pair checks. Stable full
+requirements reuse their result under the applicable type/conversion context, including between calls. This table
+does not replace a current reception's field map or value-dependent, range, lifetime, or access checks.
 
 Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 
@@ -1101,7 +1106,7 @@ DATA is required. Structural declaration names themselves are not mutable refere
 
 In `@: ptr method`, the `@` receiver comes first, while `ptr` and `method` are bare atoms: an atom is not a call. The form therefore assigns a reference to `ptr` under the `@` contract even when `ptr` already contains a callable; `ptr(args)` invokes it. Unary `@ptr` separately obtains the reference cell's numeric address; it does not return its stored method reference or change ptr's declared reference type. Numeric address use and dereferencing follow the selected level's machine-address contract. The detailed rules of these forms are in [L3](LMX_semantics.en.md#ordinary-var) and [method-reference assignment](LMX_semantics.en.md#method-reference-assignment); the special name `data` is removed ([what is removed](LMX_semantics.en.md#removed-builtins)).
 
-For a namespace variable, unary `@x` addresses the selected logical place: the current call's real local cell or, for the transparent caller place, the caller's real place ([§11](#binding-caller-place)); taking the address is not a write and does not extend lifetime. For computed input `int: x next()`, `@x` obtains its value and the address of its ordinary local int cell. When `D\x` selects a ready source-graph place, `(@D\x)` retains that place's own address. When the data retains computed declaration `int: field getValue()`, `(@D\field)` addresses the record of the declaration and getValue() is not executed: an explicit path executes nothing (the author's decision of 2026-11-17). Explicit `D\field := ...` changes the source field. No automatic transfer connects the local place and the graph. [Common rule](LMX_semantics.en.md#computed-field-address).
+For a namespace variable, unary `@x` addresses the selected logical place: the current call's real local cell or, for the transparent caller place, the caller's real place ([§11](#binding-caller-place)); taking the address is not a write and does not extend lifetime. For computed input `int: x next()`, `@x` obtains its value and the address of its ordinary local int cell. When `D\x` selects a ready source-graph place, `(@D\x)` retains that place's own address. When the data retains computed declaration `int: field getValue()`, `(@D\field)` addresses the record of the declaration and getValue() is not executed: the selected record is not executed (the author's decision of 2026-11-17). Explicit `D\field := ...` changes the source field. No automatic transfer connects the local place and the graph. [Common rule](LMX_semantics.en.md#computed-field-address).
 
 In the existing native path, `emit_call_result_value` declares typed `l2_tN`, and `emit_dyn_tail_value` passes `&l2_tN` as the result destination. Reuse this place when taking the address, without another call, a second cell, or a special allocation for `@`. The walker uses the ordinary addressable result cell. The existing place's ordinary lifetime rules apply.
 

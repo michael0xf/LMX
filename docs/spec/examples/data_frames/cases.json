@@ -181,11 +181,11 @@
             8,
             9
           ],
-          "note_ru": "Собственное const-место Model\\inspect содержит 5; сырой named-slot изменён до 8, затем тот же slot через индекс до 9. Граф восстанавливается до 5."
+          "note_ru": "Собственное const-место Model\\inspect содержит 5; значение поля в графе изменено до 8 по имени, затем до 9 по номеру вхождения имени value. Граф восстанавливается до 5. Физический адресный слот Structure здесь не изменяется."
         }
       ],
       "structural_checks": [
-        "Raw Model\\const\\value and Model\\const[0] select the same stored primitive field.",
+        "Raw Model\\const\\value and Model\\const\\[0]value select the same declared int field. Occurrence selection is not a physical Array<@> slot write.",
         "The admitted frame const value remains 5; no copy-back or publication from the frame is performed."
       ]
     },

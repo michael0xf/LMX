@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-26",
+  "revision": "2026-11-30",
   "positive": [
     {
       "id": "001_flat_and_coordinates",
@@ -125,12 +125,13 @@
         ],
         "same_field_identity": true
       },
-      "note_ru": "Именованные и индексные пути Structure выбирают те же поля; дополнительный k сохранён.",
+      "note_ru": "Именованный и индексный пути достигают одной вложенной Structure struct\\struct2\\field. indexed[1] получает адрес Replacement[0] без копирования; три числовых чтения second идут по именованным путям.",
       "source": "004_ordinary_structure_paths.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-11-30"
     },
     {
       "id": "005_axis_depth",

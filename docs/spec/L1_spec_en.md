@@ -264,7 +264,8 @@ only the repeated C declaration is omitted. After exit from the inner scope the 
 write mode and receiving binding policy. A use before a later own declaration is resolved in the ordinary way
 through the accessible outer context: the future declaration does not block the whole body. Physical repeated
 fields remain and are selected by `S\[n]x`. An explicit path is not restricted by the declaration
-order of a bare name. A read through a path executes nothing; the RHS is executed when its code statement is reached.
+order of a bare name. A read through a path does not execute the selected record; the RHS is executed when its code statement is reached.
+Computed path components obtain their values under their ordinary contracts.
 
 <a id="inline-declaration-control"></a>
 One case remains with the executor's reading ([the control example](LMX_semantics.en.md#inline-declaration-control),
@@ -282,7 +283,7 @@ referenced objects. The transparent caller place is the caller's place itself ([
 place writes to it at once; a retained outer DATA place writes directly to that active owner; `D\x := 0` changes the source graph of the data.
 For computed input `int: x next()`, @x obtains the value and the local cell's address.
 With `(@D\field)` and source `int: field getValue()`, the record of the declaration is addressed, not
-getValue()'s result: an explicit path executes nothing (the author's decision of 2026-11-17; the former rule is withdrawn).
+getValue()'s result: the selected record is not executed (the author's decision of 2026-11-17; the former rule is withdrawn).
 A ready place is addressed directly.
 Lifetime remains ordinary. @f() was a research example, not a separate support or prohibition task.
 

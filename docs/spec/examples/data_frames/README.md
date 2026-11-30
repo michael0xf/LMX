@@ -74,8 +74,9 @@ const-место кадра. [009](009_primitive_graph_records.lm3) — само
 runtime-подготовки — в tests/l2/current/data_frames. Включение в текущие
 P0 goldens допускается только после наблюдения настоящего парсера.
 
-Синхронизация: `python docs/spec/examples/data_frames/register.py` из LMX.
-Проверка без записи: та же команда с `--check`. Это сверка файлов и
+Синхронизация документации: `python docs/spec/examples/data_frames/register.py --docs-only` из LMX.
+Проверка без записи: та же команда с `--check`. Без `--docs-only` регистратор
+также готовит копии и pending-описания в tests. Это сверка файлов и
 метаданных; она не выполняет и не эмулирует парсер, binder или runtime LMX.
 
 <!-- generated-data-frame-sources:start -->
@@ -331,7 +332,7 @@ MissingLocal:
 
 const остаётся обычным графовым узлом; его смысл не запрещает запись сырого графа. Живое место кадра и исходная запись различаются.
 
-Наблюдение `Check\run()`: ожидается [5, 8, 9]. Собственное const-место Model\inspect содержит 5; сырой named-slot изменён до 8, затем тот же slot через индекс до 9. Граф восстанавливается до 5.
+Наблюдение `Check\run()`: ожидается [5, 8, 9]. Собственное const-место Model\inspect содержит 5; значение поля в графе изменено до 8 по имени, затем до 9 по номеру вхождения имени value. Граф восстанавливается до 5. Физический адресный слот Structure здесь не изменяется.
 
 ```lmx
 Model:
@@ -348,10 +349,10 @@ Check:
         Model\const\value := 5
         int: live Model\inspect()
         int: named Model\const\value
-        Model\const[0] := 9
-        int: indexed Model\const[0]
+        Model\const\[0]value := 9
+        int: occurrence Model\const\[0]value
         Model\const\value := 5
-        return: (live named indexed)
+        return: (live named occurrence)
 ```
 
 ### 009_primitive_graph_records: Примитивы в арене

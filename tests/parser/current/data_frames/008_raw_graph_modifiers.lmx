@@ -12,7 +12,7 @@ Check:
         Model\const\value := 5
         int: live Model\inspect()
         int: named Model\const\value
-        Model\const[0] := 9
-        int: indexed Model\const[0]
+        Model\const\[0]value := 9
+        int: occurrence Model\const\[0]value
         Model\const\value := 5
-        return: (live named indexed)
+        return: (live named occurrence)

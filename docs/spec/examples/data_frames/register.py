@@ -21,7 +21,7 @@ def table(header, rows):
     return "\n".join("\t".join(map(str, row)) for row in [header, *rows]) + "\n"
 
 
-def expected_files():
+def expected_files(docs_only=False):
     catalogue = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
     outputs, places, rows, sources = {}, [], [], []
     readme = (HERE / "README.md").read_text(encoding="utf-8").split(BEGIN)[0].rstrip()
@@ -77,7 +77,8 @@ def expected_files():
         f"{len(sources)} исходников, {len(places)} мест в документации. "
         "Статусы production P0/build/runtime — NOT_RUN.\n\n"
         "Канонический источник — файлы на уровень выше. Повторная синхронизация: "
-        "`python docs/spec/examples/data_frames/register.py` из LMX; проверка без записи — `--check`.\n")
+        "`python docs/spec/examples/data_frames/register.py --docs-only` из LMX; проверка без записи — `--check`. "
+        "Без `--docs-only` регистратор также готовит копии и pending-описания в tests.\n")
     common = {
         "schema": "lmx-data-frame-pending-v1", "revision": "2026-11-30",
         "source_count": len(sources), "observation_count": observations,
@@ -116,14 +117,19 @@ def expected_files():
         "parser_execution": "NOT_RUN", "build_execution": "NOT_RUN", "runtime_execution": "NOT_RUN",
         "check": "python docs/spec/examples/data_frames/register.py --check",
     })
+    if docs_only:
+        outputs = {path: content for path, content in outputs.items()
+                   if path.relative_to(ROOT).parts[0] == "docs"}
     return outputs, len(sources), observations
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--docs-only", action="store_true",
+                        help="Synchronize documentation and local mirrors without creating tests outputs.")
     args = parser.parse_args()
-    outputs, count, observations = expected_files()
+    outputs, count, observations = expected_files(docs_only=args.docs_only)
     mismatches = []
     for path, value in outputs.items():
         data = value.encode("utf-8")

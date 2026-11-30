@@ -22,7 +22,7 @@ TypeRef сохраняется. Само `[][][]int` без такого вхо�
 | 001 | `[8,6,6,3,6]` | length; flat index; те же координаты; отдельная flat selection |
 | 002 | `42` | Одна ячейка для flat/nD записи и чтения |
 | 003 | `[1,21,0]` | Один whole child в [arr2], его идентичность и пустое VALUE |
-| 004 | `[21,21,21]` | Обычные именные и индексные пути к одному полю |
+| 004 | `[21,21,21]` | Именованный и индексный пути к одной Structure; физическая замена адреса записи и чтение значения по имени |
 | 005 | `[8,6,16,16]` | Axis depth=3, новый результат с shape[2,2,2], неизменный источник |
 | 006 | Две пары одинаковых плоских потоков; у всех TYPE [][]int с неизвестными размерами осей | Обе формы проверяют строки и уплощают их, не сохраняя границы |
 | 009 | `[3,3,3,4,4,4]` | Обычные DATA-поля не требуют прямоугольности; квадратные/круглые формы равны |
@@ -126,6 +126,12 @@ TypeRef и вложенность безымянных Structure. Модель �
 [cases.json](cases.json) содержит ожидания и результаты конкретных исходников.
 [doc_examples](doc_examples/README.md) связывает исходники с листингами ниже.
 
+Редакция примера 004 от 30 ноября 2026 года различает физический адресный
+слот Structure и значение именованного поля. Его P0, транслятор и runtime
+не запускались (**NOT_RUN**); прежние отчёты не подтверждают эту редакцию.
+[Текущая сверка исходников и Markdown](../../validation/array_storage_examples_20261130.json)
+фиксирует только согласованность файлов, без исполнения LMX.
+
 <!-- generated-source-blocks:start -->
 
 ## Полные листинги
@@ -174,26 +180,25 @@ Example:
 
 ### 004_ordinary_structure_paths.lm3
 
-Положительная форма: Именованные и индексные пути Structure выбирают те же поля; дополнительный k сохранён.
+Положительная форма: Именованный и индексный пути достигают одной вложенной Structure struct\struct2\field. indexed[1] получает адрес Replacement[0] без копирования; три числовых чтения second идут по именованным путям.
 
 ```lmx
-Values:
-    int: first 10
-    int: second 20
-
-Branch:
-    @: field Values
-
 struct:
-    @: struct2 Branch
+    struct2:
+        field:
+            int: first 10
+            int: second 20
+
+Replacement:
+    int: second 21
 
 Example:
     return: @
     run:
         @: named struct\struct2\field
         @: indexed struct[0]\[0]
-        indexed[1] := 21
-        return: (named[1] struct\struct2\field[1] struct[0]\[0]\[1])
+        indexed[1] := Replacement[0]
+        return: (named\second struct\struct2\field\second indexed\second)
 ```
 
 ### 005_axis_depth.lm3

@@ -158,7 +158,7 @@ Frame; it is not an alternative spelling of the typed declaration's candidate.
 
 `i: int: 5` does not declare the primitive i. A structural declaration's name
 does not become assignable merely because an expression appears after its colon.
-The name of a declared Structure is bound permanently with or without `const:`. Use a declared reference variable to rebind a reference in the frame. To replace a physical clean-graph slot, select it by path or index and write the new content. Addressing follows the array rules for the execution mode. The selected slot accepts any value, including `0`. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
+The name of a declared Structure is bound permanently with or without `const:`. Use a declared reference variable to rebind a reference in the frame. To write a physical clean-graph slot, select it by path or index and assign the value. Addressing follows the array rules for the execution mode. The assignment stores a value and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. A store by index is a store into an array cell: the value is assigned as is. `S\x := (k)` is not a store into an array cell, so its right side is an expression and the value of `k` is stored. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
 
 Repeated CODE declarations retain initializer evaluation, admission, and writing
 to the existing same-level place; they do not require another C declaration.
@@ -345,12 +345,18 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 
 A transparent place uses the caller's actual cell; admitted writes and initialization changes are immediate. Direct dynamic writing requires source dynamic and ordinary lexical write conditions. Retained fallback remains an own working value. A hidden native transport pointer does not change the LMX type or add a visible reference level. Reachability through A → B → C needs no forwarding-only declarations and no static transitive requirement union. Each receiving declaration independently permits contextual lookup. A suspended producer does not rebind dependencies to a later next-caller.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 ## 9. Visibility and evaluation timing
 
 DATA declarations — variables, const, named Structures and callables — are visible from their declaration onward in their DATA scope and below. CODE locals remain within their activation and its nested control blocks; the namespace walker never looks forward, and bare names do not resolve to a later
 declaration. Namespace preparation does not expose future CODE locals or walk unentered branches.
+
+A name is visible at a use when the walker has passed its declaration by the time that use is reached.
+The walker passes the whole DATA of an owner before it calls its CODE, and the translator builds the code
+accordingly. So a method may call by its short name a sibling method described later in that DATA.
+A reference atom inside DATA, such as `A: B` before the declaration of B, does not get the later B.
+R0 has no DATA: its declarations are CODE and appear as execution reaches them.
 
 A nested declaration shadows the outer same-name declaration and may have a
 different type. A same-level repeat uses the existing place. Leaving the nested

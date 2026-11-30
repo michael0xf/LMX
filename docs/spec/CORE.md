@@ -52,9 +52,11 @@ head, not by the parser: a call and the declaration of a Structure are one recor
 Structure in the role of DATA. There is no parser branch for each receiver name and no
 independent expression parser.
 
-The walker recognizes a simple word head through its canonical name and the existing
-address-to-name information; composed heads use the common expression/head resolver. After resolution, accesses use graph addresses and
-admitted correspondences. The name table is not a permanent map of runtime
+The walker recognizes a simple word head by its canonical pointer; composed heads use the common
+expression/head resolver. After resolution, accesses use graph addresses and admitted correspondences.
+A node's name lives in the address-to-name table and is not used during execution: the table serves
+printing the graph as text and the input boundaries, and equal names share one string of the common
+name table. The name table is not a permanent map of runtime
 variable bindings. Prepared native dispatch does not repeat source-name lookup
 merely to make a known direct call.
 
@@ -79,11 +81,13 @@ not replace source receiver records with their computed results. A computed RHS
 remains a written form. Serialization reconstructs a terminal primitive declaration
 from its value record and name; it preserves other written receiver records.
 
-A runtime operation can allocate the values and graph nodes required for its result. Its source record remains in the graph. A direct write to a physical clean-graph slot uses ordinary array addressing for the execution mode. The selected slot accepts any value, including `0`, without checking the content. The next traversal interprets the new content. An assignment to an activation's own local updates its frame. LMX `const` protects the binding in that frame or namespace. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
+A runtime operation can allocate the values and graph nodes required for its result. Its source record remains in the graph. A direct write to a physical clean-graph slot uses ordinary array addressing for the execution mode. An assignment stores a value into the selected slot and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. A store by index is a store into an array cell: the value is assigned as is. The next traversal interprets the new content. An assignment to an activation's own local updates its frame. LMX `const` protects the binding in that frame or namespace. [Graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
 
 A Structure is an ordered collection of fields holding references to values.
 Lexical nesting forms a forest, while stored references may add sharing and cycles.
-Placing a reference in another container does not reparent its target. Names
+Placing a reference in another container does not reparent its target;
+`sys\changeParent(Struct, Parent)` stores a new parent, and `sys\moveStruct(Struct, Parent, index)`
+moves a Structure in the lexical tree. Names
 belong to the existing address-to-name representation; they are not extra
 fields inserted into every value.
 
@@ -125,7 +129,9 @@ In the clean graph, `parent` and `length` are logically determined from the
 written source relationships; the remaining contents are represented through
 the Structure's array of pointers. This explains their origin, not a rule that
 header fields have no storage or must be recomputed from source text on every access.
-Native descriptors belong to call tables. Instance capacity uses an optional
+Native descriptors are found through the arena table `{Structure address → native implementation descriptor}`,
+built like the name table; these are the call tables, and the compiler adds nothing to the compiled
+Structure. Instance capacity uses an optional
 arena association only when it exceeds length; at equality there is no second
 descriptor. Rank and written extents belong to the canonical type description,
 without refinement from initializer rows or reserve. No header field is added. Structure and `Array<@>` are interchangeable under their common
@@ -260,9 +266,9 @@ An own place uses explicit actual, then its own value/default, then permitted dy
 
 Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
-Only declarations introduce names into the namespace, including named Structure declarations in DATA. DATA variables, const, named Structures and callables become visible from their declaration onward in their DATA scope and below. CODE locals remain within that activation and its nested control blocks; bare-name two-way visibility is removed. A nested declaration
+Only declarations introduce names into the namespace, including named Structure declarations in DATA. DATA variables, const, named Structures and callables become visible from their declaration onward in their DATA scope and below. CODE locals remain within that activation and its nested control blocks; bare-name two-way visibility is removed. A name is visible at a use when the walker has passed its declaration by the time that use is reached. The walker passes the whole DATA of an owner before it calls its CODE, and the translator builds the code accordingly; so a method may call by its short name a sibling method described later in that DATA. A reference atom inside DATA, such as `A: B` before the declaration of B, does not get the later B. A nested declaration
 shadows the outer same-name declaration. A repeated declaration at the same
 level uses the existing place: a reached RHS is still evaluated and admitted,
 and an absent RHS does not clear the value.

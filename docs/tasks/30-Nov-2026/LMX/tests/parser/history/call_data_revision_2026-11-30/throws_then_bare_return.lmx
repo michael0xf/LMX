@@ -1,4 +1,0 @@
-sub: s ()
-    throws:
-        Oops
-    return

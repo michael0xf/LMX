@@ -1,9 +1,0 @@
-@int: p @ cell
-@@int: pp @ p
-
-Owner:
-    const:
-        @char: text
-    return: @int
-    run:
-        return: p

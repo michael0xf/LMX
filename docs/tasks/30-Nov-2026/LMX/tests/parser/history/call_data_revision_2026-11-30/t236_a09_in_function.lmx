@@ -1,3 +1,0 @@
-fn: f (int@: p) int
-    int@: q p
-    return: \q

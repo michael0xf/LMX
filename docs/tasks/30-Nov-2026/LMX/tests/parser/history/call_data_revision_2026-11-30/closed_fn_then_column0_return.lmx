@@ -1,4 +1,0 @@
-fn: m () int
-    return: 1
-end: m
-return: 0

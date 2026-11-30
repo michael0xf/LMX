@@ -1,4 +1,0 @@
-fn: f
-    (A B)@:
-        x 1
-    return: 1

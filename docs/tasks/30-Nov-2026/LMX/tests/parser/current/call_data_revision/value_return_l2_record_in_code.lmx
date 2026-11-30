@@ -1,6 +1,0 @@
-Owner:
-    return: int
-    run:
-        L2:
-            size_t: v 4U
-        return: 9

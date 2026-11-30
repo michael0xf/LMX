@@ -1,9 +1,0 @@
-Owner:
-    int: a
-    run:
-        int: y 0
-        if: a = 0
-            y := 1
-        else:
-            y := 2
-        return

@@ -1,4 +1,0 @@
-Owner:
-    run:
-        int: y 3
-        return

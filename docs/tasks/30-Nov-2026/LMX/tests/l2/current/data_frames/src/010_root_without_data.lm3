@@ -1,3 +1,0 @@
-int: local 7
-local := local + 1
-local

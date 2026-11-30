@@ -1,8 +1,0 @@
-PreparedMatrixPower:
-    @: context
-    @: matrix
-    int: exponent
-    return: @
-    run:
-        throws: copy(FxMatrixPower\power\throws)
-        return: FxMatrixPower\power(context; matrix; exponent)

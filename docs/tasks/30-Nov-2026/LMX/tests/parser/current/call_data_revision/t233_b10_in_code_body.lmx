@@ -1,4 +1,0 @@
-Owner:
-    return: int
-    run:
-        @@(Model): p

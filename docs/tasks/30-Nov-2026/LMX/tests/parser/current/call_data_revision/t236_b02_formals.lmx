@@ -1,8 +1,0 @@
-Owner:
-    const:
-        @char: text
-    size_t: n
-    @size_t: out
-    return: size_t
-    run:
-        return: n

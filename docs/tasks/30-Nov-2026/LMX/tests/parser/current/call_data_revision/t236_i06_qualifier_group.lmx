@@ -1,5 +1,0 @@
-Owner:
-    return: int
-    run:
-        const: (@int: q 5)
-        return: 0

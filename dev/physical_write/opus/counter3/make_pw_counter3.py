@@ -125,7 +125,7 @@ fn: lmx_graph_pw3_immutable (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: r
     size_t: at 0U
     @: leaf void 0
     int: type 0
-    int: immutable 0
+    int: marked 0
     if: g = 0 || owner = 0
         return: 0
     if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) != 0
@@ -134,8 +134,8 @@ fn: lmx_graph_pw3_immutable (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: r
     if: leaf = 0
         return: 0
     type := c.lmx_range_type_of(g\arena, leaf)
-    immutable := c.lmx_type_is_immutable(type)
-    if: immutable != 0
+    marked := c.lmx_type_is_immutable(type)
+    if: marked != 0
         c.fprintf(c.stderr, "PW3-IMMUTABLE %d %d\n", route, type)
     return: 0
 end: lmx_graph_pw3_immutable

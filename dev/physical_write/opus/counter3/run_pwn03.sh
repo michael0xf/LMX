@@ -4,8 +4,9 @@
 # the four parts of the graph set and the kernel self-tests, one after the other, as chain11 ran pwn01. Each step takes
 # machine.lock.d itself (s2_build.sh, s2_graph_part.sh, s2_selftests.sh); a part refuses below 2500 MiB of free commit
 # memory. The chain stops at the first step that does not end with 0. Only the printed PW3 lines are used.
-#   bash run_pwn03.sh > build2/opus-s2/chain13.out 2>&1
+#   bash run_pwn03.sh [LABEL] > build2/opus-s2/chain13.out 2>&1   (LABEL defaults to pwn03)
 set -u
+L=${1:-pwn03}
 R=C:/Nyasha_Planet/LMX
 O=$R/dev/structural_call/opus
 T=$R/dev/physical_write/opus/counter3/tree
@@ -19,10 +20,10 @@ step() {
   echo "$name rc $rc $(date +%H:%M:%S)"
   return $rc
 }
-step pwn03-build $A/pwn03-build.out bash $O/s2_build.sh pwn03 $T src/l2src/lmx_graph_run.lm2 src/l2src/lmx_graph.lm2 src/l2src/l2_graph_tool.lm2 \
+step $L-build $A/$L-build.out bash $O/s2_build.sh $L $T src/l2src/lmx_graph_run.lm2 src/l2src/lmx_graph.lm2 src/l2src/l2_graph_tool.lm2 \
   src/l2src/l2_graph_build.lm2 inputs.sha256 || exit 1
 for p in 1 2 3 4; do
-  step pwn03-part$p $A/pwn03-part$p.out bash $O/s2_graph_part.sh pwn03 $p graph-part$p || exit 1
+  step $L-part$p $A/$L-part$p.out bash $O/s2_graph_part.sh $L $p graph-part$p || exit 1
 done
-step pwn03-selftests $A/pwn03-selftests.out bash $O/s2_selftests.sh pwn03 || exit 1
-echo "pwn03 chain done $(date +%H:%M:%S)"
+step $L-selftests $A/$L-selftests.out bash $O/s2_selftests.sh $L || exit 1
+echo "$L chain done $(date +%H:%M:%S)"

@@ -35,7 +35,22 @@ def table(path):
 types = {}
 for _, cells in table(TYPE_TABLE):
     assert len(cells) == 15, cells
-    types[cells[0]] = {"cell": cells[1], "semantic": cells[2], "range": cells[12], "spelling": cells[13]}
+    types[cells[0]] = {"cell": cells[1], "semantic": cells[2], "width": cells[11], "range": cells[12],
+                       "spelling": cells[13], "fields": cells[1:]}
+
+# The width the active profile (MinGW x86-64) gives to a "profile" row, by the C spelling of the rows compared.
+PROFILE_WIDTH = {"char": 8, "float": 32, "double": 64, "_Bool": 8}
+
+
+def description(name):
+    """The fields of a primitive description (the row's name is not one), the width as the profile resolves it."""
+    fields = list(types[name]["fields"])
+    width = types[name]["width"]
+    if width.startswith("fixed"):
+        fields[10] = int(width[5:])
+    elif types[name]["spelling"] in PROFILE_WIDTH:
+        fields[10] = PROFILE_WIDTH[types[name]["spelling"]]
+    return tuple(fields)
 
 
 def integral(name):
@@ -311,8 +326,15 @@ for line, cells in rows:
                 assert got == want, (receiver, source, target, label, value, got, want)
                 verified += 1
         if receiver in receivers:
+            # One receiver serves two rows only when both pairs are equal by fields: one description for admission
+            # (Fable 12.2). Otherwise the table is defective and no method is invented.
             first = receivers[receiver]
+            alike = all(description(a) == description(b)
+                        for a, b in ((first["source"], source), (first["target"], target)))
             note = "shared receiver, declared (%s) %s" % (first["source"], first["target"])
+            if not alike:
+                status = "no body: table defect"
+                note = "receiver of unequal rows, declared (%s) %s" % (first["source"], first["target"])
         else:
             receivers[receiver] = {"source": source, "target": target, "found": found, "line": line}
             if not found:

@@ -3827,10 +3827,16 @@ fn: lmx_graph_reference_index (c.LmxGraph@: g; c.Lmx@: holder; ullong: magnitude
 end: lmx_graph_reference_index
 
 fn: lmx_graph_reference_index_store (c.LmxGraph@: g; c.Lmx@: holder; ullong: magnitude; int: negative; @: source) int
+    @: probe void 0
+    int: numeric 0
     if: lmx_graph_kind(g, source) = 1
-        c.fputs("PW-NATIVE-INDEX-NUMBER\n", c.stderr)
+        numeric := 1
     if: (lmx_graph_kind(g, source) = 8 || lmx_graph_kind(g, source) = 9) && lmx_graph_kind(g, lmx_graph_reference_cell(g, source)) = 1
+        numeric := 1
+    if: numeric != 0
         c.fputs("PW-NATIVE-INDEX-NUMBER\n", c.stderr)
+    if: numeric = 0 && lmx_graph_address_of(g, source, @ probe) != 0
+        c.fputs("PW-NATIVE-INDEX-NONADDRESS\n", c.stderr)
     return: lmx_graph_element_store((cast: (c.LmxArena@) g\arena), lmx_graph_reference_element(holder, magnitude, negative), lmx_graph_reference_target(g, source))
 end: lmx_graph_reference_index_store
 

@@ -2,10 +2,10 @@
 
 Opus, 30 ноября 2026, черновик 5, на проверку Fable, затем Codex и Astra. Кода нет, прогонов нет. Ревью Fable —
 `dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md`: разделы 2–5 к черновику 1 (`d1419ede6`), раздел 6 к
-черновику 2 (`4b178ebf…`, `e8a0589a4`), раздел 7 к черновику 3 (`f48bfc8a…`, `13ad75710`), раздел 8 — согласие на код (`68188a64…`,
-`43ea93cf5`). Черновик 5 записывает три решения Fable (раздел 9). Поручение Codex `LMX-OPUS-S2-INDEPENDENT-ACCEPTANCE-20261129-01`; пункт плана —
-[§21.18](../../../next_core_tasks_v3.md). Каталог условий — Haiku, `dev/structural_call/haiku/const-write-guards.md`
-(`0f4a92d4…`). Строки — по дереву `69107eeb5`.
+черновику 2 (`4b178ebf…`, `e8a0589a4`), раздел 7 к черновику 3 (`f48bfc8a…`, `13ad75710`), раздел 8 — согласие на код
+(`68188a64…`, `43ea93cf5`). Черновик 5 записывает три решения Fable (раздел 9). Поручение Codex
+`LMX-OPUS-S2-INDEPENDENT-ACCEPTANCE-20261129-01`; пункт плана — [§21.18](../../../next_core_tasks_v3.md). Каталог
+условий — Haiku, `dev/structural_call/haiku/const-write-guards.md` (`0f4a92d4…`). Строки — по дереву `69107eeb5`.
 
 ## 0. Норма
 

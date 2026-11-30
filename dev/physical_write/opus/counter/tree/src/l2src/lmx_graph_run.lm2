@@ -2097,6 +2097,8 @@ fn: lmx_graph_store_path_reference (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot;
     int: kind 0
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
+    if: c.lmx_graph_kind(g, value) = 1
+        c.fputs("PW-REF-NUMBER checked\n", c.stderr)
     kind := lmx_graph_own_kind(g, c.lmx_graph_get_in(g, owner, slot))
     if: (kind != 5 && kind != 6) || c.lmx_graph_reference_payload(g, kind, value, @ target) != 0
         c.fputs("PW-R11\n", c.stderr)
@@ -2114,6 +2116,9 @@ end: lmx_graph_store_path_reference
 # fragment (lmx_graph_leaf_store). 0, or 1 for no leaf or no memory.
 fn: lmx_graph_path_reference_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: kind; @: value) int
     @: cell void c.lmx_graph_reference_holding(g, kind, c.lmx_graph_reference_target(g, value))
+    if: c.lmx_graph_kind(g, value) = 1
+        c.fputs("PW-REF-NUMBER native\n", c.stderr)
+    ---
     if: cell = 0
         return: 1
     return: lmx_graph_leaf_store(g, owner, slot, cell)
@@ -2131,6 +2136,9 @@ fn: lmx_graph_store_path_scalar (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @:
     if: pool = 0
         c.fputs("PW-R13\n", c.stderr)
         return: 4
+    if: lmx_graph_scalar_pool(g, value) != pool
+        c.fputs("PW-CONVERT\n", c.stderr)
+    ---
     fresh := c.lmx_arena_scalar_cells_profiled(g\arena, pool\type, pool\profile, pool\scalar_abi, 1U)
     context := c.lmx_value_cell_context(g\arena, fresh)
     if: fresh = 0 || context = 0 || c.lmx_value_cell_context(g\arena, old) = 0
@@ -2286,7 +2294,7 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     if: kind = 5 || kind = 6
         if: kind = 6
             contract := 2
-            if: name = 0
+            if: name = 0 && lmx_graph_written_group(g, c.lmx_graph_get_in(g, statement, 2U)) != 0
                 c.fputs("PW-CONTRACT2\n", c.stderr)
             ---
         status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, statement, 2U), contract, @ value)
@@ -2298,6 +2306,9 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             return: lmx_graph_store_reference(g, code, name, mode, value)
         return: lmx_graph_store_path_reference(g, owner, slot, value)
     status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
+    if: status != 0 && name = 0
+        c.fprintf(c.stderr, "PW-INT-EVAL %d\n", status)
+    ---
     if: status != 0
         return: status
     if: name != 0 && mode = 0

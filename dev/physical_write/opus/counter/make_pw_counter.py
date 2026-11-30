@@ -9,7 +9,10 @@ Lines (each "PW-<tag>" on stderr; the run logs of the graph set and the self-tes
     PW-R11           lmx_graph_store_path_reference refuses a field of no reference kind or an inadmissible target
     PW-R13 / PW-R16  lmx_graph_store_path_scalar: no scalar pool / no fresh cell or context
     PW-KIND          lmx_graph_eval_assignment refuses a path field of no int, reference or scalar kind (answer 4)
-    PW-CONTRACT2     the right side of a path write is read by contract 2 (field kind 6)
+    PW-CONTRACT2     the right side of a path write, a written group, is read by contract 2 (field kind 6)
+    PW-INT-EVAL n    the int branch of a path write: lmx_graph_eval_number answers n (not 0)
+    PW-REF-NUMBER checked|native  a path write of a number into a field of kind 5 or 6
+    PW-CONVERT       lmx_graph_store_path_scalar converts a value of another pool to the field's type
     PW-R41           lmx_graph_receiving_place refuses a modifier record without one operand
     PW-DESCENT       the path write descends under at least one modifier record
     PW-ROUTE path    a path write reaches lmx_graph_write_slot
@@ -17,6 +20,7 @@ Lines (each "PW-<tag>" on stderr; the run logs of the graph set and the self-tes
     PW-ROUTE index   an index write reaches lmx_graph_write_slot
     PW-INDEX-NUMBER  the checked index write refuses a source that is no address (a number)
     PW-NATIVE-INDEX-NUMBER  the native L2 index store takes a number as an address
+    PW-NATIVE-INDEX-NONADDRESS  the native L2 index store takes a source that is no int and no address (null)
     PW-SLOT node|cell|access|barrier  lmx_graph_write_slot refuses, by the check that refuses (after a PW-ROUTE line
                      the refusal belongs to that route; without one, to publication or a self-test)
   emitter, l2_graph_tool.lm2 (at translation):
@@ -90,8 +94,43 @@ put("run", r"""    if: kind = 5 || kind = 6
     r"""    if: kind = 5 || kind = 6
         if: kind = 6
             contract := 2
-            if: name = 0
+            if: name = 0 && lmx_graph_written_group(g, c.lmx_graph_get_in(g, statement, 2U)) != 0
 """ + line("PW-CONTRACT2", "                ") + "            ---\n")
+# Fable, LMX-OPUS-PW-COUNTER-BASE-20261130-01: the writes that succeed today and change by the rule.
+put("run", r"""    status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
+    if: status != 0
+        return: status
+    if: name != 0 && mode = 0
+        return: lmx_graph_place_store_int(g, code, token, number)""",
+    r"""    status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
+    if: status != 0 && name = 0
+        c.fprintf(c.stderr, "PW-INT-EVAL %d\n", status)
+    ---
+    if: status != 0
+        return: status
+    if: name != 0 && mode = 0
+        return: lmx_graph_place_store_int(g, code, token, number)""")
+put("run", r"""    if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
+        return: 4
+    kind := lmx_graph_own_kind(g, c.lmx_graph_get_in(g, owner, slot))""",
+    r"""    if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
+        return: 4
+    if: c.lmx_graph_kind(g, value) = 1
+""" + line("PW-REF-NUMBER checked", "        ") + r"""    kind := lmx_graph_own_kind(g, c.lmx_graph_get_in(g, owner, slot))""")
+put("run", r"""fn: lmx_graph_path_reference_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: kind; @: value) int
+    @: cell void c.lmx_graph_reference_holding(g, kind, c.lmx_graph_reference_target(g, value))
+""",
+    r"""fn: lmx_graph_path_reference_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: kind; @: value) int
+    @: cell void c.lmx_graph_reference_holding(g, kind, c.lmx_graph_reference_target(g, value))
+    if: c.lmx_graph_kind(g, value) = 1
+""" + line("PW-REF-NUMBER native", "        ") + "    ---\n")
+put("run", r"""    if: pool = 0
+""" + line("PW-R13", "        ") + r"""        return: 4
+""",
+    r"""    if: pool = 0
+""" + line("PW-R13", "        ") + r"""        return: 4
+    if: lmx_graph_scalar_pool(g, value) != pool
+""" + line("PW-CONVERT", "        ") + "    ---\n")
 put("run", r"""    if: c.lmx_graph_receiving_place(g, owner, slot, inner, at) != 0
         return: 1
 """,
@@ -111,10 +150,18 @@ put("graph", r"""    if: lmx_graph_address_of(g, source, @ address) != 0
     r"""    if: lmx_graph_address_of(g, source, @ address) != 0
 """ + line("PW-INDEX-NUMBER", "        ") + r"""        return: 4
 """ + line("PW-ROUTE index", "    ") + r"""    if: lmx_graph_write_slot(g, inner, (cast: (size_t) magnitude), address) != 0""")
-put("graph", r"""    return: lmx_graph_element_store((cast: (c.LmxArena@) g\arena), lmx_graph_reference_element(holder, magnitude, negative), lmx_graph_reference_target(g, source))""",
-    r"""    if: lmx_graph_kind(g, source) = 1
-""" + line("PW-NATIVE-INDEX-NUMBER", "        ") + r"""    if: (lmx_graph_kind(g, source) = 8 || lmx_graph_kind(g, source) = 9) && lmx_graph_kind(g, lmx_graph_reference_cell(g, source)) = 1
-""" + line("PW-NATIVE-INDEX-NUMBER", "        ") + r"""    return: lmx_graph_element_store((cast: (c.LmxArena@) g\arena), lmx_graph_reference_element(holder, magnitude, negative), lmx_graph_reference_target(g, source))""")
+put("graph", r"""fn: lmx_graph_reference_index_store (c.LmxGraph@: g; c.Lmx@: holder; ullong: magnitude; int: negative; @: source) int
+    return: lmx_graph_element_store((cast: (c.LmxArena@) g\arena), lmx_graph_reference_element(holder, magnitude, negative), lmx_graph_reference_target(g, source))""",
+    r"""fn: lmx_graph_reference_index_store (c.LmxGraph@: g; c.Lmx@: holder; ullong: magnitude; int: negative; @: source) int
+    @: probe void 0
+    int: numeric 0
+    if: lmx_graph_kind(g, source) = 1
+        numeric := 1
+    if: (lmx_graph_kind(g, source) = 8 || lmx_graph_kind(g, source) = 9) && lmx_graph_kind(g, lmx_graph_reference_cell(g, source)) = 1
+        numeric := 1
+    if: numeric != 0
+""" + line("PW-NATIVE-INDEX-NUMBER", "        ") + r"""    if: numeric = 0 && lmx_graph_address_of(g, source, @ probe) != 0
+""" + line("PW-NATIVE-INDEX-NONADDRESS", "        ") + r"""    return: lmx_graph_element_store((cast: (c.LmxArena@) g\arena), lmx_graph_reference_element(holder, magnitude, negative), lmx_graph_reference_target(g, source))""")
 put("graph", r"""    if: c.lmx_graph_node_in(arena, (cast: (@) holder)) = 0
         return: 1
     cell := c.lmx_graph_cell_in(arena, holder, index)

@@ -56,22 +56,22 @@ path write does. The dump `private: ((int x 33))` and 2133/2133/33/2033 stay, so
 
 | row | today | by the rule |
 | --- | --- | --- |
-| `checks_reference_path_int_takes_structure` | PASS, 4 (R11) | 0, see a |
-| `checks_reference_path_structure_takes_int` | PASS, 4 (R11) | 0, see b |
+| `checks_reference_path_int_takes_structure` | PASS, 4 (R11) | 0, q kind 6, see a |
+| `checks_reference_path_structure_takes_int` | PASS, 4 (R11) | 0, p kind 5, see b |
 | `uninit_reference_visibility` | PASS, 0 | 0, `after_null` 2, see c |
 | `path_write_double_field` | FAIL, 4 (KIND) | 0, its expectation holds, see d |
 | `received_assignment_snapshots` | FAIL, 0 | 4 at `held_n`, see e |
 | `received_structure_values` | FAIL, 5 | 3 at `Own()`, see f |
 
 a. `shared\Observed\q := A[0]`, where `q` is `@: q int` and `A(B(int: w 2))`.
-   - `A[0]` is `lmx_graph_index_parts`: an untyped reference (`lmx_graph_ref`) to what slot 0 holds, the Structure B
-     (`lmx_graph.lm2`, `lmx_graph_index_parts`).
-   - Rule d: q becomes a pointer record of kind 6 that holds B's address, named q. Then `seen := 1` runs, and the
-     answer is 0 in all three executors.
+   - `A[0]` is `lmx_graph_index_parts`: an untyped reference (`lmx_graph_ref`, kind 7, `LMX_TYPE_GRAPH_REF`) to what
+     slot 0 holds, the Structure B (`lmx_graph.lm2`, `lmx_graph_index_parts`, `lmx_graph_ref`).
+   - Rule e: the address is not an int cell, so q becomes a pointer record of kind 6 that holds B's address, named q.
+     Then `seen := 1` runs, and the answer is 0 in all three executors.
    - The expectation of answer 4 changes to: q is a kind-6 record holding B, seen is 1.
 
 b. `shared\Observed\p := A[0]`, where `p` is `@: p 0` and `A(int: v 1)`.
-   - `A[0]` is an untyped reference to v's int cell. Rule d: p becomes a kind-6 record holding v's address.
+   - `A[0]` is an untyped reference (kind 7) to v's int cell. Rule e: p becomes a kind-5 record holding v's address.
    - `seen := 1` runs, and the answer is 0.
 
 c. `D\p := @(data\i)`: `@` gives `lmx_graph_ref_int`, of kind 5. Rule d writes a kind-5 record, so `after_set` stays

@@ -293,14 +293,14 @@ for line, cells in rows:
     if forbidden == "1":
         status = "no body: forbidden row, kind %s" % kind
     elif kind not in TEMPLATE_KINDS:
-        status = "no body: kind %s is outside the template" % kind
+        status = "no body: kind %s" % kind  # outside the template's kinds
         if missing:
-            status += "; not a cell row of the type table: " + ", ".join(missing)
+            note = "no type row: " + ", ".join(missing)
     elif kind == "identity":
         assert receiver == "None", cells
         status = "identity, no method"
     elif missing:
-        status = "no body: not a cell row of the type table: " + ", ".join(missing)
+        status = "no body: no type row " + ", ".join(missing)
     else:
         assert receiver != "None" and all(integral(t) or floating(t) for t in (source, target)), cells
         status = "body"
@@ -312,17 +312,16 @@ for line, cells in rows:
                 verified += 1
         if receiver in receivers:
             first = receivers[receiver]
-            note = "shares the receiver declared (%s) %s: this row calls it with %s -> %s" % (
-                first["source"], first["target"], source, target)
+            note = "shared receiver, declared (%s) %s" % (first["source"], first["target"])
         else:
             receivers[receiver] = {"source": source, "target": target, "found": found, "line": line}
             if not found:
-                note = "every source value is representable on any C99 profile: no check, no throws"
+                note = "no check: all values fit"
     coverage.append({"line": line, "from": source, "to": target, "kind": kind, "receiver": receiver,
                      "status": status, "note": note})
 for row in coverage:
     if row["status"].startswith("no body") and row["receiver"] in receivers:
-        row["note"] = "its receiver has a body, generated for %s -> %s" % (
+        row["note"] = "receiver generated for %s -> %s" % (
             receivers[row["receiver"]]["source"], receivers[row["receiver"]]["target"])
 
 
@@ -347,18 +346,15 @@ differences = {}
 for receiver, was in old.items():
     new = receivers[receiver]
     assert (was["source"], was["target"]) == (new["source"], new["target"]), receiver
-    report = []
+    report = set()
     for label, p in PROFILES.items():
         low, high = held(was["source"], p)
         points = set(samples(was["source"], was["target"], p)) | {v for v in (-129, -128, -1, 0, 127, 128, 255, 256)
                                                                   if low <= v <= high}
-        apart = sorted(v for v in points
-                       if any(v < n if op == "<" else v > n for op, n in was["atoms"]) != refuses(new["found"], v, p))
-        if apart:
-            report.append("%s: values %s" % (label, ", ".join(str(v) for v in apart)))
-    differences[receiver] = "; ".join(report)
-    verdict = ("old body of l2src/convert_impl.lm2: DIFFERS (%s)" % differences[receiver] if report
-               else "old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)")
+        report |= {v for v in points
+                   if any(v < n if op == "<" else v > n for op, n in was["atoms"]) != refuses(new["found"], v, p)}
+    differences[receiver] = ", ".join(str(v) for v in sorted(report))
+    verdict = "old body DIFFERS at " + differences[receiver] if report else "old body: same (modelled)"
     row = next(r for r in coverage if r["receiver"] == receiver and r["status"] == "body")
     row["note"] = (row["note"] + "; " if row["note"] else "") + verdict
 
@@ -375,14 +371,15 @@ assert all(len(line) <= 120 for line in product.split("\n"))
 assert not [c for c in product if ord(c) < 32 and c != "\n"]
 (HERE / "convert_impl.lm2").write_text(product, encoding="utf-8", newline="\n")
 columns = ("line", "from", "to", "kind", "receiver", "status", "note")
-(HERE / "COVERAGE.tsv").write_text(
-    "convert.lm2 line\tfrom\tto\tkind\treceiver\tbody or reason\tnote\n"
-    + "".join("\t".join(str(row[c]) for c in columns) + "\n" for row in coverage), encoding="utf-8", newline="\n")
+covered = "convert.lm2 line\tfrom\tto\tkind\treceiver\tbody or reason\tnote\n"
+covered += "".join("\t".join(str(row[c]) for c in columns) + "\n" for row in coverage)
+assert all(len(line) <= 120 for line in covered.split("\n")), max(covered.split("\n"), key=len)
+(HERE / "COVERAGE.tsv").write_text(covered, encoding="utf-8", newline="\n")
 
 counts = {}
 for row in coverage:
-    key = row["status"] if not row["status"].startswith("no body") else row["status"].split(";")[0]
-    if key.startswith("no body: not a cell row"):
+    key = row["status"]
+    if key.startswith("no body: no type row"):
         key = "no body: a type outside the table"
     counts[key] = counts.get(key, 0) + 1
 print("table rows", len(coverage), "methods", len(receivers))

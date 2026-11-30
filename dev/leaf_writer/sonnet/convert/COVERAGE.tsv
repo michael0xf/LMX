@@ -5,35 +5,35 @@ convert.lm2 line	from	to	kind	receiver	body or reason	note
 9	double	double	identity	None	identity, no method	
 10	Boolean	Boolean	identity	None	identity, no method	
 11	Text	Text	identity	None	identity, no method	
-12	i8	i16	widen	lm_stg_convert_i8_i16	body	every source value is representable on any C99 profile: no check, no throws
-13	i8	i32	widen	lm_stg_convert_i8_i32	body	every source value is representable on any C99 profile: no check, no throws
-14	i8	i64	widen	lm_stg_convert_i8_i64	body	every source value is representable on any C99 profile: no check, no throws
-15	i8	int	widen	lm_stg_convert_i8_int	body	every source value is representable on any C99 profile: no check, no throws
-16	i8	long	widen	lm_stg_convert_i8_long	body	every source value is representable on any C99 profile: no check, no throws
-17	i16	i32	widen	lm_stg_convert_i16_i32	body	every source value is representable on any C99 profile: no check, no throws
-18	i16	i64	widen	lm_stg_convert_i16_i64	body	every source value is representable on any C99 profile: no check, no throws
-19	i16	int	widen	lm_stg_convert_i16_int	body	every source value is representable on any C99 profile: no check, no throws
-20	i16	long	widen	lm_stg_convert_i16_long	body	every source value is representable on any C99 profile: no check, no throws
-21	i32	i64	widen	lm_stg_convert_i32_i64	body	every source value is representable on any C99 profile: no check, no throws
-22	i32	long	widen	lm_stg_convert_i32_long	body	every source value is representable on any C99 profile: no check, no throws
-23	int	long	widen	lm_stg_convert_int_long	body	every source value is representable on any C99 profile: no check, no throws
+12	i8	i16	widen	lm_stg_convert_i8_i16	body	no check: all values fit
+13	i8	i32	widen	lm_stg_convert_i8_i32	body	no check: all values fit
+14	i8	i64	widen	lm_stg_convert_i8_i64	body	no check: all values fit
+15	i8	int	widen	lm_stg_convert_i8_int	body	no check: all values fit
+16	i8	long	widen	lm_stg_convert_i8_long	body	no check: all values fit
+17	i16	i32	widen	lm_stg_convert_i16_i32	body	no check: all values fit
+18	i16	i64	widen	lm_stg_convert_i16_i64	body	no check: all values fit
+19	i16	int	widen	lm_stg_convert_i16_int	body	no check: all values fit
+20	i16	long	widen	lm_stg_convert_i16_long	body	no check: all values fit
+21	i32	i64	widen	lm_stg_convert_i32_i64	body	no check: all values fit
+22	i32	long	widen	lm_stg_convert_i32_long	body	no check: all values fit
+23	int	long	widen	lm_stg_convert_int_long	body	no check: all values fit
 24	int	i64	widen	lm_stg_convert_int_i64	body	
-25	short	int	widen	lm_stg_convert_short_int	body	every source value is representable on any C99 profile: no check, no throws
-26	short	long	widen	lm_stg_convert_short_long	body	every source value is representable on any C99 profile: no check, no throws
-27	char	int	widen	lm_stg_convert_char_int	body	every source value is representable on any C99 profile: no check, no throws; old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
-28	u8	u16	widen	lm_stg_convert_u8_u16	body	every source value is representable on any C99 profile: no check, no throws
-29	u8	u32	widen	lm_stg_convert_u8_u32	body	every source value is representable on any C99 profile: no check, no throws
-30	u8	u64	widen	lm_stg_convert_u8_u64	body	every source value is representable on any C99 profile: no check, no throws
-31	u8	size_t	widen	lm_stg_convert_u8_size_t	body	every source value is representable on any C99 profile: no check, no throws
-32	u16	u32	widen	lm_stg_convert_u16_u32	body	every source value is representable on any C99 profile: no check, no throws
-33	u16	u64	widen	lm_stg_convert_u16_u64	body	every source value is representable on any C99 profile: no check, no throws
-34	u16	size_t	widen	lm_stg_convert_u16_size_t	body	every source value is representable on any C99 profile: no check, no throws
-35	u32	u64	widen	lm_stg_convert_u32_u64	body	every source value is representable on any C99 profile: no check, no throws
+25	short	int	widen	lm_stg_convert_short_int	body	no check: all values fit
+26	short	long	widen	lm_stg_convert_short_long	body	no check: all values fit
+27	char	int	widen	lm_stg_convert_char_int	body	no check: all values fit; old body: same (modelled)
+28	u8	u16	widen	lm_stg_convert_u8_u16	body	no check: all values fit
+29	u8	u32	widen	lm_stg_convert_u8_u32	body	no check: all values fit
+30	u8	u64	widen	lm_stg_convert_u8_u64	body	no check: all values fit
+31	u8	size_t	widen	lm_stg_convert_u8_size_t	body	no check: all values fit
+32	u16	u32	widen	lm_stg_convert_u16_u32	body	no check: all values fit
+33	u16	u64	widen	lm_stg_convert_u16_u64	body	no check: all values fit
+34	u16	size_t	widen	lm_stg_convert_u16_size_t	body	no check: all values fit
+35	u32	u64	widen	lm_stg_convert_u32_u64	body	no check: all values fit
 36	u32	size_t	widen	lm_stg_convert_u32_size_t	body	
-37	uint8	u16	widen	lm_stg_convert_u8_u16	body	shares the receiver declared (u8) u16: this row calls it with uint8 -> u16
-38	unsigned	ulong	widen	lm_stg_convert_unsigned_ulong	body	every source value is representable on any C99 profile: no check, no throws; old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
+37	uint8	u16	widen	lm_stg_convert_u8_u16	body	shared receiver, declared (u8) u16
+38	unsigned	ulong	widen	lm_stg_convert_unsigned_ulong	body	no check: all values fit; old body: same (modelled)
 39	size_t	u64	widen	lm_stg_convert_size_t_u64	body	
-40	usize	u64	widen	lm_stg_convert_size_t_u64	no body: not a cell row of the type table: usize	its receiver has a body, generated for size_t -> u64
+40	usize	u64	widen	lm_stg_convert_size_t_u64	no body: no type row usize	receiver generated for size_t -> u64
 41	i16	i8	narrow	lm_stg_convert_i16_i8	body	
 42	i32	i8	narrow	lm_stg_convert_i32_i8	body	
 43	i32	i16	narrow	lm_stg_convert_i32_i16	body	
@@ -43,72 +43,72 @@ convert.lm2 line	from	to	kind	receiver	body or reason	note
 47	int	i8	narrow	lm_stg_convert_int_i8	body	
 48	int	i16	narrow	lm_stg_convert_int_i16	body	
 49	int	short	narrow	lm_stg_convert_int_short	body	
-50	int	char	narrow	lm_stg_convert_int_char	body	old body of l2src/convert_impl.lm2: DIFFERS (long 32 (MinGW x86-64): values -128, -127, -1, 128, 255; long 64 (LP64): values -128, -127, -1, 128, 255)
+50	int	char	narrow	lm_stg_convert_int_char	body	old body DIFFERS at -128, -127, -1, 128, 255
 51	u16	u8	narrow	lm_stg_convert_u16_u8	body	
 52	u32	u8	narrow	lm_stg_convert_u32_u8	body	
 53	u32	u16	narrow	lm_stg_convert_u32_u16	body	
 54	u64	u32	narrow	lm_stg_convert_u64_u32	body	
 55	u64	size_t	narrow	lm_stg_convert_u64_size_t	body	
 56	size_t	u32	narrow	lm_stg_convert_size_t_u32	body	
-57	ulong	unsigned	narrow	lm_stg_convert_ulong_unsigned	body	old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
-58	int	unsigned	sign	lm_stg_convert_int_unsigned	body	old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
-59	unsigned	int	sign	lm_stg_convert_unsigned_int	body	old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
+57	ulong	unsigned	narrow	lm_stg_convert_ulong_unsigned	body	old body: same (modelled)
+58	int	unsigned	sign	lm_stg_convert_int_unsigned	body	old body: same (modelled)
+59	unsigned	int	sign	lm_stg_convert_unsigned_int	body	old body: same (modelled)
 60	i32	u32	sign	lm_stg_convert_i32_u32	body	
 61	u32	i32	sign	lm_stg_convert_u32_i32	body	
 62	i64	u64	sign	lm_stg_convert_i64_u64	body	
 63	u64	i64	sign	lm_stg_convert_u64_i64	body	
 64	long	ulong	sign	lm_stg_convert_long_ulong	body	
 65	ulong	long	sign	lm_stg_convert_ulong_long	body	
-66	int	size_t	sign	lm_stg_convert_int_size_t	body	old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
-67	size_t	int	sign	lm_stg_convert_size_t_int	body	old body of l2src/convert_impl.lm2: same outcome on both profiles (modelled)
-68	isize	usize	sign	lm_stg_convert_isize_usize	no body: not a cell row of the type table: isize, usize	
-69	usize	isize	sign	lm_stg_convert_usize_isize	no body: not a cell row of the type table: usize, isize	
+66	int	size_t	sign	lm_stg_convert_int_size_t	body	old body: same (modelled)
+67	size_t	int	sign	lm_stg_convert_size_t_int	body	old body: same (modelled)
+68	isize	usize	sign	lm_stg_convert_isize_usize	no body: no type row isize, usize	
+69	usize	isize	sign	lm_stg_convert_usize_isize	no body: no type row usize, isize	
 70	int	float	float	lm_stg_convert_int_float	body	
 71	int	double	float	lm_stg_convert_int_double	body	
 72	long	double	float	lm_stg_convert_long_double	body	
 73	u32	double	float	lm_stg_convert_u32_double	body	
 74	u64	double	float	lm_stg_convert_u64_double	body	
-75	float	double	widen	lm_stg_convert_float_double	body	every source value is representable on any C99 profile: no check, no throws
-76	f32	f64	widen	lm_stg_convert_float_double	body	shares the receiver declared (float) double: this row calls it with f32 -> f64
+75	float	double	widen	lm_stg_convert_float_double	body	no check: all values fit
+76	f32	f64	widen	lm_stg_convert_float_double	body	shared receiver, declared (float) double
 77	double	float	narrow	lm_stg_convert_double_float	body	
-78	f64	f32	narrow	lm_stg_convert_double_float	body	shares the receiver declared (double) float: this row calls it with f64 -> f32
+78	f64	f32	narrow	lm_stg_convert_double_float	body	shared receiver, declared (double) float
 79	double	int	trunc	lm_stg_convert_double_int	body	
 80	float	int	trunc	lm_stg_convert_float_int	body	
 81	double	long	trunc	lm_stg_convert_double_long	body	
 82	double	u32	trunc	lm_stg_convert_double_u32	body	
-83	Boolean	int	flag	lm_stg_convert_Boolean_int	body	every source value is representable on any C99 profile: no check, no throws
-84	Boolean	i8	flag	lm_stg_convert_Boolean_i8	body	every source value is representable on any C99 profile: no check, no throws
-85	bool	int	flag	lm_stg_convert_bool_int	body	every source value is representable on any C99 profile: no check, no throws
-86	categoryFlag	int	flag	lm_stg_convert_flag_int	no body: not a cell row of the type table: categoryFlag	
+83	Boolean	int	flag	lm_stg_convert_Boolean_int	body	no check: all values fit
+84	Boolean	i8	flag	lm_stg_convert_Boolean_i8	body	no check: all values fit
+85	bool	int	flag	lm_stg_convert_bool_int	body	no check: all values fit
+86	categoryFlag	int	flag	lm_stg_convert_flag_int	no body: no type row categoryFlag	
 87	int	Boolean	flag	lm_stg_convert_int_Boolean	body	
 88	int	bool	flag	lm_stg_convert_int_bool	body	
 89	i8	Boolean	flag	lm_stg_convert_i8_Boolean	body	
-90	DecimalText	int	text	lm_stg_convert_text_int	no body: kind text is outside the template; not a cell row of the type table: DecimalText	
-91	DecimalText	long	text	lm_stg_convert_text_long	no body: kind text is outside the template; not a cell row of the type table: DecimalText	
-92	DecimalText	u32	text	lm_stg_convert_text_u32	no body: kind text is outside the template; not a cell row of the type table: DecimalText	
-93	DecimalText	u64	text	lm_stg_convert_text_u64	no body: kind text is outside the template; not a cell row of the type table: DecimalText	
-94	DecimalText	double	text	lm_stg_convert_text_double	no body: kind text is outside the template; not a cell row of the type table: DecimalText	
-95	DecimalText	Boolean	text	lm_stg_convert_text_Boolean	no body: kind text is outside the template; not a cell row of the type table: DecimalText	
-96	Text	int	text	lm_stg_convert_text_int	no body: kind text is outside the template; not a cell row of the type table: Text	
-97	Text	long	text	lm_stg_convert_text_long	no body: kind text is outside the template; not a cell row of the type table: Text	
-98	Text	double	text	lm_stg_convert_text_double	no body: kind text is outside the template; not a cell row of the type table: Text	
-99	int	Text	text	lm_stg_convert_int_text	no body: kind text is outside the template; not a cell row of the type table: Text	
-100	long	Text	text	lm_stg_convert_long_text	no body: kind text is outside the template; not a cell row of the type table: Text	
-101	u32	Text	text	lm_stg_convert_u32_text	no body: kind text is outside the template; not a cell row of the type table: Text	
-102	double	Text	text	lm_stg_convert_double_text	no body: kind text is outside the template; not a cell row of the type table: Text	
-103	Boolean	Text	text	lm_stg_convert_Boolean_text	no body: kind text is outside the template; not a cell row of the type table: Text	
-104	Address	size_t	addr	lm_stg_convert_address_size_t	no body: kind addr is outside the template; not a cell row of the type table: Address	
-105	size_t	Address	addr	lm_stg_convert_size_t_address	no body: kind addr is outside the template; not a cell row of the type table: Address	
-106	Address	usize	addr	lm_stg_convert_address_size_t	no body: kind addr is outside the template; not a cell row of the type table: Address, usize	
-107	Address	int	addr	lm_stg_convert_address_int	no body: kind addr is outside the template; not a cell row of the type table: Address	
-108	u32	FILE	opaque	lm_stg_convert_u32_FILE	no body: kind opaque is outside the template	
-109	int	bigint	library	lm_stg_convert_int_bigint	no body: kind library is outside the template; not a cell row of the type table: bigint	
-110	long	bigint	library	lm_stg_convert_long_bigint	no body: kind library is outside the template; not a cell row of the type table: bigint	
-111	DecimalText	bigint	library	lm_stg_convert_text_bigint	no body: kind library is outside the template; not a cell row of the type table: DecimalText, bigint	
-112	bigint	int	library	lm_stg_convert_bigint_int	no body: kind library is outside the template; not a cell row of the type table: bigint	
-113	double	real	library	lm_stg_convert_double_real	no body: kind library is outside the template; not a cell row of the type table: real	
-114	DecimalText	decimal	library	lm_stg_convert_text_decimal	no body: kind library is outside the template; not a cell row of the type table: DecimalText, decimal	
-115	decimal	double	library	lm_stg_convert_decimal_double	no body: kind library is outside the template; not a cell row of the type table: decimal	
+90	DecimalText	int	text	lm_stg_convert_text_int	no body: kind text	no type row: DecimalText
+91	DecimalText	long	text	lm_stg_convert_text_long	no body: kind text	no type row: DecimalText
+92	DecimalText	u32	text	lm_stg_convert_text_u32	no body: kind text	no type row: DecimalText
+93	DecimalText	u64	text	lm_stg_convert_text_u64	no body: kind text	no type row: DecimalText
+94	DecimalText	double	text	lm_stg_convert_text_double	no body: kind text	no type row: DecimalText
+95	DecimalText	Boolean	text	lm_stg_convert_text_Boolean	no body: kind text	no type row: DecimalText
+96	Text	int	text	lm_stg_convert_text_int	no body: kind text	no type row: Text
+97	Text	long	text	lm_stg_convert_text_long	no body: kind text	no type row: Text
+98	Text	double	text	lm_stg_convert_text_double	no body: kind text	no type row: Text
+99	int	Text	text	lm_stg_convert_int_text	no body: kind text	no type row: Text
+100	long	Text	text	lm_stg_convert_long_text	no body: kind text	no type row: Text
+101	u32	Text	text	lm_stg_convert_u32_text	no body: kind text	no type row: Text
+102	double	Text	text	lm_stg_convert_double_text	no body: kind text	no type row: Text
+103	Boolean	Text	text	lm_stg_convert_Boolean_text	no body: kind text	no type row: Text
+104	Address	size_t	addr	lm_stg_convert_address_size_t	no body: kind addr	no type row: Address
+105	size_t	Address	addr	lm_stg_convert_size_t_address	no body: kind addr	no type row: Address
+106	Address	usize	addr	lm_stg_convert_address_size_t	no body: kind addr	no type row: Address, usize
+107	Address	int	addr	lm_stg_convert_address_int	no body: kind addr	no type row: Address
+108	u32	FILE	opaque	lm_stg_convert_u32_FILE	no body: kind opaque	
+109	int	bigint	library	lm_stg_convert_int_bigint	no body: kind library	no type row: bigint
+110	long	bigint	library	lm_stg_convert_long_bigint	no body: kind library	no type row: bigint
+111	DecimalText	bigint	library	lm_stg_convert_text_bigint	no body: kind library	no type row: DecimalText, bigint
+112	bigint	int	library	lm_stg_convert_bigint_int	no body: kind library	no type row: bigint
+113	double	real	library	lm_stg_convert_double_real	no body: kind library	no type row: real
+114	DecimalText	decimal	library	lm_stg_convert_text_decimal	no body: kind library	no type row: DecimalText, decimal
+115	decimal	double	library	lm_stg_convert_decimal_double	no body: kind library	no type row: decimal
 116	void	int	none	None	no body: forbidden row, kind none	
 117	void	long	none	None	no body: forbidden row, kind none	
 118	void	u32	none	None	no body: forbidden row, kind none	

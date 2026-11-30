@@ -39,8 +39,10 @@
   `:1700` `lmx_graph_leaf_store`, `:1725` `lmx_graph_leaf_store_literal`;
 - `:1869` `lmx_graph_row_word`, `:1884` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3381`), `dump_formal`
   (`:3499`), `dump_block` (`:3628`), `dump_at` (`:3840`);
-- `:2392` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
-- `:2584` вид 10 в `lmx_graph_value_int`: лист строки с C-типом int читается как такая ячейка.
+- `:2392` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0).
+
+`lmx_graph_value_int` вид 10 не читает (решение Opus): до L1.3 потребители int берут только вид 1 и прежние ячейки,
+а лист другой строки не становится int без конвертации.
 
 `src/l2src/l2_graph_build.lm2`: `:976` `lm_graph_former_head`, `:988` `lm_graph_build_leaf`, выбор `:1444`.
 

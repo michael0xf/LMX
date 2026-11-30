@@ -2580,17 +2580,6 @@ fn: lmx_graph_value_int (c.LmxGraph@: g; @: value; int@: out) int
             return: 1
         kind := 1
     ---
-    # A leaf of a row whose C type is int is read as such a cell is; a record of absence holds no int.
-    if: kind = 10
-        c.Lmx@: description 0
-        size_t: size 0U
-        if: lmx_graph_leaf_read(g, value, @ description, @ size) != 0 || lmx_graph_leaf_absent(description) != 0 || size != c.sizeof(c.int)
-            return: 1
-        if: lmx_graph_scalar_type(c.lmx_primitive_profile_scalar(c.lmx_types_row_of(description))) != c.LMX_TYPE_INT
-            return: 1
-        c.memcpy((cast: (@) out), (cast: (const: @) value), size)
-        return: 0
-    ---
     if: kind != 1
         return: 1
     out[0] := c.lmx_int_value_known(value)

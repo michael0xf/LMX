@@ -154,10 +154,24 @@ Every graph value record begins with a TypeRef, the direct reference/address of
 its canonical immutable system type Structure. This applies to every primitive,
 reference, Structure, Array and callable requirement. It replaces the former
 integer counter/index; the pointer contains no packed flags. The payload has
-exactly the size/layout described by that type: number, word, reference or flat
+exactly the size/layout described by that type: the number or reference of a variable with a ready value, or flat
 Lmx(parent/length/storage). Logical size is `sizeof(TypeRef) + payload_size(type)`.
 `uninit:T` contains only the TypeRef to its absence description, with zero payload
 and no future T cell or inner record reserved. The layout is not a C union.
+
+There are three kinds of a `{type value}` record and no others (the author's clarifications of 2026-11-30):
+
+1. All names and numbers of the sources of an L3 Thread go into the «address -> name» table and are reused;
+   brackets, commas and everything purely syntactic do not. Such a record needs a single TypeRef:
+   `sizeof(value) = 0`. A variable without a value is written the same way. A constant atom of an expression is
+   written by an address from the table, not by a direct value.
+2. A value is stored directly in `value` only for a variable initialized with a final primitive (`int: i 5`).
+3. LMX Structures themselves, of every kind, custom ones and arrays included: here `value` is a pointer to that
+   Structure.
+
+The kernel creates as many types as it needs: a type is the address of a common description, the description is
+an LMX Structure too, and its parent is not a leaf. A typed Array is a kind of Structure with a separate
+description for every type of an array of primitives; it differs from a leaf in having a parent.
 
 For initialized payload address p, the prefix cell is at
 `byteAddress(p) - sizeof(TypeRef)`. One load obtains the descriptor address.

@@ -2,7 +2,9 @@ r"""opus, 2026-11-30: the counter pwn05 of the path-step design (dev/path_step/o
 dev/path_step/fable/REVIEW-DESIGN-PATH-STEP.md, sections 2 and 5). Over the published base (17ef30dab, run ea55840d).
 Only stderr lines; nothing else changes; the verdicts of the counter run are no evidence.
 
-Lines (route r: read = lmx_graph_step, write = lmx_graph_step_place, which the emitter also calls at translation):
+Lines (route r: 1 read = lmx_graph_step, 2 write = lmx_graph_step_place, which the emitter also calls at translation,
+3 construct = lmx_graph_construct_value -- Fable's review 8.1, the PS-CONSTRUCT line by its route number; PS-DECL takes
+the mark ready when the found declaration is not deferred -- a ready value kept as a record, review 8.2):
     PS-THROUGH h k/n r [group]  the step's word found a field that holds a modifier record with the head h (family 3)
                                 through the name of the declaration in it; k is the record's number among the owner's
                                 fields with the head h, n their count; group: the record's one element is an unnamed group
@@ -98,7 +100,10 @@ fn: lmx_graph_ps_found (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: step; in
         c.fprintf(c.stderr, "PS-FN %d\n", route)
         return: 0
     if: c.lmx_graph_declaration_place_name(g, raw) != 0
-        if: route = 1 && lmx_graph_deferred_kind(g, raw) != 0
+        if: lmx_graph_deferred_kind(g, raw) = 0
+            c.fprintf(c.stderr, "PS-DECL %s %d ready\n", head, route)
+            return: 0
+        if: route = 1
             c.fprintf(c.stderr, "PS-DECL %s %d exec\n", head, route)
         else:
             c.fprintf(c.stderr, "PS-DECL %s %d\n", head, route)
@@ -174,6 +179,17 @@ put("run", r"""        status := lmx_graph_path_field(g, code, left, @ owner, @ 
             return: status
         lmx_graph_ps_uninit(g, owner, slot, 0)
         cell := c.lmx_graph_place_cell(g, owner, slot)""")
+# the construct route: lmx_graph_construct_value (Fable's review 8.1), route 3
+put("run", r"""    if: op = state\w_deref
+        slot := lmx_graph_step_index(g, (cast: (c.Lmx@) value), c.lmx_graph_get_in(g, path, 2U))
+    else:""", r"""    if: op = state\w_deref
+        slot := lmx_graph_step_index(g, (cast: (c.Lmx@) value), c.lmx_graph_get_in(g, path, 2U))
+        if: slot >= c.lmx_graph_count((cast: (c.Lmx@) value))
+            lmx_graph_ps_head(g, (cast: (c.Lmx@) value), c.lmx_graph_get_in(g, path, 2U), 3)
+        else:
+            lmx_graph_ps_found(g, (cast: (c.Lmx@) value), slot, c.lmx_graph_get_in(g, path, 2U), 3)
+        ---
+    else:""")
 # the read route: lmx_graph_step
 put("run", r"""    owner := (cast: (c.Lmx@) base)
     slot := lmx_graph_step_index(g, owner, step)

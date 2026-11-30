@@ -2088,7 +2088,10 @@ fn: lmx_graph_ps_found (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: step; in
         c.fprintf(c.stderr, "PS-FN %d\n", route)
         return: 0
     if: c.lmx_graph_declaration_place_name(g, raw) != 0
-        if: route = 1 && lmx_graph_deferred_kind(g, raw) != 0
+        if: lmx_graph_deferred_kind(g, raw) = 0
+            c.fprintf(c.stderr, "PS-DECL %s %d ready\n", head, route)
+            return: 0
+        if: route = 1
             c.fprintf(c.stderr, "PS-DECL %s %d exec\n", head, route)
         else:
             c.fprintf(c.stderr, "PS-DECL %s %d\n", head, route)
@@ -4316,6 +4319,11 @@ fn: lmx_graph_construct_value (c.LmxGraph@: g; c.Lmx@: holder; @: raw; c.Lmx@@: 
         return: (cast: (@) 0)
     if: op = state\w_deref
         slot := lmx_graph_step_index(g, (cast: (c.Lmx@) value), c.lmx_graph_get_in(g, path, 2U))
+        if: slot >= c.lmx_graph_count((cast: (c.Lmx@) value))
+            lmx_graph_ps_head(g, (cast: (c.Lmx@) value), c.lmx_graph_get_in(g, path, 2U), 3)
+        else:
+            lmx_graph_ps_found(g, (cast: (c.Lmx@) value), slot, c.lmx_graph_get_in(g, path, 2U), 3)
+        ---
     else:
         index := c.lmx_graph_get_in(g, path, 2U)
         if: c.lmx_graph_kind(g, index) != 1 || c.lmx_graph_name_of(g, index) != 0

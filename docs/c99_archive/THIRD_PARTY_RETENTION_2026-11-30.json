@@ -17,7 +17,7 @@
     },
     "E": {
       "files": 3488,
-      "bytes": 55493238
+      "bytes": 55493234
     },
     "L": {
       "files": 239,
@@ -29,15 +29,15 @@
     }
   },
   "regular_files": 13648,
-  "regular_file_bytes": 254821895,
+  "regular_file_bytes": 254821891,
   "budget": {
     "constraint": "3 * E <= B",
     "scope": "Global third_party, not per component",
     "build_bytes_B": 197718149,
-    "extras_bytes_E": 55493238,
-    "extras_to_build_percent": 28.066841,
+    "extras_bytes_E": 55493234,
+    "extras_to_build_percent": 28.066839,
     "maximum_extras_bytes": 65906049,
-    "remaining_extras_budget_bytes": 10412811,
+    "remaining_extras_budget_bytes": 10412815,
     "status": "PASS"
   },
   "changes_from_pre_cleanup": {
@@ -48,7 +48,7 @@
     "removed_bytes": 4243326,
     "added_files": 5,
     "modified_files": 18,
-    "added_and_modified_net_bytes": 32660,
+    "added_and_modified_net_bytes": 32656,
     "after_files": 13648,
     "after_bytes": 254821895,
     "removed_report": "THIRD_PARTY_REMOVED_2026-11-30.json"
@@ -98,6 +98,11 @@
         }
       ],
       "current_native_validation": "VERIFICATION_RUNTIME_2026-11-30.json"
+    },
+    "signature_revision": {
+      "report": "../core_catalog/signatures/RESULTS_2026-11-30.ru.md",
+      "third_party_change": "NNabla README arithmetic 62*3+25; native inputs unchanged",
+      "bytes_delta": -4
     }
   },
   "per_component": {
@@ -576,7 +581,7 @@
       },
       "E": {
         "files": 13,
-        "bytes": 184817
+        "bytes": 184813
       },
       "L": {
         "files": 0,
@@ -8131,8 +8136,8 @@
     {
       "path": "extensions/nnabla_c_runtime/README.ru.md",
       "category": "E",
-      "bytes": 16007,
-      "sha256": "ca55d5860bbd963230dc68be7bcc263c3e5384c8bc3bf28878a10a612bbba493",
+      "bytes": 16003,
+      "sha256": "2b23fc9b286baac2fac128ca14543e822620fa97aee92bc704e9b3cde3253b9a",
       "component": "@nnabla_c_runtime"
     },
     {

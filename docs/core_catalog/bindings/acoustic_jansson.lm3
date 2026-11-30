@@ -1318,8 +1318,8 @@ C99Typed_capi_e8a81c1c0eb2c33b:
 # capi_50943e125e697b05 | json_get_alloc_funcs | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_50943e125e697b05:
     @: context
-    @BridgeAbi\Callback: arg_malloc_fn
-    @BridgeAbi\Callback: arg_free_fn
+    @BridgeAbi\Pointer: arg_malloc_fn
+    @BridgeAbi\Pointer: arg_free_fn
     required: context arg_malloc_fn arg_free_fn
     return: @BridgeData\CallResult
     invoke:
@@ -1334,9 +1334,9 @@ C99Typed_capi_50943e125e697b05:
 # capi_26df8d67bd5428e0 | json_get_alloc_funcs2 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_26df8d67bd5428e0:
     @: context
-    @BridgeAbi\Callback: arg_malloc_fn
-    @BridgeAbi\Callback: arg_realloc_fn
-    @BridgeAbi\Callback: arg_free_fn
+    @BridgeAbi\Pointer: arg_malloc_fn
+    @BridgeAbi\Pointer: arg_realloc_fn
+    @BridgeAbi\Pointer: arg_free_fn
     required: context arg_malloc_fn arg_realloc_fn arg_free_fn
     return: @BridgeData\CallResult
     invoke:

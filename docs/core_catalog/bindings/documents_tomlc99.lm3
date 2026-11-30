@@ -748,7 +748,7 @@ C99Typed_capi_27222b4a885694a1:
 # capi_6addb3a4df304d5a | toml_set_memutil | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_6addb3a4df304d5a:
     @: context
-    @BridgeAbi\NativeValue: arg_xxmalloc
+    @BridgeAbi\Callback: arg_xxmalloc
     @BridgeAbi\Callback: arg_xxfree
     required: context arg_xxmalloc arg_xxfree
     return: @BridgeData\CallResult

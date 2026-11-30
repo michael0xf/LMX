@@ -4881,7 +4881,7 @@ C99Typed_capi_8553347ed4ad0f7f:
 # capi_c43222506a7d1d2f | rt_set_malloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c43222506a7d1d2f:
     @: context
-    @BridgeAbi\NativeValue: arg_user_malloc
+    @BridgeAbi\Callback: arg_user_malloc
     required: context arg_user_malloc
     return: @BridgeData\CallResult
     invoke:
@@ -4909,7 +4909,7 @@ C99Typed_capi_d6bb4ddce729a7a3:
 # capi_dd8fe2de86e79c30 | rt_set_variable_malloc | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_dd8fe2de86e79c30:
     @: context
-    @BridgeAbi\NativeValue: arg_user_malloc
+    @BridgeAbi\Callback: arg_user_malloc
     required: context arg_user_malloc
     return: @BridgeData\CallResult
     invoke:

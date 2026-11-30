@@ -3458,7 +3458,7 @@ C99Typed_capi_070b45324d58ab3a:
 C99Typed_capi_8efff6fdce9faf4f:
     @: context
     int: arg_n_threads
-    @BridgeAbi\NativeValue: arg_func
+    @BridgeAbi\Callback: arg_func
     @BridgeAbi\Pointer: arg_shared_data
     int: arg_n_steps
     required: context arg_n_threads arg_func arg_shared_data arg_n_steps

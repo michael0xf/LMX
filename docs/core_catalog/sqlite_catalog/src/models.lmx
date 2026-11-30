@@ -125,11 +125,11 @@ SqlCatalogFactsBind:
     required: catalogue basis verify project
     return: @SqlCatalogFactsPort
     bind:
-        private: @: result (copy(SqlCatalogFactsPort))
-        private: @: projection (copy(SqlCatalogProjectFacts))
-        private: @: owner parent(projection\Next)
-        owner\private\source := catalogue\nextFact
-        owner\private\project := project
+        @: result (copy(SqlCatalogFactsPort))
+        @: projection (copy(SqlCatalogProjectFacts))
+        @: owner parent(projection\Next)
+        owner\source := catalogue\nextFact
+        owner\project := project
         result\openFacts := catalogue\openFacts
         result\nextFact := projection\Next\run
         result\closeFacts := catalogue\closeFacts
@@ -138,9 +138,8 @@ SqlCatalogFactsBind:
         return: result
 
 SqlCatalogProjectFacts:
-    private:
-        @LmxCatalogueNextFactAPI: source
-        @SqlCatalogFactProjectAPI: project
+    @LmxCatalogueNextFactAPI: source
+    @SqlCatalogFactProjectAPI: project
     Next:
         @LmxCatalogueCursor: cursor
         required: cursor

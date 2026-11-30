@@ -8205,7 +8205,7 @@ C99Typed_capi_54ec0da7d783f923:
     @BridgeAbi\Pointer: arg_p
     @BridgeAbi\Pointer: arg_h1
     @BridgeAbi\Pointer: arg_h2
-    @BridgeAbi\NativeValue: arg_merger
+    @BridgeAbi\Callback: arg_merger
     @BridgeAbi\Pointer: arg_data
     required: context arg_p arg_h1 arg_h2 arg_merger arg_data
     return: @BridgeData\CallResult

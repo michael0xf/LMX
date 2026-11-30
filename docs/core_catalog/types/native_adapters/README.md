@@ -7,6 +7,15 @@
 `c.lmx_abi_write_*` либо `c.lmx_abi_format_*` из
 [abi_value_bridge.c](../abi_value_bridge.c).
 
+У каждого тела теперь есть именованная `::`-сигнатура рядом с его DATA:
+`BridgeAbiIntReadSignature :: BridgeAbiIntRead` и
+`BridgeAbiIntWriteSignature :: BridgeAbiIntWrite` — пример для `int`.
+Всего добавлено **90 описаний**, без новых тел и без второго списка полей.
+Они расположены в том же `L2:` исходной единицы, поэтому сохраняют точный
+parent, публичные метки и выбранные C-типы. Генератор `build_abi_types.py`
+воспроизводит объявления; загрузка по target-профилю остаётся обязательной.
+[Общий договор и примеры](../../signatures/HANDWRITTEN.ru.md).
+
 ## Общая схема
 
 1. `BridgeAbiIntegerMake\make` из [abi_types.lmx](../abi_types.lmx) проверяет

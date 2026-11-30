@@ -111,7 +111,8 @@ def normalize_base(spelling: str) -> str:
     return spelling
 
 
-def classify_c_type(c_type: str, *, component: str, parameter: dict | None = None) -> dict:
+def classify_c_type(c_type: str, *, component: str, parameter: dict | None = None,
+                    callback_shape: dict | None = None) -> dict:
     """Return a draft plan. Unknown is an explicit blocked state, never a cast."""
     parameter = parameter or {}
     source = " ".join((c_type or "").split())
@@ -168,6 +169,50 @@ def classify_c_type(c_type: str, *, component: str, parameter: dict | None = Non
         plan.update(kind="variadic", abi_family="finite_varargs", lmx_type="[]@", conversion="finite_typed_specialization", status="REQUIRES_VARARGS_SPECIALIZATION")
         plan["requirements"].append("default argument promotions; exact fixed specialization; no generic va_list from graph")
         return plan
+    if callback_shape is not None:
+        # callback=True means callback-bearing, not necessarily a callable
+        # value. The source resolver distinguishes a function typedef F from
+        # a function-pointer typedef P: F* is direct, P* addresses a cell.
+        shape = callback_shape.get("slot_kind")
+        plan["callback_shape"] = callback_shape
+        plan["declarator_status"] = "CALLBACK_SHAPE_SOURCE_EVIDENCE"
+        plan["qualifiers"] = None
+        if shape == "callback_pointer_cell":
+            depth = callback_shape.get("indirection")
+            if type(depth) is not int or depth < 1:
+                raise ValueError("Callback cell requires a proved positive indirection")
+            plan.update(kind="pointer", abi_family="callback_pointer_cell",
+                        lmx_type="@BridgeAbi\\Pointer", pointer_depth=depth + 1,
+                        conversion="admitted_callback_pointer_cell", status="REQUIRES_CALLBACK_SLOT_ADAPTER")
+            plan["requirements"] += [
+                "native slot stores the exact function-pointer type; never cast function pointers through void*, integers or graph storage",
+                "bind target to an owner-bound ScalarCell; admit out/inout/in direction, nullability and indirection before allocating native temporaries",
+                "pin each cell and retained function-pointer owner for the full foreign call; publish outputs only under the operation success/error contract",
+                "out does not read an uninitialized cell; returned native function-pointer values retain exact ABI and library/trampoline lifetime; no automatic LMX trampoline replacement"]
+            return plan
+        if shape == "callback_array":
+            plan.update(kind="array", abi_family="callback_array", lmx_type="@BridgeAbi\\NativeArray",
+                        pointer_depth=None, conversion="typed_callback_array", status="REQUIRES_CALLBACK_ARRAY_ADAPTER")
+            plan["requirements"] += [
+                "exact function-pointer element type, array dimensions and parameter adjustment; no object-pointer array cast",
+                "admit count/stride, input/output direction and writable disjoint or explicitly allowed overlapping cells",
+                "retain array storage and each function-pointer owner until native use ends; publish authorized outputs only after conversion and operation status checks"]
+            return plan
+        if shape == "direct_callback_value":
+            if callback_shape.get("indirection") != 0:
+                raise ValueError("Direct callback requires zero additional indirection")
+            plan.update(kind="callback", abi_family="function_pointer", lmx_type="@BridgeAbi\\Callback",
+                        pointer_depth=1, pointee=None, conversion="exact_signature_trampoline", status="REQUIRES_CALLBACK_ADAPTER")
+            plan["requirements"] += [
+                "source-resolved direct function-pointer parameter; exact calling convention, signature and retained owner are still required",
+                "ordinary C callback uses an admitted synchronous LMX callable and typed return; no implicit Message wait or callback stack suspension"]
+            return plan
+        if shape not in {"unresolved", "not_callback"}:
+            raise ValueError("Unknown callback slot shape: " + repr(shape))
+        plan.update(pointer_depth=None, pointee=None,
+                    conversion="resolve_callback_declarator_before_call", status="REQUIRES_CALLBACK_SHAPE_RESOLUTION")
+        plan["requirements"].append("callback-bearing source flag is insufficient; resolve exact typedef/declarator and selected profile before native lowering")
+        return plan
     if unresolved_nested:
         plan["requirements"].append("nested declarator unresolved; pointer depth and qualifier levels intentionally unknown; source callback flag does not override outer-declarator ambiguity")
         return plan
@@ -175,7 +220,12 @@ def classify_c_type(c_type: str, *, component: str, parameter: dict | None = Non
         plan.update(kind="array", abi_family="callback_array", lmx_type="@BridgeAbi\\NativeArray", conversion="typed_callback_array", status="REQUIRES_CALLBACK_ARRAY_ADAPTER")
         plan["requirements"] += ["resolve array-of-function-pointer declarator, bounds and parameter adjustment", "each callback has exact calling convention, signature and lifetime"]
         return plan
-    if parameter.get("callback") or function_pointer:
+    if parameter.get("callback") and not function_pointer:
+        plan.update(pointer_depth=None, pointee=None, qualifiers=None,
+                    conversion="resolve_callback_typedef_shape_before_call", status="REQUIRES_CALLBACK_SHAPE_RESOLUTION")
+        plan["requirements"].append("resolve the source callback typedef before choosing direct value, pointer-to-callback cell or callback array; a star outside a typedef is not proof of which case applies")
+        return plan
+    if function_pointer:
         plan.update(kind="callback", abi_family="function_pointer", lmx_type="@BridgeAbi\\Callback", conversion="exact_signature_trampoline", status="REQUIRES_CALLBACK_ADAPTER")
         plan["requirements"] += ["calling convention, result/argument types and userdata lifetime", "ordinary C callback uses an admitted ordinary LMX call and typed return to C; owner/context/thread contract must be proved; Message occurs only when explicitly written by the program", "a future-result-only asynchronous action lacks this return contract and fails ordinary callable admission; no implicit awaiting or callback stack suspension"]
         return plan

@@ -48337,7 +48337,7 @@ C99Typed_capi_81d73f4e47f0f154:
 # capi_3c9c003237eaa239 | SDL_GetEventFilter | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3c9c003237eaa239:
     @: context
-    @BridgeAbi\Callback: arg_filter
+    @BridgeAbi\Pointer: arg_filter
     @BridgeAbi\Pointer: arg_userdata
     required: context arg_filter arg_userdata
     return: @BridgeData\CallResult
@@ -49967,7 +49967,7 @@ C99Typed_capi_df4ba46500c736ab:
 # capi_c49dc98dcd21b67e | SDL_GetLogOutputFunction | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_c49dc98dcd21b67e:
     @: context
-    @BridgeAbi\Callback: arg_callback
+    @BridgeAbi\Pointer: arg_callback
     @BridgeAbi\Pointer: arg_userdata
     required: context arg_callback arg_userdata
     return: @BridgeData\CallResult
@@ -50049,10 +50049,10 @@ C99Typed_capi_6cb1713200dacae8:
 # capi_26abf8a240362665 | SDL_GetMemoryFunctions | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_26abf8a240362665:
     @: context
-    @BridgeAbi\Callback: arg_malloc_func
-    @BridgeAbi\Callback: arg_calloc_func
-    @BridgeAbi\Callback: arg_realloc_func
-    @BridgeAbi\Callback: arg_free_func
+    @BridgeAbi\Pointer: arg_malloc_func
+    @BridgeAbi\Pointer: arg_calloc_func
+    @BridgeAbi\Pointer: arg_realloc_func
+    @BridgeAbi\Pointer: arg_free_func
     required: context arg_malloc_func arg_calloc_func arg_realloc_func arg_free_func
     return: @BridgeData\CallResult
     invoke:
@@ -50269,10 +50269,10 @@ C99Typed_capi_49639e86b91acb45:
 # capi_ea6512ccfcdfcb2e | SDL_GetOriginalMemoryFunctions | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_ea6512ccfcdfcb2e:
     @: context
-    @BridgeAbi\Callback: arg_malloc_func
-    @BridgeAbi\Callback: arg_calloc_func
-    @BridgeAbi\Callback: arg_realloc_func
-    @BridgeAbi\Callback: arg_free_func
+    @BridgeAbi\Pointer: arg_malloc_func
+    @BridgeAbi\Pointer: arg_calloc_func
+    @BridgeAbi\Pointer: arg_realloc_func
+    @BridgeAbi\Pointer: arg_free_func
     required: context arg_malloc_func arg_calloc_func arg_realloc_func arg_free_func
     return: @BridgeData\CallResult
     invoke:

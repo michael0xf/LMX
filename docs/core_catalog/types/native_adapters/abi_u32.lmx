@@ -45,3 +45,6 @@ L2:
                 text[i] := bytes[i]
                 i += 1
             return: BridgeAbiIntegerMake\make(text)
+    ---
+    BridgeAbiU32ReadSignature :: BridgeAbiU32Read
+    BridgeAbiU32WriteSignature :: BridgeAbiU32Write

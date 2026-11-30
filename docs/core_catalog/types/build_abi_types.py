@@ -94,6 +94,9 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "                text[i] := bytes[i]",
         "                i += 1",
         "            return: BridgeAbiIntegerMake\\make(text)",
+        "    ---",
+        "    BridgeAbi" + title + "ReadSignature :: BridgeAbi" + title + "Read",
+        "    BridgeAbi" + title + "WriteSignature :: BridgeAbi" + title + "Write",
         "",
     ])
 

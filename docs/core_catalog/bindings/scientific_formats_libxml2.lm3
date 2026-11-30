@@ -18031,11 +18031,11 @@ C99Typed_capi_9663ba690f3ce2e9:
 # capi_e243184961eda2a2 | xmlGcMemGet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_e243184961eda2a2:
     @: context
-    @BridgeAbi\Callback: arg_freeFunc
-    @BridgeAbi\Callback: arg_mallocFunc
-    @BridgeAbi\Callback: arg_mallocAtomicFunc
-    @BridgeAbi\Callback: arg_reallocFunc
-    @BridgeAbi\Callback: arg_strdupFunc
+    @BridgeAbi\Pointer: arg_freeFunc
+    @BridgeAbi\Pointer: arg_mallocFunc
+    @BridgeAbi\Pointer: arg_mallocAtomicFunc
+    @BridgeAbi\Pointer: arg_reallocFunc
+    @BridgeAbi\Pointer: arg_strdupFunc
     required: context arg_freeFunc arg_mallocFunc arg_mallocAtomicFunc arg_reallocFunc arg_strdupFunc
     return: @BridgeData\CallResult
     invoke:
@@ -19933,10 +19933,10 @@ C99Typed_capi_813ea9d5d61cb980:
 # capi_b4f15af6e4d1b62b | xmlMemGet | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_b4f15af6e4d1b62b:
     @: context
-    @BridgeAbi\Callback: arg_freeFunc
-    @BridgeAbi\Callback: arg_mallocFunc
-    @BridgeAbi\Callback: arg_reallocFunc
-    @BridgeAbi\Callback: arg_strdupFunc
+    @BridgeAbi\Pointer: arg_freeFunc
+    @BridgeAbi\Pointer: arg_mallocFunc
+    @BridgeAbi\Pointer: arg_reallocFunc
+    @BridgeAbi\Pointer: arg_strdupFunc
     required: context arg_freeFunc arg_mallocFunc arg_reallocFunc arg_strdupFunc
     return: @BridgeData\CallResult
     invoke:
@@ -24322,8 +24322,8 @@ C99Typed_capi_99a2cb5b5c539810:
 C99Typed_capi_8db008324cb2a3c0:
     @: context
     @BridgeAbi\Pointer: arg_ctxt
-    @BridgeAbi\Callback: arg_err
-    @BridgeAbi\Callback: arg_warn
+    @BridgeAbi\Pointer: arg_err
+    @BridgeAbi\Pointer: arg_warn
     @BridgeAbi\Pointer: arg_ctx
     required: context arg_ctxt arg_err arg_warn arg_ctx
     return: @BridgeData\CallResult
@@ -24342,8 +24342,8 @@ C99Typed_capi_8db008324cb2a3c0:
 C99Typed_capi_7207404a2bf91253:
     @: context
     @BridgeAbi\Pointer: arg_ctxt
-    @BridgeAbi\Callback: arg_err
-    @BridgeAbi\Callback: arg_warn
+    @BridgeAbi\Pointer: arg_err
+    @BridgeAbi\Pointer: arg_warn
     @BridgeAbi\Pointer: arg_ctx
     required: context arg_ctxt arg_err arg_warn arg_ctx
     return: @BridgeData\CallResult
@@ -26082,8 +26082,8 @@ C99Typed_capi_0f6175201f62d378:
 C99Typed_capi_ea587561a2aedd12:
     @: context
     @BridgeAbi\Pointer: arg_ctxt
-    @BridgeAbi\Callback: arg_err
-    @BridgeAbi\Callback: arg_warn
+    @BridgeAbi\Pointer: arg_err
+    @BridgeAbi\Pointer: arg_warn
     @BridgeAbi\Pointer: arg_ctx
     required: context arg_ctxt arg_err arg_warn arg_ctx
     return: @BridgeData\CallResult
@@ -26132,8 +26132,8 @@ C99Typed_capi_0dc64a40ccf0a28b:
 C99Typed_capi_dc4f26d91f52dad5:
     @: context
     @BridgeAbi\Pointer: arg_ctxt
-    @BridgeAbi\Callback: arg_err
-    @BridgeAbi\Callback: arg_warn
+    @BridgeAbi\Pointer: arg_err
+    @BridgeAbi\Pointer: arg_warn
     @BridgeAbi\Pointer: arg_ctx
     required: context arg_ctxt arg_err arg_warn arg_ctx
     return: @BridgeData\CallResult
@@ -28206,7 +28206,7 @@ C99Typed_capi_c59bf944216391a7:
 C99Typed_capi_c0644a8d8e81f2ab:
     @: context
     @BridgeAbi\Pointer: arg_reader
-    @BridgeAbi\Callback: arg_f
+    @BridgeAbi\Pointer: arg_f
     @BridgeAbi\Pointer: arg_arg
     required: context arg_reader arg_f arg_arg
     return: @BridgeData\CallResult

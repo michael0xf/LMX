@@ -252,7 +252,7 @@ C99Typed_capi_ccc9036738a89c4a:
 # capi_5fe0027fb179e342 | rtree_new_with_allocator | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5fe0027fb179e342:
     @: context
-    @BridgeAbi\NativeValue: arg_malloc
+    @BridgeAbi\Callback: arg_malloc
     @BridgeAbi\Callback: arg_free
     required: context arg_malloc arg_free
     return: @BridgeData\CallResult

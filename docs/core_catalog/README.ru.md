@@ -1,10 +1,30 @@
 # Каталог ядра LMX и компактных C99-библиотек
 
+## Сигнатуры `::` и callback-адаптеры — 30 ноября 2026
+
+Проверены все 181 компонент и 54 970 записей. Добавлены **78 108 генерируемых
+именованных сигнатур**: интерфейсы существующих LMX-фасадов, договоры операций,
+обычные и нормализованные callbacks, header aliases и сами callback-фабрики.
+Общие DATA и доказательства SDK conventions переиспользуются.
+Для сложных C-контрактов написаны LMX-адаптеры с фиксированным интерфейсом.
+Все 495 upstream-заглушек NNabla получили договор `::`; реализации операций
+этим не добавляются. Исправлены 73 параметра callback/storage в 17 компонентах.
+
+[Устройство и загрузка](signatures/README.ru.md),
+[итог и применение патчей](signatures/RESULTS_2026-11-30.ru.md),
+[реальные LMX-примеры](signatures/examples/usage.lm3),
+[ячейки callbacks](signatures/CALLBACK_STORAGE.ru.md).
+Текущие квитанции: [генерация](validation/signatures_20261130.json),
+[воспроизведение](validation/signatures_reproduction_20261130.json),
+[проверка договоров](validation/signature_contracts_20261130.json) и
+[все планы/фасады](validation/adapter_consistency_signatures_20261130.json).
+Исполнение новых LMX-объявлений: **NOT_RUN**.
+
 ## Повторная проверка runtime-ресурсов и адаптеров — 30 ноября 2026
 
 Подключены семь функций TinyMidiLoader через общий C99 header выбранного target; acoustic demo больше не зависит от пути к исходному JSON. Для 62 деклараций без реализации и шести функций другого resampler-профиля закрыт native-допуск. Четыре неопределённые C99-сигнатуры `f()` переведены из direct scalar в prepared путь; генераторы проверяют сохранённые планы до записи CODE.
 
-[Общий отчёт](../c99_archive/RUNTIME_AND_ADAPTER_AUDIT_2026-11-30.ru.md), [75 проверенных native-фактов](validation/native_admission_findings_20261130.json), [26 граничных сценариев генератора](validation/adapter_admission_20261130.json) и [согласованность всех 54 970 планов](validation/adapter_consistency_runtime_20261130.json) относятся к текущим файлам. Полная выбранная headless-сборка: **148/148 CTest PASS**. LMX runtime: **NOT_RUN**.
+[Общий отчёт](../c99_archive/RUNTIME_AND_ADAPTER_AUDIT_2026-11-30.ru.md), [75 проверенных native-фактов](validation/native_admission_findings_20261130.json), [26 граничных сценариев генератора](validation/adapter_admission_20261130.json) и [согласованность всех 54 970 планов](validation/adapter_consistency_runtime_20261130.json) фиксируют снимок runtime-аудита перед добавлением сигнатур. Полная выбранная headless-сборка этого этапа: **148/148 CTest PASS**. LMX runtime: **NOT_RUN**.
 
 ## Очистка third_party и профиль без графики — 30 ноября 2026
 
@@ -23,8 +43,9 @@
 
 Добавлен [NNabla C Runtime](reference/nnabla_c_runtime_nnabla_c_runtime.md):
 714 записей, в том числе 213 реализованных selected-profile функций с LMX
-`c.*` черновиками. 495 upstream-заглушек и 6 callback-контрактов сохранены как
-метаданные. Native C99-прототипы всех 213 функций проверены общей линковкой;
+`c.*` черновиками. 495 upstream-заглушек и 6 callback-контрактов сохранены в
+каталоге и теперь также описаны [сигнатурами `::`](signatures/components/nnabla_c_runtime_nnabla_c_runtime.lmx).
+Native C99-прототипы всех 213 функций проверены общей линковкой;
 это не запуск всех нейросетевых операций и не выполнение LMX.
 
 Текущая опись после runtime-аудита: **181 компонент**, **54 970 записей**,
@@ -87,6 +108,7 @@ Markdown и поисковые JSON-файлы являются их справ�
 | [package_plan.lmx](package_plan.lmx) | Размещение 181 C-компонента; исключения по имени функции и публичному заголовку |
 | [catalog/schema.lmx](catalog/schema.lmx) и `catalog/*.lmx` | Опись C API; общие таблицы типов, аргументов, исходников и профилей |
 | `bindings/*.lm3` | LMX-контексты и CODE с конкретными вызовами `c.*` внутри `L2:` |
+| [signatures](signatures/README.ru.md) и `signature_adapters/*.lm3` | Именованные договоры `::`, типизированные callback-фабрики и общий frame-интерфейс для сложных C-контрактов |
 | [publication.lmx](publication.lmx) | План публикации C-обёрток и разрешение коллизий имён |
 | [adapter_plans/base_sqlite3.lmx](adapter_plans/base_sqlite3.lmx) и `adapter_plans/*.lmx` | Полные планы всех записей API; исходный C-тип, модель LMX, преобразования и нерешённые договоры |
 | [types/common_models.lmx](types/common_models.lmx) | 38 общих моделей данных |
@@ -268,7 +290,7 @@ precision надо ограничивать до вызова. На процес
 Команды выполняются из корня LMX. Каталог использует рабочую коллекцию
 в `third_party/lmx_c99_compact/`.
 
-Этот рецепт применяется после [приёмки ядра и перевода скриптов на L3](../../next_core_tasks_v3.md#kernel-complete-20261127). До этого момента во все сборки, включая проверочные, входят только разрешённые компоненты проекта; `third_party` исключён. Опись библиотеки можно проверить чтением её файлов.
+Для включения в сборку ядра этот рецепт относится к этапу приёмки ядра и перевода скриптов на L3 (`next_core_tasks_v3.md`, раздел `kernel-complete-20261127`; файл плана ядра не входит в этот снимок). До этого момента в сборки ядра входят только разрешённые компоненты проекта. Самостоятельные C-проверки коллекции, описанные выше, фиксируют её native-профиль; опись библиотеки также можно проверить чтением её файлов.
 
 После открытия этого этапа общая сборка и проверки через `LMX::all` выполняются так:
 
@@ -302,7 +324,10 @@ docs/core_catalog/tools/check_lmx_sources.exe docs/core_catalog
 остаётся открытым). Сборка и запуск вне Windows не проверялись; там и до
 приёмки на L3 эталоном остаётся
 [check_lmx_sources.py](tools/check_lmx_sources.py).
-[Сборка, сравнение и отличия](../../dev/application_sandboxes/check_lmx_sources/README.md)
+Историческая инструкция сборки Windows-проверки находилась в
+`dev/application_sandboxes/check_lmx_sources/README.md`; этот каталог исходников
+проверки не входит в текущий снимок. Доступный здесь Python-проверяющий скрипт
+не является P0 и не доказывает исполнение LMX.
 
 Для воспроизведения описи из текущих headers и первичного LMX-плана:
 

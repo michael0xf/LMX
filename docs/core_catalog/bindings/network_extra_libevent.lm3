@@ -4465,9 +4465,9 @@ C99Typed_capi_f8bf0b727d8709ac:
 C99Typed_capi_ffccff559e52d5d3:
     @: context
     @BridgeAbi\Pointer: arg_bufev
-    @BridgeAbi\Callback: arg_readcb_ptr
-    @BridgeAbi\Callback: arg_writecb_ptr
-    @BridgeAbi\Callback: arg_eventcb_ptr
+    @BridgeAbi\Pointer: arg_readcb_ptr
+    @BridgeAbi\Pointer: arg_writecb_ptr
+    @BridgeAbi\Pointer: arg_eventcb_ptr
     @BridgeAbi\Pointer: arg_cbarg_ptr
     required: context arg_bufev arg_readcb_ptr arg_writecb_ptr arg_eventcb_ptr arg_cbarg_ptr
     return: @BridgeData\CallResult
@@ -7894,7 +7894,7 @@ C99Typed_capi_b312bc72d410bb17:
     @BridgeAbi\Pointer: arg_base_out
     @BridgeAbi\Pointer: arg_fd_out
     @BridgeAbi\Pointer: arg_events_out
-    @BridgeAbi\Callback: arg_callback_out
+    @BridgeAbi\Pointer: arg_callback_out
     @BridgeAbi\Pointer: arg_arg_out
     required: context arg_event arg_base_out arg_fd_out arg_events_out arg_callback_out arg_arg_out
     return: @BridgeData\CallResult
@@ -8270,8 +8270,8 @@ C99Typed_capi_5140adb135a0dd90:
 # capi_3581fd1e57f8cde2 | event_set_mem_functions | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_3581fd1e57f8cde2:
     @: context
-    @BridgeAbi\NativeValue: arg_malloc_fn
-    @BridgeAbi\NativeValue: arg_realloc_fn
+    @BridgeAbi\Callback: arg_malloc_fn
+    @BridgeAbi\Callback: arg_realloc_fn
     @BridgeAbi\Callback: arg_free_fn
     required: context arg_malloc_fn arg_realloc_fn arg_free_fn
     return: @BridgeData\CallResult
@@ -9471,7 +9471,7 @@ C99Typed_capi_e82a6e52f1b029bd:
 C99Typed_capi_a859ef4368d5f671:
     @: context
     @BridgeAbi\Pointer: arg_http
-    @BridgeAbi\NativeValue: arg_cb
+    @BridgeAbi\Callback: arg_cb
     @BridgeAbi\Pointer: arg_arg
     required: context arg_http arg_cb arg_arg
     return: @BridgeData\CallResult
@@ -10228,11 +10228,11 @@ C99Typed_capi_0a99ff060da2fda4:
     @BridgeAbi\Pointer: arg_name
     @BridgeAbi\Callback: arg_callback
     @BridgeAbi\Pointer: arg_cbarg
-    @BridgeAbi\NativeValue: arg_req_new
+    @BridgeAbi\Callback: arg_req_new
     @BridgeAbi\Pointer: arg_req_new_arg
     @BridgeAbi\Callback: arg_req_free
     @BridgeAbi\Callback: arg_req_unmarshal
-    @BridgeAbi\NativeValue: arg_rpl_new
+    @BridgeAbi\Callback: arg_rpl_new
     @BridgeAbi\Pointer: arg_rpl_new_arg
     @BridgeAbi\Callback: arg_rpl_free
     @BridgeAbi\Callback: arg_rpl_complete

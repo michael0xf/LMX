@@ -35,6 +35,42 @@
 
 `BridgeDraftRequest\make` в [typed_request.lmx](bridge/typed_request.lmx) — настоящее общее LMX-тело: проверяет число аргументов, создаёт отдельный `CallRequest`, сохраняет его контекст и последовательность значений. Список создаётся в конкретном вызове façade; ссылки на Resource, Callback и другие живые значения сохраняют идентичность. Глубокого `copy` чужого ресурса или его владельца здесь нет. Native-frame, pin/lease, проверка владельца и перенос результата остаются обязанностями `BridgeLower\open/finish/release` и реального выбранного C-shim.
 
+### Какой план использует материализация
+
+При сборке provider связывает явный `request\context` и переданный component
+catalog со ссылкой на соответствующую загруженную Structure
+`C99AdapterPlans_<component>`. `BridgeLower\open(request, catalog, entry)`
+находит в её `Entries` план **того же component и `capi_id`**, который описывает
+переданный `entry`. Связь состоит из обычных ссылок на существующие LMX-данные;
+она задаётся интегратором явно. Форма трёх аргументов `open` сохраняется.
+
+До создания native-frame `open` сверяет исходное объявление, порядок и число
+параметров, результат, selected profile, конкретные ворота и требования плана.
+Для преобразования используются `Types`, `Parameters`, `Returns` и `Profiles`
+**типизированного плана**, включая ABI, conversion и записанный `callback_shape`.
+План и фактический C declarator должны соответствовать одному допущенному
+профилю. Отсутствующий, устаревший или несовместимый план приводит к явной
+ошибке до входа в C; выбор преобразования не восстанавливается по имени
+функции, предполагаемому файлу либо одной совпавшей `::`-сигнатуре.
+
+Поле `Parameters.model` в исходной описи и её флаг `callback` — описательные
+подсказки извлекателя. Они не являются окончательным договором native storage.
+Например, Jansson `json_get_alloc_funcs` имеет callback-bearing typedef в
+исходном каталоге, но его актуальный typed plan задаёт два
+`callback_pointer_cell` с моделью `@BridgeAbi\Pointer`. `open` должен
+материализовать именно ячейки точного function-pointer типа. Создание
+trampoline по историческому model-hint здесь было бы ошибкой.
+[Ячейки, массивы и владельцы callback](signatures/CALLBACK_STORAGE.ru.md).
+
+`finish` и `release` используют договор того же допущенного плана, сохранённые
+output destinations и identity текущего вызова. Вход через callback не должен
+заставлять их перечитывать общий DATA и выбирать уже другой план или профиль.
+Конкретный C-reference [lmx_catalog_bridge.c](bridge/lmx_catalog_bridge.c)
+работает с уже подготовленным C-frame; он не читает LMX-каталог и не реализует
+этот выбор. Связывание планов и материализация остаются явными обязанностями
+`BridgeLower` со статусом `REQUIRES_KERNEL_IMPLEMENTATION`, установленными в
+[договоре](bridge/lowering_contract.lmx).
+
 Façade всегда явно создаёт свежую Structure через `(copy(()))`, устанавливает её длину `sys\resize` и записывает каждый аргумент по индексу. Это существующий шаблон `FxOne`/`FxTwo` из [generic_runtime.lmx](../spec/patterns/LMX_Fn_Receivers/src/generic_runtime.lmx). Пустой, одноэлементный и смешанный наборы остаются одним `[]@`: его элементы — ссылки на типизированные value records, включая scalar и resource, без дополнительной `@`-обёртки. Группировка `(arg)` для одного аргумента не используется как контейнер: в Expression она прозрачна.
 
 Load order: `types/common_models.lmx`, `types/abi_types.lmx`, `bridge/lowering_contract.lmx`, `bridge/typed_request.lmx`, требуемые `catalog/*.lmx`, `adapter_plans/*.lmx`, затем `bindings/*.lm3`. Чтение этих файлов не устанавливает внешнюю библиотеку и не делает невыполненные provider-контракты существующими методами ядра.

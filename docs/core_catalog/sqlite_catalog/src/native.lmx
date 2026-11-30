@@ -6,7 +6,7 @@ L2:
     include: "\"sqlite_catalog.h\""
 
 SqlCatalogNative:
-    private: @SqlCatalogLowerPort: lower
+    @SqlCatalogLowerPort: lower
     Open:
         []char: file
         []char: table
@@ -92,10 +92,10 @@ SqlCatalogNativeBind:
     required: lower
     return: @SqlCatalogSqlPort
     bind:
-        private: @: service (copy(SqlCatalogNative))
-        private: @: owner parent(service\Open)
-        owner\private\lower := lower
-        private: @: result (copy(SqlCatalogSqlPort))
+        @: service (copy(SqlCatalogNative))
+        @: owner parent(service\Open)
+        owner\lower := lower
+        @: result (copy(SqlCatalogSqlPort))
         result\open := service\Open\run
         result\begin := service\Begin\run
         result\append := service\Append\run

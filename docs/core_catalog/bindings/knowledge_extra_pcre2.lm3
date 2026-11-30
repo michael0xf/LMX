@@ -2903,7 +2903,7 @@ C99Typed_capi_7341db1fe9601a44:
 # capi_48301d6027a1abf6 | pcre2_general_context_create_16 | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_48301d6027a1abf6:
     @: context
-    @BridgeAbi\NativeValue: arg_arg1
+    @BridgeAbi\Callback: arg_arg1
     @BridgeAbi\Callback: arg_arg2
     @BridgeAbi\Pointer: arg_arg3
     required: context arg_arg1 arg_arg2 arg_arg3
@@ -2921,7 +2921,7 @@ C99Typed_capi_48301d6027a1abf6:
 # capi_a466018561340e4a | pcre2_general_context_create_32 | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_a466018561340e4a:
     @: context
-    @BridgeAbi\NativeValue: arg_arg1
+    @BridgeAbi\Callback: arg_arg1
     @BridgeAbi\Callback: arg_arg2
     @BridgeAbi\Pointer: arg_arg3
     required: context arg_arg1 arg_arg2 arg_arg3
@@ -2939,7 +2939,7 @@ C99Typed_capi_a466018561340e4a:
 # capi_226c8e13d8ae6367 | pcre2_general_context_create_8 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_226c8e13d8ae6367:
     @: context
-    @BridgeAbi\NativeValue: arg_arg1
+    @BridgeAbi\Callback: arg_arg1
     @BridgeAbi\Callback: arg_arg2
     @BridgeAbi\Pointer: arg_arg3
     required: context arg_arg1 arg_arg2 arg_arg3
@@ -5396,7 +5396,7 @@ C99Typed_capi_da82d771a2606a25:
 C99Typed_capi_168593367d986178:
     @: context
     @BridgeAbi\Pointer: arg_arg1
-    @BridgeAbi\NativeValue: arg_arg2
+    @BridgeAbi\Callback: arg_arg2
     @BridgeAbi\Callback: arg_arg3
     @BridgeAbi\Pointer: arg_arg4
     required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
@@ -5416,7 +5416,7 @@ C99Typed_capi_168593367d986178:
 C99Typed_capi_a0809e546af8625a:
     @: context
     @BridgeAbi\Pointer: arg_arg1
-    @BridgeAbi\NativeValue: arg_arg2
+    @BridgeAbi\Callback: arg_arg2
     @BridgeAbi\Callback: arg_arg3
     @BridgeAbi\Pointer: arg_arg4
     required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4
@@ -5436,7 +5436,7 @@ C99Typed_capi_a0809e546af8625a:
 C99Typed_capi_554cb32a7f1ecb2d:
     @: context
     @BridgeAbi\Pointer: arg_arg1
-    @BridgeAbi\NativeValue: arg_arg2
+    @BridgeAbi\Callback: arg_arg2
     @BridgeAbi\Callback: arg_arg3
     @BridgeAbi\Pointer: arg_arg4
     required: context arg_arg1 arg_arg2 arg_arg3 arg_arg4

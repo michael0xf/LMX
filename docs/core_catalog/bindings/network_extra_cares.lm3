@@ -2776,9 +2776,9 @@ C99Typed_capi_698a5eec775b2fb5:
 C99Typed_capi_fc92568cc42f1100:
     @: context
     int: arg_flags
-    @BridgeAbi\NativeValue: arg_amalloc
+    @BridgeAbi\Callback: arg_amalloc
     @BridgeAbi\Callback: arg_afree
-    @BridgeAbi\NativeValue: arg_arealloc
+    @BridgeAbi\Callback: arg_arealloc
     required: context arg_flags arg_amalloc arg_afree arg_arealloc
     return: @BridgeData\CallResult
     invoke:

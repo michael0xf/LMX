@@ -573,7 +573,7 @@ C99Typed_capi_02dc4a6cd8914159:
 C99Typed_capi_bf9266591a899e9c:
     @: context
     @BridgeAbi\Pointer: arg_src
-    @BridgeAbi\NativeValue: arg_alloc_func_ptr
+    @BridgeAbi\Callback: arg_alloc_func_ptr
     @BridgeAbi\Pointer: arg_user_data
     required: context arg_src arg_alloc_func_ptr arg_user_data
     return: @BridgeData\CallResult
@@ -780,7 +780,7 @@ C99Typed_capi_f049d65b26e393db:
     @: context
     @BridgeAbi\Pointer: arg_src
     size_t: arg_n
-    @BridgeAbi\NativeValue: arg_alloc_func_ptr
+    @BridgeAbi\Callback: arg_alloc_func_ptr
     @BridgeAbi\Pointer: arg_user_data
     required: context arg_src arg_n arg_alloc_func_ptr arg_user_data
     return: @BridgeData\CallResult

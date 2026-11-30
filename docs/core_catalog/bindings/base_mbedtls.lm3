@@ -18955,7 +18955,7 @@ C99Typed_capi_6b2f5763e8b73b7a:
 # capi_249e120be9073bff | mbedtls_platform_set_calloc_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_249e120be9073bff:
     @: context
-    @BridgeAbi\NativeValue: arg_calloc_func
+    @BridgeAbi\Callback: arg_calloc_func
     @BridgeAbi\Callback: arg_free_func
     required: context arg_calloc_func arg_free_func
     return: @BridgeData\CallResult

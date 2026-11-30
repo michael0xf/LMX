@@ -26,7 +26,8 @@ sys.path.insert(0, str(TYPES_DIR))
 from c_abi_types import classify_c_type, normalize_base
 
 INPUT_PATHS = (Path(__file__).resolve(), Path(catalog.__file__).resolve(),
-               Path(census.__file__).resolve(), TYPES_DIR / "c_abi_types.py")
+               Path(census.__file__).resolve(), TYPES_DIR / "c_abi_types.py",
+               Path(__file__).resolve().with_name("signature_callbacks.py"))
 IMPORTED_INPUT_HASHES = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in INPUT_PATHS}
 
 FORMAT = "lmx.typed-adapter-plans.v1"
@@ -128,10 +129,12 @@ def resolve_alias(c_type, aliases):
     return result, proofs
 
 
-def abi_plan(c_type, component, aliases, parameter=None):
+def abi_plan(c_type, component, aliases, parameter=None, callback_shape=None):
     resolved, proof = resolve_alias(c_type, aliases)
-    # The callback flag is already scoped by the canonical source census.
-    result = classify_c_type(resolved, component=component, parameter=parameter)
+    # The canonical callback flag identifies a callback-bearing declaration.
+    # A separately resolved shape distinguishes values from pointer cells.
+    result = classify_c_type(resolved, component=component, parameter=parameter,
+                             callback_shape=callback_shape)
     result["source_c_type"] = c_type
     result["c_spelling"] = c_type or ""
     result["resolved_spelling"] = resolved
@@ -258,10 +261,31 @@ def plan_contract_errors(plan, source, placement):
     return errors
 
 
-def make_plan(entry, placement, aliases):
+def callback_slot_facts(entry, placement, callback_entries, aliases=None, project=None):
+    """Small source evidence passed to the type classifier, without ABI guesses.
+
+    The declarator resolver is imported lazily: it also uses make_plan for
+    callback argument descriptions, but those calls do not recurse into here.
+    """
+    from signature_callbacks import callback_slots
+    facts = {}
+    for slot in callback_slots(entry, placement, callback_entries, aliases, project):
+        facts[slot["position"]] = {
+            "slot_kind": slot["slot_kind"], "indirection": slot["indirection"],
+            "target_catalog_id": slot.get("target_catalog_id"),
+            "source": slot["source"], "reasons": slot["reasons"],
+            "contracts": [{key: contract.get(key) for key in
+                ("catalog_id", "symbol", "source", "c_signature", "pointer_depth",
+                 "array_suffix", "prototype_kind", "calling_convention")}
+                for contract in slot["contracts"]]}
+    return facts
+
+
+def make_plan(entry, placement, aliases, callback_shapes=None):
     parameters, names = [], lmx_names(entry.get("parameters", []))
     for i, (source, name) in enumerate(zip(entry.get("parameters", []), names)):
-        abi = abi_plan(source.get("c_type"), entry["component"], aliases, source)
+        abi = abi_plan(source.get("c_type"), entry["component"], aliases, source,
+                       (callback_shapes or {}).get(i))
         semantic = semantic_model(source, placement["primaryModel"])
         if semantic["converter"] == "callback_trampoline" and abi["kind"] != "callback":
             semantic = {"lmx_type": abi["lmx_type"], "converter": abi["conversion"],
@@ -506,9 +530,13 @@ def generate(root, project):
         aliases = scalar_aliases(component, project)
         scalar_alias_count += len(aliases)
         plans = []
+        decoded = [component.decode_entry(eid, row) for eid, row in component.entries.items()]
+        callback_entries = {entry["id"]: (entry, placement) for entry, placement in decoded
+                            if entry["classification"] == "callback"}
         for eid, row in component.entries.items():
             entry, placement = component.decode_entry(eid, row)
-            p = make_plan(entry, placement, aliases)
+            shapes = callback_slot_facts(entry, placement, callback_entries, aliases, project)
+            p = make_plan(entry, placement, aliases, shapes)
             if eid in all_ids:
                 raise ValueError("Duplicate catalogue identity: " + eid)
             all_ids.add(eid)

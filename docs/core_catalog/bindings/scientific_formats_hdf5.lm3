@@ -11997,7 +11997,7 @@ C99Typed_capi_1908d68f9f877362:
 # capi_bd68fd34e273e400 | H5Eget_auto1 | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_bd68fd34e273e400:
     @: context
-    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_func
     @BridgeAbi\Pointer: arg_client_data
     required: context arg_func arg_client_data
     return: @BridgeData\CallResult
@@ -12014,7 +12014,7 @@ C99Typed_capi_bd68fd34e273e400:
 C99Typed_capi_2f76230a9ef96c97:
     @: context
     @BridgeData\Resource: arg_estack_id
-    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_func
     @BridgeAbi\Pointer: arg_client_data
     required: context arg_estack_id arg_func arg_client_data
     return: @BridgeData\CallResult
@@ -19278,7 +19278,7 @@ C99Typed_capi_78bc168b870d169e:
     @BridgeData\Resource: arg_dapl_id
     unsigned: arg_dims
     @BridgeAbi\NativeArray: arg_boundary
-    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_func
     @BridgeAbi\Pointer: arg_udata
     required: context arg_dapl_id arg_dims arg_boundary arg_func arg_udata
     return: @BridgeData\CallResult
@@ -19714,7 +19714,7 @@ C99Typed_capi_eb4f449090c3b624:
 C99Typed_capi_fd05ed523443128c:
     @: context
     @BridgeData\Resource: arg_lapl_id
-    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_func
     @BridgeAbi\Pointer: arg_op_data
     required: context arg_lapl_id arg_func arg_op_data
     return: @BridgeData\CallResult
@@ -20562,7 +20562,7 @@ C99Typed_capi_6ebba2436f9c4161:
 C99Typed_capi_564b0df34feea6b3:
     @: context
     @BridgeData\Resource: arg_plist_id
-    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_func
     @BridgeAbi\Pointer: arg_op_data
     required: context arg_plist_id arg_func arg_op_data
     return: @BridgeData\CallResult
@@ -20844,7 +20844,7 @@ C99Typed_capi_c8e38660327e8a10:
 C99Typed_capi_9aebb393ab673dec:
     @: context
     @BridgeData\Resource: arg_plist_id
-    @BridgeAbi\Callback: arg_func
+    @BridgeAbi\Pointer: arg_func
     @BridgeAbi\Pointer: arg_udata
     required: context arg_plist_id arg_func arg_udata
     return: @BridgeData\CallResult
@@ -21068,7 +21068,7 @@ C99Typed_capi_e0ea80df1f444e1f:
 C99Typed_capi_b5bc4c8f1acfa77b:
     @: context
     @BridgeData\Resource: arg_dxpl_id
-    @BridgeAbi\Callback: arg_op
+    @BridgeAbi\Pointer: arg_op
     @BridgeAbi\Pointer: arg_operate_data
     required: context arg_dxpl_id arg_op arg_operate_data
     return: @BridgeData\CallResult
@@ -21278,9 +21278,9 @@ C99Typed_capi_96e268233d36a46a:
 C99Typed_capi_f4dd76efb5a2cfdc:
     @: context
     @BridgeData\Resource: arg_plist_id
-    @BridgeAbi\Callback: arg_alloc_func
+    @BridgeAbi\Pointer: arg_alloc_func
     @BridgeAbi\Pointer: arg_alloc_info
-    @BridgeAbi\Callback: arg_free_func
+    @BridgeAbi\Pointer: arg_free_func
     @BridgeAbi\Pointer: arg_free_info
     required: context arg_plist_id arg_alloc_func arg_alloc_info arg_free_func arg_free_info
     return: @BridgeData\CallResult

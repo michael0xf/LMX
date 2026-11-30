@@ -1,0 +1,1365 @@
+{
+  "status": "CALLBACK_SLOTS_PASS",
+  "mode": "CHECK",
+  "counts": {
+    "callback_pointer_cell": 49,
+    "direct_callback_value": 24
+  },
+  "slots": [
+    {
+      "id": "capi_50943e125e697b05",
+      "symbol": "json_get_alloc_funcs",
+      "component": "acoustic:jansson",
+      "position": 0,
+      "c_type": "json_malloc_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+        "line": 409
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_94a632ccca88d99d",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_50943e125e697b05",
+      "symbol": "json_get_alloc_funcs",
+      "component": "acoustic:jansson",
+      "position": 1,
+      "c_type": "json_free_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+        "line": 409
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_f36c1c79ed5dd930",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26df8d67bd5428e0",
+      "symbol": "json_get_alloc_funcs2",
+      "component": "acoustic:jansson",
+      "position": 0,
+      "c_type": "json_malloc_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+        "line": 413
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_94a632ccca88d99d",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26df8d67bd5428e0",
+      "symbol": "json_get_alloc_funcs2",
+      "component": "acoustic:jansson",
+      "position": 1,
+      "c_type": "json_realloc_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+        "line": 413
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_12966c7ea2eb8942",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26df8d67bd5428e0",
+      "symbol": "json_get_alloc_funcs2",
+      "component": "acoustic:jansson",
+      "position": 2,
+      "c_type": "json_free_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h",
+        "line": 413
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_f36c1c79ed5dd930",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_8efff6fdce9faf4f",
+      "symbol": "kt_pipeline",
+      "component": "base:klib",
+      "position": 1,
+      "c_type": "void * ( * ) ( void * , int , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/klib/kthread.h",
+        "line": 9
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_249e120be9073bff",
+      "symbol": "mbedtls_platform_set_calloc_free",
+      "component": "base:mbedtls",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t , size_t )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h",
+        "line": 160
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_646450854ffc94d6",
+      "symbol": "xFindFunction",
+      "component": "base:sqlite3",
+      "position": 3,
+      "c_type": "void ( * * ) ( sqlite3_context * , int , sqlite3_value * * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h",
+        "line": 7763
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_8ae96ca26bebe47f",
+      "symbol": "GB_XINPUT_GET_STATE",
+      "component": "bundles_extra:gb",
+      "position": 0,
+      "c_type": "gbXInputGetStateProc",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/gb/gb.h",
+        "line": 2369
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": "capi_8ae96ca26bebe47f",
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_89a1fe5c79e3efc2",
+      "symbol": "GB_XINPUT_SET_STATE",
+      "component": "bundles_extra:gb",
+      "position": 0,
+      "c_type": "gbXInputSetStateProc",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/gb/gb.h",
+        "line": 2372
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": "capi_89a1fe5c79e3efc2",
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea1a89931bcc7e41",
+      "symbol": "_mongoc_log_get_handler",
+      "component": "databases:mongo_c_driver",
+      "position": 0,
+      "c_type": "mongoc_log_func_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-log-private.h",
+        "line": 30
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_d3d4b58a18499206",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_e015e2810ce9408f",
+      "symbol": "mongoc_structured_log_get_handler",
+      "component": "databases:mongo_c_driver",
+      "position": 1,
+      "c_type": "mongoc_structured_log_func_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-structured-log-private.h",
+        "line": 431
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2adc93da48c4e823",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_6addb3a4df304d5a",
+      "symbol": "toml_set_memutil",
+      "component": "documents:tomlc99",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/tomlc99/toml.h",
+        "line": 158
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_5fe0027fb179e342",
+      "symbol": "rtree_new_with_allocator",
+      "component": "geospatial:rtree",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/rtree/rtree.h",
+        "line": 20
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_48301d6027a1abf6",
+      "symbol": "pcre2_general_context_create_16",
+      "component": "knowledge_extra:pcre2",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in",
+        "line": 1026
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_a466018561340e4a",
+      "symbol": "pcre2_general_context_create_32",
+      "component": "knowledge_extra:pcre2",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in",
+        "line": 1030
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_226c8e13d8ae6367",
+      "symbol": "pcre2_general_context_create_8",
+      "component": "knowledge_extra:pcre2",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in",
+        "line": 1022
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_168593367d986178",
+      "symbol": "pcre2_set_recursion_memory_management_16",
+      "component": "knowledge_extra:pcre2",
+      "position": 1,
+      "c_type": "void * ( * ) ( size_t , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in",
+        "line": 1026
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_a0809e546af8625a",
+      "symbol": "pcre2_set_recursion_memory_management_32",
+      "component": "knowledge_extra:pcre2",
+      "position": 1,
+      "c_type": "void * ( * ) ( size_t , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in",
+        "line": 1030
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_554cb32a7f1ecb2d",
+      "symbol": "pcre2_set_recursion_memory_management_8",
+      "component": "knowledge_extra:pcre2",
+      "position": 1,
+      "c_type": "void * ( * ) ( size_t , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in",
+        "line": 1022
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_fc92568cc42f1100",
+      "symbol": "ares_library_init_mem",
+      "component": "network_extra:cares",
+      "position": 1,
+      "c_type": "void * ( * ) ( size_t size )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cares/include/ares.h",
+        "line": 475
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_fc92568cc42f1100",
+      "symbol": "ares_library_init_mem",
+      "component": "network_extra:cares",
+      "position": 3,
+      "c_type": "void * ( * ) ( void * ptr , size_t size )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/cares/include/ares.h",
+        "line": 475
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ffccff559e52d5d3",
+      "symbol": "bufferevent_getcb",
+      "component": "network_extra:libevent",
+      "position": 1,
+      "c_type": "bufferevent_data_cb *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h",
+        "line": 342
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_c92feb692fcb5281",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ffccff559e52d5d3",
+      "symbol": "bufferevent_getcb",
+      "component": "network_extra:libevent",
+      "position": 2,
+      "c_type": "bufferevent_data_cb *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h",
+        "line": 342
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_c92feb692fcb5281",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ffccff559e52d5d3",
+      "symbol": "bufferevent_getcb",
+      "component": "network_extra:libevent",
+      "position": 3,
+      "c_type": "bufferevent_event_cb *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h",
+        "line": 342
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2700a1fbc2663cdf",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_b312bc72d410bb17",
+      "symbol": "event_get_assignment",
+      "component": "network_extra:libevent",
+      "position": 4,
+      "c_type": "event_callback_fn *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h",
+        "line": 1387
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_f802ac2d56b70f73",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_3581fd1e57f8cde2",
+      "symbol": "event_set_mem_functions",
+      "component": "network_extra:libevent",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t sz )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h",
+        "line": 1539
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_3581fd1e57f8cde2",
+      "symbol": "event_set_mem_functions",
+      "component": "network_extra:libevent",
+      "position": 1,
+      "c_type": "void * ( * ) ( void * ptr , size_t sz )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h",
+        "line": 1539
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_a859ef4368d5f671",
+      "symbol": "evhttp_set_bevcb",
+      "component": "network_extra:libevent",
+      "position": 1,
+      "c_type": "struct bufferevent * ( * ) ( struct event_base * , void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h",
+        "line": 298
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_0a99ff060da2fda4",
+      "symbol": "evrpc_register_generic",
+      "component": "network_extra:libevent",
+      "position": 4,
+      "c_type": "void * ( * ) ( void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h",
+        "line": 603
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_0a99ff060da2fda4",
+      "symbol": "evrpc_register_generic",
+      "component": "network_extra:libevent",
+      "position": 8,
+      "c_type": "void * ( * ) ( void * )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h",
+        "line": 603
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_c43222506a7d1d2f",
+      "symbol": "rt_set_malloc",
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t size )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h",
+        "line": 307
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_dd8fe2de86e79c30",
+      "symbol": "rt_set_variable_malloc",
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "position": 0,
+      "c_type": "void * ( * ) ( size_t size )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h",
+        "line": 299
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_54ec0da7d783f923",
+      "symbol": "apr_hash_merge",
+      "component": "platform_extra:apr",
+      "position": 3,
+      "c_type": "void * ( * ) ( apr_pool_t * p , const void * key , apr_ssize_t klen , const void * h1_val , const void * h2_val , const void * data )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h",
+        "line": 231
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_3c9c003237eaa239",
+      "symbol": "SDL_GetEventFilter",
+      "component": "platform_extra:sdl3",
+      "position": 0,
+      "c_type": "SDL_EventFilter *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h",
+        "line": 1482
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_bfcb0cab46869999",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_c49dc98dcd21b67e",
+      "symbol": "SDL_GetLogOutputFunction",
+      "component": "platform_extra:sdl3",
+      "position": 0,
+      "c_type": "SDL_LogOutputFunction *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h",
+        "line": 517
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_50d4ea196575aaf9",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "symbol": "SDL_GetMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 0,
+      "c_type": "SDL_malloc_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1547
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_a969ea13237e4c96",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "symbol": "SDL_GetMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 1,
+      "c_type": "SDL_calloc_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1547
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_de7a4ab8191f44ad",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "symbol": "SDL_GetMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 2,
+      "c_type": "SDL_realloc_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1547
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2e77c2907467731b",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_26abf8a240362665",
+      "symbol": "SDL_GetMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 3,
+      "c_type": "SDL_free_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1547
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_3ec7110c2382e12e",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "symbol": "SDL_GetOriginalMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 0,
+      "c_type": "SDL_malloc_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1525
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_a969ea13237e4c96",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "symbol": "SDL_GetOriginalMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 1,
+      "c_type": "SDL_calloc_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1525
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_de7a4ab8191f44ad",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "symbol": "SDL_GetOriginalMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 2,
+      "c_type": "SDL_realloc_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1525
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2e77c2907467731b",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea6512ccfcdfcb2e",
+      "symbol": "SDL_GetOriginalMemoryFunctions",
+      "component": "platform_extra:sdl3",
+      "position": 3,
+      "c_type": "SDL_free_func *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h",
+        "line": 1525
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_3ec7110c2382e12e",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_bd68fd34e273e400",
+      "symbol": "H5Eget_auto1",
+      "component": "scientific_formats:hdf5",
+      "position": 0,
+      "c_type": "H5E_auto1_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h",
+        "line": 853
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_3c1a98ecf42c69d7",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_2f76230a9ef96c97",
+      "symbol": "H5Eget_auto2",
+      "component": "scientific_formats:hdf5",
+      "position": 1,
+      "c_type": "H5E_auto2_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h",
+        "line": 605
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_b98675c23c08eeba",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_78bc168b870d169e",
+      "symbol": "H5Pget_append_flush",
+      "component": "scientific_formats:hdf5",
+      "position": 3,
+      "c_type": "H5D_append_cb_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 7341
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_5276439d1a77766a",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_fd05ed523443128c",
+      "symbol": "H5Pget_elink_cb",
+      "component": "scientific_formats:hdf5",
+      "position": 1,
+      "c_type": "H5L_elink_traverse_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 9436
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_f11b60c5872566e8",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_564b0df34feea6b3",
+      "symbol": "H5Pget_mcdt_search_cb",
+      "component": "scientific_formats:hdf5",
+      "position": 1,
+      "c_type": "H5O_mcdt_search_cb_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 9938
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_b370f0ea668d47d5",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_9aebb393ab673dec",
+      "symbol": "H5Pget_object_flush_cb",
+      "component": "scientific_formats:hdf5",
+      "position": 1,
+      "c_type": "H5F_flush_cb_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 4097
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_72dd5bd72d2a1e8a",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_b5bc4c8f1acfa77b",
+      "symbol": "H5Pget_type_conv_cb",
+      "component": "scientific_formats:hdf5",
+      "position": 1,
+      "c_type": "H5T_conv_except_func_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 8043
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_24c5f84ed530d6c9",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_f4dd76efb5a2cfdc",
+      "symbol": "H5Pget_vlen_mem_manager",
+      "component": "scientific_formats:hdf5",
+      "position": 1,
+      "c_type": "H5MM_allocate_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 8068
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_8a62c1e5b602db1a",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_f4dd76efb5a2cfdc",
+      "symbol": "H5Pget_vlen_mem_manager",
+      "component": "scientific_formats:hdf5",
+      "position": 3,
+      "c_type": "H5MM_free_t *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h",
+        "line": 8068
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_b8d0c1b750f5ec2c",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "symbol": "xmlGcMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 0,
+      "c_type": "xmlFreeFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 137
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_784d2cf4fc7bbdcb",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "symbol": "xmlGcMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlMallocFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 137
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_857d2f13389aaf40",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "symbol": "xmlGcMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 2,
+      "c_type": "xmlMallocFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 137
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_857d2f13389aaf40",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "symbol": "xmlGcMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 3,
+      "c_type": "xmlReallocFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 137
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2d4c224ef2bf1655",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_e243184961eda2a2",
+      "symbol": "xmlGcMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 4,
+      "c_type": "xmlStrdupFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 137
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_9c9a608e24538060",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "symbol": "xmlMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 0,
+      "c_type": "xmlFreeFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 124
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_784d2cf4fc7bbdcb",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "symbol": "xmlMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlMallocFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 124
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_857d2f13389aaf40",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "symbol": "xmlMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 2,
+      "c_type": "xmlReallocFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 124
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2d4c224ef2bf1655",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_b4f15af6e4d1b62b",
+      "symbol": "xmlMemGet",
+      "component": "scientific_formats:libxml2",
+      "position": 3,
+      "c_type": "xmlStrdupFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h",
+        "line": 124
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_9c9a608e24538060",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_8db008324cb2a3c0",
+      "symbol": "xmlRelaxNGGetParserErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlRelaxNGValidityErrorFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h",
+        "line": 151
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_a03c6d77c70d9596",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_8db008324cb2a3c0",
+      "symbol": "xmlRelaxNGGetParserErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 2,
+      "c_type": "xmlRelaxNGValidityWarningFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h",
+        "line": 151
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2a68db6fa7409667",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_7207404a2bf91253",
+      "symbol": "xmlRelaxNGGetValidErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlRelaxNGValidityErrorFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h",
+        "line": 187
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_a03c6d77c70d9596",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_7207404a2bf91253",
+      "symbol": "xmlRelaxNGGetValidErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 2,
+      "c_type": "xmlRelaxNGValidityWarningFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h",
+        "line": 187
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_2a68db6fa7409667",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea587561a2aedd12",
+      "symbol": "xmlSchemaGetParserErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlSchemaValidityErrorFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h",
+        "line": 154
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_892c03323aebffaa",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_ea587561a2aedd12",
+      "symbol": "xmlSchemaGetParserErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 2,
+      "c_type": "xmlSchemaValidityWarningFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h",
+        "line": 154
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_aea4893b829e2acc",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_dc4f26d91f52dad5",
+      "symbol": "xmlSchemaGetValidErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlSchemaValidityErrorFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h",
+        "line": 187
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_892c03323aebffaa",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_dc4f26d91f52dad5",
+      "symbol": "xmlSchemaGetValidErrors",
+      "component": "scientific_formats:libxml2",
+      "position": 2,
+      "c_type": "xmlSchemaValidityWarningFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h",
+        "line": 187
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_aea4893b829e2acc",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_c0644a8d8e81f2ab",
+      "symbol": "xmlTextReaderGetErrorHandler",
+      "component": "scientific_formats:libxml2",
+      "position": 1,
+      "c_type": "xmlTextReaderErrorFunc *",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h",
+        "line": 434
+      },
+      "slot_kind": "callback_pointer_cell",
+      "indirection": 1,
+      "target_catalog_id": "capi_02dea11b9b277729",
+      "lmx_type": "@BridgeAbi\\Pointer",
+      "abi_family": "callback_pointer_cell",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_bf9266591a899e9c",
+      "symbol": "utf8dup_ex",
+      "component": "text_paths:utf8",
+      "position": 1,
+      "c_type": "utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+        "line": 304
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    },
+    {
+      "id": "capi_f049d65b26e393db",
+      "symbol": "utf8ndup_ex",
+      "component": "text_paths:utf8",
+      "position": 2,
+      "c_type": "utf8_int8_t * ( * ) ( utf8_int8_t * , size_t )",
+      "source": {
+        "path": "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+        "line": 313
+      },
+      "slot_kind": "direct_callback_value",
+      "indirection": 0,
+      "target_catalog_id": null,
+      "lmx_type": "@BridgeAbi\\Callback",
+      "abi_family": "function_pointer",
+      "direction": "contract_required",
+      "native_admission": "NOT_GRANTED"
+    }
+  ],
+  "slots_by_component": {
+    "acoustic:jansson": 5,
+    "base:klib": 1,
+    "base:mbedtls": 1,
+    "base:sqlite3": 1,
+    "bundles_extra:gb": 2,
+    "databases:mongo_c_driver": 2,
+    "documents:tomlc99": 1,
+    "geospatial:rtree": 1,
+    "knowledge_extra:pcre2": 6,
+    "network_extra:cares": 2,
+    "network_extra:libevent": 9,
+    "nnabla_c_runtime:nnabla_c_runtime": 2,
+    "platform_extra:apr": 1,
+    "platform_extra:sdl3": 10,
+    "scientific_formats:hdf5": 9,
+    "scientific_formats:libxml2": 18,
+    "text_paths:utf8": 2
+  },
+  "changed_parameters": 0,
+  "changed_components": 0,
+  "pending": [],
+  "preserved": [
+    "canonical catalogue and IDs",
+    "source declarations and flags",
+    "return ABI",
+    "unaffected parameters",
+    "typedef provenance and native-header facts",
+    "availability, routes and admission profiles"
+  ],
+  "inputs_sha256": {
+    "tools/migrate_callback_slots.py": "3ff88b30ccbb9ede7f005bfd8b1f216f297ee79e17454141e9a496eb014955b7",
+    "tools/build_adapter_drafts.py": "882ec3d886b19269c172af4118ddf3d9625efc9768b6e21e78b68bfeb1bda078",
+    "tools/build_c_catalog.py": "fa3fcb94e9f95aa26fc24cb4fb501cad63477329234e8f7120f48f54961380d1",
+    "tools/extract_inventory.py": "0f25a175069f77e4d4950d4477a999bc983645dcec327bf83eba3ca889cdbb69",
+    "types/c_abi_types.py": "39324988adad51d959a0e35b656bd2976c0c50ea0b6afa2797f5fa63076292dd",
+    "tools/signature_callbacks.py": "8e1532540ecc20dfad1df5d5fd530ffb3738652d2491f64f0d7a99eb3cf54297"
+  },
+  "parser": "NOT_RUN",
+  "translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN"
+}

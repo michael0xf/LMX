@@ -3435,16 +3435,18 @@
   "native_whole_archive_link": "NOT_RUN",
   "generated_bytes": {
     "catalog": 17003818,
-    "bindings": 36061160,
-    "reference": 422052,
+    "bindings": 36061048,
+    "reference": 422461,
     "c_shims": 5403,
-    "adapter_plans": 90920789,
-    "catalog_index.json.gz": 1224702
+    "adapter_plans": 91052296,
+    "catalog_index.json.gz": 1224702,
+    "signatures": 43780791,
+    "signature_adapters": 5505010
   },
   "typed_adapter_drafts": {
     "format": "lmx.typed-adapter-plans.v1",
     "plans": "adapter_plans/*.lmx",
-    "report": "validation/runtime_catalog_audit_20261130.json",
+    "report": "validation/adapter_consistency_signatures_20261130.json",
     "entries": 54970,
     "callable": 33256,
     "typed_facades": 32155,
@@ -3455,16 +3457,19 @@
     "base_report": "validation/adapter_drafts_20261129.json",
     "base_source_scalar_aliases": 947,
     "incremental_source_scalar_aliases": 2,
-    "previous_report": "validation/vendor_pruning_catalog_20261130.json"
+    "previous_report": "validation/vendor_pruning_catalog_20261130.json",
+    "previous_report_before_signatures": "validation/runtime_catalog_audit_20261130.json"
   },
   "binding_source_revision": {
-    "mode": "reviewed-native-admission-and-prototype-routing",
-    "report": "validation/runtime_catalog_audit_20261130.json",
-    "declarations_ids_parameter_and_result_ABI": "PRESERVED",
+    "mode": "source-proved-callback-storage-migration",
+    "report": "validation/callback_slot_migration_20261130.json",
+    "changed_parameters": 73,
+    "components": 17,
+    "other_ABI_facts": "PRESERVED",
     "runtime": "NOT_RUN"
   },
   "incremental_import": "validation/nnabla_catalog_20261130.json",
-  "incremental_consistency_report": "validation/adapter_consistency_runtime_20261130.json",
+  "incremental_consistency_report": "validation/adapter_consistency_signatures_20261130.json",
   "previous_snapshot_whole_collection_link": {
     "status": "PASS",
     "scope": "Configured LMX::all native consumers; no --whole-archive image and no LMX runtime execution",
@@ -3547,5 +3552,50 @@
       "failed": 0
     },
     "report": "../c99_archive/VERIFICATION_RUNTIME_2026-11-30.json"
+  },
+  "previous_binding_source_revision_before_signatures": {
+    "mode": "reviewed-native-admission-and-prototype-routing",
+    "report": "validation/runtime_catalog_audit_20261130.json",
+    "declarations_ids_parameter_and_result_ABI": "PRESERVED",
+    "runtime": "NOT_RUN"
+  },
+  "previous_consistency_report_before_signatures": "validation/adapter_consistency_runtime_20261130.json",
+  "signature_revision": {
+    "format": "lmx.named-c-contracts.v1",
+    "report": "validation/signatures_20261130.json",
+    "reproduction": "validation/signatures_reproduction_20261130.json",
+    "contracts": "validation/signature_contracts_20261130.json",
+    "counts": {
+      "entries": 54970,
+      "components": 181,
+      "facade_signatures": 33256,
+      "typed_prepared_gate_signatures": 32155,
+      "native_contracts": 31033,
+      "callback_builders": 6355,
+      "callback_records": 6148,
+      "callback_records_complete": 5916,
+      "finite_lmx_varargs_facades": 167,
+      "direct_scalar_signatures": 1101,
+      "callback_slots": 1731,
+      "callback_slots_partial": 81,
+      "callback_slots_reusing_typedef_builder": 1210,
+      "callback_slots_complete": 1649,
+      "contract_data_templates": 17902,
+      "named_signatures": 78108,
+      "shared_evidence_records": 160,
+      "prepared_signatures": 181,
+      "facades_with_unspecified_native_prototype": 42,
+      "unavailable_native_contracts": 3925,
+      "alias_signatures": 504,
+      "callback_records_not_callback": 25,
+      "callback_records_partial": 207,
+      "callback_frame_builders": 212,
+      "callback_slots_not_callback": 1,
+      "callback_slots_reusing_frame_builder": 27
+    },
+    "additional_handwritten_signatures": 113,
+    "manual_source_checks": "validation/signatures_handwritten_20261130.json",
+    "callback_storage_migration": "validation/callback_slot_migration_20261130.json",
+    "runtime": "NOT_RUN"
   }
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "date_utc": "2026-11-26",
-  "scope": "Current overview and references for the accepted 180-component collection; detailed inventories are stored once in SOURCES/core_catalog and primary group reports.",
-  "components": 180,
+  "date_utc": "2026-11-30",
+  "scope": "Current 181-entry source collection after pruning; source inventory has exact current bytes, historical binary measurements retain their original profile/date.",
+  "components": 181,
   "canonical_sources": "../../third_party/lmx_c99_compact/SOURCES.json",
   "canonical_catalog": "../core_catalog/catalog_index.json",
   "measurement_rules": [
@@ -10,12 +10,13 @@
     "Original downloaded source, retained source, static archive container, text/data/bss, final executable and peak RAM are different measurements.",
     "Do not add build/install duplicates, intermediate combined archives or alternate decode-only providers to the selected production footprint.",
     "MPI runtime, platform SDKs and other external dependencies are accounted for separately.",
-    "Large broad libraries and explicitly accepted scientific libraries are not rejected by a 1 MB gate in this snapshot."
+    "Large broad libraries and explicitly accepted scientific libraries are not rejected by a 1 MB gate in this snapshot.",
+    "Tests, examples and short reference bytes together must be at most one third of build-source/input bytes across third_party. Licenses and required prebuilt binaries are separate categories."
   ],
   "production_static_archives": {
     "report": "SYMBOL_AUDIT_2026-11-26.json",
     "contains": "Exact selected archive paths, bytes and hashes, exclusions and strong-symbol comparison.",
-    "measurement_scope": "Observed full composition archives; sum is not linked LMX size."
+    "measurement_scope": "Historical 180-component whole composition, 26 November 2026; does not include NNabla addition. Sum is not linked LMX size."
   },
   "final_composition_report": "VERIFICATION_2026-11-26.json",
   "group_compactness_reports": [
@@ -33,7 +34,8 @@
     "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/COMPACTNESS.json",
     "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/libxml2_COMPACTNESS.json",
     "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/netcdf_COMPACTNESS.json",
-    "../../third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json"
+    "../../third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json",
+    "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/COMPACTNESS.json"
   ],
   "final_linked_lmx_binary": {
     "status": "NOT_MEASURED",
@@ -43,5 +45,8 @@
     "status": "NOT_MEASURED",
     "reason": "Requires a concrete target platform, actor workload and selected mutable native contexts."
   },
-  "actor_storage": "independent: immutable: CODE/DATA are shared by references; no copies of these objects are allocated in each actor arena."
+  "actor_storage": "independent: immutable: CODE/DATA are shared by references; no copies of these objects are allocated in each actor arena.",
+  "current_source_retention": "THIRD_PARTY_RETENTION_2026-11-30.json",
+  "removed_files": "THIRD_PARTY_REMOVED_2026-11-30.json",
+  "selected_headless_verification": "VERIFICATION_HEADLESS_2026-11-30.json"
 }

@@ -43159,7 +43159,7 @@ C99Typed_capi_49ac8f4b1ab95aaf:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_49ac8f4b1ab95aaf(request := request)
 
-# capi_b0bb096e16acb95b | liquid_vectorcf_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_b0bb096e16acb95b | liquid_vectorcf_init | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_b0bb096e16acb95b:
     @: context
     @BridgeAbi\NativeValue: arg__c
@@ -43251,7 +43251,7 @@ C99Typed_capi_de4128be233ea05d:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_de4128be233ea05d(request := request)
 
-# capi_0e38ab058af05a89 | liquid_vectorcf_pnorm | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_0e38ab058af05a89 | liquid_vectorcf_pnorm | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_0e38ab058af05a89:
     @: context
     @BridgeData\ComplexBuffer: arg__x
@@ -43269,7 +43269,7 @@ C99Typed_capi_0e38ab058af05a89:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_0e38ab058af05a89(request := request)
 
-# capi_4a4efd7a166ac5e4 | liquid_vectorcf_sumsq | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_4a4efd7a166ac5e4 | liquid_vectorcf_sumsq | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_4a4efd7a166ac5e4:
     @: context
     @BridgeData\ComplexBuffer: arg__x
@@ -43379,7 +43379,7 @@ C99Typed_capi_33fafbad0159dd81:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_33fafbad0159dd81(request := request)
 
-# capi_a8644c103975aab8 | liquid_vectorf_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_a8644c103975aab8 | liquid_vectorf_init | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_a8644c103975aab8:
     @: context
     float: arg__c
@@ -43471,7 +43471,7 @@ C99Typed_capi_0e61095eec668d64:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_0e61095eec668d64(request := request)
 
-# capi_7ef07890663f7be8 | liquid_vectorf_pnorm | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_7ef07890663f7be8 | liquid_vectorf_pnorm | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_7ef07890663f7be8:
     @: context
     @BridgeAbi\Pointer: arg__x
@@ -43489,7 +43489,7 @@ C99Typed_capi_7ef07890663f7be8:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_7ef07890663f7be8(request := request)
 
-# capi_97972fa471d7d59d | liquid_vectorf_sumsq | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_97972fa471d7d59d | liquid_vectorf_sumsq | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_97972fa471d7d59d:
     @: context
     @BridgeAbi\Pointer: arg__x
@@ -45965,7 +45965,7 @@ C99Typed_capi_7f39e0c555a55828:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_7f39e0c555a55828(request := request)
 
-# capi_77bf02802b8b9abe | modem_copy | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_77bf02802b8b9abe | modem_copy | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_77bf02802b8b9abe:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -49829,7 +49829,7 @@ C99Typed_capi_2f576b3ea87632e0:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_2f576b3ea87632e0(request := request)
 
-# capi_809342120ac699ce | poly_findroots_bairstow | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_809342120ac699ce | poly_findroots_bairstow | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_809342120ac699ce:
     @: context
     @BridgeAbi\Pointer: arg__p
@@ -49847,7 +49847,7 @@ C99Typed_capi_809342120ac699ce:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_809342120ac699ce(request := request)
 
-# capi_171fdad98ae31e9c | poly_findroots_durandkerner | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_171fdad98ae31e9c | poly_findroots_durandkerner | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_171fdad98ae31e9c:
     @: context
     @BridgeAbi\Pointer: arg__p
@@ -50097,7 +50097,7 @@ C99Typed_capi_0f239ea60204cfff:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_0f239ea60204cfff(request := request)
 
-# capi_9dc111f7a461d871 | polyc_findroots_bairstow | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_9dc111f7a461d871 | polyc_findroots_bairstow | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_9dc111f7a461d871:
     @: context
     @BridgeData\ComplexBuffer: arg__p
@@ -50115,7 +50115,7 @@ C99Typed_capi_9dc111f7a461d871:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_9dc111f7a461d871(request := request)
 
-# capi_0f32d2228a61ca86 | polyc_findroots_durandkerner | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_0f32d2228a61ca86 | polyc_findroots_durandkerner | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_0f32d2228a61ca86:
     @: context
     @BridgeData\ComplexBuffer: arg__p
@@ -50365,7 +50365,7 @@ C99Typed_capi_2ccf30ed172ca587:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_2ccf30ed172ca587(request := request)
 
-# capi_117a5fcd194c62d6 | polycf_findroots_bairstow | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_117a5fcd194c62d6 | polycf_findroots_bairstow | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_117a5fcd194c62d6:
     @: context
     @BridgeData\ComplexBuffer: arg__p
@@ -50383,7 +50383,7 @@ C99Typed_capi_117a5fcd194c62d6:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_117a5fcd194c62d6(request := request)
 
-# capi_c58b131823cdf0ca | polycf_findroots_durandkerner | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_c58b131823cdf0ca | polycf_findroots_durandkerner | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_c58b131823cdf0ca:
     @: context
     @BridgeData\ComplexBuffer: arg__p
@@ -50633,7 +50633,7 @@ C99Typed_capi_7d4e935a3d8c9142:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_7d4e935a3d8c9142(request := request)
 
-# capi_1fa607c128c66e8e | polyf_findroots_bairstow | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_1fa607c128c66e8e | polyf_findroots_bairstow | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_1fa607c128c66e8e:
     @: context
     @BridgeAbi\Pointer: arg__p
@@ -50651,7 +50651,7 @@ C99Typed_capi_1fa607c128c66e8e:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_liquid_dsp\capi_1fa607c128c66e8e(request := request)
 
-# capi_7f4dcfac3dc36578 | polyf_findroots_durandkerner | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_7f4dcfac3dc36578 | polyf_findroots_durandkerner | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_7f4dcfac3dc36578:
     @: context
     @BridgeAbi\Pointer: arg__p
@@ -54069,7 +54069,7 @@ C99Typed_capi_ae45ddcc29bdf093:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_ae45ddcc29bdf093(request := request)
 
-# capi_d91f8fe106895be7 | resamp_cccf_get_scale | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_d91f8fe106895be7 | resamp_cccf_get_scale | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_d91f8fe106895be7:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -54129,7 +54129,7 @@ C99Typed_capi_4c5321d30fef0706:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_4c5321d30fef0706(request := request)
 
-# capi_0d6381a2b45ac2f5 | resamp_cccf_set_scale | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_0d6381a2b45ac2f5 | resamp_cccf_set_scale | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_0d6381a2b45ac2f5:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -54343,7 +54343,7 @@ C99Typed_capi_9273b8216ed0bf85:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_9273b8216ed0bf85(request := request)
 
-# capi_56529b48446f92e8 | resamp_crcf_get_scale | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_56529b48446f92e8 | resamp_crcf_get_scale | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_56529b48446f92e8:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -54403,7 +54403,7 @@ C99Typed_capi_fc5793545dbf8719:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_fc5793545dbf8719(request := request)
 
-# capi_6d84e3a845a89c85 | resamp_crcf_set_scale | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_6d84e3a845a89c85 | resamp_crcf_set_scale | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_6d84e3a845a89c85:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -54617,7 +54617,7 @@ C99Typed_capi_df32dbadb8c99c1f:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_df32dbadb8c99c1f(request := request)
 
-# capi_f4078595de5d3916 | resamp_rrrf_get_scale | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_f4078595de5d3916 | resamp_rrrf_get_scale | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_f4078595de5d3916:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -54677,7 +54677,7 @@ C99Typed_capi_4b4212de6300ac2d:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_4b4212de6300ac2d(request := request)
 
-# capi_4b9cc68419a514f8 | resamp_rrrf_set_scale | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_4b9cc68419a514f8 | resamp_rrrf_set_scale | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_4b9cc68419a514f8:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59319,7 +59319,7 @@ C99Typed_capi_9c235ae11dd7bdf6:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_9c235ae11dd7bdf6(request := request)
 
-# capi_013eedb0f79a86bb | symtrack_rrrf_adjust_frequency | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_013eedb0f79a86bb | symtrack_rrrf_adjust_frequency | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_013eedb0f79a86bb:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59335,7 +59335,7 @@ C99Typed_capi_013eedb0f79a86bb:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_013eedb0f79a86bb(request := request)
 
-# capi_2c540e890fb3a738 | symtrack_rrrf_adjust_phase | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_2c540e890fb3a738 | symtrack_rrrf_adjust_phase | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_2c540e890fb3a738:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59351,7 +59351,7 @@ C99Typed_capi_2c540e890fb3a738:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_2c540e890fb3a738(request := request)
 
-# capi_b1b5ec780ece677c | symtrack_rrrf_create | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_b1b5ec780ece677c | symtrack_rrrf_create | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_b1b5ec780ece677c:
     @: context
     int: arg__ftype
@@ -59373,7 +59373,7 @@ C99Typed_capi_b1b5ec780ece677c:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_acoustic_liquid_dsp\capi_b1b5ec780ece677c(request := request)
 
-# capi_f190add9301b3fa2 | symtrack_rrrf_create_default | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_f190add9301b3fa2 | symtrack_rrrf_create_default | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_f190add9301b3fa2:
     @: context
     required: context
@@ -59385,7 +59385,7 @@ C99Typed_capi_f190add9301b3fa2:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_acoustic_liquid_dsp\capi_f190add9301b3fa2(request := request)
 
-# capi_03c689bd644b2f4e | symtrack_rrrf_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_03c689bd644b2f4e | symtrack_rrrf_destroy | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_03c689bd644b2f4e:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59399,7 +59399,7 @@ C99Typed_capi_03c689bd644b2f4e:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_03c689bd644b2f4e(request := request)
 
-# capi_f228807633edba96 | symtrack_rrrf_execute | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_f228807633edba96 | symtrack_rrrf_execute | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_f228807633edba96:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59419,7 +59419,7 @@ C99Typed_capi_f228807633edba96:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_acoustic_liquid_dsp\capi_f228807633edba96(request := request)
 
-# capi_32d68101cf100a11 | symtrack_rrrf_execute_block | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_32d68101cf100a11 | symtrack_rrrf_execute_block | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_32d68101cf100a11:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59441,7 +59441,7 @@ C99Typed_capi_32d68101cf100a11:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_acoustic_liquid_dsp\capi_32d68101cf100a11(request := request)
 
-# capi_dfa33606af8d558f | symtrack_rrrf_get_bandwidth | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_dfa33606af8d558f | symtrack_rrrf_get_bandwidth | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_dfa33606af8d558f:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59455,7 +59455,7 @@ C99Typed_capi_dfa33606af8d558f:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_dfa33606af8d558f(request := request)
 
-# capi_eec915961345aa5c | symtrack_rrrf_get_beta | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_eec915961345aa5c | symtrack_rrrf_get_beta | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_eec915961345aa5c:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59469,7 +59469,7 @@ C99Typed_capi_eec915961345aa5c:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_eec915961345aa5c(request := request)
 
-# capi_c035ff596806c80f | symtrack_rrrf_get_ftype | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_c035ff596806c80f | symtrack_rrrf_get_ftype | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_c035ff596806c80f:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59483,7 +59483,7 @@ C99Typed_capi_c035ff596806c80f:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_c035ff596806c80f(request := request)
 
-# capi_0aaf2048b5696631 | symtrack_rrrf_get_k | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_0aaf2048b5696631 | symtrack_rrrf_get_k | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_0aaf2048b5696631:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59497,7 +59497,7 @@ C99Typed_capi_0aaf2048b5696631:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_0aaf2048b5696631(request := request)
 
-# capi_645f6a76d355f107 | symtrack_rrrf_get_m | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_645f6a76d355f107 | symtrack_rrrf_get_m | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_645f6a76d355f107:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59511,7 +59511,7 @@ C99Typed_capi_645f6a76d355f107:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_645f6a76d355f107(request := request)
 
-# capi_460c4778e9c95902 | symtrack_rrrf_get_modscheme | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_460c4778e9c95902 | symtrack_rrrf_get_modscheme | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_460c4778e9c95902:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59525,7 +59525,7 @@ C99Typed_capi_460c4778e9c95902:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_460c4778e9c95902(request := request)
 
-# capi_e889bd8411cbb7a0 | symtrack_rrrf_print | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_e889bd8411cbb7a0 | symtrack_rrrf_print | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_e889bd8411cbb7a0:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59539,7 +59539,7 @@ C99Typed_capi_e889bd8411cbb7a0:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_e889bd8411cbb7a0(request := request)
 
-# capi_f3baf8bfc919497e | symtrack_rrrf_reset | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_f3baf8bfc919497e | symtrack_rrrf_reset | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_f3baf8bfc919497e:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59553,7 +59553,7 @@ C99Typed_capi_f3baf8bfc919497e:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_f3baf8bfc919497e(request := request)
 
-# capi_4744ad802839fb0b | symtrack_rrrf_set_bandwidth | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_4744ad802839fb0b | symtrack_rrrf_set_bandwidth | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_4744ad802839fb0b:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59569,7 +59569,7 @@ C99Typed_capi_4744ad802839fb0b:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_acoustic_liquid_dsp\capi_4744ad802839fb0b(request := request)
 
-# capi_5f9fe4faab3eb300 | symtrack_rrrf_set_eq_cm | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_5f9fe4faab3eb300 | symtrack_rrrf_set_eq_cm | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_5f9fe4faab3eb300:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59583,7 +59583,7 @@ C99Typed_capi_5f9fe4faab3eb300:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_5f9fe4faab3eb300(request := request)
 
-# capi_04187354ecb3ee8a | symtrack_rrrf_set_eq_dd | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_04187354ecb3ee8a | symtrack_rrrf_set_eq_dd | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_04187354ecb3ee8a:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59597,7 +59597,7 @@ C99Typed_capi_04187354ecb3ee8a:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_04187354ecb3ee8a(request := request)
 
-# capi_3d53b22cc449aad5 | symtrack_rrrf_set_eq_off | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_3d53b22cc449aad5 | symtrack_rrrf_set_eq_off | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_3d53b22cc449aad5:
     @: context
     @BridgeAbi\NativeValue: arg__q
@@ -59611,7 +59611,7 @@ C99Typed_capi_3d53b22cc449aad5:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_acoustic_liquid_dsp\capi_3d53b22cc449aad5(request := request)
 
-# capi_2bf56faadc73a478 | symtrack_rrrf_set_modscheme | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_2bf56faadc73a478 | symtrack_rrrf_set_modscheme | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_2bf56faadc73a478:
     @: context
     @BridgeAbi\NativeValue: arg__q

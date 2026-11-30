@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "date_utc": "2026-11-26",
-  "scope": "Verification index for the 180-component source patch applied to the uploaded LMX tree.",
-  "components": 180,
-  "final_composition_report": "VERIFICATION_2026-11-26.json",
-  "authoritative_count_rule": "Read final whole-composition build/test counts from the linked dated report; do not sum standalone CTest counts or reuse older composition totals.",
+  "date_utc": "2026-11-30",
+  "scope": "Verification index for the 181-component source patch applied to the uploaded LMX tree.",
+  "components": 181,
+  "final_composition_report": "VERIFICATION_HEADLESS_2026-11-30.json",
+  "authoritative_count_rule": "The 30 November result is 147/147 for the actual headless post-prune run. The 26 November graphics-enabled 180-component result and separate NNabla sanitizer checks retain their original scopes.",
   "previous_verified_phase": {
     "components": 176,
     "ctest_passed": 129,
@@ -31,14 +31,15 @@
     "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json",
     "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/libxml2_VERIFICATION.json",
     "../../third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json",
-    "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/CROSSREAD_VERIFICATION.json"
+    "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/CROSSREAD_VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/VERIFICATION.json"
   ],
   "symbol_audit": "SYMBOL_AUDIT_2026-11-26.json",
   "catalog_validation": "../core_catalog/validation/README.ru.md",
   "mpi_execution": {
     "single_rank_mpi_io": "PASS in HDF5 and PnetCDF focused tests; netCDF dispatch and independent CDF5 cross-reading have separate reports.",
     "multi_rank": "NOT_RUN: host environment blocks multi-rank MPI initialization; retained test code supports later execution on a suitable platform.",
-    "environment": "Observed one-rank tests use UCX_TLS=self, UCX_VFS_ENABLE=n and HWLOC_COMPONENTS=-linux on the prepared MPICH host. These are test-host settings, not portable library defaults."
+    "environment": "Current headless run uses matching Open MPI 5.0.7 headers/runtime; UCX_VFS_ENABLE=n is a host setting. Earlier MPICH environment details remain in the dated 26 November report."
   },
   "known_failures": [
     {
@@ -71,12 +72,52 @@
     "intentionally_damaged_bytes": 56,
     "verification": "Re-read damaged file, RS correction, header bounds, decompression, CRC and full byte equality"
   },
-  "final_composition_summary": {
+  "symbol_audit_tool": "tools/audit_symbols.py",
+  "previous_full_composition_summary": {
     "components": 180,
     "build": "PASS",
     "ctest_passed": 138,
     "ctest_failed": 0,
     "evidence": "VERIFICATION_2026-11-26.json"
   },
-  "symbol_audit_tool": "tools/audit_symbols.py"
+  "current_composition_status": {
+    "date": "2026-11-30",
+    "source_component_count": 181,
+    "default_graphics_profile": {
+      "configure": "BLOCKED_MISSING_SYSTEM_OPENGL_SDK",
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "scope": "Current graphics-enabled composition; not covered by the headless result"
+    },
+    "headless_profile": {
+      "option": "LMX_HEADLESS=ON",
+      "configure": "PASS",
+      "build": "PASS",
+      "ctest": {
+        "passed": 147,
+        "failed": 0
+      },
+      "after_source_pruning": true,
+      "report": "../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json"
+    },
+    "previous_full_composition_report": "../../docs/c99_archive/VERIFICATION_2026-11-26.json",
+    "addition_reports": [
+      "extensions/nnabla_c_runtime/VERIFICATION.json"
+    ],
+    "addition_native_validation": {
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "strict_c99_build": "PASS",
+      "release_ctest": {
+        "passed": 8,
+        "failed": 0
+      },
+      "asan_ubsan_ctest": {
+        "passed": 8,
+        "failed": 0
+      },
+      "scope": "Only the new NNabla profile; historical whole-composition counts remain separate."
+    },
+    "lmx_runtime": "NOT_RUN: adapter drafts/catalog only"
+  },
+  "retention_audit": "THIRD_PARTY_RETENTION_2026-11-30.json"
 }

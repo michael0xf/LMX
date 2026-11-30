@@ -1,0 +1,371 @@
+{
+  "date": "2026-11-30",
+  "profile": "LMX_HEADLESS=ON; LMX_ARCHIVE_VERIFY=ON; MinSizeRel; strict C99 default ON",
+  "source": "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tree/LMX/third_party/lmx_c99_compact",
+  "build": "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned",
+  "files_changed_by_headless_agent": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "f5ced2a4bc13ce87fdf6331490bf8beb88a272bf835fcacc369c8b13eccf446c"
+    },
+    {
+      "path": "extensions/graphics/CMakeLists.txt",
+      "sha256": "84d6e8a8018b87cc900329c0bde07f32ba21e2845e08566e972c91746fdb5d4c"
+    },
+    {
+      "path": "extensions/graphics/Tests.cmake",
+      "sha256": "a0672eee5d48380cefd79b61a8a47b4fc9710777d4f0d9544c3640ac9e695ac8"
+    },
+    {
+      "path": "extensions/platform_extra/CMakeLists.txt",
+      "sha256": "5760d8af1ea89ccb1e4b4675a039cb4c00940e4a2e812e20f3bff4192a976567"
+    },
+    {
+      "path": "extensions/platform_extra/tests/test_sdl.c",
+      "sha256": "4d6cf4e3239480419b3c4329a15f1d34de26d3e3736314526ac91d9012fa69e4"
+    }
+  ],
+  "results": {
+    "configure": {
+      "args": [
+        "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tooling/cmake/data/bin/cmake",
+        "-U",
+        "MPI_*",
+        "-S",
+        "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tree/LMX/third_party/lmx_c99_compact",
+        "-B",
+        "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tooling/bin/ninja",
+        "-DLMX_HEADLESS=ON",
+        "-DLMX_ARCHIVE_VERIFY=ON",
+        "-DLMX_GRAPHICS_BUILD_TESTS=OFF",
+        "-DCMAKE_BUILD_TYPE=MinSizeRel",
+        "-DMPI_C_COMPILER=/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/toolchain/bin/mpicc",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "returncode": 0,
+      "seconds": 3.04
+    },
+    "build": {
+      "args": [
+        "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tooling/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned",
+        "--parallel",
+        "3"
+      ],
+      "returncode": 0,
+      "seconds": 111.04
+    },
+    "test": {
+      "args": [
+        "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tooling/cmake/data/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned",
+        "--output-on-failure",
+        "--parallel",
+        "3",
+        "--timeout",
+        "180"
+      ],
+      "returncode": 0,
+      "seconds": 0.74
+    }
+  },
+  "tests_passed": 147,
+  "tests_failed": 0,
+  "skipped_library_targets": [
+    "lmx_graphics_sokol",
+    "LMX::sokol",
+    "LMX::sokol_${selected_backend}"
+  ],
+  "retained": [
+    "CPU image codecs, rasterizers and command builders",
+    "LMX::sokol_headers (header-only)",
+    "LMX::sdl3 with native video/render/camera/dialog/tray disabled",
+    "All other accepted groups including NNabla, MPI/HDF5/PnetCDF/netCDF"
+  ],
+  "unverified_profiles": [
+    "Native graphical SDK profile (OpenGL development SDK absent)",
+    "Windows, macOS, Android, WASM and other cross targets",
+    "Physical display/audio/GPU hardware and multi-rank MPI"
+  ],
+  "environment": {
+    "PATH_prefix": [
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/toolchain/bin",
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/toolchain/usr/bin",
+      "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tooling/cmake/data/bin",
+      "/workspace/scratch/02b3e20a97bf/lmx_darknet_20261130_v3/tooling/bin"
+    ],
+    "BISON_PKGDATADIR": "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/toolchain/usr/share/bison",
+    "M4": "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/toolchain/usr/bin/m4",
+    "UCX_VFS_ENABLE": "n",
+    "MPI_C_COMPILER": "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/toolchain/bin/mpicc"
+  },
+  "tool_versions": {
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "cmake": "cmake version 4.4.5",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+    "bison": "bison (GNU Bison) 3.8.2",
+    "flex": "flex 2.6.4",
+    "m4": "m4 (GNU M4) 1.4.19",
+    "python": "Python 3.12.14"
+  },
+  "regenerated_mongo_nested_files": {
+    "zlib-1.3.1": [
+      "LICENSE",
+      "zconf.h.in"
+    ],
+    "kms-message": [
+      "COPYING",
+      "THIRD_PARTY_NOTICES"
+    ]
+  },
+  "netcdf_manpage_input_present": true,
+  "schema_version": 1,
+  "scope": "Post-prune build of the whole selected headless composition; 181 source component entries retained, Sokol renderer omitted by profile.",
+  "status": "PASS",
+  "passed_test_names": [
+    "archive.data_rescue",
+    "archive.suffix_zstd_namespaces",
+    "bundles_extra.aseprite",
+    "bundles_extra.c2",
+    "bundles_extra.ea_libc",
+    "bundles_extra.gb",
+    "bundles_extra.net",
+    "bundles_extra.net_upstream",
+    "bundles_extra.png",
+    "bundles_extra.sound",
+    "bundles_extra.spritebatch",
+    "bundles_extra.sync",
+    "bundles_extra.tiled",
+    "catalog.combined_alternatives",
+    "catalog.combined_base",
+    "catalog.combined_network",
+    "catalog.combined_numeric",
+    "catalog.combined_tomfloat",
+    "control_extra.canard",
+    "control_extra.coremqtt",
+    "control_extra.fixkalman",
+    "control_extra.fusion",
+    "control_extra.lwip",
+    "control_extra.nanomodbus",
+    "control_extra.pid",
+    "examples.acoustic_loopback",
+    "examples.arena_numbers",
+    "examples.genann_regression",
+    "examples.geodesic_nmea",
+    "examples.http_parser",
+    "examples.kann_regression",
+    "examples.markdown_html",
+    "examples.math",
+    "examples.mint_tensor",
+    "examples.nnabla_c_runtime_inference",
+    "examples.nnom_dense",
+    "examples.path_regex",
+    "examples.pdf_document",
+    "examples.postgres_info",
+    "examples.precision",
+    "examples.qr_image",
+    "examples.quadrature",
+    "examples.raster_png",
+    "examples.rs_recovery",
+    "examples.scientific_pipeline",
+    "examples.sqlite_memory",
+    "examples.static_embeddings",
+    "examples.text_paths",
+    "examples.tinn_curve",
+    "examples.tle_orbit",
+    "examples.utensil_tensor",
+    "examples.xlsx_roundtrip",
+    "hdf5_core_and_all_hl",
+    "hdf5_mpi_single_rank",
+    "knowledge_extra.dmtx",
+    "knowledge_extra.lbfgs",
+    "knowledge_extra.matio",
+    "knowledge_extra.matio73",
+    "knowledge_extra.pcre2",
+    "knowledge_extra.tiff",
+    "knowledge_extra.xls",
+    "netsurf.css",
+    "netsurf.dom_html",
+    "netsurf.dom_xml",
+    "netsurf.images",
+    "netsurf.strings",
+    "netsurf.svg",
+    "nnabla_c_runtime.affine_fixed_repeat",
+    "nnabla_c_runtime.bounds_lifetime",
+    "nnabla_c_runtime.convolution_allocation",
+    "nnabla_c_runtime.convolution_mixed",
+    "nnabla_c_runtime.convolution_types",
+    "nnabla_c_runtime.example",
+    "nnabla_c_runtime.inference_nnb",
+    "nnabla_c_runtime.kernel_reference",
+    "pdf_extra.encrypted",
+    "pdf_extra.invalid",
+    "pdf_extra.roundtrip",
+    "platform_apr",
+    "platform_apu",
+    "platform_sdl",
+    "science.lsoda",
+    "science.t_erfa_c",
+    "science.t_erfa_c_extra",
+    "scientific_netcdf.formats",
+    "scientific_netcdf.interop_mpi1",
+    "scientific_netcdf.nczarr",
+    "scientific_netcdf.parallel_mpi1",
+    "scientific_netcdf.xml",
+    "scientific_pnetcdf.cdf125_mpi1",
+    "storage_cbor_interop",
+    "storage_fatfs",
+    "storage_flashdb",
+    "storage_heatshrink",
+    "storage_littlefs",
+    "storage_spiffs",
+    "usage_checks.acoustic.liquid_core",
+    "usage_checks.channel_codes.rs_errors",
+    "usage_checks.core_helpers.ryu_roundtrip",
+    "usage_checks.core_helpers.tlsf_pool",
+    "usage_checks.embeddings_static_ids",
+    "usage_checks.formats_geodesic_reference",
+    "usage_checks.formats_gui_commands",
+    "usage_checks.formats_h3_grid",
+    "usage_checks.formats_nmea_parse",
+    "usage_checks.formats_qr_roundtrip",
+    "usage_checks.formats_shapefile_roundtrip",
+    "usage_checks.formats_text_formats.ezxml",
+    "usage_checks.formats_text_formats.gumbo",
+    "usage_checks.formats_text_formats.libyaml",
+    "usage_checks.formats_text_formats.md4c",
+    "usage_checks.formats_text_formats.tomlc99",
+    "usage_checks.formats_text_formats.yxml",
+    "usage_checks.formats_video_roundtrip",
+    "usage_checks.formats_webp_roundtrip",
+    "usage_checks.formats_zip_roundtrip",
+    "usage_checks.formats_zstd_roundtrip",
+    "usage_checks.genann.serialization",
+    "usage_checks.kann.forward_gradient",
+    "usage_checks.kann.train_serialize",
+    "usage_checks.klib_core",
+    "usage_checks.network_bson",
+    "usage_checks.network_hiredis_protocol",
+    "usage_checks.network_llhttp_streaming",
+    "usage_checks.network_mbedtls_config_crypto",
+    "usage_checks.network_messagepack",
+    "usage_checks.network_mongoc_uri",
+    "usage_checks.network_sodium_crypto",
+    "usage_checks.network_sqlite3_memory",
+    "usage_checks.network_sqlite_vec",
+    "usage_checks.network_systems_json",
+    "usage_checks.network_systems_libvterm",
+    "usage_checks.network_systems_lz4",
+    "usage_checks.network_systems_miniz",
+    "usage_checks.network_systems_monocypher",
+    "usage_checks.network_systems_tinycthread",
+    "usage_checks.nnom.conv_reference",
+    "usage_checks.nnom.model_lifetime",
+    "usage_checks.orbits.time_and_api",
+    "usage_checks.precision.mpdecimal",
+    "usage_checks.precision.tommath",
+    "usage_checks.quadrature.finite_infinite",
+    "usage_checks.quadrature.sobol",
+    "usage_checks.quadrature.stroud_moments",
+    "usage_checks.scientific.basic",
+    "usage_checks.scientific.cephes",
+    "usage_checks.stc.containers"
+  ],
+  "source_component_count": 181,
+  "source_tree": "../../third_party/lmx_c99_compact",
+  "host_paths_note": "Absolute source/build/tool paths identify the actual verification host; use the portable reproduction commands on another machine.",
+  "profile_audit": {
+    "headless_cache": "LMX_HEADLESS:BOOL=ON",
+    "renderer_source_commands": 0,
+    "SDL_X11_source_commands": 0,
+    "link_commands_checked": 141,
+    "graphics_sdk_links": []
+  },
+  "fresh_view_regeneration": {
+    "reason": "Final vendor prune removed Mongo nested zlib/KMS; restore netCDF manpage generator input. Remove previous source AND binary views before configure so stale copied inputs cannot hide errors.",
+    "removed_build_paths": [
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned/extensions/databases/mongo-c-driver-source",
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned/extensions/databases/mongo-c-driver-build",
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned/extensions/scientific_netcdf/netcdf-source",
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned/extensions/scientific_netcdf/netcdf-build",
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned/extensions/scientific_netcdf/netcdf-install",
+      "/workspace/scratch/02b3e20a97bf/lmx_headless_cleanup_20261130/build-headless-pruned/extensions/scientific_netcdf/lmx_netcdf_build-prefix/src/lmx_netcdf_build-stamp/lmx_netcdf_build-configure"
+    ]
+  },
+  "local_tool_packages": [
+    {
+      "Package": "bison",
+      "Version": "2:3.8.2+dfsg-1+b2",
+      "Filename": "pool/main/b/bison/bison_3.8.2+dfsg-1+b2_amd64.deb",
+      "Size": "1169636",
+      "SHA256": "ce6eb1f7aad18850e32d223a68f54bcbe756d74f138c8ec5460ad9d220f4d335"
+    },
+    {
+      "Package": "flex",
+      "Version": "2.6.4-8.2+b4",
+      "Filename": "pool/main/f/flex/flex_2.6.4-8.2+b4_amd64.deb",
+      "Size": "423136",
+      "SHA256": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b"
+    },
+    {
+      "Package": "libfl2",
+      "Version": "2.6.4-8.2+b4",
+      "Filename": "pool/main/f/flex/libfl2_2.6.4-8.2+b4_amd64.deb",
+      "Size": "84304",
+      "SHA256": "4c6946a46df35fbf044a376f398499205d160d814806e9bec6cc7cc7cb554e77"
+    },
+    {
+      "Package": "m4",
+      "Version": "1.4.19-8",
+      "Filename": "pool/main/m/m4/m4_1.4.19-8_amd64.deb",
+      "Size": "293956",
+      "SHA256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334"
+    },
+    {
+      "Package": "libopenmpi-dev",
+      "Version": "5.0.7-1",
+      "Filename": "pool/main/o/openmpi/libopenmpi-dev_5.0.7-1_amd64.deb",
+      "Size": "1088548",
+      "SHA256": "e301a429da4839d0bfed81cee3ed104c2975cbdd46370831039b8636bf5966ca"
+    },
+    {
+      "Package": "libopenmpi40",
+      "Version": "5.0.7-1",
+      "Filename": "pool/main/o/openmpi/libopenmpi40_5.0.7-1_amd64.deb",
+      "Size": "2364548",
+      "SHA256": "2bb6169ff5322490d66e431bf2e1e93c05a97e2787828e49ea11d66dddd38590"
+    }
+  ],
+  "tool_package_note": "Verified package files extracted to a task-local toolchain, without modifying OS packages. No upstream source download occurs during configure/build.",
+  "mpi_implementation": "Open MPI 5.0.7 matching headers and runtime; one-rank tests only",
+  "logs": [
+    {
+      "name": "configure-headless-pruned.log",
+      "bytes": 23288,
+      "sha256": "5d7a8aa22bd840a45350949fa5236d338ab8e1aebac4c6a0e13de442c2dd4629"
+    },
+    {
+      "name": "build-headless-pruned-complete.log",
+      "bytes": 937339,
+      "sha256": "c4b333ad7e45ff672736605ada2b3d5918b00eb572abc458857f53218125cfca"
+    },
+    {
+      "name": "test-headless-pruned.log",
+      "bytes": 19753,
+      "sha256": "a27ac7fe4700be44e448daa477ed3f7059de5941260fc156adeb7a4b9b779de0",
+      "retained_copy": "validation/headless_2026-11-30.ctest.log"
+    }
+  ],
+  "reproduce_from_lmx_root": [
+    "cmake -S third_party/lmx_c99_compact -B build-c99-headless -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_HEADLESS=ON -DLMX_ARCHIVE_VERIFY=ON -DLMX_GRAPHICS_BUILD_TESTS=OFF",
+    "cmake --build build-c99-headless --parallel 3",
+    "ctest --test-dir build-c99-headless --output-on-failure --parallel 3 --timeout 180"
+  ],
+  "legacy_graphics_tests": "LMX_GRAPHICS_BUILD_TESTS stays OFF: its original fixture sources were already absent in the uploaded compact snapshot. The retained archive checks exercise CPU image APIs.",
+  "lmx_runtime": "NOT_RUN: native C composition; LMX adapters remain drafts"
+}

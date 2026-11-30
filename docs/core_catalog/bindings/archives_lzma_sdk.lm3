@@ -6242,7 +6242,7 @@ C99Typed_capi_7915902e2274ebd4:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_archives_lzma_sdk\capi_7915902e2274ebd4(request := request)
 
-# capi_891e9f66a39807ee | SzArEx_GetFolderFullPackSize | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_891e9f66a39807ee | SzArEx_GetFolderFullPackSize | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_891e9f66a39807ee:
     @: context
     @BridgeAbi\Pointer: arg_p
@@ -6260,7 +6260,7 @@ C99Typed_capi_891e9f66a39807ee:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_archives_lzma_sdk\capi_891e9f66a39807ee(request := request)
 
-# capi_402528a16b0f02bc | SzArEx_GetFolderStreamPos | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_402528a16b0f02bc | SzArEx_GetFolderStreamPos | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_402528a16b0f02bc:
     @: context
     @BridgeAbi\Pointer: arg_p

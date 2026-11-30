@@ -14839,7 +14839,7 @@ C99Typed_capi_2809e42120f79bc3:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_netsurf_extra_libdom\capi_2809e42120f79bc3(request := request)
 
-# capi_ddccbd493f1616c9 | dom_html_opt_group_element_get_form | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_ddccbd493f1616c9 | dom_html_opt_group_element_get_form | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_ddccbd493f1616c9:
     @: context
     @BridgeAbi\Pointer: arg_opt_group

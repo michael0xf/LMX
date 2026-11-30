@@ -11,13 +11,21 @@ int main(int argc, char **argv) {
     int values[]={4,2,9,1}, key=4, answer=41, status=0, n, i;
     SDL_SharedObject *module; int (*loaded_answer)(int);
     SDL_Thread *thread; SDL_Event event; SDL_Surface *surface,*copy,*bmp;
-    SDL_Renderer *renderer; SDL_IOStream *io; unsigned char storage[4096];
+#ifndef LMX_PLATFORM_TEST_HEADLESS
+    SDL_Renderer *renderer;
+#endif
+    SDL_IOStream *io; unsigned char storage[4096];
     Uint8 r,g,b,a; SDL_AudioSpec input={SDL_AUDIO_S16,1,22050}, output={SDL_AUDIO_F32,2,44100};
     SDL_AudioStream *stream; Sint16 samples[64]; float floats[512];
     SDL_free_func release=free_memory; void *address=NULL,*memory;
     typedef char lmx_callback_size[(sizeof(release)==sizeof(address))?1:-1];
-    SDL_SetHint(SDL_HINT_VIDEO_DRIVER,"dummy"); SDL_SetHint(SDL_HINT_AUDIO_DRIVER,"dummy");
+    SDL_SetHint(SDL_HINT_AUDIO_DRIVER,"dummy");
+#ifdef LMX_PLATFORM_TEST_HEADLESS
+    CHECK(SDL_Init(SDL_INIT_AUDIO|SDL_INIT_EVENTS));
+#else
+    SDL_SetHint(SDL_HINT_VIDEO_DRIVER,"dummy");
     CHECK(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS));
+#endif
     CHECK(argc==2); module=SDL_LoadObject(argv[1]); CHECK(module!=NULL);
     loaded_answer=(int (*)(int))SDL_LoadFunction(module,"lmx_platform_plugin_answer");
     CHECK(loaded_answer!=NULL && loaded_answer(41)==42); SDL_UnloadObject(module);
@@ -27,8 +35,12 @@ int main(int argc, char **argv) {
     SDL_zero(event); event.type=SDL_EVENT_USER; event.user.code=42; CHECK(SDL_PushEvent(&event));
     CHECK(SDL_PeepEvents(&event,1,SDL_GETEVENT,SDL_EVENT_USER,SDL_EVENT_USER)==1 && event.user.code==42);
     surface=SDL_CreateSurface(8,8,SDL_PIXELFORMAT_RGBA32); CHECK(surface!=NULL);
+#ifdef LMX_PLATFORM_TEST_HEADLESS
+    CHECK(SDL_FillSurfaceRect(surface,NULL,SDL_MapSurfaceRGBA(surface,11,22,33,255)));
+#else
     renderer=SDL_CreateSoftwareRenderer(surface); CHECK(renderer!=NULL);
     CHECK(SDL_SetRenderDrawColor(renderer,11,22,33,255)); CHECK(SDL_RenderClear(renderer)); CHECK(SDL_RenderPresent(renderer)); SDL_DestroyRenderer(renderer);
+#endif
     copy=SDL_CreateSurface(8,8,SDL_PIXELFORMAT_RGBA32); CHECK(copy!=NULL); CHECK(SDL_BlitSurface(surface,NULL,copy,NULL));
     CHECK(SDL_ReadSurfacePixel(copy,3,4,&r,&g,&b,&a) && r==11 && g==22 && b==33 && a==255);
     io=SDL_IOFromMem(storage,sizeof storage); CHECK(io!=NULL); CHECK(SDL_SaveBMP_IO(copy,io,false)); CHECK(SDL_SeekIO(io,0,SDL_IO_SEEK_SET)==0);

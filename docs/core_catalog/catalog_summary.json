@@ -45,7 +45,13 @@
       "catalog": "catalog/acoustic_quiet.lmx",
       "packages": [
         "audio\\modem"
-      ]
+      ],
+      "runtime_inputs": {
+        "canonical_profiles": "vendor/quiet/quiet-profiles.json",
+        "build_copy": "share/quiet-profiles.json",
+        "collection_demo_default": "Generated C byte array from the canonical JSON; no absolute source/build path needed at runtime",
+        "explicit_profile": "Caller-supplied JSON text, FILE or filename through the existing quiet API; explicit file failures are not replaced by default profiles"
+      }
     },
     {
       "component": "archives:cmp",
@@ -232,7 +238,7 @@
       "component": "base:klib",
       "entries": 440,
       "callables": 149,
-      "direct_scalar": 9,
+      "direct_scalar": 7,
       "counts": {
         "function_macro": 172,
         "template": 113,
@@ -818,22 +824,26 @@
     },
     {
       "component": "databases:hiredis",
-      "entries": 493,
-      "callables": 288,
+      "entries": 488,
+      "callables": 283,
       "direct_scalar": 2,
       "counts": {
         "function_macro": 54,
-        "static_header_function": 110,
         "template": 3,
         "function": 164,
         "callback": 34,
         "static_inline": 124,
+        "static_header_function": 105,
         "alias": 4
       },
       "catalog": "catalog/databases_hiredis.lmx",
       "packages": [
         "db\\redis"
-      ]
+      ],
+      "embedded_notices": [
+        "vendor/hiredis/sds.c"
+      ],
+      "selected_profile_note": "C hiredis APIs and retained C event-loop adapters; the unused Qt/C++ adapter is excluded from the compact C99 source/catalog profile."
     },
     {
       "component": "databases:mongo_c_driver",
@@ -852,7 +862,13 @@
       "packages": [
         "db\\document",
         "document\\bson"
-      ]
+      ],
+      "embedded_notices": [
+        "vendor/mongo_c_driver/src/common/src/common-b64.c",
+        "vendor/mongo_c_driver/src/common/src/common-md5.c",
+        "vendor/mongo_c_driver/src/uthash/uthash-2.3.0/uthash.h"
+      ],
+      "selected_profile_note": "ENABLE_ZLIB=SYSTEM reuses the collection zlib; ENABLE_MONGODB_AWS_AUTH=OFF excludes KMS/AWS. Unused internal zlib/KMS sources removed; required zconf.h.in and all license/notices files retained."
     },
     {
       "component": "documents:cgltf",
@@ -1321,7 +1337,11 @@
       "catalog": "catalog/graphics_sokol.lmx",
       "packages": [
         "image\\gpu"
-      ]
+      ],
+      "profile_availability": {
+        "LMX_HEADLESS=OFF": "Renderer target and selected backend alias",
+        "LMX_HEADLESS=ON": "Renderer omitted; LMX::sokol_headers only"
+      }
     },
     {
       "component": "graphics:tjpgdec",
@@ -1484,7 +1504,15 @@
       "catalog": "catalog/media_TinySoundFont.lmx",
       "packages": [
         "audio"
-      ]
+      ],
+      "runtime_integration": {
+        "midi_implementation": "extensions/media/adapters/tinymidiloader.c",
+        "public_header": "tml.h from the target-generated tinysoundfont include directory; shared named C99 data payload",
+        "upstream_header": "vendor/tinysoundfont/tml.h (immutable v0.7 source)",
+        "profile": "extensions/media/TINY_MIDI_PROFILE.ru.md",
+        "native_regression": "media.midi_load_and_release",
+        "lmx_runtime": "NOT_RUN"
+      }
     },
     {
       "component": "media:dr_flac",
@@ -1888,6 +1916,20 @@
       ]
     },
     {
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "entries": 714,
+      "callables": 213,
+      "direct_scalar": 1,
+      "counts": {
+        "callback": 6,
+        "function": 708
+      },
+      "catalog": "catalog/nnabla_c_runtime_nnabla_c_runtime.lmx",
+      "packages": [
+        "ml\\nnabla"
+      ]
+    },
+    {
       "component": "nnom:nnom",
       "entries": 267,
       "callables": 244,
@@ -2027,7 +2069,7 @@
       "component": "numeric_extra:pffft",
       "entries": 46,
       "callables": 46,
-      "direct_scalar": 5,
+      "direct_scalar": 3,
       "counts": {
         "function": 46
       },
@@ -2172,6 +2214,18 @@
         "text\\unicode",
         "ui",
         "ui\\window"
+      ],
+      "profile_availability": {
+        "LMX_HEADLESS=OFF": "Existing selected native video profile",
+        "LMX_HEADLESS=ON": "Audio/events/threads/CPU surfaces; video/render/GPU/camera/dialog/tray disabled"
+      },
+      "selected_profile": "Static C99 integration; native video profile when LMX_HEADLESS=OFF, CPU surfaces and non-video services when LMX_HEADLESS=ON. See profile_availability and per-run verification.",
+      "availability_notes": [
+        "C public API retained in full; SDL_GPU/Vulkan backend operations unavailable in selected runtime.",
+        "Physical devices and Windows/macOS/mobile backends not runtime-tested; native platform glue may use Objective-C/C++/Java outside selected Linux C99 profile.",
+        "Object/function address bridges assume equal-size pointer representations and host POSIX loader ABI; compile-time guards; no pedantic diagnostic suppression.",
+        "Earlier no-physical-window test coverage (with SDL video/render still compiled) was BMP/IO, software blit/render, event/thread, qsort/bsearch, custom allocator callback, audio conversion.",
+        "Earlier non-headless Linux profile detected: dummy, offscreen, x11(dynamic); Xdbe/Xshape/Xsync; OpenGL renderer. Optional Xcursor/Xinput/Xfixes/Xrandr/Xscreensaver/Xtest disabled."
       ]
     },
     {
@@ -2805,16 +2859,16 @@
       ]
     }
   ],
-  "entries": 54261,
-  "callable_candidates": 33048,
-  "direct_scalar_prototypes": 1104,
+  "entries": 54970,
+  "callable_candidates": 33256,
+  "direct_scalar_prototypes": 1101,
   "classification_counts": {
     "function_macro": 5618,
-    "function": 33267,
+    "function": 33975,
     "static_inline": 4678,
-    "callback": 6142,
+    "callback": 6148,
     "template": 381,
-    "static_header_function": 3583,
+    "static_header_function": 3578,
     "alias": 567,
     "sql_api": 25
   },
@@ -2876,8 +2930,8 @@
       "callables": 32
     },
     "db\\redis": {
-      "entries": 517,
-      "callables": 310
+      "entries": 512,
+      "callables": 305
     },
     "db\\sql": {
       "entries": 712,
@@ -3074,6 +3128,10 @@
     "ml\\embedding": {
       "entries": 2,
       "callables": 2
+    },
+    "ml\\nnabla": {
+      "entries": 714,
+      "callables": 213
     },
     "net": {
       "entries": 2279,
@@ -3366,6 +3424,48 @@
   },
   "lmx_runtime": "NOT_RUN",
   "whole_collection_link": {
+    "status": "NOT_RUN",
+    "scope": "Current 181-component collection; historical 180-component reports are retained as previous evidence."
+  },
+  "metadata_roundtrip": "REVIEWED_NATIVE_ADMISSION_AND_CANONICAL_ROUTE_ROUNDTRIP_PASS",
+  "component_metadata_roundtrip": "PASS",
+  "header_coverage_roundtrip": "PASS",
+  "header_surfaces": 1596,
+  "source_inventory_sha256": "2593f0f1e25e4bab16c213116f7ee89f710fa633b56cd4f017cafd39751d3ad2",
+  "native_whole_archive_link": "NOT_RUN",
+  "generated_bytes": {
+    "catalog": 17003818,
+    "bindings": 36061160,
+    "reference": 422052,
+    "c_shims": 5403,
+    "adapter_plans": 90920789,
+    "catalog_index.json.gz": 1224702
+  },
+  "typed_adapter_drafts": {
+    "format": "lmx.typed-adapter-plans.v1",
+    "plans": "adapter_plans/*.lmx",
+    "report": "validation/runtime_catalog_audit_20261130.json",
+    "entries": 54970,
+    "callable": 33256,
+    "typed_facades": 32155,
+    "parameter_declarations": 141770,
+    "source_scalar_aliases": 949,
+    "runtime": "NOT_RUN",
+    "native_status": "per-entry selected-profile review required",
+    "base_report": "validation/adapter_drafts_20261129.json",
+    "base_source_scalar_aliases": 947,
+    "incremental_source_scalar_aliases": 2,
+    "previous_report": "validation/vendor_pruning_catalog_20261130.json"
+  },
+  "binding_source_revision": {
+    "mode": "reviewed-native-admission-and-prototype-routing",
+    "report": "validation/runtime_catalog_audit_20261130.json",
+    "declarations_ids_parameter_and_result_ABI": "PRESERVED",
+    "runtime": "NOT_RUN"
+  },
+  "incremental_import": "validation/nnabla_catalog_20261130.json",
+  "incremental_consistency_report": "validation/adapter_consistency_runtime_20261130.json",
+  "previous_snapshot_whole_collection_link": {
     "status": "PASS",
     "scope": "Configured LMX::all native consumers; no --whole-archive image and no LMX runtime execution",
     "report": "../c99_archive/VERIFICATION_2026-11-26.json",
@@ -3399,36 +3499,53 @@
       "result": "PASS"
     }
   },
-  "metadata_roundtrip": "PASS_ALL_FIELDS_ALL_ENTRIES",
-  "component_metadata_roundtrip": "PASS",
-  "header_coverage_roundtrip": "PASS",
-  "header_surfaces": 1592,
-  "source_inventory_sha256": "2593f0f1e25e4bab16c213116f7ee89f710fa633b56cd4f017cafd39751d3ad2",
-  "native_whole_archive_link": "NOT_RUN",
-  "generated_bytes": {
-    "catalog": 16356391,
-    "bindings": 35843777,
-    "reference": 220385,
-    "c_shims": 5403,
-    "catalog_index.json.gz": 1210067,
-    "adapter_plans": 89828708
-  },
-  "typed_adapter_drafts": {
-    "format": "lmx.typed-adapter-plans.v1",
-    "plans": "adapter_plans/*.lmx",
-    "report": "validation/adapter_drafts_20261129.json",
-    "entries": 54261,
-    "callable": 33048,
-    "typed_facades": 31944,
-    "parameter_declarations": 141047,
-    "source_scalar_aliases": 947,
-    "runtime": "NOT_RUN",
-    "native_status": "per-entry selected-profile review required"
-  },
-  "binding_source_revision": {
-    "mode": "bindings-only",
-    "report": "validation/binding_sources_dynamic_20261129.json",
-    "typed_plans": "PRESERVED_BYTE_FOR_BYTE",
+  "previous_binding_source_revision": {
+    "mode": "pruned-deleted-vendor-sources",
+    "report": "validation/vendor_pruning_catalog_20261130.json",
+    "surviving_declarations_and_plans": "UNCHANGED",
     "runtime": "NOT_RUN"
+  },
+  "previous_incremental_consistency_report": "validation/adapter_consistency_pruning_20261130.json",
+  "pruning_revision": "validation/vendor_pruning_catalog_20261130.json",
+  "source_manifest_sha256": "5bf3ee3e7348d620e9492e73bb61923a266782a019d95e9bba15ce8df85361b5",
+  "build_profiles": {
+    "default": {
+      "option": "LMX_HEADLESS=OFF",
+      "graphics_sdk": "Required for the selected Sokol backend",
+      "source_component_count": 181
+    },
+    "headless": {
+      "option": "LMX_HEADLESS=ON",
+      "omitted_components": [
+        "graphics:sokol (renderer target only; retained source and header-only target)"
+      ],
+      "omitted_targets": [
+        "LMX::sokol",
+        "LMX::sokol_glcore",
+        "LMX::sokol_gles3",
+        "LMX::sokol_vulkan"
+      ],
+      "sdl_disabled_subsystems": [
+        "video",
+        "render",
+        "gpu",
+        "camera",
+        "dialog",
+        "tray",
+        "x11",
+        "opengl"
+      ],
+      "retained": "CPU image codecs/rasterization, UI command builders, SDL audio/events/threads/CPU surfaces and all other selected non-graphics groups",
+      "documentation": "../../docs/c99_archive/HEADLESS_AND_RETENTION.ru.md"
+    }
+  },
+  "headless_collection_validation": {
+    "status": "PASS",
+    "scope": "Configured production targets and native consumers with LMX_HEADLESS=ON; no whole-archive image and no LMX runtime execution",
+    "ctest": {
+      "passed": 148,
+      "failed": 0
+    },
+    "report": "../c99_archive/VERIFICATION_RUNTIME_2026-11-30.json"
   }
 }

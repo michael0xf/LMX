@@ -1,0 +1,579 @@
+{
+  "repository": "sony/nnabla-c-runtime",
+  "tag": "v1.38.0",
+  "commit": "8ca090d0ca3e1bf36beec897bde83872ff8f438d",
+  "scope": "Retained byte-exact upstream inputs; adapted documentation is listed separately.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "size": 223,
+      "sha256": "58a451f60355215e6ef325fe80e049b219b9b1022e5aba224b07ed9ca889d817"
+    },
+    {
+      "path": "PACKAGE_README.md",
+      "size": 659,
+      "sha256": "e4d6ae78808f3d790fdceb5a360057a82d9f5f4e9c4caff1550428c34e4c781f"
+    },
+    {
+      "path": "VERSION.txt",
+      "size": 113,
+      "sha256": "772f1130aa2357d87b4f63e6c0b89580d7736c5fd42cb05c6a453a64e4b29c7f"
+    },
+    {
+      "path": "build-tools/test/valid/selftest.cpp",
+      "size": 1997,
+      "sha256": "ddd19fb9c0c7d9a6d9d4f4477fd2d94fedb084a28b156bf78f1ae07f67f94ca3"
+    },
+    {
+      "path": "doc/FILE_FORMAT.md",
+      "size": 3236,
+      "sha256": "60865bd53e158985a56c6d0e6ee4df409f2247ee3d092a1d220558b330c91b29"
+    },
+    {
+      "path": "doc/SAMPLE_PROJECT_SUPPORT_STATUS.md",
+      "size": 3698,
+      "sha256": "52ccc42df5b120cd1f93ccf0f8c5a31f9d0ae550f74a5af34dddb071d4f5ba11"
+    },
+    {
+      "path": "doc/SUPPORT_STATUS.md",
+      "size": 21345,
+      "sha256": "3b6182f4c01dc08e2b099fea7b6cb4fd6df0577f92329257a7c356b8f598c6a7"
+    },
+    {
+      "path": "doc/USAGE.md",
+      "size": 1640,
+      "sha256": "3aac346c1d7375e4fd9994b43cc19f92b75b887a0f290018d37436d2c382eb91"
+    },
+    {
+      "path": "doc/nnb.dot",
+      "size": 1163,
+      "sha256": "c6aac52e17c47f643a89ce39ea6ea2ac7584f1c18b96b2a0766fee05af957d3e"
+    },
+    {
+      "path": "doc/nnb_memory.dot",
+      "size": 488,
+      "sha256": "b248a9888300b02be8e2437c9936f859d9e5ebcace55e7d5f29943c8431fb03a"
+    },
+    {
+      "path": "examples/callback/GNUmakefile",
+      "size": 1126,
+      "sha256": "8e5f8402c786b95858abb7057620d9d83a2b6e72404febb6ec2caf8beddf9c8e"
+    },
+    {
+      "path": "examples/callback/Makefile",
+      "size": 1324,
+      "sha256": "6d2fb7e693c4849612a6c81d3d1b11ca642457b25555b054e1c8beac67e363ab"
+    },
+    {
+      "path": "examples/callback/callback.c",
+      "size": 11623,
+      "sha256": "54b88d12f1ac433411830ef64d1312bc141a704f314c306be652a737cf2095b3"
+    },
+    {
+      "path": "include/nnablart/config.h",
+      "size": 39106,
+      "sha256": "f6c5a5c28eee3f89fd6fb0201767bbaf114cff25678931e833d17c9b81d7e53a"
+    },
+    {
+      "path": "include/nnablart/functions.h",
+      "size": 126346,
+      "sha256": "5975301d2c288b12079a18178a7545f3334c2729e7d0b5299b17f6da70b97a17"
+    },
+    {
+      "path": "include/nnablart/network.h",
+      "size": 137229,
+      "sha256": "aff1cdb2df3c9ceae8f206279f4c5d5ef33aa1434f0e8ac0d77a99e51f337a20"
+    },
+    {
+      "path": "include/nnablart/runtime.h",
+      "size": 10406,
+      "sha256": "a81e6a014471d1b0a1808d30bce6ebe03e409a6a6c87d5e3ae2712c12eef0b20"
+    },
+    {
+      "path": "src/functions/implements/activation/celu.c",
+      "size": 4335,
+      "sha256": "ba95ed29ff592addc3aade9e531449b294311d89e5f70586b73b5d2985761d47"
+    },
+    {
+      "path": "src/functions/implements/activation/crelu.c",
+      "size": 4282,
+      "sha256": "11421464b02c09988d3838aee09e5f3605c7a4bdc06cfee51b5bd66b1d407756"
+    },
+    {
+      "path": "src/functions/implements/activation/elu.c",
+      "size": 2685,
+      "sha256": "02c3d5a2dcd6da003d8e1441829665fed9c55676503e5972138873b471a7d5ff"
+    },
+    {
+      "path": "src/functions/implements/activation/leakyrelu.c",
+      "size": 3134,
+      "sha256": "f7c1505e8c22a56ff869cc58841ce4da7da572d6df5d5806d0e9c6823f8e820b"
+    },
+    {
+      "path": "src/functions/implements/activation/prelu.c",
+      "size": 4527,
+      "sha256": "e5aaa18997923ff337f586d286c035f9a186f115ebe494bf59244fc1e3a1afe4"
+    },
+    {
+      "path": "src/functions/implements/activation/relu.c",
+      "size": 5004,
+      "sha256": "78a491583fb699a264fb4c0100197d20297e92165bc1bed4743adffbf2fc621a"
+    },
+    {
+      "path": "src/functions/implements/activation/selu.c",
+      "size": 2830,
+      "sha256": "f15784593ad4ff0438dc7cd98998a8582a37a98b128a4d6b113667d10290868c"
+    },
+    {
+      "path": "src/functions/implements/activation/sigmoid.c",
+      "size": 3247,
+      "sha256": "bca140d6bd9e63701a975b88979f766120ac75a49a0b1c7985ac7618e2e5bbef"
+    },
+    {
+      "path": "src/functions/implements/activation/softmax.c",
+      "size": 6351,
+      "sha256": "9a9d556e4c337b3644e2175007e6c700e48d46f4e4083a49fa268b80fd7c168c"
+    },
+    {
+      "path": "src/functions/implements/activation/swish.c",
+      "size": 3207,
+      "sha256": "d463d8e788073cd8d3e83d39cd512696cf1e1817331b78e5eca145a0e279fa29"
+    },
+    {
+      "path": "src/functions/implements/activation/tanh.c",
+      "size": 3083,
+      "sha256": "907b6d390ac96120908e69efcd3f31327539ac58a21c8d3e16b3dfd81529a506"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/add2.c",
+      "size": 3709,
+      "sha256": "09e4ec891b361d1efca8f9228c8dc22e6d0384873d0208d986fc8dc0d46f9f7d"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/add_scalar.c",
+      "size": 4009,
+      "sha256": "2a3dd7f051dd6d9678046df8c5009789cf52ed2b80afc485153d041b80e28c3d"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/arithmetic.c",
+      "size": 3187,
+      "sha256": "f265d46701eba899b00188c12c74d57cdeb129ec2de5c471fa67109cbd45b290"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/arithmetic.h",
+      "size": 4111,
+      "sha256": "e742eb23ea6ebed7f19728bf94cbc4250f0c21b445cc938975c9565dc64d55b2"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/arithmetic_fixed.c",
+      "size": 13390,
+      "sha256": "7c834a285356078670480fb520ac105979ccc507147bda74d624a1adcd4c1576"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/arithmetic_generic.c",
+      "size": 2939,
+      "sha256": "06745015cf72f22135dedda0e2469f89af2cce3b589d0eb04e6c8d520a690e8f"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/div2.c",
+      "size": 3652,
+      "sha256": "0403ce65c0ad8146fef0fd210f79026de1e4994bc7819efabdb8575c83e5f0df"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/mul2.c",
+      "size": 3693,
+      "sha256": "f5e87c83d040588097371ac20d2e7c6df1b144b6ea8bb692d6de32db7ec4cf66"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/mul_scalar.c",
+      "size": 3712,
+      "sha256": "7fc64f182514d61aa47de6f494afda4e9c7e03d79b1d49cc8d072fae0ae959de"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/pow2.c",
+      "size": 2223,
+      "sha256": "c87fd9a1ab73cd7f0a37ff2d1f739b40a813c5118bd298ab9a35de144303d521"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/pow_scalar.c",
+      "size": 2460,
+      "sha256": "0b9845811114ee9f93708ee3d111933fb875905d49beaae135f8e8332d6862b5"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/r_div_scalar.c",
+      "size": 2495,
+      "sha256": "ec0e7c2d7a6aa8ab94451efa0033a957317df4ec9179a5ad30543b7114c4deb3"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/r_pow_scalar.c",
+      "size": 2495,
+      "sha256": "53c1be47295978c5ee37ced3fac06ba3bbad378a5442ba0b28eed6a311a6aebb"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/r_sub_scalar.c",
+      "size": 2495,
+      "sha256": "650a73d1f8b7f2045c84b15f49691ddc100c560cf9477e379a45a6e4f4545b41"
+    },
+    {
+      "path": "src/functions/implements/arithmetic/sub2.c",
+      "size": 3703,
+      "sha256": "cb21edd81e0b69d3ecf54c4447a5ee9cc9dcc5cfc3457f99a35987eb1a513abc"
+    },
+    {
+      "path": "src/functions/implements/array/concatenate.c",
+      "size": 4701,
+      "sha256": "99b41e5c4420888a2ccc7c0bb2285fd8fca47b58436675b64016c12d70022f2f"
+    },
+    {
+      "path": "src/functions/implements/array/flip.c",
+      "size": 4290,
+      "sha256": "7f098f72b19872a38407858e8304efb4adef6039d878be2a68b45c57911e565a"
+    },
+    {
+      "path": "src/functions/implements/array/matrix_diag.c",
+      "size": 3790,
+      "sha256": "3d553760aa4b9c4cfd043010246e3eda56b35dc8f199473f9912061644a35f72"
+    },
+    {
+      "path": "src/functions/implements/array/matrix_diag_part.c",
+      "size": 3611,
+      "sha256": "412f22ba5181e2748b9b3f097a03a511d74452b5df2fcd149bd2713b5b3d1f34"
+    },
+    {
+      "path": "src/functions/implements/array/pad.c",
+      "size": 7761,
+      "sha256": "f5a1e1df1b27a2e820f7c4a074d1d34a1af65445e8ad46d3b76ad6d4ecf2b008"
+    },
+    {
+      "path": "src/functions/implements/array/reshape.c",
+      "size": 5084,
+      "sha256": "786408902926acaf1611e855085ababa623ed8f78c49ec56785190cc37da093b"
+    },
+    {
+      "path": "src/functions/implements/array/shift.c",
+      "size": 5113,
+      "sha256": "7a5361c7c4a68d2dd3f218269f93303a5e6bb181436f4b04c3451917e4a70a2a"
+    },
+    {
+      "path": "src/functions/implements/array/slice.c",
+      "size": 4769,
+      "sha256": "35b01e492db614995533411fbd5b124f5e138ca603462e8b4e7589e02d9dc88d"
+    },
+    {
+      "path": "src/functions/implements/array/split.c",
+      "size": 3866,
+      "sha256": "457daa41df214fcace26aa0161a655b54e7ea44319a1f9dbab9bb7c78c496836"
+    },
+    {
+      "path": "src/functions/implements/array/stack.c",
+      "size": 3767,
+      "sha256": "29fda8b7152a3d728de72748ff13be207d0196d157c92d31a15cf2d70c3c877e"
+    },
+    {
+      "path": "src/functions/implements/array/transpose.c",
+      "size": 6345,
+      "sha256": "87a289450fdae57e13275696412d49d9868df626e632831eb0cebd4ed1add00a"
+    },
+    {
+      "path": "src/functions/implements/logical/maximum2.c",
+      "size": 2313,
+      "sha256": "fc18abc6cd9a8bea68023343d5f8150100c848e29d77194de3fae4537e88f4ad"
+    },
+    {
+      "path": "src/functions/implements/logical/maximum_scalar.c",
+      "size": 2566,
+      "sha256": "f08720d70ec143b709e551a0d7edc727e239eb7d18fe8d0388f99e3c96a07ba6"
+    },
+    {
+      "path": "src/functions/implements/logical/minimum2.c",
+      "size": 2313,
+      "sha256": "49d2d6e1363a3010c15880bdc567441aaccbc79fb665afc8a523f2cde22238c3"
+    },
+    {
+      "path": "src/functions/implements/logical/minimum_scalar.c",
+      "size": 2566,
+      "sha256": "2a04dc8b4ed37c84cfee2ce46d0da3271d36955d08d15417dc5f88fa03488d72"
+    },
+    {
+      "path": "src/functions/implements/logical/sign.c",
+      "size": 2553,
+      "sha256": "4d163d8437613b9ea2c71a11554fd4074953e02b55b11b16adf60267c14a6914"
+    },
+    {
+      "path": "src/functions/implements/math/abs.c",
+      "size": 3031,
+      "sha256": "a063e5e53bdfaa80474339dd48142b130f40575901dac624bf7072190f5b6bac"
+    },
+    {
+      "path": "src/functions/implements/math/batch_matmul.c",
+      "size": 7428,
+      "sha256": "672bba7dc92a260eabc06514440b9012b3ed224c046c6901296965dede046576"
+    },
+    {
+      "path": "src/functions/implements/math/exp.c",
+      "size": 3009,
+      "sha256": "8207db734ec839e52247e69891bfff1a12458393b115bec241d73297c8ffb0de"
+    },
+    {
+      "path": "src/functions/implements/math/identity.c",
+      "size": 3146,
+      "sha256": "e356fd2c23547c76d965ad20e76459c64aa1b417e296fd98fca33700ea109ea1"
+    },
+    {
+      "path": "src/functions/implements/math/log.c",
+      "size": 3008,
+      "sha256": "b0f3e524d3c92899a04e12f9cf1dabf82e1356db83993dfab7c2a31eb091cd76"
+    },
+    {
+      "path": "src/functions/implements/math/round.c",
+      "size": 3062,
+      "sha256": "1c6ca7878da3914dc088a7a836728ea738728b08e3a4a3e46598b38a1012acee"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine.c",
+      "size": 4935,
+      "sha256": "d3fceaa099cf2e1bf4b32d62c35322002930faf6bdfb656459da5514ded30f62"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine_fixed.h",
+      "size": 880,
+      "sha256": "c2c4255c2df3078b83fb5969a5b9640982f7d0787aff0a260db6e965c249c2dc"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine_fixed16.c",
+      "size": 3369,
+      "sha256": "f1b435a5c2cf0e32ead75dde6c440a6bce8832c5f3474557b42e071270a4646d"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine_fixed8.c",
+      "size": 3349,
+      "sha256": "56f1fce806f9308675c1a4e5907fbf753d1527bda96e326eed4a34776325102b"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine_generic.c",
+      "size": 2103,
+      "sha256": "f26fc2215b061bf19e5c61c6f4c0b24429242cf41554dfea5ef2aded8411f97d"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine_generic.h",
+      "size": 838,
+      "sha256": "cd73ff4a706afff1967eb9443672e8ca28028d54ef512a455cd14ec1deb98353"
+    },
+    {
+      "path": "src/functions/implements/neural_network/affine/affine_internal.h",
+      "size": 1308,
+      "sha256": "9f38103f7c7f10369823ab0c064d8bcacca9028c40356ed1668e2da989e8ba00"
+    },
+    {
+      "path": "src/functions/implements/neural_network/average_pooling.c",
+      "size": 2976,
+      "sha256": "96facc1565e0bb5c0e12d2e0a08ac22fe336118ad04b842918279f9ef87eb771"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/binary_connect_convolution.c",
+      "size": 2198,
+      "sha256": "39a86a06456fee1e888acba0a1581a5c7f3ea5904dd98c90ffa86ee29fcc5cd9"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/binary_weight_convolution.c",
+      "size": 2184,
+      "sha256": "499c6fcf191c2aff972a38e4aef8084121fc2cd41097b658ab1bd1dbda5496f1"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution.c",
+      "size": 2967,
+      "sha256": "f8aef2e494c4c351f6a0f3449e07b18d933d2129220320abcc89ce00da0bdf28"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution_common.c",
+      "size": 5485,
+      "sha256": "1977e66842b66cf7f77d5138ea0f1e5d835260e3cd2a15b450edfdcbaeed2027"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution_float.c",
+      "size": 7829,
+      "sha256": "5b25efec5ca269b236bacbbea63d94cba9b3a9ba7809c165b93a55809c12e863"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution_generic.c",
+      "size": 7783,
+      "sha256": "de9d6279043032b0114e8b7f0a7693d5926e474796628249804375861247cd59"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution_int16.c",
+      "size": 9755,
+      "sha256": "d409c90e20673377aebd9f4acffe9ee722a70985e3c5968fb63c7ff8a0bfc438"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution_int8.c",
+      "size": 9576,
+      "sha256": "9f512647b90d1556a712e23737b68b21a71954576cb6e75ea51d8297918bd296"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/convolution_internal.h",
+      "size": 2369,
+      "sha256": "33ba68d8bc7fd6b2f11f633bd2a3e01447cac804a6b522447dd9b5179509d5eb"
+    },
+    {
+      "path": "src/functions/implements/neural_network/convolution/depthwise_convolution.c",
+      "size": 7337,
+      "sha256": "9267415afcd9a1f7712e5a45b584fd70684dab448bd513b5047a6fc0e64c1579"
+    },
+    {
+      "path": "src/functions/implements/neural_network/deconvolution.c",
+      "size": 10691,
+      "sha256": "780b610864c7e3964a95f05aaa31f5c8d1b9d8b387dead9aaddaeb02a8723882"
+    },
+    {
+      "path": "src/functions/implements/neural_network/max_pooling.c",
+      "size": 2939,
+      "sha256": "611f3722cfd53a9cd014da4387fb475096994b7c11a8aa6f92237a5f1c4fead1"
+    },
+    {
+      "path": "src/functions/implements/neural_network/pooling.c",
+      "size": 33506,
+      "sha256": "4c030fd8ab72a98ea98d254d8f558badad7ad3ac893a41c2a64fea6717c912f3"
+    },
+    {
+      "path": "src/functions/implements/neural_network/pooling.h",
+      "size": 4070,
+      "sha256": "f6b0d5362fed9afa7bc90c022e0e1391e6ef51cce5eb1495761c7def2ec6aef9"
+    },
+    {
+      "path": "src/functions/implements/neural_network/sum_pooling.c",
+      "size": 2938,
+      "sha256": "6c813fb17a4d75c61eef1875ac5d701a3d8ab66dba6ea1aac6ad1efc5f0935f1"
+    },
+    {
+      "path": "src/functions/implements/neural_network/unpooling.c",
+      "size": 6681,
+      "sha256": "9008799cddb2eda5a7c21daaf86e5043122e9cd31e8d69372801822b4c257225"
+    },
+    {
+      "path": "src/functions/implements/normalization/batch_normalization.c",
+      "size": 13237,
+      "sha256": "b2be224c1d3b561f6785d4ce9491d62de37105dcafd6786569efecc76e3caad1"
+    },
+    {
+      "path": "src/functions/implements/normalization/mean_subtraction.c",
+      "size": 3866,
+      "sha256": "d59190932ca37a00e83b0aaa5713dea4d7084c713527a566a7a0f69089bb8410"
+    },
+    {
+      "path": "src/functions/implements/quantization/binary_connect_affine.c",
+      "size": 3305,
+      "sha256": "033ae2c5ed78d00ccc9e8c0a00ad9d647be0a1f048329fc74443ac6907fc85e2"
+    },
+    {
+      "path": "src/functions/implements/quantization/binary_sigmoid.c",
+      "size": 3534,
+      "sha256": "c0d7d78aa37457528c86cecec154de6ac1afedf593357f505c9cc87ccdf2233b"
+    },
+    {
+      "path": "src/functions/implements/quantization/binary_tanh.c",
+      "size": 3473,
+      "sha256": "ead848477aba81bd1d2c8e92a2e39a8f6a97ae8702d3fbf2fcc3ca093b9cfb89"
+    },
+    {
+      "path": "src/functions/implements/quantization/binary_weight_affine.c",
+      "size": 3349,
+      "sha256": "f415aaec629c1be154ce15f1cf72e47eb2d80262ee71d2fdc9f8f39fda014066"
+    },
+    {
+      "path": "src/functions/implements/reduction/sum.c",
+      "size": 5057,
+      "sha256": "6c3cb984fd44336dab7a66e9c22163d73dee71069d44c2cbe2c442f109c1d68f"
+    },
+    {
+      "path": "src/functions/implements/stochasticity/dropout.c",
+      "size": 3290,
+      "sha256": "c5e837c8776be024c814ee78f4f71c032a2c85f8d2ae4e7e752ad792eb6282b5"
+    },
+    {
+      "path": "src/functions/implements/unimplemented.c",
+      "size": 76181,
+      "sha256": "8407baa6f86d191030573dc56c451b6c04d3d80da9a507a6de71baeab2dffe79"
+    },
+    {
+      "path": "src/functions/utilities/accessor.c",
+      "size": 3116,
+      "sha256": "4eab19923108de87fbb192a15996f0933f11a386e7455997514c696b30992d32"
+    },
+    {
+      "path": "src/functions/utilities/accessor.h",
+      "size": 2187,
+      "sha256": "54b395282466361078794f049827504103136097130c44c52026af5ab7c91cc4"
+    },
+    {
+      "path": "src/functions/utilities/fixedpoint.c",
+      "size": 2449,
+      "sha256": "71a84b55e6a8bba42bf444ee634cd886489cffe661ca84e24b5f1a54a0c8f580"
+    },
+    {
+      "path": "src/functions/utilities/fixedpoint.h",
+      "size": 8997,
+      "sha256": "9c3106619a346a58a40030db840558fa22a752f09173d1240d9ae21ab93a371d"
+    },
+    {
+      "path": "src/functions/utilities/list.c",
+      "size": 1135,
+      "sha256": "f848b93684d3e865a3d98e09808aebe4f3451b34a79d3bcd853f5e74d4dab8f5"
+    },
+    {
+      "path": "src/functions/utilities/list.h",
+      "size": 1040,
+      "sha256": "b71ab3ef9a1dc4e253d31946442b21604a9b50efad7518a2a349ba80041b5808"
+    },
+    {
+      "path": "src/functions/utilities/shape.c",
+      "size": 2091,
+      "sha256": "60bc4bfbe8035f7deee6bd0c0155d037422be398bbec7a7df653cf6490e83958"
+    },
+    {
+      "path": "src/functions/utilities/shape.h",
+      "size": 1672,
+      "sha256": "0cc6459d78c70412073239e3eb76f9cf01a05bd36e756c056c3c0e742f74d3d7"
+    },
+    {
+      "path": "src/runtime/context.h",
+      "size": 1563,
+      "sha256": "33e0b17b138aa251d81ea567afeaca37bc8b0b3fec919ef6bce7325802fa4020"
+    },
+    {
+      "path": "src/runtime/function_context.c",
+      "size": 131198,
+      "sha256": "f79fb13c21126d91e34dcf9cc00abf53b1981bb6756ac96cd3dabd06b114c5f1"
+    },
+    {
+      "path": "src/runtime/runtime.c",
+      "size": 12495,
+      "sha256": "fe480d1959a1c27b3e8ebb7b9dbe6dac66585ec7cab3d735e17f1a89f3080d33"
+    },
+    {
+      "path": "src/runtime/runtime_internal.c",
+      "size": 2069,
+      "sha256": "b5d99f0614b2191dd18192ca5527da1e8acec20fd417005cdcae926b66f1d6c8"
+    },
+    {
+      "path": "src/runtime/runtime_internal.h",
+      "size": 2693,
+      "sha256": "79ec5dd96b5864d993368922b5a0c2b6795016b1b9f97bb050f2f1b8bb0809e0"
+    }
+  ],
+  "adapted_documents": [
+    {
+      "path": "README.md",
+      "size": 2149,
+      "sha256": "89678fb0c4eca0f2da77a2c7e56a4f8c9ddfa02848cef0448d51d14688a9db65",
+      "upstream_size": 2033,
+      "upstream_sha256": "24e45d7750288cd6717ea36558d7711703fa0d3060afb08c583f7faa7663b1a1",
+      "change": "Identify excluded upstream CLI/generators and point build instructions to the retained LMX integration. Original copyright and Apache-2.0 notice preserved."
+    }
+  ],
+  "removed_files_report": "../../../../docs/c99_archive/THIRD_PARTY_REMOVED_2026-11-30.json"
+}

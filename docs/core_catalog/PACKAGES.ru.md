@@ -1,6 +1,6 @@
 # Пакеты C API
 
-Первичный план: [package_plan.lmx](package_plan.lmx). [Компактный формат](CATALOG_FORMAT.ru.md). Полные объявления и каждый вариант сохранены в LMX; большие JSON/C-проекции создаются по запросу.
+Первичный план: [package_plan.lmx](package_plan.lmx). Все объявления и варианты сохранены в LMX.
 
 | Пакет | Кандидаты функций | Все записи |
 |---|---:|---:|
@@ -18,7 +18,7 @@
 | `db` | 45 | 47 |
 | `db\document` | 936 | 2128 |
 | `db\flash` | 32 | 44 |
-| `db\redis` | 310 | 517 |
+| `db\redis` | 305 | 512 |
 | `db\sql` | 592 | 712 |
 | `db\sql\vector` | 3 | 28 |
 | `document\binary` | 1170 | 1441 |
@@ -68,6 +68,7 @@
 | `math\transform` | 131 | 135 |
 | `ml` | 398 | 441 |
 | `ml\embedding` | 2 | 2 |
+| `ml\nnabla` | 213 | 714 |
 | `net` | 868 | 2279 |
 | `net\can` | 26 | 32 |
 | `net\discovery` | 44 | 51 |
@@ -159,7 +160,7 @@
 | [control_extra:pid](reference/control_extra_pid.md) | 2 | 2 |
 | [core_helpers:ryu](reference/core_helpers_ryu.md) | 12 | 12 |
 | [core_helpers:tlsf](reference/core_helpers_tlsf.md) | 20 | 21 |
-| [databases:hiredis](reference/databases_hiredis.md) | 288 | 493 |
+| [databases:hiredis](reference/databases_hiredis.md) | 283 | 488 |
 | [databases:mongo_c_driver](reference/databases_mongo_c_driver.md) | 1258 | 2466 |
 | [documents:cgltf](reference/documents_cgltf.md) | 39 | 206 |
 | [documents:ezxml](reference/documents_ezxml.md) | 19 | 28 |
@@ -230,6 +231,7 @@
 | [network_extra:cares](reference/network_extra_cares.md) | 139 | 206 |
 | [network_extra:libevent](reference/network_extra_libevent.md) | 461 | 579 |
 | [network_extra:mdns](reference/network_extra_mdns.md) | 44 | 51 |
+| [nnabla_c_runtime:nnabla_c_runtime](reference/nnabla_c_runtime_nnabla_c_runtime.md) | 213 | 714 |
 | [nnom:nnom](reference/nnom_nnom.md) | 244 | 267 |
 | [numeric_extra:cminpack](reference/numeric_extra_cminpack.md) | 25 | 33 |
 | [numeric_extra:fp16](reference/numeric_extra_fp16.md) | 10 | 10 |
@@ -288,4 +290,6 @@
 | [xlsxio:minizip](reference/xlsxio_minizip.md) | 60 | 77 |
 | [xlsxio:xlsxio](reference/xlsxio_xlsxio.md) | 35 | 40 |
 
-Коллизии сохраняют отдельные backend API: `component__symbol`, а при повторной коллизии добавляется полный стабильный ID. Таблица исключений — [publication.lmx](publication.lmx). Ни одно совпавшее имя не объединяет договоры или реализации.
+Коллизии сохраняют разные backend API. [План публикации](publication.lmx) не регистрирует методы в runtime.
+
+NNabla: только реализованные символы выбранного CPU-профиля получают LMX c.* черновики; экспортируемые заглушки остаются метаданными.

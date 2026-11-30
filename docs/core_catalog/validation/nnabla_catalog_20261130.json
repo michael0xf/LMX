@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "ROUNDTRIP_AND_SOURCE_CHECKS_PASS",
+  "component": "nnabla_c_runtime:nnabla_c_runtime",
+  "commit": "8ca090d0ca3e1bf36beec897bde83872ff8f438d",
+  "source_manifest_sha256": "7413cf626c93bec9045b9c6bbf7c61a13e373e409c9cd622ba955c8df07b6b52",
+  "native_symbol_report_sha256": "b6e88e5070ece1830e68fa414afb50700c1757c8323f964c30df5b359edbe04b",
+  "entries": 714,
+  "classifications": {
+    "callback": 6,
+    "function": 708
+  },
+  "selected_callables": 213,
+  "availability_counts": {
+    "callback_contract": 6,
+    "selected_cpu_symbol_observed": 213,
+    "not_built_nnabla_implemented_profile": 495
+  },
+  "typed_facades": 212,
+  "direct_scalar": 1,
+  "parameters": 728,
+  "source_scalar_aliases": 2,
+  "preserved_component_files": 540,
+  "total_components": 181,
+  "total_entries": 54975,
+  "lmx_runtime": "NOT_RUN",
+  "static_checks": [
+    {
+      "file": "docs/core_catalog/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/adapter_plans/nnabla_c_runtime_nnabla_c_runtime.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.lm3",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 213
+    },
+    {
+      "file": "docs/core_catalog/types/nnabla_models.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    }
+  ],
+  "generator_inputs": {
+    "tools/add_nnabla_catalog.py": "8c0af03d1889ab5bcc0f47ac31b0dcf90568d944f494edc2d5d208b85c9c5193",
+    "tools/build_c_catalog.py": "0b728fe07c9061cac8878b6cd50e24c9e497acc58c01a09a61b971e6e0b50e4d",
+    "tools/build_adapter_drafts.py": "e3ea275b9dabda58c89ee225e124520fb7491a7eb084eb97714940a458b9d30c",
+    "tools/extract_inventory.py": "0f25a175069f77e4d4950d4477a999bc983645dcec327bf83eba3ca889cdbb69"
+  },
+  "limits": [
+    "Selected native symbol and source implementation observations are not all-operation tests",
+    "Static LMX validation is not P0 or L3 execution",
+    "Existing component artifacts are preserved; historical native tests keep their original scope"
+  ]
+}

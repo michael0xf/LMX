@@ -39,6 +39,7 @@ TABLE_COLUMNS = {
     "Entries": ("symbol", "signature", "sourcePath", "sourceLine", "callable", "mode", "binding", "preparedBinding", "cGate", "arguments", "return", "profile", "requirements"),
 }
 PREFIXES = {"Types": "t", "Parameters": "a", "Returns": "r", "Profiles": "p"}
+SOURCE_PARAMETER_FLAGS = ("pointer", "array", "callback", "variadic", "name_in_source", "semantic_role", "resource_kind", "resource_backend")
 
 
 def scalar_aliases(component, project):
@@ -178,15 +179,83 @@ def pointer_contract(abi):
 
 
 def parameter_contract(entry):
-    if not catalog.is_callable(entry):
-        return "NON_CALLABLE_METADATA"
-    if entry["classification"] in {"function", "static_inline", "static_header_function", "generated_function", "platform_function"}:
-        if re.search(r"\b" + re.escape(entry["name"]) + r"\s*\(\s*\)", entry.get("signature") or ""):
-            return "UNSPECIFIED_C99_REQUIRES_DEFINITION"
-        if any(p.get("variadic") for p in entry.get("parameters", [])):
-            return "VARIADIC_PROTOTYPE_REQUIRES_FINITE_SPECIALIZATION"
-        return "SOURCE_PROTOTYPE_REQUIRES_SELECTED_ABI"
-    return "NON_FUNCTION_CALLABLE_CONTRACT_REQUIRES_REVIEW"
+    return catalog.parameter_contract(entry)
+
+
+def adapter_route(entry):
+    """Derive executable targets from the C census, never from edited plans."""
+    callable_ = catalog.is_callable(entry)
+    direct = callable_ and catalog.direct_scalar(entry)
+    prepared = catalog.method_path(entry) if callable_ else ""
+    return {"callable": callable_,
+            "adapter_mode": "direct_scalar" if direct else "typed_prepared_gate" if callable_ else "metadata_only",
+            "binding_path": prepared if direct else "C99Typed_" + entry["id"] + "\\invoke" if callable_ else "",
+            "prepared_binding_path": prepared,
+            "c_gate": "c." + ((entry.get("abi_symbol") or entry["name"]) if direct else catalog.shim_name(entry)) if callable_ else ""}
+
+
+def declaration_profile(entry, placement):
+    callable_ = catalog.is_callable(entry)
+    direct = callable_ and catalog.direct_scalar(entry)
+    disposition = entry.get("ffi_disposition", "")
+    unavailable = (disposition == "unimplemented_declaration_contract"
+                   or entry.get("availability", "").startswith(("outside_selected_", "not_built_"))
+                   or entry.get("availability") in {"unimplemented", "declared_unimplemented", "application_implementation_required"})
+    # An unavailable function remains unavailable when publication is also
+    # disabled (NNabla's selected implementation set is one example). Callback
+    # typedefs and metadata-only macros still have no candidate call gate.
+    function = entry["classification"] in {"function", "static_inline", "static_header_function", "generated_function", "platform_function"}
+    status = "UNAVAILABLE_IN_SELECTED_PROFILE" if unavailable and (callable_ or function) else "METADATA_ONLY" if not callable_ else "DIRECT_SCALAR_DRAFT_NOT_RUN" if direct else "TYPED_ADAPTER_DRAFT_NOT_RUN"
+    parameter_kind = parameter_contract(entry)
+    return {"classification": entry["classification"], "availability": entry.get("availability", ""),
+            "conditions": entry.get("conditions", []), "variant_count": entry.get("variant_count", 1),
+            "ffi_disposition": disposition, "canonical_header": entry.get("canonical_header", ""),
+            "targets": entry.get("targets", []), "abi_symbol": entry.get("abi_symbol", entry["name"]),
+            "parameter_contract": parameter_kind,
+            "unresolved": bool(entry.get("unresolved")), "status": status,
+            "package": placement["package"], "primary_model": placement["primaryModel"],
+            "native_gate_status": "REFUSE_UNTIL_FULL_PROTOTYPE_OR_DEFINITION" if parameter_kind == "UNSPECIFIED_C99_REQUIRES_DEFINITION" else "REQUIRES_DECLARATION_PROFILE_AND_OPERATION_REVIEW" if callable_ else "NO_CALL_GATE"}
+
+
+def plan_contract_errors(plan, source, placement):
+    """Check the executable route/admission as well as declaration spelling.
+
+    A stale plan must not redirect a facade to a different prepared entry or
+    restore a formerly direct call after its source profile was withdrawn.
+    Retained typedef and ABI evidence is not recomputed without source headers.
+    """
+    errors = []
+    for key, source_key in (("symbol", "name"), ("signature", "signature"),
+                            ("source", "source"), ("component", "component")):
+        if plan.get(key) != source.get(source_key, ""):
+            errors.append("plan/census mismatch in " + key)
+    for key, expected in adapter_route(source).items():
+        if plan.get(key) != expected:
+            errors.append("plan/census route mismatch in " + key)
+    expected_profile = declaration_profile(source, placement)
+    for key, expected in expected_profile.items():
+        if plan.get("profile", {}).get(key) != expected:
+            errors.append("plan/census profile mismatch in " + key)
+    for key in ("classification", "availability", "conditions", "variant_count", "status"):
+        if plan.get(key) != expected_profile[key]:
+            errors.append("plan/census mismatch in " + key)
+    source_parameters = source.get("parameters", [])
+    if len(plan.get("parameters", [])) != len(source_parameters):
+        errors.append("plan/census arity mismatch")
+    for i, (parameter, src) in enumerate(zip(plan.get("parameters", []), source_parameters)):
+        expected_flags = {k: src[k] for k in SOURCE_PARAMETER_FLAGS if k in src}
+        if (parameter.get("position") != i or parameter.get("c_name") != src.get("name", "")
+                or parameter.get("c_type") != src.get("c_type")
+                or parameter.get("declaration") != src.get("declaration", "")
+                or parameter.get("source_flags") != expected_flags):
+            errors.append("plan/census parameter mismatch at " + str(i))
+    names = [p.get("lmx_name", "") for p in plan.get("parameters", [])]
+    if (len(set(names)) != len(names)
+            or any(not re.fullmatch(r"[A-Za-z_]\w*", name) or name in {"context", "request"} for name in names)):
+        errors.append("invalid or colliding typed formal name")
+    if plan.get("return", {}).get("c_type") != source.get("return_type"):
+        errors.append("plan/census return declaration mismatch")
+    return errors
 
 
 def make_plan(entry, placement, aliases):
@@ -209,18 +278,15 @@ def make_plan(entry, placement, aliases):
             "lmx_type": abi["lmx_type"], "abi": abi,
             "direction": "contract_required" if pointerlike else "value",
             "semantic_model": semantic, "requirements": requirements,
-            "source_flags": {k: source[k] for k in ("pointer", "array", "callback", "variadic", "name_in_source", "semantic_role", "resource_kind", "resource_backend") if k in source}})
+            "source_flags": {k: source[k] for k in SOURCE_PARAMETER_FLAGS if k in source}})
     ret_abi = abi_plan(entry.get("return_type"), entry["component"], aliases)
     ret_model = semantic_model({"c_type": entry.get("return_type")}, placement["primaryModel"])
     if ret_model["converter"] == "callback_trampoline" and ret_abi["kind"] != "callback":
         ret_model = {"lmx_type": ret_abi["lmx_type"], "converter": ret_abi["conversion"],
                      "requirement": "exact declarator overrides historical pointer-star callback heuristic"}
     ret_abi["lmx_type"] = type_requirement(ret_abi, ret_model)
-    callable_ = catalog.is_callable(entry)
-    direct = callable_ and catalog.direct_scalar(entry)
-    prepared = catalog.method_path(entry) if callable_ else ""
-    binding = prepared if direct else "C99Typed_" + entry["id"] + "\\invoke" if callable_ else ""
-    gate = "c." + ((entry.get("abi_symbol") or entry["name"]) if direct else catalog.shim_name(entry)) if callable_ else ""
+    route = adapter_route(entry)
+    callable_, direct = route["callable"], route["adapter_mode"] == "direct_scalar"
     requirements = ["actual selected header/ABI/build profile must admit this exact declaration"]
     parameter_kind = parameter_contract(entry)
     if parameter_kind == "UNSPECIFIED_C99_REQUIRES_DEFINITION":
@@ -235,22 +301,10 @@ def make_plan(entry, placement, aliases):
         requirements.append("select one compatible declaration variant from canonical source entry")
     if any(p["abi"]["kind"] == "variadic" for p in parameters):
         requirements.append("bind a finite typed varargs specialization with C default promotions")
-    disposition = entry.get("ffi_disposition", "")
-    unavailable = disposition == "unimplemented_declaration_contract" or entry.get("availability", "").startswith(("outside_selected_", "not_built_")) or entry.get("availability") in {"unimplemented", "declared_unimplemented", "application_implementation_required"}
-    status = "METADATA_ONLY" if not callable_ else "UNAVAILABLE_IN_SELECTED_PROFILE" if unavailable else "DIRECT_SCALAR_DRAFT_NOT_RUN" if direct else "TYPED_ADAPTER_DRAFT_NOT_RUN"
-    profile = {"classification": entry["classification"], "availability": entry.get("availability", ""),
-        "conditions": entry.get("conditions", []), "variant_count": entry.get("variant_count", 1),
-        "ffi_disposition": disposition, "canonical_header": entry.get("canonical_header", ""),
-        "targets": entry.get("targets", []), "abi_symbol": entry.get("abi_symbol", entry["name"]),
-        "parameter_contract": parameter_kind,
-        "unresolved": bool(entry.get("unresolved")), "status": status,
-        "package": placement["package"], "primary_model": placement["primaryModel"],
-        "native_gate_status": "REFUSE_UNTIL_FULL_PROTOTYPE_OR_DEFINITION" if parameter_kind == "UNSPECIFIED_C99_REQUIRES_DEFINITION" else "REQUIRES_DECLARATION_PROFILE_AND_OPERATION_REVIEW" if callable_ else "NO_CALL_GATE"}
+    profile = declaration_profile(entry, placement)
     return {"format": FORMAT, "id": entry["id"], "component": entry["component"],
         "symbol": entry["name"], "signature": entry.get("signature", ""), "source": entry["source"],
-        "callable": callable_, "adapter_mode": "direct_scalar" if direct else "typed_prepared_gate" if callable_ else "metadata_only",
-        "binding_path": binding, "prepared_binding_path": prepared, "c_gate": gate,
-        "status": status, "parameters": parameters,
+        **route, "status": profile["status"], "parameters": parameters,
         "return": {"c_type": entry.get("return_type"), "lmx_type": ret_abi["lmx_type"], "abi": ret_abi,
                    "semantic_model": ret_model, "requirements": ["native return status is not automatically bridge success", "borrowed/owned pointer results require copy/transfer and exact release policy"] if pointer_contract(ret_abi) else []},
         "profile": profile, "blockers": requirements,
@@ -301,41 +355,74 @@ def encode_component(component, plans):
 
 def _read_component(path):
     tables, rows, component, table = {name: [] for name in PREFIXES}, [], None, None
+    format_, chunk_size, columns, sections, identities = None, None, set(), set(), set()
     for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.fullmatch(r"    \[\]char: format (.*)", line)
+        if m:
+            if format_ is not None:
+                raise ValueError("Duplicate adapter plan format: " + str(path))
+            format_ = catalog.NativeReader(m[1]).read()
+        m = re.fullmatch(r"    int: tableChunkSize (.*)", line)
+        if m:
+            if chunk_size is not None:
+                raise ValueError("Duplicate adapter plan chunk size: " + str(path))
+            chunk_size = catalog.NativeReader(m[1]).read()
         m = re.fullmatch(r"    \[\]char: component (.*)", line)
         if m:
+            if component is not None:
+                raise ValueError("Duplicate adapter plan component: " + str(path))
             component = catalog.NativeReader(m[1]).read()
         m = re.fullmatch(r"    ([A-Za-z]+):", line)
         if m:
             table = m[1]
+            if table not in set(TABLE_COLUMNS) | {"Columns"} or table in sections:
+                raise ValueError("Unknown or duplicate adapter plan section: " + str(path))
+            sections.add(table)
             continue
         m = re.fullmatch(r"        @: (\w+) (.*)", line)
         if not m:
             continue
         value = catalog.NativeReader(m[2]).read()
         if table == "Columns":
-            if m[1] not in TABLE_COLUMNS or value != TABLE_COLUMNS[m[1]]:
+            if m[1] not in TABLE_COLUMNS or m[1] in columns or value != TABLE_COLUMNS[m[1]]:
                 raise ValueError("Unknown adapter plan column schema: " + str(path))
+            columns.add(m[1])
         elif table in tables:
             if m[1] != PREFIXES[table] + str(len(tables[table]) // CHUNK) or len(tables[table]) % CHUNK or not 1 <= len(value) <= CHUNK:
                 raise ValueError("Noncontiguous adapter plan pool: " + str(path))
             tables[table].extend(value)
         elif table == "Entries":
+            if m[1] in identities:
+                raise ValueError("Duplicate adapter plan identity: " + m[1])
+            identities.add(m[1])
             rows.append((m[1], value))
     if not component:
         raise ValueError("Missing component: " + str(path))
+    if (format_ != FORMAT or chunk_size != CHUNK or columns != set(TABLE_COLUMNS)
+            or sections != set(TABLE_COLUMNS) | {"Columns"}):
+        raise ValueError("Incomplete or unsupported adapter plan schema: " + str(path))
+
+    def get(table_name, index):
+        # Python's negative indexing must never turn a malformed foreign key
+        # into a valid but unrelated parameter, return type or admission row.
+        if type(index) is not int or not 0 <= index < len(tables[table_name]):
+            raise ValueError("Invalid " + table_name + " reference " + repr(index) + ": " + str(path))
+        return tables[table_name][index]
+
     for eid, row in rows:
         symbol, signature, source_path, source_line, callable_, mode, binding, prepared, gate, indices, ret_index, profile_index, blockers = row
+        if type(callable_) is not int or callable_ not in (0, 1):
+            raise ValueError("Invalid callable flag: " + eid)
         parameters = []
         for i, index in enumerate(indices):
-            name, lmx_name, declaration, type_index, direction, semantic, requirements, flags = tables["Parameters"][index]
-            abi = catalog.unpack(tables["Types"][type_index])
+            name, lmx_name, declaration, type_index, direction, semantic, requirements, flags = get("Parameters", index)
+            abi = catalog.unpack(get("Types", type_index))
             parameters.append({"position": i, "c_name": name, "lmx_name": lmx_name, "declaration": declaration,
                 "c_type": abi["source_c_type"], "lmx_type": abi["lmx_type"], "abi": abi,
                 "direction": direction, "semantic_model": catalog.unpack(semantic), "requirements": list(requirements), "source_flags": catalog.unpack(flags)})
-        type_index, semantic, requirements = tables["Returns"][ret_index]
-        abi = catalog.unpack(tables["Types"][type_index])
-        profile = catalog.unpack(tables["Profiles"][profile_index])
+        type_index, semantic, requirements = get("Returns", ret_index)
+        abi = catalog.unpack(get("Types", type_index))
+        profile = catalog.unpack(get("Profiles", profile_index))
         yield {"format": FORMAT, "id": eid, "component": component, "symbol": symbol, "signature": signature,
             "source": {"path": source_path, "line": source_line}, "callable": bool(callable_), "adapter_mode": mode,
             "binding_path": binding, "prepared_binding_path": prepared, "c_gate": gate, "status": profile["status"],
@@ -528,19 +615,10 @@ def generate_bindings_only(root):
             if eid in seen:
                 raise ValueError("Duplicate typed plan identity: " + eid)
             seen.add(eid)
-            source, _ = component.decode_entry(eid, component.entries[eid])
-            for key, source_key in (("symbol", "name"), ("signature", "signature"),
-                                    ("source", "source"), ("component", "component")):
-                if plan[key] != source.get(source_key, ""):
-                    raise ValueError(eid + ": plan/census mismatch in " + key)
-            source_parameters = source.get("parameters", [])
-            if (plan["callable"] != catalog.is_callable(source)
-                    or plan["return"]["c_type"] != source.get("return_type")
-                    or len(plan["parameters"]) != len(source_parameters)
-                    or any(p["c_type"] != s.get("c_type")
-                           or p["declaration"] != s.get("declaration", "")
-                           for p, s in zip(plan["parameters"], source_parameters))):
-                raise ValueError(eid + ": plan/census declaration mismatch")
+            source, placement = component.decode_entry(eid, component.entries[eid])
+            errors = plan_contract_errors(plan, source, placement)
+            if errors:
+                raise ValueError(eid + ": " + "; ".join(errors))
         target = root / "bindings" / (component.ci + ".lm3")
         text = catalog.binding_text(component) + typed_facades(plans)
         outputs.append((target, text))

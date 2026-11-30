@@ -1076,7 +1076,7 @@ C99Typed_capi_629408f068cd8c4f:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_isocline\capi_629408f068cd8c4f(request := request)
 
-# capi_2ba5b3b835203e44 | ic_completion_input | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_2ba5b3b835203e44 | ic_completion_input | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_2ba5b3b835203e44:
     @: context
     @BridgeAbi\Pointer: arg_cenv
@@ -1364,7 +1364,7 @@ C99Typed_capi_500d39e44a73e125:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_isocline\capi_500d39e44a73e125(request := request)
 
-# capi_657f2b3320c8eced | ic_init_custom_alloc | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_657f2b3320c8eced | ic_init_custom_alloc | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_657f2b3320c8eced:
     @: context
     @BridgeAbi\Callback: arg__malloc

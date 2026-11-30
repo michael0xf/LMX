@@ -1,4 +1,4 @@
-# Решения о составе — 26 ноября 2026
+# Решения о составе — 30 ноября 2026
 
 Точное состояние поставки фиксируется в
 [SOURCES.json](../../third_party/lmx_c99_compact/SOURCES.json). Основные
@@ -94,3 +94,9 @@ LMX сохраняет собственную семантику данных, �
 [NetSurf](../../third_party/lmx_c99_compact/extensions/netsurf_extra/README.md),
 [HDF5](../../third_party/lmx_c99_compact/extensions/scientific_hdf5/README.ru.md),
 [PnetCDF](../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/README.ru.md).
+
+## NNabla C Runtime
+
+Добавлен `sony/nnabla-c-runtime` v1.38.0, commit `8ca090d0ca3e1bf36beec897bde83872ff8f438d`. Это самостоятельный C99 runtime для inference, Apache-2.0; большой Python/C++ стек NNabla не переносится в зависимости сборки. Репозиторий upstream архивирован; зафиксированные источники и generated headers остаются самодостаточными для локальной сборки.
+
+Сохраняются исходные vendor bytes и отдельные адаптации в build view. Список реализованных kernels, явных upstream-заглушек и реально выполненных проверок разделён. NNB — подготовленное внешним конвертером представление NNabla; включение runtime не означает прямой импорт ONNX или полную поддержку операторов NNabla Python.

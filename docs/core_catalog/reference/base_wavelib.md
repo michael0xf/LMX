@@ -19,3 +19,22 @@ CMake: `LMX::wavelib`.
 ## Типизированные черновики 2026-11-29
 
 [Планы параметров и результата](../adapter_plans/base_wavelib.lmx) описывают все **69** записи этого компонента. Для **69** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+
+## Уточнение native-допуска — 30 ноября 2026
+
+В выбранной сборке 12 сохранённых деклараций этого компонента не предоставляют вызываемую реализацию. Они остаются в каталоге с прежними ID и C-сигнатурами; native shim возвращает `LMXC_REVIEW_REQUIRED` и не содержит включаемой ветки вызова недоступной функции.
+
+- `denoise`: `declared_unimplemented`.
+- `denoise_free`: `declared_unimplemented`.
+- `denoise_init`: `declared_unimplemented`.
+- `getDWTRecCoeff`: `declared_unimplemented`.
+- `mad`: `declared_unimplemented`.
+- `modwtshrink`: `declared_unimplemented`.
+- `setDenoiseMethod`: `declared_unimplemented`.
+- `setDenoiseParameters`: `declared_unimplemented`.
+- `setDenoiseWTExtension`: `declared_unimplemented`.
+- `setDenoiseWTMethod`: `declared_unimplemented`.
+- `sureshrink`: `declared_unimplemented`.
+- `visushrink`: `declared_unimplemented`.
+
+Точные исходные позиции, причины и ссылки на реализацию/выбранный профиль: [реестр допуска](../validation/native_admission_findings_20261130.json). Отсутствие символа в одной библиотеке само по себе не было основанием для этого решения: header-only, macro и платформенные варианты проверялись отдельно. Будущий иной профиль требует собственной проверки. Исполнение LMX остаётся `NOT_RUN`.

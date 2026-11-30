@@ -94,5 +94,9 @@ int lmx_catalog_write_none(lmx_catalog_frame *);
  * ordinary callback uses an admitted ordinary LMX call and returns its actual
  * result to C. Message exchange occurs only when explicitly requested by the
  * program; it is not an automatic replacement for a callback or its return.
+ * Ordinary reentry may replace formals in active LMX DATA. Capture this call's
+ * selected entry, values, output destinations and cleanup identity in CODE
+ * locals/its own native frame before entry; never recover them from shared
+ * DATA after a callback. A nested call receives a separate temporary frame.
  * Review-required is not a successful C result and must never be swallowed. */
 #endif

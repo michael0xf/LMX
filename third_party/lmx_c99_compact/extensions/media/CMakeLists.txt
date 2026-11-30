@@ -8,6 +8,9 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(_media_vendor "${LMX_VENDOR_DIR}")
 set(_media_generated "${CMAKE_CURRENT_BINARY_DIR}/generated")
 file(MAKE_DIRECTORY "${_media_generated}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_views.py"
+  "${_media_vendor}/tinysoundfont/tml.h")
 execute_process(
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_views.py"
           "${_media_vendor}" "${_media_generated}"
@@ -56,7 +59,12 @@ if(UNIX)
   target_link_libraries(lmx_media_minimp3 PUBLIC m)
 endif()
 lmx_media_static(tinysoundfont adapters/tinysoundfont.c "${_media_vendor}/tinysoundfont")
+target_sources(lmx_media_tinysoundfont PRIVATE adapters/tinymidiloader.c)
+# Consumers must see exactly the same named C99 message payload as the library.
+target_include_directories(lmx_media_tinysoundfont BEFORE PUBLIC
+  "${_media_generated}/tinysoundfont")
 add_library(LMX::tsf ALIAS lmx_media_tinysoundfont)
+add_library(LMX::tml ALIAS lmx_media_tinysoundfont)
 if(UNIX)
   target_link_libraries(lmx_media_tinysoundfont PUBLIC m)
 endif()
@@ -96,4 +104,12 @@ lmx_c99_target(lmx_media)
 
 if(BUILD_TESTING)
   include(cmake/Tests.cmake OPTIONAL)
+endif()
+if(LMX_BUILD_CATALOG_CHECKS)
+  add_executable(lmx_media_midi_check tests/midi_check.c)
+  lmx_c99_target(lmx_media_midi_check)
+  target_link_libraries(lmx_media_midi_check PRIVATE LMX::tml)
+  add_test(NAME media.midi_load_and_release COMMAND lmx_media_midi_check
+    "${CMAKE_CURRENT_BINARY_DIR}/midi-regression.mid")
+  set_tests_properties(media.midi_load_and_release PROPERTIES TIMEOUT 15)
 endif()

@@ -1,13 +1,13 @@
 # LMX: compact C99 library collection
 
-[Русский](README_RU.md) · Edition of **26 November 2026**
+[Русский](README_RU.md) · Edition of **30 November 2026**
 
 This README is intended for the root of `lmx_c99_compact`, next to [CMakeLists.txt](CMakeLists.txt). The collection contains the component entries listed in **SOURCES.json**, with every library group enabled by default. It provides sources, CMake targets, adapters, examples, and tests for use with LMX or another application. The LMX compiler, its FFI, and its graphical Manager are not included.
 
 
 ## Update: complete collection and LMX catalogue
 
-The current collection has **180 components**. The primary API inventory and proposed LMX packages are in [docs/core_catalog](../../docs/core_catalog/README.ru.md). The [26 November verification](../../docs/c99_archive/VERIFICATION_2026-11-26.json) records the full retained-source build and **138/138 passing checks**.
+The current collection has **181 components**, including NNabla C Runtime 1.38.0. The primary API inventory and proposed LMX packages are in [docs/core_catalog](../../docs/core_catalog/README.ru.md). The [26 November verification](../../docs/c99_archive/VERIFICATION_2026-11-26.json) records the previous **180-component** build and **138/138 passing checks**. The current source tree has passed a fresh [headless build with 147/147 CTest checks](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json) after pruning. The default graphics-enabled profile and [NNabla sanitizer verification](extensions/nnabla_c_runtime/VERIFICATION.json) keep their separate scopes.
 
 | Added group | Contents | Targets |
 |---|---|---|
@@ -20,13 +20,19 @@ Existing matio 1.6.0 now includes MAT7.3 through HDF5. **netCDF-5 / CDF-5** is e
 
 The scientific adapters require an **MPI C SDK**; PnetCDF requires POSIX shell, make and m4. MPI itself is external. C99 is verified on Linux/GCC for this edition. The one-rank MPI I/O checks are real; two-rank checks remain available but could not run under this host IPC restrictions. HDF5 HL calls need serialization, as documented in its adapter.
 
+## NNabla C Runtime
+
+The pinned stable release is **v1.38.0**, commit `8ca090d0ca3e1bf36beec897bde83872ff8f438d`, under Apache-2.0. Retained C99 sources and generated upstream headers build without Python or C++; the computation library depends on the standard C math library. An external NNabla converter prepares NNB models; this target does not directly import ONNX.
+
+The [API profile](extensions/nnabla_c_runtime/api_profile.json) distinguishes implemented functions from upstream stubs. A declaration or exported stub is not proof of operator support. The [inference example](examples/collection/nnabla_c_runtime_inference.c) links the same target.
+
 ## Start here
 
 - [Complete C99 capability catalog](../../docs/c99_archive/CATALOG.ru.md) — component role, version, license and source.
 - [External format capabilities](../../docs/c99_archive/FORMAT_GUIDE.ru.md) — readers, writers and selected profile limits.
 - [Current verification](../../docs/c99_archive/VERIFICATION.json) and [sizes](../../docs/c99_archive/SIZES.json).
 - [SOURCES.json](SOURCES.json) — the complete component list, pinned versions/commits, source URLs, and license paths.
-- [Examples and run commands](examples/README_RU.md) — 26 complete demonstration programs; guide in Russian.
+- [Examples and run commands](examples/README_RU.md) — 27 complete demonstration programs; guide in Russian.
 - [Upstream example index](examples/UPSTREAM_INDEX_RU.md) and [detailed provenance index](examples/UPSTREAM_SOURCES.json).
 - [Check index](examples/checks/INDEX_RU.md) — selected unit/integration tests.
 - [Short guide to calling C from actors](examples/reference/C_FFI_QUICK_RU.md).
@@ -62,7 +68,7 @@ Sources were selected file by file from the full collection, then checked throug
 | Precision arithmetic and integration | LibTomMath, MPDecimal; CQUADPACK, Stroud, Sparse Grid HW, Sobol | [Precision arithmetic](cmake/Precision.cmake), [quadrature](cmake/Quadrature.cmake); shared `LMX::math` |
 | Networking and system utilities | dyad, ENet, libssh2, Monocypher, miniz, LZ4, microtar, jsmn, cJSON, tinydir, TinyCThread, libvterm | `LMX::systems`; [rules](extensions/systems/CMakeLists.txt) |
 | Graphics and images | Sokol renderer, Nuklear, microui, Olive.c; QOI, LodePNG, libspng, tPNG, TJpgDec, NanoJPEG, gifdec, msf_gif | `LMX::graphics`, `LMX::sokol`; [rules](extensions/graphics/CMakeLists.txt) |
-| Audio and video | miniaudio, dr_wav/dr_mp3/dr_flac, minimp3, jo_mp1, TinySoundFont, pl_mpeg, jo_mpeg, jo_gif, minih264, nestegg, h264bsd, libwebp with mux/demux | `LMX::media`; [rules](extensions/media/CMakeLists.txt) |
+| Audio and video | miniaudio, dr_wav/dr_mp3/dr_flac, minimp3, jo_mp1, TinySoundFont + TinyMidiLoader, pl_mpeg, jo_mpeg, jo_gif, minih264, nestegg, h264bsd, libwebp with mux/demux | `LMX::media`; [rules](extensions/media/CMakeLists.txt) |
 | Documents and models | PDFGen, md4c, Gumbo, yxml, ezXML, tomlc99, libyaml, cgltf, fast_obj | `LMX::documents`; [rules](extensions/documents/CMakeLists.txt) |
 | Archives and binary formats | kuba zip, Zstandard, LZMA SDK C decoders, CMP, MPack, nanopb runtime | `LMX::archives`; [rules](extensions/archives/CMakeLists.txt) |
 | XLSX | xlsxio, Expat, classic MiniZip from zlib | `LMX::xlsxio`; [rules](extensions/xlsxio/CMakeLists.txt) |
@@ -79,6 +85,7 @@ Sources were selected file by file from the full collection, then checked throug
 | Satellite orbits | C SGP4/TLE implementation from aholinch/sgp4 | `LMX::orbits`, `LMX::sgp4`; [rules](extensions/orbits/CMakeLists.txt) |
 | CPU neural networks | Genann, KANN with autodiff and reader, Tinn, afan Neural-Network | `LMX::genann`, `LMX::kann`, `LMX::kann_data`, `LMX::tinn`, `LMX::afan_neural_network` |
 | Quantized inference | NNoM scalar core, q7/q15 | `LMX::mlp_nnom`, `LMX::nnom`; [rules](extensions/nnom/CMakeLists.txt) |
+| NNabla inference | C99 CPU kernels and execution of prepared NNB models | `LMX::nnabla_c_runtime`; [profile and limits](extensions/nnabla_c_runtime/README.ru.md) |
 
 Component entries, CMake targets, and static archives are different counting units. Shared dependencies, including zlib, cglm, and KissFFT, are not added as independent copies of the same implementation. The exact contents are pinned in [SOURCES.json](SOURCES.json).
 
@@ -99,7 +106,7 @@ Exact profiles and metadata are local to the extension directories.
 - **CMake 3.26+**, a C99 compiler, linker/archiver, and system C headers. GCC and Clang have been checked. The root project uses only `LANGUAGES C`, `C_STANDARD=99`, `C_STANDARD_REQUIRED=ON`, and `C_EXTENSIONS=OFF`; strict mode adds `-pedantic-errors` for GCC/Clang.
 - **Python 3.8+** for adapters; **POSIX/MSYS2 `sh` and GNU Make** for libsodium and source builds of libpq. Use a single-config generator: **Ninja** or **Unix Makefiles**. These two adapters do not support multi-config generators.
 - **Building libpq from source** requires Bison, Flex, Perl, GNU m4, and `nm`; the Windows source branch also needs `windres`. A compatible prebuilt Windows x64/MSVCRT DLL is selected before PostgreSQL-specific host tools are searched for. The generated `configure` is retained; Autoconf/Automake do not need to be rerun.
-- Graphics needs the SDK for the selected backend: OpenGL, OpenGL ES 3, or Vulkan. The validated Linux configuration uses the system `OpenGL::OpenGL`; Android GLES3 uses NDK `GLESv3` and `log`.
+- With `LMX_HEADLESS=OFF` (the default), graphics needs the SDK for the selected backend: OpenGL, OpenGL ES 3, or Vulkan. `LMX_HEADLESS=ON` excludes the native graphics backends and their SDK lookup. The validated Linux configuration uses the system `OpenGL::OpenGL`; Android GLES3 uses NDK `GLESv3` and `log`.
 
 No dependencies are downloaded during configuration or building. Compilers, SDKs, and the listed tools must be installed beforehand. The selected library implementations do not require C++/Fortran compilers, OpenSSL, or a separately installed mbedTLS. X11/GLX, GTK, and AppIndicator are not part of the required build dependency chain.
 
@@ -116,9 +123,33 @@ cmake --build build --parallel 4
 
 If Ninja is not installed, replace `-G Ninja` with `-G "Unix Makefiles"` in a suitable POSIX/MSYS2 environment. Use a new build directory when changing the toolchain or generator.
 
-All `LMX_WITH_*` variables in the [root CMakeLists.txt](CMakeLists.txt) are ordinary `set(... ON)` assignments. This is a fixed set of accepted components: `-DLMX_WITH_...=OFF` does not disable a group. Changes to the composition must be made manually, taking dependencies into account.
+All `LMX_WITH_*` variables in the [root CMakeLists.txt](CMakeLists.txt) are ordinary `set(... ON)` assignments. This is a fixed set of accepted components: `-DLMX_WITH_...=OFF` does not disable a group. The supported graphics-free variant is selected with `LMX_HEADLESS=ON`; other composition changes must take dependencies into account.
 
 The root project builds libraries. Its historical `BUILD_TESTING` and `LMX_BUILD_EXAMPLES` settings are `OFF`, because the former full fixtures are not included in the compact distribution. The newly selected programs and checks have separate CMake entry points, described below. This archive has no `CMakePresets.json`: use explicit commands rather than the former `posix-release` preset.
+
+### Build without a graphics SDK
+
+```sh
+cmake -S . -B build-headless -G Ninja \
+  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_HEADLESS=ON -DLMX_ARCHIVE_VERIFY=ON
+cmake --build build-headless --parallel 2
+ctest --test-dir build-headless --output-on-failure
+```
+
+`LMX_HEADLESS` is a real cache option, unlike the fixed `LMX_WITH_*` composition
+variables. It omits the Sokol renderer and backend aliases, and disables SDL
+video, rendering, GPU, camera, dialog and tray services. `LMX::sokol` is not
+created in this mode. `LMX::graphics` keeps CPU codecs/rasterization and
+Nuklear/microui command construction; SDL keeps audio, events, threads and CPU
+surfaces. No OpenGL, GLES, Vulkan or X11 development package is needed by this
+profile. Existing non-graphics requirements, including MPI and build generators,
+still apply. See the [profile and cleanup rules](../../docs/c99_archive/HEADLESS_AND_RETENTION.ru.md).
+
+The tests, examples and short documentation in the whole `third_party` tree
+must occupy at most one third of the retained build-source bytes. Licenses and
+necessary prebuilt runtime files are measured separately. The
+[file inventory](../../docs/c99_archive/THIRD_PARTY_RETENTION_2026-11-30.json)
+and its checker record this budget without counting those binaries as sources.
 
 ### Examples and tests
 
@@ -128,7 +159,7 @@ cmake --build build-examples --parallel 4
 ctest --test-dir build-examples --output-on-failure
 ```
 
-This project builds the libraries, 26 demonstration programs, and the selected checks. Programs are placed in `build-examples/bin/`:
+This project builds the libraries, 27 demonstration programs, and the selected checks. Programs are placed in `build-examples/bin/`:
 
 ```sh
 ./build-examples/bin/lmx_example_sqlite_memory

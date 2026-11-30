@@ -11,8 +11,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
 
 option(LMX_STRICT_C99 "Reject non-C99 constructs with GCC/Clang diagnostics" ON)
+option(LMX_HEADLESS "Exclude native graphics SDK backends; retain CPU codecs and non-video services" OFF)
+if(LMX_HEADLESS)
+    message(STATUS "LMX_HEADLESS: real Sokol renderers and native SDL video/render/GPU backends are excluded")
+endif()
 option(LMX_BUILD_CATALOG_CHECKS "Run the compact catalog's combined-link C99 checks" OFF)
 option(LMX_BUILD_ARCHIVE_EXAMPLES "Build practical collection and recovery examples" OFF)
+option(LMX_NNABLA_C_RUNTIME_BUILD_TESTS "Build NNabla C Runtime inference and lifetime checks" OFF)
 option(LMX_ARCHIVE_VERIFY "Build the retained offline usage and new-component checks" OFF)
 if(LMX_ARCHIVE_VERIFY)
     set(LMX_BUILD_ARCHIVE_EXAMPLES ON)
@@ -28,6 +33,10 @@ if(LMX_ARCHIVE_VERIFY)
     set(LMX_NETCDF_BUILD_TESTS ON)
     set(LMX_PLATFORM_EXTRA_BUILD_TESTS ON)
     set(LMX_BUNDLES_EXTRA_BUILD_TESTS ON)
+    set(LMX_NNABLA_C_RUNTIME_BUILD_TESTS ON)
+    enable_testing()
+endif()
+if(LMX_NNABLA_C_RUNTIME_BUILD_TESTS)
     enable_testing()
 endif()
 # Fixed default composition: all accepted components are included.
@@ -65,6 +74,7 @@ set(LMX_WITH_GENANN ON) # Compact feed-forward neural networks
 set(LMX_WITH_KANN ON) # CPU autodiff graphs, neural networks and data reader
 set(LMX_WITH_MICRO_MLP ON) # Tinn and the reviewed afan MLP
 set(LMX_WITH_NNOM ON) # Portable scalar quantized neural inference
+set(LMX_WITH_NNABLA_C_RUNTIME ON) # Portable NNabla CPU inference and NNB runtime
 set(LMX_WITH_NUMERIC_EXTRA ON) # Compact numeric alternatives and arbitrary-precision real
 set(LMX_WITH_TEXT_HASH_EXTRA ON) # Compact text, geometry, terminal and hash alternatives
 set(LMX_WITH_NETWORK_EXTRA ON) # Local DNS, events and multicast discovery
@@ -244,6 +254,10 @@ endif()
 if(LMX_WITH_NNOM)
     add_subdirectory(extensions/nnom)
     target_link_libraries(lmx_c99_all INTERFACE LMX::mlp_nnom)
+endif()
+if(LMX_WITH_NNABLA_C_RUNTIME)
+    add_subdirectory(extensions/nnabla_c_runtime)
+    target_link_libraries(lmx_c99_all INTERFACE LMX::nnabla_c_runtime)
 endif()
 
 if(LMX_WITH_NUMERIC_EXTRA)

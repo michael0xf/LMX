@@ -1,0 +1,50 @@
+{
+  "status": "ALIAS_BOUNDARY_FIXTURES_PASS",
+  "cases": [
+    {
+      "name": "file_scope_and_C_linkage_only",
+      "pass": true
+    },
+    {
+      "name": "chain_preserves_qualifier_levels",
+      "pass": true
+    },
+    {
+      "name": "local_typedef_does_not_shadow_public_alias",
+      "pass": true
+    },
+    {
+      "name": "conditional_alternatives_require_profile",
+      "pass": true
+    },
+    {
+      "name": "cycle_does_not_invent_type",
+      "pass": true
+    },
+    {
+      "name": "unknown_remains_unknown",
+      "pass": true
+    },
+    {
+      "name": "metadata_punctuation_is_not_regex_replacement",
+      "pass": true
+    },
+    {
+      "name": "callback_signature_not_rewritten_by_scalar_scanner",
+      "pass": true
+    },
+    {
+      "name": "source_provenance_and_conditions_retained",
+      "pass": true
+    },
+    {
+      "name": "C99_empty_parentheses_do_not_prove_zero_arity",
+      "pass": true
+    },
+    {
+      "name": "C99_void_parameter_is_a_zero_argument_prototype",
+      "pass": true
+    }
+  ],
+  "scope": "host scanner boundary checks; not C AST, ABI or LMX execution"
+}

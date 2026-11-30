@@ -507,7 +507,7 @@ C99Typed_capi_53f1a42c1a9d876a:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_paths_utf8\capi_53f1a42c1a9d876a(request := request)
 
-# capi_54e0658770c43c1e | utf8coll | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_54e0658770c43c1e | utf8coll | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_54e0658770c43c1e:
     @: context
     @BridgeAbi\Pointer: arg_src1
@@ -587,7 +587,7 @@ C99Typed_capi_bf9266591a899e9c:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_text_paths_utf8\capi_bf9266591a899e9c(request := request)
 
-# capi_dc43988428ce0c5f | utf8fry | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_dc43988428ce0c5f | utf8fry | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_dc43988428ce0c5f:
     @: context
     @BridgeAbi\Pointer: arg_str

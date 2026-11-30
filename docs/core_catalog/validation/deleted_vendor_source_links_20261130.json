@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "NO_STALE_ACTIVE_VENDOR_SOURCE_REFERENCES",
+  "removed_paths_checked": 300,
+  "removal_manifests": [
+    {
+      "name": "prune_vendor_a.json",
+      "sha256": "d92132bea3d901edd63be082902cb435305c1d73297cb644463e7d7a02316ceb",
+      "paths": 110
+    },
+    {
+      "name": "prune_vendor_m.json",
+      "sha256": "0ae7d6ddff0b74c927284913eeb71d623bac31cefae0145930b49113f2a74b81",
+      "paths": 190
+    }
+  ],
+  "scope": [
+    "docs/core_catalog",
+    "third_party/lmx_c99_compact/extensions",
+    "third_party/lmx_c99_compact/cmake",
+    "third_party/lmx_c99_compact root metadata/build files"
+  ],
+  "source_manifest_sha256": "514fa8e3472ba49b78b19c44dfec4eb40ded4d5bdbbbb0294be3828a165efc32",
+  "matching_audit_or_migration_files": [
+    {
+      "file": "docs/core_catalog/validation/vendor_pruning_catalog_20261130.json",
+      "reason": "Historical removal receipt: explicitly lists removed inputs and IDs."
+    },
+    {
+      "file": "docs/core_catalog/tools/prune_deleted_vendor_catalog.py",
+      "reason": "Reproducible migration: exact explicit removal set, not active API declarations."
+    }
+  ],
+  "stale_active_references": [],
+  "compressed_projection": {
+    "file": "docs/core_catalog/catalog_index.json.gz",
+    "entries": 54970,
+    "removed_entry_ids_present": []
+  },
+  "sqlite_or_database_archive_copies_inside_core_catalog": [],
+  "additional_qualified_name_checks": [
+    "pcre2grep",
+    "src/nnablart",
+    "libxml_xmlparser",
+    "qt.h",
+    "code-generator",
+    "dump_function"
+  ],
+  "special_scope_notes": {
+    "hiredis_qt": "5 entries, typed plans/gates and one header surface removed; no active Qt entry remains.",
+    "libdom_xml_backend": "Catalogue describes retained public XML headers; no removed libxml implementation source is indexed.",
+    "nnabla_cli": "Catalogue describes retained public nnablart headers and native implementation selection; no removed CLI header or source is indexed.",
+    "pcre2grep": "No API catalogue record or integration metadata source link to this removed CLI.",
+    "mongo_kms": "Absent source removed from component embedded_notices; retained notice files and selected profile recorded by SOURCES."
+  },
+  "runtime": "NOT_RUN",
+  "scope_limit": "Source-path and catalogue-projection consistency; not a native ABI or execution test."
+}

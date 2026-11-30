@@ -1,4 +1,4 @@
-# Все 180 компонентов текущего SOURCES.json сопоставлены общим моделям данных.
+# Все компоненты текущего SOURCES.json (181) сопоставлены общим моделям данных.
 # Это план адаптации; он не утверждает, что каждый API уже прошёл L3 приёмку.
 # Наличие модели не заменяет точную сигнатуру, ownership и проверки конкретного API.
 BackendModels:
@@ -1622,3 +1622,12 @@ BackendModels:
         []char: source "third_party/lmx_c99_compact/SOURCES.json"
         []char: status "DESIGN_REQUIRES_PER_API_REVIEW"
 #
+#
+    component_181:
+        []char: component "nnabla_c_runtime:nnabla_c_runtime"
+        []char: profile "ml"
+        []char: models "Resource Buffer Tensor Callback Error NNablaData.Model NNablaData.Session NNablaData.Variable"
+        []char: converters "resource span tensorLayout callback numericNarrow"
+        []char: policy "Keep validated NNB storage and native context alive together; exact dtype, fixed-point and callback contracts. Exported unimplemented stubs stay metadata only."
+        []char: source "third_party/lmx_c99_compact/SOURCES.json"
+        []char: status "DESIGN_REQUIRES_PER_API_REVIEW"

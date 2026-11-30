@@ -1,0 +1,109 @@
+{
+  "archive": "LMX-30-Nov-2026-3.tar.gz",
+  "entries": [
+    {
+      "path": "LMX/third_party/lmx_c99_compact/examples/upstream/wavelib/test",
+      "size": 0
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/examples/upstream/wavelib/test/dwt2test.c",
+      "size": 1442
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/examples/upstream/wavelib/header",
+      "size": 0
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/examples/upstream/wavelib/header/wavelib.h",
+      "size": 261
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/COPYRIGHT",
+      "size": 1484
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/header",
+      "size": 0
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/header/wauxlib.h",
+      "size": 1906
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h",
+      "size": 7411
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src",
+      "size": 0
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/cwt.c",
+      "size": 8899
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/cwtmath.c",
+      "size": 6137
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wtmath.h",
+      "size": 1757
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/hsfft.c",
+      "size": 38749
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wavefilt.h",
+      "size": 628
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c",
+      "size": 100217
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wavefunc.c",
+      "size": 4402
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/real.h",
+      "size": 454
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/conv.c",
+      "size": 3090
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wtmath.c",
+      "size": 12892
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/cwtmath.h",
+      "size": 390
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/cwt.h",
+      "size": 599
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wavefilt.c",
+      "size": 225273
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/hsfft.h",
+      "size": 842
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/wavefunc.h",
+      "size": 433
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/conv.h",
+      "size": 887
+    },
+    {
+      "path": "LMX/third_party/lmx_c99_compact/vendor/wavelib/src/real.c",
+      "size": 2293
+    }
+  ]
+}

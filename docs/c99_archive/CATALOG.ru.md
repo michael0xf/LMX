@@ -21,6 +21,7 @@ ABI aliases и условные профили нужно брать из соо
 | Геометрия, наблюдения и измерения | glTF/OBJ/Shapefile, NMEA/TLE, ERFA, ODE, фильтры, PID, cute_c2 | План пакетов и source/component записи |
 | Носители и хранилища | FatFs/exFAT, littlefs/SPIFFS, FlashDB, SQLite | [storage_extra](../../third_party/lmx_c99_compact/extensions/storage_extra/README.md) |
 | Модели и специализированные engines | Tensor/NN libraries, PCRE2, SLJIT, SQL | Публичный контракт и scope каждой библиотеки |
+| NNabla C Runtime | CPU inference, function API и подготовленные NNB-модели | [Профиль](../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md), [LMX API](../core_catalog/reference/nnabla_c_runtime_nnabla_c_runtime.md) |
 
 ## Ответ на предложенные наборы
 

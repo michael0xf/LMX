@@ -1597,7 +1597,7 @@ C99Typed_capi_d0957d499448584d:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_quiet\capi_d0957d499448584d(request := request)
 
-# capi_92bd1a36c7925ba7 | quiet_encoder_set_emit_blocking | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_92bd1a36c7925ba7 | quiet_encoder_set_emit_blocking | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_92bd1a36c7925ba7:
     @: context
     @BridgeAbi\Pointer: arg_e
@@ -1615,7 +1615,7 @@ C99Typed_capi_92bd1a36c7925ba7:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_acoustic_quiet\capi_92bd1a36c7925ba7(request := request)
 
-# capi_f012e4e3e11e5ee1 | quiet_encoder_set_emit_nonblocking | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_f012e4e3e11e5ee1 | quiet_encoder_set_emit_nonblocking | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_f012e4e3e11e5ee1:
     @: context
     @BridgeAbi\Pointer: arg_e

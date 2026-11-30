@@ -129,8 +129,19 @@ target_compile_definitions(lmx_quiet PUBLIC _XOPEN_SOURCE=700
   PRIVATE RING_BLOCKING=1 RING_ATOMIC=0 QUIET_PTHREAD_ERROR=1)
 configure_file("${_acoustic_vendor}/quiet/quiet-profiles.json"
   "${CMAKE_CURRENT_BINARY_DIR}/share/quiet-profiles.json" COPYONLY)
-target_compile_definitions(lmx_quiet PRIVATE
-  QUIET_PROFILES_LOCATION="${CMAKE_CURRENT_BINARY_DIR}/share/quiet-profiles.json")
+# Quiet's public profile APIs accept an explicit filename, FILE, or JSON string;
+# there is no implicit default path. Keep the copied JSON for file consumers and
+# derive the demo's embedded default from that same canonical source. A byte
+# array avoids C99's minimum 4095-character string-literal translation limit.
+file(READ "${_acoustic_vendor}/quiet/quiet-profiles.json"
+  _lmx_quiet_default_profiles_hex HEX)
+string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1,\n"
+  LMX_QUIET_DEFAULT_PROFILES_BYTES "${_lmx_quiet_default_profiles_hex}")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/cmake/default_profiles.h.in"
+  "${_acoustic_generated}/demo/lmx_quiet_default_profiles.h" @ONLY)
+add_library(lmx_quiet_demo_profiles INTERFACE)
+target_include_directories(lmx_quiet_demo_profiles INTERFACE
+  "${_acoustic_generated}/demo")
 target_link_libraries(lmx_quiet PUBLIC LMX::liquid_dsp LMX::jansson Threads::Threads)
 if(UNIX)
   target_link_libraries(lmx_quiet PUBLIC m)
@@ -140,34 +151,7 @@ add_library(lmx_acoustic INTERFACE)
 add_library(LMX::acoustic ALIAS lmx_acoustic)
 target_link_libraries(lmx_acoustic INTERFACE LMX::liquid_dsp LMX::quiet LMX::jansson)
 
-if(BUILD_TESTING OR LMX_BUILD_EXAMPLES)
-  add_executable(lmx_quiet_pcm_loopback examples/pcm_loopback.c)
-  lmx_c99_target(lmx_quiet_pcm_loopback)
-  target_link_libraries(lmx_quiet_pcm_loopback PRIVATE LMX::quiet)
-  target_compile_definitions(lmx_quiet_pcm_loopback PRIVATE
-    LMX_QUIET_DEFAULT_PROFILE_FILE="${_acoustic_vendor}/quiet/quiet-profiles.json")
-endif()
-if(BUILD_TESTING)
-  add_executable(lmx_quiet_resampler_test tests/resampler_boundaries.c)
-  lmx_c99_target(lmx_quiet_resampler_test)
-  target_include_directories(lmx_quiet_resampler_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/compat")
-  target_link_libraries(lmx_quiet_resampler_test PRIVATE LMX::quiet)
-  add_test(NAME acoustic.resampler_boundaries COMMAND lmx_quiet_resampler_test)
-  add_executable(lmx_liquid_core_test tests/liquid_core.c)
-  lmx_c99_target(lmx_liquid_core_test)
-  target_link_libraries(lmx_liquid_core_test PRIVATE LMX::liquid_dsp)
-  add_test(NAME acoustic.liquid_core COMMAND lmx_liquid_core_test)
-  set(_acoustic_profiles "${_acoustic_vendor}/quiet/quiet-profiles.json")
-  set(_acoustic_test_profiles "${_acoustic_vendor}/quiet/tests/test-profiles.json")
-  add_test(NAME acoustic.audible_44100 COMMAND lmx_quiet_pcm_loopback "${_acoustic_profiles}" audible 44100 0)
-  add_test(NAME acoustic.audible_48000 COMMAND lmx_quiet_pcm_loopback "${_acoustic_profiles}" audible 48000 0)
-  add_test(NAME acoustic.noisy_pcm COMMAND lmx_quiet_pcm_loopback "${_acoustic_profiles}" audible 48000 0.002)
-  add_test(NAME acoustic.ofdm COMMAND lmx_quiet_pcm_loopback "${_acoustic_test_profiles}" ofdm 44100 0)
-  add_test(NAME acoustic.modem COMMAND lmx_quiet_pcm_loopback "${_acoustic_test_profiles}" modem 44100 0)
-  add_executable(lmx_quiet_profile_test tests/profile_errors.c)
-  lmx_c99_target(lmx_quiet_profile_test)
-  target_link_libraries(lmx_quiet_profile_test PRIVATE LMX::quiet)
-  add_test(NAME acoustic.profiles COMMAND lmx_quiet_profile_test)
-  set_tests_properties(acoustic.audible_44100 acoustic.audible_48000
-    acoustic.noisy_pcm acoustic.ofdm acoustic.modem acoustic.profiles PROPERTIES TIMEOUT 45)
-endif()
+# The retained PCM loopback is examples/collection/acoustic_loopback.c. It is
+# built by LMX_BUILD_ARCHIVE_EXAMPLES / LMX_ARCHIVE_VERIFY and registered with
+# CTest as examples.acoustic_loopback. The old full-distribution acoustic test
+# and example trees are not part of this compact source distribution.

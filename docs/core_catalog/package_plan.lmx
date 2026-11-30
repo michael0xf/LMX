@@ -910,6 +910,12 @@ C99PackagePlan:
             []char: primaryModel "ParseNode"
             []char: publication "proposal_only"
     ---
+        nnabla_c_runtime_nnabla_c_runtime:
+            []char: component "nnabla_c_runtime:nnabla_c_runtime"
+            []char: package "ml\\nnabla"
+            []char: primaryModel "Tensor"
+            []char: publication "proposal_only"
+    ---
     Rules:
         Rule001:
             []char: component "base:stb"

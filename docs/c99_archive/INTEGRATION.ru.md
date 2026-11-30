@@ -99,3 +99,11 @@ bridge или автоматическое внедрение в исходни�
 означает одинаковые units, shape, endian, ownership или numerical semantics.
 Матрицы, изображения и scientific arrays полезно объединять через общие LMX
 описания shapes/strides/types, сохраняя форматные metadata отдельно.
+
+## NNabla: модель, контекст и буферы
+
+`LMX::nnabla_c_runtime` предоставляет CPU kernels и runtime NNB. Изменяемый context принадлежит одному владельцу; заимствованные input/output buffers и указатели на модель действуют только при живых владельцах. Нативный код синхронно завершает вычисление и возвращает status. Асинхронный `Message` не подменяет возвращаемое значение C callback.
+
+NNB интерпретируется через структуры runtime; длина доступной памяти, индексы, размеры и требования ABI должны проверяться до обращения к данным. Модель и её backing storage остаются живыми до освобождения context. Глобальные allocator callbacks настраиваются до создания contexts и не меняются, пока существует память, выделенная прежним allocator. Конкретные требования и checked entry point описаны в [профиле адаптера](../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md).
+
+Общие LMX-описания tensor type/shape/strides не дают права автоматически переинтерпретировать разные native structures. Типы и заимствованные handles нового адаптера представлены в [core_catalog](../core_catalog/reference/nnabla_c_runtime_nnabla_c_runtime.md), с отдельными статусами C-реализации и исполнения LMX.

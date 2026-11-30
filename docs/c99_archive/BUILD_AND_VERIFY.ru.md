@@ -31,6 +31,23 @@ compiler, MPI runtime или development headers устройства. Runtime, 
 object/section в executable. Последующее сокращение состава для конкретного
 устройства — отдельный анализ после полной описи.
 
+## Сборка без графики
+
+```sh
+cmake -S third_party/lmx_c99_compact -B build-c99-headless \
+  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_HEADLESS=ON -DLMX_ARCHIVE_VERIFY=ON
+cmake --build build-c99-headless --parallel 2
+ctest --test-dir build-c99-headless --output-on-failure
+```
+
+Этот режим исключает renderer Sokol, не ищет его SDK и отключает нативные
+видеоподсистемы SDL. CPU-кодеки, растеризация, команды UI и неграфические службы
+SDL остаются доступны. Необходимо использовать доступные targets выбранного
+профиля: `LMX::sokol` отсутствует, `LMX::graphics` сохраняется. MPI, m4,
+Flex/Bison и остальные неграфические зависимости по-прежнему нужны.
+Точный состав и проверка бюджета исходников описаны в
+[HEADLESS_AND_RETENTION.ru.md](HEADLESS_AND_RETENTION.ru.md).
+
 ## Отдельные семейства
 
 Из `third_party/lmx_c99_compact`:
@@ -64,6 +81,20 @@ Expat, а общая сборка использует существующий 
 Их возможности зависят от выбранных dependencies: MAT7.3 требует HDF5,
 а MAT5 compression использует zlib.
 
+## Отдельная проверка NNabla C Runtime
+
+Из корня LMX, без графического SDK остальных компонентов:
+
+```sh
+cmake -S third_party/lmx_c99_compact/extensions/nnabla_c_runtime \
+  -B build-nnabla -DCMAKE_BUILD_TYPE=Release \
+  -DLMX_NNABLA_C_RUNTIME_BUILD_TESTS=ON
+cmake --build build-nnabla --parallel 2
+ctest --test-dir build-nnabla --output-on-failure
+```
+
+В общей сборке `LMX_ARCHIVE_VERIFY=ON` также включает эти проверки. Источники, generated headers и маленькие fixtures сохранены локально; сборка не устанавливает Python, NNabla Python package или C++ runtime.
+
 ## Что означает успешная проверка
 
 В production C-командах используется C99, `C_EXTENSIONS=OFF` и
@@ -77,7 +108,7 @@ Expat, а общая сборка использует существующий 
 threading проверяется задачами/CAS; audio использует dummy device; MPI-IO
 запускается отдельно от обычных однопроцессных функций.
 
-**Полная композиция: 180 компонентов, build PASS, 138/138 CTest PASS.**
+**Текущая композиция без графики от 30 ноября: свежие configure/build PASS, 147/147 CTest PASS после очистки исходников.** В исходной описи 181 компонент, renderer Sokol исключён выбранным профилем; [точный отчёт](VERIFICATION_HEADLESS_2026-11-30.json). Предыдущая полная композиция с графикой от 26 ноября содержала 180 компонентов и дала 138/138 CTest PASS. Отдельный [отчёт NNabla](../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/VERIFICATION.json) также сохраняет sanitizer-проверки компонента.
 [Итоговый общий отчёт](VERIFICATION_2026-11-26.json) и
 [индекс групповых проверок](VERIFICATION.json) сохраняют scope каждого запуска. Число CMake-exported compile
 commands не включает автоматически команды внешних make projects; такие

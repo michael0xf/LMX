@@ -1,6 +1,7 @@
 /* An offline PCM packet loopback. No sound device, PortAudio or file codec. */
 #include <sys/types.h>
 #include <quiet.h>
+#include "lmx_quiet_default_profiles.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,7 +40,7 @@ static int receive_packets(quiet_decoder *decoder,
 
 int main(int argc, char **argv)
 {
-  const char *profile_file = LMX_QUIET_DEFAULT_PROFILE_FILE;
+  const char *profile_file = NULL;
   const char *profile = "audible";
   unsigned int rate = 44100;
   float noise_amplitude = 0;
@@ -73,8 +74,13 @@ int main(int argc, char **argv)
     if (*end || !isfinite(noise_amplitude) || noise_amplitude < 0 || noise_amplitude > 0.25f) return EXIT_FAILURE;
   }
 
-  encoder_options = quiet_encoder_profile_filename(profile_file, profile);
-  decoder_options = quiet_decoder_profile_filename(profile_file, profile);
+  if (profile_file) {
+    encoder_options = quiet_encoder_profile_filename(profile_file, profile);
+    decoder_options = quiet_decoder_profile_filename(profile_file, profile);
+  } else {
+    encoder_options = quiet_encoder_profile_str(lmx_quiet_default_profiles_json, profile);
+    decoder_options = quiet_decoder_profile_str(lmx_quiet_default_profiles_json, profile);
+  }
   REQUIRE(encoder_options != NULL && decoder_options != NULL);
   encoder = quiet_encoder_create(encoder_options, (float)rate);
   decoder = quiet_decoder_create(decoder_options, (float)rate);

@@ -444,8 +444,19 @@ def main():
         if e.get('return_type'):
             e['return_type']=clean_return_type(e['return_type'])
         e['publish_candidate']=e['classification'] in ('function','static_inline','static_header_function') and e['availability'] not in ('implementation_helper','internal_header_surface','disabled_example','upstream_symbol_renamed','unexpanded_declarator_template')
+        # A selected-profile allowlist is stronger than merely finding a public
+        # declaration (or an exported function that only returns unimplemented).
+        # Components without the optional field retain their previous census.
+        selected=comp.get('selected_public_symbols')
+        if selected is not None and e['classification'] in callable_kinds and e['name'] not in set(selected):
+            e['publish_candidate']=False
+            if e['availability']!='declared_without_implementation':
+                e['availability']='outside_selected_implemented_profile'
+            e['notes'].append('Not admitted by the explicit selected_public_symbols profile; metadata only, no LMX native call gate.')
         e['pub_candidate']=e['publish_candidate']
-        if not e['publish_candidate'] and e['classification'] in ('function','static_inline','static_header_function'):
+        if selected is not None and not e['publish_candidate'] and e['classification'] in callable_kinds:
+            e['ffi_disposition']='unimplemented_declaration_contract' if e['availability']=='declared_without_implementation' else 'outside_selected_profile'
+        elif not e['publish_candidate'] and e['classification'] in ('function','static_inline','static_header_function'):
             e['ffi_disposition']='retain_internal_or_renamed_reference'
         elif e['availability']=='declared_without_implementation':e['ffi_disposition']='unimplemented_declaration_contract'
         elif e['classification']=='callback':e['ffi_disposition']='callback_contract_and_actor_trampoline'

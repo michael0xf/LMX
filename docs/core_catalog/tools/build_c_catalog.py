@@ -125,6 +125,24 @@ def is_callable(e):
     return e["classification"] in {"function", "static_inline", "generated_function", "platform_function"}
 
 
+def parameter_contract(e):
+    """C99 f() is not a zero-argument prototype, even for a scalar result.
+
+    This is a conservative source check, not a C parser. A definition or an
+    independently selected full prototype must update the canonical facts
+    before such an entry can acquire an enabled native call body.
+    """
+    if not is_callable(e):
+        return "NON_CALLABLE_METADATA"
+    if e["classification"] in {"function", "static_inline", "static_header_function", "generated_function", "platform_function"}:
+        if re.search(r"\b" + re.escape(e["name"]) + r"\s*\(\s*\)", e.get("signature") or ""):
+            return "UNSPECIFIED_C99_REQUIRES_DEFINITION"
+        if any(p.get("variadic") for p in e.get("parameters", [])):
+            return "VARIADIC_PROTOTYPE_REQUIRES_FINITE_SPECIALIZATION"
+        return "SOURCE_PROTOTYPE_REQUIRES_SELECTED_ABI"
+    return "NON_FUNCTION_CALLABLE_CONTRACT_REQUIRES_REVIEW"
+
+
 def direct_scalar(e):
     if e.get("ffi_disposition") in {"unimplemented_declaration_contract", "outside_selected_profile", "typed_scientific_resource_bridge"}:
         return False
@@ -134,6 +152,8 @@ def direct_scalar(e):
     if e.get("unresolved") or e.get("variant_count", 1) != 1:
         return False
     if e["classification"] not in {"function", "static_inline", "generated_function"}:
+        return False
+    if parameter_contract(e) == "UNSPECIFIED_C99_REQUIRES_DEFINITION":
         return False
     if base_type(e.get("return_type")) not in set(SCALAR) | {"void"}:
         return False
@@ -168,9 +188,16 @@ def emit_c(e):
     guessed struct layout or automatic varargs/typedef promotion.
     """
     mid, name = macro_id(e), shim_name(e)
+    if parameter_contract(e) == "UNSPECIFIED_C99_REQUIRES_DEFINITION":
+        return ("/* " + e["id"] + ": C99 f() does not establish zero arity. */\n"
+                "/* No opt-in native branch exists until the canonical declaration\n"
+                " * is resolved against a full prototype or implementation definition. */\n"
+                "int " + name + "(void *opaque)\n{\n"
+                "    return lmx_catalog_review_required((lmx_catalog_frame *)opaque, "
+                + q(e["name"]) + ");\n}\n")
     if (e.get("ffi_disposition") == "unimplemented_declaration_contract"
             or e.get("availability", "").startswith(("outside_selected_", "not_built_"))
-            or e.get("availability") == "application_implementation_required"):
+            or e.get("availability") in {"unimplemented", "declared_unimplemented", "application_implementation_required"}):
         return ("/* " + e["id"] + ": declaration unavailable in this selected profile or requiring an owner implementation. */\n"
                 "/* No opt-in native branch is emitted for this declaration. */\n"
                 "int " + name + "(void *opaque)\n{\n"

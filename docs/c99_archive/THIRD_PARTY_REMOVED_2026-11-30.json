@@ -1,0 +1,1814 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "root_relative_to_lmx": "third_party/lmx_c99_compact",
+  "scope": "Files removed from the active full tree during this headless cleanup; entries newly added by the earlier NNabla task may not occur in the original uploaded snapshot.",
+  "files": [
+    {
+      "path": "vendor/cglm/include/module.modulemap",
+      "bytes": 199,
+      "sha256": "43229826ec08d472f1fda9dbc2a6b0717f035fb23aa3da704ab314f656dfa0e2",
+      "reason": "Module map for the omitted Swift/Clang module packaging path; retained native C99 targets use ordinary public C headers and no retained build references the map."
+    },
+    {
+      "path": "vendor/cglm/src/swift/empty.c",
+      "bytes": 162,
+      "sha256": "ff3e89a9cdf9d750a61041c15ea32e37e920d0e0293cdf55d06aed423a985997",
+      "reason": "Empty SwiftPM-only C shim; the retained collection has no Swift package build and explicitly lists its native cglm C units."
+    },
+    {
+      "path": "vendor/coremqtt/tools/coverity/README.md",
+      "bytes": 4657,
+      "sha256": "fb95140989227f22350715fffade67a1935e8b4b46794617c718ae10e3cdc669",
+      "reason": "Standalone Coverity service instructions; no retained build or test command consumes this service setup guide."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat-config-version.cmake.in",
+      "bytes": 2840,
+      "sha256": "6bd4f5068d9e13765ad1981f7030680f51409abb62993cbd14f72d3a100b9dc7",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat-noconfig__linux.cmake.in",
+      "bytes": 933,
+      "sha256": "31ac473b566478408f09821b2469da941c8350ca9ae4fba1535bbe334ae61193",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat-noconfig__macos.cmake.in",
+      "bytes": 905,
+      "sha256": "99e82bb80d769adbaf91000fff87c53c1415cc4670250830d0c3cff50f4eec7a",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat-noconfig__windows.cmake.in",
+      "bytes": 996,
+      "sha256": "83e673741a7ed297866fb39b54f91aae1ae95a1f58661f7db60c7a76d38371d0",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat-package-init.cmake",
+      "bytes": 879,
+      "sha256": "2b4ffc7c625b15268bb3961b2752950120c713b5d811a40845bf9f2a87b8eaa0",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat__linux.cmake.in",
+      "bytes": 4135,
+      "sha256": "861fd3e8d6ab95b5a4cfad1779367553b1275339d475b9089bc1e1e4a03a737d",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat__macos.cmake.in",
+      "bytes": 4134,
+      "sha256": "42c7acc29b6e07f6acbccf7795da91391b0bb6622be754ea452bc83817878bbe",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/cmake/autotools/expat__windows.cmake.in",
+      "bytes": 4135,
+      "sha256": "861fd3e8d6ab95b5a4cfad1779367553b1275339d475b9089bc1e1e4a03a737d",
+      "reason": "Orphan Autotools-only package template: the retained Expat has no Autotools configure entry point and uses its separate CMake-native package templates."
+    },
+    {
+      "path": "vendor/expat/lib/Makefile.in",
+      "bytes": 49225,
+      "sha256": "eb79218c6bf6afd152337b9ec5d332f75d4a2ba67352689d4034352a474b7a3d",
+      "reason": "Orphan Autotools make template: the retained Expat is built with CMake, and its configure/configure.ac/parent Autotools makefiles are absent."
+    },
+    {
+      "path": "vendor/fusion/Examples/Python/advanced_example.py",
+      "bytes": 3768,
+      "sha256": "d351bb76479f7a92f67955107f579f6f43bc3700ca25713fd174f93b36fab0dc",
+      "reason": "Example/test for separately distributed imufusion Python binding; that binding and its sample data are absent from this C-only vendor component. Native Fusion C examples remain."
+    },
+    {
+      "path": "vendor/fusion/Examples/Python/compass_vs_ahrs.py",
+      "bytes": 1215,
+      "sha256": "ed041e42c4f5eec23e06d35d6f533edef718be9df9677f2ab3fd2d1fd68641ac",
+      "reason": "Example/test for separately distributed imufusion Python binding; that binding and its sample data are absent from this C-only vendor component. Native Fusion C examples remain."
+    },
+    {
+      "path": "vendor/fusion/Examples/Python/simple_example.py",
+      "bytes": 1651,
+      "sha256": "84226fc8b067395616c7c15c7fbc7c7d0d40162ef3fc649847c1c7e958c7ebb4",
+      "reason": "Example/test for separately distributed imufusion Python binding; that binding and its sample data are absent from this C-only vendor component. Native Fusion C examples remain."
+    },
+    {
+      "path": "vendor/fusion/Examples/Python/test_convert.py",
+      "bytes": 851,
+      "sha256": "4258dcb3585a1a344c8f6bd861f7f9a82c9ea585c3097c846db185e5a13de848",
+      "reason": "Example/test for separately distributed imufusion Python binding; that binding and its sample data are absent from this C-only vendor component. Native Fusion C examples remain."
+    },
+    {
+      "path": "vendor/fusion/Examples/Python/test_model.py",
+      "bytes": 948,
+      "sha256": "ca83fa8813598caea19f629d9e5ad1e6c6c86891f0fe4e1256b71407c49660a3",
+      "reason": "Example/test for separately distributed imufusion Python binding; that binding and its sample data are absent from this C-only vendor component. Native Fusion C examples remain."
+    },
+    {
+      "path": "vendor/fusion/Examples/Python/test_remap.py",
+      "bytes": 504,
+      "sha256": "fc0330dfc6b3bcc6f1676cc5315ea4b5f646b28b153456380f42f29f71d4db09",
+      "reason": "Example/test for separately distributed imufusion Python binding; that binding and its sample data are absent from this C-only vendor component. Native Fusion C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/CXX/CMakeLists.txt",
+      "bytes": 227,
+      "sha256": "71ec02f8df28b331a73751a6048b97f52fc8fc6c5fbb0461d8514c3fb5c17f33",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/CXX/H5D/CMakeLists.txt",
+      "bytes": 3307,
+      "sha256": "9c656399b036b84567bc919ba64909be1593bb5f33340223bc4006c735a3437f",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/CXX/HL/CMakeLists.txt",
+      "bytes": 3254,
+      "sha256": "859d10abd67741c5bb28288afb287d4baa37cfeca72076f18b105a2643d09b12",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/CXX/TUTR/CMakeLists.txt",
+      "bytes": 2798,
+      "sha256": "159f55d0c26c904b3d966315124f9c82a7af10b42ea2df138c58f1f197128af8",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/CMakeLists.txt",
+      "bytes": 953,
+      "sha256": "c6ff8a25d77ab8c154cccd1a46d379f7078c981c566e711a8f1098c66842cac2",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/H5D/CMakeLists.txt",
+      "bytes": 13817,
+      "sha256": "53b5c66fd35aa32e58538c6929ca90bf42fb2078386cd79857613ebfab9e45a1",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/H5G/CMakeLists.txt",
+      "bytes": 18332,
+      "sha256": "f626678da675a1b31f0044ec1e7daab2a0df7c829a9020dafd33435a24815e63",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/H5PAR/CMakeLists.txt",
+      "bytes": 4085,
+      "sha256": "ada14c1275334127df0df52274382e3d750dc86b2535d7f2a76522804dd5957f",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/H5T/CMakeLists.txt",
+      "bytes": 18704,
+      "sha256": "a275245637159d6eea919e656616df1fa2fdd9ae327e89a86beeabe37daf2a36",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/HL/CMakeLists.txt",
+      "bytes": 9329,
+      "sha256": "02fd59cd1c997b6a10e91bf1e8a4ee9be699905b446a8216a869291e812c0b77",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/FORTRAN/TUTR/CMakeLists.txt",
+      "bytes": 5172,
+      "sha256": "2d7775687f9d3c09e7127bb32f55e79f5e7b4a49c8c5d7a1ecaca56438a45294",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/CMakeLists.txt",
+      "bytes": 593,
+      "sha256": "5b7e7869132d38bd6ea0871408e89d81dd4e4959a6509685c3b7242aaba5cc49",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/H5D/CMakeLists.txt",
+      "bytes": 4518,
+      "sha256": "92a8267e266f2c7f90d320e95ba4af4f6cffe324db4f3183182fa4d622d8d722",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/H5G/CMakeLists.txt",
+      "bytes": 4521,
+      "sha256": "957b530b8f0b4727785adc1f17e371a9d8e303e8b8d971d6b992398d8598cda1",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/H5T/CMakeLists.txt",
+      "bytes": 4741,
+      "sha256": "b4a8517585e6a1786a40061b5152d0f1a1a0a96fe8d9469bbb91cbf6c1a9c280",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/TUTR/CMakeLists.txt",
+      "bytes": 4726,
+      "sha256": "b12709648dc935f1041a5dd562b20c73af114651240e080a030df5dc60da45f0",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/compat/CMakeLists.txt",
+      "bytes": 299,
+      "sha256": "13b9c2e2ec5ab7bb5105e9bd96267bb88e70433ba8b8a7b7df89bd3293bb33cb",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/compat/H5D/CMakeLists.txt",
+      "bytes": 4748,
+      "sha256": "698eb2dc9f4e6894142667cc58c7fa1b274c0294b78c23badc4d1b04ae78eb3b",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/compat/H5G/CMakeLists.txt",
+      "bytes": 4751,
+      "sha256": "699f20e44742319da47bfc51a0a876148bc2994b0641e2abec3e750306ae1c2d",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/compat/H5T/CMakeLists.txt",
+      "bytes": 4748,
+      "sha256": "5db2d93a61257c3e0dba4d7191cc7958b46defeb6d5b833fe9538711f5bf32b4",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/JAVA/compat/TUTR/CMakeLists.txt",
+      "bytes": 4733,
+      "sha256": "003cb1c8c729b59eefcb10d2876bb471e028a6ebebde7f9023340641dfb9f8ad",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/HDF5Examples/PYTHON/CMakeLists.txt",
+      "bytes": 2303,
+      "sha256": "ba6b6cf9105bee5cd9157a2988282a3ebee933efcc644fe169bcd69fbc184acb",
+      "reason": "Orphan recipe for a disabled non-C HDF5 binding: corresponding example source files and binding library are absent. All retained native C examples remain."
+    },
+    {
+      "path": "vendor/hdf5/config/HDF5UseFortran.cmake",
+      "bytes": 22632,
+      "sha256": "1a5b1ea683ebb574d7cfe155d6f293b2bc5690398d1392e3a5900700173364db",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/HDFUseFortran.cmake",
+      "bytes": 4783,
+      "sha256": "1a50c75c71c015230ff2c5f4a0e42b217fa6721e57242b2c18a6f3735be3a633",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFClangCXXFlags.cmake",
+      "bytes": 2546,
+      "sha256": "8e1918a83c77b842a4f3e57c02ccc3c03b06273e5e61efffe2d055c90074588f",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFCompilerCXXFlags.cmake",
+      "bytes": 7407,
+      "sha256": "44b3d2af1172de452c985ff1c10684488c91fd738d87f5c9f9dda5759c7c59f1",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFCompilerFortranFlags.cmake",
+      "bytes": 3987,
+      "sha256": "5d1c3f56fb2d8ef83d30a47e7c91ff11eaf74f3a604eb934dfbd7939d3ba537d",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFGnuCXXFlags.cmake",
+      "bytes": 8782,
+      "sha256": "ccdb920876541fd262d3c2f72e7914e8f64f337900c68cc9279174f21ca466e8",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFGnuFortranFlags.cmake",
+      "bytes": 4090,
+      "sha256": "f41790c39e26d14d05ae588d5d44a12427d3466ec214b8c8587430c18a36d41b",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFIntelCXXFlags.cmake",
+      "bytes": 4075,
+      "sha256": "b5875234ee1132cd410277ce22b3e50aa7e895fa3263b4066d3991a7d039b90e",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFIntelFortranFlags.cmake",
+      "bytes": 2997,
+      "sha256": "1a6a802ee7b6d585b8aa291411be7fc2a045f2d205f4ed921e2dd4bc0b5486b1",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFMsvcCXXFlags.cmake",
+      "bytes": 1123,
+      "sha256": "a2e8e4869989b71c6e513cdc1c9dfdadc8f6604e51bb123fb234b1594f602ec4",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFNvhpcCXXFlags.cmake",
+      "bytes": 1450,
+      "sha256": "6c736ec39354a44c19d316cce2c68ef92ac9a51e3095630c3c42b4aae1a4ae5b",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/flags/HDFNvhpcFortranFlags.cmake",
+      "bytes": 1588,
+      "sha256": "1c8294c94bdef28f693f1d1cf4374efcf11636284ac425e93a159643e588394d",
+      "reason": "Compiler/binding configuration used only by omitted HDF5 C++ or Fortran libraries; the supported collection forces both libraries OFF on all platforms."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-4.8",
+      "bytes": 357,
+      "sha256": "526c90ea4d0d4226cee4879486128e0d4f2bf231d79a0ebb088138139a809c69",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-4.9",
+      "bytes": 26,
+      "sha256": "b28fe35812eb1be3098e9686d541cc8606e5b5f8b5d3ad2612e51fc185e82612",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-5",
+      "bytes": 17,
+      "sha256": "e6ac276ae5bf70fee34b5f5b32eebfc99410c5dd5aa6132ac683fa738e0c2f57",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-9",
+      "bytes": 118,
+      "sha256": "38473a51f71f8b0c096f17e41494a687eeed44279e51c95e49c7829a164e2218",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-developer-4.8",
+      "bytes": 590,
+      "sha256": "e5a8341e294081193ea3fda1ab38a9abaeee237586168777acde4217540659d9",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-error-5",
+      "bytes": 488,
+      "sha256": "006b8fa3dfde736b40e36c538cbf021db3850a2d554ee4469a47e1e3564ddab4",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-error-general",
+      "bytes": 1217,
+      "sha256": "1b9c4517800164e0455a7401f914658e102d2df2dda231cdfd8c10f78cdc09b0",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/cxx-general",
+      "bytes": 732,
+      "sha256": "ce725012b517a46fb0e86f587021e34426ac132f23b10e4af57d571b66af6789",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-4.8",
+      "bytes": 442,
+      "sha256": "7b2dfbebf17efaf594581aeaa776dbf3e078c50c0a22aef0862eedb030b078b3",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-6",
+      "bytes": 19,
+      "sha256": "424466255a4cd0c4fe3e1e17d83a310b967ac4793ae7f0e37f770ebe1efb9577",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-8",
+      "bytes": 28,
+      "sha256": "142e2fae2c77b282f6bbfa92093f8bdcde51b69da07d2a5a01e4e8ed470930ba",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-developer-4.8",
+      "bytes": 63,
+      "sha256": "479de8d73caa880be599855c0511bcaa738cd632fdbc62bcd3b6c664c21d1d55",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-developer-5",
+      "bytes": 19,
+      "sha256": "30d330be67481e31efbd29d07a64422feaf8f38e04f0ab3d87d4a278c84652b5",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-developer-general",
+      "bytes": 171,
+      "sha256": "b957b8dd477ba13e297c231424136b1a30d98b20bba80c0c309e1f3388794619",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-general",
+      "bytes": 357,
+      "sha256": "a691c9065ee637e7a1b1372fd7ca41e043b00e23edc8401c0a951df77010a9ca",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-no-developer-4.8",
+      "bytes": 66,
+      "sha256": "b6354dd80074f4aa9fe7138651b1db742b5d7d5334bc4458eafacf184dcee86a",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/gfort-no-developer-general",
+      "bytes": 174,
+      "sha256": "98463f6bd3578bcc441a8ef2a52cf675aa33e36db040e13288a9be27fbbef62c",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/gnu-warnings/no-cxx-developer-4.8",
+      "bytes": 339,
+      "sha256": "9a35db17bf24a271d1914431711bc82d1733d0ce7881aa092fb87605ddcf9a0c",
+      "reason": "Warning input used only by the removed C++/Fortran compiler configuration; C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/install/CPack.Info.plist.in",
+      "bytes": 1190,
+      "sha256": "dc2a7049f9a5926a8cc43c7e4f64e9f60139c763e7e50cd6edb2cb85b51a799f",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/HDF5PluginPathDlg.wxs.in",
+      "bytes": 6671,
+      "sha256": "3ade3b9a4037e9a798796d9ccb2302107b514c3123906ba2f6d36bb95855d3c3",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/NSIS.InstallOptions.ini.in",
+      "bytes": 657,
+      "sha256": "b2f3d274b4f74b5ef3c46b35860a80f6f55250488b51f5f916e2e847ba006e48",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/NSIS.template.in",
+      "bytes": 28428,
+      "sha256": "1f7fad84a3034317880df41d24ba9f8d0bfe478cd2f9790879960d30a15f1be8",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/PkgInfo.in",
+      "bytes": 9,
+      "sha256": "2516781bfcc4bc27dce139f9ff221dafe862c7dafebd173e619c1b3a28b49dae",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/SignPackageFiles.cmake",
+      "bytes": 2333,
+      "sha256": "0684c08cbe071a6e352a1d0f7621d3c8ed1a2d41f853ab67b01ad5d31503b13a",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/patch.xml.in",
+      "bytes": 1419,
+      "sha256": "a3b473e3aa59cec6117b28d7a2c2228aa268eca5a903691858c9ad4aaf09cb89",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/install/version.plist.in",
+      "bytes": 628,
+      "sha256": "831b1bb630ce7aae6f79e4aa8884f4e4c1bad1486e0767fa735bb7e1addf15c4",
+      "reason": "Standalone HDF5 installer/CPack/signing template; integration forces HDF5_NO_PACKAGES=ON. C library install/export configuration hdf5-config.cmake.in remains."
+    },
+    {
+      "path": "vendor/hdf5/config/intel-warnings/classic/ifort-general",
+      "bytes": 10,
+      "sha256": "879fc4aef93d16ae98c165cd4aafc0bd87c93c5ed89f0aa12526e5795407ffb1",
+      "reason": "Intel Fortran-only warning input; retained HDF5 is the C library and C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/intel-warnings/classic/win-ifort-general",
+      "bytes": 10,
+      "sha256": "e8809e4fd7cf2cf1ff0652c1b2531a774361b5bf4399c43e435c61bd4f860fbc",
+      "reason": "Intel Fortran-only warning input; retained HDF5 is the C library and C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/intel-warnings/oneapi/ifort-general",
+      "bytes": 10,
+      "sha256": "879fc4aef93d16ae98c165cd4aafc0bd87c93c5ed89f0aa12526e5795407ffb1",
+      "reason": "Intel Fortran-only warning input; retained HDF5 is the C library and C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/intel-warnings/oneapi/win-ifort-general",
+      "bytes": 10,
+      "sha256": "e8809e4fd7cf2cf1ff0652c1b2531a774361b5bf4399c43e435c61bd4f860fbc",
+      "reason": "Intel Fortran-only warning input; retained HDF5 is the C library and C compiler warning inputs remain."
+    },
+    {
+      "path": "vendor/hdf5/config/toolchain/fortpregen/gfortran/H5f90i_gen.h",
+      "bytes": 1792,
+      "sha256": "eb40c8dba6c1431ffdf10a2e911e12f4ae043881bf8c23a4e23ffb431ccdeae8",
+      "reason": "Pregenerated Fortran binding header/version metadata for an omitted library; MinGW C toolchain configuration remains."
+    },
+    {
+      "path": "vendor/hdf5/config/toolchain/fortpregen/gfortran/version.txt",
+      "bytes": 89,
+      "sha256": "49d1b1af943ae8344f1d5f281a97faa1ea0516097c4cf5dabaac5208b368bc95",
+      "reason": "Pregenerated Fortran binding header/version metadata for an omitted library; MinGW C toolchain configuration remains."
+    },
+    {
+      "path": "vendor/hiredis/adapters/qt.h",
+      "bytes": 4233,
+      "sha256": "d6a1f8b35717d1febb5b9715e1fc7ab3de09b2ca7703684dc0a84e68f06fb23b",
+      "reason": "C++ Qt event-loop adapter, outside the retained C99 library and C event-loop adapters; no configured target or retained test includes it."
+    },
+    {
+      "path": "vendor/libcss/build/mkprops.pl",
+      "bytes": 2492,
+      "sha256": "bdd9a0984305bc1e29c867b923b969a7a1d6c9fe9e1961d104f2a0db5b8b191a",
+      "reason": "Unused maintainer generator for CSS property handler stubs; production handlers are already retained and no retained build invokes the script."
+    },
+    {
+      "path": "vendor/libcss/src/parse/properties/css_property_parser_gen.c",
+      "bytes": 19892,
+      "sha256": "9b27adbf22f4f2041f16a0e41185ca7e5114acdcb1e8016dcef21512c2f64edc",
+      "reason": "Maintainer parser generator explicitly excluded by extensions/netsurf_extra/CMakeLists.txt; generated production parsers are retained under extensions/netsurf_extra/generated/libcss."
+    },
+    {
+      "path": "vendor/libcss/src/parse/properties/properties.gen",
+      "bytes": 22918,
+      "sha256": "8c3e62d41f7348c9b1d2ae503383857fa263452b900a1827fd3b60a7c0a2bbe9",
+      "reason": "Input to the excluded CSS maintainer parser generator; retained builds compile checked-in generated parsers."
+    },
+    {
+      "path": "vendor/libcss/src/select/assets.py",
+      "bytes": 1267,
+      "sha256": "ac9c35e3923727118dc3d78623556952daa36e1a8289db328cc0de5da6db167b",
+      "reason": "Unused CSS maintainer property-code generator/helper; retained builds consume the checked-in autogenerated headers/includes and never run this generator."
+    },
+    {
+      "path": "vendor/libcss/src/select/overrides.py",
+      "bytes": 4396,
+      "sha256": "546867d774dc6c7b2a4d9a4478a97eb656cdc2b85d96855f4e15b290077dd77c",
+      "reason": "Unused CSS maintainer property-code generator/helper; retained builds consume the checked-in autogenerated headers/includes and never run this generator."
+    },
+    {
+      "path": "vendor/libcss/src/select/select_config.py",
+      "bytes": 7359,
+      "sha256": "954205b05c194868dadc32b53ba53e6080e1e4da2255c3b2c648ea1b8e3257a7",
+      "reason": "Unused CSS maintainer property-code generator/helper; retained builds consume the checked-in autogenerated headers/includes and never run this generator."
+    },
+    {
+      "path": "vendor/libcss/src/select/select_generator.py",
+      "bytes": 29150,
+      "sha256": "556344982420cbbaa701a270b525132b477b0415adadf521aae1dcbec8979be6",
+      "reason": "Unused CSS maintainer property-code generator/helper; retained builds consume the checked-in autogenerated headers/includes and never run this generator."
+    },
+    {
+      "path": "vendor/libdom/bindings/xml/libxml_xmlparser.c",
+      "bytes": 29705,
+      "sha256": "e1aa6d659ba481b021bd5078a9491f1b719ff4dfeb7e3c8bc3e916a98df4ecf9",
+      "reason": "Unselected alternative XML parser implementation: both standalone and full-collection NetSurf builds explicitly use expat_xmlparser.c for the same public API, with no backend-switch option or test using this file."
+    },
+    {
+      "path": "vendor/libhubbub/build/make-entities.pl",
+      "bytes": 3316,
+      "sha256": "82508309f3ab39a5a73d6003381bd8e21823cafda6cff7ae72308a62dd066cf2",
+      "reason": "Unused upstream entity-table generator; the retained build includes extensions/netsurf_extra/generated/libhubbub/entities.inc directly."
+    },
+    {
+      "path": "vendor/libhubbub/src/treebuilder/element-type.gperf",
+      "bytes": 3364,
+      "sha256": "bf3ad6526a27954b11718b877844a8591530af1994061b37dca7c6e101574611",
+      "reason": "Input to an upstream maintainer generation step, not a retained build step; the generated C lookup table remains in extensions/netsurf_extra/generated/libhubbub/treebuilder."
+    },
+    {
+      "path": "vendor/libparserutils/build/conv.pl",
+      "bytes": 856,
+      "sha256": "3f6c698bc9153e62cf53a026ec5e0ee07dbd5a00830907db72f80533379926c5",
+      "reason": "Manual Unicode conversion helper requiring separately obtained mapping files; no retained build or test invokes it."
+    },
+    {
+      "path": "vendor/libparserutils/build/make-aliases.pl",
+      "bytes": 3109,
+      "sha256": "7270e8cdcf0a4034541e02b962f815c3e418adaa4880733bdd8683af02bff446",
+      "reason": "Unused maintainer alias-table generator; retained builds include the checked-in generated aliases.inc."
+    },
+    {
+      "path": "vendor/libsvgtiny/src/colors.gperf",
+      "bytes": 6088,
+      "sha256": "24f6cec468e846bf00aeae224595ed708a5b234b9c0adb8fba6eded8216f74eb",
+      "reason": "Maintainer gperf input; retained builds use checked-in autogenerated_colors.c and do not invoke gperf."
+    },
+    {
+      "path": "vendor/libtiff/cmake/Sphinx.cmake",
+      "bytes": 3981,
+      "sha256": "65d0dc63685827d28ee1720224e6860d6662f8cb7c4aa173b23b8296312926d2",
+      "reason": "Documentation-site/manpage generator support; tiff-docs is disabled and the retained short documentation has no site-generation CMakeLists.txt."
+    },
+    {
+      "path": "vendor/libtiff/cmake/list-manpage-dependencies.py",
+      "bytes": 836,
+      "sha256": "2f9d19b08a7d489ea380c940b5435e632eeb9be3f02ea8f10968b04593fce02d",
+      "reason": "Helper used only by removed Sphinx documentation-site generation support."
+    },
+    {
+      "path": "vendor/libtiff/cmake/list-manpages.py",
+      "bytes": 998,
+      "sha256": "9acf5666e105b3a62f1949831748e9728e88172c94d1d344356c95136c5c65ab",
+      "reason": "Helper used only by removed Sphinx documentation-site generation support."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genCharset.py",
+      "bytes": 19665,
+      "sha256": "8eb70191852ee37cf82a7d8057ad7eadc3866e1fd6c6120c790a4e16a5e95198",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genEscape.py",
+      "bytes": 1602,
+      "sha256": "322beeefb3303fc5807ba338691172fbe6afefd21f5977552c32f1cc4109d3b4",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genHtml5Ent.py",
+      "bytes": 4704,
+      "sha256": "63dd852cb43a404f710e3abf32d729f6a75646cc2ee455b25fd5e56d59a63e73",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genHtml5LibTests.py",
+      "bytes": 2871,
+      "sha256": "7990611628b0f44e524f0835dd72a21edfe4e96136e7eb664d26589140b4c005",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genRanges.py",
+      "bytes": 8144,
+      "sha256": "79e8a096592208946cf9039c4bf67103434c9e3601d39044dc921dd8cad66313",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genTestApi.py",
+      "bytes": 7833,
+      "sha256": "90abe5f5d97f0c15dcd8c9465ab932499f2bfbde112f461b433ab3b02f92e3e1",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/genUnicode.py",
+      "bytes": 7419,
+      "sha256": "6a1c7e87005b27ff3ad1512073426b713afae78973efa2aeef4a3553640fa66e",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/rangetab.py",
+      "bytes": 1013,
+      "sha256": "ccb5ade9e68e843eea73da12214df60841891f1c101406b3303c760e63c798fc",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/libxml2/codegen/xmlmod.py",
+      "bytes": 3914,
+      "sha256": "1fd7c0dd32e34d3411078f796a469d152571a14866b39925401a73b784c5cf48",
+      "reason": "Uninvoked maintainer generator/helper; retained CMake build and retained tests consume checked-in generated C/.inc files, not these scripts. All production codegen/*.inc files remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/CMakeLists.txt",
+      "bytes": 10158,
+      "sha256": "1d32ac68bb7fc75412c4de2aeb8ae6f96e6be43fb1d5931259191a54ecf8725f",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/cmake/libkms_message.pc.in",
+      "bytes": 268,
+      "sha256": "d7ba7250ed6a1f3b4b81e9b3ac1579eddf2b2a070cdd87ec8d52d111df19e5d1",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/hexlify.c",
+      "bytes": 1681,
+      "sha256": "cbd195715496cd416a7ce6ed2bfb2388bd47e608cde3a13b9102c311acf8736f",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/hexlify.h",
+      "bytes": 739,
+      "sha256": "43fb0b80164a47d2b13722bb56f5d669822154458c41a273e40f797a1785ab85",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_azure_request.c",
+      "bytes": 6979,
+      "sha256": "ef0654429effd807d275d68742a97f37a23577191a5445cf8ebf12b48a583910",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_b64.c",
+      "bytes": 20306,
+      "sha256": "8c4df407fee5cd2c9e91faa61a90d732cc5564b4275248d1e49cccb366d9842b",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_caller_identity_request.c",
+      "bytes": 1512,
+      "sha256": "30f4b92d0784c4844ed387f94ed1f3cf0ee02627e81f4b01f29fa6eebd684180",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_crypto.h",
+      "bytes": 2337,
+      "sha256": "21bee06659deb79baf5ccbd05b8a8883409d1a1f35cbbb45ad12b6de739fc173",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_crypto_apple.c",
+      "bytes": 4701,
+      "sha256": "8ebbba9313d22b9f68f1c15aa30a87d2a7bfcab15693d0a1966a88fe3a30d3cb",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_crypto_libcrypto.c",
+      "bytes": 3446,
+      "sha256": "e80e71afe77d7a7d61b81fed9c41a77aa62caa5e1aad8c07961b6bcd07141793",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_crypto_none.c",
+      "bytes": 1675,
+      "sha256": "a7b48391e7448bdb45848171f27e3dcb6d3766cde1ac10bc8c63cc59c7e7f885",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_crypto_windows.c",
+      "bytes": 7622,
+      "sha256": "5e7af5d8a23c2c70eb7051575eb77205f34cf13f604c779611dcf0a8c2931846",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_decrypt_request.c",
+      "bytes": 2112,
+      "sha256": "f29d10e542aef67d7f34a9e8caa1be49e167dc9f456662d518bb106e0c001a2a",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_encrypt_request.c",
+      "bytes": 2234,
+      "sha256": "efb6e0e8817486dcc22fae9a0c2cfb503a6b1fd4b4512e9f36d45f875578e40f",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_endian_private.h",
+      "bytes": 5212,
+      "sha256": "c9f1719ecc014a838e5b9acc2d9d4b987e5d3ff69e605b5632a3eb7f7f0ac93c",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_gcp_request.c",
+      "bytes": 10122,
+      "sha256": "c4339165a93acc71cbc0848ed43bff6c30a6db0ef916bd6075e643f8cd49cfa2",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_item_type_private.h",
+      "bytes": 1736,
+      "sha256": "d83c952e443f28d56f59291d71a48a432257298e729909cfc0114e41bdbf2df7",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_reader_writer.c",
+      "bytes": 13339,
+      "sha256": "6176e9ce99f6596b4832ab659488eacc6c1927e954dae19ccabb98df2aa6b046",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_reader_writer_private.h",
+      "bytes": 4382,
+      "sha256": "fc64219a73dbb75d7b0968729c65b0ba21e3ca7988c12b95ed80d297e2df5168",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_request.c",
+      "bytes": 20259,
+      "sha256": "af2fdc003c53631c706b671583b15316ab1c8b584f2d5150251a5f20b0603af6",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_response.c",
+      "bytes": 15507,
+      "sha256": "33ea21fe5c86074825b0f028feab0e08859d2d60036f88b28e28440d5bac0128",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_response_parser.c",
+      "bytes": 4864,
+      "sha256": "72fb7802a5a3837530f66322e947c616afe5c151cc3847b648c8722ededb3255",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_response_parser_private.h",
+      "bytes": 1987,
+      "sha256": "d22369385a62dc2bfdf4899f2b797ee0cbe189cd8a99d2711d2cf494c70fa113",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_result_reason_private.h",
+      "bytes": 4015,
+      "sha256": "15aa8c4c9d84ecebb7e826bb85f829b2e5b89d7ade49a1841548378cdff198dc",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_result_status_private.h",
+      "bytes": 1799,
+      "sha256": "b4fc933db8845ae3633fdc8fe7dcd6646b4233398e9c58748e338faa52048f6e",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kmip_tag_type_private.h",
+      "bytes": 28918,
+      "sha256": "95e7df615692d259cbb85088c79cc0a54b3cc81f6fa90771e1ff5f157d952025",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kv_list.c",
+      "bytes": 3260,
+      "sha256": "4a09f418ccaeb3b5d11481609718ec6e273cdb218bc328a911abeb1fb4f98770",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_kv_list.h",
+      "bytes": 1495,
+      "sha256": "5e8202cb9bef3e98ddd99a2609e3bb1faa86ddde5bdabaea490817ea6014b559",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message.c",
+      "bytes": 1112,
+      "sha256": "e24816b572c48335924d25e10f509b79cde4f4499851d7fef41f18ef509f8b93",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_azure_request.h",
+      "bytes": 4354,
+      "sha256": "29379ca7d802a6f6fad6a53ec0a583fd3800443427c89a73a9a01f8f21765bba",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_b64.h",
+      "bytes": 1977,
+      "sha256": "ae8530ad03e532520c97c692804bf3e5f9709368f6295dbf0d2d1799bde52195",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_caller_identity_request.h",
+      "bytes": 997,
+      "sha256": "50d6f7a679645cbc8731080af7939a71a531d522efa3c378ffdc01fa018d2d6c",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_decrypt_request.h",
+      "bytes": 1058,
+      "sha256": "e579d0f79ee9cc6daacf6a6bd77762cfa3dbabe35229885609ef813aece48492",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_encrypt_request.h",
+      "bytes": 1111,
+      "sha256": "14e12a449dca0e7b0efa600f64c4a786ccab45ade66b0b65c02dff018d553fdc",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_gcp_request.h",
+      "bytes": 5010,
+      "sha256": "c511888a3a18dade671aa87485d5e1b993744beae27cedf1c848c0b424f96331",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_kmip_request.h",
+      "bytes": 2679,
+      "sha256": "b5d467e779ef20569c1e7ef2367a2cc991f40c9518f9ef580823a9a469946ee0",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_kmip_response.h",
+      "bytes": 1623,
+      "sha256": "6ccc3f9e26d055bd747cb13754a0f0b096a74a38b66a3692ec7b9538a8c92ce0",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_kmip_response_parser.h",
+      "bytes": 871,
+      "sha256": "3e7886ab022e270e983d060e7866a4812b61e8e0ed30b931fef0c3a19e7ab477",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_message.h",
+      "bytes": 1053,
+      "sha256": "b2545075548935c1c796dc6770b03b7affb7f8599dfda1ddf8261377c930179f",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_message_defines.h",
+      "bytes": 1680,
+      "sha256": "02d87bf0cd1afbc148a1dc6a2488f9af78448f7dfd3b6abfcc3bf4624b8d7a5f",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_request.h",
+      "bytes": 3405,
+      "sha256": "f7631e5b88e0bb026210f7ca3fefc19785478ad20cafeefa62bc06445195037f",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_request_opt.h",
+      "bytes": 2920,
+      "sha256": "8b56fb318d5bb3528564bfd53fe1c47652baa708147010821ee44ab879d1d250",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_response.h",
+      "bytes": 1216,
+      "sha256": "c166f1409b98ded0dbd71c450c72f60cbfd78c75503ea777b432f904bba61c83",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message/kms_response_parser.h",
+      "bytes": 2000,
+      "sha256": "52173ef35e779289db4c7302788c3e611fda3f4b6397677a68e1b7cc1ad999bc",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_message_private.h",
+      "bytes": 4279,
+      "sha256": "09597956ffe94307f69b7dc916c4e0fba052d60a5d6b4f2a6d835106583af091",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_port.c",
+      "bytes": 888,
+      "sha256": "f304af0a1e41014f0e6ce16ea9d3552063da05fccd334ace37e78213e71a9f84",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_port.h",
+      "bytes": 892,
+      "sha256": "7f1f4f434d1bbd5c29f974230d40f4f4dc67bf668b0cdba7877d08922ce6ab19",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_request.c",
+      "bytes": 25025,
+      "sha256": "1b4dce41cab5d2a33650dd32e27d103f121d2dfab9d993552b7bf2a8f49772f7",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_request_opt.c",
+      "bytes": 2882,
+      "sha256": "525d2129fe99cb186a677190ae985806c2140ebd5b7b30e70ed4f4a5284339bc",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_request_opt_private.h",
+      "bytes": 964,
+      "sha256": "f0bf690d7f7e4402727bc3ef7e3de52a9f5d14da587fcfd09d68e8fc08c348bf",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_request_str.c",
+      "bytes": 12256,
+      "sha256": "f0319d79afbf1e5455e4513996488dbcd0c25634b9dd812acba86e7a592126dd",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_request_str.h",
+      "bytes": 3601,
+      "sha256": "2114d5b19ea6052905f4eee122194862895dcb232bd7f072673f7f80ef7ea8e9",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_response.c",
+      "bytes": 1331,
+      "sha256": "284c863602dded01f63e5e6736ffedcb5324517d3232b39ff4f320594afedaf8",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/kms_response_parser.c",
+      "bytes": 11878,
+      "sha256": "c868e1876e944fa5b4683eb2994f6d5fc41c37022f7d79f4e9d1cf1cd5c8da59",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/sort.c",
+      "bytes": 2620,
+      "sha256": "bcfc7386177a3efbff1d68d89246f94633b69efc15832dd3824a5bbd73af3861",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/kms-message/src/sort.h",
+      "bytes": 754,
+      "sha256": "06055d61fffde575474b602d7ca4685f93c03aeff6d5c51bee56cd8f769c30d1",
+      "reason": "Unused MongoDB KMS/AWS implementation: LMX forces ENABLE_MONGODB_AWS_AUTH=OFF; KMS CMake sources and includes are guarded by this disabled feature. Mandatory notices remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/CMakeLists.txt",
+      "bytes": 7649,
+      "sha256": "ab5f3afca6fe38983dc30a28da4877706e3a690a564eda3d4929fff39dab190e",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/Makefile.in",
+      "bytes": 13811,
+      "sha256": "a6d202a2ac158f8fbd1fa7361e1f2c7adfd1b7b80c1f6515a4203925c2c0f24a",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/adler32.c",
+      "bytes": 4964,
+      "sha256": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/compress.c",
+      "bytes": 2613,
+      "sha256": "86f802c16a965e7a28737e3730b4e576c5ba40981753967e3e30916f4dc1b4b1",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/crc32.c",
+      "bytes": 31605,
+      "sha256": "8fd16f0a7714d51c89c2eb37eb98ec15e8a4dc57ba343e7b7398b19144039fda",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/crc32.h",
+      "bytes": 591749,
+      "sha256": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/deflate.c",
+      "bytes": 81731,
+      "sha256": "3b956337350f94c34987750f785587ef33d9c89ceaebb7c2afb189c956360cbe",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/deflate.h",
+      "bytes": 14041,
+      "sha256": "48baf016326d8d5e3e32ac8153cc7e22f854b8e6834830b167b998a7fb1e7989",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/gzclose.c",
+      "bytes": 668,
+      "sha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/gzguts.h",
+      "bytes": 6676,
+      "sha256": "716fa648aca1bb06c219d7b97ad4846d8479206143bc39557bfd8283f5783e04",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/gzlib.c",
+      "bytes": 16270,
+      "sha256": "042c2be8ec67ad525a2812e508de7381c6766dde903acf5ae6ac4fa6b541946d",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/gzread.c",
+      "bytes": 19918,
+      "sha256": "72e481aca07b0b85a9783237b85dc67ff3a4c1d19878d0cec69f58d38634867b",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/gzwrite.c",
+      "bytes": 19237,
+      "sha256": "469b1e58932ea11bdda2a153f6655f7b3c13254240fae157181b49ed1bc93b47",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/infback.c",
+      "bytes": 22669,
+      "sha256": "62df9a6dd3eef126f1d81d0ad7a534504610dec44482b0a472b61c93cbab6554",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inffast.c",
+      "bytes": 12924,
+      "sha256": "e6ef64ce5dc0a4cd5c7ad08ceeb2b2a698b8447f6bd156057caeb2edab68c0cb",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inffast.h",
+      "bytes": 422,
+      "sha256": "05cc5dc9ff1da7b8b52a4bd8bda0d8a5c236a2f39efe84b941516ea13857e6c5",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inffixed.h",
+      "bytes": 6332,
+      "sha256": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inflate.c",
+      "bytes": 55519,
+      "sha256": "34c998ce0037c0537c04b03b276f680b945f9b2c9d1e01b287605bd6879f7fd2",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inflate.h",
+      "bytes": 6683,
+      "sha256": "e8d4a51b07694bf48cb91979c19974cf6a5ab0b8a09d26ec0d14df349230673e",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inftrees.c",
+      "bytes": 13024,
+      "sha256": "5d4f335221d2dc76f17abd2577d92c2d7baf68fa6d7f23373b360830493d1563",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/inftrees.h",
+      "bytes": 2920,
+      "sha256": "0a0fcaf2ae2fae57426bdc06637270e9bba974f35202cadbdba479d946e6409d",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/trees.c",
+      "bytes": 40937,
+      "sha256": "f63c68c16c05fcd196050529d1a0e7657960e4136b9987d90a6ac3e58a964b0f",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/trees.h",
+      "bytes": 8472,
+      "sha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/uncompr.c",
+      "bytes": 2911,
+      "sha256": "04dca5e31b3b8a17d1806426f66f0c539f4184d657e149d40be07070c6227b52",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/zconf.h",
+      "bytes": 16500,
+      "sha256": "f5134250a67d57459234b63858f0d9d3ef8dcc48e9e1028d3f4fdcf6eae677ae",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/zlib.h",
+      "bytes": 96829,
+      "sha256": "8a5579af72ea4f427ff00a4150f0ccb3fc5c1e4379f726e101133b1ab9fc600c",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/zlib.pc.in",
+      "bytes": 254,
+      "sha256": "04c01cc2e1a0ed123518b5855f585c93a24526dd88982c414111ea1fc9f07997",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/zutil.c",
+      "bytes": 7179,
+      "sha256": "8ced40d8c88588811edd2bdb35b7439983d5e1f8e9e32b8a3b244731f3c317b7",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/mongo_c_driver/src/zlib-1.3.1/zutil.h",
+      "bytes": 6677,
+      "sha256": "dddb2dc7a1dc339ecf2c8e089b366f08bb731c0839c7110240d17ce731bb4fea",
+      "reason": "Unused duplicate MongoDB-bundled zlib 1.3.1: LMX forces ENABLE_ZLIB=SYSTEM and links existing LMX::zlib. Required unconditional configure_file input zconf.h.in and LICENSE remain."
+    },
+    {
+      "path": "vendor/netcdf/docs/Doxyfile.in",
+      "bytes": 133018,
+      "sha256": "ea085ab5ab38619123894d13a5d6df74361ee07a373fbd14c55853b98ba71f39",
+      "reason": "Unused full-documentation generation input; NETCDF_ENABLE_DOXYGEN defaults OFF, selected library profile does not build API website/manuals. docs/CMakeLists.txt and licenses remain."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/CMakeLists.txt",
+      "bytes": 2151,
+      "sha256": "54d3afb506ecdd230f34f33e9643eb03a7152cfc78b0fe4bd6abfd3cc7fe5db6",
+      "reason": "Unused upstream build orchestration; selected standalone LMX extension owns the explicit C99 source list and build checks."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/cmake/common.cmake",
+      "bytes": 1429,
+      "sha256": "25fa623670a945f26e1c49130b5e238ac2c9c67f1483833c00958034f2402a20",
+      "reason": "Unused upstream build orchestration; selected standalone LMX extension owns the explicit C99 source list and build checks."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/__init__.py",
+      "bytes": 642,
+      "sha256": "6b5a30030689604926542b8865228fc86fa128f8b21ff0b87554c58434db291d",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/functions.yaml",
+      "bytes": 86598,
+      "sha256": "36392efde0a98eb6f85400599f8054b263773ea028f421b56ea4e79a620553f5",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generate.py",
+      "bytes": 4055,
+      "sha256": "14ed4f6675285945747afb7b9c0296a5dd6bd39eef2a6628555d90da5804c380",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/SUPPORT_STATUS.md.tmpl",
+      "bytes": 682,
+      "sha256": "838462ec4e23799ac34e4a9856c8d9e3b2bbe2e4c14f1fc67f830eed137b8492",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/config.h.tmpl",
+      "bytes": 832,
+      "sha256": "b41a29821ed420b1ab80b2bfbc3cfa340b1beec1912ecfe7ba514811e8b877e7",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/dump_function.c.tmpl",
+      "bytes": 1532,
+      "sha256": "8fcc575355cc7534c9123c2e45d4b72e91930339fc2a1282c8e0462f8a69652c",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/function_context.c.tmpl",
+      "bytes": 1186,
+      "sha256": "97d56975df934bfaa358facbed368c3cc35f43cab267d36142c72f80c5396403",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/functions.h.tmpl",
+      "bytes": 3366,
+      "sha256": "8390f3894c97ec2733b17917d915a053a556e986c38b47f9fe639cedd69a5a48",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/generator_doc_SUPPORT_STATUS_md.py",
+      "bytes": 4966,
+      "sha256": "237eafdc873e45779b132a5e841d93a325de1d3bad090e7883ab86bab5895713",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/generator_include_nnablart_config_h.py",
+      "bytes": 1969,
+      "sha256": "d049c407c55c1c1e23d6716a9a6ab053398b9bd95a1355a6d3a238863d1e9d64",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/generator_include_nnablart_functions_h.py",
+      "bytes": 4433,
+      "sha256": "db55d181d36c5ba87ddb3517be7c4b5602b54423f3088cc2e4b6680df10b6e88",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/generator_include_nnablart_network_h.py",
+      "bytes": 4390,
+      "sha256": "aa7a6c405a9efa5571d9e15718753485203964b2e05ee345a4d27cc033795394",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/generator_src_nnablart_dump_function_c.py",
+      "bytes": 3330,
+      "sha256": "8518ec31ad52df2ee227dcedfacf1257a388216588869c2ed231f6045aeb39cd",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/generator_src_runtime_function_context_c.py",
+      "bytes": 4591,
+      "sha256": "0704a2e4963631ddb1dc068757ef9fa9a0f7250b0b87602168a4996acec2ff8b",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/build-tools/code-generator/generators/network.h.tmpl",
+      "bytes": 5432,
+      "sha256": "f768298af6863096fba1394ed47b7412be202b37fde0a83cf79ecf861a8b03da",
+      "reason": "Unused upstream code-generation machinery; LMX compiles committed generated C/headers and does not invoke these templates or scripts."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/doc/BUILD.md",
+      "bytes": 2281,
+      "sha256": "97ad143ba1a489d2705de2fbf950cb99428944ddd1d579b7d9d2c3178d3d76dd",
+      "reason": "Obsolete instructions target omitted make/Docker/code-generator infrastructure; actual build is the LMX CMake extension."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/doc/DEVELOPMENT.md",
+      "bytes": 1363,
+      "sha256": "bcf8ed4e200d86a1c15daf032f3f5c2906dcb2f8894cc01dee79f83bc56f8dd8",
+      "reason": "Upstream maintainer guide for excluded formatting/generation workflow, not required to compile or exercise retained runtime."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/functions/CMakeLists.txt",
+      "bytes": 4136,
+      "sha256": "02b15cb3517f8581e247a948109bce2100e730adb3205d8389db3068f4a3d22d",
+      "reason": "Unused upstream build orchestration; selected standalone LMX extension owns the explicit C99 source list and build checks."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/CMakeLists.txt",
+      "bytes": 1101,
+      "sha256": "7ea9ae87996556846a598002a4a339d447e88170f0b4273a59117e8de0156fa4",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/dump.c",
+      "bytes": 2732,
+      "sha256": "4011287601d14a2aa2171a2bcfdae0fb66a206fa5f123b3cb698e4a984e13554",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/dump.h",
+      "bytes": 802,
+      "sha256": "67737b7cf0141832af59f409ee9cb5eea4721015fc4a744ff92783dbec13a1c4",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/dump_function.c",
+      "bytes": 92135,
+      "sha256": "cfbc2fe7399549c766139e5fa8044c43ca7f213b10b5472ba7c62b824b4e1276",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/dump_function.h",
+      "bytes": 976,
+      "sha256": "b1bbc6c598c0e08be43e646314ecbfd7d68c63417756df541e96ba85b8e2954b",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/infer.c",
+      "bytes": 7206,
+      "sha256": "27b11ea72ece022432c52a555e926c5bc6f18c7d11e6dc66567a09e6903650c2",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/infer.h",
+      "bytes": 806,
+      "sha256": "de3c255161a508f3a53110165a6296227586c74e75e87c8aad5702ca17b05e88",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/nnablart/main.c",
+      "bytes": 2327,
+      "sha256": "b0c9d4f3de63f733ace7decdfb7189b69fda143b80eb36c4f750ff34fd96fe06",
+      "reason": "Unused upstream nnablart CLI; LMX native target selects runtime/functions C and committed headers directly."
+    },
+    {
+      "path": "vendor/nnabla_c_runtime/src/runtime/CMakeLists.txt",
+      "bytes": 1178,
+      "sha256": "de5d0d7908c5814dcca0012a9ec30b250cb049891e010f9df1200997eba73b85",
+      "reason": "Unused upstream build orchestration; selected standalone LMX extension owns the explicit C99 source list and build checks."
+    },
+    {
+      "path": "vendor/pcre2/src/pcre2grep.c",
+      "bytes": 138051,
+      "sha256": "dce6ebd215d8119eaf9fb697f8ca71b83bf3560f81eebf541980a5ba99577673",
+      "reason": "Unused standalone grep CLI: extensions/knowledge_extra forces PCRE2_BUILD_PCRE2GREP=OFF; retained C API and test sources do not include this translation unit."
+    },
+    {
+      "path": "vendor/pdfio/doc/pdfio.md",
+      "bytes": 80249,
+      "sha256": "e9767dacd4b7ff95d7924ab3651579cd617d292d5ec95a0811771c35643fc567",
+      "reason": "Full 80 KB library manual is outside retained short-documentation allowance; README and examples stay."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/LINGUAS",
+      "bytes": 63,
+      "sha256": "8995f618fe260a4dc5dafd72fd42cbe970df7bf0fe0fedd0fe3594dd0dc29447",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/cs.po",
+      "bytes": 43484,
+      "sha256": "a057434789c4745b01e8d1fbfab56b5e477bd6967897b441b93a6b6b8190f462",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/de.po",
+      "bytes": 67352,
+      "sha256": "10c97ac45bfd1a92b6b91c9f10bce0c1b9f7d59bbb2ef5cdc3f6cb80bff24ede",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/el.po",
+      "bytes": 66249,
+      "sha256": "43ec8dec48af843c2162a504192583d0a05cec26345522ec1632a3f59c8e53d7",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/es.po",
+      "bytes": 72575,
+      "sha256": "a46d23f749533e13c26f7f60db441a51b9f80836bda319a8dee90b8f3c8267ed",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/fr.po",
+      "bytes": 72778,
+      "sha256": "000082b3d55303edc6ddc37ddf5242b29e7656f8108b839254d02aaafb8b3d9e",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/he.po",
+      "bytes": 36425,
+      "sha256": "54e55b6445857f49bf2c10aa18f5deb179e922e77169a4ed4681ffdb4e3ba667",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/it.po",
+      "bytes": 37931,
+      "sha256": "b36b23498f68c7220bb08c1b8d471e83e8c616685078bf6b2bc3c3521eb937dd",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/ja.po",
+      "bytes": 76750,
+      "sha256": "d49bc8f824a2f54dc5e3dad4dcc2c377303e35711e07e4a8993c199106bace9a",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/ka.po",
+      "bytes": 107690,
+      "sha256": "784d59979da8fe89da0c18b16c1fdf26c175812f1cabd3f30d90c95cfa6790f5",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/ko.po",
+      "bytes": 65087,
+      "sha256": "35ca3abb2b053a4c23efdd2b63292b89268fa2fd1d6e79a8f32b4257e05c416d",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/pl.po",
+      "bytes": 33860,
+      "sha256": "bd11d0206a0c23676252ccffc10bd1b86e7a99e2b3f65ae25a8aed227a3eddcc",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/pt_BR.po",
+      "bytes": 47737,
+      "sha256": "7ed13b6d8bf223cd8ccf31b1c6a1924a17eaff12f91b20693f085f2cfbaa0e81",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/ru.po",
+      "bytes": 95553,
+      "sha256": "c9d83172ad8f0064769b94b778b5b1b841348303c5007f4660a53bb0e111091c",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/sv.po",
+      "bytes": 65762,
+      "sha256": "e648006005fb04083b9bad7c8da6a0c924faabb2335eb72f9b9f0e07060cc98f",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/tr.po",
+      "bytes": 40624,
+      "sha256": "5f86857959eb3a116be44d973d22b5fe97ef7a415e9bc51eb205bf6f3f6519dd",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/uk.po",
+      "bytes": 81351,
+      "sha256": "3074898aaa7eb0e38592e21c48a8d9405c5b2d997767d8fd02af09a02ac47399",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/zh_CN.po",
+      "bytes": 64514,
+      "sha256": "08ec2161a86a3fb81a143ba84ec06c4390f39b9ffb8e6cd96c6cf38adfb8a283",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/postgresql/src/interfaces/libpq/po/zh_TW.po",
+      "bytes": 78903,
+      "sha256": "b89623b6e4fa9d535625191691151ac09559df1a5c5f14f469ce3137ea664439",
+      "reason": "Unused translated message catalogs: extensions/postgresql/cmake/build_libpq.py explicitly configures --disable-nls on every source platform."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/add-source-to-projects.pl",
+      "bytes": 21224,
+      "sha256": "566e2de6a088d9ce1bc4e5bf0dd3bd5d8c4cc92dd218e3b8d538b6acae4d903e",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/androidbuildlibs.sh",
+      "bytes": 1757,
+      "sha256": "2e7544d1bb03edf090d6787fdd85d3e46aae22a900a5ad03a06dddee8a203c9b",
+      "reason": "Unused legacy SDL Android project scaffolding: references Android.mk/Gradle scaffolds absent from the compact snapshot; CMake Android support and runtime JNI Java are retained."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/build-release.py",
+      "bytes": 81282,
+      "sha256": "a98f23cfa65e2fb0f1d15bed66f1848ce071814d2250eb04ddfde478323b4139",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/clang-format-src.sh",
+      "bytes": 996,
+      "sha256": "2711a8261f8201cee840e977ad947c96c9a2f382c9265038ef2b12a463150dda",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/codechecker-buildbot.sh",
+      "bytes": 1737,
+      "sha256": "101ebacd3d091de9b4e004c6372d9328ac5c03687d6c8d8b4f5663790e855474",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/create-android-project.py",
+      "bytes": 8969,
+      "sha256": "9b305727132cf943f9a8c836497cf98a71637cd346147d266f2c46f3f6d208fb",
+      "reason": "Unused legacy SDL Android project scaffolding: references Android.mk/Gradle scaffolds absent from the compact snapshot; CMake Android support and runtime JNI Java are retained."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/create-release.py",
+      "bytes": 1489,
+      "sha256": "856eb1b5e9bd4c6dbb63457da402028344ffd8c23e826b13dcd6c10b0e763a64",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/create_tbds.py",
+      "bytes": 3829,
+      "sha256": "98dbfb7b74c6fab55435c5c705db25f06ef13a5cc2226a1ba3e594a5544de7b1",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/fnsince.pl",
+      "bytes": 5497,
+      "sha256": "341b5dfa8367706a7854d3d0a720c6bcfab8cc70a731a39a2db7d9d3cf8d9136",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/git-pre-push-hook.pl",
+      "bytes": 2423,
+      "sha256": "dceb1f8132f3c2f2136068c4d3bad1e45d2a5a08677283cc542571bc64e90fde",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/makecasefoldhashtable.pl",
+      "bytes": 9963,
+      "sha256": "0ed6e529462eb7ec1d36a7e8125118f47592828c17737ac709f5936ae6445488",
+      "reason": "Unused Unicode data regeneration helper; committed SDL_casefolding.h is compiled directly, no retained build target invokes the script."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/android/INSTALL.md.in",
+      "bytes": 2195,
+      "sha256": "2bbdf5065e1febbcbf88be53431f55a045a7bd2c50b496c883af832f4090a51f",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/android/aar/__main__.py.in",
+      "bytes": 4370,
+      "sha256": "99607eccbb59503936a3d84ea1d0ffea941a56ab7f44676f4ef074775428a534",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/android/aar/cmake/SDL3Config.cmake",
+      "bytes": 4675,
+      "sha256": "2a7ce4724985e73b031d79af163cc16c8e06f659b21d89cd409932d11cdf998a",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/android/aar/cmake/SDL3ConfigVersion.cmake.in",
+      "bytes": 1663,
+      "sha256": "6332ef3b06e55c8f6aa977da11fc9a03d7eee4384996f3d46b7c0b635df8806e",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/android/aar/description.json.in",
+      "bytes": 117,
+      "sha256": "bb9fbd4d251d85e34a91cb0e8a65dc1e6f675accd21fc8bb0e9bc5342e58d201",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/mingw/INSTALL.md.in",
+      "bytes": 1356,
+      "sha256": "d44ab46f63f62cf92dd625482048bbc9652ccded0cdfa6ee7fb46ccda347d575",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/mingw/cmake/SDL3Config.cmake",
+      "bytes": 666,
+      "sha256": "a3712326893955f9b92fa075b34679793659066eaa1bf3a704ca410856ca6e57",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/mingw/cmake/SDL3ConfigVersion.cmake",
+      "bytes": 718,
+      "sha256": "02bc02ee1130f0e1af8a6899fe9cf4ee7c753886517a6c5996248f6172741c89",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/msvc/INSTALL.md.in",
+      "bytes": 1118,
+      "sha256": "c05363432bdbdcbd779652b1849d418625199c45c9f36e90237e19f4b448f986",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/msvc/arm64/INSTALL.md.in",
+      "bytes": 503,
+      "sha256": "922b0b35d2fab508df90e5f6ec55323844cc74dcbcf060d1dae32b16fba31488",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/msvc/cmake/SDL3Config.cmake.in",
+      "bytes": 4311,
+      "sha256": "74e17d553e7bb3e9e40327979ec768bfb6f77468e2c1a4a02d47162f64afba54",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/msvc/cmake/SDL3ConfigVersion.cmake.in",
+      "bytes": 1649,
+      "sha256": "0ecc1e515ee57c57c70c7ae3dd5ee26e770d5d488ee74f572f80565947095e07",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/msvc/x64/INSTALL.md.in",
+      "bytes": 497,
+      "sha256": "385584e34f73ca804d92260dd80e9a2defab1f0bc9ce881d93b06ff6ee4958c2",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/msvc/x86/INSTALL.md.in",
+      "bytes": 497,
+      "sha256": "7071940808f6a72a8cdfa3b052e61b65d9ca1fa3b7d8d4d2d7e46bfd1247ad7f",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/source/SDL_revision.h.cmake.in",
+      "bytes": 1423,
+      "sha256": "c32450e02b28376eeec7b6735460874513afdcf3d780003ddc83689aee00789e",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/pkg-support/source/SDL_revision.h.in",
+      "bytes": 2033,
+      "sha256": "e3779591fe9686cf6728db0e97126c09050fd41b7b41809f48b9be7d1c51462d",
+      "reason": "Unused SDL binary-release packaging templates; CMake configures revision from include/build_config/SDL_revision.h.cmake and uses cmake/SDL3Config.cmake.in, not this release packager tree."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/rename_api.py",
+      "bytes": 8120,
+      "sha256": "959e124fafbcb88cd6c0f9248af73ca5918d2109f9bec111f8eb28fe91711185",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/rename_headers.py",
+      "bytes": 2746,
+      "sha256": "80ddd309fc6a0ecfb7e920d32b8cb4577e75c66ae3da6795bf84f076a9980851",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/rename_macros.py",
+      "bytes": 11457,
+      "sha256": "8659aa93b9892fbcc73c0cff6624e6e6da45368a9ec6ab59b95e790becd9b707",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/rename_symbols.py",
+      "bytes": 3957,
+      "sha256": "f2eb48d660c084f3e5cd5ed3a1d8da3bd408b73e7af8b92247ddf3781febc94a",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/rename_types.py",
+      "bytes": 2171,
+      "sha256": "7f6b53b06b6ea82f647ca237ad835fa8fe29a382ead7356c886b24aa53295ae2",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/setup-gdk-desktop.py",
+      "bytes": 13340,
+      "sha256": "a39c89b57351d16b2e03687b273dd08360aae78d087f4504fb67ac5d27b681e0",
+      "reason": "Unused external GDK SDK download/setup helper; no selected LMX build or retained SDL CMake source build invokes it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/showrev.sh",
+      "bytes": 1251,
+      "sha256": "aab3ade16b96bd1a3969669af1483caffca9157697a23bdfb310bef5614d5c22",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/test-versioning.sh",
+      "bytes": 5351,
+      "sha256": "7270b54b40ecec26ac14d7aa03d1fe06c30d7d90ec11b66a6beb58e51be4f5a8",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/update-copyright.sh",
+      "bytes": 346,
+      "sha256": "040e239c386bab95ebf206b2033768d5c37d8118c8330690fde8b94f5c391cc9",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/update-version.sh",
+      "bytes": 3403,
+      "sha256": "0ede3d77cfc2f226389b2ecfd674eb10a153a73d99abb701fb8130b28ca3cdb9",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/updaterev.sh",
+      "bytes": 1174,
+      "sha256": "36b6f369b784431686ba17d166a313c19e3c26761c507cbf50d60dba8c57959e",
+      "reason": "Unused SDL maintainer/release/documentation infrastructure; production CMake and retained tests/examples do not invoke it."
+    },
+    {
+      "path": "vendor/sdl3/build-scripts/wikiheaders.pl",
+      "bytes": 155090,
+      "sha256": "c2a77aa40669d70d1416824dccaa0db389d070ed4427fdf3a0cf1bf182be7f9e",
+      "reason": "Unused website/manpage generator: selected SDL profile forces SDL_INSTALL=OFF; sdlmanpages.cmake stays because CMake includes it unconditionally."
+    },
+    {
+      "path": "vendor/sdl3/src/dynapi/gendynapi.py",
+      "bytes": 19660,
+      "sha256": "2a08a73bf61d5d11cc80fd2eecbdef4149a892e4d0111ce87e06c8101f44bdce",
+      "reason": "Unused dynapi header regeneration helper; committed generated headers are consumed directly, no retained production CMake target invokes this script."
+    },
+    {
+      "path": "vendor/sdl3/src/hidapi/BUILD.autotools.md",
+      "bytes": 3586,
+      "sha256": "938a87cdaa122bb20f015671a1b6ba999df0a484f14a391f36e46b833908ffb9",
+      "reason": "Instructions for missing/unselected standalone HIDAPI autotools build; selected SDL CMake embeds these C sources directly."
+    },
+    {
+      "path": "vendor/sdl3/src/hidapi/HACKING.txt",
+      "bytes": 830,
+      "sha256": "ddf0f02210983a84486a8550c9b0213d2ba9c80bfda5d66cb284d0f8e34b6d14",
+      "reason": "Upstream maintainer workflow notes for embedded HIDAPI; no production or test dependency."
+    },
+    {
+      "path": "vendor/sdl3/src/hidapi/bootstrap",
+      "bytes": 52,
+      "sha256": "686885a5b0c23d51c3041dd0a7f325ace470cd481a90cf27c75bc180a1ae531a",
+      "reason": "Unused autotools bootstrap for embedded HIDAPI; retained SDL builds use SDL CMake and do not run this missing configure/autotools pipeline."
+    },
+    {
+      "path": "vendor/sdl3/src/hidapi/doxygen/Doxyfile",
+      "bytes": 121488,
+      "sha256": "86a70dba40a4074d743961c97f28ec934924969002d798b3841ebe1e1191544b",
+      "reason": "Unused full API documentation generator configuration for SDL embedded HIDAPI; SDL compiles platform code directly and does not build this website."
+    },
+    {
+      "path": "vendor/sdl3/src/hidapi/doxygen/main_page.md",
+      "bytes": 584,
+      "sha256": "ede713a38b5bb31d831f8d49356fefeefe6c3f85d042293e6785078fea3f78cb",
+      "reason": "Unused full API website entry page for embedded HIDAPI; short README stays."
+    },
+    {
+      "path": "vendor/sdl3/src/joystick/sort_controllers.py",
+      "bytes": 5605,
+      "sha256": "927d06236e50bfe5d19ce6dda5456c0091658d5d202cc3e441e841f4c5ef5881",
+      "reason": "Unused controller database sorting maintenance tool; the compiled controller data is committed."
+    },
+    {
+      "path": "vendor/sdl3/src/video/sdlgenblit.pl",
+      "bytes": 21383,
+      "sha256": "ce360334aeeb89b9d5979b180d5e27b63a9e3f84ad15147e080e3ab2aba9629e",
+      "reason": "Unused generated-blitter maintenance helper; committed SDL_blit_auto.c/h are compiled directly."
+    },
+    {
+      "path": "vendor/tinycbor/src/parsetags.pl",
+      "bytes": 3927,
+      "sha256": "515bd82e75b2734721655e271ee5053293e871e5ad9a8515b1ee922fbef84287",
+      "reason": "Unused tag-table regeneration input; committed C library implementation is compiled directly, no retained CMake target or source includes/invokes this file."
+    },
+    {
+      "path": "vendor/tinycbor/src/tags.txt",
+      "bytes": 1178,
+      "sha256": "5142e88ceb074f4ec42e4a2a6af94297ca44631bf4b8bde01e4cc3b9c9909e1b",
+      "reason": "Unused tag-table regeneration input; committed C library implementation is compiled directly, no retained CMake target or source includes/invokes this file."
+    },
+    {
+      "path": "vendor/tinycbor/tools/CMakeLists.txt",
+      "bytes": 150,
+      "sha256": "3469f25be04d41b065bf622f365bc656421873616077e2cab6bae2b5c5d7acae",
+      "reason": "Unused standalone cbordump/json2cbor command-line programs; LMX storage extension compiles library C directly and retained unit tests call library APIs, not these tools."
+    },
+    {
+      "path": "vendor/tinycbor/tools/cbordump/CMakeLists.txt",
+      "bytes": 176,
+      "sha256": "257a207b1ccd9f7a70b9f83a4560dae60826065d8bb92035cd783c6b38d15260",
+      "reason": "Unused standalone cbordump/json2cbor command-line programs; LMX storage extension compiles library C directly and retained unit tests call library APIs, not these tools."
+    },
+    {
+      "path": "vendor/tinycbor/tools/cbordump/cbordump.c",
+      "bytes": 5665,
+      "sha256": "0c42185ec7380e4f0290ccd91d698daaad59b54f9f38eecaa07ec1897c8612c4",
+      "reason": "Unused standalone cbordump/json2cbor command-line programs; LMX storage extension compiles library C directly and retained unit tests call library APIs, not these tools."
+    },
+    {
+      "path": "vendor/tinycbor/tools/json2cbor/CMakeLists.txt",
+      "bytes": 380,
+      "sha256": "18eb886c53b8e67362ccb9fd0beaf1f76325b399b21c447f7a77ffdc8188e841",
+      "reason": "Unused standalone cbordump/json2cbor command-line programs; LMX storage extension compiles library C directly and retained unit tests call library APIs, not these tools."
+    },
+    {
+      "path": "vendor/tinycbor/tools/json2cbor/json2cbor.c",
+      "bytes": 16521,
+      "sha256": "436529ca35ebac9a8908b6eebab2ea45027d689fc0f110ffb2648cf06854ee2d",
+      "reason": "Unused standalone cbordump/json2cbor command-line programs; LMX storage extension compiles library C directly and retained unit tests call library APIs, not these tools."
+    }
+  ],
+  "totals": {
+    "files": 300,
+    "bytes": 4243326
+  },
+  "application": "A Git patch applies deletions as part of the change. For a future overlay archive, remove only a path whose existing SHA-256 matches this original record; a changed file requires review.",
+  "not_a_delta_packaging_request": "Unchanged retained files remain in the full working tree. No archive created."
+}

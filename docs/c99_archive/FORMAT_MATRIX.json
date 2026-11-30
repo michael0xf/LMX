@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "date_utc": "2026-11-26",
+  "date_utc": "2026-11-30",
   "scope": "Overview of external format capabilities in the accepted collection; full function inventory and profile contracts live in docs/core_catalog.",
   "evidence_root": "third_party/lmx_c99_compact",
   "basis": [
@@ -1314,31 +1314,38 @@
         "Standard MIDI File"
       ],
       "kind": "file",
-      "compiled_read": false,
+      "compiled_read": true,
       "compiled_write": false,
-      "direction": "source_only",
+      "direction": "read",
       "providers": [
         {
           "component": "media:TinySoundFont",
-          "target": null,
+          "target": "LMX::tml",
           "read_api": [
-            "tml_load_filename"
+            "tml_load_memory",
+            "tml_load_filename",
+            "tml_load",
+            "tml_load_tsf_stream"
           ],
           "write_api": [],
           "evidence_path": "vendor/tinysoundfont/tml.h",
-          "availability": "retained_source_only",
+          "availability": "compiled_c99_generated_view",
           "formats": null,
           "api_catalog_component": "media:TinySoundFont"
         }
       ],
-      "use_ru": "Исходный задел для MIDI reader, не готовый compiled API.",
+      "use_ru": "Разбирать MIDI в события и передавать их синтезатору; для чтения MIDI SoundFont и звуковое устройство не нужны.",
       "limitations_ru": [
-        "tml.h retained but TML_IMPLEMENTATION is not compiled by the selected tinysoundfont adapter.",
-        "No ready compiled MIDI reader target is claimed; requires an explicit C translation unit and validation."
+        "Reader only; no MIDI writer. Preserve the returned list head and release once with tml_free.",
+        "Use the target-generated named C99 payload; see extensions/media/TINY_MIDI_PROFILE.ru.md.",
+        "Unsupported SMPTE timing; selected malformed input may produce a partial list. Excessive time/tick values are rejected; the application still owns input/resource budgets."
       ],
-      "verification": "Source/header/CMake audit; no new comprehensive format-conformance test suite executed for this matrix.",
+      "verification": "media.midi_load_and_release: native memory/file/stream, event/time, malformed input and release regression; strict C99 and ASan/UBSan checks. LMX runtime NOT_RUN; not full MIDI conformance.",
       "build_evidence": [
-        "extensions/media/CMakeLists.txt"
+        "extensions/media/CMakeLists.txt",
+        "extensions/media/adapters/tinymidiloader.c",
+        "extensions/media/cmake/generate_views.py",
+        "extensions/media/tests/midi_check.c"
       ]
     },
     {
@@ -3226,6 +3233,47 @@
         "Compiling a protocol backend does not certify an external service or require the global internet at runtime."
       ],
       "verification": "DAP2/DAP4 backends compile in the selected profile; external service execution is not implied. See provider report."
+    },
+    {
+      "id": "nnabla_nnb",
+      "domain": "models",
+      "formats": [
+        "NNabla NNB v2/v3"
+      ],
+      "kind": "memory_image",
+      "compiled_read": true,
+      "compiled_write": false,
+      "direction": "read",
+      "providers": [
+        {
+          "component": "nnabla_c_runtime:nnabla_c_runtime",
+          "target": "LMX::nnabla_c_runtime",
+          "read_api": [
+            "lmx_nnabla_validate_nnb",
+            "lmx_nnabla_initialize_nnb",
+            "rt_forward"
+          ],
+          "write_api": [],
+          "evidence_path": "extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h",
+          "availability": "compiled",
+          "formats": [
+            "NNabla NNB v2/v3"
+          ],
+          "api_catalog_component": "nnabla_c_runtime:nnabla_c_runtime",
+          "verification_report": "extensions/nnabla_c_runtime/VERIFICATION.json"
+        }
+      ],
+      "use_ru": "Исполнить заранее подготовленную NNB-модель NNabla на CPU либо использовать доступные C function kernels напрямую.",
+      "limitations_ru": [
+        "NNB создаёт внешний конвертер NNabla; C runtime не предоставляет NNB writer, обучение или прямой ONNX import.",
+        "Наличие upstream-заглушки и CONFIG_* macro не означает реализованный operator; точный список находится в api_profile.json.",
+        "Размер доступной памяти, индексы, shapes, layout/ABI, выравнивание и сроки жизни модели/буферов являются частью договора адаптера.",
+        "Проверки отдельных моделей и kernels не являются полным NNabla conformance corpus."
+      ],
+      "verification": "Отдельный отчёт нового компонента; исторический общий результат 180 компонентов не переносится на 181 компонент.",
+      "build_evidence": [
+        "extensions/nnabla_c_runtime/CMakeLists.txt"
+      ]
     }
   ],
   "gaps": [
@@ -3259,7 +3307,7 @@
     },
     {
       "area": "Model exchange",
-      "status": "Mint native-converted model is not direct ONNX reading; GGUF/SafeTensors import is not established."
+      "status": "NNabla NNB and Mint native-converted models require external conversion; direct ONNX, GGUF and SafeTensors import is not established."
     },
     {
       "area": "Bioinformatics structures",
@@ -3288,9 +3336,9 @@
       "does_not_imply": "HTML rendering or a web browser."
     }
   ],
-  "compiled_entry_count": 72,
-  "source_only_entry_count": 2,
+  "compiled_entry_count": 74,
+  "source_only_entry_count": 1,
   "canonical_function_catalog": "../core_catalog/catalog_index.json",
-  "row_count": 74,
+  "row_count": 75,
   "pending_entry_count": 0
 }

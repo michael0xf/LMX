@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 import build_c_catalog as census
-from build_adapter_drafts import iterate_adapter_plans, typed_facades
+from build_adapter_drafts import iterate_adapter_plans, typed_facades, plan_contract_errors
 from check_lmx_sources import check
 
 
@@ -61,7 +61,8 @@ def main():
     args = ap.parse_args()
     root = args.catalog_root.resolve()
     components, _ = census.read_catalog(root)
-    original = {eid: c.decode_entry(eid, row)[0] for c in components for eid, row in c.entries.items()}
+    decoded = {eid: c.decode_entry(eid, row) for c in components for eid, row in c.entries.items()}
+    original = {eid: pair[0] for eid, pair in decoded.items()}
     plans = list(iterate_adapter_plans(root))
     projected = {p["id"]: p for p in plans}
     errors, checks = [], Counter()
@@ -83,6 +84,8 @@ def main():
         source = original.get(eid)
         if source is None:
             continue
+        errors.extend(eid + ": " + problem for problem in plan_contract_errors(plan, source, decoded[eid][1]))
+        checks["canonical_route_and_profile"] += 1
         for key, source_key in (("symbol", "name"), ("signature", "signature"), ("source", "source"), ("component", "component")):
             checks["identity_fields"] += 1
             if plan[key] != source.get(source_key, ""):

@@ -710,7 +710,7 @@ C99Typed_capi_a89e9ec527fed634:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_wavelib\capi_a89e9ec527fed634(request := request)
 
-# capi_d610d69a996555e0 | denoise | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_d610d69a996555e0 | denoise | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_d610d69a996555e0:
     @: context
     @BridgeAbi\NativeValue: arg_obj
@@ -728,7 +728,7 @@ C99Typed_capi_d610d69a996555e0:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_base_wavelib\capi_d610d69a996555e0(request := request)
 
-# capi_9642732f986c3705 | denoise_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_9642732f986c3705 | denoise_free | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_9642732f986c3705:
     @: context
     @BridgeAbi\NativeValue: arg_object
@@ -742,7 +742,7 @@ C99Typed_capi_9642732f986c3705:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_wavelib\capi_9642732f986c3705(request := request)
 
-# capi_db1209f59b05c66c | denoise_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_db1209f59b05c66c | denoise_init | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_db1209f59b05c66c:
     @: context
     int: arg_length
@@ -896,7 +896,7 @@ C99Typed_capi_4a1f3d25be4691a1:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_4a1f3d25be4691a1(request := request)
 
-# capi_0c1d0e18a62c03e8 | getDWTRecCoeff | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_0c1d0e18a62c03e8 | getDWTRecCoeff | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_0c1d0e18a62c03e8:
     @: context
     @BridgeAbi\Pointer: arg_coeff
@@ -1174,7 +1174,7 @@ C99Typed_capi_5f9fa70e79c28176:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_base_wavelib\capi_5f9fa70e79c28176(request := request)
 
-# capi_953e0b2b1aed8f89 | mad | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_953e0b2b1aed8f89 | mad | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_953e0b2b1aed8f89:
     @: context
     @BridgeAbi\Pointer: arg_x
@@ -1222,7 +1222,7 @@ C99Typed_capi_93500a763908665b:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_93500a763908665b(request := request)
 
-# capi_b0e045fa22c4dbad | modwtshrink | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_b0e045fa22c4dbad | modwtshrink | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_b0e045fa22c4dbad:
     @: context
     @BridgeAbi\Pointer: arg_signal
@@ -1376,7 +1376,7 @@ C99Typed_capi_b82e62778c552dbe:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_b82e62778c552dbe(request := request)
 
-# capi_48c76368f5cc260a | setDenoiseMethod | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_48c76368f5cc260a | setDenoiseMethod | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_48c76368f5cc260a:
     @: context
     @BridgeAbi\NativeValue: arg_obj
@@ -1392,7 +1392,7 @@ C99Typed_capi_48c76368f5cc260a:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_48c76368f5cc260a(request := request)
 
-# capi_91b5dfa30ee38f07 | setDenoiseParameters | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_91b5dfa30ee38f07 | setDenoiseParameters | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_91b5dfa30ee38f07:
     @: context
     @BridgeAbi\NativeValue: arg_obj
@@ -1410,7 +1410,7 @@ C99Typed_capi_91b5dfa30ee38f07:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_base_wavelib\capi_91b5dfa30ee38f07(request := request)
 
-# capi_4c3dca67b4a11b16 | setDenoiseWTExtension | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_4c3dca67b4a11b16 | setDenoiseWTExtension | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_4c3dca67b4a11b16:
     @: context
     @BridgeAbi\NativeValue: arg_obj
@@ -1426,7 +1426,7 @@ C99Typed_capi_4c3dca67b4a11b16:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_4c3dca67b4a11b16(request := request)
 
-# capi_4590f3bda001078f | setDenoiseWTMethod | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_4590f3bda001078f | setDenoiseWTMethod | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_4590f3bda001078f:
     @: context
     @BridgeAbi\NativeValue: arg_obj
@@ -1474,7 +1474,7 @@ C99Typed_capi_d7beeea8e21e2cf4:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_d7beeea8e21e2cf4(request := request)
 
-# capi_b628ba5f93808aad | sureshrink | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_b628ba5f93808aad | sureshrink | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_b628ba5f93808aad:
     @: context
     @BridgeAbi\Pointer: arg_signal
@@ -1536,7 +1536,7 @@ C99Typed_capi_9c91e9acabef4a4c:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_wavelib\capi_9c91e9acabef4a4c(request := request)
 
-# capi_70adcb569b4fe9bf | visushrink | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_70adcb569b4fe9bf | visushrink | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_70adcb569b4fe9bf:
     @: context
     @BridgeAbi\Pointer: arg_signal

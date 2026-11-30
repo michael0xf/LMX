@@ -2903,7 +2903,7 @@ C99Typed_capi_a7f1d37a6e29cf51:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_nnom_nnom\capi_a7f1d37a6e29cf51(request := request)
 
-# capi_700b76a322c16251 | avgpooling_build | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_700b76a322c16251 | avgpooling_build | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_700b76a322c16251:
     @: context
     @BridgeAbi\Pointer: arg_layer
@@ -6323,7 +6323,7 @@ C99Typed_capi_6f2c772ed5a15183:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_nnom_nnom\capi_6f2c772ed5a15183(request := request)
 
-# capi_f75e4129521a3dce | output_build | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_f75e4129521a3dce | output_build | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_f75e4129521a3dce:
     @: context
     @BridgeAbi\Pointer: arg_layer
@@ -6489,7 +6489,7 @@ C99Typed_capi_520f62a5e1aca955:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_nnom_nnom\capi_520f62a5e1aca955(request := request)
 
-# capi_c71e432e90c94d8a | reshape_free | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_c71e432e90c94d8a | reshape_free | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_c71e432e90c94d8a:
     @: context
     @BridgeAbi\Pointer: arg_layer

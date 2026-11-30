@@ -2,7 +2,6 @@
 # Metadata: ../catalog/base_klib.lmx; CallRequest validation is per entry.
 L2:
     include: "\"kmath.h\""
-    include: "\"knetfile.h\""
     include: "\"kurl.h\""
 
 C99Calls_base_klib:
@@ -792,6 +791,24 @@ C99Calls_base_klib:
             int: s c.lmx_bridge_knet_seek_ff18aab6c6890b92(f)
             return: BridgeLower\finish(f, s)
     ---
+    capi_d2635788711bcae8:
+        throws: BridgeLowerError
+        L2:
+            @: f BridgeLower\open(request, C99Catalog_base_klib, C99Catalog_base_klib\Entries\capi_d2635788711bcae8)
+            finally:
+                BridgeLower\release(f)
+            int: s c.lmx_bridge_knet_win32_destroy_d2635788711bcae8(f)
+            return: BridgeLower\finish(f, s)
+    ---
+    capi_55800a160677fdd8:
+        throws: BridgeLowerError
+        L2:
+            @: f BridgeLower\open(request, C99Catalog_base_klib, C99Catalog_base_klib\Entries\capi_55800a160677fdd8)
+            finally:
+                BridgeLower\release(f)
+            int: s c.lmx_bridge_knet_win32_init_55800a160677fdd8(f)
+            return: BridgeLower\finish(f, s)
+    ---
     capi_8b130bd833d3b248:
         throws: BridgeLowerError
         L2:
@@ -1312,17 +1329,6 @@ C99Direct_capi_f822c21eb8a00132:
     invoke:
         L2:
             return: c.kf_lgamma(z)
-
-C99Direct_capi_d2635788711bcae8:
-    invoke:
-        L2:
-            c.knet_win32_destroy()
-
-C99Direct_capi_55800a160677fdd8:
-    return: int
-    invoke:
-        L2:
-            return: c.knet_win32_init()
 
 C99Direct_capi_4939f5d3b5eb24e3:
     invoke:
@@ -2761,6 +2767,30 @@ C99Typed_capi_ff18aab6c6890b92:
         argumentsVector[2] := arg_whence
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_base_klib\capi_ff18aab6c6890b92(request := request)
+
+# capi_d2635788711bcae8 | knet_win32_destroy | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_d2635788711bcae8:
+    @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_base_klib\capi_d2635788711bcae8(request := request)
+
+# capi_55800a160677fdd8 | knet_win32_init | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_55800a160677fdd8:
+    @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_base_klib\capi_55800a160677fdd8(request := request)
 
 # capi_8b130bd833d3b248 | kopen | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_8b130bd833d3b248:

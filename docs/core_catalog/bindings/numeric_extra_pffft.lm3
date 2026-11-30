@@ -1,7 +1,6 @@
 # Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.
 # Metadata: ../catalog/numeric_extra_pffft.lmx; CallRequest validation is per entry.
 L2:
-    include: "\"pffft/pffastconv.h\""
     include: "\"pffft/pffft.h\""
     include: "\"pffft/pffft_double.h\""
 
@@ -52,6 +51,15 @@ C99Calls_numeric_extra_pffft:
             finally:
                 BridgeLower\release(f)
             int: s c.lmx_bridge_pffastconv_new_setup_0a335932014b1ae5(f)
+            return: BridgeLower\finish(f, s)
+    ---
+    capi_9c5dbab43042a659:
+        throws: BridgeLowerError
+        L2:
+            @: f BridgeLower\open(request, C99Catalog_numeric_extra_pffft, C99Catalog_numeric_extra_pffft\Entries\capi_9c5dbab43042a659)
+            finally:
+                BridgeLower\release(f)
+            int: s c.lmx_bridge_pffastconv_simd_size_9c5dbab43042a659(f)
             return: BridgeLower\finish(f, s)
     ---
     capi_625135b660c577ff:
@@ -297,6 +305,15 @@ C99Calls_numeric_extra_pffft:
             int: s c.lmx_bridge_pffftd_simd_arch_781b5fb639d7cc5f(f)
             return: BridgeLower\finish(f, s)
     ---
+    capi_08308df63450de47:
+        throws: BridgeLowerError
+        L2:
+            @: f BridgeLower\open(request, C99Catalog_numeric_extra_pffft, C99Catalog_numeric_extra_pffft\Entries\capi_08308df63450de47)
+            finally:
+                BridgeLower\release(f)
+            int: s c.lmx_bridge_pffftd_simd_size_08308df63450de47(f)
+            return: BridgeLower\finish(f, s)
+    ---
     capi_5362253430a56a22:
         throws: BridgeLowerError
         L2:
@@ -378,12 +395,6 @@ C99Calls_numeric_extra_pffft:
             int: s c.lmx_bridge_pffftd_zreorder_6d8f51fef65e0cd6(f)
             return: BridgeLower\finish(f, s)
 
-C99Direct_capi_9c5dbab43042a659:
-    return: int
-    invoke:
-        L2:
-            return: c.pffastconv_simd_size()
-
 C99Direct_capi_e894367463387d6e:
     return: int
     invoke:
@@ -405,12 +416,6 @@ C99Direct_capi_7485ae620a95019d:
     invoke:
         L2:
             return: c.pffftd_next_power_of_two(N)
-
-C99Direct_capi_08308df63450de47:
-    return: int
-    invoke:
-        L2:
-            return: c.pffftd_simd_size()
 
 
 # capi_8e7e537cd920f1cf | pffastconv_apply | TYPED_ADAPTER_DRAFT_NOT_RUN
@@ -496,6 +501,18 @@ C99Typed_capi_0a335932014b1ae5:
         argumentsVector[3] := arg_flags
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_numeric_extra_pffft\capi_0a335932014b1ae5(request := request)
+
+# capi_9c5dbab43042a659 | pffastconv_simd_size | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_9c5dbab43042a659:
+    @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_numeric_extra_pffft\capi_9c5dbab43042a659(request := request)
 
 # capi_625135b660c577ff | pffft_aligned_free | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_625135b660c577ff:
@@ -950,6 +967,18 @@ C99Typed_capi_781b5fb639d7cc5f:
         sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_numeric_extra_pffft\capi_781b5fb639d7cc5f(request := request)
+
+# capi_08308df63450de47 | pffftd_simd_size | TYPED_ADAPTER_DRAFT_NOT_RUN
+C99Typed_capi_08308df63450de47:
+    @: context
+    required: context
+    return: @BridgeData\CallResult
+    invoke:
+        throws: BridgeLowerError
+        @: argumentsVector (copy(()))
+        sys\resize(argumentsVector; 0)
+        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
+        return: C99Calls_numeric_extra_pffft\capi_08308df63450de47(request := request)
 
 # capi_5362253430a56a22 | pffftd_transform | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_5362253430a56a22:

@@ -1,0 +1,304 @@
+Test project ${BUILD}
+        Start  24: hdf5_mpi_single_rank
+        Start  25: scientific_pnetcdf.cdf125_mpi1
+        Start  62: scientific_netcdf.parallel_mpi1
+  1/148 Test  #24: hdf5_mpi_single_rank .........................   Passed    0.27 sec
+        Start  63: scientific_netcdf.interop_mpi1
+  2/148 Test  #25: scientific_pnetcdf.cdf125_mpi1 ...............   Passed    0.28 sec
+        Start  23: hdf5_core_and_all_hl
+  3/148 Test  #62: scientific_netcdf.parallel_mpi1 ..............   Passed    0.28 sec
+        Start  60: scientific_netcdf.formats
+  4/148 Test  #23: hdf5_core_and_all_hl .........................   Passed    0.15 sec
+        Start  26: knowledge_extra.matio73
+  5/148 Test  #60: scientific_netcdf.formats ....................   Passed    0.15 sec
+        Start  61: scientific_netcdf.nczarr
+  6/148 Test  #63: scientific_netcdf.interop_mpi1 ...............   Passed    0.22 sec
+        Start  32: knowledge_extra.matio
+  7/148 Test  #61: scientific_netcdf.nczarr .....................   Passed    0.15 sec
+        Start  51: bundles_extra.sound
+  8/148 Test  #26: knowledge_extra.matio73 ......................   Passed    0.16 sec
+        Start  52: bundles_extra.net_upstream
+  9/148 Test  #32: knowledge_extra.matio ........................   Passed    0.15 sec
+        Start  83: examples.acoustic_loopback
+ 10/148 Test  #83: examples.acoustic_loopback ...................   Passed    0.01 sec
+        Start 138: usage_checks.formats_qr_roundtrip
+ 11/148 Test #138: usage_checks.formats_qr_roundtrip ............   Passed    0.01 sec
+        Start  11: storage_fatfs
+ 12/148 Test  #51: bundles_extra.sound ..........................   Passed    0.07 sec
+        Start  98: usage_checks.precision.tommath
+ 13/148 Test  #98: usage_checks.precision.tommath ...............   Passed    0.00 sec
+        Start 106: usage_checks.core_helpers.ryu_roundtrip
+ 14/148 Test #106: usage_checks.core_helpers.ryu_roundtrip ......   Passed    0.00 sec
+        Start  38: pdf_extra.encrypted
+ 15/148 Test  #38: pdf_extra.encrypted ..........................   Passed    0.00 sec
+        Start 146: usage_checks.formats_zstd_roundtrip
+ 16/148 Test  #11: storage_fatfs ................................   Passed    0.02 sec
+        Start  68: catalog.combined_network
+ 17/148 Test #146: usage_checks.formats_zstd_roundtrip ..........   Passed    0.01 sec
+        Start  34: science.t_erfa_c
+ 18/148 Test  #68: catalog.combined_network .....................   Passed    0.01 sec
+        Start  67: catalog.combined_tomfloat
+ 19/148 Test  #67: catalog.combined_tomfloat ....................   Passed    0.00 sec
+        Start 104: usage_checks.quadrature.sobol
+ 20/148 Test  #34: science.t_erfa_c .............................   Passed    0.00 sec
+        Start  85: examples.geodesic_nmea
+ 21/148 Test  #85: examples.geodesic_nmea .......................   Passed    0.00 sec
+        Start  30: knowledge_extra.tiff
+ 22/148 Test #104: usage_checks.quadrature.sobol ................   Passed    0.00 sec
+        Start 117: usage_checks.network_systems_monocypher
+ 23/148 Test  #30: knowledge_extra.tiff .........................   Passed    0.00 sec
+        Start  71: examples.quadrature
+ 24/148 Test #117: usage_checks.network_systems_monocypher ......   Passed    0.00 sec
+        Start  13: storage_spiffs
+ 25/148 Test  #13: storage_spiffs ...............................   Passed    0.00 sec
+        Start   4: nnabla_c_runtime.affine_fixed_repeat
+ 26/148 Test  #71: examples.quadrature ..........................   Passed    0.00 sec
+        Start  80: examples.xlsx_roundtrip
+ 27/148 Test   #4: nnabla_c_runtime.affine_fixed_repeat .........   Passed    0.00 sec
+        Start  28: knowledge_extra.dmtx
+ 28/148 Test  #80: examples.xlsx_roundtrip ......................   Passed    0.00 sec
+        Start  91: examples.nnabla_c_runtime_inference
+ 29/148 Test  #28: knowledge_extra.dmtx .........................   Passed    0.00 sec
+        Start  14: storage_flashdb
+ 30/148 Test  #91: examples.nnabla_c_runtime_inference ..........   Passed    0.00 sec
+        Start   2: nnabla_c_runtime.inference_nnb
+ 31/148 Test   #2: nnabla_c_runtime.inference_nnb ...............   Passed    0.00 sec
+        Start   5: nnabla_c_runtime.kernel_reference
+ 32/148 Test  #14: storage_flashdb ..............................   Passed    0.00 sec
+        Start 131: usage_checks.formats_gui_commands
+ 33/148 Test   #5: nnabla_c_runtime.kernel_reference ............   Passed    0.00 sec
+        Start  89: examples.tinn_curve
+ 34/148 Test #131: usage_checks.formats_gui_commands ............   Passed    0.00 sec
+        Start 109: usage_checks.kann.train_serialize
+ 35/148 Test  #89: examples.tinn_curve ..........................   Passed    0.00 sec
+        Start  79: examples.raster_png
+ 36/148 Test #109: usage_checks.kann.train_serialize ............   Passed    0.00 sec
+        Start  36: pdf_extra.roundtrip
+ 37/148 Test  #79: examples.raster_png ..........................   Passed    0.00 sec
+        Start  49: bundles_extra.net
+ 38/148 Test  #36: pdf_extra.roundtrip ..........................   Passed    0.00 sec
+        Start   7: nnabla_c_runtime.convolution_allocation
+ 39/148 Test  #49: bundles_extra.net ............................   Passed    0.00 sec
+        Start 127: usage_checks.network_sqlite_vec
+ 40/148 Test   #7: nnabla_c_runtime.convolution_allocation ......   Passed    0.00 sec
+        Start  76: examples.qr_image
+ 41/148 Test #127: usage_checks.network_sqlite_vec ..............   Passed    0.00 sec
+        Start  39: platform_sdl
+ 42/148 Test  #52: bundles_extra.net_upstream ...................   Passed    0.12 sec
+        Start 120: usage_checks.network_systems_tinycthread
+ 43/148 Test  #76: examples.qr_image ............................   Passed    0.00 sec
+ 44/148 Test  #39: platform_sdl .................................   Passed    0.00 sec
+        Start 112: usage_checks.channel_codes.rs_errors
+        Start 108: usage_checks.kann.forward_gradient
+ 45/148 Test #120: usage_checks.network_systems_tinycthread .....   Passed    0.00 sec
+ 46/148 Test #112: usage_checks.channel_codes.rs_errors .........   Passed    0.00 sec
+        Start   8: nnabla_c_runtime.convolution_mixed
+        Start  58: netsurf.css
+ 47/148 Test   #8: nnabla_c_runtime.convolution_mixed ...........   Passed    0.00 sec
+        Start   3: nnabla_c_runtime.bounds_lifetime
+ 48/148 Test #108: usage_checks.kann.forward_gradient ...........   Passed    0.00 sec
+        Start   9: nnabla_c_runtime.example
+ 49/148 Test  #58: netsurf.css ..................................   Passed    0.00 sec
+        Start 132: usage_checks.formats_webp_roundtrip
+ 50/148 Test   #3: nnabla_c_runtime.bounds_lifetime .............   Passed    0.00 sec
+        Start  82: examples.markdown_html
+ 51/148 Test   #9: nnabla_c_runtime.example .....................   Passed    0.00 sec
+        Start  59: scientific_netcdf.xml
+ 52/148 Test  #82: examples.markdown_html .......................   Passed    0.00 sec
+        Start  48: bundles_extra.sync
+ 53/148 Test #132: usage_checks.formats_webp_roundtrip ..........   Passed    0.00 sec
+ 54/148 Test  #59: scientific_netcdf.xml ........................   Passed    0.00 sec
+        Start   6: nnabla_c_runtime.convolution_types
+        Start 147: archive.data_rescue
+ 55/148 Test  #48: bundles_extra.sync ...........................   Passed    0.00 sec
+ 56/148 Test   #6: nnabla_c_runtime.convolution_types ...........   Passed    0.00 sec
+        Start  64: catalog.combined_base
+        Start  66: catalog.combined_alternatives
+ 57/148 Test #147: archive.data_rescue ..........................   Passed    0.00 sec
+ 58/148 Test  #64: catalog.combined_base ........................   Passed    0.00 sec
+        Start  29: knowledge_extra.pcre2
+        Start  55: netsurf.dom_xml
+ 59/148 Test  #66: catalog.combined_alternatives ................   Passed    0.00 sec
+ 60/148 Test  #29: knowledge_extra.pcre2 ........................   Passed    0.00 sec
+        Start 113: usage_checks.acoustic.liquid_core
+        Start 148: archive.suffix_zstd_namespaces
+ 61/148 Test  #55: netsurf.dom_xml ..............................   Passed    0.00 sec
+        Start  78: examples.kann_regression
+ 62/148 Test #113: usage_checks.acoustic.liquid_core ............   Passed    0.00 sec
+        Start  31: knowledge_extra.xls
+ 63/148 Test #148: archive.suffix_zstd_namespaces ...............   Passed    0.00 sec
+ 64/148 Test  #78: examples.kann_regression .....................   Passed    0.00 sec
+        Start  87: examples.utensil_tensor
+        Start  37: pdf_extra.invalid
+ 65/148 Test  #31: knowledge_extra.xls ..........................   Passed    0.00 sec
+        Start  53: netsurf.strings
+ 66/148 Test  #87: examples.utensil_tensor ......................   Passed    0.00 sec
+        Start  73: examples.sqlite_memory
+ 67/148 Test  #37: pdf_extra.invalid ............................   Passed    0.00 sec
+ 68/148 Test  #53: netsurf.strings ..............................   Passed    0.00 sec
+        Start  33: science.lsoda
+        Start  40: platform_apr
+ 69/148 Test  #73: examples.sqlite_memory .......................   Passed    0.00 sec
+ 70/148 Test  #33: science.lsoda ................................   Passed    0.00 sec
+        Start 133: usage_checks.formats_video_roundtrip
+        Start  56: netsurf.svg
+ 71/148 Test  #40: platform_apr .................................   Passed    0.00 sec
+ 72/148 Test #133: usage_checks.formats_video_roundtrip .........   Passed    0.00 sec
+        Start  77: examples.path_regex
+        Start  12: storage_heatshrink
+ 73/148 Test  #56: netsurf.svg ..................................   Passed    0.00 sec
+        Start  47: bundles_extra.spritebatch
+ 74/148 Test  #77: examples.path_regex ..........................   Passed    0.00 sec
+ 75/148 Test  #12: storage_heatshrink ...........................   Passed    0.00 sec
+        Start  57: netsurf.images
+        Start  22: control_extra.fixkalman
+ 76/148 Test  #57: netsurf.images ...............................   Passed    0.00 sec
+        Start  70: examples.precision
+ 77/148 Test  #47: bundles_extra.spritebatch ....................   Passed    0.00 sec
+ 78/148 Test  #22: control_extra.fixkalman ......................   Passed    0.00 sec
+        Start  54: netsurf.dom_html
+        Start  84: examples.tle_orbit
+ 79/148 Test  #70: examples.precision ...........................   Passed    0.00 sec
+ 80/148 Test  #54: netsurf.dom_html .............................   Passed    0.00 sec
+        Start 136: usage_checks.formats_nmea_parse
+        Start  65: catalog.combined_numeric
+ 81/148 Test  #84: examples.tle_orbit ...........................   Passed    0.00 sec
+ 82/148 Test #136: usage_checks.formats_nmea_parse ..............   Passed    0.00 sec
+        Start 124: usage_checks.network_mongoc_uri
+        Start  90: examples.nnom_dense
+ 83/148 Test  #65: catalog.combined_numeric .....................   Passed    0.00 sec
+        Start  42: bundles_extra.gb
+ 84/148 Test #124: usage_checks.network_mongoc_uri ..............   Passed    0.00 sec
+ 85/148 Test  #90: examples.nnom_dense ..........................   Passed    0.00 sec
+        Start 101: usage_checks.scientific.cephes
+        Start  27: knowledge_extra.lbfgs
+ 86/148 Test  #42: bundles_extra.gb .............................   Passed    0.00 sec
+ 87/148 Test #101: usage_checks.scientific.cephes ...............   Passed    0.00 sec
+        Start  20: control_extra.coremqtt
+        Start  96: usage_checks.klib_core
+ 88/148 Test  #27: knowledge_extra.lbfgs ........................   Passed    0.00 sec
+ 89/148 Test  #20: control_extra.coremqtt .......................   Passed    0.00 sec
+        Start  19: control_extra.nanomodbus
+        Start  41: platform_apu
+ 90/148 Test  #96: usage_checks.klib_core .......................   Passed    0.00 sec
+        Start  46: bundles_extra.png
+ 91/148 Test  #19: control_extra.nanomodbus .....................   Passed    0.00 sec
+        Start 137: usage_checks.formats_shapefile_roundtrip
+ 92/148 Test  #41: platform_apu .................................   Passed    0.00 sec
+ 93/148 Test  #46: bundles_extra.png ............................   Passed    0.00 sec
+        Start  81: examples.pdf_document
+        Start 139: usage_checks.formats_text_formats.md4c
+ 94/148 Test  #81: examples.pdf_document ........................   Passed    0.00 sec
+        Start 135: usage_checks.formats_h3_grid
+ 95/148 Test #137: usage_checks.formats_shapefile_roundtrip .....   Passed    0.00 sec
+        Start  75: examples.genann_regression
+ 96/148 Test #139: usage_checks.formats_text_formats.md4c .......   Passed    0.00 sec
+        Start 128: usage_checks.network_sqlite3_memory
+ 97/148 Test #135: usage_checks.formats_h3_grid .................   Passed    0.00 sec
+        Start  15: storage_cbor_interop
+ 98/148 Test  #75: examples.genann_regression ...................   Passed    0.00 sec
+        Start  44: bundles_extra.tiled
+ 99/148 Test  #15: storage_cbor_interop .........................   Passed    0.00 sec
+        Start  50: bundles_extra.ea_libc
+100/148 Test #128: usage_checks.network_sqlite3_memory ..........   Passed    0.00 sec
+        Start 123: usage_checks.network_bson
+101/148 Test  #44: bundles_extra.tiled ..........................   Passed    0.00 sec
+        Start  43: bundles_extra.c2
+102/148 Test  #50: bundles_extra.ea_libc ........................   Passed    0.00 sec
+        Start 100: usage_checks.scientific.basic
+103/148 Test #123: usage_checks.network_bson ....................   Passed    0.00 sec
+        Start  88: examples.text_paths
+104/148 Test  #43: bundles_extra.c2 .............................   Passed    0.00 sec
+        Start 143: usage_checks.formats_text_formats.tomlc99
+105/148 Test #100: usage_checks.scientific.basic ................   Passed    0.00 sec
+        Start 116: usage_checks.network_systems_json
+106/148 Test  #88: examples.text_paths ..........................   Passed    0.00 sec
+        Start 134: usage_checks.formats_geodesic_reference
+107/148 Test #143: usage_checks.formats_text_formats.tomlc99 ....   Passed    0.00 sec
+        Start  74: examples.arena_numbers
+108/148 Test #116: usage_checks.network_systems_json ............   Passed    0.00 sec
+        Start  93: examples.static_embeddings
+109/148 Test #134: usage_checks.formats_geodesic_reference ......   Passed    0.00 sec
+        Start 129: usage_checks.network_sodium_crypto
+110/148 Test  #74: examples.arena_numbers .......................   Passed    0.00 sec
+        Start 122: usage_checks.network_messagepack
+111/148 Test  #93: examples.static_embeddings ...................   Passed    0.00 sec
+112/148 Test #129: usage_checks.network_sodium_crypto ...........   Passed    0.00 sec
+        Start  45: bundles_extra.aseprite
+        Start 115: usage_checks.embeddings_static_ids
+113/148 Test #122: usage_checks.network_messagepack .............   Passed    0.00 sec
+114/148 Test  #45: bundles_extra.aseprite .......................   Passed    0.00 sec
+        Start  92: examples.postgres_info
+        Start 125: usage_checks.network_hiredis_protocol
+115/148 Test #115: usage_checks.embeddings_static_ids ...........   Passed    0.00 sec
+116/148 Test  #92: examples.postgres_info .......................   Passed    0.00 sec
+        Start 145: usage_checks.formats_zip_roundtrip
+        Start 140: usage_checks.formats_text_formats.gumbo
+117/148 Test #125: usage_checks.network_hiredis_protocol ........   Passed    0.00 sec
+118/148 Test #145: usage_checks.formats_zip_roundtrip ...........   Passed    0.00 sec
+        Start 118: usage_checks.network_systems_lz4
+        Start  69: examples.math
+119/148 Test #140: usage_checks.formats_text_formats.gumbo ......   Passed    0.00 sec
+120/148 Test #118: usage_checks.network_systems_lz4 .............   Passed    0.00 sec
+        Start  10: storage_littlefs
+        Start 126: usage_checks.network_llhttp_streaming
+121/148 Test  #10: storage_littlefs .............................   Passed    0.00 sec
+        Start 119: usage_checks.network_systems_miniz
+122/148 Test  #69: examples.math ................................   Passed    0.00 sec
+        Start 107: usage_checks.genann.serialization
+123/148 Test #126: usage_checks.network_llhttp_streaming ........   Passed    0.00 sec
+        Start 144: usage_checks.formats_text_formats.libyaml
+124/148 Test #119: usage_checks.network_systems_miniz ...........   Passed    0.00 sec
+        Start 102: usage_checks.quadrature.finite_infinite
+125/148 Test #107: usage_checks.genann.serialization ............   Passed    0.00 sec
+        Start  97: usage_checks.stc.containers
+126/148 Test #144: usage_checks.formats_text_formats.libyaml ....   Passed    0.00 sec
+        Start  16: control_extra.fusion
+127/148 Test #102: usage_checks.quadrature.finite_infinite ......   Passed    0.00 sec
+128/148 Test  #97: usage_checks.stc.containers ..................   Passed    0.00 sec
+        Start 110: usage_checks.nnom.conv_reference
+        Start  95: examples.http_parser
+129/148 Test  #16: control_extra.fusion .........................   Passed    0.00 sec
+130/148 Test #110: usage_checks.nnom.conv_reference .............   Passed    0.00 sec
+        Start 103: usage_checks.quadrature.stroud_moments
+        Start 142: usage_checks.formats_text_formats.ezxml
+131/148 Test  #95: examples.http_parser .........................   Passed    0.00 sec
+        Start  86: examples.mint_tensor
+132/148 Test #103: usage_checks.quadrature.stroud_moments .......   Passed    0.00 sec
+        Start  21: control_extra.lwip
+133/148 Test #142: usage_checks.formats_text_formats.ezxml ......   Passed    0.00 sec
+        Start 105: usage_checks.core_helpers.tlsf_pool
+134/148 Test  #86: examples.mint_tensor .........................   Passed    0.00 sec
+        Start 121: usage_checks.network_systems_libvterm
+135/148 Test  #21: control_extra.lwip ...........................   Passed    0.00 sec
+        Start  72: examples.scientific_pipeline
+136/148 Test #105: usage_checks.core_helpers.tlsf_pool ..........   Passed    0.00 sec
+        Start  99: usage_checks.precision.mpdecimal
+137/148 Test #121: usage_checks.network_systems_libvterm ........   Passed    0.00 sec
+        Start 130: usage_checks.network_mbedtls_config_crypto
+138/148 Test  #72: examples.scientific_pipeline .................   Passed    0.00 sec
+        Start  17: control_extra.pid
+139/148 Test  #99: usage_checks.precision.mpdecimal .............   Passed    0.00 sec
+        Start 114: usage_checks.orbits.time_and_api
+140/148 Test #130: usage_checks.network_mbedtls_config_crypto ...   Passed    0.00 sec
+        Start  35: science.t_erfa_c_extra
+141/148 Test  #17: control_extra.pid ............................   Passed    0.00 sec
+        Start 111: usage_checks.nnom.model_lifetime
+142/148 Test #114: usage_checks.orbits.time_and_api .............   Passed    0.00 sec
+        Start  94: examples.rs_recovery
+143/148 Test  #35: science.t_erfa_c_extra .......................   Passed    0.00 sec
+        Start  18: control_extra.canard
+144/148 Test #111: usage_checks.nnom.model_lifetime .............   Passed    0.00 sec
+        Start 141: usage_checks.formats_text_formats.yxml
+145/148 Test  #94: examples.rs_recovery .........................   Passed    0.00 sec
+        Start   1: media.midi_load_and_release
+146/148 Test  #18: control_extra.canard .........................   Passed    0.00 sec
+147/148 Test #141: usage_checks.formats_text_formats.yxml .......   Passed    0.00 sec
+148/148 Test   #1: media.midi_load_and_release ..................   Passed    0.00 sec
+
+100% tests passed out of 148
+
+Label Time Summary:
+lmx_usage_checks    =   0.12 sec*proc (51 tests)
+
+Total Test time (real) =   0.80 sec

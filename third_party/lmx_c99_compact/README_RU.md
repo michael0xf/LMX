@@ -1,13 +1,13 @@
 # LMX: компактная коллекция библиотек C99
 
-[English](README.md) · Редакция от **26 ноября 2026 года**
+[English](README.md) · Редакция от **30 ноября 2026 года**
 
 Этот README рассчитан на размещение в корне `lmx_c99_compact`, рядом с [CMakeLists.txt](CMakeLists.txt). Коллекция содержит компоненты, перечисленные в **SOURCES.json**; все группы библиотек включены по умолчанию. Она предоставляет исходники, CMake-targets, адаптеры, примеры и тесты для подключения к LMX или другому приложению. Компилятор LMX, его FFI и графический Manager сюда не входят.
 
 
 ## Обновление: полная коллекция и каталог LMX
 
-В текущей коллекции **180 компонентов**. Основная опись API, общих типов и предлагаемых пакетов LMX находится в [docs/core_catalog](../../docs/core_catalog/README.ru.md). [Проверка от 26 ноября](../../docs/c99_archive/VERIFICATION_2026-11-26.json) подтверждает общую сборку сокращённого дерева и **138/138 успешных проверок**.
+В текущей коллекции **181 компонент**, включая NNabla C Runtime 1.38.0. Основная опись API, общих типов и предлагаемых пакетов LMX находится в [docs/core_catalog](../../docs/core_catalog/README.ru.md). [Проверка от 26 ноября](../../docs/c99_archive/VERIFICATION_2026-11-26.json) подтверждает прежнюю общую сборку **180 компонентов** и **138/138 успешных проверок**. Текущее дерево после очистки прошло [свежую сборку без графики и 147/147 CTest](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json). Графический профиль по умолчанию и [sanitizer-проверка NNabla](extensions/nnabla_c_runtime/VERIFICATION.json) имеют отдельные границы проверки.
 
 | Добавленная группа | Состав | Targets |
 |---|---|---|
@@ -20,13 +20,19 @@
 
 Научным адаптерам нужен **MPI C SDK**; PnetCDF требует POSIX shell, make и m4. Сам MPI остаётся внешней зависимостью. Эта редакция проверена на Linux/GCC в C99. MPI I/O на одном процессе проверен с настоящим MPI; тесты на двух процессах сохранены, но блокируются IPC-ограничениями данного стенда. HDF5 HL требует сериализации вызовов согласно описанию адаптера.
 
+## NNabla C Runtime
+
+Добавлен стабильный релиз **v1.38.0**, commit `8ca090d0ca3e1bf36beec897bde83872ff8f438d`, Apache-2.0. Сборка использует сохранённые C99-исходники и готовые upstream-заголовки; Python и C++ для сборки не нужны. Зависимость вычислительного ядра — стандартная математическая библиотека C. Модели NNB готовит внешний конвертер NNabla; прямой импорт ONNX этим target не предоставляется.
+
+Список реально реализованных функций отделён от upstream-заглушек в [профиле API](extensions/nnabla_c_runtime/api_profile.json). Наличие объявления или экспортируемого символа не означает поддержку соответствующего слоя. Пример [nnabla_c_runtime_inference.c](examples/collection/nnabla_c_runtime_inference.c) использует этот же target.
+
 ## Начать здесь
 
 - [Полный каталог C99-возможностей](../../docs/c99_archive/CATALOG.ru.md) — роль, версия, лицензия и источники каждого компонента.
 - [Матрица внешних форматов](../../docs/c99_archive/FORMAT_GUIDE.ru.md) — чтение, запись и ограничения выбранных профилей.
 - [Проверка этой редакции](../../docs/c99_archive/VERIFICATION.json) и [размеры](../../docs/c99_archive/SIZES.json).
 - [SOURCES.json](SOURCES.json) — полный перечень компонентов, закреплённые версии/commits, исходные URL и пути к лицензиям.
-- [Примеры и команды запуска](examples/README_RU.md) — 26 готовых демонстрационных программ.
+- [Примеры и команды запуска](examples/README_RU.md) — 27 готовых демонстрационных программ.
 - [Указатель примеров upstream](examples/UPSTREAM_INDEX_RU.md) и [подробный индекс происхождения](examples/UPSTREAM_SOURCES.json).
 - [Перечень проверок](examples/checks/INDEX_RU.md) — выбранные unit/integration tests.
 - [Краткая памятка по вызовам C из акторов](examples/reference/C_FFI_QUICK_RU.md).
@@ -62,7 +68,7 @@
 | Точная арифметика и интегрирование | LibTomMath, MPDecimal; CQUADPACK, Stroud, Sparse Grid HW, Sobol | [Точная арифметика](cmake/Precision.cmake), [квадратуры](cmake/Quadrature.cmake); общий `LMX::math` |
 | Сеть и системные утилиты | dyad, ENet, libssh2, Monocypher, miniz, LZ4, microtar, jsmn, cJSON, tinydir, TinyCThread, libvterm | `LMX::systems`; [правила](extensions/systems/CMakeLists.txt) |
 | Графика и изображения | Sokol renderer, Nuklear, microui, Olive.c; QOI, LodePNG, libspng, tPNG, TJpgDec, NanoJPEG, gifdec, msf_gif | `LMX::graphics`, `LMX::sokol`; [правила](extensions/graphics/CMakeLists.txt) |
-| Аудио и видео | miniaudio, dr_wav/dr_mp3/dr_flac, minimp3, jo_mp1, TinySoundFont, pl_mpeg, jo_mpeg, jo_gif, minih264, nestegg, h264bsd, libwebp с mux/demux | `LMX::media`; [правила](extensions/media/CMakeLists.txt) |
+| Аудио и видео | miniaudio, dr_wav/dr_mp3/dr_flac, minimp3, jo_mp1, TinySoundFont + TinyMidiLoader, pl_mpeg, jo_mpeg, jo_gif, minih264, nestegg, h264bsd, libwebp с mux/demux | `LMX::media`; [правила](extensions/media/CMakeLists.txt) |
 | Документы и модели | PDFGen, md4c, Gumbo, yxml, ezXML, tomlc99, libyaml, cgltf, fast_obj | `LMX::documents`; [правила](extensions/documents/CMakeLists.txt) |
 | Архивы и двоичные форматы | kuba zip, Zstandard, C-декодеры LZMA SDK, CMP, MPack, nanopb runtime | `LMX::archives`; [правила](extensions/archives/CMakeLists.txt) |
 | XLSX | xlsxio, Expat, классический MiniZip из zlib | `LMX::xlsxio`; [правила](extensions/xlsxio/CMakeLists.txt) |
@@ -79,6 +85,7 @@
 | Орбиты спутников | C-реализация SGP4/TLE из aholinch/sgp4 | `LMX::orbits`, `LMX::sgp4`; [правила](extensions/orbits/CMakeLists.txt) |
 | Нейронные сети CPU | Genann, KANN с autodiff и reader, Tinn, afan Neural-Network | `LMX::genann`, `LMX::kann`, `LMX::kann_data`, `LMX::tinn`, `LMX::afan_neural_network` |
 | Квантованный inference | Scalar-ядро NNoM, q7/q15 | `LMX::mlp_nnom`, `LMX::nnom`; [правила](extensions/nnom/CMakeLists.txt) |
+| NNabla inference | C99 CPU kernels и исполнение подготовленной NNB-модели | `LMX::nnabla_c_runtime`; [профиль и ограничения](extensions/nnabla_c_runtime/README.ru.md) |
 
 Компонентные позиции, CMake-targets и статические архивы — разные единицы подсчёта. Повторяющиеся зависимости, в частности zlib, cglm и KissFFT, не добавляются как независимые копии одной реализации. Точный состав закреплён в [SOURCES.json](SOURCES.json).
 
@@ -104,7 +111,7 @@
 - **CMake 3.26+**, C99-компилятор, linker/archiver и системные C-заголовки. Проверены GCC и Clang. Корневой проект использует только `LANGUAGES C`, `C_STANDARD=99`, `C_STANDARD_REQUIRED=ON`, `C_EXTENSIONS=OFF`; строгий режим GCC/Clang добавляет `-pedantic-errors`.
 - **Python 3.8+** для адаптеров; **POSIX/MSYS2 `sh` и GNU Make** для libsodium и исходной сборки libpq. Используйте single-config generator: **Ninja** или **Unix Makefiles**. Multi-config generators не поддерживаются этими двумя адаптерами.
 - Для **libpq из исходников** нужны Bison, Flex, Perl, GNU m4 и `nm`; исходной Windows-ветви также нужен `windres`. Совместимая готовая Windows x64/MSVCRT DLL выбирается до поиска PostgreSQL-specific host tools. Готовый `configure` сохранён; Autoconf/Automake повторно запускать не требуется.
-- Для графики нужен SDK выбранного backend: OpenGL, OpenGL ES 3 либо Vulkan. В проверенном Linux-варианте используется системный `OpenGL::OpenGL`; Android GLES3 использует NDK `GLESv3` и `log`.
+- При `LMX_HEADLESS=OFF` (по умолчанию) графике нужен SDK выбранного backend: OpenGL, OpenGL ES 3 или Vulkan. `LMX_HEADLESS=ON` исключает нативные графические backends и поиск их SDK. В проверенном Linux-варианте используется системный `OpenGL::OpenGL`; Android GLES3 использует NDK `GLESv3` и `log`.
 
 Зависимости не скачиваются при конфигурации или сборке. Компиляторы, SDK и перечисленные инструменты должны быть установлены заранее. Выбранным библиотечным реализациям не нужны C++/Fortran-компиляторы, OpenSSL или отдельно установленная mbedTLS. X11/GLX, GTK и AppIndicator не входят в обязательную цепочку сборки.
 
@@ -121,9 +128,32 @@ cmake --build build --parallel 4
 
 Если Ninja не установлен, вместо `-G Ninja` можно указать `-G "Unix Makefiles"` в подходящей POSIX/MSYS2-среде. Для смены toolchain или generator используйте новый build-каталог.
 
-Все `LMX_WITH_*` в [корневом CMakeLists.txt](CMakeLists.txt) заданы обычными `set(... ON)`. Это фиксированный принятый состав: `-DLMX_WITH_...=OFF` не является способом отключить группу. Изменение состава выполняется вручную с учётом зависимостей.
+Все `LMX_WITH_*` в [корневом CMakeLists.txt](CMakeLists.txt) заданы обычными `set(... ON)`. Это фиксированный принятый состав: `-DLMX_WITH_...=OFF` не является способом отключить группу. Поддержанный вариант без графики выбирается через `LMX_HEADLESS=ON`; прочие изменения состава требуют учёта зависимостей.
 
 Корневой проект собирает библиотеки. Старые `BUILD_TESTING` и `LMX_BUILD_EXAMPLES` внутри него установлены в `OFF`, поскольку прежние полные fixtures в компактную поставку не входят. Новые отобранные программы и тесты имеют отдельные входы CMake, описанные ниже. `CMakePresets.json` в этом архиве нет: используйте явные команды, а не прежний `posix-release` preset.
+
+### Сборка без графического SDK
+
+```sh
+cmake -S . -B build-headless -G Ninja \
+  -DCMAKE_BUILD_TYPE=MinSizeRel -DLMX_HEADLESS=ON -DLMX_ARCHIVE_VERIFY=ON
+cmake --build build-headless --parallel 2
+ctest --test-dir build-headless --output-on-failure
+```
+
+`LMX_HEADLESS` — настоящая cache-опция, в отличие от фиксированных переменных
+состава `LMX_WITH_*`. Она исключает renderer Sokol и его backend aliases,
+отключает SDL video, render, GPU, camera, dialog и tray. Target `LMX::sokol`
+в этом режиме не создаётся. `LMX::graphics` сохраняет CPU-кодеки, растеризацию
+и построение команд Nuklear/microui; SDL сохраняет аудио, события, потоки
+и CPU surfaces. Пакеты разработки OpenGL, GLES, Vulkan и X11 для этого профиля
+не требуются. Прежние неграфические зависимости, включая MPI и генераторы
+сборки, остаются. Подробнее: [профиль и правила очистки](../../docs/c99_archive/HEADLESS_AND_RETENTION.ru.md).
+
+Тесты, примеры и короткая документация во всём `third_party` вместе занимают
+не более ⅓ объёма сохранённых исходников и входов сборки. Лицензии и необходимые
+готовые runtime-файлы считаются отдельно; бинарники не увеличивают знаменатель.
+Лимит проверяется по [пофайловому учёту](../../docs/c99_archive/THIRD_PARTY_RETENTION_2026-11-30.json).
 
 ### Примеры и тесты
 
@@ -133,7 +163,7 @@ cmake --build build-examples --parallel 4
 ctest --test-dir build-examples --output-on-failure
 ```
 
-Этот проект собирает библиотеки, 26 демонстрационных программ и отобранные проверки. Программы появляются в `build-examples/bin/`:
+Этот проект собирает библиотеки, 27 демонстрационных программ и отобранные проверки. Программы появляются в `build-examples/bin/`:
 
 ```sh
 ./build-examples/bin/lmx_example_sqlite_memory

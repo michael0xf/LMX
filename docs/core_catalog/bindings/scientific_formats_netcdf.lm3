@@ -6955,7 +6955,7 @@ C99Typed_capi_b14bd5db968bd059:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_scientific_formats_netcdf\capi_b14bd5db968bd059(request := request)
 
-# capi_9a4e5a4e9ba3f22d | nc_filter_path_query | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_9a4e5a4e9ba3f22d | nc_filter_path_query | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_9a4e5a4e9ba3f22d:
     @: context
     int: arg_id
@@ -13313,7 +13313,7 @@ C99Typed_capi_72273e0825b2e34f:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_scientific_formats_netcdf\capi_72273e0825b2e34f(request := request)
 
-# capi_ecfbcbfadedf9650 | ncaux_copy_data | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_ecfbcbfadedf9650 | ncaux_copy_data | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_ecfbcbfadedf9650:
     @: context
     @BridgeData\Resource: arg_ncid
@@ -13335,7 +13335,7 @@ C99Typed_capi_ecfbcbfadedf9650:
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_scientific_formats_netcdf\capi_ecfbcbfadedf9650(request := request)
 
-# capi_fddf07b7e34051e8 | ncaux_copy_data_all | TYPED_ADAPTER_DRAFT_NOT_RUN
+# capi_fddf07b7e34051e8 | ncaux_copy_data_all | UNAVAILABLE_IN_SELECTED_PROFILE
 C99Typed_capi_fddf07b7e34051e8:
     @: context
     @BridgeData\Resource: arg_ncid

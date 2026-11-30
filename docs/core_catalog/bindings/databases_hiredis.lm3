@@ -8,51 +8,6 @@ C99Calls_databases_hiredis:
     @BridgeData\CallRequest: request
     required: request
     return: @BridgeData\CallResult
-    capi_6ff376cc2404509e:
-        throws: BridgeLowerError
-        L2:
-            @: f BridgeLower\open(request, C99Catalog_databases_hiredis, C99Catalog_databases_hiredis\Entries\capi_6ff376cc2404509e)
-            finally:
-                BridgeLower\release(f)
-            int: s c.lmx_bridge_RedisQtAddRead_6ff376cc2404509e(f)
-            return: BridgeLower\finish(f, s)
-    ---
-    capi_7b4f0fd7bbc451d4:
-        throws: BridgeLowerError
-        L2:
-            @: f BridgeLower\open(request, C99Catalog_databases_hiredis, C99Catalog_databases_hiredis\Entries\capi_7b4f0fd7bbc451d4)
-            finally:
-                BridgeLower\release(f)
-            int: s c.lmx_bridge_RedisQtAddWrite_7b4f0fd7bbc451d4(f)
-            return: BridgeLower\finish(f, s)
-    ---
-    capi_7e1ad1bbf2541d2a:
-        throws: BridgeLowerError
-        L2:
-            @: f BridgeLower\open(request, C99Catalog_databases_hiredis, C99Catalog_databases_hiredis\Entries\capi_7e1ad1bbf2541d2a)
-            finally:
-                BridgeLower\release(f)
-            int: s c.lmx_bridge_RedisQtCleanup_7e1ad1bbf2541d2a(f)
-            return: BridgeLower\finish(f, s)
-    ---
-    capi_fe6896ecf39ae23c:
-        throws: BridgeLowerError
-        L2:
-            @: f BridgeLower\open(request, C99Catalog_databases_hiredis, C99Catalog_databases_hiredis\Entries\capi_fe6896ecf39ae23c)
-            finally:
-                BridgeLower\release(f)
-            int: s c.lmx_bridge_RedisQtDelRead_fe6896ecf39ae23c(f)
-            return: BridgeLower\finish(f, s)
-    ---
-    capi_d5ac255588aca36f:
-        throws: BridgeLowerError
-        L2:
-            @: f BridgeLower\open(request, C99Catalog_databases_hiredis, C99Catalog_databases_hiredis\Entries\capi_d5ac255588aca36f)
-            finally:
-                BridgeLower\release(f)
-            int: s c.lmx_bridge_RedisQtDelWrite_d5ac255588aca36f(f)
-            return: BridgeLower\finish(f, s)
-    ---
     capi_cafc2c3b84540eff:
         throws: BridgeLowerError
         L2:
@@ -2593,76 +2548,6 @@ C99Direct_capi_512bbb171abeae85:
         L2:
             return: c.redisModuleCompatibilityCheck()
 
-
-# capi_6ff376cc2404509e | RedisQtAddRead | TYPED_ADAPTER_DRAFT_NOT_RUN
-C99Typed_capi_6ff376cc2404509e:
-    @: context
-    @BridgeAbi\Pointer: arg_arg1
-    required: context arg_arg1
-    return: @BridgeData\CallResult
-    invoke:
-        throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
-        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-        return: C99Calls_databases_hiredis\capi_6ff376cc2404509e(request := request)
-
-# capi_7b4f0fd7bbc451d4 | RedisQtAddWrite | TYPED_ADAPTER_DRAFT_NOT_RUN
-C99Typed_capi_7b4f0fd7bbc451d4:
-    @: context
-    @BridgeAbi\Pointer: arg_arg1
-    required: context arg_arg1
-    return: @BridgeData\CallResult
-    invoke:
-        throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
-        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-        return: C99Calls_databases_hiredis\capi_7b4f0fd7bbc451d4(request := request)
-
-# capi_7e1ad1bbf2541d2a | RedisQtCleanup | TYPED_ADAPTER_DRAFT_NOT_RUN
-C99Typed_capi_7e1ad1bbf2541d2a:
-    @: context
-    @BridgeAbi\Pointer: arg_arg1
-    required: context arg_arg1
-    return: @BridgeData\CallResult
-    invoke:
-        throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
-        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-        return: C99Calls_databases_hiredis\capi_7e1ad1bbf2541d2a(request := request)
-
-# capi_fe6896ecf39ae23c | RedisQtDelRead | TYPED_ADAPTER_DRAFT_NOT_RUN
-C99Typed_capi_fe6896ecf39ae23c:
-    @: context
-    @BridgeAbi\Pointer: arg_arg1
-    required: context arg_arg1
-    return: @BridgeData\CallResult
-    invoke:
-        throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
-        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-        return: C99Calls_databases_hiredis\capi_fe6896ecf39ae23c(request := request)
-
-# capi_d5ac255588aca36f | RedisQtDelWrite | TYPED_ADAPTER_DRAFT_NOT_RUN
-C99Typed_capi_d5ac255588aca36f:
-    @: context
-    @BridgeAbi\Pointer: arg_arg1
-    required: context arg_arg1
-    return: @BridgeData\CallResult
-    invoke:
-        throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
-        @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
-        return: C99Calls_databases_hiredis\capi_d5ac255588aca36f(request := request)
 
 # capi_cafc2c3b84540eff | c99_snprintf | TYPED_ADAPTER_DRAFT_NOT_RUN
 C99Typed_capi_cafc2c3b84540eff:

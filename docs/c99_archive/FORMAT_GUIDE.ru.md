@@ -92,7 +92,7 @@ ZSTD, WebP и PixarLog отключены**. Deflate/AdobeDeflate включен
 | MPEG audio Layer I | Ч: jo_mp1 | Отдельный старый codec, не MP3. |
 | MPEG-1 audio Layer II | Ч: pl_mpeg | MP2 decoder, без encoder. |
 | SF2 SoundFont | Ч + PCM synthesis: TinySoundFont | Сохранённый банк инструментов; SF2 writer отсутствует. |
-| MIDI file | Сохранён `tml.h` | **TML_IMPLEMENTATION не собран** в target TinySoundFont; нужен отдельный C translation unit и проверка. |
+| MIDI file | Ч: TinyMidiLoader, `LMX::tml` / `LMX::tinysoundfont` | Реализация входит в библиотеку; общий generated C99 header содержит именованный `tml_message.data`. Загрузка из памяти, файла и stream; события и tempo проверены native regression. См. `third_party/lmx_c99_compact/extensions/media/TINY_MIDI_PROFILE.ru.md`. |
 | MPEG-1 video | Ч: pl_mpeg; З: jo_mpeg | jo_mpeg создаёт простой elementary stream; поддерживает 24/25/30/50/60 fps, не mux с audio. |
 | MPEG Program Stream | Ч/demux: pl_mpeg | Bundled video/audio decoders — MPEG-1 + MP2; не произвольный MPEG2/4. |
 | H.264/AVC elementary | Ч: h264bsd; З: minih264 | Baseline-oriented decoder; нельзя обещать general High/CABAC. MP4/MOV container I/O не добавляется автоматически. |
@@ -151,6 +151,7 @@ framing и параметры heatshrink. Это не описание прои�
 | TinySpline JSON | Ч/З: TinySpline | Собственная spline schema; embedded Parson не выставлен как ещё один generic JSON API. |
 | Genann/KANN/Tinn models | Ч/З: собственные APIs | Три разных native formats, не взаимозаменяемые; не ONNX/GGUF/SafeTensors. |
 | Mint converted model | Ч: Mint | Только заранее converted representation; C API не читает ONNX напрямую. |
+| NNabla NNB | Ч/исполнение: NNabla C Runtime | Подготовленная модель NNabla в памяти; реализованные operators и layout/ABI проверяются по [профилю](../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md). C runtime не пишет NNB и не импортирует ONNX напрямую. |
 
 `netCDF-5` в обозначениях upstream `ncgen` означает формат CDF-5, а не
 пятую major version библиотеки. Проверяются реальные bytes `CDF\x05`, format

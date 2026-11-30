@@ -1797,10 +1797,93 @@ fn: lmx_graph_scalar_source_word (@: description) char@
     return: 0
 end: lmx_graph_scalar_source_word
 
+# The catalog word of a row of the primitive profile, its interned spelling; 0 past the rows.
+fn: lmx_graph_row_word (size_t: row) char@
+    const: (char@: names c.lmx_primitive_profile_names)
+    size_t: at 0U
+    size_t: i 0U
+    if: row >= c.lmx_primitive_profile_count
+        return: 0
+    while: i < row
+        at := at + c.strlen(names + at) + 1U
+        i := i + 1U
+    return: lmx_graph_intern(names + at, c.strlen(names + at))
+end: lmx_graph_row_word
+
+# The row word of a leaf, with or without a value, from its description; 0 for any other value.
+fn: lmx_graph_leaf_word (c.LmxGraph@: g; @: value) char@
+    c.Lmx@: description 0
+    size_t: size 0U
+    if: g = 0 || lmx_graph_kind(g, value) != 10 || lmx_graph_leaf_read(g, value, @ description, @ size) != 0
+        return: 0
+    return: lmx_graph_row_word(c.lmx_types_row_of(description))
+end: lmx_graph_leaf_word
+
+# 1 when the cell of the column named column in the profile row row, the data of its description, is expected.
+fn: lmx_graph_row_cell_is (size_t: row; const: (char@: column); const: (char@: expected)) int
+    const: (char@: heading c.lmx_primitive_profile_column_names)
+    const: (char@: cell c.lmx_primitive_profile_row(row))
+    size_t: i 0U
+    if: cell = 0
+        return: 0
+    while: i < c.lmx_primitive_profile_columns
+        if: c.strcmp(heading, column) = 0
+            return: (cast: (int) (c.strcmp(cell, expected) = 0))
+        heading := heading + c.strlen(heading) + 1U
+        cell := cell + c.strlen(cell) + 1U
+        i := i + 1U
+    return: 0
+end: lmx_graph_row_cell_is
+
+# The C literal of a present leaf and its row word: text for generated L1 and C code, not the print form. The row's
+# canonical text (its LmxScalarText) with the suffix the row's description gives, by its cells integer, floating,
+# signed and spelling and its size: an integer row without a sign takes U, of 8 bytes LL (ULL without a sign); a
+# floating row of 4 bytes f, a long double row L. 0; 1 for a record of absence, a row without a text, or no room.
+fn: lmx_graph_leaf_literal (c.LmxGraph@: g; @: value; char@@: source_word; char@: text; size_t: cap) int
+    c.Lmx@: description 0
+    const: (c.LmxScalarABI@: abi 0)
+    const: (char@: suffix "")
+    size_t: size 0U
+    size_t: row 0U
+    int: unsigned_row 0
+    if: lmx_graph_leaf_read(g, value, @ description, @ size) != 0 || lmx_graph_leaf_absent(description) != 0
+        return: 1
+    row := c.lmx_types_row_of(description)
+    source_word[0] := lmx_graph_row_word(row)
+    abi := c.lmx_primitive_profile_scalar(row)
+    if: source_word[0] = 0 || abi = 0 || abi\text = 0
+        return: 1
+    if: abi\text(value, text, cap) != 0
+        return: 1
+    if: lmx_graph_row_cell_is(row, "floating", "1") != 0
+        if: size = 4U
+            suffix := "f"
+        if: size = 16U || lmx_graph_row_cell_is(row, "spelling", "long double") != 0
+            suffix := "L"
+        ---
+    ---
+    if: lmx_graph_row_cell_is(row, "integer", "1") != 0
+        unsigned_row := lmx_graph_row_cell_is(row, "signed", "0")
+        if: unsigned_row != 0
+            suffix := "U"
+        if: size = 8U
+            suffix := "LL"
+            if: unsigned_row != 0
+                suffix := "ULL"
+            ---
+        ---
+    ---
+    if: c.strlen(text) + c.strlen(suffix) >= cap
+        return: 1
+    c.strcat(text, suffix)
+    return: 0
+end: lmx_graph_leaf_literal
+
 # The text of a typed place: a value cell of an integral row with an inline NUMBER target. source_word takes the word
 # of its SOURCE row, text its value as a decimal magnitude (cap bytes) with the suffix of the row's kind -- U for the
 # unsigned rows (unsigned, size_t), none for a signed one (char). The suffix comes from the receiver, not from the
-# bytes: reading `row: name text` again gives the same cell. 0, or 1 when the cell is no such place or there is no room.
+# bytes: reading `row: name text` again gives the same cell. A present leaf answers its C literal
+# (lmx_graph_leaf_literal). 0, or 1 when the value is no such place or there is no room.
 fn: lmx_graph_scalar_typed_text (c.LmxGraph@: g; @: cell; char@@: source_word; char@: text; size_t: cap) int
     c.LmxWalkValue@: context 0
     const: (c.LmxScalarABI@: abi 0)
@@ -1811,6 +1894,8 @@ fn: lmx_graph_scalar_typed_text (c.LmxGraph@: g; @: cell; char@@: source_word; c
     if: g = 0 || cell = 0 || source_word = 0 || text = 0
         return: 1
     source_word[0] := 0
+    if: lmx_graph_kind(g, cell) = 10
+        return: lmx_graph_leaf_literal(g, cell, source_word, text, cap)
     context := c.lmx_value_cell_context(g\arena, cell)
     if: context = 0 || context\present = 0 || context\ref != cell || context\scalar_abi = 0
         return: 1
@@ -1864,19 +1949,6 @@ fn: lmx_graph_dump_typed (c.LmxGraph@: g; @: value; c.FILE@: f) int
     c.free((cast: (@) text))
     return: status
 end: lmx_graph_dump_typed
-
-# The catalog word of a row of the primitive profile, its interned spelling; 0 past the rows.
-fn: lmx_graph_row_word (size_t: row) char@
-    const: (char@: names c.lmx_primitive_profile_names)
-    size_t: at 0U
-    size_t: i 0U
-    if: row >= c.lmx_primitive_profile_count
-        return: 0
-    while: i < row
-        at := at + c.strlen(names + at) + 1U
-        i := i + 1U
-    return: lmx_graph_intern(names + at, c.strlen(names + at))
-end: lmx_graph_row_word
 
 # A leaf in its line form (SPEC-L1-2 part 6): `T: name text` for a record of row T, text its value in the row's
 # canonical spelling (the row's LmxScalarText); `T: name` for a record of absence; the text alone for a value without a

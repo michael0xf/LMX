@@ -6786,6 +6786,17 @@ fn: lmx_graph_array_typeof (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression) c
     if: c.lmx_graph_kind(g, operand) = 2
         operand := lmx_graph_resolve(g, scope, c.lmx_graph_word_text(g, operand))
     ---
+    else:
+        # L1.2 part 6, rule 4: sys\typeof of a path to a leaf answers the description the
+        # TypeRef before its value names -- for a record of absence, the absence description
+        # (the book #get-type). Other values keep the old fall-through.
+        @: received void 0
+        if: lmx_graph_read_received_value(g, scope, operand, 2, @ received) != 0
+            return: c.lmx_types_record_reference(g\arena, operand)
+        if: c.lmx_graph_kind(g, received) = 10
+            return: c.lmx_types_record_reference(g\arena, received)
+        ---
+    ---
     return: c.lmx_types_record_reference(g\arena, operand)
 end: lmx_graph_array_typeof
 

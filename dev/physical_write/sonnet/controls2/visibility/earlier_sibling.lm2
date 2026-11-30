@@ -1,0 +1,14 @@
+# earlier_sibling: twin of later_sibling that differs only in the order of the two methods.
+# FABLE-OPUS-VISIBILITY-AT-CALL-20261130-01, the book #declaration-visibility.
+# Expected: exit 7.
+@: D (
+    return: int
+    second:
+        return: 7
+    first:
+        return: second()
+    end: first
+)
+int: a D\first()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

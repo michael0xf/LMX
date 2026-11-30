@@ -1,0 +1,13 @@
+# as_written: the program of the letter: D is written as D: at the root; end: second is added for the parser.
+# FABLE-OPUS-VISIBILITY-AT-CALL-20261130-01, the book #declaration-visibility.
+# The letter expects exit 7.
+D:
+    return: int
+    first:
+        return: second()
+    second:
+        return: 7
+    end: second
+int: a D\first()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

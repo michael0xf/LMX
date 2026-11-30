@@ -398,6 +398,17 @@ Ordinary source paths `S\parent`, `S\length`, and `S\storage` select written fie
 there are no pseudo-fields. Renaming a header's size/data to length/storage does not rename every
 unrelated technical structure. Call takes args/code, and `node` retains its lexical context.
 
+<a id="change-parent"></a>
+`sys\changeParent(Struct, Parent)` stores `Parent` into the `parent` header field of `Struct` and
+changes nothing else. copy and merge store the parents of copied Structures with the same code.
+`sys\moveStruct(Struct, Parent, index)` moves a Structure in the lexical tree: it stores its address
+into the element `Parent[index]`, changes `parent` and empties the element of the former parent.
+Both receivers are thin operations over the header and the elements; they introduce no new field,
+table or mechanism. In the array role a Structure is assigned as is, directly by indexes and
+addresses: `myStruct[0] := templates[0]` stores an address without a copy, and a `{type value}`
+record has no parent (the author's clarifications of 2026-11-30).
+[Norm](LMX_semantics.en.md#system-change-parent).
+
 <a id="system-indexof"></a>
 ### 3.1.3. A field's physical index
 
@@ -681,7 +692,7 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 <a id="binding-chain"></a>
 **A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place, and `satisfies` compares the types at translation. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
@@ -1220,7 +1231,7 @@ with different ordinary ownership:
 | External name transparently denoting caller | Caller x becomes 9 immediately | Caller cell |
 | Retained fallback copy | Copy becomes 9; source stays 5 | Own activation cell |
 
-All three activation places have language type T. During execution, `const` protects a frame or namespace binding. Direct assignment by `D\x := p`, `D\[n]x := p`, or `D[n] := p` selects a physical clean-graph slot. The address and index undergo the ordinary array-store checks for that execution mode. An assignment stores a value into the selected slot and does not change the type of the place; `satisfies` compares the types at translation, the native implementation compares no types, and such a store checks no modifiers. The next traversal reads the value from that slot.
+All three activation places have language type T. During execution, `const` protects a frame or namespace binding. Direct assignment by `D\x := p`, `D\[n]x := p`, or `D[n] := p` selects a physical clean-graph slot. The address and index undergo the ordinary array-store checks for that execution mode. An assignment stores a value into the selected slot and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. The next traversal reads the value from that slot.
 
 For receiving inputs iteration/body, the accepted form
 `iterate(int: item numbers\next(); (item *= 2))` transfers two Structures. At transfer, next

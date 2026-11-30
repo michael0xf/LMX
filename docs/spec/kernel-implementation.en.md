@@ -161,10 +161,12 @@ and no future T cell or inner record reserved. The layout is not a C union.
 
 There are three kinds of a `{type value}` record and no others (the author's clarifications of 2026-11-30):
 
-1. All names and numbers of the sources of an L3 Thread go into the «address -> name» table and are reused;
-   brackets, commas and everything purely syntactic do not. Such a record needs a single TypeRef:
-   `sizeof(value) = 0`. A variable without a value is written the same way. A constant atom of an expression is
-   written by an address from the table, not by a direct value.
+1. All names and numbers of the sources of an L3 Thread go into the «address -> name» table; brackets, commas
+   and everything purely syntactic do not. Such a record needs a single TypeRef: `sizeof(value) = 0`; a variable
+   without a value is written the same way. The address in a row of the table is the address of the slot itself
+   in `storage`; it does not lie in `type`. `name` is a direct pointer to the name: an equal name is always one
+   and the same, and the table reuses it. A constant atom of an expression has no direct value in its record:
+   the name found by the slot address gives it.
 2. A value is stored directly in `value` only for a variable initialized with a final primitive (`int: i 5`).
 3. LMX Structures themselves, of every kind, custom ones and arrays included: here `value` is a pointer to that
    Structure.

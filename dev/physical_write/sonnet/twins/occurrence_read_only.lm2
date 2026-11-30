@@ -1,0 +1,16 @@
+# occurrence_last without the write: 40 + 10 * 1 + 2.
+(
+    @: S (
+        int: x 1
+        int: x 2
+    )
+)
+fn: main () int
+    @: shared node[0]
+    @: p int shared[0][0]
+    @: q int shared[0][1]
+    return: 40 + \p * 10 + \q
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

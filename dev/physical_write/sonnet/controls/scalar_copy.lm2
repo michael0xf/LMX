@@ -1,0 +1,18 @@
+# scalar_copy: a scalar of another type written by a path is copied into a new cell: a later bare assignment to the local place does not change the field (design table 3.1, Fable 7.2).
+# Expected after the change: the exit is 41 and the field x of S in GRAPH-AFTER is a size_t cell holding 3, not 9.
+# The value is read from the printed graph: the base interpreter refuses (4) both int arithmetic and a comparison over size_t, and a bare assignment to a u8 or char local, so the exit cannot carry the value.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: S (
+        int: x 1
+    )
+)
+fn: main () int (size_t: d 3; size_t: later 9)
+    @: shared node[0]
+    shared\S\x := d
+    d := later
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

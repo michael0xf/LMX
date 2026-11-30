@@ -1,0 +1,8 @@
+# A bare assignment to a size_t local from another size_t local.
+fn: main () int (size_t: d 3; size_t: later 9)
+    d := later
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

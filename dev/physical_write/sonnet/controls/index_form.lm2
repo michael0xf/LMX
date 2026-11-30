@@ -1,0 +1,14 @@
+# index_form: an index write S[n] := value puts the address of a new record of the value's type into the slot (design table 3.1).
+# Expected after the change: D[0][0] reads 7; the exit is 47.
+# Native executor of the write: walker (the path passes a modifier record, which translation cannot know: lm_graph_context_structure).
+@: D (
+    const:
+        Inner(return: 7)
+    end: const
+)
+D\const[0] := 7
+@: p int D[0][0]
+int: a 0
+a := 40 + \p
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

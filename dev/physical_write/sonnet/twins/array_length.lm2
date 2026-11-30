@@ -1,0 +1,8 @@
+# The length of the Array<@> declared without an initializer.
+@: D (
+    [1]@: arr
+)
+int: a 0
+a := 40 + length(D\arr)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

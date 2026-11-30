@@ -1,0 +1,17 @@
+# emitted_store: a path write over a Structure field without modifiers, at a root known at translation, stores the value without a check of what the slot holds (design sections 1 and 3).
+# Expected after the change: slot 0 of D holds {int 7}; the exit is 47. Today translation answers 2 for such a field in native L2.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: D (
+        Inner(int: v 1)
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\D\Inner := 7
+    @: p int shared[0][0]
+    return: 40 + \p
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

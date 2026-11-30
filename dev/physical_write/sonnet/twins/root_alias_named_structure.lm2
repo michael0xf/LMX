@@ -1,0 +1,11 @@
+# @: shared node[0] over a root whose first element is a named Structure: a name step through the alias.
+@: D (
+    int: v 1
+)
+fn: main () int
+    @: shared node[0]
+    return: 40 + shared\v
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

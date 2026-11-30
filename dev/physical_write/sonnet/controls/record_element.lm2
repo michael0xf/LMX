@@ -1,0 +1,19 @@
+# record_element: a path whose last step is the word of a modifier record selects the element that holds the record and does not descend under it (design section 1).
+# Expected after the change: slot 0 of D holds {int 7}; the exit is 47.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: D (
+        const:
+            Inner(return: 7)
+        end: const
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\D\const := 7
+    @: p int shared[0][0]
+    return: 40 + \p
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

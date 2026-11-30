@@ -1,0 +1,14 @@
+# scalar_copy without the path write.
+(
+    @: S (
+        int: x 1
+    )
+)
+fn: main () int (size_t: d 3; size_t: later 9)
+    @: shared node[0]
+    d := later
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

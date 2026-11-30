@@ -1,0 +1,9 @@
+# A comparison of two size_t locals.
+fn: main () int (size_t: d 3; size_t: former 3)
+    if: d = former
+        return: 43
+    return: 41
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

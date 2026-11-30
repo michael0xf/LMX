@@ -1,0 +1,11 @@
+# bound_array_twin: the same index write past the length of an Array<@> of the same size is refused the same way (design section 5).
+# Expected after the change: a refusal, answer 7, in interp and in L3, as bound_past. The exit 40 would mean the write went through.
+# Not run in native L2: a write past the length corrupts the memory of the process.
+# Native executor of the write: not established here: no native build in this task; the path passes no modifier record and its root is not named through @: shared node[0].
+@: D (
+    [1]@: arr
+)
+D\arr[1] := 7
+int: a 40
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

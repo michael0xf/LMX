@@ -1,0 +1,45 @@
+r"""opus, 2026-11-30: a candidate tree of the leaf writer as a BASE tree with the files of OVERLAY on top
+(dev/leaf_writer/opus/PLAN-L1.md: L1.1a + L1.1b, then + L1.2 ...), and inputs.sha256 recomputed for every file the
+result holds. A file of the overlay that is not in the published selfbuild/inputs.sha256 is refused (a new file must
+be entered by the step that makes it).
+
+    python -I overlay_tree.py REPO BASE_TREE OUT_TREE OVERLAY...
+"""
+import hashlib
+import shutil
+import sys
+from pathlib import Path
+
+repo, base, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+overlays = [Path(p) for p in sys.argv[4:]]
+if out.exists():
+    raise SystemExit("the output tree exists: %s" % out)
+shutil.copytree(base, out)
+listed = set()
+for row in (base / "inputs.sha256").read_text(encoding="utf-8").splitlines():
+    if row.strip():
+        listed.add(row.split("  ", 1)[1])
+for overlay in overlays:
+    for f in sorted(p for p in overlay.rglob("*") if p.is_file()):
+        rel = f.relative_to(overlay).as_posix()
+        if rel.endswith(".md") and "/" not in rel:
+            continue
+        if rel not in listed:
+            raise SystemExit("not in inputs.sha256: %s (from %s)" % (rel, overlay))
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        (out / rel).write_bytes(f.read_bytes())
+        print("overlay", rel, hashlib.sha256(f.read_bytes()).hexdigest()[:16])
+lines = (out / "inputs.sha256").read_bytes().split(b"\n")
+for i, row in enumerate(lines):
+    if not row.strip():
+        continue
+    rel = row.split(b"  ", 1)[1].decode("utf-8")
+    p = out / rel
+    if p.is_file():
+        lines[i] = hashlib.sha256(p.read_bytes()).hexdigest().encode() + b"  " + rel.encode()
+    else:
+        src = repo / "selfbuild" / rel
+        if hashlib.sha256(src.read_bytes()).hexdigest().encode() != row.split(b"  ", 1)[0]:
+            raise SystemExit("published file differs from inputs.sha256 and is not in the tree: %s" % rel)
+(out / "inputs.sha256").write_bytes(b"\n".join(lines))
+print(hashlib.sha256((out / "inputs.sha256").read_bytes()).hexdigest()[:16], "inputs.sha256")

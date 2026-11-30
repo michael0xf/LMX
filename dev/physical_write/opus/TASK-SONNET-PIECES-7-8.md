@@ -14,8 +14,8 @@ Fable 9.9 sets the result: `graph_run_names` +2 −5, `graph_names` −1. `lmx_g
 `lmx_graph_element_value` stay internal and do not enter any list.
 
 - `graph_run_names`:
-  - Remove `[82]` `lmx_graph_store_path_int`, `[83]` `lmx_graph_store_path_reference`, `[85]` `lmx_graph_path_int_store`,
-    `[86]` `lmx_graph_path_reference_store` and `[87]` `lmx_graph_store_path_scalar`.
+  - Remove `[82]` `lmx_graph_store_path_int`, `[83]` `lmx_graph_store_path_reference`,
+    `[85]` `lmx_graph_path_int_store`, `[86]` `lmx_graph_path_reference_store` and `[87]` `lmx_graph_store_path_scalar`.
   - Keep the order of the other names and renumber them without gaps.
   - Append `lmx_graph_path_write_value` and `lmx_graph_path_store_value` at the end, in this order.
   - The count changes from 98 to 95 in all three places: `c.calloc(98U, …)` (line 2375), the assignments, and

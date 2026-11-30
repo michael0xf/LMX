@@ -4,17 +4,18 @@
 самопроверка части 7. Основа: `dev/leaf_writer/opus/l1/tree1b` (L1.1a и L1.1b) для `lmx_types`, `lmx_graph`,
 `l2_graph_build`, `tools/build.lm2`, `graph_leaf_rows`; `selfbuild` для `lmx_pool`, `lmx_arena`, `lmx_checks`,
 `lmx_range`, `lmx_gc_graph`. В самопроверке повторена правка Opus `1e33548f6` (приведение ответа `abi\receive`).
+Кусок о графовом фронтенде — поверх `tree1c`; `l2_frontend_graph.lm2` взят из `selfbuild`.
 
 ## Сборка: нужен build-self
 
 Меняются записи заголовка (`LmxPool.record_pad`, `LmxType.LMX_TYPE_LEAF`) и списки экспорта в `tools/build.lm2`:
-`pool_names` 22 → 23, `arena_names` 38 → 39, `graph_names` 116 → 123 (`types_names` 23 — уже в L1.1b).
+`pool_names` 22 → 23, `arena_names` 38 → 39, `graph_names` 116 → 124 (`types_names` 23 — уже в L1.1b).
 
 ## Что изменено
 
 `tools/build.lm2`: `:1157` `LMX_TYPE_LEAF 41` в конце `LmxType`; `:1181` поле `record_pad`; `:1214` прототип
-`lmx_arena_take_leaf`; `:2339`, `:2341`, `:2376` размеры списков; `:2515-2521`, `:3255`, `:3300` имена;
-`:3456`, `:3464`, `:3490` счётчики.
+`lmx_arena_take_leaf`; `:2339`, `:2341`, `:2376` размеры списков; `:2515-2522`, `:3256`, `:3301` имена;
+`:3458`, `:3466`, `:3492` счётчики.
 
 `src/l2src/lmx_pool.lm2`: `record_pad` обнуляется (`:258`, `:492`, `:618`); значение типизированной записи — после
 добивки и TypeRef (`:405`); новая `lmx_pool_make_leaf` (`:578`).
@@ -37,9 +38,11 @@
 - `:1559-1573` отсутствие, каноническое описание, приём литерала в новую память;
 - `:1598` `lmx_graph_leaf_write`, `:1640` `lmx_graph_leaf_read`, `:1664` переходник `lmx_graph_leaf_walk_value`,
   `:1700` `lmx_graph_leaf_store`, `:1725` `lmx_graph_leaf_store_literal`;
-- `:1869` `lmx_graph_row_word`, `:1884` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3370`), `dump_formal`
-  (`:3488`), `dump_block` (`:3617`), `dump_at` (`:3829`);
-- `:2392` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0).
+- `:1801` `lmx_graph_row_word`, `:1956` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3442`), `dump_formal`
+  (`:3560`), `dump_block` (`:3689`), `dump_at` (`:3901`);
+- `:2464` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
+- графовому фронтенду: `:1814` `lmx_graph_leaf_word` (экспорт), `:1823` `lmx_graph_row_cell_is`, `:1842`
+  `lmx_graph_leaf_literal`; `:1887` `lmx_graph_scalar_typed_text` отвечает листу со значением.
 
 `lmx_graph_value_int` вид 10 не читает (решение Opus): до L1.3 потребители int берут только вид 1 и прежние ячейки,
 а лист другой строки не становится int без конвертации.
@@ -75,9 +78,30 @@
 - Не отвечают (не мои файлы): операнд-путь (`lmx_graph_array_typeof` в `lmx_graph_run.lm2` разбирает только слово;
   путь уходит в числовой расчёт и получает 5) и текст транслятора (`l2_graph_tool.lm2` пишет вызов
   `lmx_graph_address_type`).
-- `lmx_graph_scalar_pool` и `scalar_snapshot` в `lmx_graph.lm2` нет. `lmx_graph_scalar_text` и
-  `lmx_graph_scalar_typed_text` читают ячейки только под проверкой вида 0 (печать и образ транслятора): листу текст
-  даёт `abi\text`.
+- `lmx_graph_scalar_pool` и `scalar_snapshot` в `lmx_graph.lm2` нет. `lmx_graph_scalar_text` листьев не читает;
+  `lmx_graph_scalar_typed_text` читает и лист (ниже).
+
+## Графовый фронтенд (поручение Opus: rt02 остановился на `lmx_clock.lm2`)
+
+`src/l2src/l2_frontend_graph.lm2`: `:182` `formal_type` — лист без значения даёт `T: ` со словом строки, лист со
+значением — значение по умолчанию (ответ 1); `:301` лист со значением идёт как типизированная ячейка (форма 2);
+`:305` лист без значения — место `T: name` без значения (форма 1); `number_out` пишет лист его C-литералом, `:944`
+и ветвь формы 2 берут вид 10 вместе с видом 0. Допуск слова строки — прежний (`lm_compiler_graph_number`,
+`lm_compiler_graph_scalar`).
+
+C-литерал листа: текст `abi\text` с суффиксом по клеткам строки профиля `integer`, `floating`, `signed`,
+`spelling` и размеру: целая без знака — U, 8 байт — LL и ULL; float — f; long double — L; флаги — без суффикса.
+
+Проверено: `check_dedent.py` — 0; `l2_check.sh` по стадии `lw12f` — `ok lmx_graph`; фронтенд — `ok` по копии
+стадии в scratch, где в `lmx_graph.h.lm1` добавлен прототип `lmx_graph_leaf_word`. Сборки не было.
+
+Следствия, не проверенные сборкой:
+
+- у `size_t` литерал стал `0ULL` (было `0U`): текст машинных модулей изменится. Транслятор L2 такой литерал в
+  исходнике отвергает; в `l1src/l1trans.lm1` проверки чисел не найдено;
+- образ транслятора (`l2_graph_tool.lm2`, ветвь `kind = 0 || kind = 10`) отдаёт этот текст в
+  `lmx_graph_number_in`: тот отвергает суффикс l/ll и дробную запись, а для прочих строк создаёт ячейку, не лист.
+  Образу листа нужна своя ветвь: `lmx_graph_row_description`, `lmx_graph_literal_read`, `lmx_graph_leaf_write`.
 
 ## Для мест чтения (часть 6) и сборки
 

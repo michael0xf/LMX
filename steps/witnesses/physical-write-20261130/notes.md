@@ -26,8 +26,8 @@
 (`b54fcc47…`, комментарий), `tools/build.lm2` (`34da1f10…`), самопроверки `graph_fn_data_typed.lm2` (`67609594…`),
 `graph_scalar_working.lm2` (`1e8b18ea…`); `inputs.sha256` `88e177cb…`.
 1. **Барьер неизменяемости** (2.1): `lmx_graph_write_element` — проверки адреса и запись элемента;
-   `lmx_graph_write_slot` — барьер, затем `lmx_graph_write_element`. Запись в чистый граф (`lmx_graph_replace_leaf`) и физическая запись
-   (`lmx_graph_index_write_parts`) идут без барьера; публикация построенного поля сохраняет барьер.
+   `lmx_graph_write_slot` — барьер, затем `lmx_graph_write_element`. Запись в чистый граф (`lmx_graph_replace_leaf`) и
+   физическая запись (`lmx_graph_index_write_parts`) идут без барьера; публикация построенного поля сохраняет барьер.
 2. **Скалярная запись в чистый граф** (2.2): `lmx_walk_value_prepare_scalar_place` и `lmx_walk_value_store_place` с
    параметром `barrier`, прежние функции обходчика — обёртки с барьером; `lmx_graph_scalar_store_place`; свежая ячейка
    записи в чистый граф остаётся типа прежней ячейки, отметка `immutable` при ней, и пишется без барьера.

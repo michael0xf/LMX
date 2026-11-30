@@ -205,9 +205,12 @@ fn: lmx_graph_step_place (c.LmxGraph@: g; @: value; @: step; @@: owner_out; size
     r"""# The place the step `\word` of a path names for a write through it (the book, fields; plan M11 5a): the field
 # lmx_graph_step_index names in the Structure value stands for or, when that field is an atom, the record its word
 # refers to (lmx_graph_atom_target) -- a write through `Pair\i`, Pair holding the atom i, writes the place i itself, one
-# instance. The descent under the records of modifiers is part of the step (Fable 6.2): a step that names a declaration
-# under such records -- `Library\x` over `private: (int: x 10)` -- takes the place of that declaration
-# (lmx_graph_receiving_place); a step that selected a record by its own word -- `D\const` -- keeps the record's slot.
+# instance. The step also descends under the records of modifiers: a step that names a declaration under such records
+# -- `Library\x` over `private: (int: x 10)` -- takes the place of that declaration (lmx_graph_receiving_place), and a
+# step that selected a record by its own word -- `D\const` -- keeps the record's slot. This is the previous behaviour of
+# the write route, kept by §21.18, which does not change the selection of the address; by the book a step selects a
+# record of modifiers by the word of its head and the declaration under it is the next step, `S\const\x` (a debt of the
+# path step: dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md, section 8; Fable 9.11).
 # 0 with the Structure holding the place in owner_out and its slot in slot_out; 3 for no such field, an ambiguous name
 # or an atom that refers to no record; 4 for a value that is no Structure; 2 for a record of modifiers that holds no
 # one operand -- unreachable after a step that found a declared name, which is read only through records of one operand

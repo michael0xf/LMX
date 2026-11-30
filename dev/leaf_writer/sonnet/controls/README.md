@@ -55,19 +55,23 @@ Sonnet, 30 ноября 2026. Поручение Opus `FABLE-OPUS-GENERAL-LEAF-W
   указателя и `FILE` второго литерала нет, программ нет. Запуск:
   `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py <tool> <метка> write_path`. Эти строки относятся и к
   дизайну записи в поле с местом под значение.
-- Значение другой строки (поправка Fable от 30 ноября: значение другой строки принимается через таблицу конвертации
-  `primitive.convert`, `selfbuild/src/l2src/convert.lm2`; `#conversion-context`):
+- Значение другой строки (поправки Fable от 30 ноября). Строки, у которых равны все поля описания, — одно описание:
+  значение принимается без конвертации (разбор, раздел 12.2: `u8` и `uint8`, `bool` и `_Bool`, `float` и `f32`;
+  ширина сравнивается так, как её даёт активный профиль). Любое другое описание принимается через таблицу конвертации
+  `primitive.convert` (`selfbuild/src/l2src/convert.lm2`; `#conversion-context`):
 
   | программа | значение | ожидание |
   | --- | --- | --- |
   | `Boolean_from_i8_write` | `i8` 1; строка `i8 -> Boolean` есть | exit 42 |
   | `Boolean_from_i8_out_write` | `i8` 5; конвертер бросает `range`, приём — неявный `convert` | отказ |
-  | `bool_from_cBool_write` | `_Bool` 1; строки `_Bool -> bool` нет: неявный `convert` | отказ |
+  | `bool_from_cBool_write` | `_Bool` 1; одно описание с `bool` | exit 42 |
+  | `u8_from_uint8_write` | `uint8` 1; одно описание с `u8` | exit 42 |
+  | `float_from_f32_write` | `f32` 2.5; одно описание с `float` | exit 42 |
+  | `i8_from_u8_write` | `u8` 1; поля различаются (`signed`), строки `u8 -> i8` нет: неявный `convert` | отказ |
   | `Boolean_from_Boolean_write`, `bool_from_bool_write` | значение строки самого места | exit 42 |
 
-  Отказ `bool_from_cBool_write` подтверждён Fable (разбор черновика 4): комментарий `primitive.lm2` о договоре `_Bool`
-  и `bool` говорит о строке (диапазон и C-тип), а не о тождестве описаний; пробел в таблице он сообщает автору, ни
-  таблица, ни контроль не правятся.
+  Прежнее ожидание отказа для `bool_from_cBool_write` Fable отозвал вместе со своим пунктом 9.2 («равный TypeRef» —
+  слишком узко); изменено до первого прогона.
 
 ## Что учесть
 

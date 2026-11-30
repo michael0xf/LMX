@@ -212,19 +212,28 @@ for receiver in [r[1] for r in rows if r[2] == "1" and r[1] != "FILE"] + ["c.int
     writes[name] = program(name, "a write into the clean graph stores a second literal (%s)" % receiver, text)
     written.append((name, receiver, "write", "exit 42", "", "the general writer stores the value of the second literal"))
 
-# A value of another row is received through the conversion table primitive.convert (selfbuild/src/l2src/convert.lm2),
-# the converter selected by the pair of rows (#conversion-context; Fable's correction of 30 November): a row present and
-# not forbidden converts, checking range; no row, no conversion. Twins: a value of the place's own row is copied.
-for place, source, value, name, outcome, rule in (
-        ("Boolean", "i8", "1", "Boolean_from_i8_write", "exit 42",
+# A value of another description is received through the conversion table primitive.convert
+# (selfbuild/src/l2src/convert.lm2), the converter selected by the pair of rows (#conversion-context; Fable's correction
+# of 30 November): a row present and not forbidden converts, checking range; no row, no conversion. Rows whose fields
+# are all equal are one description (Fable 12.2: u8 and uint8, bool and _Bool, float and f32; not Boolean and i8, nor
+# i8 and u8): the value is received with no conversion. Twins: a value of the place's own row is copied.
+for place, held, source, value, name, outcome, rule in (
+        ("Boolean", "0", "i8", "1", "Boolean_from_i8_write", "exit 42",
          "convert.lm2:89 i8 -> Boolean (flag): the value is converted"),
-        ("Boolean", "i8", "5", "Boolean_from_i8_out_write", "refusal",
-         "5 is outside -1..1: the converter throws range, the reception takes the implicit throw convert"),
-        ("Boolean", "Boolean", "1", "Boolean_from_Boolean_write", "exit 42", "twin: a value of the same row is copied"),
-        ("bool", "_Bool", "1", "bool_from_cBool_write", "refusal",
-         "no row _Bool -> bool in convert.lm2: the implicit throw convert"),
-        ("bool", "bool", "1", "bool_from_bool_write", "exit 42", "twin: a value of the same row is copied")):
-    text = "@: S (\n    %s: b 0\n)\n%s: v %s\nS\\b := v\nint: a 42\n" % (place, source, value) + END
+        ("Boolean", "0", "i8", "5", "Boolean_from_i8_out_write", "refusal",
+         "5 is outside -1..1: the converter throws range, the implicit throw convert"),
+        ("Boolean", "0", "Boolean", "1", "Boolean_from_Boolean_write", "exit 42",
+         "twin: a value of the same row is copied"),
+        ("bool", "0", "_Bool", "1", "bool_from_cBool_write", "exit 42",
+         "bool and _Bool are one description by fields: no conversion (Fable 12.2)"),
+        ("bool", "0", "bool", "1", "bool_from_bool_write", "exit 42", "twin: a value of the same row is copied"),
+        ("u8", "0", "uint8", "1", "u8_from_uint8_write", "exit 42",
+         "u8 and uint8 are one description by fields: no conversion (Fable 12.2)"),
+        ("float", "1.5", "f32", "2.5", "float_from_f32_write", "exit 42",
+         "float and f32 are one description by fields: no conversion (Fable 12.2)"),
+        ("i8", "0", "u8", "1", "i8_from_u8_write", "refusal",
+         "fields differ (signed) and no row u8 -> i8: the implicit throw convert")):
+    text = "@: S (\n    %s: b %s\n)\n%s: v %s\nS\\b := v\nint: a 42\n" % (place, held, source, value) + END
     writes[name] = program(name, "a %s place receives the value %s of %s" % (place, value, source), text)
     written.append((name, place, "write", outcome, "", rule))
 

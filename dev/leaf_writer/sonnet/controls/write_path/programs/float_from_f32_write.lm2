@@ -1,0 +1,10 @@
+# float_from_f32_write: a float place receives the value 2.5 of f32.
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    float: b 1.5
+)
+f32: v 2.5
+S\b := v
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

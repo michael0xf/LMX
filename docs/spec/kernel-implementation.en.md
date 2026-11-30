@@ -175,6 +175,11 @@ The kernel creates as many types as it needs: a type is the address of a common 
 an LMX Structure too, and its parent is not a leaf. A typed Array is a kind of Structure with a separate
 description for every type of an array of primitives; it differs from a leaf in having a parent.
 
+A leaf's value is written by one general writer and read by one general restorer: the description of the type
+gives the number of bytes of `value`. There is no code special to `int` or to any other type: a ready
+declaration of any primitive type (`double: d 1.5`, `long: n 7`) lies as the same kind of leaf as `int: i 5`
+(the author's order of 2026-11-30).
+
 For initialized payload address p, the prefix cell is at
 `byteAddress(p) - sizeof(TypeRef)`. One load obtains the descriptor address.
 Illustrative C notation (not a new LMX type spelling):

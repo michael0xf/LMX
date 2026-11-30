@@ -1,6 +1,6 @@
 name	table line	row	cell	C spelling	generated C type	type code	bytes (inferred)	literal of the control	builder on the base	programs	literal spellings by the grammar
-None	selfbuild/src/l2src/primitive.lm2:17	0	0	void		none			no place (cell 0)	none: cell flag 0, not a place; no norm of a declaration found	no literal spelling
-void	selfbuild/src/l2src/primitive.lm2:18	1	0	void		none			no place (cell 0)	none: cell flag 0, not a place; no norm of a declaration found	no literal spelling
+None	selfbuild/src/l2src/primitive.lm2:17	0	0	void		none			no place (cell 0)	not a leaf type (cell 0, not a place): no control	no literal spelling
+void	selfbuild/src/l2src/primitive.lm2:18	1	0	void		none			no place (cell 0)	not a leaf type (cell 0, not a place): no control	no literal spelling
 char	selfbuild/src/l2src/primitive.lm2:19	2	1	char	char	LMX_TYPE_CHAR	1	'a'	leaf only with an integral literal; else a written record	ready_read, novalue_read, print	character constant with C99 escapes, wide L'...' (docs/spec/LMX_grammar.ru.md:151-153); an integer constant
 schar	selfbuild/src/l2src/primitive.lm2:20	3	1	signed char	signed char	LMX_TYPE_FOREIGN	1	-3	written record	ready_read, novalue_read, print	decimal, octal, hexadecimal; suffixes u/U, l/L, ll/LL and their pairs (docs/spec/LMX_grammar.ru.md:90-102)
 short	selfbuild/src/l2src/primitive.lm2:21	4	1	short	short	LMX_TYPE_FOREIGN	2	-3	written record	ready_read, novalue_read, print	decimal, octal, hexadecimal; suffixes u/U, l/L, ll/LL and their pairs (docs/spec/LMX_grammar.ru.md:90-102)

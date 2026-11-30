@@ -1,0 +1,11 @@
+# double_write: a write into the clean graph stores a second literal (double).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    double: x 1.5
+)
+S\x := 2.5
+int: a 41
+if: S\x = 2.5
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

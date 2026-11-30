@@ -1,0 +1,11 @@
+# llong_write: a write into the clean graph stores a second literal (llong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    llong: x -3LL
+)
+S\x := -4LL
+int: a 41
+if: S\x = -4LL
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

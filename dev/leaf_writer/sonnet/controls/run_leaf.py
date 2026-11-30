@@ -1,9 +1,10 @@
 """Run the controls of the general leaf writer and restorer on a graph tool and compare with EXPECTED.tsv.
 
-    python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py TOOL LABEL [OUTDIR]
+    python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py TOOL LABEL [SET]
 
-TOOL is a graph_trans-prod.exe, LABEL its name. OUTDIR defaults to candidate-LABEL next to this file. Interp only, in
-the lmx-dev sandbox-build slot. A row `exit N` is met by that exit code; a `print` row also needs every expected line,
+TOOL is a graph_trans-prod.exe, LABEL its name. SET is the folder of a set with EXPECTED.tsv and programs/: this folder
+by default (the leaf controls), write_path for the controls of the write path, recorded apart. Results go to
+SET/candidate-LABEL. Interp only, in the lmx-dev sandbox-build slot. A row `exit N` is met by that exit code; a `print` row also needs every expected line,
 as a whole line, in the printed graph before the run; a row `refusal` is met by `run N` only (a refusal of the build is
 another outcome: the declarations are valid by the norm). Writes OUTDIR/RESULTS.md and OUTDIR/logs/<program>.log.
 Exit 0 when all rows are as expected, else 1.
@@ -58,18 +59,21 @@ def main():
         sys.exit(__doc__)
     tool = Path(sys.argv[1]).resolve()
     label = sys.argv[2]
-    out = Path(sys.argv[3]).resolve() if len(sys.argv) == 4 else HERE / ("candidate-" + label)
+    chosen = (HERE / sys.argv[3]) if len(sys.argv) == 4 else HERE
+    out = chosen / ("candidate-" + label)
     if not tool.is_file():
         sys.exit("no graph tool: " + str(tool))
+    if not (chosen / "EXPECTED.tsv").is_file():
+        sys.exit("no set: " + str(chosen))
     digest = hashlib.sha256(tool.read_bytes()).hexdigest()
-    lines = (HERE / "EXPECTED.tsv").read_text(encoding="utf-8").split("\n")
+    lines = (chosen / "EXPECTED.tsv").read_text(encoding="utf-8").split("\n")
     expected = [dict(zip(lines[0].split("\t"), line.split("\t"))) for line in lines[1:] if line]
     rows = []
     for row in expected:
         name = row["program"]
-        work = ROOT / "build2/sonnet-leaf" / label
+        work = ROOT / "build2/sonnet-leaf" / label / chosen.name
         work.mkdir(parents=True, exist_ok=True)
-        command, said, result = run(tool, HERE / "programs" / (name + ".lm2"), work)
+        command, said, result = run(tool, chosen / "programs" / (name + ".lm2"), work)
         if said is not None:
             logs = out / "logs"
             logs.mkdir(parents=True, exist_ok=True)
@@ -86,9 +90,10 @@ def main():
         rows.append((name, row["receiver"], row["check"], row["expected"], result, "; ".join(missing), same))
         print(name, "|", result, "|", "as expected" if same else "DIFFERS", flush=True)
     different = [r[0] for r in rows if not r[6]]
-    text = ["# Leaf controls on " + label, "",
+    given = " " + chosen.name if chosen != HERE else ""
+    text = ["# Leaf controls on " + label + (", set " + chosen.name if given else ""), "",
             "Graph tool `%s`, sha256 `%s`. Interp, sandbox slot." % (str(tool).replace("\\", "/"), digest),
-            "Command: `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py TOOL %s`." % label, "",
+            "Command: `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py TOOL %s%s`." % (label, given), "",
             "**Result: %d of %d as expected, %d differ.**" % (len(rows) - len(different), len(rows), len(different)),
             "", "| program | receiver | check | expected | actual | printed lines missing | |",
             "| --- | --- | --- | --- | --- | --- | --- |"]

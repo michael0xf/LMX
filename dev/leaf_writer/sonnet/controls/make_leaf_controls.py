@@ -99,7 +99,7 @@ for index, (number, name, cell, spelled) in enumerate(rows):
     else:
         builder = "no place (cell 0)"
     if cell == "0":
-        made = "none: cell flag 0, not a place; no norm of a declaration found"
+        made = "not a leaf type (cell 0, not a place): no control"
     elif name == "FILE":
         made = "novalue_read, print (opaque: no literal)"
         read_program("FILE", "FILE", "0", False)
@@ -128,6 +128,66 @@ for receiver, literal, key in (("c.int", "-3", "c_int"), ("c.long", "-3L", "c_lo
     print_program(key, receiver, literal)
     types.append("%s (family c.<C type>)\tselfbuild/src/l2src/lmx_graph.lm2 lmx_graph_primitive_receiver\t\t1\t%s\t\t\t%s\t%s\t"
                  "written record\tready_read, novalue_read, print" % (receiver, receiver[2:], BYTES[receiver[2:]], literal))
+
+# Addition 1 (Fable's answer on the controls): values that show the width -- the largest value of every integer type,
+# the smallest of every signed one the grammar writes as one literal, and one value above 32 bits for every 8-byte one.
+# Ranges of the usual MinGW x86-64 profile (inferred, like the bytes). The smallest value of an 8-byte signed type is
+# no one literal of C99, so it has no program.
+WIDTHS = {
+    "char": ("127", "-128"), "schar": ("127", "-128"), "short": ("32767", "-32768"),
+    "int": ("2147483647", "-2147483648"), "long": ("2147483647L", "-2147483648L"),
+    "llong": ("9223372036854775807LL", ""), "signed": ("2147483647", "-2147483648"), "uchar": ("255U", ""),
+    "ushort": ("65535U", ""), "unsigned": ("4294967295U", ""), "uint": ("4294967295U", ""),
+    "ulong": ("4294967295UL", ""), "ullong": ("18446744073709551615ULL", ""),
+    "size_t": ("18446744073709551615U", ""), "Boolean": ("1", "-1"), "bool": ("1", "0"), "_Bool": ("1", "0"),
+    "u8": ("255U", ""), "uint8": ("255U", ""), "u16": ("65535U", ""), "u32": ("4294967295U", ""),
+    "u64": ("18446744073709551615U", ""), "i8": ("127", "-128"), "int8": ("127", "-128"),
+    "i16": ("32767", "-32768"), "i32": ("2147483647", "-2147483648"), "i64": ("9223372036854775807", ""),
+    "c.int": ("2147483647", "-2147483648"), "c.long": ("2147483647L", "-2147483648L"),
+}
+ABOVE_32 = {"llong": "5000000000LL", "ullong": "5000000000ULL", "size_t": "5000000000U", "u64": "5000000000U",
+            "i64": "5000000000"}
+
+
+def width_program(key, receiver, literal, kind):
+    name = "%s_%s_read" % (key, kind)
+    text = "@: S (\n    %s: x %s\n)\nint: a 41\nif: S\\x = %s\n    a := 42\n" % (receiver, literal, literal) + END
+    what = {"largest": "the largest value", "smallest": "the smallest value", "above32": "a value above 32 bits"}[kind]
+    programs[name] = program(name, "a path reads %s (%s)" % (what, receiver), text)
+    expected.append((name, receiver, kind, "exit 42", "", "a path read gives the written literal at the full width"))
+
+
+for receiver, (largest, smallest) in WIDTHS.items():
+    key = receiver.replace("_Bool", "cBool").replace("c.", "c_")
+    width_program(key, receiver, largest, "largest")
+    if smallest:
+        width_program(key, receiver, smallest, "smallest")
+for receiver, literal in ABOVE_32.items():
+    width_program(receiver, receiver, literal, "above32")
+
+# Addition 2: the same writer on the write path -- T: x with a first literal, S\x := a second one, a comparison with the
+# second. Recorded apart (set write_path/), like the visibility control. No program where a type has no second literal.
+SECOND = {"char": "'b'", "Boolean": "1", "bool": "0", "_Bool": "0"}
+FIRST = {"Boolean": "-1", "bool": "1", "_Bool": "1"}
+
+
+def second_of(receiver, first):
+    if receiver in SECOND:
+        return SECOND[receiver]
+    return first.replace("-3", "-4").replace("3", "4", 1) if "3" in first else first.replace("1.5", "2.5")
+
+
+writes, written = {}, []
+for receiver in [r[1] for r in rows if r[2] == "1" and r[1] != "FILE"] + ["c.int", "c.long"]:
+    first = FIRST.get(receiver, LITERAL.get(receiver, {"c.int": "-3", "c.long": "-3L"}.get(receiver, "")))
+    second = second_of(receiver, first)
+    assert first and second and first != second, (receiver, first, second)
+    key = receiver.replace("_Bool", "cBool").replace("c.", "c_")
+    name = key + "_write"
+    text = ("@: S (\n    %s: x %s\n)\nS\\x := %s\nint: a 41\nif: S\\x = %s\n    a := 42\n"
+            % (receiver, first, second, second)) + END
+    writes[name] = program(name, "a write into the clean graph stores a second literal (%s)" % receiver, text)
+    written.append((name, receiver, "write", "exit 42", "", "the general writer stores the value of the second literal"))
 
 GRAMMAR = "docs/spec/LMX_grammar.ru.md"
 INTEGRAL = ("decimal, octal, hexadecimal; suffixes u/U, l/L, ll/LL and their pairs (%s:90-102)" % GRAMMAR)
@@ -161,4 +221,11 @@ for name, text in programs.items():
 (OUT / "TYPES.tsv").write_text("\n".join(types) + "\n", encoding="utf-8", newline="\n")
 (OUT / "EXPECTED.tsv").write_text("program\treceiver\tcheck\texpected\texpected printed lines\trule\n"
                                   + "".join("\t".join(row) + "\n" for row in expected), encoding="utf-8", newline="\n")
-print("types", len(types) - 1, "programs", len(programs), "expected", len(expected))
+apart = OUT / "write_path"
+(apart / "programs").mkdir(parents=True, exist_ok=True)
+for name, text in writes.items():
+    (apart / "programs" / (name + ".lm2")).write_text(text, encoding="utf-8", newline="\n")
+(apart / "EXPECTED.tsv").write_text("program\treceiver\tcheck\texpected\texpected printed lines\trule\n"
+                                    + "".join("\t".join(row) + "\n" for row in written), encoding="utf-8",
+                                    newline="\n")
+print("types", len(types) - 1, "programs", len(programs), "expected", len(expected), "write path", len(writes))

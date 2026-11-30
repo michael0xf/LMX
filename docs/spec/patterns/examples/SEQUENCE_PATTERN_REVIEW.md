@@ -45,7 +45,7 @@ lazy value caching. All typed heads retain current @T/[]T syntax.
 | R06a | Two references share one copied target; source target remains distinct | Keep one copy operation. Independent per-field copies would be wrong; project over all fields adds no saving |
 | R06b | Cycle retained by one copy map; source and copied values differ | Keep cyclic graph construction/copy. A flattened or recursively expanded sequence would destroy the tested graph |
 | R07 | OPERANDS_TEMPLATE first, one ordinary graph, executable operand tree | Keep the explicit operand; new sequence APIs do not replace the tree/execution relation |
-| R09 | Uninitialized primitive/reference, local write versus graph-fragment replacement | Preserve all states. Empty arrays, null, and initialized zero cannot replace uninit |
+| R09 | Uninitialized primitive/reference, local write versus the refused graph write | Preserve all states. Empty arrays, null, and initialized zero cannot replace uninit |
 | A01 | One physical slot replacement, descriptor length, new named content | The existing one-slot assignment is already shortest. replaceRange is for length-changing/range operations and adds checks/arguments here |
 | V02 | Exact length, separator, two ASCII letters/digits, NUL and Unicode rejection, custom helper contract | Use core between against real Data.Ix.inRange; keep Pattern separately and retain all eleven cases |
 | V03 | Good/biased/twice-reading candidates, exactly one observable reader call | Reuse sample; retain every verdict and read count; replace the near-identical old program with a short note |

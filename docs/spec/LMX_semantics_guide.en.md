@@ -239,9 +239,9 @@ declares a Structure `ms` with a field `time`, not a place `ms`.
 For `int: x` without a value, the graph leaf is only the TypeRef of `uninit:int`:
 `sizeof(value) = 0`. There is no hidden int cell, inner int record, or reserved
 payload waiting for its first assignment. The executing call can initialize its
-own local x without changing that source leaf. An explicit graph assignment
-`S\x := 5` instead replaces the selected `{uninit:int}` fragment by `{int 5}`.
-This replacement does not promise an unchanged raw payload address. The same
+own local x without changing that source leaf. A write into the clean graph
+`S\x := 5` into such a leaf is impossible: there is no value place, and the translator and the interpreter reject it.
+With `int: x -1` the write `S\x := 0` is possible. The same
 distinction applies to other T; absence is not a zero value. [Semantics: zero-payload `uninit`](LMX_semantics.en.md#uninit-zero-payload).
 
 <a id="header-receivers"></a>
@@ -722,8 +722,9 @@ There is no eager initializer pass. An unused computed DATA input does not run. 
 is first needed, the common mechanism evaluates the stored initializer and retains the value in that activation's
 place. Later reads use that place's current value rather than invoking the initializer again; an executed repeated
 declaration can explicitly obtain and assign a new value. A resulting reference does not automatically call its referent. For @: fptr `getFuncPtr()`, the explicit call `fptr("hello world")` first obtains the pointer as
-needed and then calls the selected function. A direct source path `D\field` only inspects the written source record;
-it neither obtains a transformed namespace result nor runs a receiver.
+needed and then calls the selected function. A direct source path only inspects the written source record;
+it neither obtains a transformed namespace result nor runs a receiver. A computed declaration `int: field f()` is
+the Structure `int`: the path to it is `D\int`.
 
 DATA variables, const and Structure/callable declarations become visible from their declaration onward in the lexical DATA scope and below. A CODE local is visible within that activation’s reached control scopes, not as a captured field for another call; bare-name two-way visibility exists neither in DATA nor in CODE. A new branch local does not escape
 the branch. Previously written code does not resolve a bare name to a later declaration; a written forward reference
@@ -736,12 +737,12 @@ In DATA, repeated physical declarations remain separate occurrences addressed wi
 Bare x and `@x` select the place established by binding: an own place for an ordinary actual, autofill, or preserved
 fallback without an active lexical owner, the retained place of an active outer DATA owner, or the caller's real place for transparent dynamic binding. Own selected values/descriptions remain independent
 of later source-field replacement without deep-copying referenced objects. A write to an own local has no copy-out;
-an admitted write through transparent binding changes the caller's place immediately, with source dynamic and ordinary lexical write conditions. Explicit `D\x` := value replaces
-the fragment at the addressed graph place under the normal type and write restrictions. Subsequent access to
-that structural field sees the new fragment; a reference to the previous fragment is not automatically retargeted.
+an admitted write through transparent binding changes the caller's place immediately, with source dynamic and ordinary lexical write conditions. Explicit `D\x` := value stores
+the value into the `{type value}` record of the addressed field under the normal type and write restrictions. For a
+field without a value and for the Structure of a computed declaration such a write is impossible.
 
 For a computed namespace input int: x `next()`, `@x` obtains its value and the local cell's address. By contrast,
-`@D\field` with source int: field `getValue()` addresses the original declaration record, not the result of
+`@D\int` with source int: field `getValue()` addresses the original declaration record, the Structure `int`, not the result of
 `getValue()`. Terminal primitive places are already direct typed values. Address-taking never extends lifetime.
 
 <a id="declaration-arguments"></a>

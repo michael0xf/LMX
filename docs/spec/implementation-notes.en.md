@@ -113,7 +113,7 @@ The essential implementation separations are:
 - The physical record's code/value and ownership are distinct from a source requirement or ABI
   spelling. Preserve exact scalar ABI transport and uninitialized-state inspection without
   reading nonexistent payload: `uninit:T` is a TypeRef to its absence description alone, with no reserved T cell.
-  An explicit graph assignment replaces a fragment; execution-place assignment leaves source
+  A write into the clean graph into it is impossible; execution-place assignment leaves source
   unchanged. Native locals do not have an arena tag before their address.
 - The flat descriptor has parent/length/storage only. Capacity and native descriptors stay in
   their existing arena/call tables. Structure/reference Array operations share mechanisms;
@@ -289,7 +289,7 @@ Earlier unrelated limits, such as safely unloading a module whose immutable bran
 externally retained, keep their ordinary ownership boundary without an invented new facility.
 
 <a id="uninit-layout-conflict"></a>
-### 5.3. P01 — resolved: uninit has zero payload; graph assignment replaces fragments
+### 5.3. P01 — resolved: uninit has zero payload; no graph write into it
 
 The [zero-payload rule](LMX_semantics.en.md#uninit-zero-payload)
 supersedes both earlier alternatives. `uninit:T` contains only its canonical TypeRef; `sizeof(value) = 0`.
@@ -299,12 +299,12 @@ named declaration without a value remains a named source leaf without allocating
 Assignment in an execution frame changes its namespace place and does not change the clean
 graph. That graph is the full literal source representation, including terminal primitive leaves
 `{type value}` at the addresses referenced by Structure cells. All receiver structures remain
-as written, including `for`, `if`, `merge`, `copy`, and `import`; ordinary explicit graph
-assignment can replace any of them. Required executable recompilation uses the existing
-compile/endturn restart boundary. Explicit graph assignment supplies a new fragment to the selected structural
-place: `struct\novalue := 5` replaces `{uninit:int}` with `{int 5}`. It does not retag an
-existing same-address T cell. A later lookup sees the new fragment and type; the old raw
-payload-address preservation promise is removed because no payload existed in the uninit leaf.
+as written, including `for`, `if`, `merge`, `copy`, and `import`; the physical write by index
+can replace any of them. Required executable recompilation uses the existing
+compile/endturn restart boundary. A write into the clean graph stores the value into the `{type value}` record of
+the selected field. `struct\novalue := 5` is impossible: the uninit leaf has no value place, and the translator and
+the interpreter reject the write (the author's clarification of 2026-11-30); it would break the printing of the
+graph by `sys\toLmx`. With `int: i -1` the write `struct\i := 0` is possible.
 
 Absence, nil/required checks and the distinction from numeric zero remain. Stable descriptor
 addresses, Array-element descriptor/index references, and execution-place binding keep their

@@ -515,9 +515,9 @@ contracts still require.
 
 Implement the [zero-payload `uninit` rule](LMX_semantics.en.md#uninit-zero-payload):
 `uninit:T` is its TypeRef only, with zero payload. No T cell or complete inner T
-record is preallocated. `struct\novalue := 5` replaces `{uninit:int}` by `{int 5}`
-at the addressed graph field. Remove tests that require in-place tag changes or
-a stable raw payload address across this replacement. Assignment in the execution
+record is preallocated. `struct\novalue := 5` is impossible: the translator and the
+interpreter reject a write into the clean graph into a record without a value place.
+With `int: i -1` the write `struct\i := 0` stores the value. Assignment in the execution
 frame remains independent of the clean source graph. P01 is closed; stable
 Structure descriptors and descriptor/index Array-element references keep their
 separate contracts.

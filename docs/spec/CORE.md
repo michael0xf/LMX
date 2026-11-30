@@ -104,9 +104,9 @@ from the type description; ownership ranges do not infer type. See the
 [detailed TypeRef contract](TYPE_REFERENCES.md#type-reference).
 
 [P01 is resolved by the author](implementation-notes.en.md#uninit-layout-conflict).
-Assigning 5 to an explicit graph field holding `{uninit:int}` replaces that
-fragment with `{int 5}`. This is not in-place retagging of reserved payload and
-does not preserve a raw value-cell address across the replacement. Frame-local
+Assigning 5 to an explicit graph field holding `{uninit:int}` is impossible:
+the record has no value place, and the translator and the interpreter reject it.
+A field declared with a value takes it: with `int: i -1`, `S\i := 0`. Frame-local
 initialization still changes only the selected execution place.
 
 Chunks can be added without moving value records. The arena's mark/revert and

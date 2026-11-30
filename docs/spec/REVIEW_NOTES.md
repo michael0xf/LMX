@@ -75,8 +75,8 @@ terminate an intended vertical block.
 The author resolved P01 during this review. `uninit:T` contains only a canonical TypeRef to its absence description:
 `sizeof(value) = 0`, with no reserved T cell and no inner T record. Assignment in
 an execution frame changes its selected local place, leaving the clean graph
-unchanged. Explicit graph assignment replaces a fragment at the selected field:
-`struct\novalue := 5` replaces `{uninit:int}` by `{int 5}`. The former stable raw
+unchanged. A write into the clean graph into such a record is impossible
+(`struct\novalue := 5`); the author withdrew the fragment replacement on 2026-11-30. The former stable raw
 payload-address and in-place retagging claims are withdrawn.
 
 The author's further clarification confirms that primitive leaves are part of
@@ -134,7 +134,7 @@ that representation under an alternative name.
 | Copy and merge | One source versus at least two admitted sources; field streams; explicit grouping for one Structure | Semantics, L2, kernel, guide |
 | Stream input and result | Always-CODE input algorithm; source count separate from output count; ordinary W/E; no destination model | All affected contracts and the field-stream observations |
 | Arrays and physical types | Common variable-length descriptor/storage model; direct canonical TypeRef immediately before value; ownership intervals do not determine type | L2, kernel, CORE |
-| Uninitialized graph leaves and graph assignment | `uninit:T` is code only with zero payload; graph assignment replaces fragments; frame assignment leaves source unchanged; P01 resolved by the author | Semantics, L2, kernel, guide |
+| Uninitialized graph leaves and graph assignment | `uninit:T` is code only with zero payload; no graph write into it; frame assignment leaves source unchanged; P01 resolved by the author | Semantics, L2, kernel, guide |
 | Native/editing | Explicit compilation/update boundary; no restoration of old load-dirty or automatic invalidation mechanisms | Semantics, L2, kernel |
 | Complete program and R0 | Full graph plus compiled-method binary; R0 C method with a local graph pointer; interpreter also uses binary R0; no disguised working graph | CORE, kernel, coding instruction, semantics, L2, guide |
 | Mail and ownership | One transport and source/donor ownership path; supervision parent distinct from lexical parent | Semantics (Thread/Message chapters), L2, kernel |
@@ -208,10 +208,10 @@ states the implementation boundary without inventing a new kernel operation.
 ### P01. Resolved: code-only uninit and graph-fragment replacement
 
 The author's answer supersedes both previous physical alternatives. `uninit:T`
-contains only its code, with zero payload; a graph-field assignment installs a
-new fragment. `struct\novalue := 5` replaces `{uninit:int}` by `{int 5}` instead
-of initializing or retagging a reserved cell. There is no stable raw value-cell
-address promised across replacement. Assignment in an activation changes only
+contains only its code, with zero payload; a graph-field assignment into it is
+impossible (the author, 2026-11-30): `struct\novalue := 5` is rejected instead
+of initializing or retagging a reserved cell. A field declared with a value takes
+the value into its record. Assignment in an activation changes only
 the corresponding execution place. Absence and ordinary nil/required behavior
 remain distinct from zero.
 

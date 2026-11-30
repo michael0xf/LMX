@@ -19,8 +19,8 @@ is referred to the author with the competing rules and a minimal differing examp
 merge always consume ordinary CODE arguments, including when written inside DATA; their common
 W/E argument algorithm applies everywhere. This supersedes the earlier role-dependent source
 reading. The field-stream rules control any conflicting earlier composition example. [P01](#uninit-record-control) is resolved:
-`uninit:T` has a TypeRef and zero payload, graph assignment replaces fragments, and the full literal
-source graph includes both all written receivers and direct primitive leaves. Replacing `uninit:T` with `{T value}` cannot preserve a preexisting T-cell address, because `uninit:T` has zero payload.
+`uninit:T` has a TypeRef and zero payload, a write into the clean graph into it is impossible, and the full literal
+source graph includes both all written receivers and direct primitive leaves.
 
 <a id="scope"></a>
 ## 1. Scope
@@ -301,19 +301,20 @@ including terminal primitives in their own `{type value}` encoding; for an unini
 value has size zero. All receivers, including `for`, `if`, `merge`, `copy` and `import`, remain as written.
 
 Assignment in an execution frame changes the selected local place, including a permitted transparent
-caller place. It does not modify the source graph. Explicit assignment to a graph place replaces
-the graph fragment held there. For example:
+caller place. It does not modify the source graph. A write into the clean graph stores the value into a
+`{type value}` record; into a record without a value it is impossible (the author's clarification of 2026-11-30).
+For example:
 
 | Operation or state | Graph fragment at `S\novalue` |
 |---|---|
 | Source declaration `int: novalue` inside S | `{TypeRef(uninit:int)}`: the type reference only, no value bytes |
 | A call's local `novalue := 5` | Source stays `{TypeRef(uninit:int)}`; the frame holds the assigned value |
-| Explicit graph write `S\novalue := 5` | The structural place now holds the fragment `{TypeRef(int) 5}` |
+| Write into the clean graph `S\novalue := 5` | Impossible: there is no value place; the translator and the interpreter reject it |
+| Write into the clean graph `S\i := 0` with `int: i -1` | The value is stored into the record `{TypeRef(int) 0}` |
 
-A fresh structural access after the explicit write observes the replacement. This is not an update
-of a nonexistent T payload and does not promise that a previously obtained raw address follows the
-replacement or remains its value address. The language requires neither in-place enlargement nor
-persistent indirection to simulate it. Copying, `sys\typeof`, serialization and collection use the
+Such a write would break the printing of the clean graph by `sys\toLmx`. Only the physical write
+`S[n] := v` replaces the reference in `storage`; it does not check this.
+Copying, `sys\typeof`, serialization and collection use the
 record's actual type and payload size; none may read or copy imaginary T bytes from an `uninit:T` record.
 
 The existing stability of Structure/Array descriptors and the descriptor-plus-index contract of L3
@@ -706,7 +707,8 @@ its reached instructions in order. An explicit value replaces its default source
 so that default does not execute. Ready terminal declarations use their stored values; a computed
 initializer remains a description until its contract requires it. Reading an own computed input
 obtains its value through the common mechanism. Explicit source-graph paths remain different:
-`D\field` reads the written record and does not execute its RHS. Given `@: fptr getFuncPtr()`,
+a path reads the written record and does not execute its RHS; the record `int: field f()` is the Structure `int`,
+the path `D\int`. Given `@: fptr getFuncPtr()`,
 consuming the local `fptr` obtains that initializer's reference; `fptr("hello world")` then invokes
 the resulting callable, without treating a bare reference as an implicit call.
 
@@ -793,7 +795,7 @@ referenced objects. The transparent caller place is the caller's place itself ([
 `x := 0` changes the selected place: an own place not shared with the caller’s DATA writes neither to the graph nor to a separate caller place, the transparent caller
 place writes to it at once; a retained outer DATA place writes directly to that active owner; `D\x := 0` changes the source graph of the data.
 For computed input `int: x next()`, @x obtains the value and the local cell's address.
-With `(@D\field)` and source `int: field getValue()`, the record of the declaration is addressed, not
+With `(@D\int)` and source `int: field getValue()`, the record of the declaration, the Structure `int`, is addressed, not
 getValue()'s result: the selected record is not executed (the author's decision of 2026-11-17; the former rule is withdrawn).
 A ready place is addressed directly.
 Lifetime remains ordinary. @f() was a research example, not a separate support or prohibition task.
@@ -1106,7 +1108,7 @@ DATA is required. Structural declaration names themselves are not mutable refere
 
 In `@: ptr method`, the `@` receiver comes first, while `ptr` and `method` are bare atoms: an atom is not a call. The form therefore assigns a reference to `ptr` under the `@` contract even when `ptr` already contains a callable; `ptr(args)` invokes it. Unary `@ptr` separately obtains the reference cell's numeric address; it does not return its stored method reference or change ptr's declared reference type. Numeric address use and dereferencing follow the selected level's machine-address contract. The detailed rules of these forms are in [L3](LMX_semantics.en.md#ordinary-var) and [method-reference assignment](LMX_semantics.en.md#method-reference-assignment); the special name `data` is removed ([what is removed](LMX_semantics.en.md#removed-builtins)).
 
-For a namespace variable, unary `@x` addresses the selected logical place: the current call's real local cell or, for the transparent caller place, the caller's real place ([§11](#binding-caller-place)); taking the address is not a write and does not extend lifetime. For computed input `int: x next()`, `@x` obtains its value and the address of its ordinary local int cell. When `D\x` selects a ready source-graph place, `(@D\x)` retains that place's own address. When the data retains computed declaration `int: field getValue()`, `(@D\field)` addresses the record of the declaration and getValue() is not executed: the selected record is not executed (the author's decision of 2026-11-17). Explicit `D\field := ...` changes the source field. No automatic transfer connects the local place and the graph. [Common rule](LMX_semantics.en.md#computed-field-address).
+For a namespace variable, unary `@x` addresses the selected logical place: the current call's real local cell or, for the transparent caller place, the caller's real place ([§11](#binding-caller-place)); taking the address is not a write and does not extend lifetime. For computed input `int: x next()`, `@x` obtains its value and the address of its ordinary local int cell. When `D\x` selects a ready source-graph place, `(@D\x)` retains that place's own address. When the data retains computed declaration `int: field getValue()`, `(@D\int)` addresses the record of the declaration, the Structure `int`, and getValue() is not executed: the selected record is not executed (the author's decision of 2026-11-17). A write into the clean graph changes the value of a field declared with a value; into the Structure of a computed declaration and into a record without a value it is impossible. No automatic transfer connects the local place and the graph. [Common rule](LMX_semantics.en.md#computed-field-address).
 
 In the existing native path, `emit_call_result_value` declares typed `l2_tN`, and `emit_dyn_tail_value` passes `&l2_tN` as the result destination. Reuse this place when taking the address, without another call, a second cell, or a special allocation for `@`. The walker uses the ordinary addressable result cell. The existing place's ordinary lifetime rules apply.
 

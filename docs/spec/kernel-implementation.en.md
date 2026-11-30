@@ -87,8 +87,8 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
    graph record.
 4. **Uninitialized means no payload.** `uninit:T` is only its TypeRef: `sizeof(value) = 0`.
    It contains neither a reserved T cell nor an inner T record. Frame assignment changes the
-   selected execution place without changing source; graph assignment replaces a fragment at
-   the selected structural place. Its receiving type remains T, and absence does not mean zero.
+   selected execution place without changing source; a write into the clean graph into such a record is
+   impossible: there is no value place. Its receiving type remains T, and absence does not mean zero.
 5. **Scoped service tables.** Name resolution, selected actual maps, expression results, and copy
    maps live for the traversal, call, or operation that needs them and are released on its exits.
    They are not mandatory persisted preparation. Existing arena ownership, name, capacity, and
@@ -245,9 +245,9 @@ An already published ordinary Structure cannot become immutable in place merely 
 When the graph is known, emitted construction may size the needed records and backing blocks
 exactly and initialize them directly. Runtime construction obtains records from the same arena
 stream. A primitive declaration without a value contributes only its uninit:T TypeRef; construction
-does not reserve storage for a future T value. An explicit graph assignment supplies a new
-fragment under the existing allocation and ownership rules and replaces the selected field's
-fragment. Copying or parsing does not create an Array for every standalone primitive.
+does not reserve storage for a future T value. A write into the clean graph stores the value into the
+`{type value}` record of the selected field; into a record without a value it is impossible.
+Copying or parsing does not create an Array for every standalone primitive.
 
 An initialized Array always has primary Lmx(parent/length/storage), with unchanged
 payload size, alignment, identity and actual element stride. Its TypeRef denotes
@@ -362,8 +362,8 @@ The result has no native/capacity fields. The address of S.parent may numericall
 extends lifetime nor transfers ownership.
 
 `@x` addresses the selected logical place: the current activation's own cell or a transparent
-caller place. `(@D\x)` addresses an explicitly selected ready graph field. If that source field
-contains computed declaration `int: x getValue()`, the path addresses the declaration record and
+caller place. `(@D\x)` addresses an explicitly selected ready graph field. A computed declaration
+`int: x getValue()` is the Structure `int`: the path `(@D\int)` addresses the declaration record and
 does not execute getValue. By contrast, addressing an own computed input obtains the value under
 its normal consumption rule and uses its local result cell. `node` is the lexical operation; it
 is not a substitute spelling for every explicit DATA path. [L2 addresses](L2_spec_en.md#lowlevel-address).
@@ -438,11 +438,12 @@ from an initialized T value.
 
 The clean graph is the complete literal source representation, including terminal primitive
 leaves represented directly as `{type value}`. An assignment in an execution frame changes the selected
-namespace place and leaves this source graph unchanged. In contrast, explicit graph assignment
-replaces graph material at its addressed structural place. For source `int: novalue`, the write
-`struct\novalue := 5` replaces the selected `{uninit:int}` fragment with `{int 5}`. It is not a
-retag of a preallocated same-address T cell, and it promises no stable raw payload address across
-the replacement. A later lookup of that field observes the new fragment and its `int` type.
+namespace place and leaves this source graph unchanged. In contrast, a write into the clean graph
+stores the value into the `{type value}` record of its addressed field. For source `int: novalue`, the write
+`struct\novalue := 5` is impossible: `{uninit:int}` has no value place, an assignment does not change a type,
+and the translator and the interpreter reject it; such a write would break the printing of the graph by
+`sys\toLmx`. With `int: i -1` the write `struct\i := 0` is possible. Only the physical write
+`struct[0] := 0` replaces the reference in `storage`.
 
 This follows the [semantics](LMX_semantics.en.md#uninit-zero-payload)
 and [L2 representation](L2_spec_en.md#uninit-record-control). The old question's
@@ -1106,9 +1107,8 @@ Platforms and gates. The AOT targets are C99 (Windows, Ubuntu, macOS) and, from 
 ### 6.6. No local-frame publication
 
 The flush receiver, load-dirty, shared direct-access coherence cache, and return-time copy-back
-are absent. A graph assignment replaces the selected fragment, visible through subsequent access
-to that structural place; it does not automatically retarget every reference to the previous
-fragment. Transparent execution-place writes remain immediately visible through bindings to
+are absent. A write into the clean graph stores the value into the record of the selected field, visible
+through subsequent access to that structural place. Transparent execution-place writes remain immediately visible through bindings to
 that place. Message/mail publication and releasing a completed construction result retain their
 separate contracts; they are not frame write-back.
 

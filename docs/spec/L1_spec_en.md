@@ -246,8 +246,9 @@ Each independent activation context has its own DATA places; nested calls reuse 
 and transfers control to CODE. The body executes its reached instructions in order. An explicit value replaces
 its default source in the namespace, so that default does not execute. Ready terminal declarations use their stored
 values; a computed initializer remains a description until its contract requires it. Reading an own computed input
-obtains its value through the common mechanism. Explicit source-graph paths remain different: `D\field` reads the
-written record and does not execute its RHS. Given `@: fptr getFuncPtr()`, consuming the local `fptr` obtains that
+obtains its value through the common mechanism. Explicit source-graph paths remain different: a path reads the
+written record and does not execute its RHS; the record `int: field f()` is the Structure `int`, the path `D\int`.
+Given `@: fptr getFuncPtr()`, consuming the local `fptr` obtains that
 initializer's reference; `fptr("hello world")` then invokes the resulting callable, without treating a bare reference as
 an implicit call.
 
@@ -282,7 +283,7 @@ referenced objects. The transparent caller place is the caller's place itself ([
 `x := 0` changes the selected place: an own place not shared with the caller’s DATA writes neither to the graph nor to a separate caller place, the transparent caller
 place writes to it at once; a retained outer DATA place writes directly to that active owner; `D\x := 0` changes the source graph of the data.
 For computed input `int: x next()`, @x obtains the value and the local cell's address.
-With `(@D\field)` and source `int: field getValue()`, the record of the declaration is addressed, not
+With `(@D\int)` and source `int: field getValue()`, the record of the declaration, the Structure `int`, is addressed, not
 getValue()'s result: the selected record is not executed (the author's decision of 2026-11-17; the former rule is withdrawn).
 A ready place is addressed directly.
 Lifetime remains ordinary. @f() was a research example, not a separate support or prohibition task.

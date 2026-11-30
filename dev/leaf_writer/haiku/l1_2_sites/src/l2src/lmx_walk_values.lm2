@@ -509,26 +509,40 @@ fn: lmx_walk_leaf_take (c.LmxArena@: arena; @: storage; const: (c.LmxScalarABI@:
     return: c.LMX_WALK_OK
 end: lmx_walk_leaf_take
 
-# A walker value written into an existing leaf (part 3 of the spec): the record and its TypeRef stay. An absent leaf
-# and an absent value are refused. A value whose source is the place's canonical description (field 3) is copied by the
-# row's ABI; any other value is the implicit throw convert, until the conversion table (step L1.4).
+# A walker value written into an existing leaf (part 3 of the spec, SPEC-L1-2 section 3): the record and its TypeRef
+# stay, the place's type never changes. A value whose SOURCE is a description of another canonical description (field 3)
+# gets the implicit throw convert, LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT (no pair before the conversion table, L1.4).
+# A value of the same canonical description is copied by the row's ABI from its own record. A value without a SOURCE
+# (a literal, a computed number of no known type) is received by the place's row, as the old scalar-cell store received
+# it: lmx_walk_value_receive_scalar with the row's type and ABI; a refusal of receive is the old refusal.
+# An absent leaf and an absent value are refused.
 fn: lmx_walk_leaf_store (c.LmxArena@: arena; @: place; c.LmxWalkValue@: value) int
     c.Lmx@: held 0
     c.Lmx@: source 0
     const: (c.LmxScalarABI@: abi 0)
     @: storage void 0
+    c.LmxWalkValue: received
     int: status c.LMX_WALK_OK
     if: arena = 0 || place = 0 || value = 0 || value\present = 0
         return: c.LMX_WALK_INVALID
     held := lmx_walk_leaf_description(place)
     if: held = 0 || c.lmx_graph_leaf_absent(held) != 0
         return: c.LMX_WALK_INVALID
-    source := (cast: (c.Lmx@) value\source_type)
-    if: source = 0 || c.lmx_types_row_of(source) >= c.lmx_primitive_profile_count || c.lmx_graph_leaf_canonical(source) != c.lmx_graph_leaf_canonical(held)
-        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
     abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(held))
-    storage := lmx_walk_value_storage(value)
-    if: abi = 0 || abi\copy = 0 || storage = 0 || lmx_walk_leaf_size(held) != abi\size
+    if: abi = 0 || abi\copy = 0 || lmx_walk_leaf_size(held) != abi\size
+        return: c.LMX_WALK_INVALID
+    source := (cast: (c.Lmx@) value\source_type)
+    if: source != 0 && (c.lmx_types_row_of(source) >= c.lmx_primitive_profile_count || c.lmx_graph_leaf_canonical(source) != c.lmx_graph_leaf_canonical(held))
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    if: source != 0 && value\kind = c.LMX_WALK_VALUE_FOREIGN && lmx_walk_leaf_size(source) = lmx_walk_leaf_size(held)
+        storage := lmx_walk_value_storage(value)
+    else:
+        status := lmx_walk_value_receive_scalar(value, c.lmx_primitive_profile_scalar_type(c.lmx_types_row_of(held)), abi, @ received)
+        if: status != c.LMX_WALK_OK
+            return: status
+        storage := lmx_walk_value_storage(@ received)
+    ---
+    if: storage = 0
         return: c.LMX_WALK_INVALID
     status := (cast: (int) abi\copy(place, storage))
     if: status != 0

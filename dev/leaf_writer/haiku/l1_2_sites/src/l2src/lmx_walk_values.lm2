@@ -633,8 +633,8 @@ fn: lmx_walk_value_scalar_storage (c.LmxArena@: arena; c.LmxWalkValue@: value; i
     if: status != c.LMX_WALK_OK
         return: status
     pool := c.lmx_range_cell_pool(arena, value\ref)
-    if: lmx_walk_is_leaf(arena, value\ref) != 0
-        if: lmx_walk_leaf_size(lmx_walk_leaf_description(value\ref)) != abi\size
+    if: lmx_walk_is_leaf(arena, (cast: (@) value\ref)) != 0
+        if: lmx_walk_leaf_size(lmx_walk_leaf_description((cast: (@) value\ref))) != abi\size
             return: c.LMX_WALK_INVALID
         return: c.LMX_WALK_OK
     if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || pool\type != value\type || pool\scalar_abi != value\scalar_abi || pool\stride != abi\size || pool\profile != value\physical_profile
@@ -756,7 +756,7 @@ fn: lmx_walk_values_arg_place_scalar (c.LmxArena@: arena; c.LmxWalkValue@: owned
         status := lmx_walk_value_scalar_storage(arena, item, c.LMX_TYPE_FOREIGN, abi)
         if: status != c.LMX_WALK_OK
             return: status
-        if: lmx_walk_is_leaf(arena, item\ref) != 0
+        if: lmx_walk_is_leaf(arena, (cast: (@) item\ref)) != 0
             return: c.LMX_WALK_UNSUPPORTED
         cell := c.lmx_arena_scalar_cells_profiled(arena, c.LMX_TYPE_FOREIGN, 0, abi, 1U)
         if: cell = 0
@@ -2916,7 +2916,7 @@ fn: lmx_walk_graph_cell_place (c.LmxArena@: arena; @@: slot; int: desc_ok; c.Lmx
     if: status != c.LMX_WALK_OK || out\descriptor != 0
         return: status
     int: base c.lmx_type_base(out\type)
-    if: lmx_walk_is_leaf(arena, slot[0]) != 0
+    if: lmx_walk_is_leaf(arena, (cast: (@) slot[0])) != 0
         out\context := 0
         return: c.LMX_WALK_OK
     if: c.lmx_domain_kind(arena, slot[0]) != c.LMX_KIND_PRIMITIVE || c.lmx_pointer_pool_in(arena, slot[0]) = 0
@@ -3027,8 +3027,8 @@ fn: lmx_walk_place_write (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkV
     size_t: bytes 0U
     @: raw void value\ref
     if: ty = c.LMX_TYPE_FOREIGN
-        if: lmx_walk_is_leaf(arena, place\address) != 0
-            return: lmx_walk_leaf_store(arena, place\address, value)
+        if: lmx_walk_is_leaf(arena, (cast: (@) place\address)) != 0
+            return: lmx_walk_leaf_store(arena, (cast: (@) place\address), value)
         if: context = 0
             context := c.lmx_value_cell_context(arena, place\address)
         if: context = 0 || context\scalar_abi = 0
@@ -3459,8 +3459,8 @@ fn: lmx_walk_value_store_place (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.Lm
     if: barrier != 0 && c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
     int: base_type c.lmx_type_base(place\type)
-    if: base_type = c.LMX_TYPE_FOREIGN && lmx_walk_is_leaf(arena, place\address) != 0
-        return: lmx_walk_leaf_store(arena, place\address, value)
+    if: base_type = c.LMX_TYPE_FOREIGN && lmx_walk_is_leaf(arena, (cast: (@) place\address)) != 0
+        return: lmx_walk_leaf_store(arena, (cast: (@) place\address), value)
     if: base_type = c.LMX_TYPE_FOREIGN
         scalar_pool := c.lmx_range_cell_pool(arena, place\address)
         status := lmx_walk_value_prepare_scalar_place(arena, place, value, received_p, barrier)

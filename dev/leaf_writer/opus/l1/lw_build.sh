@@ -19,7 +19,9 @@ LOCK=$TZ/machine.lock.d
 B=$CF/cold-candidate48/full48/g2/frontend
 BASE=$R/build2/opus-s3/stage-s3-01
 T1=$BASE/opus-s301-tool01/lmxtool-tool.exe
-FE0=$R/build2/coder-grammar-20261127/stage-p0a4-02/coder-p0a402-feh01/l2trans.exe
+# LW_FE0 overrides the accepted frontend: a step that makes the kernel call generated profile functions needs a
+# frontend whose generator emits them (L1.2 takes the frontend of the verified L1.1 build lw11b).
+FE0=${LW_FE0:-$R/build2/coder-grammar-20261127/stage-p0a4-02/coder-p0a402-feh01/l2trans.exe}
 RT0=$R/build2/opus-s2/stage-s2k04/opus-s2k04-rt02
 S=$R/build2/opus-lw/stage-$LABEL
 A=$R/build2/opus-lw/$LABEL

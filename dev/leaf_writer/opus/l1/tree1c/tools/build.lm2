@@ -2345,7 +2345,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: refs_names c.calloc(15U, sizeof(char@))
     char@@: array_names c.calloc(9U, sizeof(char@))
     char@@: scratch_names c.calloc(5U, sizeof(char@))
-    char@@: value_names c.calloc(64U, sizeof(char@))
+    char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
     char@@: ids_names c.calloc(6U, sizeof(char@))
     char@@: types_names c.calloc(23U, sizeof(char@))
@@ -3400,6 +3400,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     value_names[61] := "lmx_value_loaded_context"
     value_names[62] := "lmx_value_cell_context"
     value_names[63] := "lmx_value_pointer_put"
+    value_names[64] := "lmx_value_leaf_owned_copy"
     source_names[0] := "lmx_source_name_prepare"
     source_names[1] := "lmx_source_name_publish"
     source_names[2] := "lmx_source_name_cancel"
@@ -3475,7 +3476,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_scratch", scratch_names, 5, 0) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_value_owned", value_names, 64, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_value_owned", value_names, 65, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_checks", checks_names, 6, 1) != 0
         return: 1

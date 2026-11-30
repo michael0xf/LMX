@@ -537,7 +537,7 @@ fn: lmx_walk_leaf_store (c.LmxArena@: arena; @: place; c.LmxWalkValue@: value) i
 end: lmx_walk_leaf_store
 
 # The ABI of a leaf witness: the row's ABI from its description (a leaf's pool carries no scalar ABI of its own).
-fn: lmx_walk_leaf_witness_abi (@: witness) c.LmxScalarABI@
+fn: lmx_walk_leaf_witness_abi (@: witness) const: c.LmxScalarABI@
     c.Lmx@: description 0
     description := lmx_walk_leaf_description(witness)
     if: description = 0

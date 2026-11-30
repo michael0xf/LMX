@@ -45,6 +45,7 @@ Sonnet `lmx_graph_leaf_store(g; place; value)`. Переименована в **
 | lmx_graph_merge_seed_group | 9521-9522 | 9593-9596 | 1 | вид 10 в резерве первой карты; пара вид 10/вид 10 — алиас (9629) |
 | lmx_graph_merge_replay | 9788 | 9862-9869 | 3 | листовое место → снимок источника (`scalar_snapshot` знает вид 10) → `leaf_store` |
 | lmx_graph_declared_abi | 11849 | 11939-11945 | 1 (только тип) | ABI листа из строки описания через `leaf_read` + профиль |
+| lmx_graph_array_typeof | 6718-6727 | 6781-6800 | 4 (sonnet-проверка, OPUS-…-01 доп.) | sys\typeof пути к листу: чтение полученного значения (read_received_value → eval_value, вид 10 проходит записью), ответ — `c.lmx_types_record_reference` записи (TypeRef перед значением; запись отсутствия — описание отсутствия, книга #get-type); прочие значения — прежний fall-through |
 
 Не тронуты (правило 5, int-путь и L1.3): `merge_write`, `store_path_int`, `place_store_int`,
 `block_body` (int-оператор, assign_int), `preflight_numeric_place`, `read_formal_value`,
@@ -53,9 +54,11 @@ Sonnet `lmx_graph_leaf_store(g; place; value)`. Переименована в **
 
 ## Межфайловые зависимости (не мой файл)
 
-1. **sys\typeof (правило 4)**: `lmx_graph_address_type` — `lmx_graph.lm2` (tree1b :3727). Вызов из
-   run (`eval_number`, здесь :7076-7081) передаёт значение как есть; описание из `leaf_read`
-   должен вернуть сам `address_type` — по прецеденту печати (`lmx_graph_dump_leaf` в ядре Sonnet).
+1. **sys\typeof (правило 4)**: путь к листу отвечен в самом run (`lmx_graph_array_typeof`,
+   см. таблицу; дополнение от проверки Sonnet, коммит 68039ea6d). Остальной `lmx_graph_address_type`
+   — `lmx_graph.lm2` (tree1b :3727): вызов из run (`eval_number`, здесь :7092-7097) передаёт
+   значение как есть; описание из `leaf_read` возвращает сам `address_type` — по прецеденту
+   печати (`lmx_graph_dump_leaf` в ядре Sonnet).
 2. **`c.lmx_walk_value_cell` / `c.lmx_walk_scalar_snapshot` / `c.lmx_walk_value_materialize`** —
    `lmx_walk_values.lm2`: значение фактического/поля-записи вида 10 они сегодня не знают;
    затрагивает `invoke_data_value` (фактический), `pair_opened`/`pair_structural_opened` (поля).

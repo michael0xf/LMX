@@ -75,7 +75,7 @@ component-scoped typedef resolution остаются в планах конкр�
 | `long double`, complex | Сохраняются native precision и компонентный тип; скрытого промежуточного `double` нет. |
 | `wchar_t`, `wint_t` | Кодировка и `WEOF` определяются контрактом; это не автоматические Unicode scalar. |
 | `time_t`, `clock_t` | Стандарт задаёт arithmetic type; целочисленность, эпоха и масштаб не угадываются. |
-| `FILE`, `va_list` | Состояние с отдельным lifecycle; побитовое копирование графа не является переносом ресурса. |
+| `FILE`, `va_list`, `fpos_t`, `mbstate_t`, окружение floating point, `jmp_buf` | Состояние с отдельным lifecycle; побитовое копирование графа не является переносом ресурса. |
 
 `ssize_t`, `off_t`, `socklen_t`, `pid_t`, Windows handles и библиотечные
 typedef разрешаются по соответствующему target/component header. Сходство
@@ -88,8 +88,9 @@ typedef разрешаются по соответствующему target/comp
 
 Все готовые типы используют общий [TYPE-контракт](TYPE_REFERENCES.md):
 TypeRef — ссылка на фактическую каноническую неизменяемую system Structure.
-Числовой индекс строки SQL-каталога, номер записи ABI registry, строка
-`"ptrdiff_t"` и отдельная пользовательская Structure не становятся TypeRef.
+Числовой индекс строки SQL-каталога, номер записи ABI registry, номер операции,
+JSON-план, строка `"ptrdiff_t"` и отдельная пользовательская Structure не
+становятся TypeRef.
 
 Введены два явно разных обычных описания:
 

@@ -281,7 +281,9 @@ python3 docs/core_catalog/sqlite_catalog/validation/run_native_probe.py
 Для production пути необходимо связать `SqlCatalogLowerPort` с реальным
 checked L3/L2 lowering и ресурсным registry, подключить общий graph-facts
 provider и выполнить LMX acceptance. Точный ABI и правила передачи ресурсов
-описаны в [`NATIVE_PORT.ru.md`](NATIVE_PORT.ru.md). Сгенерированный
+описаны в [`NATIVE_PORT.ru.md`](NATIVE_PORT.ru.md). Общий порядок работ — в
+[руководстве адаптеров](../ADAPTER_DRAFTS_2026-11-29.ru.md#порядок-следующей-работы).
+Сгенерированный
 [`schema_generated.inc`](native/schema_generated.inc) воспроизводится командой
 `python3 docs/core_catalog/sqlite_catalog/tools/emit_schema.py`.
 

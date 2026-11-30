@@ -16,7 +16,7 @@ Lines (route r: read = lmx_graph_step, write = lmx_graph_step_place, which the e
                                 s 0 the interpreter's choice of the branch, 1 the checked store, 2 the native L2 store
 
     python -I make_pw_counter5.py REPO OUT_DIR
-writes OUT_DIR/src/l2src/{lmx_graph_run,l2_graph_build}.lm2 and OUT_DIR/inputs.sha256; REPO is not changed.
+writes OUT_DIR/src/l2src/{lmx_graph_run,l2_graph_build,l2_graph_tool}.lm2 and OUT_DIR/inputs.sha256; REPO is not changed.
 """
 import hashlib
 import io
@@ -207,6 +207,9 @@ dst = out / "src/l2src"
 dst.mkdir(parents=True, exist_ok=True)
 io.open(dst / "lmx_graph_run.lm2", "w", encoding="utf-8", newline="").write(text["run"])
 (dst / "l2_graph_build.lm2").write_bytes((repo / "selfbuild/src/l2src/l2_graph_build.lm2").read_bytes())
+# The published emitter (242bc66d): the S3 stage holds an older one, and the published inputs.sha256 names this one
+# (pwn05 stopped at the stage verification without it).
+(dst / "l2_graph_tool.lm2").write_bytes((repo / "selfbuild/src/l2src/l2_graph_tool.lm2").read_bytes())
 lines = (repo / "selfbuild/inputs.sha256").read_bytes().split(b"\n")
 done = 0
 for i, row in enumerate(lines):
@@ -217,6 +220,6 @@ for i, row in enumerate(lines):
 if done != 1:
     raise SystemExit("inputs.sha256: %d rows" % done)
 (out / "inputs.sha256").write_bytes(b"\n".join(lines))
-for name in ("lmx_graph_run.lm2", "l2_graph_build.lm2"):
+for name in ("lmx_graph_run.lm2", "l2_graph_build.lm2", "l2_graph_tool.lm2"):
     print(hashlib.sha256((dst / name).read_bytes()).hexdigest()[:16], name)
 print(hashlib.sha256((out / "inputs.sha256").read_bytes()).hexdigest()[:16], "inputs.sha256")

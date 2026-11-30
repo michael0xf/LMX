@@ -20,7 +20,7 @@ step() {
   echo "$name rc $rc $(date +%H:%M:%S)"
   return $rc
 }
-step $L-build $A/$L-build.out bash $O/s2_build.sh $L $T src/l2src/lmx_graph_run.lm2 \
+step $L-build $A/$L-build.out bash $O/s2_build.sh $L $T src/l2src/lmx_graph_run.lm2 src/l2src/l2_graph_tool.lm2 \
   src/l2src/l2_graph_build.lm2 inputs.sha256 || exit 1
 for p in 1 2 3 4; do
   step $L-part$p $A/$L-part$p.out bash $O/s2_graph_part.sh $L $p graph-part$p || exit 1

@@ -96,13 +96,13 @@ fn: glr_check () int
     if: failed = 0
         failed := glr_case(17, "i8", 1, (cast: (ullong) 128), 0, 0, 1, 0, "")
     if: failed = 0
-        failed := glr_case(18, "u64", 1, (cast: (ullong) 18446744073709551615ULL), 0, 0, 0, 0, "18446744073709551615")
+        failed := glr_case(18, "u64", 1, (cast: (ullong) c.strtoull("18446744073709551615", 0, 10)), 0, 0, 0, 0, "18446744073709551615")
     if: failed = 0
-        failed := glr_case(19, "i64", 1, (cast: (ullong) 9223372036854775808ULL), 1, 0, 0, 0, "-9223372036854775808")
+        failed := glr_case(19, "i64", 1, (cast: (ullong) c.strtoull("9223372036854775808", 0, 10)), 1, 0, 0, 0, "-9223372036854775808")
     if: failed = 0
-        failed := glr_case(20, "llong", 1, (cast: (ullong) 5000000000ULL), 0, 0, 0, 0, "5000000000")
+        failed := glr_case(20, "llong", 1, (cast: (ullong) c.strtoull("5000000000", 0, 10)), 0, 0, 0, 0, "5000000000")
     if: failed = 0
-        failed := glr_case(21, "u32", 1, (cast: (ullong) 5000000000ULL), 0, 0, 1, 0, "")
+        failed := glr_case(21, "u32", 1, (cast: (ullong) c.strtoull("5000000000", 0, 10)), 0, 0, 1, 0, "")
     if: failed = 0
         failed := glr_case(22, "double", 2, u0, 0, "1.5", 0, 0, "1.5")
     if: failed = 0

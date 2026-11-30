@@ -64,7 +64,7 @@ put("emit", r'''                if: c.fprintf(out, "c.array:\n    const:\n      
                 if: c.fprintf(out, "c.array:\n    const:\n        [1]: LmxScalarABI lmx_scalar_abi%d ((c.LMX_SCALAR_SIZE%d c.lmx_scalar_init%d c.lmx_scalar_copy%d %s c.LMX_SCALAR_ALIGN%d c.lmx_scalar_receive%d c.lmx_scalar_text%d))\n    end: const\nend: c.array\n", row, row, row, row, callback_text, row, row, row) < 0''')
 # the prototype of the admission accessor
 put("emit", r'''    fn: lmx_primitive_profile_scalar_type (size_t: row) int\nend: prototype\n", out) < 0''',
-    r'''    fn: lmx_primitive_profile_scalar_type (size_t: row) int\n    fn: lmx_primitive_profile_admit (size_t: row) LmxScalarAdmit\n    fn: lmx_primitive_profile_admit_row (size_t: row; @: LmxScalarLiteral literal) int\nend: prototype\n", out) < 0''')
+    r'''    fn: lmx_primitive_profile_scalar_type (size_t: row) int\n    fn: lmx_primitive_profile_admit (size_t: row) LmxScalarAdmit\n    fn: lmx_primitive_profile_admit_row (size_t: row; @: LmxScalarLiteral literal) int\n    fn: lmx_primitive_profile_rows () size_t\n    fn: lmx_primitive_profile_name (size_t: row) const: @: char\n    fn: lmx_primitive_profile_cell (size_t: row) int\nend: prototype\n", out) < 0''')
 # per-row admissions after the scalar type accessor
 put("emit", r'''        if: status = 0 && c.fputs("    return: LMX_TYPE_NONE\nend: lmx_primitive_profile_scalar_type\n", out) < 0
             status := 1''', r'''        if: status = 0 && c.fputs("    return: LMX_TYPE_NONE\nend: lmx_primitive_profile_scalar_type\n", out) < 0
@@ -228,6 +228,9 @@ fn: lm_compiler_emit_profile_admit (c.FILE@: out; int: rows; int@: ids) int
             return: 1
         row := row + 1
     if: c.fputs("    return: 4\nend: lmx_primitive_profile_admit_row\n", out) < 0
+        return: 1
+    # Accessors of the profile's tables for units that see only its header (a predef of the body defines them again).
+    if: c.fputs("fn: lmx_primitive_profile_rows () size_t\n    return: lmx_primitive_profile_count\nend: lmx_primitive_profile_rows\nfn: lmx_primitive_profile_name (size_t: row) const: @: char\n    size_t: at 0U\n    size_t: i 0U\n    if: row >= lmx_primitive_profile_count\n        return: 0\n    end: if\n    while: i < row\n        at: at + c.strlen(lmx_primitive_profile_names + at) + 1U\n        i: i + 1U\n    end: while\n    return: lmx_primitive_profile_names + at\nend: lmx_primitive_profile_name\nfn: lmx_primitive_profile_cell (size_t: row) int\n    if: row >= lmx_primitive_profile_count\n        return: 0\n    end: if\n    return: (cast: (int) lmx_primitive_profile_cells[row])\nend: lmx_primitive_profile_cell\n", out) < 0
         return: 1
     return: 0
 end: lm_compiler_emit_profile_admit

@@ -1,0 +1,16 @@
+# path_group: a path write to a reference field receives a written group of one name.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3, path (interp :2276, emitter :1744).
+# The expected value waits for the accepted draft.
+@: R (
+    int: v 7
+    int: w 8
+)
+@: D (
+    @: held ()
+)
+@: k R
+D\held := (k)
+int: a 0
+a := 40 + length(D\held)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

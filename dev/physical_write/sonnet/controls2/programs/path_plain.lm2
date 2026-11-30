@@ -1,0 +1,16 @@
+# path_plain: twin of path_group without the parentheses.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: twin of 2.3, path.
+# The expected value waits for the accepted draft.
+@: R (
+    int: v 7
+    int: w 8
+)
+@: D (
+    @: held ()
+)
+@: k R
+D\held := k
+int: a 0
+a := 40 + length(D\held)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

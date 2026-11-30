@@ -1,0 +1,14 @@
+# index_group: an index write receives a written group of one name.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3 index form (:2204, :1817), by 9.15 stays as on the base.
+# The expected value waits for the accepted draft.
+@: R (
+    int: v 7
+    int: w 8
+)
+@: Slots (Cell())
+@: k R
+Slots[0] := (k)
+int: a 0
+a := 40 + length(Slots[0])
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

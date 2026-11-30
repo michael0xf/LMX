@@ -1,0 +1,13 @@
+# immutable_index_read: read by two indices of the int declared under immutable.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, index.
+# The expected value waits for the accepted draft.
+@: D (
+    immutable:
+        int: x 1
+    end: immutable
+)
+@: p int D[0][0]
+int: a 0
+a := 40 + \p
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

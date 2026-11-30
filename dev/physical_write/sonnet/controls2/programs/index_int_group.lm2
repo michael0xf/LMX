@@ -1,0 +1,14 @@
+# index_int_group: an index write into an int element receives a written group of one int name.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: index form at an int element, by 9.15 stays as on the base.
+# The expected value waits for the accepted draft.
+@: D (
+    @: S (
+        int: x 1
+    )
+)
+int: k 7
+D[0][0] := (k)
+int: a 0
+a := 40 + length(D[0][0])
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

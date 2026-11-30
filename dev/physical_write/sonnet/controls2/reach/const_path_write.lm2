@@ -1,0 +1,13 @@
+# const_path_write: the same path write over a field declared under const, for comparison with immutable.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, comparison.
+# The expected value waits for the accepted draft.
+@: D (
+    const:
+        int: x 1
+    end: const
+)
+D\x := 7
+int: a 0
+a := 40 + D\x
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

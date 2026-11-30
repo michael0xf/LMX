@@ -2268,9 +2268,21 @@ fn: lmx_graph_store_path_scalar (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @:
     c.LmxWalkValue@: context 0
     @: fresh void 0
     # L1.2 part 6, rule 3: a kind-10 element receives the value by the leaf writer; the record
-    # and its TypeRef stay (no fragment replacement).
+    # and its TypeRef stay (no fragment replacement). The source arrives as a cell: its walk
+    # value goes by the row's own route -- the restorer for a leaf record, the cell reader for
+    # any other value (the leaf writer then answers the copy of the same canonical description
+    # or the implicit throw convert).
     if: c.lmx_graph_kind(g, old) = 10
-        return: c.lmx_graph_leaf_store(g, old, value)
+        c.LmxWalkValue: leaf_value
+        if: c.lmx_graph_kind(g, value) = 10
+            if: c.lmx_graph_leaf_walk_value(g, value, @ leaf_value) != 0
+                return: 4
+            ---
+        else:
+            if: c.lmx_walk_value_cell(g\arena, value, @ leaf_value) != c.LMX_WALK_OK
+                return: 4
+            ---
+        return: c.lmx_graph_leaf_store(g, old, @ leaf_value)
     if: pool = 0
         return: 4
     fresh := c.lmx_arena_scalar_cells_profiled(g\arena, pool\type, pool\profile, pool\scalar_abi, 1U)

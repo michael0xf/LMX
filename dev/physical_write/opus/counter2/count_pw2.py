@@ -59,6 +59,10 @@ def scan(source, mode, path):
                     stack[i]["lines"].append(" ".join(parts[:-1]))
                     break
             continue
+        if head == "PW-EMIT-INT" and len(parts) == 5 and parts[1] != "4":
+            # The count of fields is read only for a node (kind 4); for any other right side it is no number.
+            parts[3] = "-"
+            tag = " ".join(parts)
         counts[(source, mode, tag)] += 1
     for w in stack:
         counts[(source, mode, "INT-UNCLOSED %s" % FORMS.get(w["form"], w["form"]))] += 1

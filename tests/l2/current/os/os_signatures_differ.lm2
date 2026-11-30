@@ -1,0 +1,64 @@
+# Current DATA/CODE counterpart, 2026-11-30. P0/compiler/runtime: NOT_RUN.
+# DATA fragment for the L2 receiving profile; admit it during ordinary R0 setup.
+# OsCase\run() is a later ordinary call, not a selected host entrypoint.
+# The selected os branch retains its real source parent; no source-graph flattening.
+OsCase:
+    return: int
+    os:
+        win:
+            Size:
+                int: n
+                return: int
+                run:
+                    return: n
+                end: run
+            end: Size
+            Pair:
+                int: n
+                size_t: k
+                return: int
+                run:
+                    return: n + (cast: (int) k)
+                end: run
+            end: Pair
+            Check:
+                int: n
+                return: int
+                run:
+                    throws: Bad
+                    if: n < 0
+                        throw: Bad(n)
+                    return: n
+                end: run
+            end: Check
+        end: win
+        default:
+            Size:
+                int: n
+                return: unsigned
+                run:
+                    return: (cast: (unsigned) n)
+                end: run
+            end: Size
+            Pair:
+                size_t: k
+                int: m
+                return: int
+                run:
+                    return: m
+                end: run
+            end: Pair
+            Check:
+                char: c
+                return: int
+                run:
+                    return: 0
+                end: run
+            end: Check
+        end: default
+    end: os
+    run:
+        int: a Size\run(3)
+        int: b Pair\run(2; 1)
+        return: a + b + 1
+end: OsCase

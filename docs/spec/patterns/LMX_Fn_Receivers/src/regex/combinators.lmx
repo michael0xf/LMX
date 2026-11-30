@@ -67,10 +67,15 @@ RxSequenceFrameMake:
     @: previous
     return: @
     make:
+        @: heldSource source
+        @: heldParts parts
+        int: heldIndex index
+        @: heldCandidate candidate
+        @: heldPrevious previous
         @: frame (copy(RxSequenceFrame))
-        frame\previous := previous
-        frame\index := index
-        frame\cursor := RxOpen\open(parts[index]; source; candidate\position; candidate\captures)
+        frame\previous := heldPrevious
+        frame\index := heldIndex
+        frame\cursor := RxOpen\open(heldParts[heldIndex]; heldSource; heldCandidate\position; heldCandidate\captures)
         return: frame
 
 RxSequenceOpen:
@@ -90,17 +95,18 @@ RxSequenceStep:
     @: state
     return: @
     step:
-        while: state\top != 0
-            @: frame state\top
+        @: heldState state
+        while: heldState\top != 0
+            @: frame heldState\top
             @: cursor frame\cursor
             @: next cursor()
             if: next\present = 0
-                state\top := frame\previous
+                heldState\top := frame\previous
             else:
                 @: candidate next\value
-                if: frame\index + 1 = length(state\parts)
+                if: frame\index + 1 = length(heldState\parts)
                     return: next
-                state\top := RxSequenceFrameMake\make(state\source; state\parts; frame\index + 1; candidate; frame)
+                heldState\top := RxSequenceFrameMake\make(heldState\source; heldState\parts; frame\index + 1; candidate; frame)
         ---
         return: FxNone\none()
 
@@ -130,15 +136,16 @@ RxChoiceStep:
     @: state
     return: @
     step:
-        while: state\index < length(state\parts)
-            if: state\cursor = 0
-                state\cursor := RxOpen\open(state\parts[state\index]; state\source; state\position; state\captures)
-            @: cursor state\cursor
+        @: heldState state
+        while: heldState\index < length(heldState\parts)
+            if: heldState\cursor = 0
+                heldState\cursor := RxOpen\open(heldState\parts[heldState\index]; heldState\source; heldState\position; heldState\captures)
+            @: cursor heldState\cursor
             @: next cursor()
             if: next\present != 0
                 return: next
-            state\cursor := 0
-            state\index += 1
+            heldState\cursor := 0
+            heldState\index += 1
         return: FxNone\none()
 
 RxRepeatConfig:
@@ -219,9 +226,10 @@ RxRepeatStep:
     @: state
     return: @
     step:
-        @: config state\config
-        while: state\top != 0
-            @: frame state\top
+        @: heldState state
+        @: config heldState\config
+        while: heldState\top != 0
+            @: frame heldState\top
             int: mayStop frame\count >= config\minimum
             if: config\order = stopFirst && mayStop && frame\stopReturned = 0
                 frame\stopReturned := 1
@@ -235,19 +243,19 @@ RxRepeatStep:
                 mayExtend := 0
             if: mayExtend != 0
                 if: frame\cursor = 0
-                    frame\cursor := RxOpen\open(config\pattern; state\source; frame\candidate\position; frame\candidate\captures)
+                    frame\cursor := RxOpen\open(config\pattern; heldState\source; frame\candidate\position; frame\candidate\captures)
                 @: cursor frame\cursor
                 @: next cursor()
                 if: next\present != 0
                     @: child next\value
                     int: didNotMove child\position = frame\candidate\position
-                    state\top := RxRepeatFrameMake\make(frame; child; frame\count + 1; didNotMove)
+                    heldState\top := RxRepeatFrameMake\make(frame; child; frame\count + 1; didNotMove)
                     continue
                 frame\extendFinished := 1
             if: config\order = extendFirst && mayStop && frame\stopReturned = 0
                 frame\stopReturned := 1
                 return: FxSome\some(value := frame\candidate)
-            state\top := frame\previous
+            heldState\top := frame\previous
         return: FxNone\none()
 
 RxUnaryConfig:
@@ -282,10 +290,11 @@ RxAtomicStep:
     @: state
     return: @
     step:
-        if: state\finished != 0
+        @: heldState state
+        if: heldState\finished != 0
             return: FxNone\none()
-        state\finished := 1
-        @: cursor state\cursor
+        heldState\finished := 1
+        @: cursor heldState\cursor
         return: cursor()
 
 RxCaptureConfig:
@@ -326,12 +335,13 @@ RxCaptureStep:
     @: state
     return: @
     step:
-        @: cursor state\cursor
+        @: heldState state
+        @: cursor heldState\cursor
         @: next cursor()
         if: next\present = 0
             return: next
         @: candidate next\value
-        @: captures RxCaptureAdd\add(candidate\captures; state\name; state\begin; candidate\position)
+        @: captures RxCaptureAdd\add(candidate\captures; heldState\name; heldState\begin; candidate\position)
         return: FxSome\some(value := RxCandidateMake\make(candidate\position; captures))
 
 RxLookConfig:
@@ -346,29 +356,33 @@ RxLookProbe:
     @: captures
     return: int
     probe:
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
         int: found 0
-        if: payload\backward = 0
-            @: cursor RxOpen\open(payload\pattern; source; position; captures)
+        if: heldPayload\backward = 0
+            @: cursor RxOpen\open(heldPayload\pattern; heldSource; heldPosition; heldCaptures)
             @: next cursor()
             found := next\present
         else:
-            # No fixed-width restriction. Inner patterns see the whole source;
-            # only accepted end positions are constrained to this position.
+            # No fixed-width restriction. Inner patterns see the whole heldSource;
+            # only accepted end positions are constrained to this heldPosition.
             int: start 0
-            while: start <= position && found = 0
-                @: cursor RxOpen\open(payload\pattern; source; start; captures)
+            while: start <= heldPosition && found = 0
+                @: cursor RxOpen\open(heldPayload\pattern; heldSource; start; heldCaptures)
                 @: next cursor()
                 while: next\present != 0
-                    if: next\value\position = position
+                    if: next\value\position = heldPosition
                         found := 1
                         break
                     next := cursor()
                 start += 1
-        # Local journals are discarded: only this unchanged position survives.
+        # Local journals are discarded: only this unchanged heldPosition survives.
         # No exception is caught here, especially not PatternEncoding.
         ---
-        if: (found != 0) != (payload\inverted != 0)
-            return: position
+        if: (found != 0) != (heldPayload\inverted != 0)
+            return: heldPosition
         return: -1
 
 RxAhead:

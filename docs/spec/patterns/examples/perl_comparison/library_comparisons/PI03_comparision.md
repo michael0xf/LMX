@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 1564 | 3018 | 86 |
+| LMX | 1655 | 3169 | 91 |
 | Perl | <span style="color:#176233"><u>1174</u></span> | 1745 | 55 |
 
 ## LMX
@@ -32,6 +32,7 @@ FxSort:
         @: current FxSeqSlice\slice(items; 0; count)
         if: count < 2
             return: current
+        @: heldCompare compare
         @: scratch FxSeqAllocate\make(info\arrayType; count)
         int: width 1
         while: width < count
@@ -54,7 +55,7 @@ FxSort:
                         if: left < middle
                             @: a FxSeqRead\read(current; left)
                             @: b FxSeqRead\read(current; right)
-                            @: answer FxApply\apply(compare; FxTwo\make(a; b))
+                            @: answer FxApply\apply(heldCompare; FxTwo\make(a; b))
                             int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
@@ -86,18 +87,22 @@ FxUnique:
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        @: heldSame 0
+        if: count > 1
+            heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(heldItems; i)
             int: duplicate 0
             int: j 0
             while: j < used
                 @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; same) != 0
+                if: FxValueSame\test(previous; item; heldSame) != 0
                     duplicate := 1
                     break
                 j += 1

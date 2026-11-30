@@ -5,7 +5,7 @@
       "id": "SI01",
       "language": "lmx",
       "file": "source/implementations/lmx/SI01.lmx",
-      "sha256": "543a35314b490e6a9c7a480cc8dd798d32826a0588bf38589667b3faff62cb35",
+      "sha256": "3e4a62fe28020d259375ae52cd069764a8c4e1ca1a02fe9ab9e0db71d99482be",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -21,7 +21,7 @@
       "id": "SI02",
       "language": "lmx",
       "file": "source/implementations/lmx/SI02.lmx",
-      "sha256": "26cbd2005ff9ee0d821792d52996f87123d0433549e0ab6c9643f775fe8b5116",
+      "sha256": "6280b60943dc1d4dbcd1930178d9ded25e651eca517f12748ace3c624738f98a",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -37,7 +37,7 @@
       "id": "SI03",
       "language": "lmx",
       "file": "source/implementations/lmx/SI03.lmx",
-      "sha256": "83055ff44dcc5ee67922c0be46dba423b08227b5764819881af61e8837c74a92",
+      "sha256": "5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -69,7 +69,7 @@
       "id": "SI05",
       "language": "lmx",
       "file": "source/implementations/lmx/SI05.lmx",
-      "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506",
+      "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },
@@ -85,7 +85,7 @@
       "id": "SI06",
       "language": "lmx",
       "file": "source/implementations/lmx/SI06.lmx",
-      "sha256": "d27d554cda569225d16a04b50de6412174303a9664ead6cd94e678e5bc515d66",
+      "sha256": "227a1b6e614e3b125c90e8e4834b9da5b5ce00209f76a0e4a108e912494ef2d7",
       "status": "PASS",
       "check": "source_json_markdown_equal"
     },

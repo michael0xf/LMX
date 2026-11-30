@@ -1,0 +1,24 @@
+Outer:
+    int: count 0
+    return: int
+    LevelOne:
+        LevelTwo:
+            LevelThree:
+                step:
+                    count := count + 100
+                end: step
+            end: LevelThree
+            step:
+                count := count + 10
+                LevelThree\step()
+            end: step
+        end: LevelTwo
+        step:
+            count := count + 1
+            LevelTwo\step()
+        end: step
+    end: LevelOne
+    run:
+        LevelOne\step()
+        LevelOne\step()
+        return: count

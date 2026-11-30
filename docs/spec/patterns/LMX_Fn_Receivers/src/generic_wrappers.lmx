@@ -14,19 +14,21 @@ FxLazyEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
-        if: state\status = 2
-            return: state\value
-        if: state\status = 1
+        @: activeState state
+        @: activeFrame frame
+        if: activeState\status = 2
+            return: activeState\value
+        if: activeState\status = 1
             throw: FxLazyCycle()
         int: completed 0
         finally:
             if: completed = 0
-                state\status := 0
+                activeState\status := 0
         ---
-        state\status := 1
-        @: result FxFrameApply\apply(frame)
-        state\value := result
-        state\status := 2
+        activeState\status := 1
+        @: result FxFrameApply\apply(activeFrame)
+        activeState\value := result
+        activeState\status := 2
         completed := 1
         return: result
 
@@ -70,14 +72,16 @@ FxRepeat:
     return: @
     repeat:
         throws: copy(FxThrows\retry)
-        if: count < 0
+        int: repeatCount count
+        if: repeatCount < 0
             throw: FxIndex()
-        @: captured FxArguments\capture(operation; args)
+        @: target operation
+        @: captured FxArguments\capture(target; args)
         @: result (copy(()))
-        sys\resize(result; count)
+        sys\resize(result; repeatCount)
         int: i 0
-        while: i < count
-            result[i] := FxApply\apply(operation; captured)
+        while: i < repeatCount
+            result[i] := FxApply\apply(target; captured)
             i += 1
         return: result
 
@@ -89,9 +93,11 @@ FxUntil:
     runUntil:
         throws: copy(FxThrows\call)
         @: current initial
+        @: nextStep step
+        @: finishTest finished
         while: 1
-            current := FxApply\apply(step; FxOne\make(current))
-            @: flagRecord FxApply\apply(finished; FxOne\make(current))
+            current := FxApply\apply(nextStep; FxOne\make(current))
+            @: flagRecord FxApply\apply(finishTest; FxOne\make(current))
             int: flag \flagRecord
             if: flag != 0
                 return: current
@@ -106,13 +112,15 @@ FxRetry:
     return: @
     retryCall:
         throws: copy(FxThrows\retry)
-        if: attempts < 1
+        int: attemptCount attempts
+        if: attemptCount < 1
             throw: FxIndex()
-        @: captured FxArguments\capture(operation; args)
+        @: target operation
+        @: captured FxArguments\capture(target; args)
         @: last 0
         int: i 0
-        while: i < attempts
-            last := FxTry\attempt(operation; captured)
+        while: i < attemptCount
+            last := FxTry\attempt(target; captured)
             if: last\ok != 0
                 return: last\value
             i += 1
@@ -132,6 +140,9 @@ FxRetry:
 # Register finally after successful acquisition, as in the ordinary Around
 # example. Provider return/lifetime rules add no atomic/mask primitive.
 # Abrupt host-process death cannot be repaired by a language cleanup handler.
+# Snapshot the four ordinary input references in CODE before acquire can re-enter
+# around. This explicitly demands them before acquisition; cleanup cannot switch
+# to a nested call's release/action/arguments. Referents are not copied or frozen.
 FxAround:
     @: acquire
     @: release
@@ -140,12 +151,16 @@ FxAround:
     return: @
     around:
         throws: copy(FxThrows\traversal)
+        @: openResource acquire
+        @: closeResource release
+        @: useResource action
+        @: callArguments arguments
         @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
-        resourceArgs[0] := FxApply\apply(acquire; ())
+        resourceArgs[0] := FxApply\apply(openResource; ())
         finally:
-            FxApply\apply(release; resourceArgs)
-        return: FxApply\apply(action; FxAppend\append(resourceArgs; arguments))
+            FxApply\apply(closeResource; resourceArgs)
+        return: FxApply\apply(useResource; FxAppend\append(resourceArgs; callArguments))
 
 FxRecoverState:
     @: operation 0
@@ -157,13 +172,15 @@ FxRecoverEngine:
     return: @
     run:
         throws: copy(FxThrows\snapshot)
-        @: outcome FxFrameAttempt\attempt(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: outcome FxFrameAttempt\attempt(activeFrame)
         if: outcome\ok != 0
             return: outcome\value
         @: failureRecord (outcome\failure FxRecordOperands\record)
         @: actuals FxTwo\make(failureRecord; outcome\payload)
-        actuals := FxAppend\append(actuals; FxOne\make(FxRecords\reference(FxFrameObserve\observe(frame))))
-        return: FxApply\apply(state\handler; actuals)
+        actuals := FxAppend\append(actuals; FxOne\make(FxRecords\reference(FxFrameObserve\observe(activeFrame))))
+        return: FxApply\apply(activeState\handler; actuals)
 
 # handler(name:string; payload; originalArgs:@) -> the same R.
 # originalArgs is a non-forcing state snapshot, in the same shape as trace.args;
@@ -215,15 +232,17 @@ FxTraceEngine:
     return: @
     run:
         throws: FxCallFailure FxIndex FxKernelFailure FxRecordArity FxTypeToken
-        FxTraceEmit\emit(state\sink; "enter"; FxFrameObserve\observe(frame); 0; 0)
+        @: activeState state
+        @: activeFrame frame
+        FxTraceEmit\emit(activeState\sink; "enter"; FxFrameObserve\observe(activeFrame); 0; 0)
         int: succeeded 0
         finally:
             if: succeeded = 0
-                FxTraceEmit\emit(state\sink; "leave-without-result"; FxFrameObserve\observe(frame); 0; 0)
+                FxTraceEmit\emit(activeState\sink; "leave-without-result"; FxFrameObserve\observe(activeFrame); 0; 0)
         ---
-        @: value FxFrameApply\apply(frame)
-        @: info FxKernel\signature(subject := state\operation)
-        FxTraceEmit\emit(state\sink; "return"; FxFrameObserve\observe(frame); value; info\hasResult)
+        @: value FxFrameApply\apply(activeFrame)
+        @: info FxKernel\signature(subject := activeState\operation)
+        FxTraceEmit\emit(activeState\sink; "return"; FxFrameObserve\observe(activeFrame); value; info\hasResult)
         succeeded := 1
         return: value
 

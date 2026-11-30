@@ -363,6 +363,19 @@ class Sync:
             found = self.method_line(source, target)
             if found:
                 return found
+        # These existing language receivers are documented by stable, explicit
+        # sections rather than source declarations. Old catalogues sometimes
+        # pointed at a blank line; never relocate such a line by position alone.
+        if source.name in {'LMX_semantics.en.md', 'LMX_semantics.ru.md'}:
+            anchor = {'copy': 'composition', 'merge': 'composition',
+                      'import': 'import-receiver', 'call': 'call-receivers',
+                      'post': 'messages', 'send': 'messages',
+                      'receive': 'messages'}.get(target)
+            if anchor:
+                hits = [i for i, line in enumerate(lines, 1)
+                        if line.strip() == f'<a id="{anchor}"></a>']
+                if len(hits) == 1:
+                    return hits[0]
         if target.startswith('sys\\'):
             hits = [i for i, line in enumerate(lines, 1)
                     if re.search(re.escape(target) + r'(?![A-Za-z0-9_])', line)]

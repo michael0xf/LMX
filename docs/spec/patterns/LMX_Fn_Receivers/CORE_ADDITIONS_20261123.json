@@ -10,8 +10,8 @@
       "scope": "first accepted typed element as some(record), none for absence; ordered short-circuit over dense Arrays and Structures",
       "source_file": "src/coreComparisonGroups.lmx",
       "definition": "FxFindFirst",
-      "characters": 331,
-      "sha256": "135d9ad2dc3294829135d47950d0e77f8bba2ac0ae476c96dcce7d63c0514f39",
+      "characters": 413,
+      "sha256": "5d14a4fc9dc20aac281ecd283f0857adfd0ffb74f3abf0d312b2a573f166b7fb",
       "family": "default",
       "call": {
         "target": "FxFindFirst\\findFirst",
@@ -257,8 +257,8 @@
       "scope": "execute accepted declaration DATA and associated body in their receiving activation; source Stop terminates, other declared exits retain name/payload in FxCallFailure; requires AE01",
       "source_file": "src/coreComparisonExamples.lmx",
       "definition": "FxIterateUntilStop",
-      "characters": 297,
-      "sha256": "96118b39ed315542a8acbea697bcc9d0120c81e5c7018a759e51d31a2cec05b0",
+      "characters": 343,
+      "sha256": "15560395af5924555c34b09f596d441f4fa9349e1485ec58e43ff2e64b38334a",
       "family": "default",
       "call": {
         "target": "FxIterateUntilStop\\iterateUntilStop",
@@ -305,8 +305,8 @@
       "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxSort",
-      "characters": 1077,
-      "sha256": "99939ac3c9337c4f7ffcd9412c1081e0f633393c0220187b34950dbdd25b23fc",
+      "characters": 1101,
+      "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6",
       "family": "default",
       "call": {
         "target": "FxSort\\sort",
@@ -356,8 +356,8 @@
       "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxUnique",
-      "characters": 487,
-      "sha256": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398",
+      "characters": 554,
+      "sha256": "a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715",
       "family": "default",
       "call": {
         "target": "FxUnique\\unique",
@@ -623,8 +623,8 @@
         "SF_takeWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 403,
-      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
+      "characters": 493,
+      "sha256": "c5af861f59b3fabac1a625372916142a667363c9fd1924c1783a6a9295e2191d",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\takeWhile",
@@ -691,8 +691,8 @@
         "SF_dropWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 403,
-      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
+      "characters": 493,
+      "sha256": "c5af861f59b3fabac1a625372916142a667363c9fd1924c1783a6a9295e2191d",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\dropWhile",
@@ -758,8 +758,8 @@
         "SF_span_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 403,
-      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
+      "characters": 493,
+      "sha256": "c5af861f59b3fabac1a625372916142a667363c9fd1924c1783a6a9295e2191d",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\span",
@@ -827,8 +827,8 @@
         "SF_partition_typedEmpty"
       ],
       "definition": "FxStdPartition",
-      "characters": 385,
-      "sha256": "2192c9644884ac20fc6fb66d6e6e212f3aa98d5df30001fb4bc61fc726cfe55c",
+      "characters": 492,
+      "sha256": "fe5860d5980be0f8538f37487018f7e4904a9c286c00c76d35938080751809de",
       "family": "default",
       "call": {
         "target": "FxStdPartition\\partition",
@@ -1808,8 +1808,8 @@
         "SF_groupAdjacent_empty"
       ],
       "definition": "FxStdGroupAdjacent",
-      "characters": 561,
-      "sha256": "004d52121b4098849a06792141c05c6e3f969e70d6b9b198c0a5abe5421816fc",
+      "characters": 709,
+      "sha256": "ebdc150f375cd03131abba093d6aaffe5c0da1c17cbc489351d240f80bb1e5ce",
       "family": "default",
       "call": {
         "target": "FxStdGroupAdjacent\\groupAdjacent",
@@ -2018,8 +2018,8 @@
         "SF_starmap_oneWholeArrayActual"
       ],
       "definition": "FxStdStarMap",
-      "characters": 281,
-      "sha256": "22c9d731cc409c842af87b0b70795676caab17b623f467afe30eeac65d7f9d0e",
+      "characters": 370,
+      "sha256": "20ab90ded368801363381980ce475ab6b8a74cba69e2ef83b291e3a788287958",
       "family": "default",
       "call": {
         "target": "FxStdStarMap\\starmap",
@@ -2156,8 +2156,8 @@
         "SF_collect_badLimit"
       ],
       "definition": "FxStdCollect",
-      "characters": 388,
-      "sha256": "a323e673ba888584ccff65b19d1de35e62f59948f8f58a62ae6cfd6924d4b80f",
+      "characters": 460,
+      "sha256": "7cafab8e3d00047dc8407c8b90d7b6fb6bf03f81d0de6a12fcf2113f2a34873f",
       "family": "default",
       "call": {
         "target": "FxStdCollect\\collect",
@@ -2777,8 +2777,8 @@
       "scope": "Retain the same present container when an int predicate accepts its payload; absent or rejected input yields absence.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFilterOption",
-      "characters": 264,
-      "sha256": "8e677d2bcf63df7143cb5e86a36392283227bffecad7887734bba5eebc58696e",
+      "characters": 296,
+      "sha256": "6f5c845039a1b22363384afcf394fd949384a90ab6c733a2ee4052e263531204",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -3311,8 +3311,8 @@
       "scope": "Call one effect with the actual typed payload and return the exact original value record; no deep copying or swallowing failure.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxTap",
-      "characters": 130,
-      "sha256": "7286e1d347537cec9af0361f1b9067554fa51380df3841b06694beffec1d375f",
+      "characters": 154,
+      "sha256": "1f92d1936a1af9e5c2c9cee5f2ed03c89bfa9a10a231dc07a204bc01186c2c5e",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -3985,8 +3985,8 @@
       "scope": "Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxSubstitute",
-      "characters": 403,
-      "sha256": "6585ae0107b261fda1ef381f9085cfe5b4309aad93163a930be8c30e4c02ca78",
+      "characters": 524,
+      "sha256": "9e3773584c45e65d4423faf19824dd4fd984b17a0cf1d4a2fd91b202cd3fb413",
       "source_file": "src/coreStandardLisp.lmx",
       "family": "default",
       "call": {

@@ -1,0 +1,6 @@
+Owner:
+    return: int
+    run:
+        return: 0
+    end: run
+end: Owner

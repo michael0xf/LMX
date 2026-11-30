@@ -10,6 +10,7 @@ FxSort:
         @: current FxSeqSlice\slice(items; 0; count)
         if: count < 2
             return: current
+        @: heldCompare compare
         @: scratch FxSeqAllocate\make(info\arrayType; count)
         int: width 1
         while: width < count
@@ -32,7 +33,7 @@ FxSort:
                         if: left < middle
                             @: a FxSeqRead\read(current; left)
                             @: b FxSeqRead\read(current; right)
-                            @: answer FxApply\apply(compare; FxTwo\make(a; b))
+                            @: answer FxApply\apply(heldCompare; FxTwo\make(a; b))
                             int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
@@ -64,18 +65,22 @@ FxUnique:
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        @: heldSame 0
+        if: count > 1
+            heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(heldItems; i)
             int: duplicate 0
             int: j 0
             while: j < used
                 @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; same) != 0
+                if: FxValueSame\test(previous; item; heldSame) != 0
                     duplicate := 1
                     break
                 j += 1
@@ -98,18 +103,25 @@ FxGroupBy:
     return: @
     groupBy:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
+        if: count = 0
+            return: result
+        @: projectKey keyOf
+        @: equalKey 0
+        if: count > 1
+            equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: key FxProjectValue\get(item; keyOf)
+            @: item FxSeqRead\read(sourceItems; i)
+            @: key FxProjectValue\get(item; projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; sameKey)
+                int: flag FxValueSame\test(candidate\key; key; equalKey)
                 if: flag != 0
                     group := candidate
                     break

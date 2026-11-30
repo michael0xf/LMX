@@ -1,16 +1,31 @@
 # Тесты парсера
 
-**Граница названия current.** Это имя корпуса загруженного снимка, не
-подтверждение соответствия всей текущей норме. Здесь сохранены 52 старых
-fn/sub parser/lowering fixtures и прежние expectations; полный перенос
-call/DATA и исполняемых L2 тестов не выполнен. Старые голдены остаются
-baseline исторических договоров. Синхронность изменённых примеров и их
-mirrors не является миграцией всего корпуса. Конкретные категории, counts
-и SHA-256: [LEGACY_CALL_DATA_AUDIT](../LEGACY_CALL_DATA_AUDIT_2026-11-29.md).
+## Текущая выборка после DATA/CODE миграции — 2026-11-30
+
+Входной current/expectations.json содержал 715 записей. Из него выведены
+52 ожидания со старой исполняемой оболочкой fn/sub; оставшиеся 663 записи
+сохранены с прежним содержанием. Исходные 52 файла и полный старый JSON
+сохранены побайтно в [history](history/call_data_revision_2026-11-30/README.md).
+Это исторические деревья и authorities, а не новый запуск текущего языка.
+
+[call_data_revision](current/call_data_revision/pending.json) содержит
+51 современный P0 counterpart, один явно снятый fn-header-specific
+negative и дополнительный raw-name пример: имя fn разрешено в обычных
+данных и больше не означает встроенное объявление функции.
+[data_frames](current/data_frames/pending.json) добавляет 12 точных
+канонических исходников общего DATA, отдельных CODE-локалов, R0 и чистого
+графа. Эти новые источники остаются pending до наблюдения настоящего P0;
+вымышленные деревья и коды ошибок не добавлялись.
+
+Современная выборка L2, её обычные вызовы и конкретные недостающие ABI
+перечислены в [migration.json](../l2/current/migration.json).
+Сверка [check_migration.py](../l2/current/check_migration.py) проверяет
+полноту карты и сохранность истории; она не является парсером LMX.
+Production parser/build/runtime для новых источников: **NOT_RUN**.
 
 ## Ревизия dynamic 2026-11-29
 
-В [current/dynamic_binding](current/dynamic_binding/) добавлены десять точных
+В [current/dynamic_binding](current/dynamic_binding/README.md) добавлены десять точных
 LMX копий изменённых примеров: семь binding-case и два fused-примера с
 полноценными computed-type формалами и явными actuals, а также matrix bridge
 models с обычными локалами и явными путями. Их происхождение и
@@ -18,8 +33,9 @@ SHA-256 находятся в [pending.json](current/dynamic_binding/pending.jso
 18 семантических наблюдений — в
 [L2 expectations](../l2/dynamic_binding/expectations.pending.json).
 Production parser/runtime: **NOT_RUN**; новые точные деревья должны быть сняты
-настоящим P0 до включения в текущий expectations.json. Прежние 697 entries,
-голдены и исторические корпуса не перезаписаны. Pending не является новым
+настоящим P0 до включения в текущий expectations.json. Датированное число 697 относилось к пакету 29 ноября; входной пакет
+30 ноября содержал 715 entries. Отбор текущих 663 записей описан выше.
+Исторические голдены не перегенерировались. Pending не является новым
 runner и не превращает успешную сверку файлов в пройденный parser-test.
 
 ## Происхождение и существующий порядок проверки

@@ -1,5 +1,8 @@
 # LMX kernel implementation specification: graph, namespace, storage, and execution
 
+<a id="graph-records-and-execution"></a>
+Written receivers, operators, modifiers and expressions, including square-bracket contents, remain ordinary LMX graph Structures. They acquire their effects in the executing CODE/frame context under the selected receiver contract. Raw graph `\`/`[]` reads and writes use the ordinary Structure/Array rules without restrictions inferred merely from those semantic roles. Uninitialized and terminal primitive declarations instead refer directly to arena `{type value}` records; an uninitialized payload has zero bytes, not a numeric-zero value. All of that information remains reachable from the graph. [Representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
+
 <a id="interpreter-jit-stages"></a>
 ## Shared interpreter operations and the runtime SLJIT stage
 
@@ -509,7 +512,7 @@ There is no `sys\operand` registration, separate name registry, universal operan
 or different dispatch path. Import, references, shadowing, receiving dynamic permission, and ordinary admission
 apply. A description-derived index within current analysis is permissible; a hidden persistent
 registry is not. Ambiguous priority/mode must be resolved or diagnosed before user argument
-execution. Matching `fn` input positions under different names does not satisfy this explicitly
+execution. Matching signature input positions under different names does not satisfy this explicitly
 name-sensitive operand header.
 
 Mode 0 prepares the needed values once: left is a reference to the left value, right is an Array
@@ -612,13 +615,13 @@ SumContext:
 
 `sumPtr(a := 2; b := 3)` supplies positions 1 and 2 to first and second. A direct
 `SumContext\sum(first := 2; second := 3)` uses the candidate's own names. The common satisfies
-engine compares fn requirements by ordered LMX input count/types and result presence/type,
+engine compares signature requirements by ordered LMX input count/types and result presence/type,
 using the selected candidate's parent contract. It does not compare names, defaults, or body
 trees, and does not reorder differently typed candidate positions to make names agree. Hidden
 native parameters and code locals are not explicit signature positions; optional inputs remain
 positions.
 
-A fn-constrained reference matches explicit actual labels against fn's public names, maps them
+A signature-constrained reference matches explicit actual labels against the signature’s public names, maps them
 to positions, and supplies the candidate at the same indexes. The candidate's own names are not
 extra public aliases. Actual evaluation remains in written order; defaults, requiredness,
 throws, and hidden binding use the candidate's real declarations and names. Values in the fn
@@ -627,7 +630,7 @@ separating requirement and implementation uses the typed head in `@Requirement: 
 
 An ordinary explicit structural model instead requires its entire specified tree, including
 written method subtrees; additional candidate fields are allowed under the common rules.
-Neither the name “Signature” nor a return field silently changes that rule into fn matching.
+Neither the name “Signature” nor a return field silently changes that rule into signature matching.
 These are two requirement rules inside one satisfies mechanism, not separate parsers/validators.
 
 <a id="declaration-selection"></a>
@@ -673,7 +676,7 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 **External place.** A dynamic declaration in a more distant lexical ancestor can be external to the current call's own DATA/CODE. Its reached use may bind to the immediate caller's place; then an admitted direct dynamic write acts on that cell, and `@x` addresses that cell. The direct write requires dynamic on the source declaration as well as ordinary lexical write rules. A declaration inserted in the current CODE is instead own, even when written without a type. Type spelling does not decide ownership. The target's admission and const/immutable contracts remain in force; address-taking extends no lifetime.
 
 <a id="binding-fallback"></a>
-**Retained value.** A dynamically enabled external name without a selected immediate caller place follows the available caller chain, then lexical lookup. A retained fallback value is an own working value, not an alias. For reference values the reference is retained, not a deep copy of the referent. Unmarked receiving names do not search the caller chain.
+**Retained value.** A dynamically enabled external name without a selected immediate caller place follows the available caller chain, then lexical lookup. Lexical lookup preserves the existing place of an applicable active outer DATA owner ([DATA frames](#retained-data-frame)). Only source fallback without such an active owner produces an own working value rather than an alias. For reference values the reference is retained, not a deep copy of the referent. Unmarked receiving names do not search the caller chain.
 
 <a id="binding-chain"></a>
 **A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
@@ -685,6 +688,15 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 **Removed receiver.** The former `private` receiver is removed; these anchors remain only for old links. The current default is lexical receiving, with explicit `dynamic` opt-in. Do not replace the old modifier mechanically with dynamic. Removing its wrapper also changes source-graph paths; new dynamic wrapper records retain their ordinary written paths such as `S\dynamic\x`.
 
 Source lookup does not merge namespaces or modify the lexical graph. Explicit paths retain their targets, and actual parent links are unchanged. Interpreter and native use the same declaration, source and place rules; native bridge locals do not become an extra language caller.
+
+<a id="retained-data-frame"></a>
+### Reusing DATA while invoking CODE
+
+DATA is the selected CODE's actual `parent(C)`, possibly `0`. Every invocation has separate CODE locals/control/result. At any call depth, when the retained execution context already has an active frame for that DATA, its DATA places are reused; otherwise the ordinary call creates them. Same-level methods with the same active DATA are one example of shared argument places. A source-graph pointer alone does not share an activation across unrelated contexts or Threads.
+
+Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
+
+Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
 <a id="call-frame-20261115"></a>
 ### Call-local declarations and passed forms
@@ -706,7 +718,7 @@ at the current positional input under ordinary admission. An outer `formal := de
 selects that formal and supplies the same whole form. The internal declared name is never
 looked up among receiving inputs, even if it matches one, and does not redirect positional
 supply or replace another input's description by name. Only the written outer actual label uses
-the public-name/position map through fn interfaces. Interpreter reception and native lowering
+the public-name/position map through signature interfaces. Interpreter reception and native lowering
 have no found-name/absent-name branch for the declaration's internal name. Ordinary W/E selection
 and the common parser are unchanged; passing the DATA form executes no initializer.
 
@@ -738,7 +750,7 @@ consumer resolves them through its current namespace and lexical/dynamic contrac
 does not bake a hidden future binding into a word or expand a mention of a known Structure.
 `Struct1: Struct2` contains its written mention/reference rather than copied fields; Struct2's
 parent does not change. Ordinary explicit graph reference values remain legitimate graph edges.
-Recursive activations read their own selected working places, not a shared mutable formal default.
+Recursive calls reuse applicable active DATA places in the namespace/frame and keep separate CODE locals. They do not treat the source-graph formal/default record as their mutable argument cell.
 
 Borrowed receiving views may use the existing `declaration_parts` interface to retain the source
 root, leaf/model/candidate, presence, and known-role information. They must preserve qualifier
@@ -808,7 +820,7 @@ The selected W/E map remains until the chosen call is executed; it is not recomp
 reading. An satisfies correspondence maps required model fields to physical candidate fields,
 including reordered layouts, for the reads, addresses, and explicit writes it serves. The next
 independent traversal rebuilds its correspondence from the graph. An ordinary explicit model
-uses its full described tree; a fn requirement uses the positional rule of §3.4.
+uses its full described tree; a signature requirement uses the positional rule of §3.4.
 
 The correspondence neither copies the candidate, publishes locals, nor waives a new receiving
 site's checks. No persistent arena store of all resolutions/admissions, automatic invalidation,
@@ -844,6 +856,8 @@ the current activation under their ordinary block contract. Control-body selecti
 written groups, source parents, and the enclosing activation; it does not recursively unwrap
 all single-field groups or flatten nested scopes.
 
+Activation preparation separates per-invocation CODE state from the active DATA frame that is reused or created at any call depth. All four native/walker call directions transport the same selected DATA owner and places through ordinary dispatch bridges. Repeat existing argument binding, admission and requiredness even when DATA is reused; signatures and optional-argument rules are unchanged. Explicit actuals update shared places; omitted actuals preserve established values/descriptions. Recursive calls use the same rule. A process-global lookup keyed only by source DATA must not merge independent contexts. Do not replace shared DATA places with fallback copies or restore their old values on return. Inactive intermediate descriptions need no initialization. The [norm](LMX_semantics.en.md#retained-data-frame) defines ordinary lifetime without automatic capture by CODE references.
+
 <a id="root-activation"></a>
 Program startup always starts R0 as an ordinary L3 Thread beneath the stub parent
 and executes its CODE from the beginning. R0 has no DATA or user actuals and is
@@ -857,16 +871,11 @@ optional **actual** DATA parent. Absence of that parent skips only the DATA/inpu
 pass; it does not suppress the CODE-local namespace or execution. The following
 sketch names existing stages, not new exported operations or a root-specific API:
 
-```text
-selected CODE: C
-optional DATA: the parent of the invoked target (also for pointer calls and calls with actuals)
-prepare the ordinary activation and Thread/control context
-if actual DATA is present:
-    perform the ordinary DATA/input pass for this call's actuals
-execute C's reached records in written order through ordinary dispatch
-perform ordinary cleanup and result/exit handling
-the enclosing Thread retains its ordinary turn handling
-```
+1. Select CODE `C` and its actual parent DATA, if present. Pointer calls and calls with actuals use that same parent.
+2. Prepare the invocation’s separate CODE state and ordinary Thread/control context; retain the applicable active DATA-owner links.
+3. If actual DATA is present, reuse its active frame in that context or create it if absent. Repeat ordinary argument binding and admission over those places, without an initializer pass.
+4. Execute reached records of `C` in written order through the ordinary dispatcher.
+5. Perform ordinary cleanup and result/exit handling. The enclosing Thread keeps its normal turn handling.
 
 CODE introduces each local declaration when execution reaches it.
 For R0, the optional DATA is absent and there are no
@@ -938,6 +947,8 @@ Addresses follow ordinary lifetime: a transparent binding or raw fragment does n
 ended caller. At yield, the chosen binding remains part of the saved activation and is not
 rebound to a same-named local of a later caller of next. Ordinary continuation/Message rules
 still apply. Do not infer a C `restrict` guarantee merely from a hidden pointer or dynamic binding.
+
+A DATA input is not necessarily a new unshared native local: an applicable active DATA frame is reused at any depth. In that case lowering must retain the established place and its immediate write visibility, using the existing place/address transport where needed. Ordinary by-value input lowering is valid only where it preserves that place contract; allocating a fresh copy and copying it back or restoring old arguments at return is not equivalent. A new actual updates the selected DATA place after ordinary admission, while omitted actuals retain its current source/value. The logical type remains `T`, CODE locals remain per-invocation, and independent contexts do not share frames merely because their source `D` pointers coincide.
 
 ### 6.4. Import, copy, merge, and attachment
 
@@ -1084,7 +1095,7 @@ A known native-to-native call may be emitted directly in C with actual values an
 hidden place/context arguments. It need not package a graph, allocate universal Value wrappers,
 look up call tables, or use a universal trampoline. Dynamic selection uses the existing tables
 and the actual selected contract, including hidden place modes. Direct C variants and bridges
-must retain the common semantics of §6.3. The fn public-label-to-position map can be resolved
+must retain the common semantics of §6.3. The signature public-label-to-position map can be resolved
 before emission without searching names at every native call or reordering actual effects.
 
 Typed result locals already used by `emit_call_result_value` and `emit_dyn_tail_value` remain
@@ -1349,7 +1360,7 @@ native path and both transitions must pass the same acceptance cases.
 The [source acceptance matrix](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md)
 includes mixed payload types, arbitrary finite arity, void, nullary functions,
 full/empty partial prefixes, callable final results, field-name edge cases and
-both directions of fn equivalence. Static publication checks are separate from
+both directions of signature equivalence. Static publication checks are separate from
 running those cases on the kernel.
 
 <a id="unified-20261122"></a>

@@ -10,8 +10,8 @@
       "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxSort",
-      "characters": 1077,
-      "sha256": "99939ac3c9337c4f7ffcd9412c1081e0f633393c0220187b34950dbdd25b23fc",
+      "characters": 1101,
+      "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6",
       "family": "default",
       "call": {
         "target": "FxSort\\sort",
@@ -61,8 +61,8 @@
       "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxUnique",
-      "characters": 487,
-      "sha256": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398",
+      "characters": 554,
+      "sha256": "a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715",
       "family": "default",
       "call": {
         "target": "FxUnique\\unique",

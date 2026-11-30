@@ -506,7 +506,7 @@
   ],
   "revised_l2_fixtures": [
     {
-      "source": "tests/l2/os/os_walk_values.lm2",
+      "source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
       "invocation": "existing suite/smoke entry protocol",
       "expected_by_branch": {
         "win": 7,
@@ -521,10 +521,12 @@
       "sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
       "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
       "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED"
+      "current_language_norm_compliance": "NOT_ESTABLISHED",
+      "original_source_path": "tests/l2/os/os_walk_values.lm2",
+      "current_counterpart": "tests/l2/current/os/os_walk_values.lm2"
     },
     {
-      "source": "tests/l2/os/os_walk_values_const.lm2",
+      "source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
       "invocation": "existing negative-control entry protocol",
       "expected_by_branch": {
         "win": 82,
@@ -539,10 +541,12 @@
       "sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
       "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
       "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED"
+      "current_language_norm_compliance": "NOT_ESTABLISHED",
+      "original_source_path": "tests/l2/os/os_walk_values_const.lm2",
+      "current_counterpart": "tests/l2/current/os/os_walk_values_const.lm2"
     },
     {
-      "source": "tests/l2/os_twins/root_path_read_os.lm2",
+      "source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
       "invocation": "existing twins row",
       "expected_by_branch": {
         "win": 7,
@@ -557,10 +561,12 @@
       "sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
       "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
       "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED"
+      "current_language_norm_compliance": "NOT_ESTABLISHED",
+      "original_source_path": "tests/l2/os_twins/root_path_read_os.lm2",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_os.lm2"
     },
     {
-      "source": "tests/l2/os_twins/root_path_read_unit.lm2",
+      "source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
       "invocation": "existing twins row",
       "expected_by_branch": {
         "all": 7
@@ -574,7 +580,9 @@
       "sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
       "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
       "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED"
+      "current_language_norm_compliance": "NOT_ESTABLISHED",
+      "original_source_path": "tests/l2/os_twins/root_path_read_unit.lm2",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_unit.lm2"
     }
   ],
   "old_expectations_status": "Preserved TSV expected result 7 remains a win-target expectation for the os twins/smoke rows, not a universal branch result. Pending branch-specific expectations above expose default=8. The constant control win=82 must remain a controlled failure of the original positive witness.",
@@ -588,5 +596,10 @@
     "scope_limit": "The old Model:m witness establishes expected reference identity only within its legacy ABI format. It does not validate old fn headers or Model:m as current public declaration syntax."
   },
   "whole_corpus_grammar_call_data_migration": "NOT_PERFORMED",
-  "legacy_scope_audit": "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json"
+  "legacy_scope_audit": "tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.json",
+  "followup_2026_11_30": {
+    "current_migration": "tests/l2/current/migration.json",
+    "data_frame_cohort": "tests/l2/current/data_frames/expectations.pending.json",
+    "note": "The four revised_l2_fixtures below are now explicitly historical records with unchanged source hashes. Modern replacements and their NOT_RUN expectations live in current; old receipts are not applied to them."
+  }
 }

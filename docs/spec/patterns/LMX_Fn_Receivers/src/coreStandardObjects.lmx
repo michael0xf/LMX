@@ -23,12 +23,13 @@ FxFilterOption:
     return: @
     filterOption:
         throws: copy(FxThrows\predicate)
-        if: input\present = 0
-            return: input
-        @: accepted FxApply\apply(accepts; FxOne\make(input\value))
+        @: heldInput input
+        if: heldInput\present = 0
+            return: heldInput
+        @: accepted FxApply\apply(accepts; FxOne\make(heldInput\value))
         if: FxSeqPredicate\truth(accepted) = 0
             return: FxNone\none()
-        return: input
+        return: heldInput
 
 # Java Optional.orElse: the fallback is already evaluated. The result is the
 # chosen payload record, not another Maybe. orElseGet is the lazy counterpart.
@@ -174,8 +175,9 @@ FxTap:
     return: @
     tap:
         throws: copy(FxThrows\call)
-        FxApply\apply(action; FxOne\make(value))
-        return: value
+        @: heldValue value
+        FxApply\apply(action; FxOne\make(heldValue))
+        return: heldValue
 
 # One physical-name traversal; all three interfaces share its inputs and body.
 # occurrence is a required zero-based ordinal among equal ready names. An

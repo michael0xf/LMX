@@ -1,0 +1,8 @@
+Check:
+    return: int
+    run:
+        unsigned: a 12U
+        int: b 10
+        if: (a & b) != 8U
+            return: 1
+        return: 7

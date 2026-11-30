@@ -8,9 +8,11 @@ Each pattern has a common scenario in LMX, Python, Java, C++, C#, TypeScript, Go
 
 ## Reading the examples
 
-Each example is an independent program. A callable's DATA is its actual parent. A method need not use every field of the group's DATA. `@: selected method` stores a method reference; `selected()` invokes it. A separate `fn` contract is needed only when a separately declared signature is part of the task.
+Each example is an independent program. A callable's DATA is its actual parent. A method need not use every field of the group's DATA. `@: selected method` stores a method reference; `selected()` invokes it. A named `Name :: DATA` requirement is used when a separately declared positional signature is part of the task.
 
-**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the same write rules as access from a lexically nested method. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
+**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the ordinary write, admission, const/immutable and lifetime rules for that selected place. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
+
+**DATA frames and CODE locals.** A method is a CODE Structure contained in DATA; there are no lexical function declarations inside executing CODE. A call reuses the already active frame of its exact DATA owner, including a sibling method with the same DATA and recursion; it creates a new DATA frame when none is active. CODE locals, control and result belong to the individual call. Every entry performs the full argument, binding and admission mechanism: an explicit actual updates the shared place, while omission keeps its ready retained value without restarting a default. Writes are visible directly, without restoration or copy-back on return. Active DATA frames remain available through arbitrary lexical depth; traversing inactive intermediate DATA does not activate it. Non-dynamic CODE locals are not captured, and a returned CODE reference alone does not preserve an exited frame. [Retained DATA frames](../LMX_semantics.en.md#retained-data-frame)
 
 `node\` selects lexical stored data; it is not a parent operator. Explicit paths are used for state that must survive separate calls. `copy` and `merge` copy source graph material under their respective contracts. A local working value and stored graph data are distinct. Product and snapshot examples write their intended values into the graph before copying it.
 
@@ -35,10 +37,10 @@ The main metric counts non-whitespace characters in each complete displayed prog
 | Facade | 209 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
 | Builder | 355 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
 | Prototype | 180 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
-| Memento | 333 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
+| Memento | 338 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
 | Bridge | 314 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Total** | **2452** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Total / LMX** | 1.000× | 1.081× | 1.604× | 1.202× | 1.447× | 1.409× | 1.282× | 1.337× |
+| **Total** | **2457** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Total / LMX** | 1.000× | 1.079× | 1.601× | 1.199× | 1.444× | 1.406× | 1.280× | 1.335× |
 
 ## 10. State
 
@@ -337,7 +339,7 @@ Editor:
     set:
         node\state := value
     read:
-        return: state
+        return: node\state
     history:
         @: snapshot
         return: Editor
@@ -363,7 +365,7 @@ The first save captures 5 and the second captures 9. set(13) changes only the cu
 
 This is a minimal Memento with a cooperative API contract: the caretaker neither reads nor changes snapshot internals. Protection against deliberate access, snapshot immutability, owner validation and history limits are not claimed for any version. State consists of one number; no external resources are copied.
 
-**LMX: 333** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
+**LMX: 338** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
 
 [Refactoring.Guru — Memento](https://refactoring.guru/design-patterns/memento) · [Refactoring.Guru — Memento in Python](https://refactoring.guru/design-patterns/memento/python/example)
 

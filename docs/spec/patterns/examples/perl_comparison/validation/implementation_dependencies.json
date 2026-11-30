@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "component_dependencies": [
     {
       "id": "PI01",
@@ -320,10 +320,10 @@
     {
       "name": "FxAround",
       "source": "../../LMX_Fn_Receivers/src/generic_wrappers.lmx",
-      "sha256": "c328499140f86d23b1a6b6ed67cebf257115fbe245f7aa4d46eb979538c0cdb7",
-      "characters": 412,
-      "nonwhitespace": 297,
-      "nonblank_lines": 14
+      "sha256": "1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852",
+      "characters": 562,
+      "nonwhitespace": 403,
+      "nonblank_lines": 18
     },
     {
       "name": "FxBuild",
@@ -352,10 +352,10 @@
     {
       "name": "FxCapturePrefix",
       "source": "../../LMX_Fn_Receivers/src/generic_functions.lmx",
-      "sha256": "0598a7a148e9a280166a14707c762489db92a8436f7b7f35b347156f575eff5c",
-      "characters": 453,
-      "nonwhitespace": 307,
-      "nonblank_lines": 15
+      "sha256": "d813b1c44b7c6c8d243c65abbbb05e7e0a7967ad9202c57e04219211fc121716",
+      "characters": 544,
+      "nonwhitespace": 376,
+      "nonblank_lines": 17
     },
     {
       "name": "FxConcat",
@@ -416,18 +416,18 @@
     {
       "name": "FxFilter",
       "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "1e9bb2636c71d5a3e4cd03b6b014dd053063a209ed7e7e579e54709b12927d36",
-      "characters": 761,
-      "nonwhitespace": 490,
-      "nonblank_lines": 23
+      "sha256": "fb70d62fc2381899c2655319a6d2d53c269a4d670da60d7c0c9dd24d4c7d17e5",
+      "characters": 886,
+      "nonwhitespace": 567,
+      "nonblank_lines": 27
     },
     {
       "name": "FxFold",
       "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "7fc18e3b3c14864322f14c325a5cca04735e2fb2f031a4e69f2349f6de3157df",
-      "characters": 473,
-      "nonwhitespace": 310,
-      "nonblank_lines": 17
+      "sha256": "e4f80877ac7c85cc036a60ccf51bbc7e9286afdf7d20ed068c0872e937786f6c",
+      "characters": 603,
+      "nonwhitespace": 392,
+      "nonblank_lines": 21
     },
     {
       "name": "FxFormat",
@@ -472,10 +472,10 @@
     {
       "name": "FxGroupBy",
       "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "71820eb3384122ccd31774e07d8b90b95e92ef1436c231bc765601109bd49120",
-      "characters": 1032,
-      "nonwhitespace": 595,
-      "nonblank_lines": 32
+      "sha256": "d3ff2f703737b7dc3e8f04c4c753ef4d2dbfa8701cb0d18ef88f34bd81a39e02",
+      "characters": 1238,
+      "nonwhitespace": 715,
+      "nonblank_lines": 39
     },
     {
       "name": "FxIndices",
@@ -496,10 +496,10 @@
     {
       "name": "FxKeyIndex",
       "source": "../../LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-      "sha256": "82fecb4cc62a032789b73ea38b25a035b8c901fdb88f3d824b151697796105fc",
-      "characters": 783,
-      "nonwhitespace": 426,
-      "nonblank_lines": 28
+      "sha256": "773effc0b93ba8e81e4c394c2d36e66520caf901a3aa1ba2fc8b88d6aaf5e1e8",
+      "characters": 996,
+      "nonwhitespace": 558,
+      "nonblank_lines": 35
     },
     {
       "name": "FxKeyShape",
@@ -520,10 +520,10 @@
     {
       "name": "FxMap",
       "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "8fe9037857de540cc57112d87902963832fb4a9233f00a484ea35c1389705120",
-      "characters": 439,
-      "nonwhitespace": 286,
-      "nonblank_lines": 16
+      "sha256": "5346962740c011740240a35e5c83da98152b28152c927eb895028c0fe3ca3826",
+      "characters": 564,
+      "nonwhitespace": 363,
+      "nonblank_lines": 20
     },
     {
       "name": "FxMaybe",
@@ -568,10 +568,10 @@
     {
       "name": "FxPartial",
       "source": "../../LMX_Fn_Receivers/src/generic_functions.lmx",
-      "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506",
-      "characters": 629,
-      "nonwhitespace": 469,
-      "nonblank_lines": 16
+      "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883",
+      "characters": 651,
+      "nonwhitespace": 480,
+      "nonblank_lines": 17
     },
     {
       "name": "FxPrefixPolicy",
@@ -632,10 +632,10 @@
     {
       "name": "FxScan",
       "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "3d2a959eb7a9c4c2b5851cc0b3d9a8e523ac5e2671a970de2663a00020fc1149",
-      "characters": 687,
-      "nonwhitespace": 453,
-      "nonblank_lines": 23
+      "sha256": "bb11bb794ed5e8cfda388bbeac7c9cba4440488bcfd7d583ea09448cb9b2899c",
+      "characters": 812,
+      "nonwhitespace": 530,
+      "nonblank_lines": 27
     },
     {
       "name": "FxSeqAdmit",
@@ -648,10 +648,10 @@
     {
       "name": "FxSeqAll",
       "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-      "sha256": "76366279103db732274f63409611710c0a9f607830c4f6fb78661c19d6e1fc90",
-      "characters": 454,
-      "nonwhitespace": 279,
-      "nonblank_lines": 17
+      "sha256": "c0edbbda0cbf4307780420369ea2d4fabf5926dcec80629589c267ff8f657bbd",
+      "characters": 574,
+      "nonwhitespace": 351,
+      "nonblank_lines": 21
     },
     {
       "name": "FxSeqAllocate",
@@ -664,10 +664,10 @@
     {
       "name": "FxSeqAny",
       "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-      "sha256": "31809068c0569236e045377c095bb54d17d28a2d9f123adac5c3ff35c8bc4b0c",
-      "characters": 455,
-      "nonwhitespace": 280,
-      "nonblank_lines": 17
+      "sha256": "2dcb6c07a3a95b60683e0f6131a97f08770677ee3edabc73393d802a1154f1cd",
+      "characters": 575,
+      "nonwhitespace": 352,
+      "nonblank_lines": 21
     },
     {
       "name": "FxSeqAppend",
@@ -680,10 +680,10 @@
     {
       "name": "FxSeqBind",
       "source": "../../LMX_Fn_Receivers/src/sequences_selection.lmx",
-      "sha256": "2d5e61dca4a167d3dd89c030926c081dc538a2b0f03fe81f8dcc5a2849ad6efa",
-      "characters": 788,
-      "nonwhitespace": 478,
-      "nonblank_lines": 26
+      "sha256": "a516067e47653913a273390396b80ee49fd89fd8c88adfb845b1f06ed7c97ef0",
+      "characters": 902,
+      "nonwhitespace": 544,
+      "nonblank_lines": 30
     },
     {
       "name": "FxSeqBounds",
@@ -712,10 +712,10 @@
     {
       "name": "FxSeqCount",
       "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-      "sha256": "ca1ceec2d3b52d229b8f64062b55c25b26473786b16655d17b5c245cf43a1f65",
-      "characters": 491,
-      "nonwhitespace": 304,
-      "nonblank_lines": 18
+      "sha256": "9da350785fd23375a6c663478b3a14cd5df8e7029ca74649792b70721a609df9",
+      "characters": 611,
+      "nonwhitespace": 376,
+      "nonblank_lines": 22
     },
     {
       "name": "FxSeqEmpty",
@@ -840,10 +840,10 @@
     {
       "name": "FxSequenceDifference",
       "source": "../../LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-      "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266",
-      "characters": 895,
-      "nonwhitespace": 558,
-      "nonblank_lines": 29
+      "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
+      "characters": 1218,
+      "nonwhitespace": 789,
+      "nonblank_lines": 37
     },
     {
       "name": "FxSignatures",
@@ -872,10 +872,10 @@
     {
       "name": "FxSort",
       "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-      "sha256": "99939ac3c9337c4f7ffcd9412c1081e0f633393c0220187b34950dbdd25b23fc",
-      "characters": 2163,
-      "nonwhitespace": 1077,
-      "nonblank_lines": 58
+      "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6",
+      "characters": 2198,
+      "nonwhitespace": 1101,
+      "nonblank_lines": 59
     },
     {
       "name": "FxSourcePolicy",
@@ -896,10 +896,10 @@
     {
       "name": "FxStdCollect",
       "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-      "sha256": "a323e673ba888584ccff65b19d1de35e62f59948f8f58a62ae6cfd6924d4b80f",
-      "characters": 601,
-      "nonwhitespace": 388,
-      "nonblank_lines": 18
+      "sha256": "7cafab8e3d00047dc8407c8b90d7b6fb6bf03f81d0de6a12fcf2113f2a34873f",
+      "characters": 721,
+      "nonwhitespace": 460,
+      "nonblank_lines": 22
     },
     {
       "name": "FxStdCut",
@@ -936,10 +936,10 @@
     {
       "name": "FxStdMaybeMapEngine",
       "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-      "sha256": "b05d8b7d75e47cb55d071ebc97ad8dedb071548482f93da57396701331d319ba",
-      "characters": 817,
-      "nonwhitespace": 491,
-      "nonblank_lines": 27
+      "sha256": "cced10eda8440bfa7ea52ad6fd6f209d0f7b55a079422881182af97176906428",
+      "characters": 969,
+      "nonwhitespace": 599,
+      "nonblank_lines": 31
     },
     {
       "name": "FxStdPair",
@@ -1016,10 +1016,10 @@
     {
       "name": "FxUnique",
       "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-      "sha256": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398",
-      "characters": 854,
-      "nonwhitespace": 487,
-      "nonblank_lines": 28
+      "sha256": "a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715",
+      "characters": 970,
+      "nonwhitespace": 554,
+      "nonblank_lines": 32
     },
     {
       "name": "FxValueSame",
@@ -1120,10 +1120,10 @@
     {
       "name": "RxCaptureStep",
       "source": "../../LMX_Fn_Receivers/src/regex/combinators.lmx",
-      "sha256": "9091881222e13898459c399a6c07611b3c9599c17aa520571a37273fc36f1c3e",
-      "characters": 385,
-      "nonwhitespace": 281,
-      "nonblank_lines": 11
+      "sha256": "f3415a6c60ae0d34c806cad6d4be96eb9223a955c903d6cd8141dbb9c9d466c6",
+      "characters": 424,
+      "nonwhitespace": 309,
+      "nonblank_lines": 12
     },
     {
       "name": "RxCaptureValue",
@@ -1176,10 +1176,10 @@
     {
       "name": "RxFindNext",
       "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-      "sha256": "04793a9098054a06d822f069659f0ec21bb34373d169488860315a7a7745140b",
-      "characters": 1026,
-      "nonwhitespace": 577,
-      "nonblank_lines": 28
+      "sha256": "28b62a25b201c340e61cb6a607412b5527ff63a7a9fb3b300ac2c3cfc7709c6d",
+      "characters": 1117,
+      "nonwhitespace": 657,
+      "nonblank_lines": 29
     },
     {
       "name": "RxFindState",
@@ -1224,10 +1224,10 @@
     {
       "name": "RxLiteralProbe",
       "source": "../../LMX_Fn_Receivers/src/regex/primitives.lmx",
-      "sha256": "d57da33a89ccd7609072222475b0edea702ec3823eb290505de587332c93d045",
-      "characters": 522,
-      "nonwhitespace": 368,
-      "nonblank_lines": 16
+      "sha256": "7ec1b7bec6b44bbb12cdfdb7033fb38bab9b635b3594d3879811aa4a2a019a93",
+      "characters": 682,
+      "nonwhitespace": 484,
+      "nonblank_lines": 20
     },
     {
       "name": "RxLogicalArguments",
@@ -1392,10 +1392,10 @@
     {
       "name": "RxPrimitiveStep",
       "source": "../../LMX_Fn_Receivers/src/regex/primitives.lmx",
-      "sha256": "b7b66d733564ebce0e3536ee31fafd16ee9301e1b5fee4b085b9bcca1b1756e3",
-      "characters": 440,
-      "nonwhitespace": 313,
-      "nonblank_lines": 12
+      "sha256": "c1e5ff459c51e2ec90ad6167af716eb1dbee42cdea92c33547cca59ccf618ce4",
+      "characters": 499,
+      "nonwhitespace": 361,
+      "nonblank_lines": 13
     },
     {
       "name": "RxRepeatConfig",
@@ -1448,10 +1448,10 @@
     {
       "name": "RxRepeatStep",
       "source": "../../LMX_Fn_Receivers/src/regex/combinators.lmx",
-      "sha256": "27c742963153400854082943aa42e0d04c65eb55f8696fd6be1cf3badda0d4d4",
-      "characters": 1608,
-      "nonwhitespace": 1017,
-      "nonblank_lines": 34
+      "sha256": "8a3134ca8a3f945b4963cbc0b516982f98285672bd6eb1a3291889d33aaa9c8a",
+      "characters": 1659,
+      "nonwhitespace": 1057,
+      "nonblank_lines": 35
     },
     {
       "name": "RxRepeated",
@@ -1528,10 +1528,10 @@
     {
       "name": "RxSelectAt",
       "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-      "sha256": "7b137c007a6513aa7183cd8d4d5052e00892f20e1bf14833766dda6138357837",
-      "characters": 786,
-      "nonwhitespace": 513,
-      "nonblank_lines": 22
+      "sha256": "30ee97731395fcc4f96bdb656e6b6d88e7cef46ddeb12eaf2de95dde01ee3649",
+      "characters": 989,
+      "nonwhitespace": 661,
+      "nonblank_lines": 27
     },
     {
       "name": "RxSequence",
@@ -1552,10 +1552,10 @@
     {
       "name": "RxSequenceFrameMake",
       "source": "../../LMX_Fn_Receivers/src/regex/combinators.lmx",
-      "sha256": "75e961fd182db6f7970fb39849297fd5518129fd4e59bcc58b6fde10838cffda",
-      "characters": 361,
-      "nonwhitespace": 262,
-      "nonblank_lines": 13
+      "sha256": "b69584f5146219a45f60e30d07abe01d6414ed06c31dd2edfe93854544aa8873",
+      "characters": 542,
+      "nonwhitespace": 388,
+      "nonblank_lines": 18
     },
     {
       "name": "RxSequenceOpen",
@@ -1576,10 +1576,10 @@
     {
       "name": "RxSequenceStep",
       "source": "../../LMX_Fn_Receivers/src/regex/combinators.lmx",
-      "sha256": "e2839a7238d8f55deed055f0311df6fd10931c0e958e69cb05b2526330bf2347",
-      "characters": 562,
-      "nonwhitespace": 332,
-      "nonblank_lines": 17
+      "sha256": "984111412ba65262b6474ee9d6332ea98edb6ef76d92cf35c1e9317408644ec7",
+      "characters": 617,
+      "nonwhitespace": 376,
+      "nonblank_lines": 18
     },
     {
       "name": "RxSourceAppend",
@@ -1672,14 +1672,14 @@
   ],
   "unique_definitions": 171,
   "unique_lmx_total": {
-    "characters": 73254,
-    "nonwhitespace": 47980,
-    "nonblank_lines": 2446
+    "characters": 76500,
+    "nonwhitespace": 50145,
+    "nonblank_lines": 2539
   },
   "shared_not_in_primary": {
-    "characters": 46378,
-    "nonwhitespace": 30363,
-    "nonblank_lines": 1617
+    "characters": 47964,
+    "nonwhitespace": 31460,
+    "nonblank_lines": 1660
   },
   "unpaired_functions": [
     "collect",

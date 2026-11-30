@@ -1,0 +1,19 @@
+Counter:
+    int: count 0
+    return: int
+    Child:
+        add:
+            count := count + 1
+        end: add
+    end: Child
+    run:
+        Child\add()
+        Child\add()
+        return: count
+
+Check:
+    return: @
+    run:
+        int: first Counter\run()
+        int: second Counter\run()
+        return: (first second Counter\count)

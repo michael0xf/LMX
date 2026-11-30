@@ -20,13 +20,17 @@ FxMap:
     return: @
     map:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback transform
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            result[i] := FxApply\apply(transform; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            result[i] := FxApply\apply(callback; FxOne\make(item))
             i += 1
         return: result
 
@@ -37,14 +41,18 @@ FxFilter:
     return: @
     filter:
         throws: copy(FxThrows\traversal)
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        @: info FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
         int: used 0
+        if: count = 0
+            return: result
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: flagRecord FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: flagRecord FxApply\apply(callback; FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
             int: flag \flagRecord
             if: flag != 0
@@ -96,13 +104,17 @@ FxFold:
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: accumulator seed
+        if: count = 0
+            return: accumulator
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             i += 1
         return: accumulator
 
@@ -114,17 +126,22 @@ FxZipWith:
     return: @
     zipWith:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        int: count length(first)
-        if: length(second) < count
-            count := length(second)
+        @: leftItems first
+        @: rightItems second
+        FxSeqInfo\get(leftItems)
+        FxSeqInfo\get(rightItems)
+        int: count length(leftItems)
+        if: length(rightItems) < count
+            count := length(rightItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback combine
         int: i 0
         while: i < count
-            @: leftValue FxSeqRead\read(first; i)
-            @: rightValue FxSeqRead\read(second; i)
-            result[i] := FxApply\apply(combine; FxTwo\make(leftValue; rightValue))
+            @: leftValue FxSeqRead\read(leftItems; i)
+            @: rightValue FxSeqRead\read(rightItems; i)
+            result[i] := FxApply\apply(callback; FxTwo\make(leftValue; rightValue))
             i += 1
         return: result
 ```
@@ -190,7 +207,7 @@ FxZipWith:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 2195 | 110 | 3413 |
+| LMX | 2534 | 127 | 3955 |
 | Common Lisp | 1503 | 47 | 1912 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -201,11 +218,11 @@ FxZipWith:
 
 ## Происхождение LMX
 
-- `FxMap` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `8fe9037857de540cc57112d87902963832fb4a9233f00a484ea35c1389705120`.
-- `FxFilter` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `1e9bb2636c71d5a3e4cd03b6b014dd053063a209ed7e7e579e54709b12927d36`.
+- `FxMap` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `5346962740c011740240a35e5c83da98152b28152c927eb895028c0fe3ca3826`.
+- `FxFilter` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `fb70d62fc2381899c2655319a6d2d53c269a4d670da60d7c0c9dd24d4c7d17e5`.
 - `FxSeqCompress` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `519258cab8aab1c86bcec20fbae54251e09e784790e13b88479e5f1d0538d315`.
-- `FxFold` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `7fc18e3b3c14864322f14c325a5cca04735e2fb2f031a4e69f2349f6de3157df`.
-- `FxZipWith` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `2be80b50a4408c4c0277756c7aae6736b216f8686354e9d83e7a8ed7ff623b8c`.
+- `FxFold` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `e4f80877ac7c85cc036a60ccf51bbc7e9286afdf7d20ed068c0872e937786f6c`.
+- `FxZipWith` — [patterns/LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx), SHA-256 `4defbfd52de823d38f8967e740ebaa4059fedc7cccaa7c61cff166b1e7c32c88`.
 
 ## Первичные источники Common Lisp
 

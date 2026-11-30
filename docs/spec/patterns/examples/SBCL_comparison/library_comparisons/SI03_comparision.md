@@ -25,6 +25,7 @@ FxSort:
         @: current FxSeqSlice\slice(items; 0; count)
         if: count < 2
             return: current
+        @: heldCompare compare
         @: scratch FxSeqAllocate\make(info\arrayType; count)
         int: width 1
         while: width < count
@@ -47,7 +48,7 @@ FxSort:
                         if: left < middle
                             @: a FxSeqRead\read(current; left)
                             @: b FxSeqRead\read(current; right)
-                            @: answer FxApply\apply(compare; FxTwo\make(a; b))
+                            @: answer FxApply\apply(heldCompare; FxTwo\make(a; b))
                             int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
@@ -79,18 +80,22 @@ FxUnique:
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        @: heldSame 0
+        if: count > 1
+            heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(heldItems; i)
             int: duplicate 0
             int: j 0
             while: j < used
                 @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; same) != 0
+                if: FxValueSame\test(previous; item; heldSame) != 0
                     duplicate := 1
                     break
                 j += 1
@@ -156,7 +161,7 @@ FxUnique:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1564 | 86 | 3018 |
+| LMX | 1655 | 91 | 3169 |
 | Common Lisp | 1218 | 43 | 1845 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -167,8 +172,8 @@ FxUnique:
 
 ## Происхождение LMX
 
-- `FxSort` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `99939ac3c9337c4f7ffcd9412c1081e0f633393c0220187b34950dbdd25b23fc`.
-- `FxUnique` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398`.
+- `FxSort` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6`.
+- `FxUnique` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715`.
 
 ## Первичные источники Common Lisp
 

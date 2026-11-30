@@ -225,8 +225,8 @@
         "SF_takeWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 403,
-      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
+      "characters": 493,
+      "sha256": "c5af861f59b3fabac1a625372916142a667363c9fd1924c1783a6a9295e2191d",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\takeWhile",
@@ -293,8 +293,8 @@
         "SF_dropWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 403,
-      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
+      "characters": 493,
+      "sha256": "c5af861f59b3fabac1a625372916142a667363c9fd1924c1783a6a9295e2191d",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\dropWhile",
@@ -360,8 +360,8 @@
         "SF_span_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 403,
-      "sha256": "9bd98b29e516b91d03e313eab8cc9ba7ebadfcc872a8d551158f30943602a32e",
+      "characters": 493,
+      "sha256": "c5af861f59b3fabac1a625372916142a667363c9fd1924c1783a6a9295e2191d",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\span",
@@ -429,8 +429,8 @@
         "SF_partition_typedEmpty"
       ],
       "definition": "FxStdPartition",
-      "characters": 385,
-      "sha256": "2192c9644884ac20fc6fb66d6e6e212f3aa98d5df30001fb4bc61fc726cfe55c",
+      "characters": 492,
+      "sha256": "fe5860d5980be0f8538f37487018f7e4904a9c286c00c76d35938080751809de",
       "family": "default",
       "call": {
         "target": "FxStdPartition\\partition",
@@ -1410,8 +1410,8 @@
         "SF_groupAdjacent_empty"
       ],
       "definition": "FxStdGroupAdjacent",
-      "characters": 561,
-      "sha256": "004d52121b4098849a06792141c05c6e3f969e70d6b9b198c0a5abe5421816fc",
+      "characters": 709,
+      "sha256": "ebdc150f375cd03131abba093d6aaffe5c0da1c17cbc489351d240f80bb1e5ce",
       "family": "default",
       "call": {
         "target": "FxStdGroupAdjacent\\groupAdjacent",
@@ -1620,8 +1620,8 @@
         "SF_starmap_oneWholeArrayActual"
       ],
       "definition": "FxStdStarMap",
-      "characters": 281,
-      "sha256": "22c9d731cc409c842af87b0b70795676caab17b623f467afe30eeac65d7f9d0e",
+      "characters": 370,
+      "sha256": "20ab90ded368801363381980ce475ab6b8a74cba69e2ef83b291e3a788287958",
       "family": "default",
       "call": {
         "target": "FxStdStarMap\\starmap",
@@ -1758,8 +1758,8 @@
         "SF_collect_badLimit"
       ],
       "definition": "FxStdCollect",
-      "characters": 388,
-      "sha256": "a323e673ba888584ccff65b19d1de35e62f59948f8f58a62ae6cfd6924d4b80f",
+      "characters": 460,
+      "sha256": "7cafab8e3d00047dc8407c8b90d7b6fb6bf03f81d0de6a12fcf2113f2a34873f",
       "family": "default",
       "call": {
         "target": "FxStdCollect\\collect",

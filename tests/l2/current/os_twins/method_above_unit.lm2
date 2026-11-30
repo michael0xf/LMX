@@ -1,0 +1,22 @@
+# Current DATA/CODE counterpart, 2026-11-30. P0/compiler/runtime: NOT_RUN.
+# DATA fragment: ordinary R0 setup must admit the graph before OsTwin\run().
+# run is an ordinary method, not a host entrypoint. No sendMessage exit shim.
+# The selected OS branch uses the same DATA/CODE path as the unit twin.
+OsTwin:
+    return: int
+    Early:
+        int: v
+        return: int
+        run:
+            return: Twice\run(v) + 1
+        end: run
+    end: Early
+    Twice:
+        int: x
+        return: int
+        run:
+            return: x + x
+        end: run
+    end: Twice
+    run:
+        return: Early\run(3)

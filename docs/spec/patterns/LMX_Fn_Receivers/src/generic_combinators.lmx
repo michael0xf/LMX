@@ -12,8 +12,10 @@ FxCompositionEngine:
     return: @
     run:
         throws: copy(FxThrows\call)
-        @: middle FxFrameApply\apply(frame)
-        return: FxApply\apply(state\outer; FxOne\make(middle))
+        @: activeState state
+        @: activeFrame frame
+        @: middle FxFrameApply\apply(activeFrame)
+        return: FxApply\apply(activeState\outer; FxOne\make(middle))
 
 FxCompose:
     @: outer
@@ -86,20 +88,22 @@ FxMemoEngine:
     return: @
     run:
         throws: copy(FxThrows\snapshot) FxPredicate
-        @: key FxFrameSnapshot\snapshot(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: key FxFrameSnapshot\snapshot(activeFrame)
         int: i 0
-        while: i < length(state\entries)
-            @FxMemoEntry: entry state\entries[i]
-            if: FxValueSame\test(entry\key; key; state\sameKey) != 0
+        while: i < length(activeState\entries)
+            @FxMemoEntry: entry activeState\entries[i]
+            if: FxValueSame\test(entry\key; key; activeState\sameKey) != 0
                 return: entry\value
             i += 1
-        @: value FxFrameApply\apply(frame)
+        @: value FxFrameApply\apply(activeFrame)
         @: entry (copy(FxMemoEntry))
         entry\key := key
         entry\value := value
-        int: count length(state\entries)
-        sys\resize(state\entries; count + 1)
-        state\entries[count] := entry
+        int: count length(activeState\entries)
+        sys\resize(activeState\entries; count + 1)
+        activeState\entries[count] := entry
         return: value
 
 # sameKey optionally receives two complete, accepted key snapshots and returns int.
@@ -171,14 +175,16 @@ FxAdapterEngine:
     return: @
     run:
         throws: copy(FxThrows\call)
-        @: mappedRecord FxFrameApply\apply(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: mappedRecord FxFrameApply\apply(activeFrame)
         @: mapped \mappedRecord
-        @: result FxApply\apply(state\operation; mapped)
-        @: info FxKernel\signature(subject := state\operation)
+        @: result FxApply\apply(activeState\operation; mapped)
+        @: info FxKernel\signature(subject := activeState\operation)
         @: afterArgs (copy(()))
         if: info\hasResult != 0
             afterArgs := FxOne\make(result)
-        return: FxApply\apply(state\after; afterArgs)
+        return: FxApply\apply(activeState\after; afterArgs)
 
 # before принимает входы нового contract и возвращает весь вектор actuals F.
 # after принимает единственный результат F, либо 0 входов если F — процедура.
@@ -240,19 +246,21 @@ FxContractEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxTypeToken ReceiverIndex SequenceSize
-        if: state\pre != 0
-            @: flagRecord FxApplyPlaces\apply(state\pre; frame)
+        @: activeState state
+        @: activeFrame frame
+        if: activeState\pre != 0
+            @: flagRecord FxApplyPlaces\apply(activeState\pre; activeFrame)
             int: flag \flagRecord
             if: flag = 0
                 throw: FxPredicate()
         ---
-        @: value FxFrameApply\apply(frame)
-        if: state\post != 0
-            @: info FxKernel\signature(subject := state\operation)
-            @: postArgs FxFrameEntries\make(frame)
+        @: value FxFrameApply\apply(activeFrame)
+        if: activeState\post != 0
+            @: info FxKernel\signature(subject := activeState\operation)
+            @: postArgs FxFrameEntries\make(activeFrame)
             if: info\hasResult != 0
                 postArgs := FxAppend\append(postArgs; FxOne\make(FxReadyEntry\make(length(postArgs); value)))
-            @: flagRecord FxApplyEntries\apply(state\post; postArgs)
+            @: flagRecord FxApplyEntries\apply(activeState\post; postArgs)
             int: flag \flagRecord
             if: flag = 0
                 throw: FxPredicate()
@@ -299,20 +307,22 @@ FxOverloadEngine:
     return: @
     run:
         throws: FxAmbiguous FxCallFailure FxKernelFailure FxNoMatch FxTypeToken
+        @: activeState state
+        @: activeFrame frame
         @: selected 0
         int: i 0
-        while: i < length(state\candidates)
-            @: test \state\accepts[i]
-            @: flagRecord FxApplyPlaces\apply(test; frame)
+        while: i < length(activeState\candidates)
+            @: test \activeState\accepts[i]
+            @: flagRecord FxApplyPlaces\apply(test; activeFrame)
             int: flag \flagRecord
             if: flag != 0
                 if: selected != 0
                     throw: FxAmbiguous()
-                selected := \state\candidates[i]
+                selected := \activeState\candidates[i]
             i += 1
         if: selected = 0
             throw: FxNoMatch()
-        return: FxApplyPlaces\apply(selected; frame)
+        return: FxApplyPlaces\apply(selected; activeFrame)
 
 # Чистые accepts выбирают ровно одну ветвь. Это явный library dispatch,
 # а не замена общего declaration selection или обещание purity type system.

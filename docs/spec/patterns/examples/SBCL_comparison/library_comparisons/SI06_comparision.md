@@ -28,20 +28,22 @@ FxMemoEngine:
     return: @
     run:
         throws: copy(FxThrows\snapshot) FxPredicate
-        @: key FxFrameSnapshot\snapshot(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: key FxFrameSnapshot\snapshot(activeFrame)
         int: i 0
-        while: i < length(state\entries)
-            @FxMemoEntry: entry state\entries[i]
-            if: FxValueSame\test(entry\key; key; state\sameKey) != 0
+        while: i < length(activeState\entries)
+            @FxMemoEntry: entry activeState\entries[i]
+            if: FxValueSame\test(entry\key; key; activeState\sameKey) != 0
                 return: entry\value
             i += 1
-        @: value FxFrameApply\apply(frame)
+        @: value FxFrameApply\apply(activeFrame)
         @: entry (copy(FxMemoEntry))
         entry\key := key
         entry\value := value
-        int: count length(state\entries)
-        sys\resize(state\entries; count + 1)
-        state\entries[count] := entry
+        int: count length(activeState\entries)
+        sys\resize(activeState\entries; count + 1)
+        activeState\entries[count] := entry
         return: value
 
 FxMemo:
@@ -89,7 +91,7 @@ FxMemo:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1032 | 46 | 1475 |
+| LMX | 1116 | 48 | 1581 |
 | Common Lisp | 508 | 15 | 680 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -102,7 +104,7 @@ FxMemo:
 
 - `FxMemoEntry` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a02ea4be4da7690ed48b6aeebca2fa34f7d189fe1f09a6faf72168429884773f`.
 - `FxMemoState` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `b3c19624a4ad39492e9235a8a5ef0b0664d18ab16eac71b83a37417c0a48f10e`.
-- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `0cd4d7684ddd10597044867c1597353417e467b8898753b9a5b498ce0591a0cd`.
+- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a684bb0bf23c71f1a87edae6b3731577d9043b79a69f8769826ed39acdbabe1c`.
 - `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `6d452f8cb07839abb4953071d7f349a1499396cb3b5e8ed5740552e3a74ec7cb`.
 
 ## Первичные источники Common Lisp

@@ -398,26 +398,26 @@
           "style": "procedural",
           "path": "source/lmx/S14.lm3",
           "compared": true,
-          "characters_nonwhitespace": 125,
-          "characters_all": 244,
-          "nonblank_lines": 13,
-          "utf8_bytes": 244,
-          "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+          "characters_nonwhitespace": 146,
+          "characters_all": 280,
+          "nonblank_lines": 14,
+          "utf8_bytes": 280,
+          "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
         },
         {
           "style": "functional",
           "path": "source/lmx/S14.lm3",
           "compared": true,
-          "characters_nonwhitespace": 125,
-          "characters_all": 244,
-          "nonblank_lines": 13,
-          "utf8_bytes": 244,
-          "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+          "characters_nonwhitespace": 146,
+          "characters_all": 280,
+          "nonblank_lines": 14,
+          "utf8_bytes": 280,
+          "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
         }
       ],
       "alternatives": [],
       "style_relation": "same_minimal_form",
-      "style_note": "Договор явно требует локальный рекурсивный helper, принадлежащий Example. Обе формы сохраняют его и тот же scalar Expression; замена рекурсии product/range означала бы другой механизм.",
+      "style_note": "Обе формы используют helper в DATA Example\\Factorial и CODE-local factor перед рекурсией; вычисление не захватывает локальное поле чужого CODE. Замена рекурсии product/range означала бы другой механизм.",
       "metrics_status": "current",
       "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
     },

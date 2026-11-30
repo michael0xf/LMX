@@ -1,0 +1,7 @@
+Check:
+    @char: p
+    return: int
+    run:
+        if: (p & 1U) != 0U
+            return: 1
+        return: 7

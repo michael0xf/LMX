@@ -1,0 +1,18 @@
+Model:
+    const:
+        int: value 5
+    return: int
+    inspect:
+        Model\const\value := 8
+        return: value
+
+Check:
+    return: @
+    run:
+        Model\const\value := 5
+        int: live Model\inspect()
+        int: named Model\const\value
+        Model\const[0] := 9
+        int: indexed Model\const[0]
+        Model\const\value := 5
+        return: (live named indexed)

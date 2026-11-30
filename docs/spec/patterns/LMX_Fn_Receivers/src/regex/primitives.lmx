@@ -43,14 +43,15 @@ RxPrimitiveStep:
     @: state
     return: @
     step:
-        if: state\finished != 0
+        @: heldState state
+        if: heldState\finished != 0
             return: FxNone\none()
-        state\finished := 1
-        @: probe state\probe
-        int: end probe(payload := state\payload; source := state\source; position := state\position; captures := state\captures)
+        heldState\finished := 1
+        @: probe heldState\probe
+        int: end probe(payload := heldState\payload; source := heldState\source; position := heldState\position; captures := heldState\captures)
         if: end < 0
             return: FxNone\none()
-        return: FxSome\some(value := RxCandidateMake\make(end; state\captures))
+        return: FxSome\some(value := RxCandidateMake\make(end; heldState\captures))
 
 RxLiteral:
     @: value
@@ -67,14 +68,18 @@ RxLiteralProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        @: prepare source\domain\literalUnits
-        @: part prepare(value := payload; profile := source\profile)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: prepare heldSource\domain\literalUnits
+        @: part prepare(value := heldPayload; profile := heldSource\profile)
         int: count length(part)
-        if: count > length(source\units) - position
+        if: count > length(heldSource\units) - heldPosition
             return: -1
-        if: FxSequenceDifference\find(source\units; part; 0; position; count) >= 0
+        if: FxSequenceDifference\find(heldSource\units; part; 0; heldPosition; count) >= 0
             return: -1
-        return: position + count
+        return: heldPosition + count
 
 RxClassConfig:
     @: values 0
@@ -108,15 +113,19 @@ RxClassProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        @: prepare source\domain\literalUnits
-        @: values prepare(value := payload\values; profile := source\profile)
-        if: position = length(source\units)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: prepare heldSource\domain\literalUnits
+        @: values prepare(value := heldPayload\values; profile := heldSource\profile)
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(source\units; position)
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
         int: found FxKeyIndex\find(values; item) >= 0
-        if: found = payload\inverted
+        if: found = heldPayload\inverted
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 RxWithinConfig:
     @: first 0
@@ -144,17 +153,21 @@ RxWithinProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        @: bound source\domain\rangeUnit
-        @: first bound(value := payload\first; profile := source\profile)
-        @: last bound(value := payload\last; profile := source\profile)
-        if: FxValueOrder\compare(first; last; payload\order) > 0
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: bound heldSource\domain\rangeUnit
+        @: first bound(value := heldPayload\first; profile := heldSource\profile)
+        @: last bound(value := heldPayload\last; profile := heldSource\profile)
+        if: FxValueOrder\compare(first; last; heldPayload\order) > 0
             throw: PatternArgument()
-        if: position = length(source\units)
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(source\units; position)
-        if: FxValueOrder\compare(item; first; payload\order) < 0 || FxValueOrder\compare(item; last; payload\order) > 0
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
+        if: FxValueOrder\compare(item; first; heldPayload\order) < 0 || FxValueOrder\compare(item; last; heldPayload\order) > 0
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 RxPredicateConfig:
     @: predicate 0
@@ -178,13 +191,17 @@ RxPredicateProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        if: position = length(source\units)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(source\units; position)
-        @: accepted FxApply\apply(payload; FxOne\make(item))
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
+        @: accepted FxApply\apply(heldPayload; FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 RxBoundaryOf:
     @: predicate
@@ -202,14 +219,18 @@ RxBoundaryProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
         int: before 0
         int: after 0
-        if: position > 0
-            before := FxSeqPredicate\truth(FxApply\apply(payload; FxOne\make(FxSeqRead\read(source\units; position - 1))))
-        if: position < length(source\units)
-            after := FxSeqPredicate\truth(FxApply\apply(payload; FxOne\make(FxSeqRead\read(source\units; position))))
+        if: heldPosition > 0
+            before := FxSeqPredicate\truth(FxApply\apply(heldPayload; FxOne\make(FxSeqRead\read(heldSource\units; heldPosition - 1))))
+        if: heldPosition < length(heldSource\units)
+            after := FxSeqPredicate\truth(FxApply\apply(heldPayload; FxOne\make(FxSeqRead\read(heldSource\units; heldPosition))))
         if: before != after
-            return: position
+            return: heldPosition
         return: -1
 
 RxNameConfig:
@@ -416,8 +437,12 @@ RxElementProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        if: position = length(source\units)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        if: heldPosition = length(heldSource\units)
             return: -1
-        if: FxValueSame\test(FxSeqRead\read(source\units; position); payload) = 0
+        if: FxValueSame\test(FxSeqRead\read(heldSource\units; heldPosition); heldPayload) = 0
             return: -1
-        return: position + 1
+        return: heldPosition + 1

@@ -1,7 +1,7 @@
 {
   "suite": "SBCL",
   "foreign_language": "Common Lisp (SBCL)",
-  "edition": "2026-11-27",
+  "edition": "2026-11-30",
   "runtime_profile": "ANSI Common Lisp; S24 additionally requires SBCL threads and sb-concurrency. Changed workflows have NOT_RUN status; the earlier SBCL 2.2.9 report applies only to its recorded source hashes.",
   "methodology": {
     "code_scope": "Every source file is loaded into a fresh package using CL by the test harness. Harness package names, test assertions and host bootstrap are not client code. All helper definitions used by a primary are included in that primary.",
@@ -2671,7 +2671,7 @@
       "id": "S14",
       "title": "LABELS: локальная рекурсия",
       "category": "Вызовы и окружения",
-      "contract": "Вычислить n! для целого 0<=n<=12. Локальный рекурсивный helper принадлежит вызову example; нет глобального изменяемого счётчика.",
+      "contract": "Вычислить n! для целого 0<=n<=12. Рекурсивный helper объявлен в DATA Example\\Factorial; нет глобального изменяемого счётчика и нет объявления функции внутри исполняемого CODE.",
       "inputs": [
         5
       ],
@@ -2720,17 +2720,17 @@
         "lmx": "source/lmx/S14.lm3",
         "foreign": "source/common-lisp/S14.lisp"
       },
-      "notes_ru": "Вложенный helper принадлежит Example. Сравнивается результат на 0..12 и область имени, не идентичность создаваемого LABELS function object.",
+      "notes_ru": "compute лежит в DATA Example\\Factorial. Рекурсивные входы переиспользуют активное DATA-место k; CODE-local factor явно сохраняет прежний множитель до следующего вызова. Сравниваются результат на 0..12 и область имени, не идентичность создаваемого LABELS function object.",
       "alternatives": [],
-      "lmx": "Example:\n    int: n\n    return: int\n    Factorial:\n        int: k\n        return: int\n        compute:\n            if: k = 0\n                return: 1\n            return: k * compute(k - 1)\n    ---\n    run:\n        return: Factorial\\compute(n)\n",
+      "lmx": "Example:\n    int: n\n    return: int\n    Factorial:\n        int: k\n        return: int\n        compute:\n            if: k = 0\n                return: 1\n            int: factor k\n            return: factor * compute(factor - 1)\n    ---\n    run:\n        return: Factorial\\compute(n)\n",
       "foreign": "(defun example (n)\n  (labels ((fact (k)\n             (if (zerop k) 1 (* k (fact (1- k))))))\n    (fact n)))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 125,
-          "characters_all": 244,
-          "nonblank_lines": 13,
-          "utf8_bytes": 244,
-          "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+          "characters_nonwhitespace": 146,
+          "characters_all": 280,
+          "nonblank_lines": 14,
+          "utf8_bytes": 280,
+          "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
         },
         "foreign": {
           "characters_nonwhitespace": 71,
@@ -2740,50 +2740,50 @@
           "sha256": "9f72a1c34edeee8e033fff1cd6babdf9081c3659e21765b865451c703c3bc53f"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 125,
-          "characters_all": 244,
-          "nonblank_lines": 13,
-          "utf8_bytes": 244,
-          "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+          "characters_nonwhitespace": 146,
+          "characters_all": 280,
+          "nonblank_lines": 14,
+          "utf8_bytes": 280,
+          "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 125,
-          "characters_all": 244,
-          "nonblank_lines": 13,
-          "utf8_bytes": 244,
-          "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+          "characters_nonwhitespace": 146,
+          "characters_all": 280,
+          "nonblank_lines": 14,
+          "utf8_bytes": 280,
+          "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
         }
       },
       "implementation_links": {},
-      "style_note": "Договор явно требует локальный рекурсивный helper, принадлежащий Example. Обе формы сохраняют его и тот же scalar Expression; замена рекурсии product/range означала бы другой механизм.",
+      "style_note": "Обе формы используют helper в DATA Example\\Factorial и CODE-local factor перед рекурсией; вычисление не захватывает локальное поле чужого CODE. Замена рекурсии product/range означала бы другой механизм.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    int: n\n    return: int\n    Factorial:\n        int: k\n        return: int\n        compute:\n            if: k = 0\n                return: 1\n            return: k * compute(k - 1)\n    ---\n    run:\n        return: Factorial\\compute(n)\n",
+          "code": "Example:\n    int: n\n    return: int\n    Factorial:\n        int: k\n        return: int\n        compute:\n            if: k = 0\n                return: 1\n            int: factor k\n            return: factor * compute(factor - 1)\n    ---\n    run:\n        return: Factorial\\compute(n)\n",
           "source_file": "source/lmx/S14.lm3",
           "contract_id": "S14",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 125,
-            "characters_with_whitespace": 244,
-            "nonblank_lines": 13,
-            "utf8_bytes": 244,
-            "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+            "characters": 146,
+            "characters_with_whitespace": 280,
+            "nonblank_lines": 14,
+            "utf8_bytes": 280,
+            "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Example:\n    int: n\n    return: int\n    Factorial:\n        int: k\n        return: int\n        compute:\n            if: k = 0\n                return: 1\n            return: k * compute(k - 1)\n    ---\n    run:\n        return: Factorial\\compute(n)\n",
+          "code": "Example:\n    int: n\n    return: int\n    Factorial:\n        int: k\n        return: int\n        compute:\n            if: k = 0\n                return: 1\n            int: factor k\n            return: factor * compute(factor - 1)\n    ---\n    run:\n        return: Factorial\\compute(n)\n",
           "source_file": "source/lmx/S14.lm3",
           "contract_id": "S14",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 125,
-            "characters_with_whitespace": 244,
-            "nonblank_lines": 13,
-            "utf8_bytes": 244,
-            "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+            "characters": 146,
+            "characters_with_whitespace": 280,
+            "nonblank_lines": 14,
+            "utf8_bytes": 280,
+            "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
           },
           "core_functions": [],
           "metrics_status": "current",

@@ -28,7 +28,9 @@ def closure(start,defs):
  return result
 def lazy_review(defs):
  engine=defs['FxLazyEngine']
- guarded=engine.index('finally:') < engine.index('state\\status := 1')
+ busy_write=re.search(r'(?m)^\s*(?:activeState|state)\\status\s*:=\s*1\s*$',engine)
+ if busy_write is None:raise ValueError('FxLazyEngine Busy write is missing')
+ guarded=engine.index('finally:') < busy_write.start()
  ordering=('The cleanup guard is registered before setting Busy. Cache-hit and reentrant-busy checks occur before this guard; therefore an inner recursive attempt cannot reset the outer running computation.' if guarded else 'The source already has both cycle detection and failure reset. Its guard is currently registered after setting Busy; the reviewed hardening moves guard registration before that write, without changing the public contract. This ordering should be applied before native acceptance.')
  return r"""
 ## Completeness review: lazy and once
@@ -63,6 +65,12 @@ the target body, not all caller expression evaluation or receiving admission.
 Haskell similarly retains its ordinary argument/effect sequencing. Neither
 implementation promises exactly-once external effects when an earlier attempt
 performed effects and then failed.
+
+`FxLazyEngine` explicitly retains its state and borrowed call-view references
+in CODE locals before entering user code. A nested call to another cached
+wrapper may update the shared engine DATA places, but the outer continuation
+still writes its own cache and releases its own view. This does not copy or
+freeze the referenced objects and does not restore shared DATA on return.
 
 The interruption mechanisms are different. Haskell masks cache bookkeeping and
 restores the caller's masking state around the action. LMX uses one Message owner

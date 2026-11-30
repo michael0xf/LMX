@@ -166,12 +166,16 @@ FxSeqAny:
     return: int
     any:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 0
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
@@ -184,12 +188,16 @@ FxSeqAll:
     return: int
     all:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 1
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
@@ -202,12 +210,16 @@ FxSeqIndex:
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: FxNone\none()
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: FxSome\some(value := (i FxRecordOperands\record))
             i += 1
@@ -220,13 +232,17 @@ FxSeqCount:
     return: int
     count:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         int: matched 0
+        if: count = 0
+            return: 0
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 matched += 1
             i += 1

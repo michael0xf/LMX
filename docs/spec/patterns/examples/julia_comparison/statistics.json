@@ -1,6 +1,6 @@
 {
   "suite": "julia",
-  "edition": "2026-11-27",
+  "edition": "2026-11-30",
   "metrics": "Full-source Unicode code points; whitespace by str.isspace; comments and Throws retained.",
   "legacy_lmx_role": "functional compatibility mirror only",
   "totals": {
@@ -20,10 +20,10 @@
     },
     "implementation": {
       "LMX": {
-        "characters_with_whitespace": 20786,
-        "characters_without_whitespace": 12902,
-        "nonblank_lines": 648,
-        "utf8_bytes": 20786
+        "characters_with_whitespace": 22416,
+        "characters_without_whitespace": 13895,
+        "nonblank_lines": 701,
+        "utf8_bytes": 22416
       },
       "Julia": {
         "characters_with_whitespace": 11305,
@@ -39,10 +39,10 @@
     "foreign": 2752
   },
   "shared_lmx": {
-    "characters_with_whitespace": 21890,
-    "characters_without_whitespace": 14540,
-    "nonblank_lines": 798,
-    "utf8_bytes": 21943
+    "characters_with_whitespace": 22326,
+    "characters_without_whitespace": 14851,
+    "nonblank_lines": 809,
+    "utf8_bytes": 22379
   },
   "rows": [
     {
@@ -590,10 +590,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Упорядоченные обходы, предикаты и свёртки",
-      "characters_with_whitespace": 7179,
-      "characters_without_whitespace": 4615,
-      "nonblank_lines": 254,
-      "utf8_bytes": 7179
+      "characters_with_whitespace": 8452,
+      "characters_without_whitespace": 5397,
+      "nonblank_lines": 295,
+      "utf8_bytes": 8452
     },
     {
       "id": "JI01",
@@ -650,10 +650,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Сортировка, уникальность и группировка",
-      "characters_with_whitespace": 4089,
-      "characters_without_whitespace": 2181,
-      "nonblank_lines": 121,
-      "utf8_bytes": 4089
+      "characters_with_whitespace": 4446,
+      "characters_without_whitespace": 2392,
+      "nonblank_lines": 133,
+      "utf8_bytes": 4446
     },
     {
       "id": "JI04",

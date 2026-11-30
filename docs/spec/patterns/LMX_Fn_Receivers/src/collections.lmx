@@ -13,13 +13,17 @@ FxMap:
     return: @
     map:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback transform
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            result[i] := FxApply\apply(transform; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            result[i] := FxApply\apply(callback; FxOne\make(item))
             i += 1
         return: result
 
@@ -30,14 +34,18 @@ FxFilter:
     return: @
     filter:
         throws: copy(FxThrows\traversal)
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        @: info FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
         int: used 0
+        if: count = 0
+            return: result
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: flagRecord FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: flagRecord FxApply\apply(callback; FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
             int: flag \flagRecord
             if: flag != 0
@@ -55,13 +63,17 @@ FxFold:
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: accumulator seed
+        if: count = 0
+            return: accumulator
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             i += 1
         return: accumulator
 
@@ -99,17 +111,22 @@ FxZipWith:
     return: @
     zipWith:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        int: count length(first)
-        if: length(second) < count
-            count := length(second)
+        @: leftItems first
+        @: rightItems second
+        FxSeqInfo\get(leftItems)
+        FxSeqInfo\get(rightItems)
+        int: count length(leftItems)
+        if: length(rightItems) < count
+            count := length(rightItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback combine
         int: i 0
         while: i < count
-            @: leftValue FxSeqRead\read(first; i)
-            @: rightValue FxSeqRead\read(second; i)
-            result[i] := FxApply\apply(combine; FxTwo\make(leftValue; rightValue))
+            @: leftValue FxSeqRead\read(leftItems; i)
+            @: rightValue FxSeqRead\read(rightItems; i)
+            result[i] := FxApply\apply(callback; FxTwo\make(leftValue; rightValue))
             i += 1
         return: result
 
@@ -121,18 +138,22 @@ FxScan:
     return: @
     scan:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
         @: info FxSeqInfo\get(result)
         int: total FxSeqSize\sum(count; 1; info\maxLength)
         sys\resize(result; total)
         @: accumulator seed
         result[0] := accumulator
+        if: count = 0
+            return: result
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             result[i + 1] := accumulator
             i += 1
         return: result
@@ -144,13 +165,17 @@ FxTraverse:
     return: @
     traverse:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: FxSome\some(value := result)
+        @: callback next
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: record FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: record FxApply\apply(callback; FxOne\make(item))
             @FxMaybe: answer record
             if: answer\present = 0
                 return: answer
@@ -208,18 +233,25 @@ FxGroupBy:
     return: @
     groupBy:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
+        if: count = 0
+            return: result
+        @: projectKey keyOf
+        @: equalKey 0
+        if: count > 1
+            equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: key FxProjectValue\get(item; keyOf)
+            @: item FxSeqRead\read(sourceItems; i)
+            @: key FxProjectValue\get(item; projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; sameKey)
+                int: flag FxValueSame\test(candidate\key; key; equalKey)
                 if: flag != 0
                     group := candidate
                     break

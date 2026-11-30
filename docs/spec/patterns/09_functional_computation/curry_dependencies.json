@@ -73,18 +73,18 @@
     "FxLambdaStages"
   ],
   "all_required": {
-    "characters": 15576,
-    "characters_with_whitespace": 23546,
-    "nonblank_lines": 832,
-    "utf8_bytes": 23599,
-    "sha256": "8fe54623f9db5af87cdf9fc5bcecf26df58ba708dd78c382c704d25d49d1eb76"
+    "characters": 15885,
+    "characters_with_whitespace": 23969,
+    "nonblank_lines": 842,
+    "utf8_bytes": 24022,
+    "sha256": "ab63973a55cccbc33058f8da3bfa622e52c5afdf268b7d7f1f542b22e7b87c8e"
   },
   "additional_to_partial": {
-    "characters": 1526,
-    "characters_with_whitespace": 2123,
-    "nonblank_lines": 62,
-    "utf8_bytes": 2123,
-    "sha256": "6e951af57e7198a37ee1302812f53937510afa9af5ee11fde7dfb1de5665f5be"
+    "characters": 1604,
+    "characters_with_whitespace": 2223,
+    "nonblank_lines": 64,
+    "utf8_bytes": 2223,
+    "sha256": "8eff824ceaff7a752069a1658182db43ee74f004952dd7828c93128834d46e57"
   },
   "variants": {
     "procedural": {
@@ -322,11 +322,11 @@
     {
       "name": "FxLambdaMiddleEngine",
       "path": "../LMX_Fn_Receivers/src/generic_functions.lmx",
-      "characters": 329,
-      "characters_with_whitespace": 428,
-      "nonblank_lines": 11,
-      "utf8_bytes": 428,
-      "sha256": "c39fca845734a9e1dc0a15e5f951266b59858cec3bc0b47f15256645a87c8377"
+      "characters": 407,
+      "characters_with_whitespace": 528,
+      "nonblank_lines": 13,
+      "utf8_bytes": 528,
+      "sha256": "9b779f1081abcd2fe409083dc80034589c000848bd13cb7c195e9fb6134dd175"
     },
     {
       "name": "FxLambdaStages",
@@ -511,11 +511,11 @@
     {
       "name": "FxSequenceDifference",
       "path": "../LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-      "characters": 558,
-      "characters_with_whitespace": 895,
-      "nonblank_lines": 29,
-      "utf8_bytes": 895,
-      "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266"
+      "characters": 789,
+      "characters_with_whitespace": 1218,
+      "nonblank_lines": 37,
+      "utf8_bytes": 1218,
+      "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c"
     },
     {
       "name": "FxSignatures",

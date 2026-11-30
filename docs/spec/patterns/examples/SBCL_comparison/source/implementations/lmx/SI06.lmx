@@ -13,20 +13,22 @@ FxMemoEngine:
     return: @
     run:
         throws: copy(FxThrows\snapshot) FxPredicate
-        @: key FxFrameSnapshot\snapshot(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: key FxFrameSnapshot\snapshot(activeFrame)
         int: i 0
-        while: i < length(state\entries)
-            @FxMemoEntry: entry state\entries[i]
-            if: FxValueSame\test(entry\key; key; state\sameKey) != 0
+        while: i < length(activeState\entries)
+            @FxMemoEntry: entry activeState\entries[i]
+            if: FxValueSame\test(entry\key; key; activeState\sameKey) != 0
                 return: entry\value
             i += 1
-        @: value FxFrameApply\apply(frame)
+        @: value FxFrameApply\apply(activeFrame)
         @: entry (copy(FxMemoEntry))
         entry\key := key
         entry\value := value
-        int: count length(state\entries)
-        sys\resize(state\entries; count + 1)
-        state\entries[count] := entry
+        int: count length(activeState\entries)
+        sys\resize(activeState\entries; count + 1)
+        activeState\entries[count] := entry
         return: value
 
 FxMemo:

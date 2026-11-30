@@ -1,5 +1,7 @@
 # L2/L3 developer instruction
 
+**DATA-frame contract, 2026-11-30.** The selected CODE still takes DATA and expected arguments from its actual `parent(C)`, including `0`. At any depth a call reuses the applicable active DATA frame while retaining separate CODE locals/control/result. The existing argument mechanism runs again over these places; explicit actuals update them, omitted actuals preserve established values/descriptions, and no old DATA values are restored on return. Signatures, arity and optional inputs are unchanged; there is no requirement to supply every DATA field. Recursion uses the same rule. CODE contains no nested function declarations and does not implicitly expose non-dynamic CODE locals. [Normative contract](LMX_semantics.en.md#retained-data-frame) · [Raw graph and primitive arena records](LMX_semantics.en.md#pure-graph-and-execution).
+
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
 > **Repository note.** This file is the edition of 2026-11-21, transferred verbatim from the author's
@@ -229,12 +231,12 @@ during the initial direct pass, normal payload actuals, cleanup and continuation
 and the established distinctions between nested and neighboring handlers.
 Moving it to the common call model does not turn it into an ordinary function.
 
-## 5. Named fn and implements
+## 5. Named signatures and implements
 
-Write a named signature with two DATA-role arguments:
+Write a named signature with the ordinary `::` operand, a declaration name on the left and one whole DATA description on the right:
 
 ~~~lmx
-fn: SumSignature (int: left; int: right; return: int)
+SumSignature :: (int: left; int: right; return: int)
 ~~~
 
 The name is a constant signature declaration. The template uses the ordinary
@@ -246,12 +248,12 @@ tree. If the template contains a method subtree, that subtree is part of the
 requirement. Use a minimal template when only a minimal structural interface
 is intended.
 
-The fn branch of the same `satisfies` compares the count and ordered types
+The signature branch of the same `satisfies` compares the count and ordered types
 of explicit parameters and the presence/type of result. Parameter names,
-initializer values, and implementation trees are not fn identity keys.
+initializer values, and implementation trees are not signature identity keys.
 No separate signature-validator subsystem is introduced.
 
-A call through a fn-constrained reference uses the public signature names to
+A call through a signature-constrained reference uses the public signature names to
 select argument positions. Those positions map to the candidate's corresponding
 parameters even if its names differ. Evaluation order remains the written order;
 matching does not rename the candidate or reorder effects.
@@ -347,8 +349,7 @@ A transparent place uses the caller's actual cell; admitted writes and initializ
 
 ## 9. Visibility and evaluation timing
 
-All declarations — variables, const, named Structures and callables — are visible from their declaration onward on
-the lexical level and below; the namespace walker never looks forward, and bare names do not resolve to a later
+DATA declarations — variables, const, named Structures and callables — are visible from their declaration onward in their DATA scope and below. CODE locals remain within their activation and its nested control blocks; the namespace walker never looks forward, and bare names do not resolve to a later
 declaration. Namespace preparation does not expose future CODE locals or walk unentered branches.
 
 A nested declaration shadows the outer same-name declaration and may have a
@@ -453,8 +454,7 @@ import into the caller.
 
 The import filter remains root const declarations as defined by ordinary DATA
 reading. User Structure declarations are constant without explicit const.
-A constant name created by fn can qualify; the receiver spelling fn is not the
-imported declaration. Existing variable fields and separately nested descendants
+A constant signature name created by `Name :: DATA` can qualify; the operand spelling `::` is not the imported declaration. Existing variable fields and separately nested descendants
 do not become root imports.
 
 Merge's first explicit source is its model. Overlay and slot preservation apply
@@ -470,8 +470,7 @@ the consumer's intended material determines it.
 Arity concerns admitted sources, not output fields. All three receivers retain
 ordinary CODE-argument W/E in every placement, so a single written Structure may
 supply several sources through E. The surrounding DATA context does not disable
-that algorithm. Other receivers, such as fn and modifiers, retain their own
-DATA-argument contracts.
+that algorithm. The `::` signature operand and ordinary modifiers retain their own DATA-consuming contracts.
 
 One source-to-copy map spans each copy/merge operation. Preserve sharing, cycles,
 references and required lexical chains through that map. Do not copy every
@@ -556,7 +555,7 @@ Migration of legacy source forms is semantic:
 
 - An old separate DATA argument is not mechanically renamed to args.
 - An executable fn/sub definition becomes an ordinary Structure arrangement;
-  a fn requirement becomes `fn: name data`.
+  a signature requirement becomes `Name :: DATA`.
 - A merge with only one admitted source becomes copy; do not rewrite a single
   written `merge(S)` before W/E.
 - A result intended as one Structure is explicitly grouped.
@@ -573,7 +572,7 @@ A minimal acceptance set covers:
 | Selection | W/E ambiguity, named cursor, no speculative effects, no hidden-input selection |
 | Binding | Own values, transparent cells, fallback copies, receiving dynamic opt-in and unmarked lexical controls, lifetimes |
 | Declaration actuals | Retained DATA form without eager execution; positional supply even when the inner name matches an input; explicit outer named supply; ordinary admission; repeated step; body sees the receiving item and live source-context total |
-| Signatures | Positional types, public fn names, candidate names/defaults, whole-tree templates |
+| Signatures | Positional types, public signature names, candidate names/defaults, whole-tree templates |
 | Streams | Input count versus output count, grouping, empty output, no destination model |
 | Graph copying | Aliases, cycles, parents, per-operation maps, admitted retained branches |
 | Expressions | Prepared/raw modes, short-circuiting, demand order, repeated eval, numeric result type |

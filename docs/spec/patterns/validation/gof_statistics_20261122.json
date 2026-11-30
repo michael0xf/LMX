@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-30",
   "scope": "23 GoF primary listings; all 184 counted blocks",
   "records": [
     {
@@ -13,7 +13,7 @@
           "physical_lines": 26,
           "nonblank_lines": 25,
           "utf8_bytes": 527,
-          "sha256": "e68e9994430445e2d3845b89307cec20fd640e3bea78d19f9e5695bf41dac4f0"
+          "sha256": "b0ef6aaa71929aa24de45ef98e127cd8707e013bbb095cc18272b6b527a56c40"
         },
         "Python": {
           "characters": 363,
@@ -1144,12 +1144,12 @@
       "title": "Memento: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 333,
-          "total_characters": 562,
+          "characters": 338,
+          "total_characters": 567,
           "physical_lines": 26,
           "nonblank_lines": 26,
-          "utf8_bytes": 562,
-          "sha256": "6f3cb2e9141fb1a3c369efa5049ce815839859a64726f174f1abaadef180ef62"
+          "utf8_bytes": 567,
+          "sha256": "a6d415de624617a527176bd554d35a0d0163cef433fb0e5c1a3f6354b9dbe126"
         },
         "Python": {
           "characters": 396,
@@ -1656,7 +1656,7 @@
     "10–18": {
       "count": 9,
       "totals": {
-        "LMX": 2452,
+        "LMX": 2457,
         "Python": 2651,
         "Java": 3934,
         "C++": 2947,
@@ -1665,7 +1665,7 @@
         "Go": 3144,
         "Rust": 3279
       },
-      "reduction_python": 7.506601282534897,
+      "reduction_python": 7.317993210109397,
       "shorter_python": 4,
       "minimum_all": 3
     },
@@ -1688,7 +1688,7 @@
     "1–18": {
       "count": 18,
       "totals": {
-        "LMX": 4693,
+        "LMX": 4698,
         "Python": 5243,
         "Java": 7839,
         "C++": 5965,
@@ -1697,14 +1697,14 @@
         "Go": 6393,
         "Rust": 6725
       },
-      "reduction_python": 10.490177379362963,
+      "reduction_python": 10.394812130459663,
       "shorter_python": 10,
       "minimum_all": 8
     },
     "1–23": {
       "count": 23,
       "totals": {
-        "LMX": 6052,
+        "LMX": 6057,
         "Python": 6870,
         "Java": 9809,
         "C++": 7743,
@@ -1713,7 +1713,7 @@
         "Go": 8241,
         "Rust": 8890
       },
-      "reduction_python": 11.906841339155749,
+      "reduction_python": 11.834061135371176,
       "shorter_python": 14,
       "minimum_all": 12
     }

@@ -1,5 +1,8 @@
 # L1 Specification
 
+<a id="graph-records-and-execution"></a>
+Written receivers, operators, modifiers and expressions, including square-bracket contents, remain ordinary LMX graph Structures. They acquire their effects in the executing CODE/frame context under the selected receiver contract. Raw graph `\`/`[]` reads and writes use the ordinary Structure/Array rules without restrictions inferred merely from those semantic roles. Uninitialized and terminal primitive declarations instead refer directly to arena `{type value}` records; an uninitialized payload has zero bytes, not a numeric-zero value. All of that information remains reachable from the graph. [Representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
+
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
 L1 is the generated intermediate representation used to lower the kernel to C99. Graph-language rules belong to [L3](LMX_semantics.en.md) and [L2](L2_spec_en.md); only the C projection remains here. Current translator status and transitional hand-written L1 belong to the [implementation notes](implementation-notes.en.md).
@@ -216,7 +219,7 @@ The receiving declaration opts into dynamic lookup. An ordinary caller field nee
 
 For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Both setters and the operation methods for a declaration with no written type belong to `sys`. The interpreter at both levels and native L3 use the same checked wrappers with `satisfies` and `throws`. Native L2 calls the method core without those checks and uses the actual type to perform the action. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
-An own place uses explicit actual, then its own value/default, then permitted dynamic filling, then ordinary uninitialized-state checks. Filling an own typed or computed-type place does not make it an alias. A visible dynamic declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or retained fallback supplies its own working value. Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Dynamic lookup never extends a place's lifetime.
+An own place uses explicit actual, then its own value/default, then permitted dynamic filling, then ordinary uninitialized-state checks. Filling an own typed or computed-type place does not make it an alias. A visible dynamic declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or lexical resolution retains an active outer DATA owner’s place; only source fallback without that owner supplies an own working value ([DATA frames](#retained-data-frame)). Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Dynamic lookup never extends a place's lifetime.
 
 Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
@@ -225,10 +228,19 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 <a id="private-binding"></a>
 The former `private` receiver is removed. This anchor is retained only for migration; the current contract is [receiving dynamic](LMX_semantics.en.md#dynamic-binding). Remove old wrappers and adjust their graph paths rather than replacing them mechanically with dynamic.
 
+<a id="retained-data-frame"></a>
+### Reusing DATA while invoking CODE
+
+DATA is the selected CODE's actual `parent(C)`, possibly `0`. Every invocation has separate CODE locals/control/result. At any call depth, when the retained execution context already has an active frame for that DATA, its DATA places are reused; otherwise the ordinary call creates them. Same-level methods with the same active DATA are one example of shared argument places. A source-graph pointer alone does not share an activation across unrelated contexts or Threads.
+
+Every call repeats the existing ordinary actual-selection, evaluation, binding, admission and applicable `required` mechanism over those places. An admitted explicit actual updates the shared DATA field in the namespace/frame, not its source-graph declaration/default. An omitted actual keeps an existing value or retained computed description; it does not reinstall a source default. Default, dynamic-fill and uninitialized rules apply where no source/value is established. Signatures, arity and optional inputs are unchanged; all DATA fields need not be passed explicitly. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
+
+Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
+
 <a id="call-frame-20261115"></a>
 ### Call frame
 
-Each independent call has its own namespace. The inputs are described by the data of the selected Structure
+Each independent activation context has its own DATA places; nested calls reuse an applicable active DATA frame and keep separate CODE locals ([DATA frames](#retained-data-frame)). The inputs are described by the data of the selected Structure
 (`parent(C)`). `args` in `call` contains the explicitly supplied material. At entry the runtime only binds the arguments
 and transfers control to CODE. The body executes its reached instructions in order. An explicit value replaces
 its default source in the namespace, so that default does not execute. Ready terminal declarations use their stored
@@ -238,7 +250,7 @@ written record and does not execute its RHS. Given `@: fptr getFuncPtr()`, consu
 initializer's reference; `fptr("hello world")` then invokes the resulting callable, without treating a bare reference as
 an implicit call.
 
-In DATA and CODE all lexical names are visible from their declaration onward in their scope and below, including Structures, callables, variables, and `const`.
+DATA declarations are visible from their declaration onward in their lexical DATA scope and subordinate DATA scopes. Reached CODE locals are visible in their own activation and its nested control blocks, not captured by another called CODE Structure.
 A direct path such as `S\[i]field` from an available `S` can link to a later field during clean-graph construction.
 In CODE a declaring receiver introduces a local name when reached. A branch-local name stays within its branch.
 
@@ -265,8 +277,8 @@ Bare x and @x refer to the selected place. The own place of the frame does not d
 at entry, even before the first read: the selected value or computed description is retained; the rule is the same
 for explicit data, lexical binding, and the former dynamic binding, and it does not deep-copy
 referenced objects. The transparent caller place is the caller's place itself ([L2 §11](L2_spec_en.md#binding-caller-place)).
-`x := 0` changes the selected place: the own place of the frame writes neither to the graph nor to the caller, the transparent caller
-place writes to it at once; `D\x := 0` changes the source graph of the data.
+`x := 0` changes the selected place: an own place not shared with the caller’s DATA writes neither to the graph nor to a separate caller place, the transparent caller
+place writes to it at once; a retained outer DATA place writes directly to that active owner; `D\x := 0` changes the source graph of the data.
 For computed input `int: x next()`, @x obtains the value and the local cell's address.
 With `(@D\field)` and source `int: field getValue()`, the record of the declaration is addressed, not
 getValue()'s result: an explicit path executes nothing (the author's decision of 2026-11-17; the former rule is withdrawn).
@@ -286,7 +298,9 @@ are observed through actual aliases in execution order. [Agreed norm](LMX_semant
 <a id="binding-executors"></a>
 ### Native code, the walker and the bridge
 
-A direct native-to-native call is kept wherever the selected implementation, types and binding are known. Autofill is
+A DATA input is not necessarily a new unshared native local: an applicable active DATA frame is reused at any depth. In that case lowering must retain the established place and its immediate write visibility, using the existing place/address transport where needed. Ordinary by-value input lowering is valid only where it preserves that place contract; allocating a fresh copy and copying it back or restoring old arguments at return is not equivalent. A new actual updates the selected DATA place after ordinary admission, while omitted actuals retain its current source/value. The logical type remains `T`, CODE locals remain per-invocation, and independent contexts do not share frames merely because their source `D` pointers coincide.
+
+A direct native-to-native call is kept wherever the selected implementation, types and binding are known. For a newly created unshared own place, autofill may be
 lowered as a parameter of the same `T` as an explicit actual; the transparent caller place, as a hidden address of the
 caller's cell; the former binding (fallback) gives an own place. A common C body may be shared between modes through
 adapters, and an adapter must preserve the owner of the record and the behaviour of `@`. With identical explicit actuals

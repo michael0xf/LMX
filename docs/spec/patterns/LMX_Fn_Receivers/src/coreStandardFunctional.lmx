@@ -54,11 +54,15 @@ FxStdPrefixIndex:
     return: int
     get:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        if: length(heldItems) = 0
+            return: 0
+        @: heldAccepts accepts
         int: i 0
-        while: i < length(items)
-            @: value FxSeqRead\read(items; i)
-            @: flag FxApply\apply(accepts; FxOne\make(value))
+        while: i < length(heldItems)
+            @: value FxSeqRead\read(heldItems; i)
+            @: flag FxApply\apply(heldAccepts; FxOne\make(value))
             if: FxSeqPredicate\truth(flag) = 0
                 break
             i += 1
@@ -71,13 +75,16 @@ FxStdPrefix:
     return: @
     takeWhile:
         throws: copy(FxThrows\predicate) SequenceSize
-        return: FxStdCut\take(items; FxStdPrefixIndex\get(items; accepts))
+        @: sourceItems items
+        return: FxStdCut\take(sourceItems; FxStdPrefixIndex\get(sourceItems; accepts))
     dropWhile:
         throws: copy(FxThrows\predicate) SequenceSize
-        return: FxStdCut\drop(items; FxStdPrefixIndex\get(items; accepts))
+        @: sourceItems items
+        return: FxStdCut\drop(sourceItems; FxStdPrefixIndex\get(sourceItems; accepts))
     span:
         throws: copy(FxThrows\predicate) SequenceSize
-        return: FxStdCut\splitAt(items; FxStdPrefixIndex\get(items; accepts))
+        @: sourceItems items
+        return: FxStdCut\splitAt(sourceItems; FxStdPrefixIndex\get(sourceItems; accepts))
 
 FxStdPartition:
     @: items
@@ -86,12 +93,16 @@ FxStdPartition:
     return: @
     partition:
         throws: copy(FxThrows\sequencefixture)
-        @: yes FxSeqEmpty\make(items)
-        @: no FxSeqEmpty\make(items)
+        @: heldItems items
+        @: yes FxSeqEmpty\make(heldItems)
+        @: no FxSeqEmpty\make(heldItems)
+        if: length(heldItems) = 0
+            return: FxStdPair\make(yes; no)
+        @: heldAccepts accepts
         int: i 0
-        while: i < length(items)
-            @: value FxSeqRead\read(items; i)
-            @: flag FxApply\apply(accepts; FxOne\make(value))
+        while: i < length(heldItems)
+            @: value FxSeqRead\read(heldItems; i)
+            @: flag FxApply\apply(heldAccepts; FxOne\make(value))
             @: selected no
             if: FxSeqPredicate\truth(flag) != 0
                 selected := yes
@@ -251,22 +262,26 @@ FxStdMaybeMapEngine:
     return: @
     run:
         throws: copy(FxThrows\traversal) SequenceElement
-        FxSeqInfo\get(items)
+        @: sourceItems items
+        @: callback transform
+        int: stopMissing stopOnNone
+        int: firstResult firstOnly
+        FxSeqInfo\get(sourceItems)
         @: out FxSeqAllocate\make([]@; 0)
         int: i 0
-        while: i < length(items)
-            @: packed FxApply\apply(transform; FxOne\make(FxSeqRead\read(items; i)))
+        while: i < length(sourceItems)
+            @: packed FxApply\apply(callback; FxOne\make(FxSeqRead\read(sourceItems; i)))
             @FxMaybe: answer packed
             if: answer\present != 0
-                if: firstOnly != 0
+                if: firstResult != 0
                     return: answer
                 FxSeqPush\append(out; answer\value)
             else:
-                if: stopOnNone != 0
+                if: stopMissing != 0
                     break
             ---
             i += 1
-        if: firstOnly != 0
+        if: firstResult != 0
             return: FxNone\none()
         return: out
 
@@ -296,16 +311,19 @@ FxStdMapAccumEngine:
     return: @
     run:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        @: callback step
+        int: reverseOrder fromRight
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: out FxSeqAllocate\make([]@; count)
         @: accumulator seed
         int: i 0
         while: i < count
             int: at i
-            if: fromRight != 0
+            if: reverseOrder != 0
                 at := count - 1 - i
-            @: packed FxApply\apply(step; FxTwo\make(accumulator; FxSeqRead\read(items; at)))
+            @: packed FxApply\apply(callback; FxTwo\make(accumulator; FxSeqRead\read(sourceItems; at)))
             @FxPair: answer packed
             accumulator := answer\first
             out[at] := answer\second
@@ -335,20 +353,27 @@ FxStdGroupAdjacent:
     return: @
     groupAdjacent:
         throws: copy(FxThrows\sequencefixture)
-        FxSeqInfo\get(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
         @: out FxSeqAllocate\make([]@; 0)
+        if: length(heldItems) = 0
+            return: out
+        @: heldKeyOf keyOf
+        @: heldSameKey 0
+        if: length(heldItems) > 1
+            heldSameKey := sameKey
         @: previous 0
         @: group 0
         int: begin 0
         int: i 0
-        while: i < length(items)
-            @: key FxProjectValue\get(FxSeqRead\read(items; i); keyOf)
+        while: i < length(heldItems)
+            @: key FxProjectValue\get(FxSeqRead\read(heldItems; i); heldKeyOf)
             int: starts i = 0
             if: starts = 0
-                starts := FxValueSame\test(previous; key; sameKey) = 0
+                starts := FxValueSame\test(previous; key; heldSameKey) = 0
             if: starts != 0
                 if: i != 0
-                    group\items := FxSeqSlice\slice(items; begin; i)
+                    group\items := FxSeqSlice\slice(heldItems; begin; i)
                 group := (copy(FxGroup))
                 group\key := key
                 FxSeqPush\append(out; group)
@@ -356,7 +381,7 @@ FxStdGroupAdjacent:
             previous := key
             i += 1
         if: i != 0
-            group\items := FxSeqSlice\slice(items; begin; i)
+            group\items := FxSeqSlice\slice(heldItems; begin; i)
         return: out
 
 FxStdReplicate:
@@ -400,12 +425,16 @@ FxStdStarMap:
     return: @
     starmap:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(rows)
-        @: out FxSeqAllocate\make([]@; length(rows))
+        @: heldRows rows
+        FxSeqInfo\get(heldRows)
+        @: out FxSeqAllocate\make([]@; length(heldRows))
+        if: length(heldRows) = 0
+            return: out
+        @: heldOperation operation
         int: i 0
-        while: i < length(rows)
-            @: row FxSeqRead\read(rows; i)
-            out[i] := FxApply\apply(operation; FxSeqRecords\make(row))
+        while: i < length(heldRows)
+            @: row FxSeqRead\read(heldRows; i)
+            out[i] := FxApply\apply(heldOperation; FxSeqRecords\make(row))
             i += 1
         return: out
 
@@ -445,11 +474,15 @@ FxStdCollect:
     return: @
     collect:
         throws: copy(FxThrows\mutation) FxCallFailure
-        if: limit < -1
+        int: heldLimit limit
+        if: heldLimit < -1
             throw: SequenceSize()
         @: out FxSeqAllocate\make([]@; 0)
-        while: limit = -1 || length(out) < limit
-            @: outcome FxTry\attempt(next; ())
+        if: heldLimit = 0
+            return: out
+        @: heldNext next
+        while: heldLimit = -1 || length(out) < heldLimit
+            @: outcome FxTry\attempt(heldNext; ())
             if: outcome\ok = 0
                 if: FxEqualFields\equalFields(outcome\failure; sys\name(Stop)) != 0
                     return: out

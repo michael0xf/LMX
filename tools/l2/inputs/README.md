@@ -56,7 +56,11 @@ source-closed S8.6. See [packet222](../../../steps/witnesses/fix222-20261025/not
 | driver.list | dev/l2src_sandbox/harness | src | 0 |
 | backend.list | l1src | src/l1src | 1 |
 | tools.list | tools/l2 | tools | 8 |
-| tests.list | tests/l2 | tests | 17 |
+| tests.list | tests/l2/history/call_data_revision_2026-11-30 | tests | 17 |
+
+The November 30 migration preserved all 17 relative inputs together under
+this history root. Use the Git revision of the original run when replaying
+a dated receipt. [L2 migration map](../../../tests/l2/current/migration.json).
 
 Use a new empty STAGE. Create its checks directory and a separate fresh working
 directory for **each** language CLI execution using ordinary OS directory

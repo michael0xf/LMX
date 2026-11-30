@@ -57,13 +57,15 @@ FxCapturePrefix:
     return: @
     capture:
         throws: copy(FxThrows\capture)
-        if: length(prefix) > length(inputTypes)
+        @: sourcePrefix prefix
+        @: sourceTypes inputTypes
+        if: length(sourcePrefix) > length(sourceTypes)
             throw: FxArity()
         @: captured (copy(()))
-        sys\resize(captured; length(prefix))
+        sys\resize(captured; length(sourcePrefix))
         int: i 0
-        while: i < length(prefix)
-            captured[i] := FxCaptureOne\capture(inputTypes[i]; FxSeqRead\read(prefix; i))
+        while: i < length(sourcePrefix)
+            captured[i] := FxCaptureOne\capture(sourceTypes[i]; FxSeqRead\read(sourcePrefix; i))
             i += 1
         return: captured
 
@@ -260,7 +262,8 @@ FxPartial:
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        @: info FxKernel\signature(subject := operation)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
         int: k length(prefix)
         if: k > n
@@ -268,7 +271,7 @@ FxPartial:
         @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(operation; captured)
+        @: policy FxPrefixPolicy\make(target; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 
 FxPrefixPolicy:
@@ -480,20 +483,28 @@ FxSequenceDifference:
     return: int
     find:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        if: firstStart < 0 || secondStart < 0 || count < 0
+        @: heldFirst first
+        @: heldSecond second
+        int: heldFirstStart firstStart
+        int: heldCount count
+        int: heldSecondStart secondStart
+        FxSeqInfo\get(heldFirst)
+        FxSeqInfo\get(heldSecond)
+        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0
             throw: ReceiverIndex()
-        if: firstStart > length(first) || secondStart > length(second)
+        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)
             throw: ReceiverIndex()
-        if: count > length(first) - firstStart || count > length(second) - secondStart
+        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart
             throw: ReceiverIndex()
+        if: heldCount = 0
+            return: -1
+        @: heldSame same
         int: i 0
-        while: i < count
+        while: i < heldCount
             if: FxValueSame\test(
-                FxSeqRead\read(first; firstStart + i);
-                FxSeqRead\read(second; secondStart + i);
-                same
+                FxSeqRead\read(heldFirst; heldFirstStart + i);
+                FxSeqRead\read(heldSecond; heldSecondStart + i);
+                heldSame
             ) = 0
                 return: i
             i += 1

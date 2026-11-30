@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 617 | 1070 | 35 |
+| LMX | 737 | 1276 | 42 |
 | Perl | <span style="color:#176233"><u>568</u></span> | 827 | 26 |
 
 ## LMX
@@ -32,18 +32,25 @@ FxGroupBy:
     return: @
     groupBy:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
+        if: count = 0
+            return: result
+        @: projectKey keyOf
+        @: equalKey 0
+        if: count > 1
+            equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: key FxProjectValue\get(item; keyOf)
+            @: item FxSeqRead\read(sourceItems; i)
+            @: key FxProjectValue\get(item; projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; sameKey)
+                int: flag FxValueSame\test(candidate\key; key; equalKey)
                 if: flag != 0
                     group := candidate
                     break

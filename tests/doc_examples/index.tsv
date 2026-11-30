@@ -118,17 +118,17 @@ id	kind	places	p0	build	run	class	step_or_fix	note
 09_functional_computation__085_currying_comparision.b02	fragment	2	0	-	-	-	-	добавлен или изменён пакетом 2026-11-24; разбор: ok (Graph dfa3bc9a)
 09_functional_computation__091_maybe_container_and_bind_implementation_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 09_functional_computation__092_trampoline_container_and_runner_implementation_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-09_functional_computation__098_execute_around_implementation_comparision.b02	fragment	4	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+09_functional_computation__098_execute_around_implementation_comparision.b03	fragment	4	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 09_functional_computation__099_integer_partial_application_implementation_comparision.b02	fragment	1	0	-	-	-	-	p0 0, fable-s33-graph02
-09_functional_computation__099_integer_partial_application_implementation_comparision.b03	fragment	5	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+09_functional_computation__099_integer_partial_application_implementation_comparision.b04	fragment	5	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 09_functional_computation__CURRY_ADAPTER_VARIANT.b01	fragment	1	0	-	-	-	-	p0 0, fable-s33-graph02
-09_functional_computation__CURRY_ADAPTER_VARIANT.b05	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 09_functional_computation__CURRY_ADAPTER_VARIANT.b06	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 09_functional_computation__CURRY_ADAPTER_VARIANT.b07	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+09_functional_computation__CURRY_ADAPTER_VARIANT.b08	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 09_functional_computation__examples__lmx__variants__085_currying_core	fragment	1	0	-	-	-	-	добавлен или изменён пакетом 2026-11-24; разбор: ok (Graph dfa3bc9a)
 09_visitor_comparison.b02	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-10_algorithms__100_lower_bound_comparision.b03	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-10_algorithms__100_lower_bound_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+10_algorithms__100_lower_bound_comparision.b05	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+10_algorithms__100_lower_bound_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 10_algorithms__101_breadth_first_search_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 10_algorithms__101_breadth_first_search_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 10_algorithms__101_breadth_first_search_comparision.b07	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
@@ -165,7 +165,7 @@ id	kind	places	p0	build	run	class	step_or_fix	note
 16_prototype_comparison.b01	program	3	0	-	-	-	-	p0 0, fable-s33-graph02
 16_prototype_comparison.b02	fragment	3	0	-	-	-	-	p0 0, fable-s33-graph02
 16_prototype_comparison.b04	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-17_memento_comparison.b01	program	3	0	DP17#1: ok	DP17#1: answered 5, seen None, ожидание 59	parser-debt:21.5	21.5	DP17#1: build ok, run answered 5, seen None, ожидание 59
+17_memento_comparison.b02	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 18_bridge_comparison.b02	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 19_singleton_comparison.b01	program	3	0	DP19#1: refused 2	DP19#1: exit 1, seen None, ожидание 7	parser-debt:21.7	21.7	return: @ — шаг 21.7 (решение fable_pc)
 20_abstract_factory_comparison.b02	fragment	4	0	-	-	-	-	p0 0, fable-s33-graph02
@@ -205,6 +205,9 @@ LMX_Fn_Receivers__PUBLICATION_CONTRACT.b04	fragment	1	-	-	-	не провере�
 LMX_Fn_Receivers__PUBLICATION_CONTRACT.b05	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_Fn_Receivers__SEQUENCES_IMPLEMENTATION.b01	fragment	1	0	-	-	-	-	p0 0, fable-s33-graph02
 LMX_Fn_Receivers__TENSOR_OPERATIONS_IMPLEMENTATION.b01	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+LMX_Fn_Receivers__tests__reentry_bracket	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+LMX_Fn_Receivers__tests__reentry_map	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+LMX_Fn_Receivers__tests__reentry_once	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_examples_and_analogies.ru.b01	program	3	0	-	-	-	-	p0 0, fable-s36b-graph02
 LMX_examples_and_analogies.ru.b04	fragment	3	0	-	-	-	-	добавлен или изменён пакетом 2026-11-24; разбор: ok (Graph dfa3bc9a)
 LMX_examples_and_analogies.ru.b06	program	3	0	-	-	-	-	p0 0, fable-s36b-graph02
@@ -258,6 +261,7 @@ LMX_regression_examples.to_fable.en.b112	fragment	1	-	-	-	не проверен	
 LMX_regression_examples.to_fable.en.b113	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_regression_examples.to_fable.en.b114	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_regression_examples.to_fable.en.b115	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+LMX_regression_examples.to_fable.en.b116	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 LMX_regression_examples.to_fable.en.b13	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b15	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b16	fragment	1	0	-	-	-	-	-
@@ -283,7 +287,6 @@ LMX_regression_examples.to_fable.en.b49	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b57	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b60	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b61	fragment	1	0	-	-	-	-	-
-LMX_regression_examples.to_fable.en.b62	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b64	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b66	fragment	1	0	-	-	-	-	-
 LMX_regression_examples.to_fable.en.b67	fragment	1	0	-	-	-	-	-
@@ -340,7 +343,7 @@ examples__SBCL_comparison__S11_comparision.b05	fragment	2	-	-	-	не прове�
 examples__SBCL_comparison__S11_comparision.b06	fragment	3	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__S12_comparision.b01	fragment	2	0	-	-	-	-	p0 0, fable-s36b-graph02
 examples__SBCL_comparison__S13_comparision.b02	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__S14_comparision.b01	fragment	2	0	-	-	-	-	p0 0, fable-s36b-graph02
+examples__SBCL_comparison__S14_comparision.b02	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__S15_comparision.b02	fragment	2	0	-	-	-	-	p0 0, lmx-dev (accepted), runId -, 2026-11-25
 examples__SBCL_comparison__S15_comparision.b03	fragment	2	0	-	-	-	-	p0 0, lmx-dev (accepted), runId -, 2026-11-25
 examples__SBCL_comparison__S16_comparision.b01	fragment	2	0	-	-	-	-	p0 0, fable-s36b-graph02
@@ -360,12 +363,12 @@ examples__SBCL_comparison__S24_comparision.b03	fragment	2	-	-	-	не прове�
 examples__SBCL_comparison__S24_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__alternatives__lmx__S05_core	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__alternatives__lmx__S23_core_memoize	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__library_comparisons__SI01_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__library_comparisons__SI02_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__library_comparisons__SI03_comparision.b02	fragment	4	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__library_comparisons__SI01_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__library_comparisons__SI02_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__library_comparisons__SI03_comparision.b03	fragment	4	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__SBCL_comparison__library_comparisons__SI04_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__library_comparisons__SI06_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v04	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__library_comparisons__SI06_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v05	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__J01_comparision.b02	fragment	2	0	-	-	-	-	добавлен или изменён пакетом 2026-11-23; разбор: ok (Graph dfa3bc9a)
 examples__julia_comparison__J01_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__J02_comparision.b01	fragment	2	0	-	-	-	-	добавлен или изменён пакетом 2026-11-23; разбор: ok (Graph dfa3bc9a)
@@ -420,19 +423,19 @@ examples__julia_comparison__J26_comparision.b01	fragment	2	-	-	-	не прове
 examples__julia_comparison__J26_comparision.b02	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__J27_comparision.b01	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__J27_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-27; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__julia_comparison__library_comparisons__JI01_comparision.b02	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__julia_comparison__library_comparisons__JI01_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__library_comparisons__JI02_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__julia_comparison__library_comparisons__JI03_comparision.b02	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__julia_comparison__library_comparisons__JI04_comparision.b02	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__julia_comparison__library_comparisons__shared_dependencies.v05	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__julia_comparison__library_comparisons__JI04_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__julia_comparison__library_comparisons__shared_dependencies.v06	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__libraries__lmx__Application	fragment	1	0	-	-	-	-	-
 examples__libraries__lmx__CharacterRange	fragment	1	0	-	-	-	-	p0 0, fable-s36-graph02
 examples__libraries__lmx__Cycles	fragment	2	0	-	-	-	-	p0 0, fable-s36b-graph02
 examples__libraries__lmx__EvaluationModes	fragment	2	0	-	-	-	-	p0 0, fable-s36b-graph02
 examples__library_comparisons__h01_apply_comparision.b02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__library_comparisons__h06_pipe_comparision.b02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__library_comparisons__h07_evaluation_modes_comparision.b02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__library_comparisons__h09_iterator_comparision.b02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__library_comparisons__h07_evaluation_modes_comparision.b03	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__library_comparisons__h09_iterator_comparision.b03	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P01_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P01_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P02_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
@@ -480,11 +483,11 @@ examples__perl_comparison__P23_comparision.b02	fragment	2	0	-	-	-	-	добавл
 examples__perl_comparison__P23_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P24_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P24_comparision.b06	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__PI01_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__PI01_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__library_comparisons__PI02_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__PI04_comparision.b03	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__PI07_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__shared_dependencies.v05	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-29; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__PI04_comparision.b04	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__PI07_comparision.b05	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__shared_dependencies.v06	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-30; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__source__lmx__common__ascii	fragment	1	0	-	-	-	-	p0 0, lmx-dev (accepted), runId -, 2026-11-25
 examples__perl_comparison__source__lmx__procedural__P15.v02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился
 examples__perl_comparison__source__lmx__procedural__P16.v02	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-11-26; P0 NOT_RUN: production parser недоступен; новый текст, прежний вердикт не переносился

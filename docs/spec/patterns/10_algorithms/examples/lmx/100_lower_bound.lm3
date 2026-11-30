@@ -7,14 +7,19 @@ LowerBoundStep:
     return: int
     search:
         throws: copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws)
-        if: low >= high
-            return: low
-        int: middle low + (high - low) / 2
-        @: item FxSeqRead\read(items; middle)
-        @: flag FxApply\apply(less; FxTwo\make(item; needle))
+        int: begin low
+        int: finish high
+        if: begin >= finish
+            return: begin
+        @: sourceItems items
+        @: searchKey needle
+        @: comparator less
+        int: middle begin + (finish - begin) / 2
+        @: item FxSeqRead\read(sourceItems; middle)
+        @: flag FxApply\apply(comparator; FxTwo\make(item; searchKey))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(items; needle; less; middle + 1; high)
-        return: search(items; needle; less; low; middle)
+            return: search(sourceItems; searchKey; comparator; middle + 1; finish)
+        return: search(sourceItems; searchKey; comparator; begin; middle)
 
 LowerBound:
     @: items
@@ -23,5 +28,9 @@ LowerBound:
     return: int
     run:
         throws: copy(FxSeqInfo\get\throws) copy(LowerBoundStep\search\throws)
-        FxSeqInfo\get(items)
-        return: LowerBoundStep\search(items; needle; less; 0; length(items))
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 0
+        return: LowerBoundStep\search(sourceItems; needle; less; 0; count)

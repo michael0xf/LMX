@@ -1,6 +1,6 @@
 # LMX: все примеры
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 30 ноября 2026 года. Полные размеры листингов.
 
 ## LMX: все примеры
 
@@ -11,7 +11,7 @@
 | Haskell | 24 | 9 | 2576 | <span style="color:#176233"><u>2128</u></span> | 2794 |
 | Julia | 27 | 27 | 10104 | 5190 | <span style="color:#176233"><u>2752</u></span> |
 | Perl | 24 | 24 | 10967 | 6230 | <span style="color:#176233"><u>3963</u></span> |
-| Common Lisp (SBCL) | 24 | 23 | 6457 | 5723 | <span style="color:#176233"><u>4411</u></span> |
+| Common Lisp (SBCL) | 24 | 23 | 6478 | 5744 | <span style="color:#176233"><u>4411</u></span> |
 
 Разные наборы не образуют общий рейтинг языков. Для каждой полной пары показаны оба стиля LMX.
 
@@ -150,27 +150,27 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 
 | Набор / ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
-| Julia / JI01 | Упорядоченные обходы, предикаты и свёртки | 4615 | <span style="color:#176233"><u>2758</u></span> |
+| Julia / JI01 | Упорядоченные обходы, предикаты и свёртки | 5397 | <span style="color:#176233"><u>2758</u></span> |
 | Julia / JI02 | Границы, маски и устройство массивов | 3744 | <span style="color:#176233"><u>2529</u></span> |
 | Julia / JI03 | Изменение диапазона с сохранением target | 2362 | <span style="color:#176233"><u>1230</u></span> |
-| Julia / JI04 | Сортировка, уникальность и группировка | 2181 | <span style="color:#176233"><u>1614</u></span> |
-| Perl / PI01 | Общие последовательные коллекции | 2576 | <span style="color:#176233"><u>1387</u></span> |
+| Julia / JI04 | Сортировка, уникальность и группировка | 2392 | <span style="color:#176233"><u>1614</u></span> |
+| Perl / PI01 | Общие последовательные коллекции | 3099 | <span style="color:#176233"><u>1387</u></span> |
 | Perl / PI02 | Срез и изменение диапазона | 3401 | <span style="color:#176233"><u>1168</u></span> |
-| Perl / PI03 | Стабильная сортировка и unique | 1564 | <span style="color:#176233"><u>1174</u></span> |
-| Perl / PI04 | Группировка с произвольным ключом | 617 | <span style="color:#176233"><u>568</u></span> |
+| Perl / PI03 | Стабильная сортировка и unique | 1655 | <span style="color:#176233"><u>1174</u></span> |
+| Perl / PI04 | Группировка с произвольным ключом | 737 | <span style="color:#176233"><u>568</u></span> |
 | Perl / PI05 | Композиция записей и копирование data-графа | <span style="color:#176233"><u>71</u></span> | 1002 |
-| Perl / PI06 | Полный синхронный bracket | <span style="color:#176233"><u>297</u></span> | 454 |
-| Perl / PI07 | Построение шаблонов и операции над regex-движком | 9091 | <span style="color:#176233"><u>3999</u></span> |
-| Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 2195 | <span style="color:#176233"><u>1503</u></span> |
-| Common Lisp (SBCL) / SI02 | Короткие предикаты, первый индекс и запись значения | 1326 | <span style="color:#176233"><u>674</u></span> |
-| Common Lisp (SBCL) / SI03 | Устойчивая сортировка и первые уникальные элементы | 1564 | <span style="color:#176233"><u>1218</u></span> |
+| Perl / PI06 | Полный синхронный bracket | <span style="color:#176233"><u>403</u></span> | 454 |
+| Perl / PI07 | Построение шаблонов и операции над regex-движком | 9319 | <span style="color:#176233"><u>3999</u></span> |
+| Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 2534 | <span style="color:#176233"><u>1503</u></span> |
+| Common Lisp (SBCL) / SI02 | Короткие предикаты, первый индекс и запись значения | 1554 | <span style="color:#176233"><u>674</u></span> |
+| Common Lisp (SBCL) / SI03 | Устойчивая сортировка и первые уникальные элементы | 1655 | <span style="color:#176233"><u>1218</u></span> |
 | Common Lisp (SBCL) / SI04 | Замена диапазона и сохранение target | 1601 | <span style="color:#176233"><u>1262</u></span> |
-| Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 469 | <span style="color:#176233"><u>454</u></span> |
-| Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1032 | <span style="color:#176233"><u>508</u></span> |
+| Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 480 | <span style="color:#176233"><u>454</u></span> |
+| Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1116 | <span style="color:#176233"><u>508</u></span> |
 | Haskell / H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| Haskell / H03 | partial | 15108 | <span style="color:#176233"><u>699</u></span> |
-| Haskell / H06 | compose | 13324 | <span style="color:#176233"><u>389</u></span> |
-| Haskell / H07 | lazy, once | 13511 | <span style="color:#176233"><u>1309</u></span> |
+| Haskell / H03 | partial | 15419 | <span style="color:#176233"><u>699</u></span> |
+| Haskell / H06 | compose | 13603 | <span style="color:#176233"><u>389</u></span> |
+| Haskell / H07 | lazy, once | 13826 | <span style="color:#176233"><u>1309</u></span> |
 | Haskell / H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
 | Haskell / V02 | between | <span style="color:#176233"><u>251</u></span> | 315 |
 | Haskell / R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |
@@ -200,7 +200,7 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | S11 | APPLY: обороты и итоговый баланс | 268 | 164 | <span style="color:#176233"><u>146</u></span> | Полная пара |
 | S12 | Ключевые аргументы и значение по умолчанию | 170 | 170 | <span style="color:#176233"><u>128</u></span> | Полная пара |
 | S13 | Динамическая переменная SPECIAL | 219 | 219 | <span style="color:#176233"><u>153</u></span> | Полная пара |
-| S14 | LABELS: локальная рекурсия | 125 | 125 | <span style="color:#176233"><u>71</u></span> | Полная пара |
+| S14 | LABELS: локальная рекурсия | 146 | 146 | <span style="color:#176233"><u>71</u></span> | Полная пара |
 | S15 | MULTIPLE-VALUE-BIND: план упаковки | 199 | <span style="color:#176233"><u>163</u></span> | 166 | Полная пара |
 | S16 | DESTRUCTURING-BIND: вложенная форма | 75 | 75 | <span style="color:#176233"><u>60</u></span> | Полная пара |
 | S17 | LOOP: условное накопление | 134 | 120 | <span style="color:#176233"><u>57</u></span> | Полная пара |
@@ -211,7 +211,7 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | S22 | UNWIND-PROTECT: полный жизненный цикл | <span style="color:#176233"><u>501</u></span> | 793 | 532 | Полная пара |
 | S23 | Мемоизация через HASH-TABLE | 532 | <span style="color:#176233"><u>230</u></span> | 231 | Полная пара |
 | S24 | SBCL: очередь сообщений и отдельный поток | 435 | 576 | 251 | Аналогия |
-| Итого | — | 6457 | 5723 | <span style="color:#176233"><u>4411</u></span> | — |
+| Итого | — | 6478 | 5744 | <span style="color:#176233"><u>4411</u></span> | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 

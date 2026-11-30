@@ -25,7 +25,7 @@
       "summary_ru": "Найти первую позицию, на которой элемент перестаёт быть меньше ключа; равные значения остаются справа от границы.",
       "scenario_ru": "items — конечная random-access последовательность любого допустимого типа; needle — самостоятельное значение, необязательно того же типа. less(element, needle) — стабильный полный int-предикат без изменения inputs. Для выбранного ключа вход заранее разбит на true-префикс и false-суффикс. Возвращается индекс первой false-позиции, либо n. Отсортированность не проверяется линейным проходом; равенство вообще не вызывается. Пустой вход даёт 0 без вызова less. В LMX needle передаётся как одна готовая запись `(needle record)`; существующий FxApply допускает фактические типы элементов и ключа. Поэтому нет ограничения ни на int, ни на одинаковый тип аргументов comparator.",
       "expected_ru": "Найти первую позицию, на которой элемент перестаёт быть меньше ключа; равные значения остаются справа от границы.",
-      "lmx_notes_ru": "Обе формы выбирают один и тот же middle и дают одинаковую последовательность вызовов less. Процедурный канонический исходник размещён в общем ядре как FxLowerBound; файл в procedural — только fixture-alias, он не заменяет тело при измерении. Функциональная форма показывает самостоятельную рекурсивную реализацию без while.",
+      "lmx_notes_ru": "Обе формы выбирают один и тот же middle и дают одинаковую последовательность вызовов less. Процедурный канонический исходник размещён в общем ядре как FxLowerBound; файл в procedural — только fixture-alias, он не заменяет тело при измерении. Функциональная форма показывает самостоятельную рекурсивную реализацию без while. Перед callback обе формы явно сохраняют нужные ссылки и границы в CODE-local полях: повторный вход comparator в тот же DATA-owner не меняет продолжение внешнего поиска. Пустой диапазон LowerBoundStep возвращает сохранённую нижнюю границу до чтения items, needle и less. Верхний run при пустом Array возвращает 0 до чтения needle/less; это явная граница demand данной реализации, а не автоматическое замораживание аргументов.",
       "comparison_ru": "C++ представляет generic algorithms и явный comparator; Python — обычные упорядоченные коллекции и bisect. В основных листингах обе стороны показывают двоичный алгоритм, поэтому размер вызова готовой библиотеки не сравнивается с чужим телом.",
       "limits_ru": "Процедурная форма: O(log(n+1)) обращений к random-access входу и comparator, O(1) дополнительных значений. Функциональная форма рекурсивно сужает тот же интервал и имеет O(log(n+1)) глубину вызовов без предположения об оптимизации хвостовой рекурсии. Стоимость callback оплачивается отдельно.",
       "source": "100_lower_bound_comparision.md",
@@ -34,13 +34,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/100_lower_bound.lm3",
-          "code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        if: low >= high\n            return: low\n        int: middle low + (high - low) / 2\n        @: item FxSeqRead\\read(items; middle)\n        @: flag FxApply\\apply(less; FxTwo\\make(item; needle))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(items; needle; less; middle + 1; high)\n        return: search(items; needle; less; low; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        FxSeqInfo\\get(items)\n        return: LowerBoundStep\\search(items; needle; less; 0; length(items))\n",
+          "code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems; middle)\n        @: flag FxApply\\apply(comparator; FxTwo\\make(item; searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems; searchKey; comparator; middle + 1; finish)\n        return: search(sourceItems; searchKey; comparator; begin; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems; needle; less; 0; count)\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 609,
-            "nonblank_lines": 26,
-            "utf8_bytes": 842,
-            "sha256": "d5d087b228ec27ee43827135ab6c88cf55811ecb88c59e060aacc7906d7b2396"
+            "characters": 815,
+            "nonblank_lines": 35,
+            "utf8_bytes": 1151,
+            "sha256": "25772154984dbd5db3dff35af1a01053b7808444aa63b94bd1cb33cc683b4bb7"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/100_lower_bound.lm3",
@@ -86,18 +86,18 @@
         "procedural": {
           "contract_id": "algorithm-100",
           "source": "examples/lmx/procedural/100_lower_bound.lm3",
-          "code": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    required: items needle less\n    return: int\n    lowerBound:\n        throws: copy(FxSeqInfo\\get\\throws) copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        FxSeqInfo\\get(items)\n        int: low 0\n        int: high length(items)\n        while: low < high\n            int: middle low + (high - low) / 2\n            @: item FxSeqRead\\read(items; middle)\n            @: flag FxApply\\apply(less; FxTwo\\make(item; needle))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
+          "code": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    required: items needle less\n    return: int\n    lowerBound:\n        throws: copy(FxSeqInfo\\get\\throws) copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: low 0\n        int: high length(sourceItems)\n        if: high = 0\n            return: 0\n        @: sought needle\n        @: compare less\n        while: low < high\n            int: middle low + (high - low) / 2\n            @: item FxSeqRead\\read(sourceItems; middle)\n            @: flag FxApply\\apply(compare; FxTwo\\make(item; sought))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
           "common_sources": [],
           "closure_sources": [
             "../LMX_Fn_Receivers/src/lowerBound.lmx"
           ],
           "entry": "FxLowerBound\\lowerBound(items; needleRecord; less)",
           "metrics": {
-            "characters": 445,
-            "characters_with_whitespace": 681,
-            "nonblank_lines": 21,
-            "utf8_bytes": 681,
-            "sha256": "607073d3032ab31c27214e861ec7f667b699eedb41ac4d6d9352732b96ad2cbe"
+            "characters": 528,
+            "characters_with_whitespace": 823,
+            "nonblank_lines": 26,
+            "utf8_bytes": 823,
+            "sha256": "b9ae4ea5f674cb8e32c10409a20cb0d778e1dc89e837ced68f24a0349c0401b9"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
@@ -114,25 +114,25 @@
         "functional": {
           "contract_id": "algorithm-100",
           "source": "examples/lmx/100_lower_bound.lm3",
-          "code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        if: low >= high\n            return: low\n        int: middle low + (high - low) / 2\n        @: item FxSeqRead\\read(items; middle)\n        @: flag FxApply\\apply(less; FxTwo\\make(item; needle))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(items; needle; less; middle + 1; high)\n        return: search(items; needle; less; low; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        FxSeqInfo\\get(items)\n        return: LowerBoundStep\\search(items; needle; less; 0; length(items))\n",
+          "code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems; middle)\n        @: flag FxApply\\apply(comparator; FxTwo\\make(item; searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems; searchKey; comparator; middle + 1; finish)\n        return: search(sourceItems; searchKey; comparator; begin; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems; needle; less; 0; count)\n",
           "common_sources": [],
           "closure_sources": [
             "examples/lmx/100_lower_bound.lm3"
           ],
           "entry": "LowerBound\\run(items; needleRecord; less)",
           "metrics": {
-            "characters": 609,
-            "characters_with_whitespace": 842,
-            "nonblank_lines": 26,
-            "utf8_bytes": 842,
-            "sha256": "d5d087b228ec27ee43827135ab6c88cf55811ecb88c59e060aacc7906d7b2396"
+            "characters": 815,
+            "characters_with_whitespace": 1151,
+            "nonblank_lines": 35,
+            "utf8_bytes": 1151,
+            "sha256": "25772154984dbd5db3dff35af1a01053b7808444aa63b94bd1cb33cc683b4bb7"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/100_lower_bound.lm3",
           "entry_source_file": "examples/lmx/100_lower_bound.lm3",
-          "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        if: low >= high\n            return: low\n        int: middle low + (high - low) / 2\n        @: item FxSeqRead\\read(items; middle)\n        @: flag FxApply\\apply(less; FxTwo\\make(item; needle))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(items; needle; less; middle + 1; high)\n        return: search(items; needle; less; low; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        FxSeqInfo\\get(items)\n        return: LowerBoundStep\\search(items; needle; less; 0; length(items))\n",
+          "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(FxSeqRead\\read\\throws) copy(FxApply\\apply\\throws) copy(FxSeqPredicate\\truth\\throws)\n        int: begin low\n        int: finish high\n        if: begin >= finish\n            return: begin\n        @: sourceItems items\n        @: searchKey needle\n        @: comparator less\n        int: middle begin + (finish - begin) / 2\n        @: item FxSeqRead\\read(sourceItems; middle)\n        @: flag FxApply\\apply(comparator; FxTwo\\make(item; searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems; searchKey; comparator; middle + 1; finish)\n        return: search(sourceItems; searchKey; comparator; begin; middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(FxSeqInfo\\get\\throws) copy(LowerBoundStep\\search\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems; needle; less; 0; count)\n",
           "source_files": [
             "examples/lmx/100_lower_bound.lm3"
           ],
@@ -170,7 +170,7 @@
         "collect",
         "range"
       ],
-      "measurement_boundary": "Full algorithm bodies plus local common definitions. Generic core operations remain separately listed standard-library dependencies. No measurements recomputed.",
+      "measurement_boundary": "Full algorithm bodies plus local common definitions. Generic core operations remain separately listed standard-library dependencies; all declarations and Throws are counted.",
       "lmx_comparison_variants": [
         "procedural",
         "functional"

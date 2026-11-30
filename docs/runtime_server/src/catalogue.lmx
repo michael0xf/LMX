@@ -63,10 +63,23 @@ LmxCatalogueProblemMake:
 # Record written type absence; attach any inferred type only with its actual
 # preparation evidence. Ordinary caller fields can supply reads/autofill.
 # A direct dynamic write additionally requires dynamic on the selected source
-# declaration and the same write conditions as a lexically nested method.
+# declaration and ordinary write/admission/const/lifetime conditions.
 # Record that actual permission; do not infer it from read eligibility. Own
 # formals/locals are values, without copy-back; explicit references keep their
 # ordinary contract. No new export protocol or namespace is introduced.
+# A graph DATA owner and its live activation have different identities. Every
+# call reuses the exact active DATA owner or creates DATA when inactive.
+# Same-DATA methods and recursion share formals; CODE locals/control are separate.
+# Full argument/binding/admission processing repeats; actuals update shared
+# places, omissions retain ready values, and return does not restore/copy back.
+# Active lexical DATA ancestors remain available through arbitrary depth;
+# traversing inactive intermediate DATA does not initialize it.
+# Record an observed owner-activation relation only with runtime evidence, never
+# as a persistent frame address/capability inferred from a parent graph edge.
+# Executing CODE has no lexical function declarations and no implicit capture
+# of non-dynamic CODE locals. A returned CODE reference retains no exited frame.
+# Raw graph traversal observes modifiers/operators/bracket contents as ordinary
+# data and follows primitive/uninit links to arena records; it executes none.
 LmxCatalogueOpenFactsAPI :: (@: scope; @: observation; return: @LmxCatalogueCursor; throws: copy(LmxServerPortThrows))
 LmxCatalogueNextFactAPI :: (@LmxCatalogueCursor: cursor; return: @LmxCatalogueNext; throws: copy(LmxServerPortThrows))
 LmxCatalogueCloseFactsAPI :: (@LmxCatalogueCursor: cursor)

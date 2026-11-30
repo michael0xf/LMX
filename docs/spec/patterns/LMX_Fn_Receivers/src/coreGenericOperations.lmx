@@ -22,9 +22,13 @@ FxEquals:
     return: int
     equals:
         throws: copy(FxThrows\predicate)
-        @: a FxProjectValue\get(first; projection)
-        @: b FxProjectValue\get(second; projection)
-        return: FxValueSame\test(a; b; same)
+        @: heldFirst first
+        @: heldSecond second
+        @: heldProjection projection
+        @: heldSame same
+        @: a FxProjectValue\get(heldFirst; heldProjection)
+        @: b FxProjectValue\get(heldSecond; heldProjection)
+        return: FxValueSame\test(a; b; heldSame)
 
 FxPipe:
     @: value
@@ -33,11 +37,12 @@ FxPipe:
     return: @
     pipe:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
-        FxSeqInfo\get(stages)
+        @: heldStages stages
+        FxSeqInfo\get(heldStages)
         @: current value
         int: i 0
-        while: i < length(stages)
-            @: stage \FxSeqRead\read(stages; i)
+        while: i < length(heldStages)
+            @: stage \FxSeqRead\read(heldStages; i)
             @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
@@ -56,8 +61,10 @@ FxPipeEngine:
     return: @
     run:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
-        @: slot FxKernel\frameSlot(frame; 0; 1)
-        return: FxPipe\pipe(slot\value; state\stages)
+        @: heldState state
+        @: heldFrame frame
+        @: slot FxKernel\frameSlot(heldFrame; 0; 1)
+        return: FxPipe\pipe(slot\value; heldState\stages)
 
 FxPipeBuild:
     @: inputType
@@ -93,18 +100,26 @@ FxRetryValue:
     return: @
     retry:
         throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        if: limit < 1
+        int: heldLimit limit
+        if: heldLimit < 1
             throw: FxArity()
+        @: heldOperation operation
+        @: heldArguments arguments
+        @: heldRetryOn 0
+        @: heldDelay 0
+        if: heldLimit > 1
+            heldRetryOn := retryOn
+            heldDelay := delay
         int: attempt 1
         while: 1
-            @: result FxApply\apply(operation; arguments)
-            if: attempt = limit
+            @: result FxApply\apply(heldOperation; heldArguments)
+            if: attempt = heldLimit
                 return: result
             @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
-            if: FxSeqPredicate\truth(FxApply\apply(retryOn; retryArgs)) = 0
+            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn; retryArgs)) = 0
                 return: result
-            if: delay != 0
-                FxApply\apply(delay; FxOne\make((attempt FxRecordOperands\record)))
+            if: heldDelay != 0
+                FxApply\apply(heldDelay; FxOne\make((attempt FxRecordOperands\record)))
             attempt += 1
 
 # retry decides on ordinary results. retryCall owns declared-exception retry;

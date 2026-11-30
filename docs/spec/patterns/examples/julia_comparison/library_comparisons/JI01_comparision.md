@@ -18,13 +18,17 @@ FxMap:
     return: @
     map:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback transform
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            result[i] := FxApply\apply(transform; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            result[i] := FxApply\apply(callback; FxOne\make(item))
             i += 1
         return: result
 
@@ -35,14 +39,18 @@ FxFilter:
     return: @
     filter:
         throws: copy(FxThrows\traversal)
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        @: info FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
         int: used 0
+        if: count = 0
+            return: result
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: flagRecord FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: flagRecord FxApply\apply(callback; FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
             int: flag \flagRecord
             if: flag != 0
@@ -60,13 +68,17 @@ FxFold:
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: accumulator seed
+        if: count = 0
+            return: accumulator
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             i += 1
         return: accumulator
 
@@ -78,18 +90,22 @@ FxScan:
     return: @
     scan:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
         @: info FxSeqInfo\get(result)
         int: total FxSeqSize\sum(count; 1; info\maxLength)
         sys\resize(result; total)
         @: accumulator seed
         result[0] := accumulator
+        if: count = 0
+            return: result
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             result[i + 1] := accumulator
             i += 1
         return: result
@@ -128,17 +144,22 @@ FxZipWith:
     return: @
     zipWith:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        int: count length(first)
-        if: length(second) < count
-            count := length(second)
+        @: leftItems first
+        @: rightItems second
+        FxSeqInfo\get(leftItems)
+        FxSeqInfo\get(rightItems)
+        int: count length(leftItems)
+        if: length(rightItems) < count
+            count := length(rightItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback combine
         int: i 0
         while: i < count
-            @: leftValue FxSeqRead\read(first; i)
-            @: rightValue FxSeqRead\read(second; i)
-            result[i] := FxApply\apply(combine; FxTwo\make(leftValue; rightValue))
+            @: leftValue FxSeqRead\read(leftItems; i)
+            @: rightValue FxSeqRead\read(rightItems; i)
+            result[i] := FxApply\apply(callback; FxTwo\make(leftValue; rightValue))
             i += 1
         return: result
 
@@ -159,14 +180,18 @@ FxSeqBind:
     return: @
     bind:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: out FxSeqAllocate\make([]@; 0)
         @: info FxSeqInfo\get(out)
+        if: count = 0
+            return: out
+        @: heldNext next
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: part FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(heldItems; i)
+            @: part FxApply\apply(heldNext; FxOne\make(item))
             FxSeqInfo\get(part)
             int: before length(out)
             int: added length(part)
@@ -186,12 +211,16 @@ FxSeqAny:
     return: int
     any:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 0
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
@@ -204,12 +233,16 @@ FxSeqAll:
     return: int
     all:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 1
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
@@ -222,12 +255,16 @@ FxSeqIndex:
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: FxNone\none()
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: FxSome\some(value := (i FxRecordOperands\record))
             i += 1
@@ -240,13 +277,17 @@ FxSeqCount:
     return: int
     count:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         int: matched 0
+        if: count = 0
+            return: 0
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 matched += 1
             i += 1
@@ -418,7 +459,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 4615 | 7179 | 254 |
+| LMX | 5397 | 8452 | 295 |
 | Julia | <span style="color:#176233"><u>2758</u></span> | 3610 | 125 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

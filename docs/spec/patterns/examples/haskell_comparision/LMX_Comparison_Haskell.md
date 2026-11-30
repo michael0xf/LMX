@@ -1,6 +1,6 @@
 # LMX / Haskell
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 30 ноября 2026 года. Полные размеры листингов.
 
 ## LMX / Haskell
 
@@ -49,9 +49,9 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
 | H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| H03 | partial | 15108 | <span style="color:#176233"><u>699</u></span> |
-| H06 | compose | 13324 | <span style="color:#176233"><u>389</u></span> |
-| H07 | lazy, once | 13511 | <span style="color:#176233"><u>1309</u></span> |
+| H03 | partial | 15419 | <span style="color:#176233"><u>699</u></span> |
+| H06 | compose | 13603 | <span style="color:#176233"><u>389</u></span> |
+| H07 | lazy, once | 13826 | <span style="color:#176233"><u>1309</u></span> |
 | H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
 | V02 | between | <span style="color:#176233"><u>251</u></span> | 315 |
 | R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |

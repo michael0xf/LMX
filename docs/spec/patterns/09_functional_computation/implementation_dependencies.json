@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-30",
   "scope": "Production source definitions, static source/dependency accounting only. Kernel bridge declarations and native implementation cost are not represented as working LMX bodies.",
   "components": [
     {
@@ -680,9 +680,9 @@
         "FxAround"
       ],
       "primary": {
-        "characters": 297,
-        "lines": 14,
-        "utf8_bytes": 412
+        "characters": 403,
+        "lines": 18,
+        "utf8_bytes": 562
       },
       "shared_definitions": [
         "FxAppend",
@@ -731,10 +731,10 @@
         {
           "name": "FxAround",
           "source": "src/generic_wrappers.lmx",
-          "characters": 297,
-          "lines": 14,
-          "utf8_bytes": 412,
-          "sha256": "c328499140f86d23b1a6b6ed67cebf257115fbe245f7aa4d46eb979538c0cdb7"
+          "characters": 403,
+          "lines": 18,
+          "utf8_bytes": 562,
+          "sha256": "1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852"
         },
         {
           "name": "FxSeqAllocate",
@@ -800,9 +800,9 @@
         "FxPartial"
       ],
       "primary": {
-        "characters": 469,
-        "lines": 16,
-        "utf8_bytes": 629
+        "characters": 480,
+        "lines": 17,
+        "utf8_bytes": 651
       },
       "shared_definitions": [
         "FxAppend",
@@ -860,9 +860,9 @@
         "FxWrap"
       ],
       "shared": {
-        "characters": 14639,
-        "lines": 797,
-        "utf8_bytes": 22323
+        "characters": 14939,
+        "lines": 807,
+        "utf8_bytes": 22737
       },
       "external_or_failure_identifiers": [
         "FxArity",
@@ -927,10 +927,10 @@
         {
           "name": "FxCapturePrefix",
           "source": "src/generic_functions.lmx",
-          "characters": 307,
-          "lines": 15,
-          "utf8_bytes": 453,
-          "sha256": "0598a7a148e9a280166a14707c762489db92a8436f7b7f35b347156f575eff5c"
+          "characters": 376,
+          "lines": 17,
+          "utf8_bytes": 544,
+          "sha256": "d813b1c44b7c6c8d243c65abbbb05e7e0a7967ad9202c57e04219211fc121716"
         },
         {
           "name": "FxConcat",
@@ -1071,10 +1071,10 @@
         {
           "name": "FxPartial",
           "source": "src/generic_functions.lmx",
-          "characters": 469,
-          "lines": 16,
-          "utf8_bytes": 629,
-          "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506"
+          "characters": 480,
+          "lines": 17,
+          "utf8_bytes": 651,
+          "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
         },
         {
           "name": "FxPredicate",
@@ -1223,10 +1223,10 @@
         {
           "name": "FxSequenceDifference",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "lines": 29,
-          "utf8_bytes": 895,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266"
+          "characters": 789,
+          "lines": 37,
+          "utf8_bytes": 1218,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c"
         },
         {
           "name": "FxSignatures",
@@ -1321,9 +1321,9 @@
         "FxLambda"
       ],
       "primary": {
-        "characters": 1368,
-        "lines": 54,
-        "utf8_bytes": 1902
+        "characters": 1446,
+        "lines": 56,
+        "utf8_bytes": 2002
       },
       "shared_definitions": [
         "FxAppend",
@@ -1380,9 +1380,9 @@
         "FxWrap"
       ],
       "shared": {
-        "characters": 14208,
-        "lines": 778,
-        "utf8_bytes": 21696
+        "characters": 14439,
+        "lines": 786,
+        "utf8_bytes": 22019
       },
       "external_or_failure_identifiers": [
         "FxArity",
@@ -1591,10 +1591,10 @@
         {
           "name": "FxLambdaMiddleEngine",
           "source": "src/generic_functions.lmx",
-          "characters": 329,
-          "lines": 11,
-          "utf8_bytes": 428,
-          "sha256": "c39fca845734a9e1dc0a15e5f951266b59858cec3bc0b47f15256645a87c8377"
+          "characters": 407,
+          "lines": 13,
+          "utf8_bytes": 528,
+          "sha256": "9b779f1081abcd2fe409083dc80034589c000848bd13cb7c195e9fb6134dd175"
         },
         {
           "name": "FxLambdaStages",
@@ -1759,10 +1759,10 @@
         {
           "name": "FxSequenceDifference",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "lines": 29,
-          "utf8_bytes": 895,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266"
+          "characters": 789,
+          "lines": 37,
+          "utf8_bytes": 1218,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c"
         },
         {
           "name": "FxSignatures",
@@ -1922,14 +1922,14 @@
     "FxWrap"
   ],
   "unique_required_total": {
-    "characters": 18547,
-    "lines": 989,
-    "utf8_bytes": 27913
+    "characters": 19042,
+    "lines": 1006,
+    "utf8_bytes": 28599
   },
   "unique_shared_excluding_all_primary": {
-    "characters": 15460,
-    "lines": 843,
-    "utf8_bytes": 23520
+    "characters": 15760,
+    "lines": 853,
+    "utf8_bytes": 23934
   },
   "public_bundle": [
     {

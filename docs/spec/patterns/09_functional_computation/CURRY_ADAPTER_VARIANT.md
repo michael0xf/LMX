@@ -36,11 +36,13 @@ FxLambdaMiddleEngine:
     return: @
     run:
         throws: copy(FxThrows\retry)
-        int: k length(state\prefix)
-        @: value FxFrameRead\read(frame; 0)
-        @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
-        @: next FxAppend\append(state\prefix; FxOne\make(captured))
-        return: state\stageBuilder(operation := state\target; info := state\info; prefix := next)
+        @: activeState state
+        @: activeFrame frame
+        int: k length(activeState\prefix)
+        @: value FxFrameRead\read(activeFrame; 0)
+        @: captured FxCaptureOne\capture(activeState\info\inputTypes[k]; value)
+        @: next FxAppend\append(activeState\prefix; FxOne\make(captured))
+        return: activeState\stageBuilder(operation := activeState\target; info := activeState\info; prefix := next)
 ```
 
 ### FxLambdaStages
@@ -97,14 +99,14 @@ FxLambda:
 
 ## Полная стоимость зависимостей
 
-Уникальное транзитивное множество curry: **15576** символов. Дополнительно к partial из099: **1526** символов. Общие определения считаются один раз; стоимость native FxKernel и runtime не объявляется нулевой.
+Уникальное транзитивное множество curry: **15885** символов. Дополнительно к partial из099: **1604** символов. Общие определения считаются один раз; стоимость native FxKernel и runtime не объявляется нулевой.
 
 | Дополнительное определение | Источник | Символы | Строки |
 | --- | --- | ---: | ---: |
 | `FxCurryState` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 53 | 5 |
 | `FxFrameRead` | [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx) | 158 | 8 |
 | `FxLambda` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 162 | 7 |
-| `FxLambdaMiddleEngine` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 329 | 11 |
+| `FxLambdaMiddleEngine` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 407 | 13 |
 | `FxLambdaStages` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 824 | 31 |
 
 ## Проверка

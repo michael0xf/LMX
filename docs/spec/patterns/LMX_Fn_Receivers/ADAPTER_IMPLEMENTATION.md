@@ -1,6 +1,6 @@
 # Callable adapters: implementation proposal against the current specification
 
-**Receiver-side dynamic declarations (2026-11-29).** An unmarked receiving field/name is lexical by default. Only its `dynamic` declaration permits lookup in the caller namespace. Reading/autofill from a caller field needs no caller modifier. Direct dynamic writing to that selected caller place requires `dynamic` on the caller field and the same write, admission, const/immutable and lifetime rules as lexical access by a nested method. Own arguments and locals remain own places; there is no copy-back on return. This preserves the existing call/namespace/place mechanism and inverts only the modifier policy. `dynamic: x` is a full declaration with a computed type: in parent/DATA it contributes an ordinary formal argument, while in CODE it is an ordinary local declaration. LMX has no separate declaration with a computed type that is ineligible for dynamic binding: these properties belong to the same `dynamic` declaration. This concerns type computation, not computing the value of an explicitly typed variable. Preserve its position and real type computation; never discard that argument or substitute `@` for its type. `dynamic: int: x` retains the ordinary declared `int` place. Existing actual/default, source-owner, admission and place-ownership rules still apply. See [the normative declaration contract](../../LMX_semantics.en.md#dynamic-binding).
+**Receiver-side dynamic declarations (2026-11-29).** An unmarked receiving field/name is lexical by default. Only its `dynamic` declaration permits lookup in the caller namespace. Reading/autofill from a caller field needs no caller modifier. Direct dynamic writing to that selected caller place requires `dynamic` on the caller field and the ordinary write, admission, const/immutable and lifetime rules for that selected place. Own arguments and locals remain own places; there is no copy-back on return. This preserves the existing call/namespace/place mechanism and inverts only the modifier policy. `dynamic: x` is a full declaration with a computed type: in parent/DATA it contributes an ordinary formal argument, while in CODE it is an ordinary local declaration. LMX has no separate declaration with a computed type that is ineligible for dynamic binding: these properties belong to the same `dynamic` declaration. This concerns type computation, not computing the value of an explicitly typed variable. Preserve its position and real type computation; never discard that argument or substitute `@` for its type. `dynamic: int: x` retains the ordinary declared `int` place. Existing actual/default, source-owner, admission and place-ownership rules still apply. See [the normative declaration contract](../../LMX_semantics.en.md#dynamic-binding).
 
 
 **Status, 2026-11-22:** concrete LMX algorithms are supplied; the five call-phase hooks must be connected to the real kernel. No LMX kernel was included or executed. This is an implementation attempt, not a claim that the runtime acceptance matrix passes.
@@ -58,9 +58,93 @@ A source-preserving adapter has one explicit binding point: preparation of its g
 
 This is a split of the **same selected call**, not a new search that jumps over arbitrary callers. Calls which an engine subsequently makes to a predicate, sink, handler, outer function or reached uncurry stage are additional ordinary calls. They use their actual reached call chain, with service inputs passed explicitly and receiving dynamic declarations preserved. A pre-existing A → B → C forwarding chain remains a chain; the adapter does not collect all descendants' free names, turn fallback copies into aliases or recover an outer place by ignoring an unmarked receiving declaration.
 
-The full target namespace retains captured inputs even when they disappear from the public residual signature. For `F(x; y := expression depending on x)` and a captured `x = 5`, a demanded `y` is evaluated in that target activation with that `x`. Its lexical `node`, physical source links and declaration-form provenance remain original. A new invocation gets new own places; writing them changes neither the source default nor future invocations.
+The full target namespace retains captured inputs even when they disappear from the public residual signature. For `F(x; y := expression depending on x)` and a captured `x = 5`, a demanded `y` is evaluated in that target activation with that `x`. Its lexical `node`, physical source links and declaration-form provenance remain original. A new inactive DATA owner receives a new frame; a call whose exact DATA owner is already active reuses that owner's places. Explicit actuals update those shared places and omission preserves ready retained values. The source graph default remains unchanged; CODE locals, control and result are specific to each call.
 
 The builder must reuse ordinary call preparation, not create a second expanded executable graph. The generated owner/DATA/CODE is real graph data for the new callable. Policy contains graph references and explicit captured values and is retained in the generated owner's ordinary `inputPolicy` field. It is not hidden in a native field. The pending activation contains ordinary places, bindings and call transport, not a copied program graph or global closure environment.
+
+### DATA activation identity and lexical ancestors
+
+`D = parent(C)` is the actual DATA of the entered CODE, including `D = 0`.
+Graph identity and activation identity are separate. A call reuses an already
+active frame of its exact DATA owner; otherwise it creates a DATA frame. Methods
+with that same DATA and recursive calls share its places. Each CODE entry has
+separate locals, control, cleanup and result.
+
+Every entry performs full actual evaluation, W/E selection, binding, admission
+and required checks. Explicit actuals update shared DATA places in the
+namespace/frame, not fields of the raw source graph; an omitted
+actual keeps a ready retained value without replaying its source default.
+Uninitialized or still-unreceived positions follow the ordinary default and
+dynamic rules on demand. Writes remain visible to the suspended caller directly;
+there is no restore/copy-back phase. An old value needed after a nested call must
+be saved explicitly in a CODE local before that call.
+
+When a call enters CODE in deeper DATA, it retains the active frames of the
+callee's strict lexical DATA ancestors at any depth. An external lexical field
+uses its owner's live place, not a new copy of its initializer. Traversing an
+inactive intermediate DATA neither activates it nor runs its initializers.
+The selected graph occurrence and activation identify the owner; the name or
+native entry address alone cannot identify a retained frame. Receiver-side
+dynamic overlay remains a separate ordinary binding rule.
+
+There are no lexical function declarations inside executing CODE, so ordinary
+non-dynamic CODE locals cannot become a callee's hidden environment. A returned
+CODE reference does not retain an exited activation. `partial` stores explicitly
+captured values; the generated owner stores `state` and `inputPolicy` explicitly
+in the graph. The call hooks preserve the ordinary retained ancestor relation
+for the live call; they do not publish it as a persistent closure or an arbitrary
+frame capability. [Normative DATA-frame rule](../../LMX_semantics.en.md#retained-data-frame).
+
+### Callback reentry and explicit CODE locals
+
+The common nesting rule reuses the active frame through the current CODE level
+and deeper calls, except the part local to each CODE entry. DATA retention is a
+case of that rule. A callback may enter the same helper with another `state`,
+`frame`, input Array or operation. Those explicit actuals update its shared
+DATA places in the namespace/frame. The suspended helper must therefore keep
+the references and scalar loop controls it needs after that callback in its
+own CODE locals. It must not expect old formals to be restored on return.
+
+The algorithms now make these reads explicit. For example, `FxLazyEngine`
+retains `activeState` and `activeFrame`, so a nested invocation of another
+`once` wrapper cannot redirect the outer cache write. Collection loops retain
+their source and callback references; prepared Array and Regex algorithms
+retain their current context or cursor. These are ordinary local declarations,
+not a hidden snapshot performed by every call. A retained reference keeps the
+same target: the source graph is not copied, frozen or protected by implicit
+copy-on-write. Existing constraints on mutation of traversed Arrays and matcher
+contexts continue to apply.
+
+Each local initializer is a real demand point. Ready internal service/context
+references need no traversal of their contents. Public computed controls are
+read where the LMX body says: controls needed across a callback are retained
+before entering it. This can demand a later control earlier than the former
+body did; it is an explicit library contract, not a change to ordinary language
+argument processing or a claim of identical effect order for deferred controls.
+Empty collection paths, zero collection limits and invalid count guards still
+avoid reading callback fields that their branch never uses. When an algorithm
+can make a comparison or another attempt, its equality/retry controls are kept
+before the first callback that could reenter that algorithm.
+
+`FxAround\around` has an explicit four-read boundary: `acquire`, `release`,
+`action`, then `arguments` are retained in CODE locals before acquisition.
+Reading `arguments` retains that reference; it does not traverse the elements.
+A failure while demanding any of these controls occurs before `acquire`, so
+neither acquisition nor cleanup runs. A failed acquisition installs no cleanup.
+After successful acquisition the local `resourceArgs` belongs to this CODE
+entry and `finally` calls the retained release operation exactly once on the
+success and action-failure paths. Nested brackets keep their own resource and
+cleanup references. A release failure follows the existing language cleanup
+rule, including its effect on an already pending failure. The earlier body
+read release/action/arguments after acquisition; that deferred-control order
+has deliberately changed and must be tested as such.
+
+The provider also keeps one incoming-actual/transport/result view per CODE
+invocation. Shared DATA does not merge two live `currentCall` views or turn the
+outer received-actual record into the inner record. Library locals keep the
+correct borrowed view until its ordinary release; they do not prolong it beyond
+the owning invocation. Reentry fixtures are specification observations until
+the real provider and all four interpreter/native routes execute them.
 
 ## 3. Five narrow phase hooks
 
@@ -76,7 +160,7 @@ The original signature, graph-building, ready-call and named-failure bridges rem
 
 The builder receives the policy and connects it to its ordinary preparation entry. This is the material integration work still required in the kernel. Merely installing empty methods with these names does not implement the package. The smallest useful implementation can retain the existing preparation result and selected namespace, expose their input-place access, and invoke the existing body-entry continuation. The same entry serves known native call sites directly; it need not allocate generic entry structures when ordinary lowering already has registers/slots.
 
-`currentCall` is only valid for the owner of the active generated invocation. A caller cannot submit an arbitrary context. Frames are borrowed Message-local service records. They cannot be copied, serialized, transferred to another Message, used after release or entered twice. The ordinary wrapper exit releases its own frame even on a cache hit; `FxInvokeEntries` uses `finally` to release frames it prepares.
+`currentCall` is only valid for the owner of the active generated invocation. A caller cannot submit an arbitrary context. Frames are borrowed Message-local service records. They cannot be copied, serialized, transferred to another Message, used after release or entered twice. The ordinary wrapper exit releases its own frame even on a cache hit; `FxInvokeEntries` uses `finally` to release frames it prepares. Releasing a child invocation does not release an active outer DATA owner; its places remain live until that owner exits.
 
 ## 4. Actual forms, demand and predicates
 
@@ -86,7 +170,7 @@ A predicate needs to be able to read one accepted target input without forcing i
 
 The kernel provider must support the place entry through its existing preparation mechanism, preserving demanded reads, ordinary receiving admission, selected place ownership, omission and lifetime. This remains [pending integration gate PA01](tests/ADAPTER_ACCEPTANCE.md#place-actual-integration), not a behavior established by these LMX records. No new public operation or lazy Array type is introduced. A source or actual containing a declaration Structure keeps that structural value and the accepted-form/body execution contract; it does not bypass admission to a primitive input by executing its initializer.
 
-The callee still has its own places and admission. Under the required provider contract, a demanded place read may compute the target default once, while an ignored place entry does not compute it. A predicate's assignment to its own formal does not automatically become a write to the source input; shared reference targets and explicitly chosen transparent bindings keep their normal rules.
+Place ownership follows the ordinary exact-DATA-owner rule and admission. Under the required provider contract, a demanded place read may compute the target default once, while an ignored place entry does not compute it. Passing a value to a different DATA owner does not by itself alias the source input. If predicate and source use the same already active DATA owner, they use those same frame places directly; shared reference targets and explicitly chosen transparent bindings likewise retain their ordinary write rules.
 
 `guard` and `contract` therefore share one prepared source call with pre/body/post observation. A rejected precondition never enters the source body. A successful precondition can demand an input; the body later sees that same selected input state. Postconditions run after the body and receive its real result as one additional ready actual, if the source has a result. Previously ready primitive actuals retain their received values for pre/post observation, as in the earlier vector implementation; an assignment to F's own formal does not rewrite that input record. Reference targets remain shared. For a newly supported omitted/deferred input, ordinary demand occurs through its selected source declaration; the wrapper does not compute a hypothetical initial value before a body assignment merely to manufacture an old snapshot.
 
@@ -130,7 +214,7 @@ The former independent `FxConcat`, `FxAppend` and `FxSlice` loops now delegate t
 
 `compose` preserves the inner function's input policy and then calls the outer function normally. Value `pipe` prepares an exact T→R callable through `FxPipeBuild`, applies its stages using one record engine, and returns the actual final R; it is not another composition-building alias. `predicate` preserves source inputs and only changes the result to boolean. `adapter` takes its external input policy from its actual `before` callable; the explicit contract supplies the intended outer type shape and result. Its mapped ready actuals and `after` call remain ordinary calls. `overload` has its expressly supplied own outer DATA policy; it does not steal defaults from its first candidate. Its tests and chosen branch consume selected outer places through the internal `place` transport, subject to the same pending PA01 provider requirement.
 
-`apply` accepts a ready finite Array of actual values, including a dense Array. A callback may have additional optional formals; its own rules govern missing positions. `repeat` and `retryCall` snapshot only the supplied ready actuals. Omitted tail inputs remain omitted on each fresh attempt and keep their source defaults. The snapshot does not become an eager execution of every possible target default.
+`apply` accepts a ready finite Array of actual values, including a dense Array. A callback may have additional optional formals; its own rules govern missing positions. `repeat` and `retryCall` snapshot only the supplied ready actuals. Omitted tail inputs remain omitted on every attempt and follow ordinary DATA-owner reuse/default rules: an already ready retained place is not reset to its source default. The snapshot does not become an eager execution of every possible target default.
 
 Compilation remains explicit. Newly built owner/DATA/CODE does not borrow an old incompatible native entry. Permitted graph edits and the existing `endturn`/native validity rules remain the authority. The proposal neither adds dirty-bit recompilation nor claims old call metadata stays valid across an inadmissible edit.
 

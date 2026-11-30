@@ -8,8 +8,8 @@
 
 | Section | Case families | Main observations |
 |---|---:|---|
-| [Binding, declarations, and import](#binding) | 18 | Defaults, receiver dynamic, alias/copy distinction, fn labels, repeated declaration arguments |
-| [Typing](#typing) | 7 | Physical field maps, complete models, fn contracts, behavior, nil and conversions |
+| [Binding, declarations, and import](#binding) | 18 | Defaults, receiver dynamic, alias/copy distinction, signature labels, repeated declaration arguments |
+| [Typing](#typing) | 7 | Physical field maps, complete models, callable contracts, behavior, nil and conversions |
 | [Operands and evaluation](#operands) | 18 | Prepared/raw modes, effect counts, argument boundaries, precedence, source graph |
 | [Validation and integration](#validation) | 5 | String checker, mock, catch, command/feedback, separate admission/test phases |
 | [All 23 patterns](#patterns) | 23 | Complete independent source programs and distinguishing observations |
@@ -24,7 +24,7 @@ C-01 derives the no-RHS inline-local result from lexical-by-default declarations
 
 ## 1. Authority, scope, and how to use this document
 
-This corpus updates the earlier discussions of `add5`, defaults and free inputs, nested actions, code/data roles, lexical copying, native reuse, local state, structural typing, `test`, `catch`, RegEx-like validation, mocks, and integration self-testing. It also supplies a new complete scenario for each of the 23 attached design patterns and focused cases for the integrated change requirements.
+This corpus updates the earlier discussions of `add5`, defaults and free inputs, explicit DATA-contained actions, code/data roles, lexical copying, native reuse, local state, structural typing, `test`, `catch`, RegEx-like validation, mocks, and integration self-testing. It also supplies a new complete scenario for each of the 23 attached design patterns and focused cases for the integrated change requirements.
 
 ### Governing sources
 
@@ -33,10 +33,10 @@ The normative model is the supplied `docs/` packet. The current author's operand
 | Code used below | Document / package path | Role |
 |---|---|---|
 | O / OPERAND | [LMX_semantics.en.md#operand-receiver](../LMX_semantics.en.md#operand-receiver) | Structural operand discovery, prepared/raw inputs, priorities, assignments, `sys\eval`, names |
-| B / BIND | [LMX_semantics.en.md#binding-places](../LMX_semantics.en.md#binding-places) | Binding places, receiver-side dynamic, actual parent, ordinary call, named `fn` requirements |
+| B / BIND | [LMX_semantics.en.md#binding-places](../LMX_semantics.en.md#binding-places) | Binding places, receiver-side dynamic, actual parent, ordinary call, named `Name :: DATA` requirements |
 | M / STREAM | [LMX_semantics.en.md#composition](../LMX_semantics.en.md#composition) | Ordinary CODE sources in every placement; streams, explicit grouping, one-source copy and multi-source merge |
 | BLANK | [LMX_grammar.en.md#levels](../LMX_grammar.en.md#levels) | Blank-line block completion by the common parser |
-| D / DECL | [LMX_semantics.en.md#declaration-arguments](../LMX_semantics.en.md#declaration-arguments) | Declaration arguments and their repeated execution; const-root import; fn label mapping |
+| D / DECL | [LMX_semantics.en.md#declaration-arguments](../LMX_semantics.en.md#declaration-arguments) | Declaration arguments and their repeated execution; const-root import; signature-label mapping |
 | UNINIT | [LMX_semantics.en.md#uninit-zero-payload](../LMX_semantics.en.md#uninit-zero-payload) | Code-only `uninit:T`, zero value payload, local writes versus explicit graph-fragment replacement |
 | P1 / DP1 | [LMX_Design_Patterns.en.md](LMX_Design_Patterns.en.md) | Current examples 1–9 and explanatory corrections |
 | P2 / DP2 | [LMX_Design_Patterns10-18.en.md](LMX_Design_Patterns10-18.en.md) | Current examples 10–18 |
@@ -74,18 +74,41 @@ An executable Structure uses its actual parent as data. A call does not substitu
 
 Only a receiving `dynamic` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires dynamic on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type dynamic declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible dynamic declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. Ordinary pattern helpers and mutable state use explicit arguments. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
+An executed Structure `C` has `D = parent(C)`, possibly zero. Every ordinary
+invocation reuses the active frame of its exact DATA owner or creates one
+when none is active. Same-DATA sibling methods and recursion share those
+formal places; CODE locals, control and result remain separate. Full actual
+evaluation/W/E/binding/admission/required processing repeats on every entry:
+explicit actuals update shared places and omissions keep ready retained values
+without replaying defaults. Return does not restore or copy back DATA. Save any
+earlier value needed after a nested call in an explicit CODE local first.
+Calls into deeper DATA retain active frames of the callee's lexical DATA
+ancestors at arbitrary depth; external lexical
+reads and permitted writes use those same live owner places. Traversing an
+inactive intermediate DATA does not initialize it. The source DATA node and
+its activation are distinct identities.
+
+Executing CODE contains no lexical function declarations, so a non-dynamic
+CODE local cannot be a callee's hidden lexical environment. A returned CODE
+reference does not keep a completed activation alive; G12 stores explicit
+graph state, while `partial` stores its explicit captured values. Raw graph
+`\`/`[]` access still follows ordinary Structure/Array rules and does not expose
+an activation's local bindings. See the [normative retained-DATA rule](../LMX_semantics.en.md#retained-data-frame)
+and the separate [DATA-frame fixture](../examples/data_frames/README.md).
+That additional fixture is not included in the 94 families counted above.
+
 A source primitive without a value is a code-only `uninit:T` record with `sizeof(value) = 0`: it does not contain preallocated T storage or a complete inner T record. An ordinary local assignment changes the active place only. An explicit graph assignment replaces the selected fragment, for example `{uninit_int}` with `{int 5}`. This supplies no invariant that an old raw value address survives that replacement. G13 checks these distinctions without imposing an allocation strategy.
 
-`copy` copies one admitted structural source; `merge` composes at least two. Both emit field streams using one graph-copy map per operation. A grouped result, such as `(copy(Source))` or `(merge(Model Values))`, gives one Structure before the next consumer applies its ordinary rules. Both retain the required lexical closure. Neither silently captures all locals of the calling activation or turns free names into bound formals. The receiving DATA Structure is never an implicit merge source; separate operations retain separate maps and normal DATA redeclaration behavior. `import` uses the same standard CODE source processing but selects root constant declarations by reference, including ordinary user Structures. A returned method in G12 has explicitly prepared copied state. Data copying and native-entry registration are separate operations; code-update tests use explicit compilation and a turn boundary.
+`copy` copies one admitted structural source; `merge` composes at least two. Both emit field streams using one graph-copy map per operation. A grouped result, such as `(copy(Source))` or `(merge(Model Values))`, gives one Structure before the next consumer applies its ordinary rules. Both retain the required lexical graph dependencies and parent relationships. Neither captures the calling activation's CODE locals or turns free names into bound formals. The receiving DATA Structure is never an implicit merge source; separate operations retain separate maps and normal DATA redeclaration behavior. `import` uses the same standard CODE source processing but selects root constant declarations by reference, including ordinary user Structures. A returned method in G12 has explicitly prepared copied state. Data copying and native-entry registration are separate operations; code-update tests use explicit compilation and a turn boundary.
 
-An explicitly supplied ordinary structural template keeps all its written requirements. A named `fn` requirement instead compares the ordered input types and result contract. Behavior is checked by ordinary checker code. The direct checker programs and the phase-specific cases in Q01 exercise separate parts of the documented admission process.
+An explicitly supplied ordinary structural template keeps all its written requirements. A named `Name :: DATA` requirement instead compares the ordered input types and result contract. Behavior is checked by ordinary checker code. The direct checker programs and the phase-specific cases in Q01 exercise separate parts of the documented admission process.
 
 ### Earlier discussion → current regression case
 
 | Earlier question or example | Cases |
 |---|---|
 | `add5(1; y := 25)` versus a genuine saved lexical value | B-01, B-02, G12 |
-| Nested action changing `y`; copy versus communication with the caller | B-03–B-05, P07, P10 |
+| DATA-contained action changing `y`; own copy versus dynamic caller-place access | B-03–B-05, P07, P10 |
 | `int: i findValue()` and organized code/data editing | B-07–B-08, G01–G02, G11 |
 | `uninit:T`, zero payload, `nil` versus zero, explicit graph initialization | G13, B-06, C-01, T05 |
 | Local variables and the former `dirty` discussion | B-03–B-08, G01–G02, N01, N06 |
@@ -165,7 +188,7 @@ Reject `copied\methods\contextual(1; y := 25)` as an explicit call with an unkno
 
 **Basis:** [actual parent and composition](../LMX_semantics.en.md#structural-call); [external dynamic declarations](../LMX_semantics.en.md#binding-caller-place); [receiver dynamic](../LMX_semantics.en.md#dynamic-binding); [fallback and explicit paths](../LMX_semantics.en.md#binding-fallback).
 
-### B-03 — Original nested action, now with the two deliberately different bindings
+### B-03 — DATA-contained actions with own-copy and dynamic caller-place bindings
 
 ```lmx
 Own:
@@ -195,7 +218,7 @@ Checks:
 | `Checks\own_copy()` | 0 | Own working place of `Own\step`, initially autofilled with 0 |
 | `Checks\caller_place()` | 3 | The caller's existing local `y` |
 
-`Own.y` is a dynamic formal in the actual DATA of `step`, so autofill creates an own place. `Free.y` is a visible dynamic declaration above `Action`, the actual DATA of the other `step`; that reference is external and may select the caller's place. The own-copy caller uses ordinary unmarked `int: y`; only a read supplies the new own value. The caller-place case declares its source `dynamic: int: y 0` to permit the callee to write that selected caller cell, subject to the ordinary lexical write constraints. A new dynamic declaration inside either method body would instead create an own local and would not preserve the external alias.
+`Own.y` is a dynamic formal in the actual DATA of `step`, so autofill creates an own place. `Free.y` is a visible dynamic declaration above `Action`, the actual DATA of the other `step`; that reference is external and may select the caller's place. The own-copy caller uses ordinary unmarked `int: y`; only a read supplies the new own value. The caller-place case declares its source `dynamic: int: y 0` to permit the callee to write that selected caller cell, subject to the ordinary lexical write constraints. A new dynamic declaration inside either method body would instead create an own local and would not preserve the external alias. These actions are declared in DATA; the caller-local y is reached through explicit dynamic permission, not lexical capture by a function nested inside CODE.
 
 Variant: pass `Own\step(y := 10)` from caller `y = 0`; caller remains 0. This tests ordinary explicit copy semantics separately from autofill.
 
@@ -375,7 +398,7 @@ Also compare direct `Original\read()` with the unambiguous explicit dispatcher f
 
 **Basis:** [structural call](../LMX_semantics.en.md#structural-call); [autofill](../LMX_semantics.en.md#binding-autofill); [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature).
 
-### B-10 — `fn` external labels map by position, even when candidate names are swapped
+### B-10 — Named-signature external labels map by position, even when candidate names are swapped
 
 ```lmx
 PairSignature :: (int: left; int: right; return: int)
@@ -397,7 +420,7 @@ Expect **27**, not 72. The signature's `left` is external position 1, which maps
 
 This is deliberately a noncommutative operation; addition would conceal the incorrect name-based remapping.
 
-**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies); [public labels](../LMX_semantics.en.md#fn-public-labels); [fn labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
+**Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies); [public labels](../LMX_semantics.en.md#fn-public-labels); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
 
 ### B-11 — A signature supplies type shape and public labels, not its default
 
@@ -418,11 +441,11 @@ Checks:
         int: b chosen(publicValue := 0)
         return: a * 10 + b
 ```
-Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the `fn` description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
+Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
 
 Variant with `required: dynamic: int: actualValue` and no default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
 
-**Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [fn labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
+**Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
 
 ### B-12 — Type order matters; optional positions do not vanish
 
@@ -698,7 +721,7 @@ phase-specific cases in V05/Q01; this result oracle checks the admitted program'
 permitted); [S] §7 (physical correspondence); [L2] §14
 (correspondence belongs to the reception/traversal, not a persistent arena map).
 
-### T02 — Same fn signature, different behavior
+### T02 — Same positional signature, different behavior
 
 ```lmx
 UnaryNumber :: (int: input; return: int)
@@ -731,7 +754,7 @@ BehaviorProbe:
         return: good * 10 + bad
 ```
 Run `BehaviorProbe\run()`. Expect **10**. Both reference initializations satisfy
-the same positional fn requirement: one integer input and an integer result.
+the same positional callable requirement: one integer input and an integer result.
 The methods have different formal names and different bodies. The ordinary
 checker returns 1 for the first and 0 for the second.
 
@@ -777,7 +800,7 @@ representation of its result:
 
 If an ordinary model explicitly contains a method and requirements within its
 body subtree, include them in the structural comparison. A matching pair of
-input/result types does not justify dropping that subtree. An actual `fn`
+input/result types does not justify dropping that subtree. An actual `Name :: DATA`
 requirement instead uses the positional callable rule illustrated by T02.
 
 **Scope:** current [SEM] §7 distinguishes a Consumer-derived used interface from an explicitly selected structural template. The latter retains every stated requirement. A Consumer that happens to read only `x` does not delete `y` from an explicitly supplied `Richer` model.
@@ -1267,7 +1290,7 @@ error available before effects must reject it before executing that producer.
 For the two accepted named actuals, instrument their RHS and verify written-order
 evaluation; mapping destinations must not reorder their effects.
 
-Source: [`fn` and the structural template](../LMX_semantics.en.md#fn-signature); [named and embedded assignment](../LMX_semantics.en.md#assignment-inside-expression); [declaration selection](../LMX_semantics.en.md#declaration-selection); [the call frame](../LMX_semantics.en.md#call-frame-20261115).
+Source: [Named signatures and structural templates](../LMX_semantics.en.md#fn-signature); [named and embedded assignment](../LMX_semantics.en.md#assignment-inside-expression); [declaration selection](../LMX_semantics.en.md#declaration-selection); [the call frame](../LMX_semantics.en.md#call-frame-20261115).
 
 ### OP10 — Demand evaluation performs the producing operation once
 
@@ -1444,7 +1467,7 @@ Negative cases:
 
 Source: [`sys\priority`](../LMX_semantics.en.md#expression-priority).
 
-### OP16 — Structural discovery and fn compatibility are distinct checks
+### OP16 — Structural discovery and signature compatibility are distinct checks
 
 Start with a working copy of OP01. Apply one mutation per independent fixture:
 
@@ -1454,26 +1477,26 @@ Start with a working copy of OP01. Apply one mutation per independent fixture:
 | Remove `PRIORITY` | Reject operand contract; do not assign a hidden level |
 | Set mode to 2 | Reject invalid mode |
 | Make either mandatory property unavailable as a ready constant | Reject that application before executing user arguments |
-| Rename `left/right` to `lhs/rhs` only | No structural operand role, even if a separate positional fn requirement accepts the method |
+| Rename `left/right` to `lhs/rhs` only | No structural operand role, even if a separate positional callable requirement accepts the method |
 | Keep the header but remove its result contract, then consume application as a numeric value | Header alone does not make the procedure supply an expression result |
 | Add an irrelevant extra field | Extra presence alone must not reject the minimal structural template |
 | Put a default for a missing candidate field only in the requirement template | Checking does not add the field to the candidate |
 | Explicitly compose a missing field into the actual DATA using `merge` before checking | Check the resulting real DATA; composition and conformance remain separate operations |
-| Present only an `fn` signature as the implementation | Signature gains no executable body |
+| Present only a `Name :: DATA` signature as the implementation | Signature gains no executable body |
 
-Separate positive fn test:
+Separate positive signature-admission test:
 
 ```lmx
 OperandPair :: (@: first; []@: rest; return: int)
 ```
 A candidate whose input types are `@`, then `Array<@>`, whose real names are
 `lhs/rhs`, and whose result is `int`, may satisfy this positional requirement.
-Through an accepted fn reference, `rest := makeRest(); first := makeFirst()` maps
+Through an accepted typed callable reference, `rest := makeRest(); first := makeFirst()` maps
 to positions 2 and 1 but retains that written RHS effect order. The same candidate
 does not become an operand until its actual DATA also satisfies the separate
 name-sensitive operand header. Its DATA remains its actual parent.
 
-Source: [operand header and `fn`](../LMX_semantics.en.md#operand-receiver); [`fn` signature](../LMX_semantics.en.md#fn-signature); [observations O and F](../LMX_semantics.en.md#operand-observations).
+Source: [operand header and named signatures](../LMX_semantics.en.md#operand-receiver); [named positional signature](../LMX_semantics.en.md#fn-signature); [observations O and F](../LMX_semantics.en.md#operand-observations).
 
 ### OP17 — The clean graph remains the written graph
 
@@ -1770,7 +1793,7 @@ Pricing:
         int: ordinary_again apply(4)
         return: ordinary * 100 + explicit * 10 + ordinary_again
 ```
-**Entry:** `Pricing\demo()` → **928**, encoding results **8, 12, 8**. The caller's local `operation=thrice` affects the explicit actual; it does not implicitly replace `apply`'s ready `twice` default. **Basis:** [P1] §2; binding directive §6.1.
+**Entry:** `Pricing\demo()` → **932**, encoding results **8, 12, 12**. The caller's CODE-local `operation=thrice` affects only the explicit actual. The first omission uses the ready `twice` default. The explicit second call updates operation in the common active DATA, and the third omission retains that `thrice` value. There is no restore/copy-back on return; the source graph default remains twice. A new independent demo activation repeats 932. **Basis:** [P1] §2; binding directive §6.1.
 
 ### P03 — Factory Method: retained products outlive prototype changes
 
@@ -2028,7 +2051,7 @@ Router:
         int: c dispatch(7)
         return: a * 100 + b * 10 + c
 ```
-**Entry:** `Router\demo()` → **120**, encoding **1,2,0**; final stored trace is **1212**. The first two requests enter only their first selected handler, while the final request enters both. **Basis:** [P2] §11.
+**Entry:** `Router\demo()` → **120**, encoding **1,2,0**; final stored trace is **1221**. The first two requests enter only their first selected handler. The second call explicitly swaps first/second in the common active DATA; the final call omits them and retains that order, so it visits even and then negative. **Basis:** [P2] §11.
 
 ### P12 — Composite: changing the original leaf does not change the tree
 
@@ -2165,7 +2188,7 @@ Cursor:
     set:
         node\state := value
     read:
-        return: state
+        return: node\state
     history:
         @: snapshot
         return: Cursor
@@ -2185,7 +2208,7 @@ Cursor:
         history\restore(snapshot := first)
         return: restored_second * 10 + read()
 ```
-**Entry:** `Cursor\demo()` → **84**; final source state is4. Restoring the second snapshot produces8, then the first produces4; the snapshots retain their saved4 and8 rather than following later source writes. **Basis:** [P2] §17.
+**Entry:** `Cursor\demo()` → **84**; final source state is4. Restoring the second snapshot produces8, then the first produces4; the snapshots retain their saved4 and8 rather than following later source writes. read explicitly uses node\state, the same graph place written by set/restore, instead of a previously received state value in the retained DATA frame. **Basis:** [P2] §17.
 
 ### P18 — Bridge: independently vary both selected behaviors
 
@@ -2613,7 +2636,7 @@ ReturnedMethodProbe:
         int: b plus9(1)
         return: a * 100 + b
 ```
-**Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned methods retain their respective copied lexical graphs after both factory activations have ended. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `node\saved`.
+**Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned CODE references retain their respective explicit copied graph owners after both factory activations have ended; neither retains a completed factory frame. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `node\saved`.
 
 `saved` is outside the methods' immediate input data. Consequently `plus5(1; saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The state entered the copy through the explicit `AdderPrototype\saved := increment`; `copy` did not capture the factory activation automatically.
 
@@ -2856,7 +2879,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | User operands require a private registry or an input-template result type | Ordinary method/header discovery; P23 copies the shared header and declares its concrete result once |
 | Grouping a copied stream forces its wrapper to be the source-root copy | The wrapper and copied root are distinct Structures with distinct cells; mapped shared targets and cycles remain preserved; G04/G13 |
 
-An explicitly supplied full structural template still requires its complete stated tree. A named `fn` requirement compares ordered input types and the result; a Consumer-derived used interface is a different stated requirement. These are current branches of one admission mechanism. The old load-dirty publication, source initializer replacement, automatic native clearing and fixed-Array/separate-List rules are not restored.
+An explicitly supplied full structural template still requires its complete stated tree. A named `Name :: DATA` requirement compares ordered input types and the result; a Consumer-derived used interface is a different stated requirement. These are current branches of one admission mechanism. The old load-dirty publication, source initializer replacement, automatic native clearing and fixed-Array/separate-List rules are not restored.
 
 ## Suggested implementation sequence and evidence
 

@@ -1,0 +1,14 @@
+id	kind	places	p0	build	run	class	step_or_fix	note
+#graph	-	-	label=NOT_RUN	-	-	-	-	No production execution
+data_frames__001_own_and_retained_outer	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__002_multiple_depths	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__003_sibling_branches	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__004_recursive_own_data	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__005_independent_activations	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__006_inactive_intermediate	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__007_code_local_isolation	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__008_raw_graph_modifiers	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__009_primitive_graph_records	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; PURE_GRAPH
+data_frames__010_root_without_data	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; R0_CODE
+data_frames__011_repeated_argument_binding	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT
+data_frames__012_code_local_and_raw_record	fragment	2	-	-	-	не проверен	2026-11-30	Production NOT_RUN; DATA_FRAGMENT

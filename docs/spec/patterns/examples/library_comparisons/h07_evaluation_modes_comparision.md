@@ -26,19 +26,21 @@ FxLazyEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
-        if: state\status = 2
-            return: state\value
-        if: state\status = 1
+        @: activeState state
+        @: activeFrame frame
+        if: activeState\status = 2
+            return: activeState\value
+        if: activeState\status = 1
             throw: FxLazyCycle()
         int: completed 0
         finally:
             if: completed = 0
-                state\status := 0
+                activeState\status := 0
         ---
-        state\status := 1
-        @: result FxFrameApply\apply(frame)
-        state\value := result
-        state\status := 2
+        activeState\status := 1
+        @: result FxFrameApply\apply(activeFrame)
+        activeState\value := result
+        activeState\status := 2
         completed := 1
         return: result
 
@@ -196,6 +198,12 @@ Haskell similarly retains its ordinary argument/effect sequencing. Neither
 implementation promises exactly-once external effects when an earlier attempt
 performed effects and then failed.
 
+`FxLazyEngine` explicitly retains its state and borrowed call-view references
+in CODE locals before entering user code. A nested call to another cached
+wrapper may update the shared engine DATA places, but the outer continuation
+still writes its own cache and releases its own view. This does not copy or
+freeze the referenced objects and does not restore shared DATA on return.
+
 The interruption mechanisms are different. Haskell masks cache bookkeeping and
 restores the caller's masking state around the action. LMX uses one Message owner
 lane and registered cleanup on ordinary unwinding; it has no newly invented
@@ -217,8 +225,8 @@ separate interruption models. All runtime statuses remain NOT_RUN.
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 919 | 45 | 1342 |
-| All reachable LMX source roots, counted once | 13511 | 746 | 20745 |
+| LMX entry definitions shown above | 1003 | 47 | 1448 |
+| All reachable LMX source roots, counted once | 13826 | 756 | 21174 |
 | Complete Haskell comparison module | 1309 | 35 | 1639 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

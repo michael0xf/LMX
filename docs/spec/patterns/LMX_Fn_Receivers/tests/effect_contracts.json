@@ -911,6 +911,11 @@
     "ReceiverIndex",
     "SequenceSize"
   ],
+  "FxMatrixPower\\power": [
+    "FxCallFailure",
+    "FxKernelFailure",
+    "FxTypeToken"
+  ],
   "FxMaximum\\maximum": [
     "FxKernelFailure",
     "FxRecordArity",

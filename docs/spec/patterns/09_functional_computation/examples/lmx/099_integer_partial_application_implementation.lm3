@@ -4,7 +4,8 @@ FxPartial:
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        @: info FxKernel\signature(subject := operation)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
         int: k length(prefix)
         if: k > n
@@ -12,5 +13,5 @@ FxPartial:
         @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(operation; captured)
+        @: policy FxPrefixPolicy\make(target; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)

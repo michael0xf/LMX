@@ -1,6 +1,6 @@
 {
   "suite": "sbcl",
-  "edition": "2026-11-27",
+  "edition": "2026-11-30",
   "method": "Full Unicode nonwhitespace source counts including every Throws. Both LMX styles are primary comparisons; lmx is only a functional compatibility mirror.",
   "counts": {
     "examples": 24,
@@ -13,16 +13,16 @@
   },
   "paired_totals": {
     "lmx_procedural": {
-      "characters_nonwhitespace": 6457,
-      "characters_all": 10720,
-      "nonblank_lines": 439,
-      "utf8_bytes": 10720
+      "characters_nonwhitespace": 6478,
+      "characters_all": 10756,
+      "nonblank_lines": 440,
+      "utf8_bytes": 10756
     },
     "lmx_functional": {
-      "characters_nonwhitespace": 5723,
-      "characters_all": 8475,
-      "nonblank_lines": 351,
-      "utf8_bytes": 8475
+      "characters_nonwhitespace": 5744,
+      "characters_all": 8511,
+      "nonblank_lines": 352,
+      "utf8_bytes": 8511
     },
     "foreign": {
       "characters_nonwhitespace": 4411,
@@ -31,27 +31,27 @@
       "utf8_bytes": 5852
     },
     "lmx": {
-      "characters_nonwhitespace": 5723,
-      "characters_all": 8475,
-      "nonblank_lines": 351,
-      "utf8_bytes": 8475
+      "characters_nonwhitespace": 5744,
+      "characters_all": 8511,
+      "nonblank_lines": 352,
+      "utf8_bytes": 8511
     },
-    "ratio_foreign_over_lmx_procedural": 0.6831345826235093,
-    "ratio_foreign_over_lmx_functional": 0.7707496068495544,
-    "ratio_foreign_over_lmx": 0.7707496068495544
+    "ratio_foreign_over_lmx_procedural": 0.6809200370484717,
+    "ratio_foreign_over_lmx_functional": 0.7679317548746518,
+    "ratio_foreign_over_lmx": 0.7679317548746518
   },
   "all_client_totals": {
     "lmx_procedural": {
-      "characters_nonwhitespace": 6892,
-      "characters_all": 11548,
-      "nonblank_lines": 478,
-      "utf8_bytes": 11548
+      "characters_nonwhitespace": 6913,
+      "characters_all": 11584,
+      "nonblank_lines": 479,
+      "utf8_bytes": 11584
     },
     "lmx_functional": {
-      "characters_nonwhitespace": 6299,
-      "characters_all": 9504,
-      "nonblank_lines": 397,
-      "utf8_bytes": 9504
+      "characters_nonwhitespace": 6320,
+      "characters_all": 9540,
+      "nonblank_lines": 398,
+      "utf8_bytes": 9540
     },
     "foreign": {
       "characters_nonwhitespace": 4662,
@@ -60,18 +60,18 @@
       "utf8_bytes": 6157
     },
     "lmx": {
-      "characters_nonwhitespace": 6299,
-      "characters_all": 9504,
-      "nonblank_lines": 397,
-      "utf8_bytes": 9504
+      "characters_nonwhitespace": 6320,
+      "characters_all": 9540,
+      "nonblank_lines": 398,
+      "utf8_bytes": 9540
     }
   },
   "implementation_primary_totals": {
     "lmx": {
-      "characters_nonwhitespace": 8187,
-      "characters_all": 13002,
-      "nonblank_lines": 392,
-      "utf8_bytes": 13002
+      "characters_nonwhitespace": 8940,
+      "characters_all": 14195,
+      "nonblank_lines": 429,
+      "utf8_bytes": 14195
     },
     "foreign": {
       "characters_nonwhitespace": 5619,
@@ -596,11 +596,11 @@
       "style_relation": "same_minimal_form",
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "lmx": {
-        "characters_nonwhitespace": 125,
-        "characters_all": 244,
-        "nonblank_lines": 13,
-        "utf8_bytes": 244,
-        "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+        "characters_nonwhitespace": 146,
+        "characters_all": 280,
+        "nonblank_lines": 14,
+        "utf8_bytes": 280,
+        "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
       },
       "foreign": {
         "characters_nonwhitespace": 71,
@@ -610,22 +610,22 @@
         "sha256": "9f72a1c34edeee8e033fff1cd6babdf9081c3659e21765b865451c703c3bc53f"
       },
       "lmx_procedural": {
-        "characters_nonwhitespace": 125,
-        "characters_all": 244,
-        "nonblank_lines": 13,
-        "utf8_bytes": 244,
-        "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+        "characters_nonwhitespace": 146,
+        "characters_all": 280,
+        "nonblank_lines": 14,
+        "utf8_bytes": 280,
+        "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
       },
       "lmx_functional": {
-        "characters_nonwhitespace": 125,
-        "characters_all": 244,
-        "nonblank_lines": 13,
-        "utf8_bytes": 244,
-        "sha256": "dc0d928d13fa4466db1ca497ffa6663c2a6364b38e801e10a4353761dd74635f"
+        "characters_nonwhitespace": 146,
+        "characters_all": 280,
+        "nonblank_lines": 14,
+        "utf8_bytes": 280,
+        "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
       },
-      "ratio_foreign_over_lmx_procedural": 0.568,
-      "ratio_foreign_over_lmx_functional": 0.568,
-      "ratio_foreign_over_lmx": 0.568
+      "ratio_foreign_over_lmx_procedural": 0.4863013698630137,
+      "ratio_foreign_over_lmx_functional": 0.4863013698630137,
+      "ratio_foreign_over_lmx": 0.4863013698630137
     },
     {
       "id": "S15",
@@ -1031,11 +1031,11 @@
       ],
       "dependency_role": "selected_clients",
       "lmx": {
-        "characters_nonwhitespace": 2195,
-        "characters_all": 3413,
-        "nonblank_lines": 110,
-        "utf8_bytes": 3413,
-        "sha256": "543a35314b490e6a9c7a480cc8dd798d32826a0588bf38589667b3faff62cb35"
+        "characters_nonwhitespace": 2534,
+        "characters_all": 3955,
+        "nonblank_lines": 127,
+        "utf8_bytes": 3955,
+        "sha256": "3e4a62fe28020d259375ae52cd069764a8c4e1ca1a02fe9ab9e0db71d99482be"
       },
       "foreign": {
         "characters_nonwhitespace": 1503,
@@ -1056,11 +1056,11 @@
       ],
       "dependency_role": "selected_clients",
       "lmx": {
-        "characters_nonwhitespace": 1326,
-        "characters_all": 2048,
-        "nonblank_lines": 77,
-        "utf8_bytes": 2048,
-        "sha256": "26cbd2005ff9ee0d821792d52996f87123d0433549e0ab6c9643f775fe8b5116"
+        "characters_nonwhitespace": 1554,
+        "characters_all": 2420,
+        "nonblank_lines": 89,
+        "utf8_bytes": 2420,
+        "sha256": "6280b60943dc1d4dbcd1930178d9ded25e651eca517f12748ace3c624738f98a"
       },
       "foreign": {
         "characters_nonwhitespace": 674,
@@ -1079,11 +1079,11 @@
       ],
       "dependency_role": "selected_clients",
       "lmx": {
-        "characters_nonwhitespace": 1564,
-        "characters_all": 3018,
-        "nonblank_lines": 86,
-        "utf8_bytes": 3018,
-        "sha256": "83055ff44dcc5ee67922c0be46dba423b08227b5764819881af61e8837c74a92"
+        "characters_nonwhitespace": 1655,
+        "characters_all": 3169,
+        "nonblank_lines": 91,
+        "utf8_bytes": 3169,
+        "sha256": "5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5"
       },
       "foreign": {
         "characters_nonwhitespace": 1218,
@@ -1123,11 +1123,11 @@
       ],
       "dependency_role": "selected_clients",
       "lmx": {
-        "characters_nonwhitespace": 469,
-        "characters_all": 629,
-        "nonblank_lines": 16,
-        "utf8_bytes": 629,
-        "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506"
+        "characters_nonwhitespace": 480,
+        "characters_all": 651,
+        "nonblank_lines": 17,
+        "utf8_bytes": 651,
+        "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
       },
       "foreign": {
         "characters_nonwhitespace": 454,
@@ -1145,11 +1145,11 @@
       ],
       "dependency_role": "functional_clients",
       "lmx": {
-        "characters_nonwhitespace": 1032,
-        "characters_all": 1475,
-        "nonblank_lines": 46,
-        "utf8_bytes": 1475,
-        "sha256": "d27d554cda569225d16a04b50de6412174303a9664ead6cd94e678e5bc515d66"
+        "characters_nonwhitespace": 1116,
+        "characters_all": 1581,
+        "nonblank_lines": 48,
+        "utf8_bytes": 1581,
+        "sha256": "227a1b6e614e3b125c90e8e4834b9da5b5ce00209f76a0e4a108e912494ef2d7"
       },
       "foreign": {
         "characters_nonwhitespace": 508,
@@ -1163,10 +1163,10 @@
   "alternatives": [],
   "dependency_closure": {
     "LMX": {
-      "characters_with_whitespace": 13002,
-      "characters_without_whitespace": 8187,
-      "nonblank_lines": 392,
-      "utf8_bytes": 13002
+      "characters_with_whitespace": 14195,
+      "characters_without_whitespace": 8940,
+      "nonblank_lines": 429,
+      "utf8_bytes": 14195
     },
     "Common Lisp": {
       "characters_with_whitespace": 7585,

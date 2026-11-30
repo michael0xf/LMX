@@ -493,8 +493,8 @@
       "scope": "Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxSubstitute",
-      "characters": 403,
-      "sha256": "6585ae0107b261fda1ef381f9085cfe5b4309aad93163a930be8c30e4c02ca78",
+      "characters": 524,
+      "sha256": "9e3773584c45e65d4423faf19824dd4fd984b17a0cf1d4a2fd91b202cd3fb413",
       "source_file": "src/coreStandardLisp.lmx",
       "family": "default",
       "call": {
@@ -543,7 +543,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_runtime_executed": false,
-  "source_sha256": "8c1be76d5838c5b5ae987bd53828a6ad90586b1600ea89d5be924b65b684ffc3",
+  "source_sha256": "1c6a3dfd0746ba36c86fda0aed8afd80ba25ca3099e3266386ff88f1fd92dca3",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

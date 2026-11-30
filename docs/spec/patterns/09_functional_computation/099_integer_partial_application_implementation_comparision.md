@@ -19,7 +19,8 @@ FxPartial:
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        @: info FxKernel\signature(subject := operation)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
         int: k length(prefix)
         if: k > n
@@ -27,7 +28,7 @@ FxPartial:
         @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(operation; captured)
+        @: policy FxPrefixPolicy\make(target; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 ```
 
@@ -87,7 +88,7 @@ object Partial {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 469 | 16 |
+| LMX — общая реализация | 480 | 17 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 
@@ -120,4 +121,4 @@ Both complete LMX client styles are counted in full. Foreign controls retain the
 
 ## Проверка
 
-[Проверка публикации](VALIDATION_2026-11-26.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.
+[Проверка публикации](VALIDATION_2026-11-30.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.

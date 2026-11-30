@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 9091 | 13160 | 411 |
+| LMX | 9319 | 13454 | 417 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -231,18 +231,23 @@ RxSelectAt:
     int: nonEmpty 0
     return: @
     select:
-        # whole filters the END position only; the supplied start may be nonzero.
-        @: cursor RxOpen\open(pattern; source; position; 0)
+        # heldWhole filters the END heldPosition only; the supplied start may be nonzero.
+        @: heldSource source
+        @: heldPattern pattern
+        int: heldPosition position
+        int: heldWhole whole
+        int: heldNonEmpty nonEmpty
+        @: cursor RxOpen\open(heldPattern; heldSource; heldPosition; 0)
         @: next cursor()
         while: next\present != 0
             @: candidate next\value
             int: accepted 1
-            if: whole != 0 && candidate\position != length(source\units)
+            if: heldWhole != 0 && candidate\position != length(heldSource\units)
                 accepted := 0
-            if: nonEmpty != 0 && candidate\position = position
+            if: heldNonEmpty != 0 && candidate\position = heldPosition
                 accepted := 0
             if: accepted != 0
-                return: FxSome\some(value := RxMatchMake\make(source; position; candidate))
+                return: FxSome\some(value := RxMatchMake\make(heldSource; heldPosition; candidate))
             next := cursor()
         return: FxNone\none()
 
@@ -278,29 +283,30 @@ RxFindNext:
     @: state
     return: @
     step:
-        if: state\finished != 0
+        @: heldState state
+        if: heldState\finished != 0
             return: FxNone\none()
-        int: end length(state\source\units)
-        while: state\position <= end
-            @: selected RxSelectAt\select(source := state\source; pattern := state\pattern; position := state\position; nonEmpty := state\nonEmpty)
+        int: end length(heldState\source\units)
+        while: heldState\position <= end
+            @: selected RxSelectAt\select(source := heldState\source; pattern := heldState\pattern; position := heldState\position; nonEmpty := heldState\nonEmpty)
             if: selected\present != 0
                 @: matched selected\value
                 if: matched\end > matched\begin
-                    state\position := matched\end
-                    state\nonEmpty := 0
+                    heldState\position := matched\end
+                    heldState\nonEmpty := 0
                 else:
                     if: matched\end = end
-                        state\finished := 1
+                        heldState\finished := 1
                     else:
-                        state\nonEmpty := 1
+                        heldState\nonEmpty := 1
                 ---
                 return: selected
-            state\nonEmpty := 0
-            if: state\position = end
-                state\finished := 1
+            heldState\nonEmpty := 0
+            if: heldState\position = end
+                heldState\finished := 1
                 return: FxNone\none()
-            state\position += 1
-        state\finished := 1
+            heldState\position += 1
+        heldState\finished := 1
         return: FxNone\none()
 
 RxFindAllOwner:

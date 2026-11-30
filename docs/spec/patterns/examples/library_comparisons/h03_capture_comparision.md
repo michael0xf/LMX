@@ -21,7 +21,8 @@ FxPartial:
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        @: info FxKernel\signature(subject := operation)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
         int: k length(prefix)
         if: k > n
@@ -29,7 +30,7 @@ FxPartial:
         @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(operation; captured)
+        @: policy FxPrefixPolicy\make(target; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 ```
 
@@ -95,8 +96,8 @@ capture binary first = \second -> binary first second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 469 | 16 | 629 |
-| All reachable LMX source roots, counted once | 15108 | 813 | 22953 |
+| LMX entry definitions shown above | 480 | 17 | 651 |
+| All reachable LMX source roots, counted once | 15419 | 824 | 23389 |
 | Complete Haskell comparison module | 699 | 17 | 847 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

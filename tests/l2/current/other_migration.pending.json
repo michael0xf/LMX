@@ -1,0 +1,583 @@
+{
+  "schema": "lmx-current-other-l2-2026-11-30",
+  "count": 27,
+  "production_status": "NOT_RUN",
+  "cases": [
+    {
+      "original": "tests/l2/bits/bit_mixed_refused.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/bits/bit_mixed_refused.lm2",
+      "original_sha256": "5492a2183ededde630f1884f282556d5ddf0dfe131cb9c2b309fe58ffe73c3da",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/bits/bit_mixed_refused.lm2",
+      "current_sha256": "e32a7ac31fa230efd3c95196c35d282d0995e0c49fe830ab54e91daf13509072",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run()",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Ordinary refusal of mixed int/unsigned operands for bitwise AND; a shift count is not this case.",
+      "limitations": [],
+      "expected_refusal": "Mixed numeric types for bitwise AND, under the ordinary L2 admission/operator contract.",
+      "expected_return": null
+    },
+    {
+      "original": "tests/l2/bits/bit_reference_refused.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/bits/bit_reference_refused.lm2",
+      "original_sha256": "3ea46145ee7bb4ae5b660a04a8bf5e9e849874e513fc3ff1507126f36f74ab22",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/bits/bit_reference_refused.lm2",
+      "current_sha256": "05fededa722158a28df2cf66df2298461e510d44f64bf5c171281df8cf1a692d",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run(\"x\")",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Ordinary refusal of a reference operand where integer bitwise operands are required.",
+      "limitations": [],
+      "expected_refusal": "A reference cannot be an integer bitwise operand.",
+      "expected_return": null
+    },
+    {
+      "original": "tests/l2/bits/bit_values.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/bits/bit_values.lm2",
+      "original_sha256": "c26ec45a15fbc166a88f03b2a38ee9ed9a2cfe5c5b7039d5a28f2f11cb30e31a",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/bits/bit_values.lm2",
+      "current_sha256": "a4372fa1c4b93a341e447a1c776bc3cdb65e944a877b828b7958748ffc5161d6",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run()",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Integer bitwise values, shifts with a separate count type, precedence and signed integer results.",
+      "limitations": [],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/call/status_transport.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/call/status_transport.lm2",
+      "original_sha256": "b565e648a35cdc62a78c68adb0a18eb5198f2085bab41c28a3f579fefe0bc9f2",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Direct c.LmxEntry callback status_entry is installed into graph\\native and calls the native root/walk ABI. Current generated C export names, callback entry shape and root status driver are absent; merely replacing the former declaration would invent that ABI.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_root.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_walk.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/cdoor/c_call_one_actual.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/cdoor/c_call_one_actual.lm2",
+      "original_sha256": "d4f76f553025af9010b83831e897b5c7b7d9029b9a7fb9d122f8ce7f3a81d498",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/cdoor/c_call_one_actual.lm2",
+      "current_sha256": "65a7cb34b44d2cc9012107bbd90f918e8c9e315836e8c98a03283214ff8777c3",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run()",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "One-actual C calls received by typed references, dereferenced bytes and valid cleanup.",
+      "limitations": [
+        "Requires the named C headers and symbols; strdup requires a compatible POSIX declaration. No platform execution was performed."
+      ],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/cdoor/c_call_one_actual_root.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/cdoor/c_call_one_actual_root.lm2",
+      "original_sha256": "6a4d273282643f259bfe8cc5004ee6df10fa6198f70510cc59eba3709b33c770",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/cdoor/c_call_one_actual_root.lm2",
+      "current_sha256": "a876651fad025f139c5e5a52344a69cc5731c229bd243c14272f85fe01aed8a4",
+      "source_role": "R0_CODE",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": null,
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "The same one-actual C-door calls in actual R0 CODE rather than a selected method.",
+      "limitations": [
+        "Requires the named C headers and symbols; strdup requires a compatible POSIX declaration. No platform execution was performed."
+      ],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/cdoor/define_struct_tm.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/cdoor/define_struct_tm.lm2",
+      "original_sha256": "30a34d7f9c4b5c710fba2a1a740213a9b1d2919ceae2c0b92ba57324c709b5b7",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/cdoor/define_struct_tm.lm2",
+      "current_sha256": "40ca89df02f9d1060ca9b6e31edf8ced749b4645ec91186cccd6b4ebe27c23da",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run()",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "C tagged struct reached through explicit define, sizeof and field reads/writes.",
+      "limitations": [
+        "Requires the named C headers and symbols; strdup requires a compatible POSIX declaration. No platform execution was performed."
+      ],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/child/reserve_values.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/child/reserve_values.lm2",
+      "original_sha256": "b50daddfa46690a0a41098ffb268601c7431982ad95fd53c2406acdc3189730a",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Constructs exact arena-owned c.LmxThread/Post/Schedule records and invokes a host argc/argv entry. Current allocator/child-reserve layout and ordinary R0 harness are absent; the original low-level witness is preserved instead of pretending a user DATA call verifies it.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_root.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_walk.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/lib_a.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_a.lm2",
+      "original_sha256": "54b2abdf1718c287abd735ff2447992b05bf7f836f3862016d1d48a47781eca4",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Provider state is addressed through the removed library-root convention node\\count and a --library --construct lib_a_new export. The current separately constructed module-instance/export ABI is absent. A plain DATA counter would not verify the original two-instance lifetime/isolation contract.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/lmxtool.lm2",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "tools/l2/suite.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/lib_b.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_b.lm2",
+      "original_sha256": "ffa753189bae0fca1a05d0070b569e19457934766500f01e857729bc7c178a27",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Provider state uses the old module root and the separately emitted lib_b_new constructor. The current module-instance construction/export ABI is absent, so an ordinary source-only counter is not presented as the linked-library witness.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/lmxtool.lm2",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "tools/l2/suite.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/lib_c.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_c.lm2",
+      "original_sha256": "b7e26563cb341e6bdf16e14bef5a85fc36e4f3a6ed00d223216b2ac00cd0efb0",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Tests a linked provider whose method signature intentionally differs from the consumer model. The old fn prototype and lib_c_new constructor export no longer define the current contract; requires actual current signature admission plus separate module-link ABI.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/lmxtool.lm2",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "tools/l2/suite.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/lib_m.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_m.lm2",
+      "original_sha256": "749ac8a692106e8737192e34e2b62029d859b4bac4a86ab371ed7966c65df901",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Tests separately compiled provider-owned structural and callable admission maps, including pointer writes. The current constructor/export and bound-callable inter-module admission ABI is absent. Original Node/Model fields and mismatching callable case are retained in history for implementation.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/lmxtool.lm2",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "tools/l2/suite.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/lib_owner.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_owner.lm2",
+      "original_sha256": "b5680d6803725a97aa1547a5fc5706084982043723022a77b0b40722cca11235",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Depends on four provider constructors, old forward fn prototypes, module-root state, and cross-library admission-map callbacks. Requires the actual current module/link harness; neither byte-preserved old expected values nor new DATA declarations establish those native maps.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/lmxtool.lm2",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "tools/l2/suite.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/qualified_pointer_owner.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/qualified_pointer_owner.lm2",
+      "original_sha256": "4fe67a74b25fb5dcaf4b95788691c51b02d48e842140ca745a21f277648f75f6",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Inspects c.l2_call_arena and c.lmx_range_sealed_profile before a separately compiled library call, deliberately expecting the qualified address write to refuse. Current invocation-arena export and provider-constructor ABI are absent; do not replace the refusal with an unrelated syntax failure.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_call.h.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_arena.h.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "tools/l2/lmxtool.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/lib/qualified_pointer_provider.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/lib/qualified_pointer_provider.lm2",
+      "original_sha256": "98c8320cae2b2be7f0a1e2944c246d01f9140de5c68c1b5af98ac79d490dbbd7",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/lib/qualified_pointer_provider.lm2",
+      "current_sha256": "eb0f1badbac15d79f2fde0398e5defbc1fea3c3b92de378ca6310897b40c6eb5",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": null,
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Ordinary typed model input; explicit address-taking and indirect write to the same field.",
+      "limitations": [
+        "This supplies a modern ordinary method body. Separate provider export/construction and the sealed-address owner scenario remain blocked in qualified_pointer_owner, not passed by this body."
+      ],
+      "expected_return": null,
+      "required_setup": "Prepare an admitted mutable Model object with x=1,y=2 and call Bump\\run(object) as an ordinary call; the object must then have y=3 and result=3.",
+      "expected_observations": {
+        "result": 3,
+        "model_y": 3
+      }
+    },
+    {
+      "original": "tests/l2/mail/post_transport.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/mail/post_transport.lm2",
+      "original_sha256": "d117cc22f61552a4309fdabc1450a1ff442cca7758a585692a08144af9de26d1",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Starts real native producer threads through generated c.post_produce and owns contexts through both joins. The current callback export and OS/native thread harness are absent; Message-only source would test a different behavior.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_root.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_walk.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/manager/running_values.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/manager/running_values.lm2",
+      "original_sha256": "645221232c11cb70c71291c665d1255bf9f590f06d92bf90fa74d63245fbd928",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Installs c.lane_body as c.LmxEntry and checks thread-current bindings, scheduler lane identity and native deadline handling. Current entry export/layout and argc/argv harness are absent.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_manager_running.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_process_deadline.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_walk.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/native_closure_values.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/native_closure_values.lm2",
+      "original_sha256": "0ac54a83a42aa0748911af049094191955beeffa989f8c9ccd025ee6d136bda0",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Combined 600-line native arena/reparent/root/thread ABI witness uses generated c.probe_read/c.probe_write/c.lane_body callbacks and exact c.LmxEntry. Its native closure means the kernel input/link closure, not a sanctioned CODE-local lexical capture. Current callback exports, kernel records and R0 harness are absent.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_root.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_walk.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_manager_running.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_process_deadline.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "original_sha256": "1be5e9c120b5443cedd402dcdc826448f9c140c04beb65af27d73baf8e957169",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "current_sha256": "61d394817b937588270a7ff28fdb60c5e54a6e24eea33a62ba669d5f263bb923",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run()",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Qualified independent immutable merge retains callable graph content with a real DATA parent; invoke the copied nested Apply\\run.",
+      "limitations": [
+        "The callable has an explicit nested Apply DATA owner. This replaces the removed copied fn signature field; it does not claim the old binary layout.",
+        "Composition is current: a single source uses copy; merge uses at least two. Field streams are grouped into a whole Structure, and each qualifier receives that one grouped value instead of qualifying an ungrouped stream field by field."
+      ],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "original_sha256": "0bde2d0cc584266c0236b36149b2031c1995fbc561e513e93f1b89b82f15b535",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "current_sha256": "a10bcd24a2cddc8551d17b78052500133f71518312f5f70443986d455438f05e",
+      "source_role": "DATA_FRAGMENT",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": "Check\\run()",
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Immutable merge values, a separate writable copy and unchanged original content.",
+      "limitations": [
+        "Composition is current: a single source uses copy; merge uses at least two. Field streams are grouped into a whole Structure, and each qualifier receives that one grouped value instead of qualifying an ungrouped stream field by field."
+      ],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/rr2/unit_rr2_qualified_merge_root.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_root.lm2",
+      "original_sha256": "dc61380145e112d5585cd50e5c2fb068312dd965b452f9e94e9b01c0a4bbc82c",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/rr2/unit_rr2_qualified_merge_root.lm2",
+      "current_sha256": "33f9e1fcb8bb3d2ddd7527745d3db8a6c30fa3fa42aad7588f95ed2fcd737f85",
+      "source_role": "R0_CODE",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": null,
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Qualified merge combinations in root CODE, without implicit root variable capture.",
+      "limitations": [
+        "Composition is current: a single source uses copy; merge uses at least two. Field streams are grouped into a whole Structure, and each qualifier receives that one grouped value instead of qualifying an ungrouped stream field by field."
+      ],
+      "expected_return": 7
+    },
+    {
+      "original": "tests/l2/settle/values.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/settle/values.lm2",
+      "original_sha256": "eee1e68b3ff66bd418cd2221f7515bb5454784c0845fb607cbf974160b3773f5",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Builds exact registered arena/thread/post/schedule/turn records and passes the native settle ABI. The corresponding current record layouts, functions and host driver are absent; a rewritten surface cannot validate this binary integration.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_settle.h.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_turn.h.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_arena_refs.h.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/sha/sha256_million.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/sha/sha256_million.lm2",
+      "original_sha256": "0cbaee36b55b2bd1de8b04d8e2b623a2bb0d57f23d8e54ee9f6ad02660d2483c",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Calls the same absent sha256_bytes module for one million a bytes. The original digest and historical slow-runtime observation are preserved; a current module/signature plus real run are required.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/sha256.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/sha/sha256_vectors.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/sha/sha256_vectors.lm2",
+      "original_sha256": "c079a1b4e2b56f002ce58b9c829670d965c36b123088ec8d34d63240c230f1e4",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Calls sha256_bytes supplied by the missing L2 module. No current callable DATA/signature or module link for that function is available in this snapshot; the eight exact hash vectors remain preserved, with no substituted algorithm or fabricated pass.",
+      "missing_dependencies": [
+        {
+          "path": "tools/l2/sha256.lm2",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    },
+    {
+      "original": "tests/l2/suite/entry_large.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/suite/entry_large.lm2",
+      "original_sha256": "4ce9a2230837f04320a8c2a0c601c14090519c6e1c3bbd53aa3d35022d54a903",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/suite/entry_large.lm2",
+      "current_sha256": "7675a46359f6877ddd1ab61660a8c34f647630f51a98db0a9391707c0b249d2c",
+      "source_role": "R0_CODE",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": null,
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Actual R0 result 1011 is not truncated to an OS exit byte.",
+      "limitations": [],
+      "expected_return": 1011
+    },
+    {
+      "original": "tests/l2/suite/entry_negative.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/suite/entry_negative.lm2",
+      "original_sha256": "f6fc21f4f314a4b1581ede4251107723529fe9daec9de27e96c463299e4c6f0f",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": "tests/l2/current/suite/entry_negative.lm2",
+      "current_sha256": "8ef2430b88fa34aca6f61224a919e4fd1cfa93e61cffb5affc48cf838062d7ba",
+      "source_role": "R0_CODE",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "ordinary_call": null,
+      "execution_rule": "R0_CODE executes as the actual source root, with no DATA and the last expression as its result. DATA_FRAGMENT is loaded as graph data and called only after ordinary R0/setup; it is not a host-selected entry.",
+      "preserved_intent": "Actual R0 result -12 is not mistaken for an OS process status.",
+      "limitations": [],
+      "expected_return": -12
+    },
+    {
+      "original": "tests/l2/timing/values.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/timing/values.lm2",
+      "original_sha256": "638ebaf17cb26bb5d696f663dffc36220fc8b2b7a614f48d7e7ac4649dd45af6",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "current": null,
+      "migration_status": "BLOCKED_CURRENT_ABI_OR_DEPENDENCY",
+      "blocker": "Uses native clock/schedule/deadline ports, integer-width ABI declarations and host argc. Current port definitions and ordinary R0 argument delivery are absent; a new unchecked C main or synthetic DATA root is not introduced.",
+      "missing_dependencies": [
+        {
+          "path": "l2src/lmx_clock.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_schedule.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l2src/lmx_process_deadline.lm1",
+          "present_in_snapshot": false
+        },
+        {
+          "path": "l1src/libc_abi.lm1",
+          "present_in_snapshot": false
+        }
+      ],
+      "preserved_intent": "Original exact source and historical suite expectations; full native integration scenario awaits the named dependencies."
+    }
+  ]
+}

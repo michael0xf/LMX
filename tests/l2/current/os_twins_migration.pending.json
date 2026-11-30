@@ -1,0 +1,470 @@
+{
+  "schema": "lmx-current-os-twins-2026-11-30",
+  "count": 22,
+  "production_status": "NOT_RUN",
+  "cases": [
+    {
+      "original": "tests/l2/os_twins/callable_value_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/callable_value_os.lm2",
+      "original_sha256": "3d65e98ae77a73b12a757ebe042cc8ee88ac25d4434d1cf3c445ed66644d2f9e",
+      "current": "tests/l2/current/os_twins/callable_value_os.lm2",
+      "current_sha256": "d765778e84cad981b7dee6f7f719b8654f0d9e677706f98f9256e7ecd64da656",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "callable_value",
+      "limitations": []
+    },
+    {
+      "original": "tests/l2/os_twins/callable_value_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/callable_value_unit.lm2",
+      "original_sha256": "ac4af752b6534993473ce81c8e07a46f427850d249ed1a46d80fa6ffd652398a",
+      "current": "tests/l2/current/os_twins/callable_value_unit.lm2",
+      "current_sha256": "28ce2a9b01b13484a80165934b2f396dd61d0a0474f967aa830b06b219a4bb8c",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "callable_value",
+      "limitations": []
+    },
+    {
+      "original": "tests/l2/os_twins/calls_unit_below_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/calls_unit_below_os.lm2",
+      "original_sha256": "ef0b85957a5416ea1bb2b2f09e3641f1c49d5b8e6dc63a40389b842943b2f08f",
+      "current": "tests/l2/current/os_twins/calls_unit_below_os.lm2",
+      "current_sha256": "2d9dbee740d0abc69c970e870f915e323e2388236ccc1d5858d1c42b3d6cd0e7",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "calls_unit_below",
+      "limitations": []
+    },
+    {
+      "original": "tests/l2/os_twins/calls_unit_below_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/calls_unit_below_unit.lm2",
+      "original_sha256": "9e31f0bf73ac205541d7c262fc3e968e75dfbf33c930b473a52b317cd31696cf",
+      "current": "tests/l2/current/os_twins/calls_unit_below_unit.lm2",
+      "current_sha256": "6a6ab84b475be6bf1f9e971d14d06bdddd11f7dd99f63a1457bf5f22914acd3d",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "calls_unit_below",
+      "limitations": []
+    },
+    {
+      "original": "tests/l2/os_twins/forward_header_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/forward_header_os.lm2",
+      "original_sha256": "5e65dea5b1e45310f5b240bd92251d79c55b7342fa3f8b860e59bc4487f6c75a",
+      "current": "tests/l2/current/os_twins/forward_header_os.lm2",
+      "current_sha256": "9ee3433179e94632d9ca0db9bd12f7c8e155960b14ce05ee168bfbf8e1847e0f",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "forward_header",
+      "limitations": [
+        "The removed executable forward fn header is replaced by a named signature and explicit typed callable admission. It is not a declaration/definition merge or an alias named fn.",
+        "Early CODE is reached after the containing DATA namespace is prepared. No future CODE-local is hoisted."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/forward_header_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/forward_header_unit.lm2",
+      "original_sha256": "654ef76a3253b73c5f32faf257d831ebd0aaaffdc5ceaf6f6c71a9857106855d",
+      "current": "tests/l2/current/os_twins/forward_header_unit.lm2",
+      "current_sha256": "05c55b8d39529761665fbd91153efd97cfc1033370f61cfb9fc738f493b8c881",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "forward_header",
+      "limitations": [
+        "The removed executable forward fn header is replaced by a named signature and explicit typed callable admission. It is not a declaration/definition merge or an alias named fn.",
+        "Early CODE is reached after the containing DATA namespace is prepared. No future CODE-local is hoisted."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/hidden_input_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/hidden_input_os.lm2",
+      "original_sha256": "a6d860a93b883b8b6586ae16d110200c7f0b7728f75fa4a02a8ab265d4b6e212",
+      "current": "tests/l2/current/os_twins/hidden_input_os.lm2",
+      "current_sha256": "c01d6a8b0127c21153596511ed2592b3757a1a900131120b0fe432fbf84c8dc5",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "hidden_input",
+      "limitations": [
+        "base belongs to the active OsTwin DATA, not to a local declaration in run. The deeper selected method reads its retained lexical DATA owner without dynamic."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/hidden_input_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/hidden_input_unit.lm2",
+      "original_sha256": "46f7f68860a1086d317c9b76c976e5c71e063e8ab230041c0d9098497610c255",
+      "current": "tests/l2/current/os_twins/hidden_input_unit.lm2",
+      "current_sha256": "3f2133b637aee484dc78ed6bdab32ecd034ced4fcc248d6817b17114545f383f",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "hidden_input",
+      "limitations": [
+        "base belongs to the active OsTwin DATA, not to a local declaration in run. The deeper selected method reads its retained lexical DATA owner without dynamic."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/method_above_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/method_above_os.lm2",
+      "original_sha256": "c544b7afdc2c33ed500048f6c71e914cbcd0ba8ee225425af21d5a744ce18d21",
+      "current": "tests/l2/current/os_twins/method_above_os.lm2",
+      "current_sha256": "67e70b26987cbe54e23f4dbe7d419c3db9bdea86fbe74e9e27fdf7f77fd2fdd1",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "method_above",
+      "limitations": [
+        "Early CODE is reached after the containing DATA namespace is prepared. No future CODE-local is hoisted."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/method_above_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/method_above_unit.lm2",
+      "original_sha256": "793c84e5269455f32bddd56e4b75de44213d996c6b91e5b18434a1e62fee6a23",
+      "current": "tests/l2/current/os_twins/method_above_unit.lm2",
+      "current_sha256": "ffa38333bde55c57e73e0d677e4c923e77cca48aa0f54010db67e084a5d0efdd",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "method_above",
+      "limitations": [
+        "Early CODE is reached after the containing DATA namespace is prepared. No future CODE-local is hoisted."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/named_call_below_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/named_call_below_os.lm2",
+      "original_sha256": "2b62ed9a88899ec3c52bf15d57a128c21dc22fd5e3deec9bf7d221e107b6bd5f",
+      "current": "tests/l2/current/os_twins/named_call_below_os.lm2",
+      "current_sha256": "a374aeac2f6bfe38107ba9ff202635ea8a826fb439986287fa53286a84d7c47e",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "named_call_below",
+      "limitations": []
+    },
+    {
+      "original": "tests/l2/os_twins/named_call_below_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/named_call_below_unit.lm2",
+      "original_sha256": "88725edd628be678066cd7cb3498716e8e8bb52a2762ba9175b2c6a1a5de3e4d",
+      "current": "tests/l2/current/os_twins/named_call_below_unit.lm2",
+      "current_sha256": "eab70a4652ef48c31510b8bf34afcb613a3ff4454689828bf48e8f25738adad9",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "named_call_below",
+      "limitations": []
+    },
+    {
+      "original": "tests/l2/os_twins/recursion_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/recursion_os.lm2",
+      "original_sha256": "b9c1cf45d90746b94163f3691796bd7070e085865f6494111ab3ad74ee4b27d7",
+      "current": "tests/l2/current/os_twins/recursion_os.lm2",
+      "current_sha256": "0c0d28bd28aaee1693b52f7ba58ce06ab3623f974d5e06c7018e33c4116c745f",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 13
+      },
+      "preserved_intent": "recursion",
+      "limitations": [
+        "Recursive calls repeat ordinary argument passing over reused Fact DATA. savedN is a separate non-dynamic CODE-local in each invocation."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/recursion_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/recursion_unit.lm2",
+      "original_sha256": "41342a758d4880c07eae0a85762c119b749215bb9e8a6c818163f6a7db60d7bf",
+      "current": "tests/l2/current/os_twins/recursion_unit.lm2",
+      "current_sha256": "3d07cc84d9da76d2d4ba66bc600e69a26087e4aad28413d9553b7a8e81b7890b",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "recursion",
+      "limitations": [
+        "Recursive calls repeat ordinary argument passing over reused Fact DATA. savedN is a separate non-dynamic CODE-local in each invocation."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/root_colon_above_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_colon_above_os.lm2",
+      "original_sha256": "6fcb62b60164cd5e79c52c988be109ff830c3656742d1abf288a534e3b090b8a",
+      "current": "tests/l2/current/os_twins/root_colon_above_os.lm2",
+      "current_sha256": "8ac835f7914df4e84fbb88295a9aed9640cf7a807340f1a8bb22ad01c84db07a",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "root_colon_above",
+      "limitations": [
+        "The executable call is in explicit CODE placed before the later DATA declarations; it is reached only after the containing DATA has been prepared. This fragment does not claim to be a standalone R0 launch test."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/root_colon_above_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_colon_above_unit.lm2",
+      "original_sha256": "ec75801ce2c64244d6a2f0cb3606b112dde2ec29052555c759727e0314675657",
+      "current": "tests/l2/current/os_twins/root_colon_above_unit.lm2",
+      "current_sha256": "7b6da06ee4c9bbacf384ca22dc472387da2107f7ccf1f0ff359e159f039251b9",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "root_colon_above",
+      "limitations": [
+        "The executable call is in explicit CODE placed before the later DATA declarations; it is reached only after the containing DATA has been prepared. This fragment does not claim to be a standalone R0 launch test."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/root_path_read_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
+      "original_sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
+      "current": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "current_sha256": "e43f8bf99d61961081ea807be55c7a2071e8f7ba2991d921e21eddbb6faaa483",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "root_path_read",
+      "limitations": [
+        "The CODE-local last is not captured. Only the explicitly supplied State reference is used to update shared graph state."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/root_path_read_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
+      "original_sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
+      "current": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "current_sha256": "c0c2f58c0c17f95567e371abb87fe3a1d038296c4013acedbd9206b56404c51e",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "root_path_read",
+      "limitations": [
+        "The CODE-local last is not captured. Only the explicitly supplied State reference is used to update shared graph state."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/root_vertical_above_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_vertical_above_os.lm2",
+      "original_sha256": "cc6b44317feea0545adedcb320e93b1d02adeb59e2d2a15c03a1abdd6dc5ab44",
+      "current": "tests/l2/current/os_twins/root_vertical_above_os.lm2",
+      "current_sha256": "13ba76d2803493592cd2d65278bde1766b1bad01ed9cd0560721dd19850065b4",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 8
+      },
+      "preserved_intent": "root_vertical_above",
+      "limitations": [
+        "The executable call is in explicit CODE placed before the later DATA declarations; it is reached only after the containing DATA has been prepared. This fragment does not claim to be a standalone R0 launch test."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/root_vertical_above_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_vertical_above_unit.lm2",
+      "original_sha256": "9363ef2b95501dd89936ed376b61d5b2d203a2ce41ffb3869bb0bc4b3a2f8a79",
+      "current": "tests/l2/current/os_twins/root_vertical_above_unit.lm2",
+      "current_sha256": "d8c2c0e7344cc3c4da6d781676e9a5eeab3f98f391db712cdc4bb21668f32530",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "root_vertical_above",
+      "limitations": [
+        "The executable call is in explicit CODE placed before the later DATA declarations; it is reached only after the containing DATA has been prepared. This fragment does not claim to be a standalone R0 launch test."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/sub_call_os.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/sub_call_os.lm2",
+      "original_sha256": "b1248c1c8663e369f93c9a829e5d6c55ee4493ca0327fb03028f8a834515a53c",
+      "current": "tests/l2/current/os_twins/sub_call_os.lm2",
+      "current_sha256": "53f366f1a5753248a17426ff8f955717350d3c3253e3f7d26690b0c8b2c06aed",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "win": 7,
+        "default": 9
+      },
+      "preserved_intent": "sub_call",
+      "limitations": [
+        "The procedure has no result declaration in DATA; no sub built-in is introduced."
+      ]
+    },
+    {
+      "original": "tests/l2/os_twins/sub_call_unit.lm2",
+      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/sub_call_unit.lm2",
+      "original_sha256": "21ed499f290fe8196cd9dc138e3b3ccb5ec85c9ea459c9042857838c266c267b",
+      "current": "tests/l2/current/os_twins/sub_call_unit.lm2",
+      "current_sha256": "516809f2b3649d52f6385c8d427c488277ea2a62ebc3fdd1cb3206e59da816ea",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "ordinary_call": "OsTwin\\run()",
+      "parser": "NOT_RUN",
+      "compiler": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "migration_status": "CURRENT_SOURCE_PENDING",
+      "expected_return": {
+        "all": 7
+      },
+      "preserved_intent": "sub_call",
+      "limitations": [
+        "The procedure has no result declaration in DATA; no sub built-in is introduced."
+      ]
+    }
+  ]
+}

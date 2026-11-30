@@ -21,12 +21,16 @@ FxAround:
     return: @
     around:
         throws: copy(FxThrows\traversal)
+        @: openResource acquire
+        @: closeResource release
+        @: useResource action
+        @: callArguments arguments
         @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
-        resourceArgs[0] := FxApply\apply(acquire; ())
+        resourceArgs[0] := FxApply\apply(openResource; ())
         finally:
-            FxApply\apply(release; resourceArgs)
-        return: FxApply\apply(action; FxAppend\append(resourceArgs; arguments))
+            FxApply\apply(closeResource; resourceArgs)
+        return: FxApply\apply(useResource; FxAppend\append(resourceArgs; callArguments))
 ```
 
 [Исходник](examples/lmx/098_execute_around_implementation.lm3)
@@ -104,8 +108,8 @@ object Around {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | <span style="color:#176233"><u>297</u></span> | 14 |
-| Haskell | 390 | 11 |
+| LMX — общая реализация | 403 | 18 |
+| Haskell | <span style="color:#176233"><u>390</u></span> | 11 |
 | Scala | 836 | 36 |
 
 Обе LMX-записи сравниваются самостоятельно. Полный текст включает все объявления, локальные helpers и Throws; заголовки и списки ошибок не вычитаются. Общие тела ядра учитываются один раз в отдельных сравнениях. Минимум сопоставимой строки подчёркивается в PDF и XLSX зелёным; при равенстве отмечаются все победители.
@@ -137,4 +141,4 @@ Both complete LMX client styles are counted in full. Foreign controls retain the
 
 ## Проверка
 
-[Проверка публикации](VALIDATION_2026-11-26.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.
+[Проверка публикации](VALIDATION_2026-11-30.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.

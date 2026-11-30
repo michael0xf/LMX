@@ -61,8 +61,8 @@
       "scope": "Retain the same present container when an int predicate accepts its payload; absent or rejected input yields absence.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFilterOption",
-      "characters": 264,
-      "sha256": "8e677d2bcf63df7143cb5e86a36392283227bffecad7887734bba5eebc58696e",
+      "characters": 296,
+      "sha256": "6f5c845039a1b22363384afcf394fd949384a90ab6c733a2ee4052e263531204",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -595,8 +595,8 @@
       "scope": "Call one effect with the actual typed payload and return the exact original value record; no deep copying or swallowing failure.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxTap",
-      "characters": 130,
-      "sha256": "7286e1d347537cec9af0361f1b9067554fa51380df3841b06694beffec1d375f",
+      "characters": 154,
+      "sha256": "1f92d1936a1af9e5c2c9cee5f2ed03c89bfa9a10a231dc07a204bc01186c2c5e",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -792,10 +792,10 @@
       "source_file": "src/coreStandardObjects.lmx"
     }
   ],
-  "definitions_nonwhitespace_characters": 3509,
-  "complete_source_nonwhitespace_characters": 4890,
+  "definitions_nonwhitespace_characters": 3565,
+  "complete_source_nonwhitespace_characters": 4946,
   "record_contract": "Ordinary true-result admission follows FxBind/FxBindResult. No unconditional dereference of container results and no mandatory extra @ box.",
-  "source_sha256": "5d8670d1181ec25059c4de393bf17e93483758293641edabb088ca81ed880b00",
+  "source_sha256": "d2d32c2df66699db1d174eaf311e65e8603b14c962953c5e68e934cc55d0fb0a",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

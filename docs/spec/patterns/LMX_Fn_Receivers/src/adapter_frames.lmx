@@ -226,10 +226,11 @@ FxInvokeEntries:
     return: @
     attempt:
         throws: copy(FxThrows\kernel)
+        @: callFailures failures
         @: prepared FxKernel\prepare(operation; entries)
         finally:
             FxKernel\releaseCall(prepared)
-        return: FxKernel\enter(prepared; failures)
+        return: FxKernel\enter(prepared; callFailures)
 
 FxApplyEntries:
     @: operation
@@ -259,12 +260,13 @@ FxFrameSnapshot:
     return: @
     snapshot:
         throws: copy(FxThrows\snapshot)
+        @: activeFrame frame
         @: out (copy(()))
-        sys\resize(out; length(frame\inputTypes))
+        sys\resize(out; length(activeFrame\inputTypes))
         int: i 0
         while: i < length(out)
-            @: value FxFrameRead\read(frame; i)
-            out[i] := FxCaptureOne\capture(frame\inputTypes[i]; value)
+            @: value FxFrameRead\read(activeFrame; i)
+            out[i] := FxCaptureOne\capture(activeFrame\inputTypes[i]; value)
             i += 1
         return: out
 

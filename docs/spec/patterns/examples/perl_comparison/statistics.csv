@@ -71,17 +71,17 @@ client,P23,"Ленивый итератор, в котором ноль не о�
 client,P24,Освобождение ресурса при успехе и исключении,LMX процедурный,procedural,800,1304,53,1304,aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e
 client,P24,Освобождение ресурса при успехе и исключении,LMX функциональный,functional,678,1117,45,1117,33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f
 client,P24,Освобождение ресурса при успехе и исключении,Perl,foreign,365,521,18,521,15c07abce9af1e0a0d3137b3c5109405e2b1f5ff2f5e43b6ea34c6fd9e271327
-implementation,PI01,Общие последовательные коллекции,LMX,shared,2576,4063,139,4063,58f7ae7cf3be1420569393e86632c1afcb9a0cc73bea4eb5df38e4d8eedf5160
+implementation,PI01,Общие последовательные коллекции,LMX,shared,3099,4922,167,4922,5da959ccdef6876cf177fe128eea28226b80422e56de3f9d70ae69bd1f4d740b
 implementation,PI01,Общие последовательные коллекции,Perl,shared,1387,1937,85,1937,2cdb73ee39d5da97327beecdf4be8d8540ef8caed8955e653a11bfa6acad17d9
 implementation,PI02,Срез и изменение диапазона,LMX,shared,3401,5040,138,5040,350a36dfdecd63b40a7e782df1c91d0835e02687fa2b3ad24e800174c966fae5
 implementation,PI02,Срез и изменение диапазона,Perl,shared,1168,1532,50,1532,e235b4787c9f5f40323dc2db5295dfacbd468a3d90cf70abe493a052e5b48c53
-implementation,PI03,Стабильная сортировка и unique,LMX,shared,1564,3018,86,3018,83055ff44dcc5ee67922c0be46dba423b08227b5764819881af61e8837c74a92
+implementation,PI03,Стабильная сортировка и unique,LMX,shared,1655,3169,91,3169,5e24eeff403a439114768906b144dddcb89470b0f25df0895d3791af09e807b5
 implementation,PI03,Стабильная сортировка и unique,Perl,shared,1174,1745,55,1745,739b7dbb19e3cb89f723fdbdc12e5eb4c60899f79aa000d7ccca01c669317937
-implementation,PI04,Группировка с произвольным ключом,LMX,shared,617,1070,35,1070,6621c1b4f30cbe061df58650a2d2d74722bddb3a14d3ec31d4982a9b1d3019c5
+implementation,PI04,Группировка с произвольным ключом,LMX,shared,737,1276,42,1276,184ead39de0456dfc9e2db297274e1ee23117e971967d87629db06950063e8aa
 implementation,PI04,Группировка с произвольным ключом,Perl,shared,568,827,26,827,c795ce2952eee4bd7638209b2fda4c0b0754cf6ca4452c8f2e783c066ed6fb84
 implementation,PI05,Композиция записей и копирование data-графа,LMX,shared,71,106,6,106,4ed27df02fe433d37390af11adba8b6211a78882f8407bc15630ee82a3da4209
 implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc
-implementation,PI06,Полный синхронный bracket,LMX,shared,297,412,14,412,c328499140f86d23b1a6b6ed67cebf257115fbe245f7aa4d46eb979538c0cdb7
+implementation,PI06,Полный синхронный bracket,LMX,shared,403,562,18,562,1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852
 implementation,PI06,Полный синхронный bracket,Perl,shared,454,637,23,637,913d7320a0c14f895b748ad654921fb7b147efe214d74c3afd01fe2defa26f0e
-implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,9091,13160,411,13160,73971ddc74c15314fd1ec3b51cd7b6cf899b66c16921f7056e4c9dcb777224b6
+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,9319,13454,417,13454,fd76f7d2a6bd227f8980cbe84cc8bc5e118a3a9ee44b77d9b6f3dad2809908e1
 implementation,PI07,Построение шаблонов и операции над regex-движком,Perl,shared,3999,5209,168,5209,e1ab33074a7c5b5b6327e6d01bc6fadd8fb255ada654584034cd3ad676e0286d

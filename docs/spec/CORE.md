@@ -1,5 +1,7 @@
 # LMX core architecture
 
+**DATA-frame contract, 2026-11-30.** The selected CODE still takes DATA and expected arguments from its actual `parent(C)`, including `0`. At any depth a call reuses the applicable active DATA frame while retaining separate CODE locals/control/result. The existing argument mechanism runs again over these places; explicit actuals update them, omitted actuals preserve established values/descriptions, and no old DATA values are restored on return. Signatures, arity and optional inputs are unchanged; there is no requirement to supply every DATA field. Recursion uses the same rule. CODE contains no nested function declarations and does not implicitly expose non-dynamic CODE locals. [Normative contract](LMX_semantics.en.md#retained-data-frame) · [Raw graph and primitive arena records](LMX_semantics.en.md#pure-graph-and-execution).
+
 The active kernel milestone completes one graph, Message, `satisfies`, the receiving `test`, the primitive conversion table reachable in each Message, and every project script on L3. First finish grammar, parsing and Expression grouping. All builds exclude `third_party` through kernel acceptance. Full runtime SLJIT and the remaining integrations follow. [Kernel acceptance](kernel-implementation.en.md#interpreter-jit-stages) · [Interpreter and JIT](INTERPRETER_AND_NATIVE.md#kernel-before-jit).
 
 
@@ -215,8 +217,7 @@ result.
 
 ### 3.3 Namespace and places
 
-Each invocation has a fresh namespace prepared from the relevant root
-declarations of DATA and CODE. Arbitrary branches and graph references are not
+Each invocation has separate CODE-local state. Its actual DATA places reuse the applicable active frame or are created from the ordinary sources if that frame is absent; the existing argument mechanism runs in either case. Arbitrary branches and graph references are not
 walked as an entry-time initialization pass. Actuals suppress the defaults
 they replace. Unused computed inputs do not execute.
 
@@ -226,13 +227,15 @@ The binder resolves a name to a logical place:
 | --- | --- | --- |
 | Explicit actual, own initializer, autofill | Own activation place | Changes that place |
 | Transparent caller binding | The caller's existing local place | Changes the caller's place immediately |
-| Retained fallback, variant A | Own working value/description | Changes the fallback copy |
+| Shared active DATA, including recursive calls | Existing DATA argument/working place | Changes that place immediately; return does not restore it |
+| Active outer lexical DATA | Existing place of that owner | Changes the outer place immediately |
+| Source fallback without an active owner | Own working value/description | Changes the fallback copy |
 
 For an own declared place, the order is explicit actual, own ready value or
 initializer description, same-name caller autofill permitted by the receiving dynamic declaration, then the normal
 uninitialized state and requiredness checks.
 
-For a used external name without an active own declaration, the visible receiving declaration controls whether the caller namespace participates. Unmarked receiving names stay lexical. A visible dynamic declaration in a lexical ancestor outside the current DATA/CODE permits the immediate caller-local place; retained fallback supplies an own working value where no such transparent place was selected. A dynamic declaration in current DATA or CODE is an own formal/local instead.
+For a used external name without an active own declaration, the visible receiving declaration controls whether the caller namespace participates. Unmarked receiving names stay lexical. A visible dynamic declaration in a lexical ancestor outside the current DATA/CODE permits the immediate caller-local place; ordinary lexical resolution then preserves the applicable active DATA owner; only source fallback without such an owner supplies an own working value. A dynamic declaration in current DATA or CODE is an own formal/local instead.
 
 `x` retains its LMX type T on every path. A hidden native `T*` used to transport
 a caller place does not require `\x` in source code or add a pointer level to
@@ -259,8 +262,7 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 
 **Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
-Only declarations introduce names into the namespace, including named Structure declarations in DATA. Variables, const, named Structures and callables become visible from their declaration onward
-on the lexical level and below; bare-name two-way visibility is removed. A nested declaration
+Only declarations introduce names into the namespace, including named Structure declarations in DATA. DATA variables, const, named Structures and callables become visible from their declaration onward in their DATA scope and below. CODE locals remain within that activation and its nested control blocks; bare-name two-way visibility is removed. A nested declaration
 shadows the outer same-name declaration. A repeated declaration at the same
 level uses the existing place: a reached RHS is still evaluated and admitted,
 and an absent RHS does not clear the value.
@@ -296,13 +298,12 @@ a variable by this syntax. Repeated DATA declarations remain separate
 occurrences, whereas a repeated CODE declaration uses the corresponding
 activation place and retains its RHS/admission/write behavior.
 
-### 4.2 Named fn signatures and structural templates
+### 4.2 Named signatures and structural templates
 
-`fn: name data` has two DATA-role arguments. It creates a constant name for a
-positional call-signature description, not an executable method. For example:
+`Name :: DATA` is the ordinary signature operand: its left occurrence names the declaration and its one right DATA description gives the positional call signature. It creates a constant signature name, not an executable method. For example:
 
 ~~~lmx
-fn: SumSignature (int: first; int: second; return: int)
+SumSignature :: (int: first; int: second; return: int)
 
 SumContext:
     int: a
@@ -323,10 +324,10 @@ The common `satisfies` has two distinct requirements:
 | Requirement | Compared material |
 | --- | --- |
 | Ordinary structural template | The whole tree explicitly required by that template |
-| Named fn signature | Number and ordered types of explicit inputs, plus presence/type of result |
+| Named signature | Number and ordered types of explicit inputs, plus presence/type of result |
 
 Input names, initializers, method-body trees, and other non-input DATA do not
-become fn-signature identity keys. Defaults, requiredness, throws, and hidden
+become signature identity keys. Defaults, requiredness, throws, and hidden
 binding retain the actual candidate's contracts. A template does not supply
 missing fields by merely being checked.
 

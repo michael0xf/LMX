@@ -137,5 +137,6 @@
       "note": "Выбрано то же caller-place, но его объявление не dynamic. Прямая динамическая запись отказывает; не разрешается искать дальний источник, создавать копию или делать copy-back. Имя диагностического исключения здесь не выдумывается."
     }
   ],
-  "source_write_contract": "Unmarked source permits reads and own-place filling. Direct dynamic writing to the selected caller place requires source dynamic and the ordinary corresponding lexical write rules. Own copies and explicit paths/references keep ordinary rules; calls, namespace/frame and resolver are unchanged."
+  "source_write_contract": "Unmarked source permits reads and own-place filling. Direct dynamic writing to the selected caller place requires source dynamic and the ordinary corresponding lexical write rules. Own copies and explicit paths/references keep ordinary rules; calls, namespace/frame and resolver are unchanged.",
+  "shared_data_followup": "2026-11-30: these autofill examples use distinct DATA owners. Reusing an already active DATA follows the common retained-frame rule; ordinary argument processing repeats and CODE locals remain separate."
 }

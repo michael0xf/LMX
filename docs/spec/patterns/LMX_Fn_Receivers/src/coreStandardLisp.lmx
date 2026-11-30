@@ -31,23 +31,30 @@ FxKeyIndex:
     return: int
     find:
         throws: copy(FxThrows\predicate) FxShape
-        int: size FxKeyShape\count(source; stride)
+        @: heldSource source
+        int: heldStride stride
+        int: size FxKeyShape\count(heldSource; heldStride)
+        if: size = 0
+            return: -1
+        @: heldKey key
+        @: heldSame same
+        int: heldField field
         int: i 0
         while: i < size
-            @: candidate FxSeqRead\read(source; i)
+            @: candidate FxSeqRead\read(heldSource; i)
             int: usable 1
-            if: field >= 0
+            if: heldField >= 0
                 FxSeqInfo\get(candidate)
                 if: length(candidate) = 0
                     usable := 0
                 else:
-                    candidate := FxSeqRead\read(candidate; field)
+                    candidate := FxSeqRead\read(candidate; heldField)
             ---
             if: usable != 0
-                if: FxValueSame\test(key; candidate; same) != 0
+                if: FxValueSame\test(heldKey; candidate; heldSame) != 0
                     return: i
             ---
-            i += stride
+            i += heldStride
         return: -1
 
 FxAssoc:
@@ -162,20 +169,28 @@ FxSequenceDifference:
     return: int
     find:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        if: firstStart < 0 || secondStart < 0 || count < 0
+        @: heldFirst first
+        @: heldSecond second
+        int: heldFirstStart firstStart
+        int: heldCount count
+        int: heldSecondStart secondStart
+        FxSeqInfo\get(heldFirst)
+        FxSeqInfo\get(heldSecond)
+        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0
             throw: ReceiverIndex()
-        if: firstStart > length(first) || secondStart > length(second)
+        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)
             throw: ReceiverIndex()
-        if: count > length(first) - firstStart || count > length(second) - secondStart
+        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart
             throw: ReceiverIndex()
+        if: heldCount = 0
+            return: -1
+        @: heldSame same
         int: i 0
-        while: i < count
+        while: i < heldCount
             if: FxValueSame\test(
-                FxSeqRead\read(first; firstStart + i);
-                FxSeqRead\read(second; secondStart + i);
-                same
+                FxSeqRead\read(heldFirst; heldFirstStart + i);
+                FxSeqRead\read(heldSecond; heldSecondStart + i);
+                heldSame
             ) = 0
                 return: i
             i += 1
@@ -228,14 +243,20 @@ FxSubstitute:
     return: @
     substitute:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        if: count = 0
+            return: result
+        @: heldOldValue oldValue
+        @: heldNewValue newValue
+        @: heldSame same
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(items; i)
-            if: FxValueSame\test(oldValue; value; same)
-                value := newValue
+            @: value FxSeqRead\read(heldItems; i)
+            if: FxValueSame\test(heldOldValue; value; heldSame)
+                value := heldNewValue
             FxSeqStore\write(result; i; value)
             i += 1
         return: result
@@ -265,17 +286,19 @@ FxOperandValueEngine:
     return: @
     run:
         throws: copy(FxThrows\sequencefixture)
+        @: heldState state
+        @: heldFrame frame
         @: left
-        @: slot FxKernel\frameSlot(frame; 0; demand := 0)
+        @: slot FxKernel\frameSlot(heldFrame; 0; demand := 0)
         if: slot\supplied != 0
-            left := \FxFrameRead\read(frame; 0)
-        @: right FxFrameRead\read(frame; 2)
+            left := \FxFrameRead\read(heldFrame; 0)
+        @: right FxFrameRead\read(heldFrame; 2)
         @: args RxLogicalArguments\collect(left := left; right := \right)
-        @: depthSlot FxKernel\frameSlot(frame; 1; demand := 0)
+        @: depthSlot FxKernel\frameSlot(heldFrame; 1; demand := 0)
         if: depthSlot\supplied = 0
-            return: FxApply\apply(state; args)
-        int: depth \FxFrameRead\read(frame; 1)
-        @: context FxKernel\operandDepthContext(frame; args)
+            return: FxApply\apply(heldState; args)
+        int: depth \FxFrameRead\read(heldFrame; 1)
+        @: context FxKernel\operandDepthContext(heldFrame; args)
         return: FxArrayDepth\apply(context; depth; args)
 
 FxAsOperand:

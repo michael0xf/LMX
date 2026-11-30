@@ -17,7 +17,7 @@
 # для этого НЕ используется, поскольку он глубоко копировал бы цели ссылок.
 #
 # Схема FxKernel\signature(subject): inputTypes, resultType, hasResult, names,
-# throws. subject — callable либо fn-описание. resultType всегда имеет описание,
+# throws. subject — callable либо описание Name :: DATA. resultType всегда имеет описание,
 # в том числе для void. hasResult не заменяет и не кодирует тип числовым нулём.
 # FxKernel\callable(contract; labels; bodyGraph; state; failures; policy) формирует
 # обычный граф; внутри тела node\state даёт именно переданный state.
@@ -248,13 +248,15 @@ FxCapturePrefix:
     return: @
     capture:
         throws: copy(FxThrows\capture)
-        if: length(prefix) > length(inputTypes)
+        @: sourcePrefix prefix
+        @: sourceTypes inputTypes
+        if: length(sourcePrefix) > length(sourceTypes)
             throw: FxArity()
         @: captured (copy(()))
-        sys\resize(captured; length(prefix))
+        sys\resize(captured; length(sourcePrefix))
         int: i 0
-        while: i < length(prefix)
-            captured[i] := FxCaptureOne\capture(inputTypes[i]; FxSeqRead\read(prefix; i))
+        while: i < length(sourcePrefix)
+            captured[i] := FxCaptureOne\capture(sourceTypes[i]; FxSeqRead\read(sourcePrefix; i))
             i += 1
         return: captured
 
@@ -267,7 +269,8 @@ FxPartial:
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        @: info FxKernel\signature(subject := operation)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
         int: k length(prefix)
         if: k > n
@@ -275,7 +278,7 @@ FxPartial:
         @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(operation; captured)
+        @: policy FxPrefixPolicy\make(target; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 
 FxCurryState:
@@ -293,11 +296,13 @@ FxLambdaMiddleEngine:
     return: @
     run:
         throws: copy(FxThrows\retry)
-        int: k length(state\prefix)
-        @: value FxFrameRead\read(frame; 0)
-        @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
-        @: next FxAppend\append(state\prefix; FxOne\make(captured))
-        return: state\stageBuilder(operation := state\target; info := state\info; prefix := next)
+        @: activeState state
+        @: activeFrame frame
+        int: k length(activeState\prefix)
+        @: value FxFrameRead\read(activeFrame; 0)
+        @: captured FxCaptureOne\capture(activeState\info\inputTypes[k]; value)
+        @: next FxAppend\append(activeState\prefix; FxOne\make(captured))
+        return: activeState\stageBuilder(operation := activeState\target; info := activeState\info; prefix := next)
 
 FxLambdaStages:
     @: operation
@@ -373,8 +378,10 @@ FxUncurryEngine:
     return: @
     run:
         throws: FxArity FxCallFailure FxIndex FxKernelFailure FxTypeToken
-        @: current state\operation
-        int: n state\count
+        @: activeState state
+        @: activeFrame frame
+        @: current activeState\operation
+        int: n activeState\count
         int: i 0
         while: 1
             @: stageInfo FxKernel\signature(current)
@@ -384,16 +391,16 @@ FxUncurryEngine:
             if: length(stageInfo\inputTypes) != expected
                 throw: FxArity()
             if: n = 0 || i + 1 = n
-                if: stageInfo\hasResult != state\hasResult
+                if: stageInfo\hasResult != activeState\hasResult
                     throw: FxTypeToken()
             ---
             @: entries (copy(()))
             if: n != 0
-                @: supplied FxKernel\frameSlot(frame; i; demand := 0)
+                @: supplied FxKernel\frameSlot(activeFrame; i; demand := 0)
                 if: supplied\supplied != 0
-                    entries := FxOne\make(FxActualEntry\make(0; frame; i))
+                    entries := FxOne\make(FxActualEntry\make(0; activeFrame; i))
             ---
-            @: outcome FxInvokeEntries\attempt(current; entries; state\failures)
+            @: outcome FxInvokeEntries\attempt(current; entries; activeState\failures)
             if: outcome\ok = 0
                 throw: FxCallFailure(outcome)
             if: n = 0 || i + 1 = n

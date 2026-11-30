@@ -24,6 +24,8 @@ C++ представляет generic algorithms и явный comparator; Python
 
 Обе формы выбирают один и тот же middle и дают одинаковую последовательность вызовов less. Процедурный канонический исходник размещён в общем ядре как FxLowerBound; файл в procedural — только fixture-alias, он не заменяет тело при измерении. Функциональная форма показывает самостоятельную рекурсивную реализацию без while.
 
+Перед callback обе формы явно сохраняют нужные ссылки и границы в CODE-local полях: повторный вход comparator в тот же DATA-owner не меняет продолжение внешнего поиска. Пустой диапазон LowerBoundStep возвращает сохранённую нижнюю границу до чтения items, needle и less. Верхний run при пустом Array возвращает 0 до чтения needle/less; это явная граница demand данной реализации, а не автоматическое замораживание аргументов.
+
 Выбираемый driver — часть fixture, а не особая точка запуска. Корень поднимается как L3 Thread без DATA; указанный ниже обычный вызов выполняется после запуска. Общие методы доступны в том же графе. Рабочие данные передаются явными аргументами; callback получает ссылку на состояние через связанный префикс partial.
 
 | Стиль | Обычный вызов после запуска |
@@ -44,13 +46,18 @@ FxLowerBound:
     return: int
     lowerBound:
         throws: copy(FxSeqInfo\get\throws) copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws)
-        FxSeqInfo\get(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
         int: low 0
-        int: high length(items)
+        int: high length(sourceItems)
+        if: high = 0
+            return: 0
+        @: sought needle
+        @: compare less
         while: low < high
             int: middle low + (high - low) / 2
-            @: item FxSeqRead\read(items; middle)
-            @: flag FxApply\apply(less; FxTwo\make(item; needle))
+            @: item FxSeqRead\read(sourceItems; middle)
+            @: flag FxApply\apply(compare; FxTwo\make(item; sought))
             if: FxSeqPredicate\truth(flag) != 0
                 low := middle + 1
             else:
@@ -73,14 +80,19 @@ LowerBoundStep:
     return: int
     search:
         throws: copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws)
-        if: low >= high
-            return: low
-        int: middle low + (high - low) / 2
-        @: item FxSeqRead\read(items; middle)
-        @: flag FxApply\apply(less; FxTwo\make(item; needle))
+        int: begin low
+        int: finish high
+        if: begin >= finish
+            return: begin
+        @: sourceItems items
+        @: searchKey needle
+        @: comparator less
+        int: middle begin + (finish - begin) / 2
+        @: item FxSeqRead\read(sourceItems; middle)
+        @: flag FxApply\apply(comparator; FxTwo\make(item; searchKey))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(items; needle; less; middle + 1; high)
-        return: search(items; needle; less; low; middle)
+            return: search(sourceItems; searchKey; comparator; middle + 1; finish)
+        return: search(sourceItems; searchKey; comparator; begin; middle)
 
 LowerBound:
     @: items
@@ -89,8 +101,12 @@ LowerBound:
     return: int
     run:
         throws: copy(FxSeqInfo\get\throws) copy(LowerBoundStep\search\throws)
-        FxSeqInfo\get(items)
-        return: LowerBoundStep\search(items; needle; less; 0; length(items))
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 0
+        return: LowerBoundStep\search(sourceItems; needle; less; 0; count)
 ```
 
 ## Python
@@ -155,8 +171,8 @@ std::size_t lowerBound(const std::vector<T>& items, const U& needle, Less less =
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 445 | 21 |
-| LMX — функциональный | 609 | 26 |
+| LMX — процедурный | 528 | 26 |
+| LMX — функциональный | 815 | 35 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 

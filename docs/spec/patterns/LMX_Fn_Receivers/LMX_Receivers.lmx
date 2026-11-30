@@ -40,6 +40,15 @@ FxKernelAcceptsRequirementAPI :: (@: candidate; @: requirement; @: consumer 0; r
 
 # Five phase hooks for existing ordinary call preparation/execution.
 # A borrowed frame is service state of THIS invocation, never persistent graph.
+# Reuse an active frame of the exact DATA owner, including sibling methods and
+# recursion; create DATA only when that owner is inactive. CODE locals/control
+# and result remain per call. Full actual/binding/admission/required processing
+# repeats on every entry: actuals update shared places; omission keeps ready
+# values without replaying defaults. No restore/copy-back occurs on return.
+# Active lexical DATA ancestors remain live through arbitrary DATA depth;
+# graph parent identity is not activation identity. No inactive DATA is initialized
+# by traversing it, and executing CODE introduces no lexical function capture.
+# A returned CODE reference alone does not retain an exited invocation.
 FxKernelCurrentCallAPI :: (@: owner; return: @)
 
 FxKernelFrameSlotAPI :: (@: frame; int: index; int: demand; return: @)
@@ -109,6 +118,9 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # input cannot be made supplied by this entry. All maps are
 # checked before effects; W/E and source expressions are never applied a second time.
 # Its ordinary dynamic context is the reached call site, not a saved factory scope.
+# Preparation reuses the exact active DATA owner or creates its new frame,
+# performs the complete argument mechanism and preserves live lexical ancestors. Match the exact graph owner occurrence and activation, not a name,
+# common parent address or shared native entry. This is ordinary call preparation.
 #
 # enter resumes the selected call once using the original source DATA/CODE/node,
 # the normal native/interpreter dispatcher, and its already prepared actuals.
@@ -116,6 +128,8 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # outcomes use live arena records. The wrapper-owned currentCall frame is released
 # by its ordinary activation exit, including cache hit and exceptional paths.
 # A frame reference neither extends lifetime nor authorizes execution twice.
+# Releasing a child frame does not release active outer DATA-owner places;
+# each outer activation performs its own cleanup when it exits.
 #
 # fieldNames and renameFields use the existing owning-field name association.
 # An anonymous field is represented by uninit:[]char, distinct from empty string.
@@ -559,10 +573,11 @@ FxInvokeEntries:
     return: @
     attempt:
         throws: copy(FxThrows\kernel)
+        @: callFailures failures
         @: prepared FxKernel\prepare(operation; entries)
         finally:
             FxKernel\releaseCall(prepared)
-        return: FxKernel\enter(prepared; failures)
+        return: FxKernel\enter(prepared; callFailures)
 
 FxApplyEntries:
     @: operation
@@ -592,12 +607,13 @@ FxFrameSnapshot:
     return: @
     snapshot:
         throws: copy(FxThrows\snapshot)
+        @: activeFrame frame
         @: out (copy(()))
-        sys\resize(out; length(frame\inputTypes))
+        sys\resize(out; length(activeFrame\inputTypes))
         int: i 0
         while: i < length(out)
-            @: value FxFrameRead\read(frame; i)
-            out[i] := FxCaptureOne\capture(frame\inputTypes[i]; value)
+            @: value FxFrameRead\read(activeFrame; i)
+            out[i] := FxCaptureOne\capture(activeFrame\inputTypes[i]; value)
             i += 1
         return: out
 
@@ -668,7 +684,7 @@ FxForwardEngine:
 # для этого НЕ используется, поскольку он глубоко копировал бы цели ссылок.
 #
 # Схема FxKernel\signature(subject): inputTypes, resultType, hasResult, names,
-# throws. subject — callable либо fn-описание. resultType всегда имеет описание,
+# throws. subject — callable либо описание Name :: DATA. resultType всегда имеет описание,
 # в том числе для void. hasResult не заменяет и не кодирует тип числовым нулём.
 # FxKernel\callable(contract; labels; bodyGraph; state; failures; policy) формирует
 # обычный граф; внутри тела node\state даёт именно переданный state.
@@ -899,13 +915,15 @@ FxCapturePrefix:
     return: @
     capture:
         throws: copy(FxThrows\capture)
-        if: length(prefix) > length(inputTypes)
+        @: sourcePrefix prefix
+        @: sourceTypes inputTypes
+        if: length(sourcePrefix) > length(sourceTypes)
             throw: FxArity()
         @: captured (copy(()))
-        sys\resize(captured; length(prefix))
+        sys\resize(captured; length(sourcePrefix))
         int: i 0
-        while: i < length(prefix)
-            captured[i] := FxCaptureOne\capture(inputTypes[i]; FxSeqRead\read(prefix; i))
+        while: i < length(sourcePrefix)
+            captured[i] := FxCaptureOne\capture(sourceTypes[i]; FxSeqRead\read(sourcePrefix; i))
             i += 1
         return: captured
 
@@ -918,7 +936,8 @@ FxPartial:
     return: @
     partial:
         throws: copy(FxThrows\capture)
-        @: info FxKernel\signature(subject := operation)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
         int: n length(info\inputTypes)
         int: k length(prefix)
         if: k > n
@@ -926,7 +945,7 @@ FxPartial:
         @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
         @: remaining FxSlice\slice(info\inputTypes; k; n - k)
         @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(operation; captured)
+        @: policy FxPrefixPolicy\make(target; captured)
         return: FxWrap\make(contract; FxForwardEngine\run; (copy(())); info\throws; policy)
 
 FxCurryState:
@@ -944,11 +963,13 @@ FxLambdaMiddleEngine:
     return: @
     run:
         throws: copy(FxThrows\retry)
-        int: k length(state\prefix)
-        @: value FxFrameRead\read(frame; 0)
-        @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
-        @: next FxAppend\append(state\prefix; FxOne\make(captured))
-        return: state\stageBuilder(operation := state\target; info := state\info; prefix := next)
+        @: activeState state
+        @: activeFrame frame
+        int: k length(activeState\prefix)
+        @: value FxFrameRead\read(activeFrame; 0)
+        @: captured FxCaptureOne\capture(activeState\info\inputTypes[k]; value)
+        @: next FxAppend\append(activeState\prefix; FxOne\make(captured))
+        return: activeState\stageBuilder(operation := activeState\target; info := activeState\info; prefix := next)
 
 FxLambdaStages:
     @: operation
@@ -1024,8 +1045,10 @@ FxUncurryEngine:
     return: @
     run:
         throws: FxArity FxCallFailure FxIndex FxKernelFailure FxTypeToken
-        @: current state\operation
-        int: n state\count
+        @: activeState state
+        @: activeFrame frame
+        @: current activeState\operation
+        int: n activeState\count
         int: i 0
         while: 1
             @: stageInfo FxKernel\signature(current)
@@ -1035,16 +1058,16 @@ FxUncurryEngine:
             if: length(stageInfo\inputTypes) != expected
                 throw: FxArity()
             if: n = 0 || i + 1 = n
-                if: stageInfo\hasResult != state\hasResult
+                if: stageInfo\hasResult != activeState\hasResult
                     throw: FxTypeToken()
             ---
             @: entries (copy(()))
             if: n != 0
-                @: supplied FxKernel\frameSlot(frame; i; demand := 0)
+                @: supplied FxKernel\frameSlot(activeFrame; i; demand := 0)
                 if: supplied\supplied != 0
-                    entries := FxOne\make(FxActualEntry\make(0; frame; i))
+                    entries := FxOne\make(FxActualEntry\make(0; activeFrame; i))
             ---
-            @: outcome FxInvokeEntries\attempt(current; entries; state\failures)
+            @: outcome FxInvokeEntries\attempt(current; entries; activeState\failures)
             if: outcome\ok = 0
                 throw: FxCallFailure(outcome)
             if: n = 0 || i + 1 = n
@@ -1834,15 +1857,22 @@ FxArrayExpressionFill:
     return: @
     fill:
         throws: copy(FxThrows\sequencefixture)
-        if: store != 0 && validate != 0
-            FxSeqInfo\get(target)
+        @: heldContext context
+        @: heldTarget target
+        @: heldCell cell
+        int: heldCount count
+        int: heldStore store
+        @: heldWriter writer
+        int: heldValidate validate
+        if: heldStore != 0 && heldValidate != 0
+            FxSeqInfo\get(heldTarget)
         int: i 0
-        while: i < count
-            @: value FxApply\apply(cell; FxTwo\make(context; (i record)))
-            if: store != 0
-                FxApply\apply(operation := writer; args := (target; (i record); value))
+        while: i < heldCount
+            @: value FxApply\apply(heldCell; FxTwo\make(heldContext; (i record)))
+            if: heldStore != 0
+                FxApply\apply(operation := heldWriter; args := (heldTarget; (i record); value))
             i += 1
-        return: target
+        return: heldTarget
 
 # Allocation is the existing full-type Array/Structure construction boundary.
 # It constructs valid backing directly for the complete prepared TypeRef; it
@@ -1865,8 +1895,10 @@ FxArrayBuild:
     return: @
     build:
         throws: copy(FxArrayResultTree\make\throws)
-        @: out FxArrayResultTree\make(context; context\layout)
-        return: FxArrayExpressionFill\fill(context := context; target := out; cell := cell; count := context\count; writer := context\write; validate := 0)
+        @: heldContext context
+        @: heldCell cell
+        @: out FxArrayResultTree\make(heldContext; heldContext\layout)
+        return: FxArrayExpressionFill\fill(context := heldContext; target := out; cell := heldCell; count := heldContext\count; writer := heldContext\write; validate := 0)
 
 # Each input describes iterated Array access or one original scalar/held value.
 # A held Array is passed whole; it does not join frame matching. read(map,index)
@@ -1879,13 +1911,16 @@ FxArrayInputsAt:
     return: @
     at:
         throws: copy(FxThrows\sequencefixture)
-        @: values FxSeqAllocate\make([]@; length(context\inputs))
+        @: heldContext context
+        int: heldIndex index
+        @: heldReader reader
+        @: values FxSeqAllocate\make([]@; length(heldContext\inputs))
         int: j 0
-        while: j < length(context\inputs)
-            @: input context\inputs[j]
+        while: j < length(heldContext\inputs)
+            @: input heldContext\inputs[j]
             @: value input\value
             if: input\iterate != 0
-                value := FxApply\apply(reader; FxTwo\make(input\value; (index record)))
+                value := FxApply\apply(heldReader; FxTwo\make(input\value; (heldIndex record)))
             values[j] := value
             j += 1
         return: values
@@ -1922,10 +1957,12 @@ FxArrayDepthBase:
     return: @
     apply:
         throws: copy(FxThrows\sequencefixture)
-        if: context\hasResult = 0
-            FxApply\apply(context\base; inputs)
-            return: context
-        return: FxApply\apply(context\base; inputs)
+        @: heldContext context
+        @: heldInputs inputs
+        if: heldContext\hasResult = 0
+            FxApply\apply(heldContext\base; heldInputs)
+            return: heldContext
+        return: FxApply\apply(heldContext\base; heldInputs)
 
 FxArrayDepthCell:
     @: context
@@ -1934,8 +1971,10 @@ FxArrayDepthCell:
     return: @
     at:
         throws: copy(FxThrows\sequencefixture)
-        @: inputs FxArrayInputsAt\at(context; index; reader := context\read)
-        return: FxArrayDepthBase\apply(context\root; inputs)
+        @: heldContext context
+        int: heldIndex index
+        @: inputs FxArrayInputsAt\at(heldContext; heldIndex; reader := heldContext\read)
+        return: FxArrayDepthBase\apply(heldContext\root; inputs)
 
 FxArrayDepth:
     @: context
@@ -1945,12 +1984,15 @@ FxArrayDepth:
     return: @
     apply:
         throws: copy(FxThrows\sequencefixture)
-        @: frame FxApply\apply(operation := context\frame; args := (context; (depth record); inputs))
+        @: heldContext context
+        int: heldDepth depth
+        @: heldInputs inputs
+        @: frame FxApply\apply(operation := heldContext\frame; args := (heldContext; (heldDepth record); heldInputs))
         if: frame\singleResult != 0
-            return: FxArrayDepthBase\apply(context; FxArrayInputsAt\at(frame; 0; reader := frame\read))
-        frame\root := context
-        if: context\hasResult = 0
-            return: FxArrayExpressionFill\fill(frame; context; FxArrayDepthCell\at; frame\count; 0)
+            return: FxArrayDepthBase\apply(heldContext; FxArrayInputsAt\at(frame; 0; reader := frame\read))
+        frame\root := heldContext
+        if: heldContext\hasResult = 0
+            return: FxArrayExpressionFill\fill(frame; heldContext; FxArrayDepthCell\at; frame\count; 0)
         return: FxArrayBuild\build(frame; FxArrayDepthCell\at)
 
 # One indexed executor for every [op rules], not an implementation per symbol.
@@ -1972,26 +2014,28 @@ FxArrayIndexedCell:
     return: @
     at:
         throws: copy(FxThrows\sequencefixture)
-        if: context\hasReduction = 0
-            return: FxApply\apply(operation := context\term; args := (context; (index record); (0 record)))
-        @: state FxApply\apply(operation := context\start; args := (context; (index record)))
+        @: heldContext context
+        int: heldIndex index
+        if: heldContext\hasReduction = 0
+            return: FxApply\apply(operation := heldContext\term; args := (heldContext; (heldIndex record); (0 record)))
+        @: state FxApply\apply(operation := heldContext\start; args := (heldContext; (heldIndex record)))
         int: k 0
-        while: k < context\reductionCount
-            if: context\hasStop != 0
-                @: stopped FxApply\apply(context\stop; FxOne\make(state))
+        while: k < heldContext\reductionCount
+            if: heldContext\hasStop != 0
+                @: stopped FxApply\apply(heldContext\stop; FxOne\make(state))
                 if: \stopped != 0
                     break
             ---
-            @: term FxApply\apply(operation := context\term; args := (context; (index record); (k record)))
+            @: term FxApply\apply(operation := heldContext\term; args := (heldContext; (heldIndex record); (k record)))
             if: state\present = 0
-                state\value := FxApply\apply(context\mapToState; FxOne\make(term))
+                state\value := FxApply\apply(heldContext\mapToState; FxOne\make(term))
                 state\present := 1
             else:
-                state\value := FxApply\apply(context\reduce; FxTwo\make(state\value; term))
+                state\value := FxApply\apply(heldContext\reduce; FxTwo\make(state\value; term))
             k += 1
         if: state\present = 0
-            return: FxApply\apply(context\empty; FxOne\make(state))
-        return: FxApply\apply(context\finish; FxOne\make(state\value))
+            return: FxApply\apply(heldContext\empty; FxOne\make(state))
+        return: FxApply\apply(heldContext\finish; FxOne\make(state\value))
 
 FxArrayIndexed:
     @: context
@@ -2105,18 +2149,20 @@ FxArrayAssignPrepared:
     return: @
     assign:
         throws: copy(FxArraySnapshot\capture\throws)
-        @: captured FxArraySnapshot\capture(source)
-        @: accepted FxSeqAllocate\make([]@; context\count)
+        @: heldContext context
+        @: heldSource source
+        @: captured FxArraySnapshot\capture(heldSource)
+        @: accepted FxSeqAllocate\make([]@; heldContext\count)
         int: i 0
-        while: i < context\count
-            @: value FxApply\apply(operation := context\readRhs; args := (context; captured; (i record)))
-            accepted[i] := FxApply\apply(operation := context\admit; args := (context; (i record); value))
+        while: i < heldContext\count
+            @: value FxApply\apply(operation := heldContext\readRhs; args := (heldContext; captured; (i record)))
+            accepted[i] := FxApply\apply(operation := heldContext\admit; args := (heldContext; (i record); value))
             i += 1
         i := 0
-        while: i < context\count
-            FxApply\apply(operation := context\write; args := (context; (i record); accepted[i]))
+        while: i < heldContext\count
+            FxApply\apply(operation := heldContext\write; args := (heldContext; (i record); accepted[i]))
             i += 1
-        return: context\target
+        return: heldContext\target
 
 # Minimal fuse accepts only a confirmed Scalar/Map plan with a fresh result.
 # The RAW graph retains original demand, errors, types and operation order.
@@ -2159,15 +2205,18 @@ FxMatrixPower:
     return: @
     power:
         throws: copy(FxApply\apply\throws)
-        if: exponent = 0
-            return: FxApply\apply(operation := context\identity; args := (context; matrix))
-        if: exponent = 1
-            return: FxApply\apply(operation := context\copyValue; args := (context; matrix))
-        @: base matrix
-        if: exponent < 0
-            @: unit FxApply\apply(operation := context\identity; args := (context; matrix))
-            base := FxApply\apply(operation := context\solve; args := (context; matrix; unit))
-        int: q exponent
+        @: heldContext context
+        @: heldMatrix matrix
+        int: heldExponent exponent
+        if: heldExponent = 0
+            return: FxApply\apply(operation := heldContext\identity; args := (heldContext; heldMatrix))
+        if: heldExponent = 1
+            return: FxApply\apply(operation := heldContext\copyValue; args := (heldContext; heldMatrix))
+        @: base heldMatrix
+        if: heldExponent < 0
+            @: unit FxApply\apply(operation := heldContext\identity; args := (heldContext; heldMatrix))
+            base := FxApply\apply(operation := heldContext\solve; args := (heldContext; heldMatrix; unit))
+        int: q heldExponent
         int: present 0
         @: result
         while: q != 0
@@ -2176,11 +2225,11 @@ FxMatrixPower:
                     result := base
                     present := 1
                 else:
-                    result := FxApply\apply(operation := context\multiply; args := (context; result; base))
+                    result := FxApply\apply(operation := heldContext\multiply; args := (heldContext; result; base))
             ---
             q := q / 2
             if: q != 0
-                base := FxApply\apply(operation := context\multiply; args := (context; base; base))
+                base := FxApply\apply(operation := heldContext\multiply; args := (heldContext; base; base))
         ---
         return: result
 
@@ -2324,14 +2373,18 @@ FxSeqBind:
     return: @
     bind:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: out FxSeqAllocate\make([]@; 0)
         @: info FxSeqInfo\get(out)
+        if: count = 0
+            return: out
+        @: heldNext next
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: part FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(heldItems; i)
+            @: part FxApply\apply(heldNext; FxOne\make(item))
             FxSeqInfo\get(part)
             int: before length(out)
             int: added length(part)
@@ -2513,12 +2566,16 @@ FxSeqAny:
     return: int
     any:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 0
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
@@ -2531,12 +2588,16 @@ FxSeqAll:
     return: int
     all:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 1
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
@@ -2549,12 +2610,16 @@ FxSeqIndex:
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: FxNone\none()
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: FxSome\some(value := (i FxRecordOperands\record))
             i += 1
@@ -2567,13 +2632,17 @@ FxSeqCount:
     return: int
     count:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         int: matched 0
+        if: count = 0
+            return: 0
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: value FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 matched += 1
             i += 1
@@ -2718,13 +2787,18 @@ FxLowerBound:
     return: int
     lowerBound:
         throws: copy(FxSeqInfo\get\throws) copy(FxSeqRead\read\throws) copy(FxApply\apply\throws) copy(FxSeqPredicate\truth\throws)
-        FxSeqInfo\get(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
         int: low 0
-        int: high length(items)
+        int: high length(sourceItems)
+        if: high = 0
+            return: 0
+        @: sought needle
+        @: compare less
         while: low < high
             int: middle low + (high - low) / 2
-            @: item FxSeqRead\read(items; middle)
-            @: flag FxApply\apply(less; FxTwo\make(item; needle))
+            @: item FxSeqRead\read(sourceItems; middle)
+            @: flag FxApply\apply(compare; FxTwo\make(item; sought))
             if: FxSeqPredicate\truth(flag) != 0
                 low := middle + 1
             else:
@@ -2761,13 +2835,17 @@ FxMap:
     return: @
     map:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback transform
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            result[i] := FxApply\apply(transform; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            result[i] := FxApply\apply(callback; FxOne\make(item))
             i += 1
         return: result
 
@@ -2778,14 +2856,18 @@ FxFilter:
     return: @
     filter:
         throws: copy(FxThrows\traversal)
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        @: info FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
         int: used 0
+        if: count = 0
+            return: result
+        @: callback accepts
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: flagRecord FxApply\apply(accepts; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: flagRecord FxApply\apply(callback; FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
             int: flag \flagRecord
             if: flag != 0
@@ -2803,13 +2885,17 @@ FxFold:
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: accumulator seed
+        if: count = 0
+            return: accumulator
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             i += 1
         return: accumulator
 
@@ -2847,17 +2933,22 @@ FxZipWith:
     return: @
     zipWith:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        int: count length(first)
-        if: length(second) < count
-            count := length(second)
+        @: leftItems first
+        @: rightItems second
+        FxSeqInfo\get(leftItems)
+        FxSeqInfo\get(rightItems)
+        int: count length(leftItems)
+        if: length(rightItems) < count
+            count := length(rightItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback combine
         int: i 0
         while: i < count
-            @: leftValue FxSeqRead\read(first; i)
-            @: rightValue FxSeqRead\read(second; i)
-            result[i] := FxApply\apply(combine; FxTwo\make(leftValue; rightValue))
+            @: leftValue FxSeqRead\read(leftItems; i)
+            @: rightValue FxSeqRead\read(rightItems; i)
+            result[i] := FxApply\apply(callback; FxTwo\make(leftValue; rightValue))
             i += 1
         return: result
 
@@ -2869,18 +2960,22 @@ FxScan:
     return: @
     scan:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
         @: info FxSeqInfo\get(result)
         int: total FxSeqSize\sum(count; 1; info\maxLength)
         sys\resize(result; total)
         @: accumulator seed
         result[0] := accumulator
+        if: count = 0
+            return: result
+        @: callback step
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            accumulator := FxApply\apply(step; FxTwo\make(accumulator; item))
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
             result[i + 1] := accumulator
             i += 1
         return: result
@@ -2892,13 +2987,17 @@ FxTraverse:
     return: @
     traverse:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: FxSome\some(value := result)
+        @: callback next
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: record FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(sourceItems; i)
+            @: record FxApply\apply(callback; FxOne\make(item))
             @FxMaybe: answer record
             if: answer\present = 0
                 return: answer
@@ -2956,18 +3055,25 @@ FxGroupBy:
     return: @
     groupBy:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: result FxSeqAllocate\make([]@; 0)
+        if: count = 0
+            return: result
+        @: projectKey keyOf
+        @: equalKey 0
+        if: count > 1
+            equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: key FxProjectValue\get(item; keyOf)
+            @: item FxSeqRead\read(sourceItems; i)
+            @: key FxProjectValue\get(item; projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; sameKey)
+                int: flag FxValueSame\test(candidate\key; key; equalKey)
                 if: flag != 0
                     group := candidate
                     break
@@ -3218,8 +3324,10 @@ FxCompositionEngine:
     return: @
     run:
         throws: copy(FxThrows\call)
-        @: middle FxFrameApply\apply(frame)
-        return: FxApply\apply(state\outer; FxOne\make(middle))
+        @: activeState state
+        @: activeFrame frame
+        @: middle FxFrameApply\apply(activeFrame)
+        return: FxApply\apply(activeState\outer; FxOne\make(middle))
 
 FxCompose:
     @: outer
@@ -3292,20 +3400,22 @@ FxMemoEngine:
     return: @
     run:
         throws: copy(FxThrows\snapshot) FxPredicate
-        @: key FxFrameSnapshot\snapshot(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: key FxFrameSnapshot\snapshot(activeFrame)
         int: i 0
-        while: i < length(state\entries)
-            @FxMemoEntry: entry state\entries[i]
-            if: FxValueSame\test(entry\key; key; state\sameKey) != 0
+        while: i < length(activeState\entries)
+            @FxMemoEntry: entry activeState\entries[i]
+            if: FxValueSame\test(entry\key; key; activeState\sameKey) != 0
                 return: entry\value
             i += 1
-        @: value FxFrameApply\apply(frame)
+        @: value FxFrameApply\apply(activeFrame)
         @: entry (copy(FxMemoEntry))
         entry\key := key
         entry\value := value
-        int: count length(state\entries)
-        sys\resize(state\entries; count + 1)
-        state\entries[count] := entry
+        int: count length(activeState\entries)
+        sys\resize(activeState\entries; count + 1)
+        activeState\entries[count] := entry
         return: value
 
 # sameKey optionally receives two complete, accepted key snapshots and returns int.
@@ -3377,14 +3487,16 @@ FxAdapterEngine:
     return: @
     run:
         throws: copy(FxThrows\call)
-        @: mappedRecord FxFrameApply\apply(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: mappedRecord FxFrameApply\apply(activeFrame)
         @: mapped \mappedRecord
-        @: result FxApply\apply(state\operation; mapped)
-        @: info FxKernel\signature(subject := state\operation)
+        @: result FxApply\apply(activeState\operation; mapped)
+        @: info FxKernel\signature(subject := activeState\operation)
         @: afterArgs (copy(()))
         if: info\hasResult != 0
             afterArgs := FxOne\make(result)
-        return: FxApply\apply(state\after; afterArgs)
+        return: FxApply\apply(activeState\after; afterArgs)
 
 # before принимает входы нового contract и возвращает весь вектор actuals F.
 # after принимает единственный результат F, либо 0 входов если F — процедура.
@@ -3446,19 +3558,21 @@ FxContractEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxTypeToken ReceiverIndex SequenceSize
-        if: state\pre != 0
-            @: flagRecord FxApplyPlaces\apply(state\pre; frame)
+        @: activeState state
+        @: activeFrame frame
+        if: activeState\pre != 0
+            @: flagRecord FxApplyPlaces\apply(activeState\pre; activeFrame)
             int: flag \flagRecord
             if: flag = 0
                 throw: FxPredicate()
         ---
-        @: value FxFrameApply\apply(frame)
-        if: state\post != 0
-            @: info FxKernel\signature(subject := state\operation)
-            @: postArgs FxFrameEntries\make(frame)
+        @: value FxFrameApply\apply(activeFrame)
+        if: activeState\post != 0
+            @: info FxKernel\signature(subject := activeState\operation)
+            @: postArgs FxFrameEntries\make(activeFrame)
             if: info\hasResult != 0
                 postArgs := FxAppend\append(postArgs; FxOne\make(FxReadyEntry\make(length(postArgs); value)))
-            @: flagRecord FxApplyEntries\apply(state\post; postArgs)
+            @: flagRecord FxApplyEntries\apply(activeState\post; postArgs)
             int: flag \flagRecord
             if: flag = 0
                 throw: FxPredicate()
@@ -3505,20 +3619,22 @@ FxOverloadEngine:
     return: @
     run:
         throws: FxAmbiguous FxCallFailure FxKernelFailure FxNoMatch FxTypeToken
+        @: activeState state
+        @: activeFrame frame
         @: selected 0
         int: i 0
-        while: i < length(state\candidates)
-            @: test \state\accepts[i]
-            @: flagRecord FxApplyPlaces\apply(test; frame)
+        while: i < length(activeState\candidates)
+            @: test \activeState\accepts[i]
+            @: flagRecord FxApplyPlaces\apply(test; activeFrame)
             int: flag \flagRecord
             if: flag != 0
                 if: selected != 0
                     throw: FxAmbiguous()
-                selected := \state\candidates[i]
+                selected := \activeState\candidates[i]
             i += 1
         if: selected = 0
             throw: FxNoMatch()
-        return: FxApplyPlaces\apply(selected; frame)
+        return: FxApplyPlaces\apply(selected; activeFrame)
 
 # Чистые accepts выбирают ровно одну ветвь. Это явный library dispatch,
 # а не замена общего declaration selection или обещание purity type system.
@@ -3562,19 +3678,21 @@ FxLazyEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
-        if: state\status = 2
-            return: state\value
-        if: state\status = 1
+        @: activeState state
+        @: activeFrame frame
+        if: activeState\status = 2
+            return: activeState\value
+        if: activeState\status = 1
             throw: FxLazyCycle()
         int: completed 0
         finally:
             if: completed = 0
-                state\status := 0
+                activeState\status := 0
         ---
-        state\status := 1
-        @: result FxFrameApply\apply(frame)
-        state\value := result
-        state\status := 2
+        activeState\status := 1
+        @: result FxFrameApply\apply(activeFrame)
+        activeState\value := result
+        activeState\status := 2
         completed := 1
         return: result
 
@@ -3618,14 +3736,16 @@ FxRepeat:
     return: @
     repeat:
         throws: copy(FxThrows\retry)
-        if: count < 0
+        int: repeatCount count
+        if: repeatCount < 0
             throw: FxIndex()
-        @: captured FxArguments\capture(operation; args)
+        @: target operation
+        @: captured FxArguments\capture(target; args)
         @: result (copy(()))
-        sys\resize(result; count)
+        sys\resize(result; repeatCount)
         int: i 0
-        while: i < count
-            result[i] := FxApply\apply(operation; captured)
+        while: i < repeatCount
+            result[i] := FxApply\apply(target; captured)
             i += 1
         return: result
 
@@ -3637,9 +3757,11 @@ FxUntil:
     runUntil:
         throws: copy(FxThrows\call)
         @: current initial
+        @: nextStep step
+        @: finishTest finished
         while: 1
-            current := FxApply\apply(step; FxOne\make(current))
-            @: flagRecord FxApply\apply(finished; FxOne\make(current))
+            current := FxApply\apply(nextStep; FxOne\make(current))
+            @: flagRecord FxApply\apply(finishTest; FxOne\make(current))
             int: flag \flagRecord
             if: flag != 0
                 return: current
@@ -3654,13 +3776,15 @@ FxRetry:
     return: @
     retryCall:
         throws: copy(FxThrows\retry)
-        if: attempts < 1
+        int: attemptCount attempts
+        if: attemptCount < 1
             throw: FxIndex()
-        @: captured FxArguments\capture(operation; args)
+        @: target operation
+        @: captured FxArguments\capture(target; args)
         @: last 0
         int: i 0
-        while: i < attempts
-            last := FxTry\attempt(operation; captured)
+        while: i < attemptCount
+            last := FxTry\attempt(target; captured)
             if: last\ok != 0
                 return: last\value
             i += 1
@@ -3680,6 +3804,9 @@ FxRetry:
 # Register finally after successful acquisition, as in the ordinary Around
 # example. Provider return/lifetime rules add no atomic/mask primitive.
 # Abrupt host-process death cannot be repaired by a language cleanup handler.
+# Snapshot the four ordinary input references in CODE before acquire can re-enter
+# around. This explicitly demands them before acquisition; cleanup cannot switch
+# to a nested call's release/action/arguments. Referents are not copied or frozen.
 FxAround:
     @: acquire
     @: release
@@ -3688,12 +3815,16 @@ FxAround:
     return: @
     around:
         throws: copy(FxThrows\traversal)
+        @: openResource acquire
+        @: closeResource release
+        @: useResource action
+        @: callArguments arguments
         @: resourceArgs (copy(()))
         sys\resize(resourceArgs; 1)
-        resourceArgs[0] := FxApply\apply(acquire; ())
+        resourceArgs[0] := FxApply\apply(openResource; ())
         finally:
-            FxApply\apply(release; resourceArgs)
-        return: FxApply\apply(action; FxAppend\append(resourceArgs; arguments))
+            FxApply\apply(closeResource; resourceArgs)
+        return: FxApply\apply(useResource; FxAppend\append(resourceArgs; callArguments))
 
 FxRecoverState:
     @: operation 0
@@ -3705,13 +3836,15 @@ FxRecoverEngine:
     return: @
     run:
         throws: copy(FxThrows\snapshot)
-        @: outcome FxFrameAttempt\attempt(frame)
+        @: activeState state
+        @: activeFrame frame
+        @: outcome FxFrameAttempt\attempt(activeFrame)
         if: outcome\ok != 0
             return: outcome\value
         @: failureRecord (outcome\failure FxRecordOperands\record)
         @: actuals FxTwo\make(failureRecord; outcome\payload)
-        actuals := FxAppend\append(actuals; FxOne\make(FxRecords\reference(FxFrameObserve\observe(frame))))
-        return: FxApply\apply(state\handler; actuals)
+        actuals := FxAppend\append(actuals; FxOne\make(FxRecords\reference(FxFrameObserve\observe(activeFrame))))
+        return: FxApply\apply(activeState\handler; actuals)
 
 # handler(name:string; payload; originalArgs:@) -> the same R.
 # originalArgs is a non-forcing state snapshot, in the same shape as trace.args;
@@ -3763,15 +3896,17 @@ FxTraceEngine:
     return: @
     run:
         throws: FxCallFailure FxIndex FxKernelFailure FxRecordArity FxTypeToken
-        FxTraceEmit\emit(state\sink; "enter"; FxFrameObserve\observe(frame); 0; 0)
+        @: activeState state
+        @: activeFrame frame
+        FxTraceEmit\emit(activeState\sink; "enter"; FxFrameObserve\observe(activeFrame); 0; 0)
         int: succeeded 0
         finally:
             if: succeeded = 0
-                FxTraceEmit\emit(state\sink; "leave-without-result"; FxFrameObserve\observe(frame); 0; 0)
+                FxTraceEmit\emit(activeState\sink; "leave-without-result"; FxFrameObserve\observe(activeFrame); 0; 0)
         ---
-        @: value FxFrameApply\apply(frame)
-        @: info FxKernel\signature(subject := state\operation)
-        FxTraceEmit\emit(state\sink; "return"; FxFrameObserve\observe(frame); value; info\hasResult)
+        @: value FxFrameApply\apply(activeFrame)
+        @: info FxKernel\signature(subject := activeState\operation)
+        FxTraceEmit\emit(activeState\sink; "return"; FxFrameObserve\observe(activeFrame); value; info\hasResult)
         succeeded := 1
         return: value
 
@@ -3817,9 +3952,13 @@ FxEquals:
     return: int
     equals:
         throws: copy(FxThrows\predicate)
-        @: a FxProjectValue\get(first; projection)
-        @: b FxProjectValue\get(second; projection)
-        return: FxValueSame\test(a; b; same)
+        @: heldFirst first
+        @: heldSecond second
+        @: heldProjection projection
+        @: heldSame same
+        @: a FxProjectValue\get(heldFirst; heldProjection)
+        @: b FxProjectValue\get(heldSecond; heldProjection)
+        return: FxValueSame\test(a; b; heldSame)
 
 FxPipe:
     @: value
@@ -3828,11 +3967,12 @@ FxPipe:
     return: @
     pipe:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
-        FxSeqInfo\get(stages)
+        @: heldStages stages
+        FxSeqInfo\get(heldStages)
         @: current value
         int: i 0
-        while: i < length(stages)
-            @: stage \FxSeqRead\read(stages; i)
+        while: i < length(heldStages)
+            @: stage \FxSeqRead\read(heldStages; i)
             @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
@@ -3851,8 +3991,10 @@ FxPipeEngine:
     return: @
     run:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
-        @: slot FxKernel\frameSlot(frame; 0; 1)
-        return: FxPipe\pipe(slot\value; state\stages)
+        @: heldState state
+        @: heldFrame frame
+        @: slot FxKernel\frameSlot(heldFrame; 0; 1)
+        return: FxPipe\pipe(slot\value; heldState\stages)
 
 FxPipeBuild:
     @: inputType
@@ -3888,18 +4030,26 @@ FxRetryValue:
     return: @
     retry:
         throws: copy(FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        if: limit < 1
+        int: heldLimit limit
+        if: heldLimit < 1
             throw: FxArity()
+        @: heldOperation operation
+        @: heldArguments arguments
+        @: heldRetryOn 0
+        @: heldDelay 0
+        if: heldLimit > 1
+            heldRetryOn := retryOn
+            heldDelay := delay
         int: attempt 1
         while: 1
-            @: result FxApply\apply(operation; arguments)
-            if: attempt = limit
+            @: result FxApply\apply(heldOperation; heldArguments)
+            if: attempt = heldLimit
                 return: result
             @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
-            if: FxSeqPredicate\truth(FxApply\apply(retryOn; retryArgs)) = 0
+            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn; retryArgs)) = 0
                 return: result
-            if: delay != 0
-                FxApply\apply(delay; FxOne\make((attempt FxRecordOperands\record)))
+            if: heldDelay != 0
+                FxApply\apply(heldDelay; FxOne\make((attempt FxRecordOperands\record)))
             attempt += 1
 
 # retry decides on ordinary results. retryCall owns declared-exception retry;
@@ -3969,12 +4119,16 @@ FxFindFirst:
     return: @
     findFirst:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
+        if: count = 0
+            return: FxNone\none()
+        @: heldAccepts accepts
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(items; i)
-            @: accepted FxApply\apply(accepts; FxOne\make(value))
+            @: value FxSeqRead\read(heldItems; i)
+            @: accepted FxApply\apply(heldAccepts; FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -4016,10 +4170,12 @@ FxAllOfEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
+        @: activeState state
+        @: activeFrame frame
         int: i 0
-        while: i < length(state\predicates)
-            @: predicate \state\predicates[i]
-            @: flag FxApplyPlaces\apply(predicate; frame)
+        while: i < length(activeState\predicates)
+            @: predicate \activeState\predicates[i]
+            @: flag FxApplyPlaces\apply(predicate; activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
@@ -4451,13 +4607,15 @@ FxIterateUntilStop:
     @: body
     iterateUntilStop:
         throws: copy(FxThrows\call)
+        @: heldIteration iteration
+        @: heldBody body
         while: 1
-            @: step FxKernel\attemptAccepted(iteration)
+            @: step FxKernel\attemptAccepted(heldIteration)
             if: step\ok = 0
                 if: FxEqualFields\equalFields(step\failure; "Stop")
                     break
                 throw: FxCallFailure(step)
-            @: result FxKernel\attemptAccepted(body)
+            @: result FxKernel\attemptAccepted(heldBody)
             if: result\ok = 0
                 throw: FxCallFailure(result)
 
@@ -4484,6 +4642,7 @@ FxSort:
         @: current FxSeqSlice\slice(items; 0; count)
         if: count < 2
             return: current
+        @: heldCompare compare
         @: scratch FxSeqAllocate\make(info\arrayType; count)
         int: width 1
         while: width < count
@@ -4506,7 +4665,7 @@ FxSort:
                         if: left < middle
                             @: a FxSeqRead\read(current; left)
                             @: b FxSeqRead\read(current; right)
-                            @: answer FxApply\apply(compare; FxTwo\make(a; b))
+                            @: answer FxApply\apply(heldCompare; FxTwo\make(a; b))
                             int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
@@ -4541,18 +4700,22 @@ FxUnique:
     return: @
     unique:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        @: heldSame 0
+        if: count > 1
+            heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
+            @: item FxSeqRead\read(heldItems; i)
             int: duplicate 0
             int: j 0
             while: j < used
                 @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; same) != 0
+                if: FxValueSame\test(previous; item; heldSame) != 0
                     duplicate := 1
                     break
                 j += 1
@@ -4673,6 +4836,9 @@ RxCaptureLatest:
 
 # A real owner -> Call DATA -> open CODE. The configuration is an ordinary
 # enclosing Structure, not an argument of Pattern or a copied native local.
+# Returning owner\Call\open retains this explicit graph owner, not the factory's
+# CODE-local places or its completed call frame. The ordinary active-DATA reuse
+# rule governs Call formals; separate CODE entries have separate local places.
 RxPatternOwner:
     @: engine 0
     @: config 0
@@ -5199,14 +5365,15 @@ RxPrimitiveStep:
     @: state
     return: @
     step:
-        if: state\finished != 0
+        @: heldState state
+        if: heldState\finished != 0
             return: FxNone\none()
-        state\finished := 1
-        @: probe state\probe
-        int: end probe(payload := state\payload; source := state\source; position := state\position; captures := state\captures)
+        heldState\finished := 1
+        @: probe heldState\probe
+        int: end probe(payload := heldState\payload; source := heldState\source; position := heldState\position; captures := heldState\captures)
         if: end < 0
             return: FxNone\none()
-        return: FxSome\some(value := RxCandidateMake\make(end; state\captures))
+        return: FxSome\some(value := RxCandidateMake\make(end; heldState\captures))
 
 RxLiteral:
     @: value
@@ -5223,14 +5390,18 @@ RxLiteralProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        @: prepare source\domain\literalUnits
-        @: part prepare(value := payload; profile := source\profile)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: prepare heldSource\domain\literalUnits
+        @: part prepare(value := heldPayload; profile := heldSource\profile)
         int: count length(part)
-        if: count > length(source\units) - position
+        if: count > length(heldSource\units) - heldPosition
             return: -1
-        if: FxSequenceDifference\find(source\units; part; 0; position; count) >= 0
+        if: FxSequenceDifference\find(heldSource\units; part; 0; heldPosition; count) >= 0
             return: -1
-        return: position + count
+        return: heldPosition + count
 
 RxClassConfig:
     @: values 0
@@ -5264,15 +5435,19 @@ RxClassProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        @: prepare source\domain\literalUnits
-        @: values prepare(value := payload\values; profile := source\profile)
-        if: position = length(source\units)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: prepare heldSource\domain\literalUnits
+        @: values prepare(value := heldPayload\values; profile := heldSource\profile)
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(source\units; position)
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
         int: found FxKeyIndex\find(values; item) >= 0
-        if: found = payload\inverted
+        if: found = heldPayload\inverted
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 RxWithinConfig:
     @: first 0
@@ -5300,17 +5475,21 @@ RxWithinProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        @: bound source\domain\rangeUnit
-        @: first bound(value := payload\first; profile := source\profile)
-        @: last bound(value := payload\last; profile := source\profile)
-        if: FxValueOrder\compare(first; last; payload\order) > 0
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: bound heldSource\domain\rangeUnit
+        @: first bound(value := heldPayload\first; profile := heldSource\profile)
+        @: last bound(value := heldPayload\last; profile := heldSource\profile)
+        if: FxValueOrder\compare(first; last; heldPayload\order) > 0
             throw: PatternArgument()
-        if: position = length(source\units)
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(source\units; position)
-        if: FxValueOrder\compare(item; first; payload\order) < 0 || FxValueOrder\compare(item; last; payload\order) > 0
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
+        if: FxValueOrder\compare(item; first; heldPayload\order) < 0 || FxValueOrder\compare(item; last; heldPayload\order) > 0
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 RxPredicateConfig:
     @: predicate 0
@@ -5334,13 +5513,17 @@ RxPredicateProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        if: position = length(source\units)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(source\units; position)
-        @: accepted FxApply\apply(payload; FxOne\make(item))
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
+        @: accepted FxApply\apply(heldPayload; FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 RxBoundaryOf:
     @: predicate
@@ -5358,14 +5541,18 @@ RxBoundaryProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
         int: before 0
         int: after 0
-        if: position > 0
-            before := FxSeqPredicate\truth(FxApply\apply(payload; FxOne\make(FxSeqRead\read(source\units; position - 1))))
-        if: position < length(source\units)
-            after := FxSeqPredicate\truth(FxApply\apply(payload; FxOne\make(FxSeqRead\read(source\units; position))))
+        if: heldPosition > 0
+            before := FxSeqPredicate\truth(FxApply\apply(heldPayload; FxOne\make(FxSeqRead\read(heldSource\units; heldPosition - 1))))
+        if: heldPosition < length(heldSource\units)
+            after := FxSeqPredicate\truth(FxApply\apply(heldPayload; FxOne\make(FxSeqRead\read(heldSource\units; heldPosition))))
         if: before != after
-            return: position
+            return: heldPosition
         return: -1
 
 RxNameConfig:
@@ -5572,11 +5759,15 @@ RxElementProbe:
     return: int
     probe:
         throws: copy(FxThrows\pattern)
-        if: position = length(source\units)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        if: heldPosition = length(heldSource\units)
             return: -1
-        if: FxValueSame\test(FxSeqRead\read(source\units; position); payload) = 0
+        if: FxValueSame\test(FxSeqRead\read(heldSource\units; heldPosition); heldPayload) = 0
             return: -1
-        return: position + 1
+        return: heldPosition + 1
 
 # SOURCE: src/regex/values.lmx
 # Ready Pattern values; none of these names invokes a nullary method.
@@ -5875,10 +6066,15 @@ RxSequenceFrameMake:
     @: previous
     return: @
     make:
+        @: heldSource source
+        @: heldParts parts
+        int: heldIndex index
+        @: heldCandidate candidate
+        @: heldPrevious previous
         @: frame (copy(RxSequenceFrame))
-        frame\previous := previous
-        frame\index := index
-        frame\cursor := RxOpen\open(parts[index]; source; candidate\position; candidate\captures)
+        frame\previous := heldPrevious
+        frame\index := heldIndex
+        frame\cursor := RxOpen\open(heldParts[heldIndex]; heldSource; heldCandidate\position; heldCandidate\captures)
         return: frame
 
 RxSequenceOpen:
@@ -5898,17 +6094,18 @@ RxSequenceStep:
     @: state
     return: @
     step:
-        while: state\top != 0
-            @: frame state\top
+        @: heldState state
+        while: heldState\top != 0
+            @: frame heldState\top
             @: cursor frame\cursor
             @: next cursor()
             if: next\present = 0
-                state\top := frame\previous
+                heldState\top := frame\previous
             else:
                 @: candidate next\value
-                if: frame\index + 1 = length(state\parts)
+                if: frame\index + 1 = length(heldState\parts)
                     return: next
-                state\top := RxSequenceFrameMake\make(state\source; state\parts; frame\index + 1; candidate; frame)
+                heldState\top := RxSequenceFrameMake\make(heldState\source; heldState\parts; frame\index + 1; candidate; frame)
         ---
         return: FxNone\none()
 
@@ -5938,15 +6135,16 @@ RxChoiceStep:
     @: state
     return: @
     step:
-        while: state\index < length(state\parts)
-            if: state\cursor = 0
-                state\cursor := RxOpen\open(state\parts[state\index]; state\source; state\position; state\captures)
-            @: cursor state\cursor
+        @: heldState state
+        while: heldState\index < length(heldState\parts)
+            if: heldState\cursor = 0
+                heldState\cursor := RxOpen\open(heldState\parts[heldState\index]; heldState\source; heldState\position; heldState\captures)
+            @: cursor heldState\cursor
             @: next cursor()
             if: next\present != 0
                 return: next
-            state\cursor := 0
-            state\index += 1
+            heldState\cursor := 0
+            heldState\index += 1
         return: FxNone\none()
 
 RxRepeatConfig:
@@ -6027,9 +6225,10 @@ RxRepeatStep:
     @: state
     return: @
     step:
-        @: config state\config
-        while: state\top != 0
-            @: frame state\top
+        @: heldState state
+        @: config heldState\config
+        while: heldState\top != 0
+            @: frame heldState\top
             int: mayStop frame\count >= config\minimum
             if: config\order = stopFirst && mayStop && frame\stopReturned = 0
                 frame\stopReturned := 1
@@ -6043,19 +6242,19 @@ RxRepeatStep:
                 mayExtend := 0
             if: mayExtend != 0
                 if: frame\cursor = 0
-                    frame\cursor := RxOpen\open(config\pattern; state\source; frame\candidate\position; frame\candidate\captures)
+                    frame\cursor := RxOpen\open(config\pattern; heldState\source; frame\candidate\position; frame\candidate\captures)
                 @: cursor frame\cursor
                 @: next cursor()
                 if: next\present != 0
                     @: child next\value
                     int: didNotMove child\position = frame\candidate\position
-                    state\top := RxRepeatFrameMake\make(frame; child; frame\count + 1; didNotMove)
+                    heldState\top := RxRepeatFrameMake\make(frame; child; frame\count + 1; didNotMove)
                     continue
                 frame\extendFinished := 1
             if: config\order = extendFirst && mayStop && frame\stopReturned = 0
                 frame\stopReturned := 1
                 return: FxSome\some(value := frame\candidate)
-            state\top := frame\previous
+            heldState\top := frame\previous
         return: FxNone\none()
 
 RxUnaryConfig:
@@ -6090,10 +6289,11 @@ RxAtomicStep:
     @: state
     return: @
     step:
-        if: state\finished != 0
+        @: heldState state
+        if: heldState\finished != 0
             return: FxNone\none()
-        state\finished := 1
-        @: cursor state\cursor
+        heldState\finished := 1
+        @: cursor heldState\cursor
         return: cursor()
 
 RxCaptureConfig:
@@ -6134,12 +6334,13 @@ RxCaptureStep:
     @: state
     return: @
     step:
-        @: cursor state\cursor
+        @: heldState state
+        @: cursor heldState\cursor
         @: next cursor()
         if: next\present = 0
             return: next
         @: candidate next\value
-        @: captures RxCaptureAdd\add(candidate\captures; state\name; state\begin; candidate\position)
+        @: captures RxCaptureAdd\add(candidate\captures; heldState\name; heldState\begin; candidate\position)
         return: FxSome\some(value := RxCandidateMake\make(candidate\position; captures))
 
 RxLookConfig:
@@ -6154,29 +6355,33 @@ RxLookProbe:
     @: captures
     return: int
     probe:
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
         int: found 0
-        if: payload\backward = 0
-            @: cursor RxOpen\open(payload\pattern; source; position; captures)
+        if: heldPayload\backward = 0
+            @: cursor RxOpen\open(heldPayload\pattern; heldSource; heldPosition; heldCaptures)
             @: next cursor()
             found := next\present
         else:
-            # No fixed-width restriction. Inner patterns see the whole source;
-            # only accepted end positions are constrained to this position.
+            # No fixed-width restriction. Inner patterns see the whole heldSource;
+            # only accepted end positions are constrained to this heldPosition.
             int: start 0
-            while: start <= position && found = 0
-                @: cursor RxOpen\open(payload\pattern; source; start; captures)
+            while: start <= heldPosition && found = 0
+                @: cursor RxOpen\open(heldPayload\pattern; heldSource; start; heldCaptures)
                 @: next cursor()
                 while: next\present != 0
-                    if: next\value\position = position
+                    if: next\value\position = heldPosition
                         found := 1
                         break
                     next := cursor()
                 start += 1
-        # Local journals are discarded: only this unchanged position survives.
+        # Local journals are discarded: only this unchanged heldPosition survives.
         # No exception is caught here, especially not PatternEncoding.
         ---
-        if: (found != 0) != (payload\inverted != 0)
-            return: position
+        if: (found != 0) != (heldPayload\inverted != 0)
+            return: heldPosition
         return: -1
 
 RxAhead:
@@ -6239,18 +6444,23 @@ RxSelectAt:
     int: nonEmpty 0
     return: @
     select:
-        # whole filters the END position only; the supplied start may be nonzero.
-        @: cursor RxOpen\open(pattern; source; position; 0)
+        # heldWhole filters the END heldPosition only; the supplied start may be nonzero.
+        @: heldSource source
+        @: heldPattern pattern
+        int: heldPosition position
+        int: heldWhole whole
+        int: heldNonEmpty nonEmpty
+        @: cursor RxOpen\open(heldPattern; heldSource; heldPosition; 0)
         @: next cursor()
         while: next\present != 0
             @: candidate next\value
             int: accepted 1
-            if: whole != 0 && candidate\position != length(source\units)
+            if: heldWhole != 0 && candidate\position != length(heldSource\units)
                 accepted := 0
-            if: nonEmpty != 0 && candidate\position = position
+            if: heldNonEmpty != 0 && candidate\position = heldPosition
                 accepted := 0
             if: accepted != 0
-                return: FxSome\some(value := RxMatchMake\make(source; position; candidate))
+                return: FxSome\some(value := RxMatchMake\make(heldSource; heldPosition; candidate))
             next := cursor()
         return: FxNone\none()
 
@@ -6298,29 +6508,30 @@ RxFindNext:
     @: state
     return: @
     step:
-        if: state\finished != 0
+        @: heldState state
+        if: heldState\finished != 0
             return: FxNone\none()
-        int: end length(state\source\units)
-        while: state\position <= end
-            @: selected RxSelectAt\select(source := state\source; pattern := state\pattern; position := state\position; nonEmpty := state\nonEmpty)
+        int: end length(heldState\source\units)
+        while: heldState\position <= end
+            @: selected RxSelectAt\select(source := heldState\source; pattern := heldState\pattern; position := heldState\position; nonEmpty := heldState\nonEmpty)
             if: selected\present != 0
                 @: matched selected\value
                 if: matched\end > matched\begin
-                    state\position := matched\end
-                    state\nonEmpty := 0
+                    heldState\position := matched\end
+                    heldState\nonEmpty := 0
                 else:
                     if: matched\end = end
-                        state\finished := 1
+                        heldState\finished := 1
                     else:
-                        state\nonEmpty := 1
+                        heldState\nonEmpty := 1
                 ---
                 return: selected
-            state\nonEmpty := 0
-            if: state\position = end
-                state\finished := 1
+            heldState\nonEmpty := 0
+            if: heldState\position = end
+                heldState\finished := 1
                 return: FxNone\none()
-            state\position += 1
-        state\finished := 1
+            heldState\position += 1
+        heldState\finished := 1
         return: FxNone\none()
 
 RxFind:
@@ -6734,11 +6945,15 @@ FxStdPrefixIndex:
     return: int
     get:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        if: length(heldItems) = 0
+            return: 0
+        @: heldAccepts accepts
         int: i 0
-        while: i < length(items)
-            @: value FxSeqRead\read(items; i)
-            @: flag FxApply\apply(accepts; FxOne\make(value))
+        while: i < length(heldItems)
+            @: value FxSeqRead\read(heldItems; i)
+            @: flag FxApply\apply(heldAccepts; FxOne\make(value))
             if: FxSeqPredicate\truth(flag) = 0
                 break
             i += 1
@@ -6751,13 +6966,16 @@ FxStdPrefix:
     return: @
     takeWhile:
         throws: copy(FxThrows\predicate) SequenceSize
-        return: FxStdCut\take(items; FxStdPrefixIndex\get(items; accepts))
+        @: sourceItems items
+        return: FxStdCut\take(sourceItems; FxStdPrefixIndex\get(sourceItems; accepts))
     dropWhile:
         throws: copy(FxThrows\predicate) SequenceSize
-        return: FxStdCut\drop(items; FxStdPrefixIndex\get(items; accepts))
+        @: sourceItems items
+        return: FxStdCut\drop(sourceItems; FxStdPrefixIndex\get(sourceItems; accepts))
     span:
         throws: copy(FxThrows\predicate) SequenceSize
-        return: FxStdCut\splitAt(items; FxStdPrefixIndex\get(items; accepts))
+        @: sourceItems items
+        return: FxStdCut\splitAt(sourceItems; FxStdPrefixIndex\get(sourceItems; accepts))
 
 FxStdPartition:
     @: items
@@ -6766,12 +6984,16 @@ FxStdPartition:
     return: @
     partition:
         throws: copy(FxThrows\sequencefixture)
-        @: yes FxSeqEmpty\make(items)
-        @: no FxSeqEmpty\make(items)
+        @: heldItems items
+        @: yes FxSeqEmpty\make(heldItems)
+        @: no FxSeqEmpty\make(heldItems)
+        if: length(heldItems) = 0
+            return: FxStdPair\make(yes; no)
+        @: heldAccepts accepts
         int: i 0
-        while: i < length(items)
-            @: value FxSeqRead\read(items; i)
-            @: flag FxApply\apply(accepts; FxOne\make(value))
+        while: i < length(heldItems)
+            @: value FxSeqRead\read(heldItems; i)
+            @: flag FxApply\apply(heldAccepts; FxOne\make(value))
             @: selected no
             if: FxSeqPredicate\truth(flag) != 0
                 selected := yes
@@ -6931,22 +7153,26 @@ FxStdMaybeMapEngine:
     return: @
     run:
         throws: copy(FxThrows\traversal) SequenceElement
-        FxSeqInfo\get(items)
+        @: sourceItems items
+        @: callback transform
+        int: stopMissing stopOnNone
+        int: firstResult firstOnly
+        FxSeqInfo\get(sourceItems)
         @: out FxSeqAllocate\make([]@; 0)
         int: i 0
-        while: i < length(items)
-            @: packed FxApply\apply(transform; FxOne\make(FxSeqRead\read(items; i)))
+        while: i < length(sourceItems)
+            @: packed FxApply\apply(callback; FxOne\make(FxSeqRead\read(sourceItems; i)))
             @FxMaybe: answer packed
             if: answer\present != 0
-                if: firstOnly != 0
+                if: firstResult != 0
                     return: answer
                 FxSeqPush\append(out; answer\value)
             else:
-                if: stopOnNone != 0
+                if: stopMissing != 0
                     break
             ---
             i += 1
-        if: firstOnly != 0
+        if: firstResult != 0
             return: FxNone\none()
         return: out
 
@@ -6976,16 +7202,19 @@ FxStdMapAccumEngine:
     return: @
     run:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: sourceItems items
+        @: callback step
+        int: reverseOrder fromRight
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
         @: out FxSeqAllocate\make([]@; count)
         @: accumulator seed
         int: i 0
         while: i < count
             int: at i
-            if: fromRight != 0
+            if: reverseOrder != 0
                 at := count - 1 - i
-            @: packed FxApply\apply(step; FxTwo\make(accumulator; FxSeqRead\read(items; at)))
+            @: packed FxApply\apply(callback; FxTwo\make(accumulator; FxSeqRead\read(sourceItems; at)))
             @FxPair: answer packed
             accumulator := answer\first
             out[at] := answer\second
@@ -7015,20 +7244,27 @@ FxStdGroupAdjacent:
     return: @
     groupAdjacent:
         throws: copy(FxThrows\sequencefixture)
-        FxSeqInfo\get(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
         @: out FxSeqAllocate\make([]@; 0)
+        if: length(heldItems) = 0
+            return: out
+        @: heldKeyOf keyOf
+        @: heldSameKey 0
+        if: length(heldItems) > 1
+            heldSameKey := sameKey
         @: previous 0
         @: group 0
         int: begin 0
         int: i 0
-        while: i < length(items)
-            @: key FxProjectValue\get(FxSeqRead\read(items; i); keyOf)
+        while: i < length(heldItems)
+            @: key FxProjectValue\get(FxSeqRead\read(heldItems; i); heldKeyOf)
             int: starts i = 0
             if: starts = 0
-                starts := FxValueSame\test(previous; key; sameKey) = 0
+                starts := FxValueSame\test(previous; key; heldSameKey) = 0
             if: starts != 0
                 if: i != 0
-                    group\items := FxSeqSlice\slice(items; begin; i)
+                    group\items := FxSeqSlice\slice(heldItems; begin; i)
                 group := (copy(FxGroup))
                 group\key := key
                 FxSeqPush\append(out; group)
@@ -7036,7 +7272,7 @@ FxStdGroupAdjacent:
             previous := key
             i += 1
         if: i != 0
-            group\items := FxSeqSlice\slice(items; begin; i)
+            group\items := FxSeqSlice\slice(heldItems; begin; i)
         return: out
 
 FxStdReplicate:
@@ -7080,12 +7316,16 @@ FxStdStarMap:
     return: @
     starmap:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(rows)
-        @: out FxSeqAllocate\make([]@; length(rows))
+        @: heldRows rows
+        FxSeqInfo\get(heldRows)
+        @: out FxSeqAllocate\make([]@; length(heldRows))
+        if: length(heldRows) = 0
+            return: out
+        @: heldOperation operation
         int: i 0
-        while: i < length(rows)
-            @: row FxSeqRead\read(rows; i)
-            out[i] := FxApply\apply(operation; FxSeqRecords\make(row))
+        while: i < length(heldRows)
+            @: row FxSeqRead\read(heldRows; i)
+            out[i] := FxApply\apply(heldOperation; FxSeqRecords\make(row))
             i += 1
         return: out
 
@@ -7125,11 +7365,15 @@ FxStdCollect:
     return: @
     collect:
         throws: copy(FxThrows\mutation) FxCallFailure
-        if: limit < -1
+        int: heldLimit limit
+        if: heldLimit < -1
             throw: SequenceSize()
         @: out FxSeqAllocate\make([]@; 0)
-        while: limit = -1 || length(out) < limit
-            @: outcome FxTry\attempt(next; ())
+        if: heldLimit = 0
+            return: out
+        @: heldNext next
+        while: heldLimit = -1 || length(out) < heldLimit
+            @: outcome FxTry\attempt(heldNext; ())
             if: outcome\ok = 0
                 if: FxEqualFields\equalFields(outcome\failure; sys\name(Stop)) != 0
                     return: out
@@ -7239,12 +7483,13 @@ FxFilterOption:
     return: @
     filterOption:
         throws: copy(FxThrows\predicate)
-        if: input\present = 0
-            return: input
-        @: accepted FxApply\apply(accepts; FxOne\make(input\value))
+        @: heldInput input
+        if: heldInput\present = 0
+            return: heldInput
+        @: accepted FxApply\apply(accepts; FxOne\make(heldInput\value))
         if: FxSeqPredicate\truth(accepted) = 0
             return: FxNone\none()
-        return: input
+        return: heldInput
 
 # Java Optional.orElse: the fallback is already evaluated. The result is the
 # chosen payload record, not another Maybe. orElseGet is the lazy counterpart.
@@ -7390,8 +7635,9 @@ FxTap:
     return: @
     tap:
         throws: copy(FxThrows\call)
-        FxApply\apply(action; FxOne\make(value))
-        return: value
+        @: heldValue value
+        FxApply\apply(action; FxOne\make(heldValue))
+        return: heldValue
 
 # One physical-name traversal; all three interfaces share its inputs and body.
 # occurrence is a required zero-based ordinal among equal ready names. An
@@ -7475,23 +7721,30 @@ FxKeyIndex:
     return: int
     find:
         throws: copy(FxThrows\predicate) FxShape
-        int: size FxKeyShape\count(source; stride)
+        @: heldSource source
+        int: heldStride stride
+        int: size FxKeyShape\count(heldSource; heldStride)
+        if: size = 0
+            return: -1
+        @: heldKey key
+        @: heldSame same
+        int: heldField field
         int: i 0
         while: i < size
-            @: candidate FxSeqRead\read(source; i)
+            @: candidate FxSeqRead\read(heldSource; i)
             int: usable 1
-            if: field >= 0
+            if: heldField >= 0
                 FxSeqInfo\get(candidate)
                 if: length(candidate) = 0
                     usable := 0
                 else:
-                    candidate := FxSeqRead\read(candidate; field)
+                    candidate := FxSeqRead\read(candidate; heldField)
             ---
             if: usable != 0
-                if: FxValueSame\test(key; candidate; same) != 0
+                if: FxValueSame\test(heldKey; candidate; heldSame) != 0
                     return: i
             ---
-            i += stride
+            i += heldStride
         return: -1
 
 FxAssoc:
@@ -7606,20 +7859,28 @@ FxSequenceDifference:
     return: int
     find:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(first)
-        FxSeqInfo\get(second)
-        if: firstStart < 0 || secondStart < 0 || count < 0
+        @: heldFirst first
+        @: heldSecond second
+        int: heldFirstStart firstStart
+        int: heldCount count
+        int: heldSecondStart secondStart
+        FxSeqInfo\get(heldFirst)
+        FxSeqInfo\get(heldSecond)
+        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0
             throw: ReceiverIndex()
-        if: firstStart > length(first) || secondStart > length(second)
+        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)
             throw: ReceiverIndex()
-        if: count > length(first) - firstStart || count > length(second) - secondStart
+        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart
             throw: ReceiverIndex()
+        if: heldCount = 0
+            return: -1
+        @: heldSame same
         int: i 0
-        while: i < count
+        while: i < heldCount
             if: FxValueSame\test(
-                FxSeqRead\read(first; firstStart + i);
-                FxSeqRead\read(second; secondStart + i);
-                same
+                FxSeqRead\read(heldFirst; heldFirstStart + i);
+                FxSeqRead\read(heldSecond; heldSecondStart + i);
+                heldSame
             ) = 0
                 return: i
             i += 1
@@ -7672,14 +7933,20 @@ FxSubstitute:
     return: @
     substitute:
         throws: copy(FxThrows\predicate) SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: result FxSeqAllocate\make(info\arrayType; count)
+        if: count = 0
+            return: result
+        @: heldOldValue oldValue
+        @: heldNewValue newValue
+        @: heldSame same
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(items; i)
-            if: FxValueSame\test(oldValue; value; same)
-                value := newValue
+            @: value FxSeqRead\read(heldItems; i)
+            if: FxValueSame\test(heldOldValue; value; heldSame)
+                value := heldNewValue
             FxSeqStore\write(result; i; value)
             i += 1
         return: result
@@ -7709,17 +7976,19 @@ FxOperandValueEngine:
     return: @
     run:
         throws: copy(FxThrows\sequencefixture)
+        @: heldState state
+        @: heldFrame frame
         @: left
-        @: slot FxKernel\frameSlot(frame; 0; demand := 0)
+        @: slot FxKernel\frameSlot(heldFrame; 0; demand := 0)
         if: slot\supplied != 0
-            left := \FxFrameRead\read(frame; 0)
-        @: right FxFrameRead\read(frame; 2)
+            left := \FxFrameRead\read(heldFrame; 0)
+        @: right FxFrameRead\read(heldFrame; 2)
         @: args RxLogicalArguments\collect(left := left; right := \right)
-        @: depthSlot FxKernel\frameSlot(frame; 1; demand := 0)
+        @: depthSlot FxKernel\frameSlot(heldFrame; 1; demand := 0)
         if: depthSlot\supplied = 0
-            return: FxApply\apply(state; args)
-        int: depth \FxFrameRead\read(frame; 1)
-        @: context FxKernel\operandDepthContext(frame; args)
+            return: FxApply\apply(heldState; args)
+        int: depth \FxFrameRead\read(heldFrame; 1)
+        @: context FxKernel\operandDepthContext(heldFrame; args)
         return: FxArrayDepth\apply(context; depth; args)
 
 FxAsOperand:
@@ -10361,7 +10630,7 @@ FxFnEquivalenceExamples:
         @: empty (copy(()))
         @: originalInfo FxKernel\signature(subject := FxMixedTarget\evaluate)
         @: tokenContract FxToTypes\`->`(inputs := originalInfo\inputTypes; result := originalInfo\resultType)
-        # Новое fn-требование принимает callable с прежним именованным DATA.
+        # Именованная сигнатура принимает callable с прежним именованным DATA.
         @tokenContract: acceptsNamed FxMixedTarget\evaluate
         sys\assert(acceptsNamed(p0 := 2; p1 := 1.5; p2 := "abc") = 6.0)
         # Именованная сигнатура принимает callable, созданный общим type builder.

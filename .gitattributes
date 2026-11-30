@@ -1,6 +1,8 @@
 * text=auto eol=lf
 # The fifth column is empty for graph cases that use the default entry.
 dev/acceptance/a4-wide/graph-full-*.tsv whitespace=-blank-at-eol
+# A retired example can have an empty final successor_ids field.
+tests/doc_examples/retired.tsv whitespace=-blank-at-eol
 tests/parser/imported/** -text
 tests/parser/current/** -text
 provenance/semantics-sources/** -text

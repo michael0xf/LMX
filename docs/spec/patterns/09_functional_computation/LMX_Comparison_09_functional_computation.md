@@ -1,6 +1,6 @@
 # Функциональные вычисления
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 30 ноября 2026 года. Полные размеры листингов.
 
 ## Функциональные вычисления
 
@@ -20,8 +20,8 @@
 | --- | --- | --- | --- | --- |
 | 091 | Maybe container and bind implementation | 404 | 271 | <span style="color:#176233"><u>265</u></span> |
 | 092 | Trampoline container and runner implementation | 549 | <span style="color:#176233"><u>198</u></span> | 303 |
-| 098 | Execute Around implementation | <span style="color:#176233"><u>297</u></span> | 390 | 836 |
-| 099 | General partial-application implementation | 469 | 699 | <span style="color:#176233"><u>263</u></span> |
+| 098 | Execute Around implementation | 403 | <span style="color:#176233"><u>390</u></span> | 836 |
+| 099 | General partial-application implementation | 480 | 699 | <span style="color:#176233"><u>263</u></span> |
 
 Haskell даёт естественный контроль для Maybe/Monad и каррирования. Scala сочетает функциональные приёмы с JVM, явным батутом и обычным управлением ресурсами. Эти языки выбраны за подходящие механизмы, а не для универсального рейтинга краткости.
 

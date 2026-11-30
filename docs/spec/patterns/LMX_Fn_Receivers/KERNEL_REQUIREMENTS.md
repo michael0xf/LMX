@@ -1,6 +1,6 @@
 # Kernel integration requirements
 
-**Receiver-side dynamic declarations (2026-11-29).** An unmarked receiving field/name is lexical by default. Only its `dynamic` declaration permits lookup in the caller namespace. Reading/autofill from a caller field needs no caller modifier. Direct dynamic writing to that selected caller place requires `dynamic` on the caller field and the same write, admission, const/immutable and lifetime rules as lexical access by a nested method. Own arguments and locals remain own places; there is no copy-back on return. This preserves the existing call/namespace/place mechanism and inverts only the modifier policy. `dynamic: x` is a full declaration with a computed type: in parent/DATA it contributes an ordinary formal argument, while in CODE it is an ordinary local declaration. LMX has no separate declaration with a computed type that is ineligible for dynamic binding: these properties belong to the same `dynamic` declaration. This concerns type computation, not computing the value of an explicitly typed variable. Preserve its position and real type computation; never discard that argument or substitute `@` for its type. `dynamic: int: x` retains the ordinary declared `int` place. Existing actual/default, source-owner, admission and place-ownership rules still apply. See [the normative declaration contract](../../LMX_semantics.en.md#dynamic-binding).
+**Receiver-side dynamic declarations (2026-11-29).** An unmarked receiving field/name is lexical by default. Only its `dynamic` declaration permits lookup in the caller namespace. Reading/autofill from a caller field needs no caller modifier. Direct dynamic writing to that selected caller place requires `dynamic` on the caller field and the ordinary write, admission, const/immutable and lifetime rules for that selected place. Own arguments and locals remain own places; there is no copy-back on return. This preserves the existing call/namespace/place mechanism and inverts only the modifier policy. `dynamic: x` is a full declaration with a computed type: in parent/DATA it contributes an ordinary formal argument, while in CODE it is an ordinary local declaration. LMX has no separate declaration with a computed type that is ineligible for dynamic binding: these properties belong to the same `dynamic` declaration. This concerns type computation, not computing the value of an explicitly typed variable. Preserve its position and real type computation; never discard that argument or substitute `@` for its type. `dynamic: int: x` retains the ordinary declared `int` place. Existing actual/default, source-owner, admission and place-ownership rules still apply. See [the normative declaration contract](../../LMX_semantics.en.md#dynamic-binding).
 
 An adapter preserves the information needed to use the received `{type value}` for a `dynamic: x` position. Translation rejects a known `satisfies = 0` for a required use. Native L3 checks an outstanding type requirement on the actual value before that use. For both transfers and operations on `dynamic: x`, the interpreter at both levels and native L3 use the same checked `sys` method wrapper with `satisfies` and `throws`. Native L2 calls the method core without that wrapper and uses the value's actual tag. [Computed type and execution modes](../../LMX_semantics.en.md#dynamic-binding).
 
@@ -152,6 +152,48 @@ AE01 must demonstrate the complete numbers/cycles observation, empty iteration,
 heterogeneous payloads, live `item`/`total`, step failure and body `Stop`, all four
 interpreter/native combinations, and failure before an initializer is run for an
 unaccepted or ambiguous form. Prepared observations remain **NOT_RUN**.
+
+### Ordinary DATA-frame retention
+
+Use the [common DATA-frame contract](../../LMX_semantics.en.md#retained-data-frame)
+for direct calls, generated adapters and both executors. `D = parent(C)` is the
+actual DATA, possibly zero. Reuse the exact DATA owner's active frame when
+one exists; otherwise create a DATA frame. Sibling methods with the same DATA
+and recursive calls share its formal places. CODE locals, control, cleanup and
+result remain separate for every entry.
+
+Every entry performs the full actual-evaluation/W/E/binding/admission/required
+mechanism. Explicit actuals update shared DATA places in the namespace/frame,
+not the raw source graph; omissions preserve ready
+retained values without replaying defaults. Uninitialized or not-yet-received
+positions follow ordinary demand/default/dynamic rules. There is no restoration
+or copy-back on return. A caller needing an earlier formal value after a nested
+call must save it in a CODE local before the call.
+
+A call into deeper DATA retains the active frames of its strict lexical DATA
+ancestors through any number of nested DATA levels. An external lexical read or
+permitted write selects the same live owner place. Preserve graph-occurrence and
+activation identity separately. Do not restart an outer initializer, activate
+an inactive intermediate DATA, resolve an owner by name/native address alone,
+or truncate the relation to one level. Ordinary dynamic overlay still uses its
+declared receiving/source permissions.
+
+Executing CODE contains no lexical function declarations. Its non-dynamic
+locals do not become another method's lexical environment. A returned CODE
+reference alone retains no completed frame. Persistent adapter state and
+captured values must remain explicit graph fields or `partial` values.
+Borrowed call-phase views cannot be used to extend those lifetimes. Releasing a
+child service frame releases its own resources, not a still-active ancestor's
+DATA places; return and declared-failure paths obey the same ownership rule.
+
+Acceptance must distinguish a changed live outer value from its graph default,
+read and write it through several deeper DATA levels, observe shared DATA in
+same-parent siblings and recursion, apply explicit actuals on every entry while
+preserving omitted ready places, keep CODE-local snapshots independent, leave an inactive
+intermediate initializer unexecuted, and reject hidden capture of a non-dynamic
+CODE local. A separate raw-graph path must still observe/edit the source graph.
+Run these observations through the same I→I, I→N, N→I and N→N call paths as the
+adapter matrix. This is a provider requirement, not a runtime execution receipt.
 
 ## 2. Existing narrow bridges
 
@@ -311,6 +353,13 @@ Called directly from generated CODE, obtain the frame selected for that invocati
 
 Obtaining the view has no default/read/body effect. It exposes neither a factory environment nor arbitrary caller-frame selection. The generated call owns its lifetime and releases it on every exit, including once cache hits.
 
+Two nested entries may reuse one DATA owner while retaining distinct incoming
+actuals, transport, control, cleanup and result. `currentCall` selects this
+CODE invocation's view, not a global view indexed only by the DATA pointer.
+The engine explicitly saves that borrowed reference in its CODE locals before
+callbacks; an inner call must not overwrite the outer view. Neither that local
+reference nor a retained DATA frame permits use after the view's owner exits.
+
 ### frameSlot(frame; index; demand)
 
 Validate lifetime and public index. With `demand=0`, report an ordinary observation:
@@ -343,7 +392,7 @@ The `place` provider must preserve demanded source reads, ordinary receiving adm
 
 No public new lazy collection is involved. The entry is temporary call transport; ordinary receiving places, admission and initializer machinery do the work. No second execution pass or repeated Structure expansion occurs. Additional omitted formals of the called function retain its own policy. Dynamic lookup uses the reached ordinary call chain, never a caller context supplied by the factory.
 
-Return one owned prepared frame. Preparation executes no target body. Eagerly prepared explicit values keep their written order; preserved declaration descriptions remain deferred.
+Return one owned prepared call view selecting the reused active DATA owner, or a new DATA frame when that owner is inactive, plus its retained active lexical DATA ancestors. Preparation executes no target body. Eagerly prepared explicit values keep their written order; preserved declaration descriptions remain deferred.
 
 **Pending integration gate PA01:** support and validate the distinct `place` path without implementing it as a user declaration actual. The gate must demonstrate selective demand of primitive source inputs and ordinary admission of actual declaration Structures, including an internal name that coincides with another input. The records and LMX algorithms in this archive do not implement or prove that provider. See [the required distinction and evidence](tests/ADAPTER_ACCEPTANCE.md#place-actual-integration); all four execution directions remain `NOT_RUN`.
 
@@ -355,7 +404,7 @@ The prepared input/transport view remains accessible to the wrapper through post
 
 ### releaseCall(frame)
 
-Finish the ordinary service frame owned by `prepare`, including exceptional paths. `FxInvokeEntries` calls it in finally. Do not use it to release a wrapper-owned currentCall frame. Returned arena values remain valid under normal ownership; borrowed slots and deferred-frame references become invalid. A frame cannot be transferred across Message/Thread or retained by curry/once/memoize.
+Finish the ordinary call service state owned by `prepare`, including exceptional paths. Releasing this call does not end a reused DATA frame still owned by a live outer invocation. `FxInvokeEntries` calls it in finally. Do not use it to release a wrapper-owned currentCall frame. Returned arena values remain valid under normal ownership; borrowed slots and deferred-frame references become invalid. A frame cannot be transferred across Message/Thread or retained by curry/once/memoize. Releasing this child does not end an active outer DATA frame; the outer owner performs its own ordinary cleanup on exit.
 
 ## 4. Why the bridge is narrow
 

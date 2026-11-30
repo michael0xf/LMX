@@ -65,7 +65,10 @@ for(const source of model.documents){
     sh.getRange(`A3:${last}3`).merge();
     sh.getRange('A3').values=[[`${editionLabel} · полные листинги · все объявления и Throws включены`]];
     sh.getRange(`A3:${last}3`).format={font:{name:'Arial',size:10,color:'#526575'},rowHeight:30,wrapText:true};
-    const widths=view.tables[0].widths;
+    // All tables share physical sheet columns. A later table may need a wider
+    // label than the first table's narrow numeric column at the same position.
+    const widths=Array.from({length:maxColumns},(_,c)=>
+      Math.max(...view.tables.map(table=>table.widths[c]||0)));
     for(let c=0;c<maxColumns;c++)sh.getRange(`${column(c)}:${column(c)}`).format.columnWidth=Math.max(8,(widths[c]||1)*13);
     let row=5;
     for(const table of view.tables){

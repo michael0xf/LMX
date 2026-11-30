@@ -189,7 +189,8 @@
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
       "style_note": "Оба варианта вызывают half по порядку и прекращают цепочку после none. Процедурный код проверяет present явно; функциональный использует общий bind. some/value capture остаётся общим конструктором ядра.",
-      "lmx_operation_phase": "after_root_startup"
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 91,
@@ -349,7 +350,8 @@
       "dedup_notes_en": "Import-only, spelling-only, repeated-body and int-specialization duplicates were removed. These differences do not define a separate current algorithm; the original edition remains the diff baseline.",
       "variant_descriptions": {},
       "inline_current_lmx_variants": [],
-      "lmx_operation_phase": "after_root_startup"
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 83,
@@ -538,7 +540,7 @@
       "style_relation": "distinct",
       "style_note": "Договор клиента — parity конечного неотрицательного n: 0→1, 1→0, 100001→0. Процедурный цикл хранит состояние; функциональный вариант показывает настоящий trampoline и два шага с общим телом. Полная общая реализация trampoline остаётся отдельно в092. Общий шаг Trampoline\\lib\\f получает x, n и next явно: evenStep и oddStep вызывают lib\\f(1; n; oddStep) и lib\\f(0; n; evenStep). Тело алгоритма по-прежнему одно.",
       "lmx_operation_phase": "after_root_startup",
-      "publication_validation": "VALIDATION_2026-11-29.md"
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 92,
@@ -704,7 +706,8 @@
       "dedup_notes_en": "Import-only, spelling-only, repeated-body and int-specialization duplicates were removed. These differences do not define a separate current algorithm; the original edition remains the diff baseline.",
       "variant_descriptions": {},
       "inline_current_lmx_variants": [],
-      "lmx_operation_phase": "after_root_startup"
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 84,
@@ -896,7 +899,7 @@
       "style_relation": "distinct",
       "style_note": "Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1; 2), action — lib\\code(2; 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
       "lmx_operation_phase": "after_root_startup",
-      "publication_validation": "VALIDATION_2026-11-29.md"
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 98,
@@ -935,15 +938,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(acquire; ())\n        finally:\n            FxApply\\apply(release; resourceArgs)\n        return: FxApply\\apply(action; FxAppend\\append(resourceArgs; arguments))\n",
+          "code": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        @: openResource acquire\n        @: closeResource release\n        @: useResource action\n        @: callArguments arguments\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(openResource; ())\n        finally:\n            FxApply\\apply(closeResource; resourceArgs)\n        return: FxApply\\apply(useResource; FxAppend\\append(resourceArgs; callArguments))\n",
           "notes_ru": "Основной листинг — точные определения FxAround из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxAround. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 297,
-            "nonblank_lines": 14,
-            "utf8_bytes": 412,
-            "sha256": "c328499140f86d23b1a6b6ed67cebf257115fbe245f7aa4d46eb979538c0cdb7"
+            "characters": 403,
+            "nonblank_lines": 18,
+            "utf8_bytes": 562,
+            "sha256": "1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852"
           }
         },
         {
@@ -981,7 +984,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(acquire; ())\n        finally:\n            FxApply\\apply(release; resourceArgs)\n        return: FxApply\\apply(action; FxAppend\\append(resourceArgs; arguments))\n"
+          "core": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(FxThrows\\traversal)\n        @: openResource acquire\n        @: closeResource release\n        @: useResource action\n        @: callArguments arguments\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs; 1)\n        resourceArgs[0] := FxApply\\apply(openResource; ())\n        finally:\n            FxApply\\apply(closeResource; resourceArgs)\n        return: FxApply\\apply(useResource; FxAppend\\append(resourceArgs; callArguments))\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE ScopedTypeVariables #-}\nmodule Around (bracket) where\nimport Control.Exception (SomeException, mask, throwIO, try)\n\nbracket :: forall resource released result.\n           IO resource -> (resource -> IO released) ->\n           (resource -> IO result) -> IO result\nbracket acquire release action = mask $ \\restore -> do\n  resource <- acquire\n  outcome <- try (restore (action resource)) :: IO (Either SomeException result)\n  _ <- release resource\n  either throwIO pure outcome\n"
@@ -1041,7 +1044,8 @@
       "dedup_notes_en": "Import-only, spelling-only, repeated-body and int-specialization duplicates were removed. These differences do not define a separate current algorithm; the original edition remains the diff baseline.",
       "variant_descriptions": {},
       "inline_current_lmx_variants": [],
-      "lmx_operation_phase": "after_root_startup"
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 85,
@@ -1255,7 +1259,8 @@
           "sha256": "25b840d977daa0e2626eb388b84fced8ba55ab3d5a030d40e4346e4ce906df2a",
           "role": "Alternative using partial; distinct from the two compared styles, retained as an additional source."
         }
-      ]
+      ],
+      "publication_validation": "VALIDATION_2026-11-30.md"
     },
     {
       "id": 99,
@@ -1295,15 +1300,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        @: info FxKernel\\signature(subject := operation)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(operation; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n",
+          "code": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        @: target operation\n        @: info FxKernel\\signature(subject := target)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(target; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n",
           "notes_ru": "Основной листинг — точные определения FxPartial из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxPartial. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 469,
-            "nonblank_lines": 16,
-            "utf8_bytes": 629,
-            "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506"
+            "characters": 480,
+            "nonblank_lines": 17,
+            "utf8_bytes": 651,
+            "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
           }
         },
         {
@@ -1341,7 +1346,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        @: info FxKernel\\signature(subject := operation)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(operation; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n"
+          "core": "FxPartial:\n    @: operation\n    @: prefix\n    return: @\n    partial:\n        throws: copy(FxThrows\\capture)\n        @: target operation\n        @: info FxKernel\\signature(subject := target)\n        int: n length(info\\inputTypes)\n        int: k length(prefix)\n        if: k > n\n            throw: FxArity()\n        @: captured FxCapturePrefix\\capture(info\\inputTypes; prefix)\n        @: remaining FxSlice\\slice(info\\inputTypes; k; n - k)\n        @: contract FxSignatures\\make(remaining; info\\resultType)\n        @: policy FxPrefixPolicy\\make(target; captured)\n        return: FxWrap\\make(contract; FxForwardEngine\\run; (copy(())); info\\throws; policy)\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE DataKinds, GADTs, KindSignatures, TypeFamilies, TypeOperators #-}\nmodule Partial (Args(..), Callable(..), Append, appendArgs, partial) where\nimport Data.Kind (Type)\n\ndata Args (types :: [Type]) where\n  Nil :: Args '[]\n  (:&) :: value -> Args rest -> Args (value ': rest)\ninfixr 5 :&\n\ntype family Append prefix rest where\n  Append '[] rest = rest\n  Append (value ': prefix) rest = value ': Append prefix rest\n\nappendArgs :: Args prefix -> Args rest -> Args (Append prefix rest)\nappendArgs Nil rest = rest\nappendArgs (value :& prefix) rest = value :& appendArgs prefix rest\n\nnewtype Callable inputs result = Callable { invoke :: Args inputs -> result }\n\npartial :: Callable (Append prefix rest) result -> Args prefix -> Callable rest result\npartial (Callable operation) prefix =\n  Callable (\\rest -> operation (appendArgs prefix rest))\n"
@@ -1396,7 +1401,8 @@
       "dedup_notes_en": "Import-only, spelling-only, repeated-body and int-specialization duplicates were removed. These differences do not define a separate current algorithm; the original edition remains the diff baseline.",
       "variant_descriptions": {},
       "inline_current_lmx_variants": [],
-      "lmx_operation_phase": "after_root_startup"
+      "lmx_operation_phase": "after_root_startup",
+      "publication_validation": "VALIDATION_2026-11-30.md"
     }
   ],
   "display_order": [

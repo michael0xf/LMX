@@ -1,16 +1,32 @@
 # Parser tests
 
-**Scope of the name current.** It names the uploaded corpus, not an attestation
-that every fixture follows the current language norm. It retains 52 old fn/sub
-parser/lowering fixtures and their expectations. Full call/DATA and executable
-L2 migration has not been performed; the old goldens remain a baseline of their
-historical contracts. Synchronizing revised examples and their mirrors is not
-a migration of the entire corpus. Exact categories, counts and SHA-256 are in
-the [legacy call/DATA audit](../LEGACY_CALL_DATA_AUDIT_2026-11-29.md).
+## Current selection after DATA/CODE migration — 2026-11-30
+
+The incoming current/expectations.json contained 715 records. The 52 records
+whose sources used removed executable fn/sub wrappers have been retired;
+the other 663 records retain their original contents. Exact original source
+bytes and the complete former JSON are preserved in
+[history](history/call_data_revision_2026-11-30/README.md). Their trees and
+quoted authorities are historical evidence, not a fresh run of this edition.
+
+[call_data_revision](current/call_data_revision/pending.json) supplies 51
+modern DATA/CODE P0 counterparts, one explicitly retired fn-header-specific
+negative, and one additional raw-name case. The written name fn remains
+ordinary graph data; removing a built-in receiver does not prohibit its name.
+[data_frames](current/data_frames/pending.json) adds 12 canonical sources for
+shared DATA, separate CODE locals, R0 and the pure graph. New P0 inputs remain
+pending until the real parser is observed; no trees or diagnostic codes have
+been fabricated.
+
+The complete L2 selection and precise missing ABI/contracts are in
+[migration.json](../l2/current/migration.json). The static
+[check_migration.py](../l2/current/check_migration.py) verifies complete
+mapping and preserved bytes; it does not parse LMX. Production parser,
+build and runtime for the new sources are **NOT_RUN**.
 
 ## Dynamic revision, 2026-11-29
 
-[current/dynamic_binding](current/dynamic_binding/) contains ten exact LMX
+[current/dynamic_binding](current/dynamic_binding/README.md) contains ten exact LMX
 copies of revised documentation examples: seven binding cases and two fused
 examples with complete computed-type formals and explicit actuals, plus the
 matrix bridge models with ordinary locals and explicit paths. Provenance
@@ -18,8 +34,10 @@ and SHA-256 are in [pending.json](current/dynamic_binding/pending.json); the
 18 semantic observations are in the
 [L2 expectations](../l2/dynamic_binding/expectations.pending.json).
 Production parser/runtime: **NOT_RUN**. Obtain and review real P0 trees before
-registering the new sources in the current expectations.json. The existing
-697 entries, goldens and historical corpora were retained. Pending data is
+registering the new sources in the current expectations.json. The dated count of
+697 belongs to the 29 November packet; the incoming 30 November snapshot
+had 715 entries. The current 663-entry selection is explained above.
+Historical goldens were not regenerated. Pending data is
 not a new runner; byte-for-byte synchronization is not a parser-test pass.
 
 ## Provenance and existing verification procedure

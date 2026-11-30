@@ -29,6 +29,15 @@ FxKernelAcceptsRequirementAPI :: (@: candidate; @: requirement; @: consumer 0; r
 
 # Five phase hooks for existing ordinary call preparation/execution.
 # A borrowed frame is service state of THIS invocation, never persistent graph.
+# Reuse an active frame of the exact DATA owner, including sibling methods and
+# recursion; create DATA only when that owner is inactive. CODE locals/control
+# and result remain per call. Full actual/binding/admission/required processing
+# repeats on every entry: actuals update shared places; omission keeps ready
+# values without replaying defaults. No restore/copy-back occurs on return.
+# Active lexical DATA ancestors remain live through arbitrary DATA depth;
+# graph parent identity is not activation identity. No inactive DATA is initialized
+# by traversing it, and executing CODE introduces no lexical function capture.
+# A returned CODE reference alone does not retain an exited invocation.
 FxKernelCurrentCallAPI :: (@: owner; return: @)
 
 FxKernelFrameSlotAPI :: (@: frame; int: index; int: demand; return: @)
@@ -98,6 +107,9 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # input cannot be made supplied by this entry. All maps are
 # checked before effects; W/E and source expressions are never applied a second time.
 # Its ordinary dynamic context is the reached call site, not a saved factory scope.
+# Preparation reuses the exact active DATA owner or creates its new frame,
+# performs the complete argument mechanism and preserves live lexical ancestors. Match the exact graph owner occurrence and activation, not a name,
+# common parent address or shared native entry. This is ordinary call preparation.
 #
 # enter resumes the selected call once using the original source DATA/CODE/node,
 # the normal native/interpreter dispatcher, and its already prepared actuals.
@@ -105,6 +117,8 @@ FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
 # outcomes use live arena records. The wrapper-owned currentCall frame is released
 # by its ordinary activation exit, including cache hit and exceptional paths.
 # A frame reference neither extends lifetime nor authorizes execution twice.
+# Releasing a child frame does not release active outer DATA-owner places;
+# each outer activation performs its own cleanup when it exits.
 #
 # fieldNames and renameFields use the existing owning-field name association.
 # An anonymous field is represented by uninit:[]char, distinct from empty string.

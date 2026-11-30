@@ -137,14 +137,18 @@ FxSeqBind:
     return: @
     bind:
         throws: copy(FxThrows\traversal)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
         @: out FxSeqAllocate\make([]@; 0)
         @: info FxSeqInfo\get(out)
+        if: count = 0
+            return: out
+        @: heldNext next
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(items; i)
-            @: part FxApply\apply(next; FxOne\make(item))
+            @: item FxSeqRead\read(heldItems; i)
+            @: part FxApply\apply(heldNext; FxOne\make(item))
             FxSeqInfo\get(part)
             int: before length(out)
             int: added length(part)

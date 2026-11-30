@@ -1,6 +1,6 @@
 {
   "suite": "perl",
-  "edition": "2026-11-29",
+  "edition": "2026-11-30",
   "examples": 24,
   "implementations": 7,
   "legacy_lmx_role": "functional compatibility mirror only",
@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 26869,
-        "nonwhitespace": 17617,
-        "nonblank_lines": 829
+        "characters": 28529,
+        "nonwhitespace": 18685,
+        "nonblank_lines": 879
       },
       "Perl": {
         "characters": 13257,
@@ -36,14 +36,14 @@
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 46378,
-    "nonwhitespace": 30363,
-    "nonblank_lines": 1617
+    "characters": 47964,
+    "nonwhitespace": 31460,
+    "nonblank_lines": 1660
   },
   "unique_lmx_implementation": {
-    "characters": 73254,
-    "nonwhitespace": 47980,
-    "nonblank_lines": 2446
+    "characters": 76500,
+    "nonwhitespace": 50145,
+    "nonblank_lines": 2539
   },
   "rows": [
     {
@@ -51,9 +51,9 @@
       "id": "PI01",
       "title": "Общие последовательные коллекции",
       "language": "LMX",
-      "characters": 4063,
-      "nonwhitespace": 2576,
-      "nonblank_lines": 139
+      "characters": 4922,
+      "nonwhitespace": 3099,
+      "nonblank_lines": 167
     },
     {
       "scope": "implementation",
@@ -87,9 +87,9 @@
       "id": "PI03",
       "title": "Стабильная сортировка и unique",
       "language": "LMX",
-      "characters": 3018,
-      "nonwhitespace": 1564,
-      "nonblank_lines": 86
+      "characters": 3169,
+      "nonwhitespace": 1655,
+      "nonblank_lines": 91
     },
     {
       "scope": "implementation",
@@ -105,9 +105,9 @@
       "id": "PI04",
       "title": "Группировка с произвольным ключом",
       "language": "LMX",
-      "characters": 1070,
-      "nonwhitespace": 617,
-      "nonblank_lines": 35
+      "characters": 1276,
+      "nonwhitespace": 737,
+      "nonblank_lines": 42
     },
     {
       "scope": "implementation",
@@ -141,9 +141,9 @@
       "id": "PI06",
       "title": "Полный синхронный bracket",
       "language": "LMX",
-      "characters": 412,
-      "nonwhitespace": 297,
-      "nonblank_lines": 14
+      "characters": 562,
+      "nonwhitespace": 403,
+      "nonblank_lines": 18
     },
     {
       "scope": "implementation",
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 13160,
-      "nonwhitespace": 9091,
-      "nonblank_lines": 411
+      "characters": 13454,
+      "nonwhitespace": 9319,
+      "nonblank_lines": 417
     },
     {
       "scope": "implementation",

@@ -1,0 +1,34 @@
+# Current DATA/CODE counterpart, 2026-11-30. P0/compiler/runtime: NOT_RUN.
+# DATA fragment for the L2 receiving profile; admit it during ordinary R0 setup.
+# OsCase\run() is a later ordinary call, not a selected host entrypoint.
+# The selected os branch retains its real source parent; no source-graph flattening.
+OsCase:
+    return: int
+    os:
+        win:
+            WinOnly:
+                return: int
+                run:
+                    return: 4
+                end: run
+            end: WinOnly
+            Common:
+                return: int
+                run:
+                    return: 3
+                end: run
+            end: Common
+        end: win
+        default:
+            include: "<l2_os_sentinel_missing_header_171.h>"
+            Common:
+                return: int
+                run:
+                    return: 9
+                end: run
+            end: Common
+        end: default
+    end: os
+    run:
+        return: WinOnly\run() + Common\run()
+end: OsCase

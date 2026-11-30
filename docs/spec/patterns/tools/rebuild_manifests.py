@@ -31,6 +31,9 @@ def write(path, value):
 
 
 def main():
+    verification_path = '../../tests/validation/data_frame_revision_20261130.json'
+    verification = json.loads((SPEC / verification_path).read_bytes())
+    edition = verification['revision']
     provenance = json.loads((PATTERNS / 'validation/tensor_baseline_20261127.json').read_text())
     base = provenance['base_archive']
     historical = provenance.get('historical_provenance', {})
@@ -43,8 +46,8 @@ def main():
     assert not static['errors'], 'Fix source checks before publishing manifests'
     package_files = files(PACKAGE, {'MANIFEST.json'})
     write(PACKAGE / 'MANIFEST.json', {
-        'revision': 'explicit-dynamic-declarations-2026-11-29',
-        'previous_revision': 'tensor-expression-integration-depth-2026-11-27',
+        'revision': f'retained-data-frame-{edition}',
+        'previous_revision': 'explicit-dynamic-declarations-2026-11-29',
         'base_archive': base['name'], 'base_archive_sha256': base['sha256'],
         'historical_provenance': historical,
         'public_receivers': len(catalog),
@@ -70,12 +73,18 @@ def main():
     (PATTERNS / 'MANIFEST.sha256').write_text(''.join(f"{row['sha256']}  {row['path']}\n" for row in pattern_files), encoding='utf-8', newline='\n')
     spec_files = files(SPEC, {'ARCHIVE_MANIFEST.json'})
     write(SPEC / 'ARCHIVE_MANIFEST.json', {
-        'edition': '2026-11-29', 'previous_edition': '2026-11-27',
-        'base_archive': base['name'], 'base_archive_sha256': base['sha256'],
+        'edition': edition, 'previous_edition': '2026-11-29',
+        'base_archive': verification['authoritative_input'],
+        'base_archive_sha256': 'a3d26793d5c29bf16c13a1df1d3b3fe5d2a7f3803def56e8ff24866e6934f6db',
+        'previous_manifest_basis': {
+            'edition': '2026-11-29', 'base_archive': 'LMX.TAR(3).GZ',
+            'base_archive_sha256': '1430cb4c152c2890b8aa3a360e6f3d8224a7020af11599fa9c7d354d68f90346',
+        },
         'historical_provenance': historical,
-        'scope': 'Complete post-merge spec directory, including integrated contracts, sources, comparisons and answers to Fable; not the member list of the changes-only archive.',
+        'scope': 'Complete merged specification, receiver sources, examples, comparison publications and their inventories.',
         'delivery_mode': 'changes_only',
-        'delta_manifest': 'LMX/PATCH_MANIFEST.json in the 2026-11-29 changes-only delivery',
+        'delta_manifest_sha256': '61159adfb87c1abc3537f69829aba73110edb72ecac81c8a372485695408eba2',
+        'source_verification': verification_path,
         'fable_answers': 'FABLE_CLARIFICATIONS.md',
         'self_excluded': True, 'excluded_metadata': ['.DS_Store', '__pycache__', '*.pyc', '.git'],
         'file_count_without_manifest': len(spec_files), 'files': spec_files,

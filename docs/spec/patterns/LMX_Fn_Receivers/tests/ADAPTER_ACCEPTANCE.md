@@ -1,6 +1,6 @@
 # Adapter acceptance: prepared sources and unexecuted cases
 
-**No runtime execution has occurred.** The real kernel and its call-phase provider are not in this archive. All 31 current specification cases and the separate integration gate PA01 remain `NOT_RUN` for all four required execution directions. Source probes and text checks do not change that status.
+**No runtime execution has occurred.** The real kernel and its call-phase provider are not in this archive. All 31 current specification cases, the separate integration gate PA01 and the eight reentry/cleanup observations remain `NOT_RUN` for all four required execution directions. Source probes and text checks do not change that status.
 
 Use [the current semantics A01–A20](../../../LMX_semantics.en.md#adapter-observations) and [B01–B11](../../../LMX_semantics.en.md#uncurry-observations) as the oracle. The shared operand DATA fragment and the explicit priorities are specified in [the publication contract](../PUBLICATION_CONTRACT.md#prepared-operand-data); current names, types and source forms prevail.
 
@@ -50,6 +50,58 @@ These are explicitly marked `scenario_to_instantiate_in_kernel_harness` or `part
 | An admitted declaration actual is subsequently executed with its associated body | Its preserved form, receiving-root declared place and live source-context body places follow the ordinary declaration/body contract; the transport invents neither a new closure nor an eager initializer read. |
 
 Instantiate these observations in the actual kernel harness and record the event counters, destination mapping, input/place identities and release behavior. A source-level substitute that passes a declaration to a primitive formal is not evidence for internal `place` transport. No new public receiver, lazy collection or argument syntax is specified by this gate. Until the provider is connected and these observations are run, deferred primitive-input forwarding remains an integration requirement rather than demonstrated package behavior.
+
+<a id="reentry-and-cleanup"></a>
+## Reentry and cleanup: eight additional prepared observations
+
+The three LMX sources [reentry_once.lm3](reentry_once.lm3),
+[reentry_map.lm3](reentry_map.lm3) and
+[reentry_bracket.lm3](reentry_bracket.lm3) supply eight separate observations
+recorded in [reentry_cases.json](reentry_cases.json). They are additional to the
+31 A01–A20/B01–B11 cases and PA01. **All parser, compiler and runtime checks,
+including all four execution directions, remain `NOT_RUN`.**
+
+Load the current assembled receiver definitions and a real provider, make these
+DATA fragments available through the normal source mechanism, and invoke each
+listed method by an ordinary call after R0 startup. Each case resets its explicit
+journal. The returned observations and journal fields are the expected evidence;
+there is no invented test runner, root-entry convention or diagnostic assertion.
+
+| ID | Ordinary call | Expected observations |
+| --- | --- | --- |
+| RF01 | `FxReentryOnceCase\run()` | Outer, inner, outer yield `21, 20, 21`; each body runs once. The returned decimal encoding is `21202111`, with journal counts `1, 1`. |
+| RF02 | `FxReentryMapCase\run()` | The returned `[]@` contains typed records with values `31, 32`; outer and inner callback counts are `2, 4`. |
+| RB01 | `FxReentryBracketCases\controlDemand()` | Returns `1` from the direct `FxTypeToken` catch; the computed release default is demanded once, with acquire, action and release counts all `0`. |
+| RB02 | `FxReentryBracketCases\acquireFailure()` | Returns `1`; acquire runs once, action and release never run; the stored failure names `ReentryAcquireFailure` with payload `10`. |
+| RB03 | `FxReentryBracketCases\actionFailure()` | Returns `1`; acquire, action and release each run once; the stored failure names `ReentryActionFailure` with payload `10`. |
+| RB04 | `FxReentryBracketCases\success()` | Returns `11`; acquire, action and release each run once. |
+| RB05 | `FxReentryBracketCases\releaseFailure()` | Returns `1`; acquire, action and release each run once; the stored failure names `ReentryReleaseFailure` with payload `10`. |
+| RB06 | `FxReentryBracketCases\nestedAcquire()` | Returns outer result `13`, retaining inner result `22`; each resource is acquired, used and released once. Outer resource is `10`, inner resource is `20`; release order is `20, 10`, encoded as `2010`. |
+
+RB01 uses the ordinary model-first `merge` to derive an `around` DATA description
+with a computed `release` default. The original observation journal is supplied
+explicitly through the fixture's `probe` input. The call omits `release`, so the
+failure occurs when the library's `@: closeResource release` first demands it
+inside CODE. An explicit actual such as `release := FailingProducer()` would
+exercise earlier actual evaluation and would not test this boundary. The four
+control reads before acquisition are an explicit library choice described in
+[the implementation](../ADAPTER_IMPLEMENTATION.md), without changing the ordinary
+call's demand rules.
+
+RB06 starts the inner `around` from the **outer acquire callback**. This makes
+incorrect reuse of shared DATA's `release`, `action` or `arguments` observable:
+the outer call must still use its previously selected controls and bias `3`,
+while the inner call uses its controls and bias `2`. Each invocation retains its
+ready references and resource list in its own CODE locals; referent graphs are
+not deep-copied. Ordinary shared DATA updates are not rolled back on return.
+
+`FxAround` returns a typed-record reference, so successful numeric case results
+use ordinary dereference. Its declared callback failures are exposed through
+`FxCallFailure(outcome)`; the three failure cases store that outcome and report
+its original failure name and payload. RB01 instead catches the direct
+`FxTypeToken` from its computed control default before acquisition. A source
+review of these catches and counters provides no evidence that cleanup or frame
+lifetime already works in an interpreter or native provider.
 
 ## Four execution directions and evidence
 

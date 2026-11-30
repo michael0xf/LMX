@@ -1,5 +1,8 @@
 # LMX grammar
 
+<a id="graph-records-and-execution"></a>
+Written receivers, operators, modifiers and expressions, including square-bracket contents, remain ordinary LMX graph Structures. They acquire their effects in the executing CODE/frame context under the selected receiver contract. Raw graph `\`/`[]` reads and writes use the ordinary Structure/Array rules without restrictions inferred merely from those semantic roles. Uninitialized and terminal primitive declarations instead refer directly to arena `{type value}` records; an uninitialized payload has zero bytes, not a numeric-zero value. All of that information remains reachable from the graph. [Representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
+
 - [1. Scope and sources](#scope)
 - [2. Structures, fields, and Frames](#structure)
 - [3. Source bytes, lines, and coordinates](#positions)
@@ -41,6 +44,8 @@
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
 This grammar specifies P0 lexing and structural parsing: fields, Frames, levels, closers, and Mix. Value, call, and kernel semantics belong to [L3](LMX_semantics.en.md). The accepted author clarifications through 2026-11-23 govern this revision. The field-stream rule makes `import`, `copy`, and `merge` consume ordinary CODE arguments everywhere, including when a DATA context accepts their results ([composition](LMX_semantics.en.md#composition)). The full source representation, including terminal typed leaves with zero payload for uninit, and ordinary replacement of graph fragments are stated in [program representation](LMX_semantics.en.md#program-representation) and [graph assignment](LMX_semantics.en.md#graph-fragment-assignment). [Source comparison](source-comparison.en.md) records provenance. Extracts attributed to the former `Lingvamyxa_spec.txt` illustrate unchanged lexical rules or are explicitly historical; they do not establish an alternative current language.
+
+The grammar introduces no nested-function declaration inside executing CODE. A headed Structure there is interpreted by its ordinary receiving/call contract; DATA describes method Structures. P0 preserves the written nesting without manufacturing captured CODE environments or runtime frames. Actual-parent DATA, including `parent = 0`, and retention of active outer DATA belong to [execution semantics](LMX_semantics.en.md#retained-data-frame), not to a second parser or a lexical-nesting syntax extension.
 
 <a id="structure"></a>
 

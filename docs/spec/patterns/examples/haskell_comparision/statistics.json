@@ -1,6 +1,6 @@
 {
   "format": "lmx-full-dual-style-statistics-v1",
-  "edition": "2026-11-26",
+  "edition": "2026-11-30",
   "metric": "Full nonwhitespace Unicode source, all declarations, local helpers, comments and Throws included; LF normalized.",
   "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
   "ratio": "foreign / full LMX style; only complete pairs, with identical membership for both ratios; no cross-suite language ranking",
@@ -510,7 +510,7 @@
         "sha256": "a2bd9158799751db24beb8c2a8ea968f7ecfc74cb597c326fb8f557ab41b2e8e"
       },
       "foreign_source": "haskell_comparision/source/haskell/H08.hs",
-      "contract": "freeStep содержит единственную реализацию изменения. ownStep создаёт отдельную ячейку и вызывает тот же шаг; stateProbe принимает произвольную операцию. Разница владения проверяется настоящими IORef, но передача ссылки в Haskell явная и не воспроизводит автоматическое динамическое связывание LMX. В LMX Context содержит принимающее dynamic-объявление для свободного y; у Context\\Own есть собственный dynamic-аргумент y. Поэтому Own меняет собственную копию, а Free без собственного y достигает места вызывающего. Поле y в StateProbe\\run помечено dynamic для записи из Free. Это прежний доступ к выбранному месту namespace на условиях лексического доступа вложенного метода; собственного аргумента Own это не превращает в alias и не вводит copy-back.",
+      "contract": "freeStep содержит единственную реализацию изменения. ownStep создаёт отдельную ячейку и вызывает тот же шаг; stateProbe принимает произвольную операцию. Разница владения проверяется настоящими IORef, но передача ссылки в Haskell явная и не воспроизводит автоматическое динамическое связывание LMX. В LMX Context содержит принимающее dynamic-объявление для свободного y; у Context\\Own есть собственный dynamic-аргумент y. Поэтому Own меняет собственную копию, а Free без собственного y достигает места вызывающего. Поле y в StateProbe\\run помечено dynamic для записи из Free. Это динамический доступ к выбранному месту namespace с обычными условиями записи, допуска типа, const/immutable и времени жизни; он не захватывает CODE-локаль runner лексически, не превращает собственный аргумент Own в alias и не вводит copy-back.",
       "source_symbols": [
         "H08 (complete module)"
       ],
@@ -1512,18 +1512,18 @@
         "partial"
       ],
       "lmx": {
-        "characters": 15108,
-        "characters_with_whitespace": 22900,
-        "nonblank_lines": 813,
-        "utf8_bytes": 22953,
-        "sha256": "767ae53cb8450edcf2002ac5c05a53485d0b738df0df4e39cb57adcc3a496285"
+        "characters": 15419,
+        "characters_with_whitespace": 23336,
+        "nonblank_lines": 824,
+        "utf8_bytes": 23389,
+        "sha256": "79c8b4aa616d1098cc4ae0c0dabfbb0ae76a3fda073e3c1f0977dbcd972f588d"
       },
       "lmx_entry": {
-        "characters": 469,
-        "characters_with_whitespace": 629,
-        "nonblank_lines": 16,
-        "utf8_bytes": 629,
-        "sha256": "bb311d1ee717032ab6c61354003d25a6deaf581fea8daf7ef7dccb2f284cb506"
+        "characters": 480,
+        "characters_with_whitespace": 651,
+        "nonblank_lines": 17,
+        "utf8_bytes": 651,
+        "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
       },
       "foreign": {
         "characters": 699,
@@ -1558,11 +1558,11 @@
         "compose"
       ],
       "lmx": {
-        "characters": 13324,
-        "characters_with_whitespace": 20377,
-        "nonblank_lines": 736,
-        "utf8_bytes": 20430,
-        "sha256": "e151ad349dbb1612582d38823896b0d0fc44ba700a59105a42c09180f43a6153"
+        "characters": 13603,
+        "characters_with_whitespace": 20770,
+        "nonblank_lines": 746,
+        "utf8_bytes": 20823,
+        "sha256": "7ba6327928ccf76068f0fa445bb5b7ea7c0918a8c1a4f4933e0987f812e8c3b1"
       },
       "lmx_entry": {
         "characters": 459,
@@ -1605,18 +1605,18 @@
         "once"
       ],
       "lmx": {
-        "characters": 13511,
-        "characters_with_whitespace": 20692,
-        "nonblank_lines": 746,
-        "utf8_bytes": 20745,
-        "sha256": "d8642dc2e1b665e5ea5be9f7d732d77fbc65c20bdb6650068aaaf951faf94e6c"
+        "characters": 13826,
+        "characters_with_whitespace": 21121,
+        "nonblank_lines": 756,
+        "utf8_bytes": 21174,
+        "sha256": "075b6e11bd51c935f08cb68c5e2d4708733ef304d041166891355f9b8786672f"
       },
       "lmx_entry": {
-        "characters": 919,
-        "characters_with_whitespace": 1342,
-        "nonblank_lines": 45,
-        "utf8_bytes": 1342,
-        "sha256": "b544853df112200cdb4438e0227049006cf4d64fbc704758d1860fb4e1fcbfaf"
+        "characters": 1003,
+        "characters_with_whitespace": 1448,
+        "nonblank_lines": 47,
+        "utf8_bytes": 1448,
+        "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
       },
       "foreign": {
         "characters": 1309,

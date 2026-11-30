@@ -17,7 +17,7 @@ FxFnEquivalenceExamples:
         @: empty (copy(()))
         @: originalInfo FxKernel\signature(subject := FxMixedTarget\evaluate)
         @: tokenContract FxToTypes\`->`(inputs := originalInfo\inputTypes; result := originalInfo\resultType)
-        # Новое fn-требование принимает callable с прежним именованным DATA.
+        # Именованная сигнатура принимает callable с прежним именованным DATA.
         @tokenContract: acceptsNamed FxMixedTarget\evaluate
         sys\assert(acceptsNamed(p0 := 2; p1 := 1.5; p2 := "abc") = 6.0)
         # Именованная сигнатура принимает callable, созданный общим type builder.

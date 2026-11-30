@@ -1,4 +1,4 @@
-# long_print: the declarations are printed as written (long).
+# long_print: the declarations are printed from type, value and name (long).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     long: x -3L

@@ -74,14 +74,37 @@ def read_program(key, receiver, literal, ready):
                          "an uninit:T leaf has no value to read (#uninit-zero-payload)"))
 
 
+FLOATING_ROWS = ("float", "double", "flong", "f32", "f64")
+
+
+def canonical(receiver, literal):
+    """The printed form of a ready value (Opus, the leaf-writer design, point 4.2 of draft 3): integer, count and flag
+    rows in decimal with a leading minus and no suffix (char is an integer row); floating rows the shortest %.*g that
+    reads back to the same value, with .0 when the text has none of . e n i, and no suffix. The pointer is outside the
+    slice and keeps its written literal."""
+    if receiver == "@":
+        return literal
+    if receiver in FLOATING_ROWS:
+        value = float(literal.rstrip("fFlL"))
+        text = next("%.*g" % (digits, value) for digits in range(1, 25)
+                    if float("%.*g" % (digits, value)) == value)
+        return text if any(mark in text for mark in ".eni") else text + ".0"
+    if literal.startswith("'"):
+        assert len(literal) == 3, literal
+        return str(ord(literal[1]))
+    return str(int(literal.rstrip("uUlL")))
+
+
 def print_program(key, receiver, literal):
     name = key + "_print"
-    lines = ["%s: x %s" % (receiver, literal)] if literal else []
-    lines.append("%s: y" % receiver)
-    text = "@: S (\n" + "".join("    %s\n" % line for line in lines) + ")\nint: a 42\n" + END
-    programs[name] = program(name, "the declarations are printed as written (%s)" % receiver, text)
-    expected.append((name, receiver, "print", "exit 42", " | ".join(lines),
-                     "the clean graph prints each declaration as written"))
+    written = ["%s: x %s" % (receiver, literal)] if literal else []
+    written.append("%s: y" % receiver)
+    printed = ["%s: x %s" % (receiver, canonical(receiver, literal))] if literal else []
+    printed.append("%s: y" % receiver)
+    text = "@: S (\n" + "".join("    %s\n" % line for line in written) + ")\nint: a 42\n" + END
+    programs[name] = program(name, "the declarations are printed from type, value and name (%s)" % receiver, text)
+    expected.append((name, receiver, "print", "exit 42", " | ".join(printed),
+                     "a declaration is printed in the canonical form of its row (#source-codec)"))
 
 
 types = ["name\ttable line\trow\tcell\tC spelling\tgenerated C type\ttype code\tbytes (inferred)\t"
@@ -189,6 +212,23 @@ for receiver in [r[1] for r in rows if r[2] == "1" and r[1] != "FILE"] + ["c.int
     writes[name] = program(name, "a write into the clean graph stores a second literal (%s)" % receiver, text)
     written.append((name, receiver, "write", "exit 42", "", "the general writer stores the value of the second literal"))
 
+# Frame reads (Opus, 30 November): the path read received by a declaration of the same type, no comparison, so the rows
+# prove the restorer and the refusal without the evaluator. Recorded apart (set frame_read/).
+frames, framed = {}, []
+for receiver, key in ([(r[1], r[1].replace("_Bool", "cBool")) for r in rows if r[2] == "1"]
+                      + [("@", "pointer"), ("c.int", "c_int"), ("c.long", "c_long")]):
+    first = LITERAL.get(receiver, {"@": "0", "c.int": "-3", "c.long": "-3L"}.get(receiver, ""))
+    for ready in ([True, False] if first else [False]):
+        name = "%s_%s_frame" % (key, "ready" if ready else "novalue")
+        declared = "%s: x %s" % (receiver, first) if ready else "%s: x" % receiver
+        what = ("a declaration receives the value read by a path" if ready
+                else "a declaration cannot receive a record without a value")
+        text = "@: S (\n    %s\n)\n%s: v S\\x\nint: a 42\n" % (declared, receiver) + END
+        frames[name] = program(name, "%s (%s)" % (what, receiver), text)
+        framed.append((name, receiver, "frame", "exit 42" if ready else "refusal", "",
+                       "the restorer reads the leaf into the frame place" if ready
+                       else "nobody reads or copies the absent bytes of uninit:T (L2 3.1)"))
+
 GRAMMAR = "docs/spec/LMX_grammar.ru.md"
 INTEGRAL = ("decimal, octal, hexadecimal; suffixes u/U, l/L, ll/LL and their pairs (%s:90-102)" % GRAMMAR)
 FLOATING = ("decimal and hexadecimal floating, exponent, suffixes f/F, l/L (%s:90, 105-117)" % GRAMMAR)
@@ -228,4 +268,12 @@ for name, text in writes.items():
 (apart / "EXPECTED.tsv").write_text("program\treceiver\tcheck\texpected\texpected printed lines\trule\n"
                                     + "".join("\t".join(row) + "\n" for row in written), encoding="utf-8",
                                     newline="\n")
-print("types", len(types) - 1, "programs", len(programs), "expected", len(expected), "write path", len(writes))
+apart = OUT / "frame_read"
+(apart / "programs").mkdir(parents=True, exist_ok=True)
+for name, text in frames.items():
+    (apart / "programs" / (name + ".lm2")).write_text(text, encoding="utf-8", newline="\n")
+(apart / "EXPECTED.tsv").write_text("program\treceiver\tcheck\texpected\texpected printed lines\trule\n"
+                                    + "".join("\t".join(row) + "\n" for row in framed), encoding="utf-8",
+                                    newline="\n")
+print("types", len(types) - 1, "programs", len(programs), "expected", len(expected), "write path", len(writes),
+      "frame read", len(frames))

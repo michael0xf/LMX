@@ -1,4 +1,4 @@
-# uint_print: the declarations are printed as written (uint).
+# uint_print: the declarations are printed from type, value and name (uint).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     uint: x 3U

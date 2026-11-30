@@ -1,0 +1,9 @@
+# pointer_novalue_frame: a declaration cannot receive a record without a value (@).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    @: x
+)
+@: v S\x
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

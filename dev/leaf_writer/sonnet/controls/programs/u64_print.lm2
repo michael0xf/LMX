@@ -1,4 +1,4 @@
-# u64_print: the declarations are printed as written (u64).
+# u64_print: the declarations are printed from type, value and name (u64).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     u64: x 3U

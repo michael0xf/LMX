@@ -1,4 +1,4 @@
-# u16_print: the declarations are printed as written (u16).
+# u16_print: the declarations are printed from type, value and name (u16).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     u16: x 3U

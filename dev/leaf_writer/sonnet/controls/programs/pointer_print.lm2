@@ -1,4 +1,4 @@
-# pointer_print: the declarations are printed as written (@).
+# pointer_print: the declarations are printed from type, value and name (@).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     @: x 0

@@ -1,111 +1,111 @@
 program	receiver	check	expected	expected printed lines	rule
 char_ready_read	char	read	exit 42		a path read gives the written literal
 char_novalue_read	char	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-char_print	char	print	exit 42	char: x 'a' | char: y	the clean graph prints each declaration as written
+char_print	char	print	exit 42	char: x 97 | char: y	a declaration is printed in the canonical form of its row (#source-codec)
 schar_ready_read	schar	read	exit 42		a path read gives the written literal
 schar_novalue_read	schar	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-schar_print	schar	print	exit 42	schar: x -3 | schar: y	the clean graph prints each declaration as written
+schar_print	schar	print	exit 42	schar: x -3 | schar: y	a declaration is printed in the canonical form of its row (#source-codec)
 short_ready_read	short	read	exit 42		a path read gives the written literal
 short_novalue_read	short	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-short_print	short	print	exit 42	short: x -3 | short: y	the clean graph prints each declaration as written
+short_print	short	print	exit 42	short: x -3 | short: y	a declaration is printed in the canonical form of its row (#source-codec)
 int_ready_read	int	read	exit 42		a path read gives the written literal
 int_novalue_read	int	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-int_print	int	print	exit 42	int: x -3 | int: y	the clean graph prints each declaration as written
+int_print	int	print	exit 42	int: x -3 | int: y	a declaration is printed in the canonical form of its row (#source-codec)
 long_ready_read	long	read	exit 42		a path read gives the written literal
 long_novalue_read	long	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-long_print	long	print	exit 42	long: x -3L | long: y	the clean graph prints each declaration as written
+long_print	long	print	exit 42	long: x -3 | long: y	a declaration is printed in the canonical form of its row (#source-codec)
 llong_ready_read	llong	read	exit 42		a path read gives the written literal
 llong_novalue_read	llong	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-llong_print	llong	print	exit 42	llong: x -3LL | llong: y	the clean graph prints each declaration as written
+llong_print	llong	print	exit 42	llong: x -3 | llong: y	a declaration is printed in the canonical form of its row (#source-codec)
 float_ready_read	float	read	exit 42		a path read gives the written literal
 float_novalue_read	float	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-float_print	float	print	exit 42	float: x 1.5f | float: y	the clean graph prints each declaration as written
+float_print	float	print	exit 42	float: x 1.5 | float: y	a declaration is printed in the canonical form of its row (#source-codec)
 double_ready_read	double	read	exit 42		a path read gives the written literal
 double_novalue_read	double	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-double_print	double	print	exit 42	double: x 1.5 | double: y	the clean graph prints each declaration as written
+double_print	double	print	exit 42	double: x 1.5 | double: y	a declaration is printed in the canonical form of its row (#source-codec)
 flong_ready_read	flong	read	exit 42		a path read gives the written literal
 flong_novalue_read	flong	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-flong_print	flong	print	exit 42	flong: x 1.5L | flong: y	the clean graph prints each declaration as written
+flong_print	flong	print	exit 42	flong: x 1.5 | flong: y	a declaration is printed in the canonical form of its row (#source-codec)
 signed_ready_read	signed	read	exit 42		a path read gives the written literal
 signed_novalue_read	signed	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-signed_print	signed	print	exit 42	signed: x -3 | signed: y	the clean graph prints each declaration as written
+signed_print	signed	print	exit 42	signed: x -3 | signed: y	a declaration is printed in the canonical form of its row (#source-codec)
 uchar_ready_read	uchar	read	exit 42		a path read gives the written literal
 uchar_novalue_read	uchar	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-uchar_print	uchar	print	exit 42	uchar: x 3U | uchar: y	the clean graph prints each declaration as written
+uchar_print	uchar	print	exit 42	uchar: x 3 | uchar: y	a declaration is printed in the canonical form of its row (#source-codec)
 ushort_ready_read	ushort	read	exit 42		a path read gives the written literal
 ushort_novalue_read	ushort	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-ushort_print	ushort	print	exit 42	ushort: x 3U | ushort: y	the clean graph prints each declaration as written
+ushort_print	ushort	print	exit 42	ushort: x 3 | ushort: y	a declaration is printed in the canonical form of its row (#source-codec)
 unsigned_ready_read	unsigned	read	exit 42		a path read gives the written literal
 unsigned_novalue_read	unsigned	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-unsigned_print	unsigned	print	exit 42	unsigned: x 3U | unsigned: y	the clean graph prints each declaration as written
+unsigned_print	unsigned	print	exit 42	unsigned: x 3 | unsigned: y	a declaration is printed in the canonical form of its row (#source-codec)
 uint_ready_read	uint	read	exit 42		a path read gives the written literal
 uint_novalue_read	uint	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-uint_print	uint	print	exit 42	uint: x 3U | uint: y	the clean graph prints each declaration as written
+uint_print	uint	print	exit 42	uint: x 3 | uint: y	a declaration is printed in the canonical form of its row (#source-codec)
 ulong_ready_read	ulong	read	exit 42		a path read gives the written literal
 ulong_novalue_read	ulong	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-ulong_print	ulong	print	exit 42	ulong: x 3UL | ulong: y	the clean graph prints each declaration as written
+ulong_print	ulong	print	exit 42	ulong: x 3 | ulong: y	a declaration is printed in the canonical form of its row (#source-codec)
 ullong_ready_read	ullong	read	exit 42		a path read gives the written literal
 ullong_novalue_read	ullong	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-ullong_print	ullong	print	exit 42	ullong: x 3ULL | ullong: y	the clean graph prints each declaration as written
+ullong_print	ullong	print	exit 42	ullong: x 3 | ullong: y	a declaration is printed in the canonical form of its row (#source-codec)
 size_t_ready_read	size_t	read	exit 42		a path read gives the written literal
 size_t_novalue_read	size_t	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-size_t_print	size_t	print	exit 42	size_t: x 3U | size_t: y	the clean graph prints each declaration as written
+size_t_print	size_t	print	exit 42	size_t: x 3 | size_t: y	a declaration is printed in the canonical form of its row (#source-codec)
 Boolean_ready_read	Boolean	read	exit 42		a path read gives the written literal
 Boolean_novalue_read	Boolean	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-Boolean_print	Boolean	print	exit 42	Boolean: x -1 | Boolean: y	the clean graph prints each declaration as written
+Boolean_print	Boolean	print	exit 42	Boolean: x -1 | Boolean: y	a declaration is printed in the canonical form of its row (#source-codec)
 bool_ready_read	bool	read	exit 42		a path read gives the written literal
 bool_novalue_read	bool	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-bool_print	bool	print	exit 42	bool: x 1 | bool: y	the clean graph prints each declaration as written
+bool_print	bool	print	exit 42	bool: x 1 | bool: y	a declaration is printed in the canonical form of its row (#source-codec)
 cBool_ready_read	_Bool	read	exit 42		a path read gives the written literal
 cBool_novalue_read	_Bool	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-cBool_print	_Bool	print	exit 42	_Bool: x 1 | _Bool: y	the clean graph prints each declaration as written
+cBool_print	_Bool	print	exit 42	_Bool: x 1 | _Bool: y	a declaration is printed in the canonical form of its row (#source-codec)
 u8_ready_read	u8	read	exit 42		a path read gives the written literal
 u8_novalue_read	u8	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-u8_print	u8	print	exit 42	u8: x 3U | u8: y	the clean graph prints each declaration as written
+u8_print	u8	print	exit 42	u8: x 3 | u8: y	a declaration is printed in the canonical form of its row (#source-codec)
 uint8_ready_read	uint8	read	exit 42		a path read gives the written literal
 uint8_novalue_read	uint8	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-uint8_print	uint8	print	exit 42	uint8: x 3U | uint8: y	the clean graph prints each declaration as written
+uint8_print	uint8	print	exit 42	uint8: x 3 | uint8: y	a declaration is printed in the canonical form of its row (#source-codec)
 u16_ready_read	u16	read	exit 42		a path read gives the written literal
 u16_novalue_read	u16	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-u16_print	u16	print	exit 42	u16: x 3U | u16: y	the clean graph prints each declaration as written
+u16_print	u16	print	exit 42	u16: x 3 | u16: y	a declaration is printed in the canonical form of its row (#source-codec)
 u32_ready_read	u32	read	exit 42		a path read gives the written literal
 u32_novalue_read	u32	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-u32_print	u32	print	exit 42	u32: x 3U | u32: y	the clean graph prints each declaration as written
+u32_print	u32	print	exit 42	u32: x 3 | u32: y	a declaration is printed in the canonical form of its row (#source-codec)
 u64_ready_read	u64	read	exit 42		a path read gives the written literal
 u64_novalue_read	u64	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-u64_print	u64	print	exit 42	u64: x 3U | u64: y	the clean graph prints each declaration as written
+u64_print	u64	print	exit 42	u64: x 3 | u64: y	a declaration is printed in the canonical form of its row (#source-codec)
 i8_ready_read	i8	read	exit 42		a path read gives the written literal
 i8_novalue_read	i8	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-i8_print	i8	print	exit 42	i8: x -3 | i8: y	the clean graph prints each declaration as written
+i8_print	i8	print	exit 42	i8: x -3 | i8: y	a declaration is printed in the canonical form of its row (#source-codec)
 int8_ready_read	int8	read	exit 42		a path read gives the written literal
 int8_novalue_read	int8	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-int8_print	int8	print	exit 42	int8: x -3 | int8: y	the clean graph prints each declaration as written
+int8_print	int8	print	exit 42	int8: x -3 | int8: y	a declaration is printed in the canonical form of its row (#source-codec)
 i16_ready_read	i16	read	exit 42		a path read gives the written literal
 i16_novalue_read	i16	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-i16_print	i16	print	exit 42	i16: x -3 | i16: y	the clean graph prints each declaration as written
+i16_print	i16	print	exit 42	i16: x -3 | i16: y	a declaration is printed in the canonical form of its row (#source-codec)
 i32_ready_read	i32	read	exit 42		a path read gives the written literal
 i32_novalue_read	i32	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-i32_print	i32	print	exit 42	i32: x -3 | i32: y	the clean graph prints each declaration as written
+i32_print	i32	print	exit 42	i32: x -3 | i32: y	a declaration is printed in the canonical form of its row (#source-codec)
 i64_ready_read	i64	read	exit 42		a path read gives the written literal
 i64_novalue_read	i64	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-i64_print	i64	print	exit 42	i64: x -3 | i64: y	the clean graph prints each declaration as written
+i64_print	i64	print	exit 42	i64: x -3 | i64: y	a declaration is printed in the canonical form of its row (#source-codec)
 f32_ready_read	f32	read	exit 42		a path read gives the written literal
 f32_novalue_read	f32	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-f32_print	f32	print	exit 42	f32: x 1.5f | f32: y	the clean graph prints each declaration as written
+f32_print	f32	print	exit 42	f32: x 1.5 | f32: y	a declaration is printed in the canonical form of its row (#source-codec)
 f64_ready_read	f64	read	exit 42		a path read gives the written literal
 f64_novalue_read	f64	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-f64_print	f64	print	exit 42	f64: x 1.5 | f64: y	the clean graph prints each declaration as written
+f64_print	f64	print	exit 42	f64: x 1.5 | f64: y	a declaration is printed in the canonical form of its row (#source-codec)
 FILE_novalue_read	FILE	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-FILE_print	FILE	print	exit 42	FILE: y	the clean graph prints each declaration as written
+FILE_print	FILE	print	exit 42	FILE: y	a declaration is printed in the canonical form of its row (#source-codec)
 pointer_ready_read	@	read	exit 42		a path read gives the written literal
 pointer_novalue_read	@	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-pointer_print	@	print	exit 42	@: x 0 | @: y	the clean graph prints each declaration as written
+pointer_print	@	print	exit 42	@: x 0 | @: y	a declaration is printed in the canonical form of its row (#source-codec)
 c_int_ready_read	c.int	read	exit 42		a path read gives the written literal
 c_int_novalue_read	c.int	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-c_int_print	c.int	print	exit 42	c.int: x -3 | c.int: y	the clean graph prints each declaration as written
+c_int_print	c.int	print	exit 42	c.int: x -3 | c.int: y	a declaration is printed in the canonical form of its row (#source-codec)
 c_long_ready_read	c.long	read	exit 42		a path read gives the written literal
 c_long_novalue_read	c.long	read	refusal		an uninit:T leaf has no value to read (#uninit-zero-payload)
-c_long_print	c.long	print	exit 42	c.long: x -3L | c.long: y	the clean graph prints each declaration as written
+c_long_print	c.long	print	exit 42	c.long: x -3 | c.long: y	a declaration is printed in the canonical form of its row (#source-codec)
 char_largest_read	char	largest	exit 42		a path read gives the written literal at the full width
 char_smallest_read	char	smallest	exit 42		a path read gives the written literal at the full width
 schar_largest_read	schar	largest	exit 42		a path read gives the written literal at the full width

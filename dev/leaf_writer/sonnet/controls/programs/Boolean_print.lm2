@@ -1,4 +1,4 @@
-# Boolean_print: the declarations are printed as written (Boolean).
+# Boolean_print: the declarations are printed from type, value and name (Boolean).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     Boolean: x -1

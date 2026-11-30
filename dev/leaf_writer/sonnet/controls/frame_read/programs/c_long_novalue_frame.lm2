@@ -1,0 +1,9 @@
+# c_long_novalue_frame: a declaration cannot receive a record without a value (c.long).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    c.long: x
+)
+c.long: v S\x
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,4 +1,4 @@
-# char_print: the declarations are printed as written (char).
+# char_print: the declarations are printed from type, value and name (char).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     char: x 'a'

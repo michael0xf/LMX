@@ -1,4 +1,4 @@
-# uchar_print: the declarations are printed as written (uchar).
+# uchar_print: the declarations are printed from type, value and name (uchar).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     uchar: x 3U

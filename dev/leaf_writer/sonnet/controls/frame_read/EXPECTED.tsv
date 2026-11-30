@@ -1,0 +1,72 @@
+program	receiver	check	expected	expected printed lines	rule
+char_ready_frame	char	frame	exit 42		the restorer reads the leaf into the frame place
+char_novalue_frame	char	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+schar_ready_frame	schar	frame	exit 42		the restorer reads the leaf into the frame place
+schar_novalue_frame	schar	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+short_ready_frame	short	frame	exit 42		the restorer reads the leaf into the frame place
+short_novalue_frame	short	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+int_ready_frame	int	frame	exit 42		the restorer reads the leaf into the frame place
+int_novalue_frame	int	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+long_ready_frame	long	frame	exit 42		the restorer reads the leaf into the frame place
+long_novalue_frame	long	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+llong_ready_frame	llong	frame	exit 42		the restorer reads the leaf into the frame place
+llong_novalue_frame	llong	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+float_ready_frame	float	frame	exit 42		the restorer reads the leaf into the frame place
+float_novalue_frame	float	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+double_ready_frame	double	frame	exit 42		the restorer reads the leaf into the frame place
+double_novalue_frame	double	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+flong_ready_frame	flong	frame	exit 42		the restorer reads the leaf into the frame place
+flong_novalue_frame	flong	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+signed_ready_frame	signed	frame	exit 42		the restorer reads the leaf into the frame place
+signed_novalue_frame	signed	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+uchar_ready_frame	uchar	frame	exit 42		the restorer reads the leaf into the frame place
+uchar_novalue_frame	uchar	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+ushort_ready_frame	ushort	frame	exit 42		the restorer reads the leaf into the frame place
+ushort_novalue_frame	ushort	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+unsigned_ready_frame	unsigned	frame	exit 42		the restorer reads the leaf into the frame place
+unsigned_novalue_frame	unsigned	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+uint_ready_frame	uint	frame	exit 42		the restorer reads the leaf into the frame place
+uint_novalue_frame	uint	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+ulong_ready_frame	ulong	frame	exit 42		the restorer reads the leaf into the frame place
+ulong_novalue_frame	ulong	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+ullong_ready_frame	ullong	frame	exit 42		the restorer reads the leaf into the frame place
+ullong_novalue_frame	ullong	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+size_t_ready_frame	size_t	frame	exit 42		the restorer reads the leaf into the frame place
+size_t_novalue_frame	size_t	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+Boolean_ready_frame	Boolean	frame	exit 42		the restorer reads the leaf into the frame place
+Boolean_novalue_frame	Boolean	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+bool_ready_frame	bool	frame	exit 42		the restorer reads the leaf into the frame place
+bool_novalue_frame	bool	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+cBool_ready_frame	_Bool	frame	exit 42		the restorer reads the leaf into the frame place
+cBool_novalue_frame	_Bool	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+u8_ready_frame	u8	frame	exit 42		the restorer reads the leaf into the frame place
+u8_novalue_frame	u8	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+uint8_ready_frame	uint8	frame	exit 42		the restorer reads the leaf into the frame place
+uint8_novalue_frame	uint8	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+u16_ready_frame	u16	frame	exit 42		the restorer reads the leaf into the frame place
+u16_novalue_frame	u16	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+u32_ready_frame	u32	frame	exit 42		the restorer reads the leaf into the frame place
+u32_novalue_frame	u32	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+u64_ready_frame	u64	frame	exit 42		the restorer reads the leaf into the frame place
+u64_novalue_frame	u64	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+i8_ready_frame	i8	frame	exit 42		the restorer reads the leaf into the frame place
+i8_novalue_frame	i8	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+int8_ready_frame	int8	frame	exit 42		the restorer reads the leaf into the frame place
+int8_novalue_frame	int8	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+i16_ready_frame	i16	frame	exit 42		the restorer reads the leaf into the frame place
+i16_novalue_frame	i16	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+i32_ready_frame	i32	frame	exit 42		the restorer reads the leaf into the frame place
+i32_novalue_frame	i32	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+i64_ready_frame	i64	frame	exit 42		the restorer reads the leaf into the frame place
+i64_novalue_frame	i64	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+f32_ready_frame	f32	frame	exit 42		the restorer reads the leaf into the frame place
+f32_novalue_frame	f32	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+f64_ready_frame	f64	frame	exit 42		the restorer reads the leaf into the frame place
+f64_novalue_frame	f64	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+FILE_novalue_frame	FILE	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+pointer_ready_frame	@	frame	exit 42		the restorer reads the leaf into the frame place
+pointer_novalue_frame	@	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+c_int_ready_frame	c.int	frame	exit 42		the restorer reads the leaf into the frame place
+c_int_novalue_frame	c.int	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)
+c_long_ready_frame	c.long	frame	exit 42		the restorer reads the leaf into the frame place
+c_long_novalue_frame	c.long	frame	refusal		nobody reads or copies the absent bytes of uninit:T (L2 3.1)

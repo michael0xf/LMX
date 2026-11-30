@@ -1,4 +1,4 @@
-# unsigned_print: the declarations are printed as written (unsigned).
+# unsigned_print: the declarations are printed from type, value and name (unsigned).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     unsigned: x 3U

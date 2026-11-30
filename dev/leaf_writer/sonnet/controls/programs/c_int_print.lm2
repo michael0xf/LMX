@@ -1,4 +1,4 @@
-# c_int_print: the declarations are printed as written (c.int).
+# c_int_print: the declarations are printed from type, value and name (c.int).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     c.int: x -3

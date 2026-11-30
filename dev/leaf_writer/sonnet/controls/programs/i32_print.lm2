@@ -1,4 +1,4 @@
-# i32_print: the declarations are printed as written (i32).
+# i32_print: the declarations are printed from type, value and name (i32).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     i32: x -3

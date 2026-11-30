@@ -1,4 +1,4 @@
-# f32_print: the declarations are printed as written (f32).
+# f32_print: the declarations are printed from type, value and name (f32).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     f32: x 1.5f

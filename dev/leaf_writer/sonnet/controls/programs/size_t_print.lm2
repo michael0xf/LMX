@@ -1,4 +1,4 @@
-# size_t_print: the declarations are printed as written (size_t).
+# size_t_print: the declarations are printed from type, value and name (size_t).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     size_t: x 3U

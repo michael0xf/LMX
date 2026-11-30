@@ -2,7 +2,7 @@
 # refusal 4, seen 0
 # Norm: fable R102 (выбор ничего не исполняет; автор 2026-11-07 «Имена и форму вызова проверять до вычисления
 # аргументов»; книга #named-actuals «Вызываемое выбирается один раз, до аргументов»)
-# The two pairs stay two declarations of one name: the second shadows the first (rule 29), the visible
+# The two pairs stay two declarations of one name: the repeat takes the former place, the visible
 # pair is (@: s; @: t); the call of one argument is not admitted before anything runs.
 @: Observed (int: seen 0; int: r 0)
 @: TickArea (

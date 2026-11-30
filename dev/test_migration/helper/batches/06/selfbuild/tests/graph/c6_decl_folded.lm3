@@ -2,7 +2,7 @@
 # that neither primitive input admits (the book #declaration-arguments; Р157, Р158): the call is refused,
 # answer 4; r 0, seen 0 (tick is not called)
 # Norm: fable R102/R103; step C6 (PLAN §17)
-# The two overloads stay two declarations of one name: the second area shadows the first (rule 29).
+# The two overloads stay two declarations of one name: the repeat takes the former place.
 @: Observed (int: seen 0; int: r 0)
 @: TickArea (
     return: int

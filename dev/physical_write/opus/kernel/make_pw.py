@@ -18,7 +18,8 @@ dev/physical_write/opus/CODE-PLAN.md), over the published sources (the S2 fix, 1
      lm_graph_path_contract, the kernel's entry; the refusal 2 by the field's kind and the emitted kind check of native
      L3 go; lm_graph_path_context answers 1 for a known path (its answer 0 by the field's own kind goes).
 The reading of the right side of a path write is one parameter (lmx_graph_path_contract, lm_graph_path_contract): OPEN
-with Astra (Fable 9.8, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02); the tree carries 0.
+with Astra (Fable 9.8, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02); the candidate carries 2 (Fable,
+OPUS-FABLE-PW-CODE-20261130-03). Piece 2 has Fable's changes F1 and F2 of the same letter.
 Pieces 7 (the export lists of selfbuild/tools/build.lm2) and 8 (the self-tests) are Sonnet's, on this tree.
 
     python -I make_pw.py REPO OUT_DIR
@@ -70,9 +71,9 @@ def cut(key, start, end, new):
 ENTRIES = r"""# The contract a path write reads its right side with: one value for the interpreter and the emitter
 # (lm_graph_path_contract in the Graph tool). OPEN (Fable 9.8; with Astra,
 # FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written group by the ordinary evaluation; 2 keeps a
-# written group as written, as the index form reads it.
+# written group as written, as the index form reads it. The candidate carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
 fn: lmx_graph_path_contract () int
-    return: 0
+    return: 2
 end: lmx_graph_path_contract
 
 # The named element of a path write: the element value makes (lmx_graph_element_value, the named form), named by the
@@ -209,7 +210,8 @@ fn: lmx_graph_step_place (c.LmxGraph@: g; @: value; @: step; @@: owner_out; size
 # (lmx_graph_receiving_place); a step that selected a record by its own word -- `D\const` -- keeps the record's slot.
 # 0 with the Structure holding the place in owner_out and its slot in slot_out; 3 for no such field, an ambiguous name
 # or an atom that refers to no record; 4 for a value that is no Structure; 2 for a record of modifiers that holds no
-# one operand.
+# one operand -- unreachable after a step that found a declared name, which is read only through records of one operand
+# (lmx_graph_receiving_view).
 fn: lmx_graph_step_place (c.LmxGraph@: g; @: value; @: step; @@: owner_out; size_t@: slot_out) int
     @: base void c.lmx_graph_target(g, value)
     c.Lmx@: owner 0
@@ -303,14 +305,17 @@ end: lmx_graph_element_scalar_pool
 # a. a place without a value (kinds 3, 8, 9) has no element: 4;
 # b. an int -- of the int pool or the immutable one, as lmx_graph_value_int reads both -- a new int cell of its number;
 # c. a profile scalar: a new cell of the mutable FOREIGN type with its ABI and profile, a copy of its bytes and of its
-#    context (Fable 9.9: a copy is another value; immutable stays with the declaration that guards the original);
+#    context (Fable 9.9: a copy is another value; immutable stays with the declaration that guards the original); a
+#    scalar cell whose context holds no value has no element, as in a: 4;
 # d. a reference of kind 5 or 6: by name a new pointer record of that kind holding its address, by index that address;
 # e. any other value that stands for an address (lmx_graph_address_of): by name a new pointer record holding it -- of
-#    kind 5 when the address is an int cell, else 6 --, by index that address;
+#    kind 5 when the address is an int cell, else 6; an untyped reference to the service pointer of an int place
+#    without a value, an int reference to the int cell of that place --, by index that address;
 # f, g. anything else has no form of a field yet: 4 -- a cell of an ordinary numeric pool among them, whose ABI stays in
 #    the record of its row in the frame (Fable 9.9).
-# A primitive's own cell never goes into the element. named: 1 for the named forms `S\x` and `S\[n]x`, 0 for the index
-# `S[n]`. 0 and the element in out; 4.
+# A primitive's own cell never goes into the element: both executors hand over the literal's or the field's own cell
+# (an int literal, a path read of an int), and only a new cell keeps the graph right there. named: 1 for the named
+# forms `S\x` and `S\[n]x`, 0 for the index `S[n]`. 0 and the element in out; 4.
 fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
     c.LmxArena@: arena 0
     c.LmxPool@: pool 0
@@ -332,6 +337,10 @@ fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
     pool := lmx_graph_element_scalar_pool(g, value)
     if: pool != 0
         context := c.lmx_value_cell_context(arena, value)
+        # A scalar cell whose context holds no value is a place without a value: it has no element, as in a (the
+        # capture would give the copy a value its source never had; Fable, OPUS-FABLE-PW-CODE-20261130-03, F2).
+        if: context\present = 0
+            return: 4
         c.lmx_walk_value_clear(@ copy)
         if: c.lmx_walk_value_foreign_capture(arena, value, c.LMX_TYPE_FOREIGN, (cast: (const: c.LmxScalarABI@) pool\scalar_abi), (cast: (c.Lmx@) pool\profile), context, @ copy) != c.LMX_WALK_OK || copy\ref = 0
             return: 4
@@ -342,6 +351,13 @@ fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
     if: named = 0
         out[0] := address
         return: 0
+    # By name, an untyped reference (kind 7) to the service pointer of an int place without a value (kind 3) stands for
+    # the int cell of that place, as lmx_graph_reference_target reads it: the record is an int reference to that cell
+    # (Fable, OPUS-FABLE-PW-CODE-20261130-03, F1). The index form keeps the address itself.
+    if: kind = 7 && lmx_graph_kind(g, address) = 3
+        address := c.lmx_arena_pointer_void_read(address)
+        kind := 5
+    ---
     if: kind != 5 && kind != 6
         kind := 6
         if: lmx_graph_kind(g, address) = 1
@@ -517,14 +533,28 @@ rep("tool", r"""# Native L2 (raw 1) stores a named path write by the unchecked e
 fn: lm_graph_emit_assignment_value""",
     r"""# The contract a path write reads its right side with: the value of lmx_graph_path_contract in the kernel, which the
 # interpreter uses. OPEN (Fable 9.8; with Astra, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written
-# group by the ordinary evaluation; 2 keeps a written group as written, as the index form reads it.
+# group by the ordinary evaluation; 2 keeps a written group as written, as the index form reads it. The candidate
+# carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
 fn: lm_graph_path_contract () int
-    return: 0
+    return: 2
 end: lm_graph_path_contract
 
 # The write of a name -- a place of the frame (mode 0) or a known place -- by the kind its contract fixes; a path write
 # is emitted by lm_graph_emit_assignment (the physical write).
 fn: lm_graph_emit_assignment_value""")
+rep("tool", r"""    char@: leave_failure (cast: (char@) leave_storage\failure)
+    char@: name c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 1U))
+    int: value 0
+    int: contract 0
+    int: status 0
+    lm_graph_emit_leave_text(leave_failure, temps[1], 1)
+    if: kind != 1""",
+    r"""    char@: leave_failure (cast: (char@) leave_storage\failure)
+    int: value 0
+    int: contract 0
+    int: status 0
+    lm_graph_emit_leave_text(leave_failure, temps[1], 1)
+    if: kind != 1""")
 rep("tool", r"""        if: name = 0 && raw != 0
             if: kind != 5 && kind != 6
                 return: 2

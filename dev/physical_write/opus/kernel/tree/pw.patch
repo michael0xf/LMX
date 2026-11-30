@@ -30,8 +30,28 @@
 +# The contract a path write reads its right side with: one value for the interpreter and the emitter
 +# (lm_graph_path_contract in the Graph tool). OPEN (Fable 9.8; with Astra,
 +# FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written group by the ordinary evaluation; 2 keeps a
-+# written group as written, as the index form reads it.
++# written group as written, as the index form reads it. The candidate carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
 +fn: lmx_graph_path_contract () int
++    return: 2
++end: lmx_graph_path_contract
++
++# The named element of a path write: the element value makes (lmx_graph_element_value, the named form), named by the
++# word of the last step -- the step's own word, or the word of an occurrence `[n]x` -- not by the name of the slot
++# (Fable 6.5: over `fn: read () int` the step says `read`, lmx_graph_slot_name would say `fn`). 0 and the element in
++# out, or 4.
++fn: lmx_graph_path_element (c.LmxGraph@: g; @: step; @: value; @@: out) int
++    char@: name c.lmx_graph_word_text(g, step)
++    size_t: index 0U
++    int: status 0
++    if: name = 0 && c.lmx_graph_occurrence(g, step, @ index, @ name) = 0
++        return: 4
++    if: name = 0
++        return: 4
++    status := c.lmx_graph_element_value(g, value, 1, out)
++    if: status != 0
++        return: status
++    if: c.lmx_graph_name_address(g, out[0], name) != 0
++        return: 4
      return: 0
 -end: lmx_graph_leaf_named
 -
@@ -80,24 +100,19 @@
 -        return: 4
 -    cell := c.lmx_graph_reference_holding(g, kind, target)
 -    if: lmx_graph_replace_leaf(g, owner, slot, cell) != 0
-+end: lmx_graph_path_contract
++end: lmx_graph_path_element
 +
-+# The named element of a path write: the element value makes (lmx_graph_element_value, the named form), named by the
-+# word of the last step -- the step's own word, or the word of an occurrence `[n]x` -- not by the name of the slot
-+# (Fable 6.5: over `fn: read () int` the step says `read`, lmx_graph_slot_name would say `fn`). 0 and the element in
-+# out, or 4.
-+fn: lmx_graph_path_element (c.LmxGraph@: g; @: step; @: value; @@: out) int
-+    char@: name c.lmx_graph_word_text(g, step)
-+    size_t: index 0U
-+    int: status 0
-+    if: name = 0 && c.lmx_graph_occurrence(g, step, @ index, @ name) = 0
-+        return: 4
-+    if: name = 0
-+        return: 4
-+    status := c.lmx_graph_element_value(g, value, 1, out)
++# A physical write by name or by occurrence, `S\x := value` and `S\[n]x := value` (the book, #correspondence-stability:
++# the slot the step selects takes any value, 0 included, with no test of what it holds; the plan v3, §21.18): the named
++# element of value (lmx_graph_path_element) goes into element index of holder -- the place the path step gave, under
++# the records of modifiers too (lmx_graph_step_place) -- by the checked element write (lmx_graph_write_element). The
++# former element is not touched: another holder of it keeps it. 0, or 4 for a value with no element or a refused write.
++fn: lmx_graph_path_write_value (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: step; @: value) int
++    @: element void 0
++    int: status lmx_graph_path_element(g, step, value, @ element)
 +    if: status != 0
 +        return: status
-+    if: c.lmx_graph_name_address(g, out[0], name) != 0
++    if: c.lmx_graph_write_element(g, holder, index, element) != 0
          return: 4
      return: 0
 -end: lmx_graph_store_path_reference
@@ -132,22 +147,6 @@
 -    c.memcpy((cast: (@) context), (cast: (const: @) c.lmx_value_cell_context(g\arena, old)), c.sizeof(c.LmxWalkValue))
 -    context\ref := fresh
 -    if: lmx_graph_scalar_store_cell(g, fresh, value) != 0 || lmx_graph_replace_leaf(g, owner, slot, fresh) != 0
-+end: lmx_graph_path_element
-+
-+# A physical write by name or by occurrence, `S\x := value` and `S\[n]x := value` (the book, #correspondence-stability:
-+# the slot the step selects takes any value, 0 included, with no test of what it holds; the plan v3, §21.18): the named
-+# element of value (lmx_graph_path_element) goes into element index of holder -- the place the path step gave, under
-+# the records of modifiers too (lmx_graph_step_place) -- by the checked element write (lmx_graph_write_element). The
-+# former element is not touched: another holder of it keeps it. 0, or 4 for a value with no element or a refused write.
-+fn: lmx_graph_path_write_value (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: step; @: value) int
-+    @: element void 0
-+    int: status lmx_graph_path_element(g, step, value, @ element)
-+    if: status != 0
-+        return: status
-+    if: c.lmx_graph_write_element(g, holder, index, element) != 0
-         return: 4
-     return: 0
--end: lmx_graph_store_path_scalar
 +end: lmx_graph_path_write_value
 +
 +# The same write in native L2: the element store with no test (lmx_graph_slot_store). 0, or 4 for a value with no
@@ -158,8 +157,9 @@
 +    if: status != 0
 +        return: status
 +    if: c.lmx_graph_slot_store(g, holder, index, element) != 0
-+        return: 4
-+    return: 0
+         return: 4
+     return: 0
+-end: lmx_graph_store_path_scalar
 +end: lmx_graph_path_store_value
  
  # A bare reference write changes only its activation's stable working cell.
@@ -238,7 +238,7 @@
      return: lmx_graph_store_field(g, owner, slot, number)
  end: lmx_graph_eval_assignment
  
-@@ -2698,13 +2634,19 @@
+@@ -2698,13 +2634,20 @@
  # The place the step `\word` of a path names for a write through it (the book, fields; plan M11 5a): the field
  # lmx_graph_step_index names in the Structure value stands for or, when that field is an atom, the record its word
  # refers to (lmx_graph_atom_target) -- a write through `Pair\i`, Pair holding the atom i, writes the place i itself, one
@@ -249,7 +249,8 @@
 +# (lmx_graph_receiving_place); a step that selected a record by its own word -- `D\const` -- keeps the record's slot.
 +# 0 with the Structure holding the place in owner_out and its slot in slot_out; 3 for no such field, an ambiguous name
 +# or an atom that refers to no record; 4 for a value that is no Structure; 2 for a record of modifiers that holds no
-+# one operand.
++# one operand -- unreachable after a step that found a declared name, which is read only through records of one operand
++# (lmx_graph_receiving_view).
  fn: lmx_graph_step_place (c.LmxGraph@: g; @: value; @: step; @@: owner_out; size_t@: slot_out) int
      @: base void c.lmx_graph_target(g, value)
      c.Lmx@: owner 0
@@ -260,7 +261,7 @@
      int: status 0
      if: owner_out = 0 || slot_out = 0
          return: 3
-@@ -2721,6 +2663,17 @@
+@@ -2721,6 +2664,17 @@
              return: status
          if: field = 0 || owner = 0
              return: 3
@@ -307,7 +308,7 @@
          return: 1
  return: lmx_graph_slot_store(g, holder, index, value)
  
-@@ -3814,24 +3834,106 @@
+@@ -3814,24 +3834,120 @@
      return: 0
  end: lmx_graph_reference_index
  
@@ -333,14 +334,17 @@
 +# a. a place without a value (kinds 3, 8, 9) has no element: 4;
 +# b. an int -- of the int pool or the immutable one, as lmx_graph_value_int reads both -- a new int cell of its number;
 +# c. a profile scalar: a new cell of the mutable FOREIGN type with its ABI and profile, a copy of its bytes and of its
-+#    context (Fable 9.9: a copy is another value; immutable stays with the declaration that guards the original);
++#    context (Fable 9.9: a copy is another value; immutable stays with the declaration that guards the original); a
++#    scalar cell whose context holds no value has no element, as in a: 4;
 +# d. a reference of kind 5 or 6: by name a new pointer record of that kind holding its address, by index that address;
 +# e. any other value that stands for an address (lmx_graph_address_of): by name a new pointer record holding it -- of
-+#    kind 5 when the address is an int cell, else 6 --, by index that address;
++#    kind 5 when the address is an int cell, else 6; an untyped reference to the service pointer of an int place
++#    without a value, an int reference to the int cell of that place --, by index that address;
 +# f, g. anything else has no form of a field yet: 4 -- a cell of an ordinary numeric pool among them, whose ABI stays in
 +#    the record of its row in the frame (Fable 9.9).
-+# A primitive's own cell never goes into the element. named: 1 for the named forms `S\x` and `S\[n]x`, 0 for the index
-+# `S[n]`. 0 and the element in out; 4.
++# A primitive's own cell never goes into the element: both executors hand over the literal's or the field's own cell
++# (an int literal, a path read of an int), and only a new cell keeps the graph right there. named: 1 for the named
++# forms `S\x` and `S\[n]x`, 0 for the index `S[n]`. 0 and the element in out; 4.
 +fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
 +    c.LmxArena@: arena 0
 +    c.LmxPool@: pool 0
@@ -362,6 +366,10 @@
 +    pool := lmx_graph_element_scalar_pool(g, value)
 +    if: pool != 0
 +        context := c.lmx_value_cell_context(arena, value)
++        # A scalar cell whose context holds no value is a place without a value: it has no element, as in a (the
++        # capture would give the copy a value its source never had; Fable, OPUS-FABLE-PW-CODE-20261130-03, F2).
++        if: context\present = 0
++            return: 4
 +        c.lmx_walk_value_clear(@ copy)
 +        if: c.lmx_walk_value_foreign_capture(arena, value, c.LMX_TYPE_FOREIGN, (cast: (const: c.LmxScalarABI@) pool\scalar_abi), (cast: (c.Lmx@) pool\profile), context, @ copy) != c.LMX_WALK_OK || copy\ref = 0
 +            return: 4
@@ -372,6 +380,13 @@
 +    if: named = 0
 +        out[0] := address
 +        return: 0
++    # By name, an untyped reference (kind 7) to the service pointer of an int place without a value (kind 3) stands for
++    # the int cell of that place, as lmx_graph_reference_target reads it: the record is an int reference to that cell
++    # (Fable, OPUS-FABLE-PW-CODE-20261130-03, F1). The index form keeps the address itself.
++    if: kind = 7 && lmx_graph_kind(g, address) = 3
++        address := c.lmx_arena_pointer_void_read(address)
++        kind := 5
++    ---
 +    if: kind != 5 && kind != 6
 +        kind := 6
 +        if: lmx_graph_kind(g, address) = 1
@@ -422,7 +437,7 @@
          return: 4
      return: 0
  end: lmx_graph_index_write_parts
-@@ -3843,22 +3945,6 @@
+@@ -3843,22 +3959,6 @@
          magnitude := 0U - magnitude
      return: lmx_graph_index_write_parts(g, value, (cast: (ullong) magnitude), negative, source)
  end: lmx_graph_index_write
@@ -491,7 +506,7 @@
          ---
      ---
      while: i < n && answer != 0
-@@ -1728,9 +1722,15 @@
+@@ -1728,13 +1722,19 @@
      return: 0
  end: lm_graph_native_methods
  
@@ -500,9 +515,10 @@
 -# cannot do (no leaf, no memory).
 +# The contract a path write reads its right side with: the value of lmx_graph_path_contract in the kernel, which the
 +# interpreter uses. OPEN (Fable 9.8; with Astra, FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written
-+# group by the ordinary evaluation; 2 keeps a written group as written, as the index form reads it.
++# group by the ordinary evaluation; 2 keeps a written group as written, as the index form reads it. The candidate
++# carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
 +fn: lm_graph_path_contract () int
-+    return: 0
++    return: 2
 +end: lm_graph_path_contract
 +
 +# The write of a name -- a place of the frame (mode 0) or a known place -- by the kind its contract fixes; a path write
@@ -510,6 +526,10 @@
  fn: lm_graph_emit_assignment_value (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: statement; int: mode; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int: kind; int: receiving_kind; int: owner; int: raw) int
      c.LmxGraphEmitScratch: leave_storage
      char@: leave_failure (cast: (char@) leave_storage\failure)
+-    char@: name c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 1U))
+     int: value 0
+     int: contract 0
+     int: status 0
 @@ -1745,14 +1745,6 @@
          status := lm_graph_emit_received_operand(g, f, code, statement, 2U, contract, receiving_kind, temps, decl_names, decl_slots, decl_n, @ value)
          if: status != 0

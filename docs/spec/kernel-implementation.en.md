@@ -171,6 +171,9 @@ There are three kinds of a `{type value}` record and no others (the author's cla
 3. LMX Structures themselves, of every kind, custom ones and arrays included: here `value` is a pointer to that
    Structure.
 
+A pointer to a Structure points at the Structure itself, a pointer to a primitive points at its value. Pointers
+do not point at a slot.
+
 The kernel creates as many types as it needs: a type is the address of a common description, the description is
 an LMX Structure too, and its parent is not a leaf. A typed Array is a kind of Structure with a separate
 description for every type of an array of primitives; it differs from a leaf in having a parent.
@@ -835,7 +838,11 @@ rows for dead records.
 A node's name is not used during execution: the table `{address → name}` serves printing the graph as
 text and the input boundaries, and execution works with addresses and indexes. The name in a table row
 is a pointer to a string of the common name table (§4), so equal names of different records share one
-string. The arena does not move in memory: addresses of live records do not change, and table rows
+string. The address in a table row is the address of the slot in `storage`. A name is looked for only when LMX
+text is printed. A pointer to a Structure holds the address of the Structure itself, not of the slot, so when
+the source `@Struct: ptr Struct` is printed the name of the Structure is found through a second table
+`{address of the Structure → address of the slot}`. It stays valid: declarations of Structures do not change and
+addresses do not move. The arena does not move in memory: addresses of live records do not change, and table rows
 stay valid. The elements of a Structure start directly at element zero of its `storage`; there is no
 hidden service element before them (the author's clarifications of 2026-11-30).
 

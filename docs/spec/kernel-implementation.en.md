@@ -823,10 +823,11 @@ Native descriptors live in a table of the same kind: its row is
 nothing to the compiled Structure; `sys\native(S)` reads the row by the address of S ([§7](#native)).
 
 <a id="no-service-structures"></a>
-There are no service structures inside the Lmx graph. The clean graph copies the source completely,
-except the header fields `parent` and `length`, which are computed from the source. Everything else
-lives in service tables and structures built on the same Lmx: names, native descriptors, capacity,
-traversal maps (the author's clarification of 2026-11-30).
+There is no service data outside Lmx data: the clean Lmx graph holds any data, including service data
+about itself. Service tables and structures — names, native descriptors, capacity, traversal maps — are
+built on the same Lmx and are part of the graph. The graph copies the structures written in the source
+completely; the only service items in them are the header fields `parent` and `length`, which are
+computed from the source (the author's clarifications of 2026-11-30).
 
 <a id="named-field-lookup"></a>
 Named field lookup walks the relevant physical fields and their actual names under the ordinary

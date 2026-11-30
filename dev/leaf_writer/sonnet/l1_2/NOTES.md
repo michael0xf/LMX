@@ -38,14 +38,14 @@
 - `:1559-1573` отсутствие, каноническое описание, приём литерала в новую память;
 - `:1598` `lmx_graph_leaf_write`, `:1641` `lmx_graph_leaf_record`, `:1660` `lmx_graph_leaf_read`, `:1671` переходник
   `lmx_graph_leaf_walk_value`;
-- запись в лист: `:1703` `lmx_graph_int_row`, `:1716` `lmx_graph_leaf_value_row`, `:1742` `lmx_graph_leaf_store_in`,
-  `:1774` `lmx_graph_leaf_store`, `:1781` `lmx_graph_leaf_record_literal`, `:1806` `lmx_graph_leaf_store_literal`,
-  `:1818` `lmx_graph_leaf_store_atom_in`, `:1866` `lmx_graph_leaf_store_atom`;
-- `:1926` `lmx_graph_row_word`, `:2081` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3567`), `dump_formal`
-  (`:3685`), `dump_block` (`:3814`), `dump_at` (`:4026`);
-- `:2589` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
-- графовому фронтенду: `:1939` `lmx_graph_leaf_word` (экспорт), `:1948` `lmx_graph_row_cell_is`, `:1967`
-  `lmx_graph_leaf_literal`; `:2012` `lmx_graph_scalar_typed_text` отвечает листу со значением.
+- запись в лист: `:1705` `lmx_graph_code_row`, `:1718` `lmx_graph_leaf_value_row`, `:1744` `lmx_graph_leaf_store_in`,
+  `:1776` `lmx_graph_leaf_store`, `:1783` `lmx_graph_leaf_record_literal`, `:1808` `lmx_graph_leaf_store_literal`,
+  `:1822` `lmx_graph_leaf_store_atom_in`, `:1874` `lmx_graph_leaf_store_atom`;
+- `:1934` `lmx_graph_row_word`, `:2089` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3575`), `dump_formal`
+  (`:3693`), `dump_block` (`:3822`), `dump_at` (`:4034`);
+- `:2597` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
+- графовому фронтенду: `:1947` `lmx_graph_leaf_word` (экспорт), `:1956` `lmx_graph_row_cell_is`, `:1975`
+  `lmx_graph_leaf_literal`; `:2020` `lmx_graph_scalar_typed_text` отвечает листу со значением.
 
 `lmx_graph_value_int` вид 10 не читает (решение Opus): до L1.3 потребители int берут только вид 1 и прежние ячейки,
 а лист другой строки не становится int без конвертации.
@@ -131,18 +131,25 @@ C-литерал листа: текст `abi\text` с суффиксом по к
 ## Запись по пути: значение описания и атом-число (поручение Opus, Fable 19)
 
 - `lmx_graph_leaf_store` литерал по данным не угадывает. Описание значения: зарегистрированное (источник);
-  иначе строка по `lmx_graph_leaf_value_row` — текст строки профиля в источнике прежней ячейки или `int` для целого
-  `NUMBER` без источника; прочее — `convert` (11). Затем то же каноническое описание — копия. Проверка регистрации
-  идёт до чтения полей источника.
+  иначе строка по `lmx_graph_leaf_value_row` — текст строки профиля в источнике прежней ячейки или, для `NUMBER` без
+  источника, строка его кода типа (ниже); прочее — `convert` (11). Затем то же каноническое описание — копия.
+  Проверка регистрации идёт до чтения полей источника.
 - Новый вход `lmx_graph_leaf_store_atom(c.LmxGraph@: g; @: place; @: cell) int` — правая часть записи есть атом-число
-  графа (ячейка `lmx_graph_number`: `int` — вид 1 или неизменяемая ячейка вида 0, прочие — ячейка `FOREIGN` с
-  контекстом): текст по `abi\text` строки ячейки, `lmx_graph_literal_read`, `lmx_graph_leaf_store_literal`. Ответы —
-  как у `leaf_store`: 0; 4 — другая ячейка или без памяти; `LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT` — строка места
-  литерал не берёт (1 и 2 от входа литерала).
+  графа (ячейка вида 0 или 1 в примитивном пуле): текст по `abi\text` строки ячейки, `lmx_graph_literal_read`, приём
+  строкой места. Ответы — как у `leaf_store`: 0; 4 — другая ячейка или без памяти;
+  `LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT` — строка места литерал не берёт (1 и 2 приёма).
 - Обходчик (`SET_ARG`) графа не имеет. Тела — уровня арены, экспорт: `lmx_graph_leaf_store_in(c.LmxArena@: arena;
-  @: place; c.LmxWalkValue@: value)` и `lmx_graph_leaf_store_atom_in(c.LmxArena@: arena; @: place; @: cell)`; графовые
-  входы зовут их с `g\arena`. От `g` телам не нужно ничего: запись читает `lmx_graph_leaf_record`, строка `int`
-  берётся по имени из профиля (`lmx_graph_int_row`) — без интернирования и состояния графа.
+  @: place; c.LmxWalkValue@: value)` и `lmx_graph_leaf_store_atom_in(c.LmxArena@: arena; @: place; @: cell;
+  int: negative)`; графовые входы зовут их с `g\arena`. От `g` телам не нужно ничего: запись читает
+  `lmx_graph_leaf_record`, строка по коду типа — из таблицы профиля, без интернирования и состояния графа.
+- Строка по коду (`lmx_graph_code_row`): первая в порядке профиля, чей `lmx_primitive_profile_scalar_type` равен
+  коду; имени строки правило не называет. В профиле `lw12i` код `NUMBER` ни одна пара строк не делит: `CHAR` — 2
+  (`char`), `INT` — 5, `UNSIGNED` — 14, `SIZE_T` — 18. `FOREIGN` общий у 28 строк (`NUMBER` его не несёт); `NONE`
+  (строки 0, 1, 34) строки не даёт, как и код без строки (`ULONG`, `UNSIGNED_CHAR`). Код берётся без знака
+  неизменяемости (`lmx_type_base`).
+- Атом-число: `lmx_graph_leaf_store_atom_in(arena, place, cell, int: negative)`; `negative != 0` ставит `-` перед
+  восстановленным текстом (литерал `OP_LIT` обходчика держит величину и знак врозь), графовый вход передаёт 0.
+  Ячейка с кодом ядра называет строку кодом пула, ячейка `FOREIGN` — ABI из своего контекста.
 - Проверено: `check_dedent.py` — 0; `l2_check.sh` по стадии `lw12i` — `ok lmx_graph`. Сборки и прогона не было.
 
 ## Для мест чтения (часть 6) и сборки

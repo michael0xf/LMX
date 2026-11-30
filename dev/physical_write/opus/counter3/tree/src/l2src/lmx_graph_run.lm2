@@ -2061,8 +2061,10 @@ fn: lmx_graph_pw3_scalar (c.LmxGraph@: g; @: fresh) int
     return: 0
 end: lmx_graph_pw3_scalar
 
-# PW3-IMMUTABLE r t: the leaf a path write replaces (under its modifier records, as the write finds it) has an
-# immutable full type t; r names the route.
+# PW3-IMMUTABLE r t d: a path write meets a place of an immutable full type t; r names the route. d 0: the record
+# today's reading of the place's kind selects (lmx_graph_binding_leaf, through private records only) is that place --
+# the element itself, which the slice changes; d 1: only the leaf under a modifier record that the element write
+# reaches (lmx_graph_receiving_place) is -- refused at the path step by the norm, not changed (Fable 9.17).
 fn: lmx_graph_pw3_immutable (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: route) int
     c.Lmx@: inner 0
     size_t: at 0U
@@ -2071,6 +2073,15 @@ fn: lmx_graph_pw3_immutable (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: r
     int: marked 0
     if: g = 0 || owner = 0
         return: 0
+    leaf := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, owner, slot))
+    if: leaf != 0
+        type := c.lmx_range_type_of(g\arena, leaf)
+        marked := c.lmx_type_is_immutable(type)
+        if: marked != 0
+            c.fprintf(c.stderr, "PW3-IMMUTABLE %d %d 0\n", route, type)
+            return: 0
+        ---
+    ---
     if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) != 0
         return: 0
     leaf := c.lmx_graph_get_in(g, inner, at)
@@ -2079,7 +2090,7 @@ fn: lmx_graph_pw3_immutable (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: r
     type := c.lmx_range_type_of(g\arena, leaf)
     marked := c.lmx_type_is_immutable(type)
     if: marked != 0
-        c.fprintf(c.stderr, "PW3-IMMUTABLE %d %d\n", route, type)
+        c.fprintf(c.stderr, "PW3-IMMUTABLE %d %d 1\n", route, type)
     return: 0
 end: lmx_graph_pw3_immutable
 

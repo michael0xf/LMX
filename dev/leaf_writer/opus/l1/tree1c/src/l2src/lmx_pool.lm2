@@ -576,14 +576,17 @@ end: lmx_pool_take_array_record
 # bytes a record with pad bytes before its TypeRef, and the value address of its first record. Its later chunks hold 16
 # records each. 0 without memory.
 fn: lmx_pool_make_leaf (c.LmxArena@: arena; c.Lmx@: description; size_t: stride; size_t: pad) @
-    c.LmxPool@: pool lmx_pool_make_storage(arena, stride, stride, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_LEAF, 0, description)
+    c.LmxPool@: pool 0
+    c.LmxChunk@: head 0
     char@: record 0
+    pool := lmx_pool_make_storage(arena, stride, stride, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_LEAF, 0, description)
     if: pool = 0
         return: 0
     pool\record_pad := pad
     pool\chunk_capacity := 16U
     # The first record: its TypeRef after the padding (lmx_pool_make_storage wrote it at the start of the record).
-    record := (cast: (char@) lmx_chunk_data(pool\head))
+    head := pool\head
+    record := (cast: (char@) lmx_chunk_data(head))
     return: lmx_pool_record_payload((cast: (@) (record + pad)), description)
 end: lmx_pool_make_leaf
 

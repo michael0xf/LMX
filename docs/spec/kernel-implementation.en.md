@@ -161,13 +161,17 @@ and no future T cell or inner record reserved. The layout is not a C union.
 
 There are three kinds of a `{type value}` record and no others (the author's clarifications of 2026-11-30):
 
-1. All names and numbers of the sources of an L3 Thread go into the «address -> name» table; brackets, commas
-   and everything purely syntactic do not. Such a record needs a single TypeRef: `sizeof(value) = 0`; a variable
-   without a value is written the same way. The address in a row of the table is the address of the slot itself
-   in `storage`; it does not lie in `type`. `name` is a direct pointer to the name: an equal name is always one
-   and the same, and the table reuses it. A constant atom of an expression has no direct value in its record:
-   the name found by the slot address gives it.
-2. A value is stored directly in `value` only for a variable initialized with a final primitive (`int: i 5`).
+1. All names of the sources of an L3 Thread go into the «address -> name» table; brackets, commas and everything
+   purely syntactic do not. Such a record needs a single TypeRef: `sizeof(value) = 0`; a variable without a value
+   is written the same way. The address in a row of the table is the address of the slot itself in `storage`; it
+   does not lie in `type`. `name` is a direct pointer to the name: an equal name is always one and the same, and
+   the table reuses it.
+2. A value is stored directly in `value` for a variable initialized with a final primitive (`int: i 5`) and for a
+   number. A variable's type is the one declared by the receiver: `{int value}`, `{long value}`. How the value
+   was written in the declaration is not kept: formatting is not preserved. For a number in an expression the
+   type tells how it is written in the text: `{typeDecimal value}` or `{typeHex value}`; it is not to be confused
+   with a variable's type. A number lies as a value so that the interpreter does not convert text into a number
+   at every execution.
 3. LMX Structures themselves, of every kind, custom ones and arrays included: here `value` is a pointer to that
    Structure.
 

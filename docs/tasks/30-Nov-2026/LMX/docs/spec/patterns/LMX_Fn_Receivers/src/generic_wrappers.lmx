@@ -1,0 +1,264 @@
+# ОБЩИЕ ОБЁРТКИ. ЦЕЛЕВОЙ R, ВКЛЮЧАЯ void, НЕ ЗАМЕНЯЕТСЯ НА int/@.
+# Состояние принадлежит экземпляру в его Message. Между Thread его не делят.
+# Ошибки пользователя сохраняют исходное имя и типизированный payload.
+# FxKernel attempt/raise — доступ к обычному catch/throw, не новая VM.
+
+FxLazyState:
+    @: operation 0
+    int: status 0
+    @: value 0
+
+FxLazyEngine:
+    @: state
+    @: frame
+    return: @
+    run:
+        throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
+        @: activeState state
+        @: activeFrame frame
+        if: activeState\status = 2
+            return: activeState\value
+        if: activeState\status = 1
+            throw: FxLazyCycle()
+        int: completed 0
+        finally:
+            if: completed = 0
+                activeState\status := 0
+        ---
+        activeState\status := 1
+        @: result FxFrameApply\apply(activeFrame)
+        activeState\value := result
+        activeState\status := 2
+        completed := 1
+        return: result
+
+# once сохраняет первый УСПЕШНЫЙ результат F с произвольным числом входов.
+# Повторные actuals проходят обычную подготовку вызова, но F не выполняется.
+# Неуспех разрешает следующую попытку; не обещана exactly-once внешняя доставка.
+FxOnce:
+    @: operation
+    return: @
+    once:
+        throws: copy(FxThrows\adapter)
+        @: info FxKernel\signature(subject := operation)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: state (copy(FxLazyState))
+        state\operation := operation
+        @: failures FxFailures\union(info\throws; ("FxLazyCycle"))
+        return: FxWrap\make(contract; FxLazyEngine\run; state; failures; FxFullPolicy\make(operation))
+
+# lazy получает thunk; partial(F;allArgs) превращает любой F в thunk.
+FxLazy:
+    @: operation
+    return: @
+    lazy:
+        throws: copy(FxThrows\adapter)
+        @: info FxKernel\signature(subject := operation)
+        if: length(info\inputTypes) != 0
+            throw: FxArity()
+        return: FxOnce\once(operation := operation)
+
+FxForce:
+    @: thunk
+    return: @
+    force:
+        throws: copy(FxThrows\call)
+        return: FxApply\apply(thunk; (copy(())))
+
+FxRepeat:
+    @: operation
+    int: count
+    @: args ()
+    return: @
+    repeat:
+        throws: copy(FxThrows\retry)
+        int: repeatCount count
+        if: repeatCount < 0
+            throw: FxIndex()
+        @: target operation
+        @: captured FxArguments\capture(target; args)
+        @: result (copy(()))
+        sys\resize(result; repeatCount)
+        int: i 0
+        while: i < repeatCount
+            result[i] := FxApply\apply(target; captured)
+            i += 1
+        return: result
+
+FxUntil:
+    @: step
+    @: finished
+    @: initial
+    return: @
+    runUntil:
+        throws: copy(FxThrows\call)
+        @: current initial
+        @: nextStep step
+        @: finishTest finished
+        while: 1
+            current := FxApply\apply(nextStep; FxOne\make(current))
+            @: flagRecord FxApply\apply(finishTest; FxOne\make(current))
+            int: flag \flagRecord
+            if: flag != 0
+                return: current
+
+# attempts — общее число попыток, не число повторов после первой.
+# Перехватываются только объявленные recoverable throws вызываемого F.
+# Системные ошибки/abort не превращаются автоматически в Result.
+FxRetry:
+    @: operation
+    int: attempts
+    @: args ()
+    return: @
+    retryCall:
+        throws: copy(FxThrows\retry)
+        int: attemptCount attempts
+        if: attemptCount < 1
+            throw: FxIndex()
+        @: target operation
+        @: captured FxArguments\capture(target; args)
+        @: last 0
+        int: i 0
+        while: i < attemptCount
+            last := FxTry\attempt(target; captured)
+            if: last\ok != 0
+                return: last\value
+            i += 1
+        throw: FxCallFailure(last)
+
+# acquire() -> Resource; release(Resource) -> any ignored result;
+# action(Resource,T0,...,Tn) -> R, including void; arguments contains T0,...,Tn.
+# Resource and R retain their real value records; no integer-only resource box.
+# Parameterised acquisition can be prepared with partial before entering bracket.
+# Message/post policy: post the whole owner method that performs bracket. Resource,
+# action and cleanup stay in that owner's arena and one ordinary activation; post
+# carries its eventual result. No second asynchronous bracket engine is needed.
+# Merely posting work from action and returning does NOT extend resource lifetime.
+# A timeout is not cancellation. Ordinary stop exits run registered finally blocks.
+# Allocate the cleanup argument vector before acquisition. Its one []@ slot is
+# filled by an ordinary reference store, which has no admission/allocation step.
+# Register finally after successful acquisition, as in the ordinary Around
+# example. Provider return/lifetime rules add no atomic/mask primitive.
+# Abrupt host-process death cannot be repaired by a language cleanup handler.
+# Snapshot the four ordinary input references in CODE before acquire can re-enter
+# around. This explicitly demands them before acquisition; cleanup cannot switch
+# to a nested call's release/action/arguments. Referents are not copied or frozen.
+FxAround:
+    @: acquire
+    @: release
+    @: action
+    @: arguments ()
+    return: @
+    around:
+        throws: copy(FxThrows\traversal)
+        @: openResource acquire
+        @: closeResource release
+        @: useResource action
+        @: callArguments arguments
+        @: resourceArgs (copy(()))
+        sys\resize(resourceArgs; 1)
+        resourceArgs[0] := FxApply\apply(openResource; ())
+        finally:
+            FxApply\apply(closeResource; resourceArgs)
+        return: FxApply\apply(useResource; FxAppend\append(resourceArgs; callArguments))
+
+FxRecoverState:
+    @: operation 0
+    @: handler 0
+
+FxRecoverEngine:
+    @: state
+    @: frame
+    return: @
+    run:
+        throws: copy(FxThrows\snapshot)
+        @: activeState state
+        @: activeFrame frame
+        @: outcome FxFrameAttempt\attempt(activeFrame)
+        if: outcome\ok != 0
+            return: outcome\value
+        @: failureRecord (outcome\failure FxRecordOperands\record)
+        @: actuals FxTwo\make(failureRecord; outcome\payload)
+        actuals := FxAppend\append(actuals; FxOne\make(FxRecords\reference(FxFrameObserve\observe(activeFrame))))
+        return: FxApply\apply(activeState\handler; actuals)
+
+# handler(name:string; payload; originalArgs:@) -> the same R.
+# originalArgs is a non-forcing state snapshot, in the same shape as trace.args;
+# ready records remain available, omitted/deferred inputs remain distinguished.
+# Payload принимается его действительным типом; можно ограничить набор ошибок
+# контрактом operation, а несоответствие handler отвергает обычное принятие.
+FxRecover:
+    @: operation
+    @: handler
+    return: @
+    recover:
+        throws: copy(FxThrows\adapter)
+        @: info FxKernel\signature(subject := operation)
+        @: handlerInfo FxKernel\signature(subject := handler)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: state (copy(FxRecoverState))
+        state\operation := operation
+        state\handler := handler
+        return: FxWrap\make(contract; FxRecoverEngine\run; state; handlerInfo\throws; FxFullPolicy\make(operation))
+
+FxTraceState:
+    @: operation 0
+    @: sink 0
+
+FxTraceEvent:
+    []char: phase ""
+    @: args 0
+    @: value 0
+    int: hasValue 0
+
+FxTraceEmit:
+    @: sink
+    []char: phase
+    @: args
+    @: value
+    int: hasValue
+    emit:
+        throws: copy(FxThrows\recordcall)
+        @: event (copy(FxTraceEvent))
+        event\phase := phase
+        event\args := args
+        event\value := value
+        event\hasValue := hasValue
+        FxApply\apply(sink; FxOne\make(FxRecords\reference(event)))
+
+FxTraceEngine:
+    @: state
+    @: frame
+    return: @
+    run:
+        throws: FxCallFailure FxIndex FxKernelFailure FxRecordArity FxTypeToken
+        @: activeState state
+        @: activeFrame frame
+        FxTraceEmit\emit(activeState\sink; "enter"; FxFrameObserve\observe(activeFrame); 0; 0)
+        int: succeeded 0
+        finally:
+            if: succeeded = 0
+                FxTraceEmit\emit(activeState\sink; "leave-without-result"; FxFrameObserve\observe(activeFrame); 0; 0)
+        ---
+        @: value FxFrameApply\apply(activeFrame)
+        @: info FxKernel\signature(subject := activeState\operation)
+        FxTraceEmit\emit(activeState\sink; "return"; FxFrameObserve\observe(activeFrame); value; info\hasResult)
+        succeeded := 1
+        return: value
+
+# sink(event) — обычная функция; её эффекты и возможные ошибки не скрываются.
+# Для гарантии неперекрытия исходной ошибки sink должен быть nonthrowing.
+FxTrace:
+    @: operation
+    @: sink
+    return: @
+    trace:
+        throws: copy(FxThrows\adapter)
+        @: info FxKernel\signature(subject := operation)
+        @: sinkInfo FxKernel\signature(subject := sink)
+        @: contract FxSignatures\make(info\inputTypes; info\resultType)
+        @: failures FxFailures\union(info\throws; sinkInfo\throws)
+        @: state (copy(FxTraceState))
+        state\operation := operation
+        state\sink := sink
+        return: FxWrap\make(contract; FxTraceEngine\run; state; failures; FxFullPolicy\make(operation))

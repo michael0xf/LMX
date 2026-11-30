@@ -1,0 +1,20 @@
+SharedArguments:
+    int: x 5
+    int: y 7
+    return: int
+    inspect:
+        return: x * 10 + y
+    positional:
+        x := 9
+        y := 8
+        int: observed inspect(2; 3)
+        return: observed * 100 + x * 10 + y
+    named:
+        x := 9
+        y := 8
+        int: observed inspect(y := 4)
+        return: observed * 100 + x * 10 + y
+    refused:
+        x := 9
+        y := 8
+        return: inspect("not an int"; 3)

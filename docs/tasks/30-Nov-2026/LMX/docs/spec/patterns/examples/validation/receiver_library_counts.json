@@ -1,0 +1,488 @@
+{
+  "format": "receiver-library-comparisons-v2",
+  "status": "publication_consistency_not_execution",
+  "date": "2026-11-27",
+  "comparisons": [
+    {
+      "file": "library_comparisons/h01_apply_comparision.md",
+      "entry": "FxApply",
+      "public": "apply",
+      "public_names": [
+        "apply"
+      ],
+      "roots": [
+        "FxThrows",
+        "FxTry",
+        "FxApply"
+      ],
+      "source_files": [
+        "LMX_Fn_Receivers/src/failures.lmx",
+        "LMX_Fn_Receivers/src/generic_runtime.lmx"
+      ],
+      "lmx_entry": {
+        "characters": 183,
+        "nonblank_lines": 10,
+        "utf8_bytes": 269,
+        "sha256": "ca501436901701d2b7f38372e4b878124dd6e1cd42a9cdda850d51c923fca83f"
+      },
+      "lmx": {
+        "characters": 2051,
+        "nonblank_lines": 165,
+        "utf8_bytes": 3433,
+        "sha256": "909527d73d4a132ebbfc17c37a84c7327a4afc3a192352f3018bc00c6a987e25"
+      },
+      "haskell": {
+        "characters": 79,
+        "nonblank_lines": 3,
+        "utf8_bytes": 99,
+        "sha256": "19095935c2b36c6fa27dde65fa7c3fed79ee53d5a0290e88a3992a33325617c6"
+      },
+      "haskell_source": "libraries/haskell/IntApply.hs",
+      "comparison_scope": "implementation_only",
+      "imported_by_clients": false,
+      "core_versions": 1,
+      "kernel_provider_excluded_and_disclosed": true
+    },
+    {
+      "file": "library_comparisons/h03_capture_comparision.md",
+      "entry": "FxPartial",
+      "public": "partial",
+      "public_names": [
+        "partial"
+      ],
+      "roots": [
+        "FxIndices",
+        "FxInputPolicy",
+        "FxOwnPolicy",
+        "FxBuild",
+        "FxCaptureFailures",
+        "FxThrows",
+        "FxSeqInfo",
+        "FxSeqAllocate",
+        "FxSeqRead",
+        "FxSeqSize",
+        "FxSeqConcat",
+        "FxAppend",
+        "FxFailures",
+        "FxConcat",
+        "FxSeqReverse",
+        "FxFormat",
+        "FxDecimal",
+        "FxLabels",
+        "FxOne",
+        "FxRecordConstructor",
+        "FxRecordAdapterState",
+        "FxPreparedOperands",
+        "FxRecordOperands",
+        "FxTypeTokens",
+        "FxRecordAdapter",
+        "FxCaptureOne",
+        "FxCapturePrefix",
+        "FxFrameAttempt",
+        "FxFrameApply",
+        "FxForwardEngine",
+        "FxSeqBounds",
+        "FxSeqSlice",
+        "FxSlice",
+        "FxSourcePolicy",
+        "FxPrefixPolicy",
+        "FxSignatures",
+        "FxEngineState",
+        "FxTry",
+        "FxApply",
+        "FxEqualityTypes",
+        "FxBooleanToken",
+        "FxFullPolicy",
+        "FxPredicateEngine",
+        "FxPredicateState",
+        "FxPredicate",
+        "FxSeqPredicate",
+        "FxTwo",
+        "FxValueSame",
+        "FxSequenceDifference",
+        "FxEqualFields",
+        "FxFailureFilter",
+        "FxStageFailures",
+        "FxWrap",
+        "FxPartial"
+      ],
+      "source_files": [
+        "LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+        "LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "LMX_Fn_Receivers/src/failures.lmx",
+        "LMX_Fn_Receivers/src/generic_combinators.lmx",
+        "LMX_Fn_Receivers/src/generic_functions.lmx",
+        "LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "LMX_Fn_Receivers/src/sequences.lmx",
+        "LMX_Fn_Receivers/src/sequences_core.lmx"
+      ],
+      "lmx_entry": {
+        "characters": 480,
+        "nonblank_lines": 17,
+        "utf8_bytes": 651,
+        "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
+      },
+      "lmx": {
+        "characters": 15419,
+        "nonblank_lines": 824,
+        "utf8_bytes": 23389,
+        "sha256": "79c8b4aa616d1098cc4ae0c0dabfbb0ae76a3fda073e3c1f0977dbcd972f588d"
+      },
+      "haskell": {
+        "characters": 699,
+        "nonblank_lines": 17,
+        "utf8_bytes": 847,
+        "sha256": "e57b7a60de9a65707c212e469864a0f11511afec984b39d02c4b355199327ef0"
+      },
+      "haskell_source": "libraries/haskell/Partial.hs",
+      "comparison_scope": "implementation_only",
+      "imported_by_clients": false,
+      "core_versions": 1,
+      "kernel_provider_excluded_and_disclosed": true
+    },
+    {
+      "file": "library_comparisons/h06_pipe_comparision.md",
+      "entry": "FxCompose",
+      "public": "compose",
+      "public_names": [
+        "compose"
+      ],
+      "roots": [
+        "FxThrows",
+        "FxTry",
+        "FxApply",
+        "FxFrameAttempt",
+        "FxFrameApply",
+        "FxOne",
+        "FxCompositionEngine",
+        "FxCompositionState",
+        "FxSeqInfo",
+        "FxSeqAllocate",
+        "FxSeqRead",
+        "FxSeqSize",
+        "FxSeqConcat",
+        "FxAppend",
+        "FxFailures",
+        "FxIndices",
+        "FxInputPolicy",
+        "FxSeqBounds",
+        "FxSeqSlice",
+        "FxSlice",
+        "FxSourcePolicy",
+        "FxFullPolicy",
+        "FxConcat",
+        "FxSeqReverse",
+        "FxFormat",
+        "FxDecimal",
+        "FxLabels",
+        "FxSignatures",
+        "FxOwnPolicy",
+        "FxBuild",
+        "FxEngineState",
+        "FxEqualityTypes",
+        "FxBooleanToken",
+        "FxPreparedOperands",
+        "FxRecordOperands",
+        "FxPredicateEngine",
+        "FxPredicateState",
+        "FxPredicate",
+        "FxSeqPredicate",
+        "FxTwo",
+        "FxValueSame",
+        "FxSequenceDifference",
+        "FxEqualFields",
+        "FxFailureFilter",
+        "FxStageFailures",
+        "FxWrap",
+        "FxCompose"
+      ],
+      "source_files": [
+        "LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+        "LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "LMX_Fn_Receivers/src/failures.lmx",
+        "LMX_Fn_Receivers/src/generic_combinators.lmx",
+        "LMX_Fn_Receivers/src/generic_functions.lmx",
+        "LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "LMX_Fn_Receivers/src/sequences.lmx",
+        "LMX_Fn_Receivers/src/sequences_core.lmx"
+      ],
+      "lmx_entry": {
+        "characters": 459,
+        "nonblank_lines": 16,
+        "utf8_bytes": 620,
+        "sha256": "d551fb721d50b5e3cf986dbf4a41ba7d03a1e8aed5ae45b377259c1177459e22"
+      },
+      "lmx": {
+        "characters": 13603,
+        "nonblank_lines": 746,
+        "utf8_bytes": 20823,
+        "sha256": "7ba6327928ccf76068f0fa445bb5b7ea7c0918a8c1a4f4933e0987f812e8c3b1"
+      },
+      "haskell": {
+        "characters": 389,
+        "nonblank_lines": 15,
+        "utf8_bytes": 517,
+        "sha256": "41f7b94fce5b52b52096dd8ba82201b56f6eee7289bd638860a014e5631ef7cc"
+      },
+      "haskell_source": "libraries/haskell/IntPipe.hs",
+      "comparison_scope": "implementation_only",
+      "imported_by_clients": false,
+      "core_versions": 1,
+      "kernel_provider_excluded_and_disclosed": true
+    },
+    {
+      "file": "library_comparisons/h07_evaluation_modes_comparision.md",
+      "entry": "FxLazyState",
+      "public": "lazy",
+      "public_names": [
+        "lazy",
+        "once"
+      ],
+      "roots": [
+        "FxLazyState",
+        "FxThrows",
+        "FxFrameAttempt",
+        "FxFrameApply",
+        "FxLazyEngine",
+        "FxSeqInfo",
+        "FxSeqAllocate",
+        "FxSeqRead",
+        "FxSeqSize",
+        "FxSeqConcat",
+        "FxAppend",
+        "FxFailures",
+        "FxIndices",
+        "FxInputPolicy",
+        "FxSeqBounds",
+        "FxSeqSlice",
+        "FxSlice",
+        "FxSourcePolicy",
+        "FxFullPolicy",
+        "FxConcat",
+        "FxSeqReverse",
+        "FxFormat",
+        "FxDecimal",
+        "FxLabels",
+        "FxSignatures",
+        "FxOwnPolicy",
+        "FxBuild",
+        "FxEngineState",
+        "FxTry",
+        "FxApply",
+        "FxEqualityTypes",
+        "FxBooleanToken",
+        "FxPreparedOperands",
+        "FxRecordOperands",
+        "FxPredicateEngine",
+        "FxPredicateState",
+        "FxPredicate",
+        "FxSeqPredicate",
+        "FxTwo",
+        "FxValueSame",
+        "FxSequenceDifference",
+        "FxEqualFields",
+        "FxFailureFilter",
+        "FxStageFailures",
+        "FxWrap",
+        "FxOnce",
+        "FxLazy"
+      ],
+      "source_files": [
+        "LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+        "LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "LMX_Fn_Receivers/src/failures.lmx",
+        "LMX_Fn_Receivers/src/generic_combinators.lmx",
+        "LMX_Fn_Receivers/src/generic_functions.lmx",
+        "LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "LMX_Fn_Receivers/src/generic_wrappers.lmx",
+        "LMX_Fn_Receivers/src/sequences.lmx",
+        "LMX_Fn_Receivers/src/sequences_core.lmx"
+      ],
+      "lmx_entry": {
+        "characters": 1003,
+        "nonblank_lines": 47,
+        "utf8_bytes": 1448,
+        "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
+      },
+      "lmx": {
+        "characters": 13826,
+        "nonblank_lines": 756,
+        "utf8_bytes": 21174,
+        "sha256": "075b6e11bd51c935f08cb68c5e2d4708733ef304d041166891355f9b8786672f"
+      },
+      "haskell": {
+        "characters": 1309,
+        "nonblank_lines": 35,
+        "utf8_bytes": 1639,
+        "sha256": "2786f2f6567bca6a19c7ca122a506ad9499ceb42898269f3ea57123cb324f654"
+      },
+      "haskell_source": "libraries/haskell/Lazy.hs",
+      "comparison_scope": "implementation_only",
+      "imported_by_clients": false,
+      "core_versions": 1,
+      "kernel_provider_excluded_and_disclosed": true
+    },
+    {
+      "file": "library_comparisons/h09_iterator_comparision.md",
+      "entry": "Cycles",
+      "public": "Cycles\\iterate",
+      "public_names": [
+        "Cycles\\iterate"
+      ],
+      "roots": [
+        "Cycles"
+      ],
+      "source_files": [
+        "examples/libraries/lmx/Cycles.lm3"
+      ],
+      "lmx_entry": {
+        "characters": 73,
+        "nonblank_lines": 9,
+        "utf8_bytes": 159,
+        "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+      },
+      "lmx": {
+        "characters": 73,
+        "nonblank_lines": 9,
+        "utf8_bytes": 159,
+        "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+      },
+      "haskell": {
+        "characters": 644,
+        "nonblank_lines": 19,
+        "utf8_bytes": 830,
+        "sha256": "f4f264c4ac7775cdba91cebec1b709a80d50183d08eee22ac76af1426d4c6907"
+      },
+      "haskell_source": "libraries/haskell/StepIterator.hs",
+      "comparison_scope": "implementation_only",
+      "imported_by_clients": false,
+      "core_versions": 1,
+      "kernel_provider_excluded_and_disclosed": false,
+      "primary_contract": "Ordinary named propagation; only source Stop is caught.",
+      "adapter_alternative": {
+        "entry": "FxIterateUntilStop",
+        "public_names": [
+          "iterateUntilStop"
+        ],
+        "roots": [
+          "FxThrows",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxTry",
+          "FxApply",
+          "FxEqualityTypes",
+          "FxBooleanToken",
+          "FxIndices",
+          "FxInputPolicy",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqSlice",
+          "FxSlice",
+          "FxSourcePolicy",
+          "FxFullPolicy",
+          "FxFrameAttempt",
+          "FxFrameApply",
+          "FxPreparedOperands",
+          "FxRecordOperands",
+          "FxPredicateEngine",
+          "FxPredicateState",
+          "FxSeqSize",
+          "FxSeqConcat",
+          "FxConcat",
+          "FxSeqReverse",
+          "FxFormat",
+          "FxDecimal",
+          "FxLabels",
+          "FxSignatures",
+          "FxOwnPolicy",
+          "FxBuild",
+          "FxEngineState",
+          "FxFailureFilter",
+          "FxAppend",
+          "FxFailures",
+          "FxStageFailures",
+          "FxWrap",
+          "FxPredicate",
+          "FxSeqPredicate",
+          "FxTwo",
+          "FxValueSame",
+          "FxSequenceDifference",
+          "FxEqualFields",
+          "FxIterateUntilStop"
+        ],
+        "source_files": [
+          "LMX_Fn_Receivers/src/adapter_frames.lmx",
+          "LMX_Fn_Receivers/src/coreComparisonExamples.lmx",
+          "LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+          "LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+          "LMX_Fn_Receivers/src/coreStandardText.lmx",
+          "LMX_Fn_Receivers/src/failures.lmx",
+          "LMX_Fn_Receivers/src/generic_combinators.lmx",
+          "LMX_Fn_Receivers/src/generic_functions.lmx",
+          "LMX_Fn_Receivers/src/generic_runtime.lmx",
+          "LMX_Fn_Receivers/src/sequences.lmx",
+          "LMX_Fn_Receivers/src/sequences_core.lmx"
+        ],
+        "lmx_entry": {
+          "characters": 343,
+          "nonblank_lines": 16,
+          "utf8_bytes": 541,
+          "sha256": "15560395af5924555c34b09f596d441f4fa9349e1485ec58e43ff2e64b38334a"
+        },
+        "lmx": {
+          "characters": 13166,
+          "nonblank_lines": 725,
+          "utf8_bytes": 20267,
+          "sha256": "4f9a6b33ce5b2cfa2061da8a0d7db2c6d2054e2e17a457052c4044e6ae9a645d"
+        },
+        "different_failure_api": true,
+        "included_in_primary_metric": false
+      }
+    },
+    {
+      "file": "library_comparisons/v02_character_range_comparision.md",
+      "entry": "FxBetween",
+      "public": "between",
+      "public_names": [
+        "between"
+      ],
+      "roots": [
+        "FxPreparedOperands",
+        "FxBetween"
+      ],
+      "source_files": [
+        "LMX_Fn_Receivers/src/coreComparisonExamples.lmx",
+        "LMX_Fn_Receivers/src/generic_functions.lmx"
+      ],
+      "lmx_entry": {
+        "characters": 182,
+        "nonblank_lines": 9,
+        "utf8_bytes": 260,
+        "sha256": "7f947f3590c6b3fb7a2b47c3dd2a26ff8cd9ef0a75ff32dc7d8d82c045ddcf16"
+      },
+      "lmx": {
+        "characters": 251,
+        "nonblank_lines": 14,
+        "utf8_bytes": 357,
+        "sha256": "e46c9230a9241a0ac31eb5e641895876161a62f79003266f8601d113ade366ca"
+      },
+      "haskell": {
+        "characters": 315,
+        "nonblank_lines": 6,
+        "utf8_bytes": 373,
+        "sha256": "1b297c95d2e35bc7d7d82a12e0f54513ffe8a22248ad398e24699c382ac9847c"
+      },
+      "haskell_source": "libraries/haskell/CharacterRange.hs",
+      "comparison_scope": "implementation_only",
+      "imported_by_clients": false,
+      "core_versions": 1,
+      "kernel_provider_excluded_and_disclosed": true
+    }
+  ]
+}

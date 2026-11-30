@@ -1,0 +1,280 @@
+{
+  "schema": "lmx-data-frame-cases-v1",
+  "revision": "2026-11-30",
+  "rules": [
+    "docs/spec/LMX_semantics.ru.md#retained-data-frame",
+    "docs/spec/LMX_semantics.en.md#retained-data-frame",
+    "docs/spec/LMX_semantics.en.md#root-entry"
+  ],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "execution_rule": "DATA_FRAGMENT cases are loaded as ordinary graph data and called from an already running R0/test handler. ordinary_call is a test observation, not an alternative host-selected entry. R0_CODE is the actual source root; PURE_GRAPH has no fabricated callable entry.",
+  "cases": [
+    {
+      "id": "001_own_and_retained_outer",
+      "source": "001_own_and_retained_outer.lm3",
+      "title_ru": "Общий DATA и сохранённый внешний DATA",
+      "note_ru": "При вызове повторно используется активный DATA того же owner. Полный механизм аргументов выполняется при каждом вызове; CODE-локалы, управление и результат вызова отдельны.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "own-versus-outer",
+          "ordinary_call": "Scope\\Main()",
+          "kind": "value",
+          "expected": 99,
+          "note_ru": "C и Main используют общий активный DATA Scope: оба чтения дают 9. Повторного применения исходного default 5 нет. Deep читает то же сохранённое внешнее место."
+        },
+        {
+          "id": "outer-write",
+          "ordinary_call": "Scope\\WriteMain()",
+          "kind": "value",
+          "expected": 12,
+          "note_ru": "Deep\\write записывает существующее место x в активном внешнем Scope. Исходный Scope\\x остаётся 5."
+        },
+        {
+          "id": "explicit-actual-over-shared-data",
+          "ordinary_call": "Scope\\ExplicitMain()",
+          "kind": "value",
+          "expected": 22,
+          "note_ru": "Явный actual 2 заново проходит связывание и приём в общий DATA x. C возвращает 2; после возврата Main также видит 2. Автоматического восстановления 9 и copy-back нет."
+        }
+      ],
+      "structural_checks": []
+    },
+    {
+      "id": "002_multiple_depths",
+      "source": "002_multiple_depths.lm3",
+      "title_ru": "Сохранение на нескольких уровнях",
+      "note_ru": "Три правильных лексических потомка последовательно меняют один активный внешний count; повторный проход использует тот же внешний кадр.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "three-depths",
+          "ordinary_call": "Outer\\run()",
+          "kind": "value",
+          "expected": 222,
+          "note_ru": "Два прохода прибавляют по 1 + 10 + 100. Внешний активный count сохраняется при проходе через три разных DATA-owner."
+        }
+      ],
+      "structural_checks": []
+    },
+    {
+      "id": "003_sibling_branches",
+      "source": "003_sibling_branches.lm3",
+      "title_ru": "Соседние глубокие ветви",
+      "note_ru": "Две разные глубокие ветви видят один активный общий лексический предок.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "sibling-sharing",
+          "ordinary_call": "Branches\\run()",
+          "kind": "value",
+          "expected": 12,
+          "note_ru": "Left, Right, Left меняют score соответственно на 1, 10, 1; выход из ветви не восстанавливает копию общего места."
+        }
+      ],
+      "structural_checks": []
+    },
+    {
+      "id": "004_recursive_own_data",
+      "source": "004_recursive_own_data.lm3",
+      "title_ru": "Рекурсия с общим DATA и отдельными CODE-локалами",
+      "note_ru": "Рекурсивные step переиспользуют активный DATA Sum и записывают очередной n через полный механизм actuals. Нужное прежнее n явно копируется в собственный CODE-локал savedN.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "recursive-shared-data",
+          "ordinary_call": "Recursion\\run()",
+          "kind": "value",
+          "expected": 64,
+          "note_ru": "Сумма сохранённых CODE-local savedN равна 6, вызовов четыре. После рекурсивного возврата общий n=0; проверка n!=0 отвергает ошибочную реализацию с новыми DATA-кадрами на каждом step. savedN каждой активации при этом сохраняется."
+        }
+      ],
+      "structural_checks": []
+    },
+    {
+      "id": "005_independent_activations",
+      "source": "005_independent_activations.lm3",
+      "title_ru": "Независимые внешние активации",
+      "note_ru": "После завершения Counter\\run активного DATA Counter больше нет. Следующий независимый вызов создаёт новый DATA; сохранение не является глобальным кэшем.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "independent-calls",
+          "ordinary_call": "Check\\run()",
+          "kind": "value",
+          "expected": [
+            2,
+            2,
+            0
+          ],
+          "note_ru": "Два независимых вызова дают 2 и 2; сырой графовый Counter\\count по-прежнему содержит 0."
+        }
+      ],
+      "structural_checks": []
+    },
+    {
+      "id": "006_inactive_intermediate",
+      "source": "006_inactive_intermediate.lm3",
+      "title_ru": "Пропуск неактивного промежуточного DATA",
+      "note_ru": "Вызван сразу Middle\\Deep\\read; Middle не исполняется и не получает фиктивную активацию ради заполнения цепочки.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "inactive-scope",
+          "ordinary_call": "Outer\\run()",
+          "kind": "value",
+          "expected": [
+            7,
+            0
+          ],
+          "note_ru": "Deep читает 7 из живого Outer; выражение инициализации unused не исполняется. Проверка вызовов ниже отдельно требует отсутствия синтетической активации Middle."
+        }
+      ],
+      "structural_checks": [
+        "The call trace contains no synthesized activation for Middle; absence of initializer effects alone does not prove this.",
+        "Only the existing active Outer DATA frame is retained. Intermediate raw graph structure remains available through ordinary lexical lookup."
+      ]
+    },
+    {
+      "id": "007_code_local_isolation",
+      "source": "007_code_local_isolation.lm3",
+      "title_ru": "Локал CODE и явная передача",
+      "note_ru": "Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "explicit-data",
+          "ordinary_call": "Positive\\run()",
+          "kind": "value",
+          "expected": [
+            9,
+            9,
+            7
+          ],
+          "note_ru": "Локал local=9 скопирован в собственный формал value; явно переданный объект изменён через state\\value. Это не захват места local."
+        },
+        {
+          "id": "no-code-local-capture",
+          "ordinary_call": "MissingLocal\\run()",
+          "kind": "ordinary_refusal",
+          "expected": null,
+          "note_ru": "hidden объявлен только внутри CODE run. helper не может найти его как неявно захваченный лексический локал; ожидается обычный отказ разрешения имени, а не конкретный выдуманный код диагностики."
+        }
+      ],
+      "structural_checks": []
+    },
+    {
+      "id": "008_raw_graph_modifiers",
+      "source": "008_raw_graph_modifiers.lm3",
+      "title_ru": "Чистый граф, модификатор и живой кадр",
+      "note_ru": "const остаётся обычным графовым узлом; его смысл не запрещает запись сырого графа. Живое место кадра и исходная запись различаются.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "raw-graph-versus-frame",
+          "ordinary_call": "Check\\run()",
+          "kind": "value",
+          "expected": [
+            5,
+            8,
+            9
+          ],
+          "note_ru": "Собственное const-место Model\\inspect содержит 5; сырой named-slot изменён до 8, затем тот же slot через индекс до 9. Граф восстанавливается до 5."
+        }
+      ],
+      "structural_checks": [
+        "Raw Model\\const\\value and Model\\const[0] select the same stored primitive field.",
+        "The admitted frame const value remains 5; no copy-back or publication from the frame is performed."
+      ]
+    },
+    {
+      "id": "009_primitive_graph_records",
+      "source": "009_primitive_graph_records.lm3",
+      "title_ru": "Примитивы в арене",
+      "note_ru": "Это чистый граф для проверки P0/fromLmx и graph codec; у него намеренно нет исполняемой функции проверки.",
+      "source_role": "PURE_GRAPH",
+      "observations": [],
+      "structural_checks": [
+        "empty refers to the arena record with the distinct uninit:int TypeRef and zero-byte value payload; no initialized numeric zero or reserved int payload is invented.",
+        "zero refers to an initialized int arena record with value 0; its initialized TypeRef and payload distinguish it from empty although both declarations spell int.",
+        "seven refers to an initialized int arena record with value 7; no extra Structure wrapper replaces this primitive record.",
+        "const remains an ordinary written Structure whose fixed field refers to the initialized int record with value 11. Type, initialization and terminal value can be reconstructed from the pure graph."
+      ]
+    },
+    {
+      "id": "010_root_without_data",
+      "source": "010_root_without_data.lm3",
+      "title_ru": "R0 без DATA",
+      "note_ru": "Настоящий исполняемый корень: локальные объявления и вычисления CODE, без искусственного parent, Main и result declaration.",
+      "source_role": "R0_CODE",
+      "observations": [
+        {
+          "id": "r0-data-zero",
+          "ordinary_call": null,
+          "kind": "root_result",
+          "expected": 8,
+          "note_ru": "Корень имеет DATA=0; результат исполнения исходника — последнее выражение local. Объявление return для корня не создаётся."
+        }
+      ],
+      "structural_checks": [
+        "R0 has parent 0, no user actuals and no synthetic DATA frame."
+      ]
+    },
+    {
+      "id": "011_repeated_argument_binding",
+      "source": "011_repeated_argument_binding.lm3",
+      "title_ru": "Повторный приём аргументов в общий DATA",
+      "note_ru": "Позиционные и именованные actuals обрабатываются при каждом вызове. Готовое пропущенное место сохраняется, а явный actual заменяет общее место после обычного приёма.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "repeat-positional",
+          "ordinary_call": "SharedArguments\\positional()",
+          "kind": "value",
+          "expected": 2323,
+          "note_ru": "inspect(2;3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23."
+        },
+        {
+          "id": "repeat-named",
+          "ordinary_call": "SharedArguments\\named()",
+          "kind": "value",
+          "expected": 9494,
+          "note_ru": "inspect(y:=4) сохраняет готовое общее x=9 и принимает y=4; оба чтения дают 94."
+        },
+        {
+          "id": "repeat-admission",
+          "ordinary_call": "SharedArguments\\refused()",
+          "kind": "ordinary_refusal",
+          "expected": null,
+          "note_ru": "Повторное использование DATA не пропускает проверку int-приёма для явно переданной строки. Ожидается обычный отказ приёма, без придуманного диагностического кода и без нового обещания атомарности всего набора actuals."
+        }
+      ],
+      "structural_checks": [
+        "Each invocation runs the ordinary positional/named actual, W/E, admission, binding and reached-required mechanisms. Reuse does not skip this processing.",
+        "Every call has distinct CODE-local/control/result state; DATA places belonging to the same active owner are common."
+      ]
+    },
+    {
+      "id": "012_code_local_and_raw_record",
+      "source": "012_code_local_and_raw_record.lm3",
+      "title_ru": "Явный путь к исходной записи CODE",
+      "note_ru": "Общий DATA не публикует локальное место исполняемого CODE. Явный путь к записи метода читает чистый граф с исходным литералом.",
+      "source_role": "DATA_FRAGMENT",
+      "observations": [
+        {
+          "id": "code-local-versus-source",
+          "ordinary_call": "CodeGraph\\run()",
+          "kind": "value",
+          "expected": 95,
+          "note_ru": "Живой CODE-local local равен 9; readSource читает исходную запись local=5 по явному графовому пути. Это не доступ к месту приостановленного вызывающего CODE."
+        }
+      ],
+      "structural_checks": [
+        "CodeGraph\\run\\local is the written primitive source record, not a published CODE-local slot.",
+        "readSource and run reuse the same active DATA CodeGraph, while run local remains exclusive to its CODE invocation."
+      ]
+    }
+  ]
+}

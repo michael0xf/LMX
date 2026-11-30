@@ -1,0 +1,28 @@
+Branches:
+    int: score 0
+    return: int
+    Left:
+        Deep:
+            add:
+                score := score + 1
+            end: add
+        end: Deep
+        run:
+            Deep\add()
+        end: run
+    end: Left
+    Right:
+        Deep:
+            add:
+                score := score + 10
+            end: add
+        end: Deep
+        run:
+            Deep\add()
+        end: run
+    end: Right
+    run:
+        Left\run()
+        Right\run()
+        Left\run()
+        return: score

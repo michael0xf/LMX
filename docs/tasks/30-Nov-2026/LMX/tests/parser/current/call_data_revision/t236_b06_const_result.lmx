@@ -1,0 +1,6 @@
+Owner:
+    const:
+        @char: text
+    return: const: @char
+    run:
+        return: text

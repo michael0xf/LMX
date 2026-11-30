@@ -1,0 +1,11 @@
+Model:
+    int: x 0
+    int: y 0
+
+Bump:
+    Model: m
+    return: int
+    run:
+        @int: cell @ m\y
+        \cell := \cell + 1
+        return: m\y

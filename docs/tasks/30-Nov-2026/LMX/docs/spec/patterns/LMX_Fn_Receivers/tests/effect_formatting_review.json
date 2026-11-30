@@ -1,0 +1,3827 @@
+{
+  "scope": "Exact resolution of authored finite declarations; no effect inference or LMX execution",
+  "source_format": "as_authored",
+  "runtime_executed": false,
+  "baseline": {
+    "source": {
+      "files": 52,
+      "characters_without_whitespace": 251925,
+      "physical_lines": 10836,
+      "utf8_bytes": 363659
+    },
+    "contracts": {
+      "FindLibrary\\findById": [
+        "OperandArity"
+      ],
+      "FxActualEntry\\make": [],
+      "FxAdapterEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxAdapter\\adapter": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxAllExamples\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverParent",
+        "ReceiverPatchBase",
+        "ReceiverPatchFormat",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxAllOfEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxAllOf\\allOf": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxAppend\\append": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxApplyEntries\\apply": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxApplyPlaces\\apply": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxApply\\apply": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxArgMax\\argMax": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxArgMin\\argMin": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxArguments\\capture": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxAround\\around": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxArrayAssignPrepared\\assign": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayBuild\\build": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayDepthBase\\apply": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayDepthCell\\at": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayDepth\\apply": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayElementCell\\at": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayElementwise\\apply": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayExpressionFill\\fill": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayFill\\fill": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement"
+      ],
+      "FxArrayIndexedCell\\at": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayIndexed\\apply": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayInitialStart\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayInputsAt\\at": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayProduct\\multiply": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArrayResultTree\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxArraySnapshot\\capture": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxAsOperand\\asOperand": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxAssoc\\assoc": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxAttemptResult\\attempt": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxBetween\\between": [
+        "RangeArity"
+      ],
+      "FxBindChain\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxBindResult\\bind": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxBind\\bind": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxBuild\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxCallableResultTarget\\choose": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxCaptureFailures\\names": [],
+      "FxCaptureOne\\capture": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxCapturePrefix\\capture": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxClamp\\clamp": [
+        "NumericDomain"
+      ],
+      "FxCodecApply\\apply": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxCompare\\compare": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxCompose\\compose": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxCompositionEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxConcat\\concat": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxContractEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxContract\\contract": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxDecimal\\decimal": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxDivMod\\divMod": [
+        "NumericDomain"
+      ],
+      "FxDone\\done": [],
+      "FxDoubleStep\\increase": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxEqualFields\\equalFields": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxEquals\\equals": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxErr\\err": [],
+      "FxExactIdentifier\\quote": [],
+      "FxExtrema\\extrema": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFailureFilter\\without": [],
+      "FxFailures\\union": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFilterOption\\filterOption": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxFilter\\filter": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFindField\\findField": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFindFirst\\findFirst": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxFixEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxFix\\fix": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFlip\\flip": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "FxFnAndAssignmentExamples\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFnEquivalenceExamples\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFnMixedTarget\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxFnProcedureExample\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFnProcedureTarget\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxFnReadyCodesExample\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxFnUninitExample\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFoldOption\\foldOption": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFoldResult\\foldResult": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFold\\fold": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxForce\\force": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFormat\\format": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxForms\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxForwardEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFrameApply\\apply": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFrameAttempt\\attempt": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFrameEntries\\make": [],
+      "FxFrameObserve\\observe": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFrameRead\\read": [
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxFrameSnapshot\\snapshot": [
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFullPolicy\\make": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxFusePrepared\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxGenericExamples\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "FxGetField\\getField": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxGetProperties\\getProperties": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxGetProperty\\getProperty": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxGroupBy\\groupBy": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxGroupCopyExample\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxGroupRotateExample\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxGuard\\guard": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxHasField\\hasField": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxIdentity\\identity": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxIndexOf\\indexOf": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxIndices\\make": [
+        "FxIndex"
+      ],
+      "FxInvokeEntries\\attempt": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxIterateUntilStop\\iterateUntilStop": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxKeyIndex\\find": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxKeyShape\\count": [
+        "FxKernelFailure",
+        "FxShape",
+        "FxTypeToken"
+      ],
+      "FxLabels\\labels": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxLambdaMiddleEngine\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxLambdaStages\\build": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxLambda\\lambda": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxLastIndexOf\\lastIndexOf": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxLazyEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxTypeToken"
+      ],
+      "FxLazy\\lazy": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxListBind\\bind": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxList\\list": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxLowerBound\\lowerBound": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxMapErr\\mapErr": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxMapOption\\mapOption": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxMapResult\\mapResult": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxMap\\map": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxMaximum\\maximum": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxMaybeBindOperand\\bind": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxMemoEngine\\run": [
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxMemo\\memo": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxMinimum\\minimum": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxMismatch\\mismatch": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxMixedTarget\\evaluate": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxMore\\more": [
+        "FxArity",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxNone\\none": [],
+      "FxNullaryTarget\\value": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxNumericExtreme\\find": [
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxOk\\ok": [],
+      "FxOnce\\once": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxOne\\make": [],
+      "FxOperandValueEngine\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxOrElseGet\\orElseGet": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxOrElseOption\\orElseOption": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxOrElseResult\\orElseResult": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxOverloadEngine\\run": [
+        "FxAmbiguous",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxNoMatch",
+        "FxTypeToken"
+      ],
+      "FxOverload\\overload": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxOwnPolicy\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxPadLeft\\pad": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxPadRight\\pad": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxPairTarget\\create": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxPairlis\\pairlis": [
+        "FxKernelFailure",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxParse\\parse": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "NumericDomain",
+        "ReceiverIndex"
+      ],
+      "FxPartial\\partial": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxPermutationEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxPermute\\permute": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "FxPipeBuild\\make": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxPipeEngine\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxPipe\\pipe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxPlaceEntry\\make": [],
+      "FxPredicateEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxPredicate\\predicate": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxPrefixPolicy\\make": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxProcedureTarget\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxProduct\\product": [
+        "FxRecordArity"
+      ],
+      "FxProfileFormat\\format": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxProfileParse\\parse": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxProfileRange\\range": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxProjectValue\\get": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxReadyEntry\\make": [],
+      "FxRecordAdapter\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRecordOperands\\record": [
+        "FxRecordArity"
+      ],
+      "FxRecords\\reference": [
+        "FxRecordArity"
+      ],
+      "FxRecoverEngine\\run": [
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRecover\\recover": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRemoveAffix\\remove": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRemovePrefix\\remove": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRemoveProperty\\removeProperty": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxRemoveSuffix\\remove": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRepeat\\repeat": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxResultBindOperand\\bind": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxRetryBuild\\make": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxRetryOperationMessage\\run": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxRetryPost\\retryPost": [
+        "FxIndex"
+      ],
+      "FxRetryValueEngine\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxRetryValue\\retry": [
+        "FxArity",
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxRetry\\retryCall": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxReturnedCallable\\increment": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxScan\\scan": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSearchSequence\\searchSequence": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqAdmit\\admit": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "SequenceElement"
+      ],
+      "FxSeqAll\\all": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqAllocate\\make": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "SequenceSize"
+      ],
+      "FxSeqAny\\any": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqAppend\\append": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqBind\\bind": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqBounds\\count": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqCompress\\compress": [
+        "FxKernelFailure",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqConcat\\concat": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqCount\\count": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqDeleteAt\\deleteAt": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqEmpty\\make": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "SequenceSize"
+      ],
+      "FxSeqIndex\\index": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqIndices\\check": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqInfo\\get": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxSeqInsert\\insert": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqInteger\\read": [
+        "SequenceElement"
+      ],
+      "FxSeqLast\\last": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqList\\list": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqOmit\\omit": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqPredicate\\truth": [
+        "FxPredicate"
+      ],
+      "FxSeqProbeBadInsert\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeBadMask\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeBelowFive\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeDuplicate\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeEqualInts\\check": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement"
+      ],
+      "FxSeqProbeKey\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeMutation\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeNumeric\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxSeqProbeOdd\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeQueries\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqProbeRangeBoundary\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxSeqProbeSameKey\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeScale\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeSome\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeSpliceBadBounds\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeSpliceBadInsert\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeSpliceDense\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeSpliceEmpty\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeSpliceReferences\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeSpliceTypedReferences\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqProbeSubtract\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSeqProbeZeroStep\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxSeqProject\\project": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqPush\\append": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqRange\\range": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxSeqRead\\read": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSeqRecords\\make": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqReorder\\reorder": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "FxSeqReplaceRange\\replaceRange": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqReverse\\reverse": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqSelect\\select": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqSelection\\copySelected": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqSize\\sum": [
+        "SequenceSize"
+      ],
+      "FxSeqSlice\\slice": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSeqSplice\\splice": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSeqStore\\write": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement"
+      ],
+      "FxSequenceDifference\\find": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSequenceExamples\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxSequencePad\\pad": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSequenceSearch\\search": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxSequenceTrim\\trim": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSetProperty\\setProperty": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSignatureOperand\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSignatures\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSlice\\slice": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxSome\\some": [],
+      "FxSort\\sort": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSourcePolicy\\make": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStageFailures\\names": [],
+      "FxStdAdjoin\\adjoin": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdChunks\\chunks": [
+        "FxKernelFailure",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdCollect\\collect": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdCutIndex\\get": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxStdCut\\drop": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdCut\\splitAt": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdCut\\take": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdCycle\\cycle": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdEnumerate\\enumerate": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdGroupAdjacent\\groupAdjacent": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdIntersperse\\intersperse": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdJoin\\join": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdMapAccumEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdMapAccum\\mapAccumL": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdMapAccum\\mapAccumR": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdMaybeMapEngine\\run": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdMaybeMap\\filterMap": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdMaybeMap\\findMap": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdMaybeMap\\mapWhile": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxStdMembership\\includes": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxStdPartition\\partition": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdPrefixIndex\\get": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxStdPrefix\\dropWhile": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdPrefix\\span": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdPrefix\\takeWhile": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdReplicate\\replicate": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "SequenceSize"
+      ],
+      "FxStdRightFold\\foldr": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdRightFold\\scanr": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdSetSelect\\select": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdSets\\difference": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdSets\\intersection": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdSets\\symmetricDifference": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdSets\\union": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdStarMap\\starmap": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdSubset\\isSubset": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdUnzip\\unzip": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStdWindows\\windows": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "FxStdZipLongest\\zipLongest": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxStringMaybe\\accept": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxSubstitute\\substitute": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxSum\\sum": [
+        "FxRecordArity"
+      ],
+      "FxTap\\tap": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxTextCycle\\cycle": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTextJoin\\join": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxTextLength\\measure": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxTextPad\\padLeft": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTextPad\\padRight": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTextTrim\\trim": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTextTrim\\trimEnd": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTextTrim\\trimStart": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxToOperand\\`->`": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxToTokens\\`->`": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxToTypes\\`->`": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTraceEmit\\emit": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxTraceEngine\\run": [
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "FxTrace\\trace": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTrampoline\\trampoline": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxTranslate\\translate": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxTranspose\\transpose": [
+        "FxKernelFailure",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTraverse\\traverse": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTrimEnd\\trim": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTrimMember\\test": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxTrimStart\\trim": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTrim\\trim": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxTry\\attempt": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxTwo\\make": [],
+      "FxTypeOperand\\type": [
+        "FxRecordArity"
+      ],
+      "FxUnaryPredicate\\check": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxUncurryEngine\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxUncurry\\uncurry": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxUnique\\unique": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "FxUntil\\runUntil": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxValueGenericExamples\\run": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxValueOrder\\compare": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "FxValueSame\\test": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "FxWrap\\make": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxZipWith\\zipWith": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "FxZip\\zip": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "MoneyLibrary\\Equality\\equals": [
+        "OperandArity"
+      ],
+      "RetryLibrary\\retry": [
+        "Attempts"
+      ],
+      "RxAdditionSample\\add": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "RxAhead\\ahead": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxAlternativeDispatch\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxArrayLiteralUnits\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxArrayPrepare\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxArraySourceSlice\\copyValue": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxArrayView\\arrayView": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxAtomic\\atomic": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxBehind\\behind": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxBindFields\\bindFields": [
+        "ReceiverParent"
+      ],
+      "RxBoundaryOf\\boundaryOf": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxBoundaryProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxCapture\\capture": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxChoice\\choice": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxClassProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxComposeData\\composeData": [
+        "ReceiverParent"
+      ],
+      "RxContains\\contains": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxDefaults\\defaults": [],
+      "RxDerive\\derive": [],
+      "RxDiff\\diff": [],
+      "RxEachMatch\\eachMatch": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxElementProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxFindAllOwner\\Next\\next": [
+        "Stop"
+      ],
+      "RxFind\\find": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxHasPrefix\\hasPrefix": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxHasSuffix\\hasSuffix": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxIsPattern\\test": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxLiteralProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxMatchAt\\matchAt": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxMatches\\matches": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxNames\\names": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "RxNormalize\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxNotAhead\\notAhead": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxNotBehind\\notBehind": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxOmit\\omit": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "RxOpen\\open": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxPartsPrepare\\prepare": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxPatch\\patch": [
+        "ReceiverPatchBase",
+        "ReceiverPatchFormat"
+      ],
+      "RxPhysicalTypes\\typesRecords": [],
+      "RxPredicateProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxPrepareSource\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxProject\\project": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "RxRename\\rename": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "RxReorder\\reorder": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "RxRepeatOperands\\atLeast": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxRepeatOperands\\atMost": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxRepeatOperands\\optional": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxRepeatOperands\\times": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxRepeated\\repeated": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxReplaceFirst\\replaceFirst": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxReplace\\replace": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxReplacementCallable\\accept": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxReplacementLiteral\\accept": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxReplacementValue\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSameAsProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSatisfy\\satisfy": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSelect\\select": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "RxSequence\\then": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSignature\\signature": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "RxSourceAppendSpan\\append": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSourceAppend\\append": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSourceSlice\\copyValue": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxSplit\\split": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxStructureExamples\\run": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverParent",
+        "ReceiverPatchBase",
+        "ReceiverPatchFormat",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "RxTextBuild\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxTextLiteralUnits\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxTextPrepareSource\\make": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxTextRangeUnit\\get": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxTextSlice\\copyText": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxTextSourceSlice\\copyValue": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxThenOperand\\then": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxTypesInto\\types": [],
+      "RxTypes\\types": [],
+      "RxWholeMatch\\wholeMatch": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "RxWithinProbe\\probe": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "SpecificationLibrary\\Operators\\allOf": [
+        "OperandArity"
+      ]
+    },
+    "source_sha256": {
+      "examples/fn_and_assignment.lmx": "27af7921f29f431de7c018c396e8145a669773570d3b84afa71279919fb93978",
+      "examples/fn_equivalence.lmx": "994d4cca1af2fc9a34273ab0f1c95d7ce42bcf25bda708455f043af516922e8e",
+      "examples/generic_callable_examples.lmx": "bd79c6bfb741b13f584a7914e3c13d51673782e8a9353836bf2a851bf45c0550",
+      "examples/regex_boundaries.lmx": "2f5d383f53d837ef76690da2fd936e020011de76cc32667204ff245d4facff33",
+      "examples/run_all.lmx": "62ea3fd545ca9634cc3ab9bfe1b01f00f041577e2b4c23c1ae514263e92c6fc6",
+      "examples/sequence_examples.lmx": "019c64c403df00f009f43a7c4493b1af6c5759198cc4d88bd918a0e2c844d926",
+      "examples/structure_examples.lmx": "96e0e18e80a3b6d97a33bddd563f89ed80ba32a9701b3284fd8f3b1603aeecec",
+      "examples/value_generic_examples.lmx": "7f6835df08faa150d453d508928eae33589b39b0cc2414a01ed17eac1ae2ef3e",
+      "src/adapter_frames.lmx": "f380b8c58dad270c3f64a5d363d1a85fced007a299acb4ad7baa31258167d029",
+      "src/array_expression_ops.lmx": "18b1650594b02707b109a3094a9654f84908f07b96107c0d6a0fa4b0a29a3d43",
+      "src/collections.lmx": "492972c954e5f6a2aff9618fe7d0a001a488b30f8b80330fbc9dd7a8c428e3cd",
+      "src/containers.lmx": "5b83b695128c193a7d58c3a9368bff0077f16289057c93089b10725ccb48429a",
+      "src/coreComparisonExamples.lmx": "0cf442a75def7a626676098e893a00a4cc5cf3180cded9ed230b38b77c8f21ad",
+      "src/coreComparisonGroups.lmx": "8a5f4033cffd3ed3a8e218de4ba7700778a3faeae4a083afda793c682d43090f",
+      "src/coreGenericOperations.lmx": "827ff448885281b8912c170fc572d8ffa76265c9ef0097b094e7c10439d16351",
+      "src/corePerlExamples.lmx": "4a6201db38e0de61bfabff3369b3d2b274bb3148e29e34b39d1d2ea1d0ef5191",
+      "src/coreStandardFunctional.lmx": "d3e030d6acf4b00cb920aa79983d0803c0b9fa5233fb0e816e2ce9756cd32c3f",
+      "src/coreStandardLisp.lmx": "8c1be76d5838c5b5ae987bd53828a6ad90586b1600ea89d5be924b65b684ffc3",
+      "src/coreStandardNumeric.lmx": "426d21ee1a227df36de3823ae8816cc9bf9bb7c1ccea3863c52760578a4d56e6",
+      "src/coreStandardObjects.lmx": "5d8670d1181ec25059c4de393bf17e93483758293641edabb088ca81ed880b00",
+      "src/coreStandardText.lmx": "c17a2679c0a9182d9f5fa00d1bd2c40b0915d24ebbe429273ac2274cfe506bca",
+      "src/failures.lmx": "d72418dac5c8ec5d6bfd30713ce538323d0c0b6e1e9d5bd75bc5db7aed5baee3",
+      "src/fill.lmx": "545bcfdc4c21df1ea0c6624d7507b7caa199dd9cc2a6db564af684f153704ba9",
+      "src/fn_operand.lmx": "43c4d4a22d8275d8e96722b4c5198f934320a5dbfcb9d9f758de9ab78ca4e6f1",
+      "src/generic_combinators.lmx": "061280ea33b1ffee266093325bd99753007809d296d6030ea89dc9929f848774",
+      "src/generic_functions.lmx": "5840381be1828c3cf2cf771fd6fb3dda73e129891682895877fc6b65330602c4",
+      "src/generic_runtime.lmx": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "src/generic_wrappers.lmx": "7df6053b8315a6411601cbf9c17bd2c46f7d817b5888f8a94ab9ff6477f2c0e1",
+      "src/kernel_contracts.lmx": "052d4a3e1939128babb39858d2df68c05326b4785418ad53243026a7782cbfd0",
+      "src/last.lmx": "e92feaa407b878c7384df427ff0a9a33f26e73f897182edb2776df59f16a8254",
+      "src/lowerBound.lmx": "607073d3032ab31c27214e861ec7f667b699eedb41ac4d6d9352732b96ad2cbe",
+      "src/monadic_forms.lmx": "70457c2e740d8e7d7b6e4909c9c6c1224cfc4a110a64525ea93606d33d7823ba",
+      "src/operation_forms.lmx": "051b6dea2af2251fbeda74c6c87c000c284caa2fd1572449d5ad65bad4af557e",
+      "src/public.lmx": "25e144a5163d48eb350de8e715678ecb8d6178fd911c16fb0a56219ee41d5956",
+      "src/public_families.lmx": "975466a9219d1d78dfc69211adb5c33790aec6cee8e12f1bb6241430ce0cf098",
+      "src/public_operands.lmx": "37d81362c82b019d0e11b89dbb36d88fe6d4cf76c8771c67b8974a545aa20550",
+      "src/reflection.lmx": "41027872aa686042dc10376f308ecbb63b2c808a21fd72157b63b342c0241a2d",
+      "src/reflection_bridges.lmx": "59f6425649c92c009b47cc2f1e0c3a4beda416a15d7748b1027319d5af00617c",
+      "src/regex/combinators.lmx": "fef1752355baf5584c3f86732e99d44db16d044a4da20cbcce5477fbd5a087f9",
+      "src/regex/operands.lmx": "491f6be8220aedbd8bb91e9ac594bc0fc1eced8bde3961fc7407bb95c891fcaa",
+      "src/regex/operations.lmx": "7e0c7d54bcc2ac44ed2dcceefd232b7c3b23eb5ee3ee90c6da9e3d674228fd93",
+      "src/regex/primitives.lmx": "2aa6e64ad48915ad74e1b2530b239ffdfff235b30a8ff1ea2a5e1e2a79537402",
+      "src/regex/source.lmx": "49b6bc34e36b28428a316a8ed88d75d53d68a8950a9563058e21ce7a53e2eb1e",
+      "src/regex/support.lmx": "4b9ff6d4d3c0039eef6b52170c60923f3122561f28fa8a6f087ec282c539c91c",
+      "src/regex/text.lmx": "785403172ae8f76a197bb1025a40428078410a72231be29b387307f746febc9a",
+      "src/regex/values.lmx": "5d92e98f8edb930323a71af39215265a5cbdbd981424735799c3a4fe10385f42",
+      "src/sequence_profiles.lmx": "a3185cf0de6ee7965b03eb66bcffc9ce5fee5398f62fa010dde94761d90cfe7d",
+      "src/sequences.lmx": "6b521b0018201a6dc7bac0548ec90c17af199d9a9f3eb916dba6dde7f9851580",
+      "src/sequences_core.lmx": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+      "src/sequences_mutation.lmx": "db90518c6b96d2b3b720d54567092125ff0c36dae8e1b910d102705bdf59c2d4",
+      "src/sequences_selection.lmx": "514d3d545ff800ddc54abcfb74c510de3e10915420eb0fa21f8331f16fb8cbb5",
+      "src/structures.lmx": "f492f252871db37730aefc494e15b294ab5f2ea4336a0be56c0553c9967cdc56"
+    },
+    "explicit_declarations": 390
+  },
+  "current_source": {
+    "files": 52,
+    "characters_without_whitespace": 258978,
+    "physical_lines": 11093,
+    "utf8_bytes": 373667
+  },
+  "resolved_contracts_sha256": "5dd13c03f66f007817ba2f0b32b1c6eea7bb3b5db76464e03d0eb9778c308b2e",
+  "contracts": 411,
+  "explicit_declarations": 390,
+  "shared_root": "FxThrows",
+  "shared_source": "src/failures.lmx",
+  "shared_lists": [
+    {
+      "field": "adapter",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 19,
+      "format": "as_authored"
+    },
+    {
+      "field": "call",
+      "names": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "uses": 32,
+      "format": "as_authored"
+    },
+    {
+      "field": "capture",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 8,
+      "format": "as_authored"
+    },
+    {
+      "field": "fixture",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "uses": 20,
+      "format": "as_authored"
+    },
+    {
+      "field": "kernel",
+      "names": [
+        "FxKernelFailure",
+        "FxTypeToken"
+      ],
+      "uses": 8,
+      "format": "as_authored"
+    },
+    {
+      "field": "lazyfixture",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxLazyCycle",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "uses": 3,
+      "format": "as_authored"
+    },
+    {
+      "field": "mutation",
+      "names": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "uses": 12,
+      "format": "as_authored"
+    },
+    {
+      "field": "mutationfixture",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "uses": 8,
+      "format": "as_authored"
+    },
+    {
+      "field": "pattern",
+      "names": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "PatternArgument",
+        "PatternEncoding",
+        "PatternPosition",
+        "ReceiverIndex",
+        "SequenceElement",
+        "SequenceSize"
+      ],
+      "uses": 56,
+      "format": "as_authored"
+    },
+    {
+      "field": "permutation",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "uses": 2,
+      "format": "as_authored"
+    },
+    {
+      "field": "predicate",
+      "names": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxTypeToken",
+        "ReceiverIndex"
+      ],
+      "uses": 41,
+      "format": "as_authored"
+    },
+    {
+      "field": "rangefixture",
+      "names": [
+        "FxArity",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "uses": 2,
+      "format": "as_authored"
+    },
+    {
+      "field": "recordcall",
+      "names": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken"
+      ],
+      "uses": 3,
+      "format": "as_authored"
+    },
+    {
+      "field": "reorder",
+      "names": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceSize"
+      ],
+      "uses": 2,
+      "format": "as_authored"
+    },
+    {
+      "field": "retry",
+      "names": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 3,
+      "format": "as_authored"
+    },
+    {
+      "field": "selection",
+      "names": [
+        "FxIndex",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 18,
+      "format": "as_authored"
+    },
+    {
+      "field": "sequence",
+      "names": [
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 40,
+      "format": "as_authored"
+    },
+    {
+      "field": "sequencefixture",
+      "names": [
+        "FxArity",
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxPredicate",
+        "FxRecordArity",
+        "FxShape",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "ReceiverPermutation",
+        "SequenceElement",
+        "SequenceSize",
+        "SequenceStep"
+      ],
+      "uses": 25,
+      "format": "as_authored"
+    },
+    {
+      "field": "snapshot",
+      "names": [
+        "FxCallFailure",
+        "FxIndex",
+        "FxKernelFailure",
+        "FxRecordArity",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 3,
+      "format": "as_authored"
+    },
+    {
+      "field": "traversal",
+      "names": [
+        "FxCallFailure",
+        "FxKernelFailure",
+        "FxTypeToken",
+        "ReceiverIndex",
+        "SequenceSize"
+      ],
+      "uses": 21,
+      "format": "as_authored"
+    }
+  ],
+  "referenced_declarations": 326,
+  "original_contracts_preserved": true,
+  "all_explicit_contracts_preserved": true,
+  "non_throws_code_unchanged": true,
+  "idempotent": true,
+  "source_characters_saved": -7053,
+  "limitations": [
+    "Existing conservative overdeclarations are intentionally preserved, including old blanket fixture names.",
+    "No calls, implicit failures, dynamic targets, catch coverage, or rethrows are inferred or proved.",
+    "Only authored identifier lists and unambiguous copy streams are resolved; other syntax is an error.",
+    "Source formatting is preserved unless --normalize is explicitly requested. Long Throws are a documented language benefit.",
+    "Empty legacy report entries mean no explicit list was recorded; they do not prove a method cannot fail."
+  ],
+  "revision_source_footprint_reduced": false
+}

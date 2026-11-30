@@ -1,0 +1,11 @@
+FxLambdaMiddleEngine:
+    @: state
+    @: frame
+    return: @
+    run:
+        throws: copy(FxThrows\retry)
+        int: k length(state\prefix)
+        @: value FxFrameRead\read(frame; 0)
+        @: captured FxCaptureOne\capture(state\info\inputTypes[k]; value)
+        @: next FxAppend\append(state\prefix; FxOne\make(captured))
+        return: state\stageBuilder(operation := state\target; info := state\info; prefix := next)

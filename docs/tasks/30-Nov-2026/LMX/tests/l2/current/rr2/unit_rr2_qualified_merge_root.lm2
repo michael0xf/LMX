@@ -1,0 +1,17 @@
+@: Integer (int: value 7)
+@: Extra (int: more 2)
+@: a independent: const: immutable: (copy(Integer))
+@: b immutable: (merge(Integer; Extra))
+@: c const: (copy(Extra))
+@: d (merge(a; Extra))
+@: e (merge(b; Extra))
+int: code 7
+if: a\value != 7
+    code := 81
+if: b\value * 10 + b\more != 72 || c\more != 2
+    code := 82
+if: d\value * 10 + d\more != 72
+    code := 83
+if: e\value * 10 + e\more != 72
+    code := 84
+code

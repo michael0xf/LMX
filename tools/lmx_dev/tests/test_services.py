@@ -27,7 +27,15 @@ class SpecTests(unittest.TestCase):
                     "::": "syntax.signature", "динамическое связывание": "binding.chain",
                     "dynamic:": "binding.dynamic", "dynamic write": "binding.dynamic_write",
                     "private:": "binding.private", "own default": "binding.own_default",
-                    "bind": "operations.bind", "Pattern-then": "patterns.then"}
+                    "bind": "operations.bind", "Pattern-then": "patterns.then",
+                    "кадр DATA": "binding.retained_data", "кадры DATA": "binding.retained_data",
+                    "retained DATA frame": "binding.retained_data",
+                    "чистый граф и исполнение": "graph.pure_graph", "краткие правила LMX": "guide.short",
+                    "краткая грамматика": "guide.grammar", "краткая семантика": "guide.semantics",
+                    "первый этап v3": "plan.structural_calls", "очередь грамматики": "plan.grammar",
+                    "приёмка общего кадра DATA": "plan.retained_data", "тесты кадров DATA": "tests.data_frames",
+                    "callback reentry tests": "tests.reentry", "миграция тестов L2": "tests.l2_migration",
+                    "выборка P0": "tests.p0_migration"}
         for query, rule in expected.items():
             with self.subTest(query=query):
                 answer = index.search(query, 80000)

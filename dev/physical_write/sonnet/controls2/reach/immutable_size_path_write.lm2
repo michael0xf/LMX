@@ -1,6 +1,6 @@
 # immutable_size_path_write: the same scalar path write over a field declared under immutable.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.2.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     immutable:
         size_t: x 1

@@ -1,6 +1,6 @@
 # const_path_write: the same path write over a field declared under const, for comparison with immutable.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, comparison.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     const:
         int: x 1

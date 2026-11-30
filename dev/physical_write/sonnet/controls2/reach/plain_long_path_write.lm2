@@ -1,6 +1,6 @@
 # plain_long_path_write: a scalar path write of a long field without any modifier.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.2, comparison.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     long: x 1
     long: y 7

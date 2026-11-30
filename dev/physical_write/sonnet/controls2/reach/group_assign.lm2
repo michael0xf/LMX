@@ -1,6 +1,6 @@
 # group_assign: the group assignment is a separate form; the base builder does not accept it.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3, outside the slice (#group-assign).
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 int: x 1
 int: y 6
 (x y) := (y x)

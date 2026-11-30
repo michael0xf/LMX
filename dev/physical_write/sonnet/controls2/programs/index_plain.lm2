@@ -1,6 +1,6 @@
 # index_plain: twin of index_group without the parentheses.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: twin of the index form, by 9.15 stays as on the base.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: R (
     int: v 7
     int: w 8

@@ -1,6 +1,6 @@
 # immutable_short_read: read by the short path through the modifier record.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, path step.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     immutable:
         int: x 1

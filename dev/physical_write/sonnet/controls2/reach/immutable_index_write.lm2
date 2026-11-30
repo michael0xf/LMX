@@ -1,6 +1,6 @@
 # immutable_index_write: index write of a number over the int declared under immutable.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, index.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     immutable:
         int: x 1

@@ -1,6 +1,6 @@
 # index_int_plain: twin of index_int_group without the parentheses.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: twin at an int element, by 9.15 stays as on the base.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     @: S (
         int: x 1

@@ -1,6 +1,6 @@
 # method_group: the same bare write in the code of a method described in an area.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3, bare name in a method body (interp).
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: R (
     int: v 7
     int: w 8

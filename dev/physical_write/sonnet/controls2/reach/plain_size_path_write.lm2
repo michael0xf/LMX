@@ -1,6 +1,6 @@
 # plain_size_path_write: a scalar path write of a size_t field without any modifier.
 # DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.2.
-# The expected value waits for the accepted draft.
+# The expected outcome: ../EXPECTED.tsv.
 @: D (
     size_t: x 1
     size_t: y 7

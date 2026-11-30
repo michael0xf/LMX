@@ -15,6 +15,9 @@ Sonnet, 30 ноября 2026. Правило 47 с исключением — [R
 | named_call_below_unit.ctrl.lm2 | тело `Counter` → `os_bump` | B, Q18 |
 | named_call_below_os.ctrl.lm2 | тело `Counter` под `os:` → `os_bump` | B, Q18 |
 
+Классы даны по `../haiku/cards.tsv`. Расписка `receipt-47.md` позже ставит `calls_unit_below_unit` класс A
+(положительный вариант с путём через `D`); `cards.tsv` этим не обновлён.
+
 Рядом, без отказного контроля: `forward_header_unit`, `forward_header_os` (B, Q18; `early` → `os_twice`) и
 `method_above_unit`, `method_above_os` (B, Q18; `early` → `os_twice`; у `method_above_unit` контроль уже проходит, 7).
 Остальные ранние вызовы расписки (`root_colon_above_*`, `root_vertical_above_*`) — из CODE корня R0, исключение их не

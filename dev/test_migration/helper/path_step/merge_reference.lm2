@@ -1,0 +1,32 @@
+# DRAFT (перенос merge_reference; норма #path-reads-no-execution, #retained-data-frame):
+# результат merge доступен в кадре вызова; путь по имени вычисляемого объявления — отказ 3.
+# Ожидание: построение проходит, вызов CArea\c() возвращает 102; Observed\seen = 102
+# (R\a := 9, S\a := 7, R\p читает N\a = 5), Observed\n_a = 5. (вывод из текста черновика)
+@: Observed (
+    int: seen 0
+    int: n_a 0
+)
+@: M (
+    int: a 1
+)
+@: N (
+    int: a 5
+)
+@: CArea (
+    return: int
+    c(
+        @: R merge(M; N; (@: p int @N\a))
+        @: S merge(M; (@: p int @N\a); N)
+        R\a := 9
+        S\a := 7
+        Observed\n_a := N\a
+        return: R\a * 10 + S\a + R\p
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\seen := CArea\c()
+    end: main
+)
+main_case\main()

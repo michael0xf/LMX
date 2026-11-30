@@ -1,0 +1,41 @@
+# DRAFT (перенос merge_nested_part; норма #retained-data-frame):
+# A, B и держатель merge R — в кадре вызова; вложенная композиция P: u из A, v из B.
+# Ожидание: построение проходит; Observed: u = 2, v = 3, x = 1, counts = 2/1/2/1.
+# (вывод из текста черновика)
+@: Observed (
+    int: u 0
+    int: v 0
+    int: x 0
+    int: a_count 0
+    int: a_p_count 0
+    int: b_count 0
+    int: b_p_count 0
+)
+@: main_case (
+    main:
+        int: k 0
+        CArea\nested()
+    end: main
+)
+@: CArea (
+    return: int
+    nested(
+        @: A (
+            int: x 1
+            P(int: u 2)
+        )
+        @: B (
+            P(int: v 3)
+        )
+        @: R merge(A; B)
+        Observed\u := R\P\u
+        Observed\v := R\P\v
+        Observed\x := R\x
+        Observed\a_count := length(A)
+        Observed\a_p_count := length(A\P)
+        Observed\b_count := length(B)
+        Observed\b_p_count := length(B\P)
+        return: 1
+    )
+)
+main_case\main()

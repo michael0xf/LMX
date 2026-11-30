@@ -36,6 +36,26 @@ dry tree and a patch. Nothing is built before Codex gives the window. The candid
    - `graph_mutation.lm2` :396-447 move to the new entries, with the new cases;
    - :441 moves to `lmx_graph_reference_index_store`.
 
+## Open point for piece 2 (to settle when writing)
+
+The value function can take its input in either of two forms.
+- **The walk value** (`LmxWalkValue` from `lmx_graph_eval_record`). This is the form the design table names. The
+  emitter must then build one from the native right side.
+- **The raw graph value** (`lmx_graph_read_received_value` with contract 0). Its cell kind maps directly onto the
+  table:
+  - 1: a new `{int n}`;
+  - 5 and 6: a new pointer record of the same kind on its target;
+  - 7, 4 and an Array: by the target, an address in an int cell gives kind 5 and any other gives kind 6;
+  - a scalar pool cell: a new cell of the value's pool, filled by `lmx_graph_scalar_store_cell`.
+
+Findings so far:
+- `lmx_walk_value_materialize` gives a new cell for a `NUMBER`, but with profile 0.
+- For a `FOREIGN` it calls `lmx_walk_value_foreign_capture`, which may keep an immutable scalar's own cell (Fable 7.2).
+  So the function cannot simply call it.
+- `lmx_graph_scalar_box` captures an ABI number into new storage.
+
+The choice of form is a question for Fable, with a short reading note, before the kernel piece is written.
+
 ## Order
 
 1. The counter run (Codex's window, after the s2k04 set) and the lists to Fable, before the candidate's run.

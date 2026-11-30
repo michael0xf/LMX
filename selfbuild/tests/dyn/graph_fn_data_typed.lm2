@@ -365,7 +365,9 @@ fn: fd_index_storage (@: g c.LmxGraph) int
     c.free(opaque)
     if: c.lmx_native_install(arena, protected_node, (cast: (c.LmxPrimitiveEntry) c.fd_callback), 0, 0, 0, 0, 0) != 0
         return: 1
-    if: c.lmx_graph_index_write(g, (cast: (@: void) protected_node), 0, (cast: (@: void) target)) = 0 || c.lmx_graph_get_in(g, protected_node, 0U) != scalar || (cast: (c.LmxEntry) c.lmx_native_entry(arena, protected_node)) != (cast: (c.LmxEntry) c.fd_callback)
+    # The physical write by the array rules checks no modifier (the second physical-write design, 2.1): the immutable
+    # node takes target, and its native entry stays.
+    if: c.lmx_graph_index_write(g, (cast: (@: void) protected_node), 0, (cast: (@: void) target)) != 0 || c.lmx_graph_get_in(g, protected_node, 0U) != (cast: (@: void) target) || (cast: (c.LmxEntry) c.lmx_native_entry(arena, protected_node)) != (cast: (c.LmxEntry) c.fd_callback)
         return: 166
     # An index write takes effect on its element and keeps the native entry of the written Structure or Array
     # (kernel-implementation §6.5: graph writes do not invalidate native); the entry stays the one that was set.

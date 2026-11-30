@@ -2469,8 +2469,10 @@ end: lmx_graph_slot_store
 # The checked element write (runtime replacement, separate from the constructor's raw put): a writable element of a
 # node of this arena, then the same void* store, without a requirement on the stored address,
 # (lmx_graph_slot_store) with the index it has checked. The write takes effect on its element and keeps every native
-# entry (kernel-implementation §6.5).
-fn: lmx_graph_write_slot (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: value) int
+# entry (kernel-implementation §6.5). No modifier is checked: a write into the clean graph (S\x := v) and the physical
+# write by the array rules (S[n] := v) take this write (the second physical-write design, 2.1; the book
+# #receiver-replacement). 0, or 1.
+fn: lmx_graph_write_element (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: value) int
     c.LmxArena@: arena 0
     @: cell void 0
     c.LmxPointerCellRead: read 0
@@ -2481,9 +2483,25 @@ fn: lmx_graph_write_slot (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: valu
     if: c.lmx_graph_node_in(arena, (cast: (@) holder)) = 0
         return: 1
     cell := c.lmx_graph_cell_in(arena, holder, index)
-    if: cell = 0 || c.lmx_value_cell_access(arena, cell, @ read, @ write) != 0 || write = 0 || c.lmx_range_write_exact_blocked(arena, cell, 0, 0, 0U) != 0
+    if: cell = 0 || c.lmx_value_cell_access(arena, cell, @ read, @ write) != 0 || write = 0
         return: 1
-return: lmx_graph_slot_store(g, holder, index, value)
+    return: lmx_graph_slot_store(g, holder, index, value)
+end: lmx_graph_write_element
+
+# The same write behind the barrier of immutability (lmx_range_write_exact_blocked: an immutable type of the element,
+# a sealed profile) -- the publication of a constructed field (lmx_graph_publish), which is no assignment. 0, or 1.
+fn: lmx_graph_write_slot (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; @: value) int
+    c.LmxArena@: arena 0
+    @: cell void 0
+    if: g = 0
+        return: 1
+    arena := (cast: (c.LmxArena@) g\arena)
+    if: c.lmx_graph_node_in(arena, (cast: (@) holder)) = 0
+        return: 1
+    cell := c.lmx_graph_cell_in(arena, holder, index)
+    if: cell != 0 && c.lmx_range_write_exact_blocked(arena, cell, 0, 0, 0U) != 0
+        return: 1
+return: lmx_graph_write_element(g, holder, index, value)
 
 # The innermost place of the receiver chain of the field index of owner: the field (the qualifier record, or its single anonymous group, and 0) that holds the
 # declaration under the known qualifiers const/immutable/independent/private; the field itself when no qualifier stands in it. The walk of lmx_graph_receiving_view,
@@ -3831,7 +3849,7 @@ fn: lmx_graph_index_write_parts (c.LmxGraph@: g; @: value; ullong: magnitude; in
         return: 7
     if: lmx_graph_address_of(g, source, @ address) != 0
         return: 4
-    if: lmx_graph_write_slot(g, inner, (cast: (size_t) magnitude), address) != 0
+    if: lmx_graph_write_element(g, inner, (cast: (size_t) magnitude), address) != 0
         return: 4
     return: 0
 end: lmx_graph_index_write_parts

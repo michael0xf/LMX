@@ -3259,6 +3259,13 @@ end: lmx_walk_value_store
 # Prepare the same scalar write for a working Value or an explicit physical place.
 # No payload, companion or working record changes until the caller commits it.
 fn: lmx_walk_value_prepare_scalar_store (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: value; c.LmxWalkValue@: out) int
+    return: lmx_walk_value_prepare_scalar_place(arena, place, value, out, 1)
+end: lmx_walk_value_prepare_scalar_store
+
+# The same preparation; barrier 0 leaves out the barrier of immutability -- a write into the clean graph, into the fresh
+# cell of an immutable place (lmx_graph_scalar_store_place; the second physical-write design, 2.2: it checks no
+# modifier).
+fn: lmx_walk_value_prepare_scalar_place (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: value; c.LmxWalkValue@: out; int: barrier) int
     c.LmxWalkValue: received
     c.LmxWalkValue@: received_p @ received
     c.LmxPool@: pool 0
@@ -3272,7 +3279,7 @@ fn: lmx_walk_value_prepare_scalar_store (c.LmxArena@: arena; c.LmxWalkPlace@: pl
     context := c.lmx_value_cell_context(arena, place\address)
     if: context = 0
         return: c.LMX_WALK_INVALID
-    if: c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
+    if: barrier != 0 && c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
     status := lmx_walk_value_receive_scalar(value, place\type, (cast: (const: c.LmxScalarABI@) pool\scalar_abi), received_p)
     if: status != c.LMX_WALK_OK
@@ -3281,11 +3288,17 @@ fn: lmx_walk_value_prepare_scalar_store (c.LmxArena@: arena; c.LmxWalkPlace@: pl
         received_p\source_type := context\source_type
     c.memcpy((cast: (@) out), (cast: (const: @) received_p), c.sizeof(c.LmxWalkValue))
     return: c.LMX_WALK_OK
-end: lmx_walk_value_prepare_scalar_store
+end: lmx_walk_value_prepare_scalar_place
 
 # The physical writer may describe a native typed working cell. Admission,
 # numeric storage, pointer context and write barriers remain the same operation.
 fn: lmx_walk_value_store_with_writer (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: value; c.LmxPointerCellWrite: write) int
+    return: lmx_walk_value_store_place(arena, place, value, write, 1)
+end: lmx_walk_value_store_with_writer
+
+# The same store; barrier 0 leaves out the barrier of immutability (lmx_graph_scalar_store_place; the second
+# physical-write design, 2.2).
+fn: lmx_walk_value_store_place (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: value; c.LmxPointerCellWrite: write; int: barrier) int
     c.LmxWalkValue: received
     c.LmxWalkValue@: received_p @ received
     @: storage void 0
@@ -3295,12 +3308,12 @@ fn: lmx_walk_value_store_with_writer (c.LmxArena@: arena; c.LmxWalkPlace@: place
     c.LmxWalkValue@: scalar_context 0
     if: value\present = 0 || place\address = 0 || place\descriptor != 0
         return: c.LMX_WALK_INVALID
-    if: c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
+    if: barrier != 0 && c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
     int: base_type c.lmx_type_base(place\type)
     if: base_type = c.LMX_TYPE_FOREIGN
         scalar_pool := c.lmx_range_cell_pool(arena, place\address)
-        status := lmx_walk_value_prepare_scalar_store(arena, place, value, received_p)
+        status := lmx_walk_value_prepare_scalar_place(arena, place, value, received_p, barrier)
         if: status != c.LMX_WALK_OK
             return: status
         scalar_context := c.lmx_value_cell_context(arena, place\address)
@@ -3347,7 +3360,7 @@ fn: lmx_walk_value_store_with_writer (c.LmxArena@: arena; c.LmxWalkPlace@: place
         c.lmx_value_context_copy(place\context, 0)
     ---
     return: c.LMX_WALK_OK
-end: lmx_walk_value_store_with_writer
+end: lmx_walk_value_store_place
 
 # The slot declares a model: a Structure field, or a reference field with a declared Structure (lmx_source_place_model_set).
 fn: lmx_walk_slot_declared (c.LmxArena@: arena; c.Lmx@: root; size_t: index) int

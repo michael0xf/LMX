@@ -1740,8 +1740,8 @@ fn: lm_graph_emit_assignment_value (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.
     int: status 0
     lm_graph_emit_leave_text(leave_failure, temps[1], 1)
     if: kind != 1
-        if: kind = 6
-            contract := 2
+        # The right side of `:=` in the CODE role is an Expression, read by its content (#assign-known; the second
+        # physical-write design, 2.3).
         status := lm_graph_emit_received_operand(g, f, code, statement, 2U, contract, receiving_kind, temps, decl_names, decl_slots, decl_n, @ value)
         if: status != 0
             return: status

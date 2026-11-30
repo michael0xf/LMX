@@ -2388,6 +2388,14 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
             if: kind = 3 || kind = 8 || kind = 9
                 default_presence[0] := 0
                 current := c.lmx_arena_pointer_void_read(current)
+            # A leaf has a value unless it is a record of absence; its name stands at its value address.
+            if: kind = 10
+                c.Lmx@: description 0
+                size_t: size 0U
+                if: lmx_graph_leaf_read(g, current, @ description, @ size) = 0
+                    default_presence[0] := (cast: (int) (lmx_graph_leaf_absent(description) = 0))
+                ---
+            ---
             return: lmx_graph_name_of(g, current)
         head := lmx_graph_name_of(g, current)
         if: head = lmx_graph_intern("$array-place", 12U) && lmx_graph_type_form(g, current) = 3
@@ -2571,6 +2579,17 @@ fn: lmx_graph_value_int (c.LmxGraph@: g; @: value; int@: out) int
         if: context = 0 || context\present = 0 || context\kind != c.LMX_WALK_VALUE_FOREIGN || context\ref != value || context\type != pool\type || context\scalar_abi != pool\scalar_abi || context\physical_profile != pool\profile
             return: 1
         kind := 1
+    ---
+    # A leaf of a row whose C type is int is read as such a cell is; a record of absence holds no int.
+    if: kind = 10
+        c.Lmx@: description 0
+        size_t: size 0U
+        if: lmx_graph_leaf_read(g, value, @ description, @ size) != 0 || lmx_graph_leaf_absent(description) != 0 || size != c.sizeof(c.int)
+            return: 1
+        if: lmx_graph_scalar_type(c.lmx_primitive_profile_scalar(c.lmx_types_row_of(description))) != c.LMX_TYPE_INT
+            return: 1
+        c.memcpy((cast: (@) out), (cast: (const: @) value), size)
+        return: 0
     ---
     if: kind != 1
         return: 1

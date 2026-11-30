@@ -37,13 +37,15 @@
 - `:1559-1573` отсутствие, каноническое описание, приём литерала в новую память;
 - `:1598` `lmx_graph_leaf_write`, `:1640` `lmx_graph_leaf_read`, `:1664` переходник `lmx_graph_leaf_walk_value`,
   `:1700` `lmx_graph_leaf_store`, `:1725` `lmx_graph_leaf_store_literal`;
-- `:1869` `lmx_graph_row_word`, `:1884` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3362`), `dump_at` (`:3480`),
-  `dump_block` (`:3609`), `dump_formal` (`:3821`).
+- `:1869` `lmx_graph_row_word`, `:1884` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3381`), `dump_formal`
+  (`:3499`), `dump_block` (`:3628`), `dump_at` (`:3840`);
+- `:2392` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
+- `:2584` вид 10 в `lmx_graph_value_int`: лист строки с C-типом int читается как такая ячейка.
 
 `src/l2src/l2_graph_build.lm2`: `:976` `lm_graph_former_head`, `:988` `lm_graph_build_leaf`, выбор `:1444`.
 
 `tests/dyn/graph_leaf_rows.lm2`: `glr_leaf`, `glr_record`, `glr_holds`, `glr_leaves` (`:178-420`), вызов `:425`.
-Коды отказа 149–162.
+Коды отказа 149–162. Случаи 18–21 берут величины через `c.strtoull` (правка Opus `e93b95543`).
 
 ## Отличия от спецификации
 
@@ -61,6 +63,19 @@
    `lmx_graph_dump_typed`: старые ячейки печатаются как прежде.
 7. Ответ писателя 2 (литерал строке не подходит, например дробный в целую) оставляет объявление Structure по
    голове, как прежний путь.
+
+## `sys\typeof` и прочие читатели ячеек в `lmx_graph.lm2`
+
+- `sys\typeof(имя)` листа отвечает его описанием (у листа без значения — описанием отсутствия) уже сейчас:
+  `lmx_graph_array_typeof` зовёт `lmx_types_record_reference`, а тот читает TypeRef перед значением любой
+  типизированной записи, в том числе листа. `lmx_graph_address_type` отвечает числом (кодом области) и ссылку на
+  описание вернуть не может; не менялась.
+- Не отвечают (не мои файлы): операнд-путь (`lmx_graph_array_typeof` в `lmx_graph_run.lm2` разбирает только слово;
+  путь уходит в числовой расчёт и получает 5) и текст транслятора (`l2_graph_tool.lm2` пишет вызов
+  `lmx_graph_address_type`).
+- `lmx_graph_scalar_pool` и `scalar_snapshot` в `lmx_graph.lm2` нет. `lmx_graph_scalar_text` и
+  `lmx_graph_scalar_typed_text` читают ячейки только под проверкой вида 0 (печать и образ транслятора): листу текст
+  даёт `abi\text`.
 
 ## Для мест чтения (часть 6) и сборки
 

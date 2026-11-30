@@ -153,8 +153,8 @@
     },
     {
       "path": "API.md",
-      "bytes": 52901,
-      "sha256": "5a5e899be401db87a43e457774f9990b3ecab61939916be4ce545b0d32d9eb0c"
+      "bytes": 53010,
+      "sha256": "fd9d78525fc7225ec701d5cb4b89b9a90f3e5f240430fab7b265d5e74c63d15e"
     },
     {
       "path": "CANONICAL_MIGRATION.json",
@@ -263,8 +263,8 @@
     },
     {
       "path": "KERNEL_REQUIREMENTS.md",
-      "bytes": 45630,
-      "sha256": "2c77957242b9469c7646874e0447a6857524015a71c9e1e4634a0072b856d75c"
+      "bytes": 45635,
+      "sha256": "a800907fc8c6b4d4d5bac6c3160c761d52b3027902e5980136dab778bf135f64"
     },
     {
       "path": "LMX_Receivers.lmx",
@@ -273,8 +273,8 @@
     },
     {
       "path": "PUBLICATION_CONTRACT.md",
-      "bytes": 26920,
-      "sha256": "58a69fc6c7995563cc3c9705a0d31d62fbb4628844d1d5afa1f871aefcd6b292"
+      "bytes": 26965,
+      "sha256": "c910d24c60cd2a03d134ecfd121d853aa69e5cc572551aacbc256a4ec716b7df"
     },
     {
       "path": "README.md",
@@ -288,8 +288,8 @@
     },
     {
       "path": "REGEX_IMPLEMENTATION.md",
-      "bytes": 32644,
-      "sha256": "d67cb7e6ef41b73fd5e4e5e788530a85bb3181131f123e1213ae79e17178d6f4"
+      "bytes": 32693,
+      "sha256": "8f2e0083cfc2544f7a2fc8c749a6bf25a2de084a2ee6ddc0657b802b70fd671b"
     },
     {
       "path": "SEQUENCES_IMPLEMENTATION.md",

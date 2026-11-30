@@ -158,9 +158,9 @@ handles priorities, groups and field streams from the supplied graph. In
 CODE/Expression an ordinary named Structure with the current lexical parent
 follows the ordinary call path; a named Structure with another parent and every
 anonymous Structure are grouped with the actual parent retained. Whole Pattern
-values remain under their receiving value contract. The separate
-application adapter packages the left side as one actual and the current right
-stream as an Array of references. The established argument vectors follow from
+values remain under their receiving value contract. For a group of places, the
+grouper supplies one unnamed Structure. The application adapter passes one `left`
+actual and the current right arguments as an Array of references. The established argument vectors follow from
 that plan and ABI, not a conditional opening pass after grouping. Three right
 Structures remain three elements at that level. P0 retains the graph; Pattern
 values accepted under a whole-value contract are not automatically consumed as

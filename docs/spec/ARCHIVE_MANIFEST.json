@@ -91,13 +91,13 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 74148,
-      "sha256": "391ff67d190647e20826229370242a1a6069f782029f2cebb4c16575cc6a98a2"
+      "bytes": 74195,
+      "sha256": "97a895724f2b5bc1296ea264a0994727416f70e0c0878c9f585c6be4c63125b6"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
-      "bytes": 53117,
-      "sha256": "63da1650e1cd124f7b0f3cba5383fe8e92a557a5063475978df0b96c23e0e2a3"
+      "bytes": 53432,
+      "sha256": "07c68c9c7c6a4537c2b2522ef570ce3505a25f58c836ad3f0d5630acb34deffd"
     },
     {
       "path": "FABLE_CLARIFICATIONS.md",
@@ -176,13 +176,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 612126,
-      "sha256": "789fb3a22ec02fe098973b4e51c15a308e483983455ae8c7613474ccd8b1a35e"
+      "bytes": 612249,
+      "sha256": "c55a8096a2d1188c82adc6ee1bd207c41adfcde4138d5f5d6847f05f96e8c8fb"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 1039547,
-      "sha256": "48e0baa2f290d5600359008bea6d3b7d6ddd6e6e33c5563177f72dcf8bafe70c"
+      "bytes": 1039467,
+      "sha256": "88d84a59e23f50021f5d87faa24b84282f3a168cc56414acaeb94638f161f66a"
     },
     {
       "path": "LMX_semantics_guide.en.md",
@@ -266,13 +266,13 @@
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",
-      "bytes": 22304,
-      "sha256": "018bdd1a6a9a547ce4f9f509daf60f1ae175299cba3bb1a833253cd28997a68b"
+      "bytes": 22478,
+      "sha256": "f9afc69d46bd17cba6e9e893fff46eb2dbafd52ad18f04c192dce3899a73e26e"
     },
     {
       "path": "TERNARY_AND_SLICES.ru.md",
-      "bytes": 38161,
-      "sha256": "21ff33d603f68dc69f85d95f399f0c4ea831cbee4518db65687321b29d757984"
+      "bytes": 38409,
+      "sha256": "ec42ef2db02b9c95498d8ed2bf6524079a6db19916a42dcdc6263e1b6e0188a8"
     },
     {
       "path": "TYPE_DECLARATION_FORMS.md",
@@ -4781,33 +4781,33 @@
     },
     {
       "path": "patterns/LMX_Design_Patterns.en.md",
-      "bytes": 26446,
-      "sha256": "717bf28a40b55e722cef6d0a7726ff2b8e12620229caeccea3b219a197b71d7d"
+      "bytes": 26496,
+      "sha256": "af66365a0da94fbbc544578c3b33815c93916ac47aa708c014196d9ca45d0d7b"
     },
     {
       "path": "patterns/LMX_Design_Patterns.ru.md",
-      "bytes": 47859,
-      "sha256": "e67bd4ca1cfc87340110b5b8bb31031878886ca5ca720091ca2ffc3729144272"
+      "bytes": 47924,
+      "sha256": "51c8a44c07ef44de9be1e08271ac809de2030a17de7f814d13151730f33f5924"
     },
     {
       "path": "patterns/LMX_Design_Patterns10-18.en.md",
-      "bytes": 21671,
-      "sha256": "949efc1a572ab3a2ae523daaeed0a2b0d98ebc5bb2b1d1e06287d2a7a4544a89"
+      "bytes": 21721,
+      "sha256": "0930b631727c0809e83e7259592f8d033f5260e7a3f7adfc42834c8509b388a3"
     },
     {
       "path": "patterns/LMX_Design_Patterns10-18.ru.md",
-      "bytes": 31795,
-      "sha256": "016c535cb4b3db75773c28087ebf79a839859f94c1f5fbea92ffc889d18e5eeb"
+      "bytes": 31860,
+      "sha256": "5441c8dc95a41afed4fa8f641b5c456b59624d61b692276ba1ae1acdc31c168e"
     },
     {
       "path": "patterns/LMX_Design_Patterns19-23.en.md",
-      "bytes": 19435,
-      "sha256": "921a7a352087df0df1e266a11c4448e0a5be25175bef9439d06370e64b8dfea1"
+      "bytes": 19485,
+      "sha256": "14995ac03a08de8270c2c4dcd4c0e3bdbb982b88e5145ccb47649b885b604386"
     },
     {
       "path": "patterns/LMX_Design_Patterns19-23.ru.md",
-      "bytes": 28821,
-      "sha256": "bc9e04fab2a2ab9f05c2f66fa06aebce55f4651f9a5b5ea2d2358889b3078f6a"
+      "bytes": 28886,
+      "sha256": "3517ac1db4595484858a04a14b7da59bba778a5fb9047fcfba6449948ef34cc4"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md",
@@ -4821,8 +4821,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/API.md",
-      "bytes": 52901,
-      "sha256": "5a5e899be401db87a43e457774f9990b3ecab61939916be4ce545b0d32d9eb0c"
+      "bytes": 53010,
+      "sha256": "fd9d78525fc7225ec701d5cb4b89b9a90f3e5f240430fab7b265d5e74c63d15e"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json",
@@ -4931,8 +4931,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md",
-      "bytes": 45630,
-      "sha256": "2c77957242b9469c7646874e0447a6857524015a71c9e1e4634a0072b856d75c"
+      "bytes": 45635,
+      "sha256": "a800907fc8c6b4d4d5bac6c3160c761d52b3027902e5980136dab778bf135f64"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/LMX_Receivers.lmx",
@@ -4942,12 +4942,12 @@
     {
       "path": "patterns/LMX_Fn_Receivers/MANIFEST.json",
       "bytes": 35143,
-      "sha256": "55a7fa3286ec694d215f5f300658b9aaac559f78d10fd001b3612779d905bf43"
+      "sha256": "7cbbb399b32effc973ec150f52d99d25f7ebfdf49ac41bfe07d6269a024baf79"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md",
-      "bytes": 26920,
-      "sha256": "58a69fc6c7995563cc3c9705a0d31d62fbb4628844d1d5afa1f871aefcd6b292"
+      "bytes": 26965,
+      "sha256": "c910d24c60cd2a03d134ecfd121d853aa69e5cc572551aacbc256a4ec716b7df"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/README.md",
@@ -4961,8 +4961,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/REGEX_IMPLEMENTATION.md",
-      "bytes": 32644,
-      "sha256": "d67cb7e6ef41b73fd5e4e5e788530a85bb3181131f123e1213ae79e17178d6f4"
+      "bytes": 32693,
+      "sha256": "8f2e0083cfc2544f7a2fc8c749a6bf25a2de084a2ee6ddc0657b802b70fd671b"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md",
@@ -5822,7 +5822,7 @@
     {
       "path": "patterns/MANIFEST.sha256",
       "bytes": 211218,
-      "sha256": "6e5ee50a4aa8a9e66b2a4f4a0f43585b826aea68fde1ae870d55300e7bed3926"
+      "sha256": "38c485b70ed539b66201d000d2f55c1ff77ee8dd06a71b91f082c70f1e8b9883"
     },
     {
       "path": "patterns/MESSAGE_HTTP_PROFILE.md",

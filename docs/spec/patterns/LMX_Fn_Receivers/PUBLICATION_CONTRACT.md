@@ -331,9 +331,10 @@ retry remains `retryPost`.
 
 The common Expression grouper resolves priorities, groups and explicit field
 streams from the supplied pure graph, regardless of notation or origin. Its output is a
-structured operation/stream plan. A separate application adapter packages the
-left side as one actual, the explicit depth actual, when present, as the second service input,
-and the current-level right stream as an Array of references; the grouper itself does not package `left`. The library collector
+structured operation/stream plan. For a left-hand group of places, the grouper
+opens the group and collects the place references in one unnamed Structure for `left`.
+The application adapter passes a single `left` actual, the explicit depth when present,
+and the current right arguments as an Array of references in `right`. The library collector
 and `asOperand` wrapper forward that prepared vector. Their logical argument
 collection is an explicit step inside the operand method body, not a universal
 pre-call binder. An absent left stays absent at method entry; the first right

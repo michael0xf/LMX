@@ -74,7 +74,7 @@ values[::-1] := values
 values[:] := 0
 ```
 
-In `(a b c) := (b c a)`, the left-hand Structure (`[]@`) supplies three places. The types on both sides determine positional assignment. Each right-hand value must satisfy the corresponding place's requirement. [Group assignment](LMX_semantics.en.md#group-assign).
+In `(a b c) := (b c a)`, the grouper opens the left-hand group and gathers references to the places `a`, `b`, `c` back into one unnamed Structure (`[]@`) to pass in `left`. The `:=` operand recognizes a group of places from its type. On the right, `b`, `c`, `a` form the operand's own argument group. It pairs them with the places by position and checks that each value is admissible. [Group assignment](LMX_semantics.en.md#group-assign).
 
 For a store through a slice, the source array's element type determines the type of each destination. In `[]int`, storing `0` writes integer zero. In a Structure accessed as `Array<@>`, an element holds an address, and storing `0` writes the null address. The translator checks the types with `satisfies`. Assignment changes only the element's value. Its address and index follow the ordinary array rules for the execution mode. [Graph assignment](LMX_semantics.en.md#receiver-replacement).
 

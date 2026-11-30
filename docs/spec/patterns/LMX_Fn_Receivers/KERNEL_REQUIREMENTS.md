@@ -36,9 +36,9 @@ groups and field streams in the supplied pure graph, regardless of notation or o
 a structured operation/stream plan, not rewritten text to parse again. The
 source builder, interpreter and native emitter use that same implementation;
 none keeps a separate precedence table or regrouping algorithm.
-The distinct **application adapter** packages the left side as one actual and
-the current-level right stream as an Array of references. Left grouping is
-preserved by this packaging, not by making the grouper a left-argument wrapper.
+For a left-hand group of places, the grouper collects references to its places
+in one unnamed Structure. The **application adapter** passes a single `left`
+actual and the operand's current-level right arguments as an Array of references.
 The familiar argument vectors follow from this plan and ABI; there is no
 conditional container-opening pass after grouping. `RxLogicalArguments` and
 library `asOperand` forward the prepared vector without traversing its elements.

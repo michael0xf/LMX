@@ -983,13 +983,13 @@ The structural analogy is `head: arg0 arg1 arg2`: one initial head/left position
 Two different pieces of work must be distinguished:
 
 1. **Structural grouping** produces operation units, their dependencies and
-   ordered sequences at the **current structural level**. It preserves each
-   source occurrence and its context and does not build the operand ABI.
-2. **Expression analysis / application adaptation** turns the selected left
-   sequence into **one** left actual (an existing whole occurrence or an ordinary
-   reference/bundle), and the right sequence into an Array of references. This
-   packaging is not the grouping pass. It does not copy the referred places,
-   create another activation or insert a wrapper into P0.
+   ordered sequences at the **current structural level**. For a left-hand group
+   of places, the grouper opens the group and collects references to the original
+   places in one unnamed Structure for `left`. Each occurrence keeps its context.
+2. **Expression analysis / application adaptation** passes a whole left occurrence
+   or the resulting Structure as **one** `left` actual, and the current right
+   arguments as an Array of references in `right`. This step uses the groups
+   already established. The references retain their targets and P0 keeps the written tree.
 
 The receiving contract determines whether a position consumes one whole
 value/model/description or a sequence at the selected level. That distinction
@@ -1256,12 +1256,11 @@ With edges from port to north and south, then from north and south to plant, and
 <a id="operand-right-only-opening"></a>
 #### Current-level sequences and the one-left-actual contract
 
-The former “anonymous left and sole anonymous right” wording describes familiar
-sequence-consuming applications; it is not an extra transformation after
-grouping. The grouper exposes the selected current-level stream, and the
-Expression application adapter packages the left sequence as one actual.
-The container needed for that one left slot belongs to application adaptation,
-not to the grouper. P0 remains unchanged.
+When an operand consumes a sequence of places, the grouper opens the left-hand
+group and gathers the place references back into one unnamed Structure.
+Application adaptation passes that Structure intact in `left`. On the right,
+the group takes its role from the operand's argument context. The receiving
+method reads its `right` arguments at the current structural level. P0 keeps the written tree.
 
 For example, the analysis of `(a b c) := (a c b)` has the structural sequences
 `a b c` and `a c b` around the assignment operation. These are plan units, not
@@ -1602,14 +1601,13 @@ The compound assignments `+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`,
 #### Group positional assignment
 
 Use `(a b c) := f()` to assign a call result to a group of places.
-The ordinary operand `:=` assigns corresponding elements. Its left side may be an unnamed
-Structure of at least one PLACE:
-`(a b c) := (c a b)` assigns by position. The [common grouper and application
-adapter](#expression-structural-grouping) expose the current-level RHS sequence
-and deliver the whole left PLACE sequence as **one** operand actual.
-The grouper does not build that left ABI bundle and P0 does not lose the
-written groups. This is the ordinary assignment contract for a sequence of
-places, not a separate parser or an additional conditional unwrapping pass.
+The left side of `:=` can be a group of one or more places (PLACE).
+In `(a b c) := (c d a)`, the [grouper](#expression-structural-grouping) opens the
+left-hand group to obtain the places `a`, `b`, `c`. To pass them in the single
+`left` argument, it gathers references to those places back into one unnamed Structure.
+The `:=` operand recognizes a group of places from the type it receives in `left`.
+On the right, `:=` knows it has a group because these are its own `right` arguments.
+Here it reads them in the order `c`, `d`, `a`. Position gives the pairs `a ← c`, `b ← d`, `c ← a`.
 
 All RHS values are obtained and retained before the first write. Each target
 must be available under the [common visibility rule](#declaration-visibility)
@@ -4429,7 +4427,7 @@ errors, not a negative predicate result. See the [unified Pattern contract](CORE
 
 ### Construction, source rules and verification
 
-Expression is the ordinary Structure graph interpreted with a [structural grouper](#expression-structural-grouping): it determines priorities, complete expression units and streams at the current tree level, independently of source spelling. A separate Expression application adapter packages left as one actual/reference bundle and right as an Array of references. `arg0 operand arg1 arg2 arg3` is the general form; a binary contract uses one right item, with no automatic fold or movement of the first right item into an absent left. The receiving contract selects whole-value or current-level sequence consumption. `(a b c) := (a c b)` therefore has one left bundle and three right values; three sibling material RHS groups remain three subgroup items. Recursive in-memory normalization already belongs to the grouper; the application adapter adds no conditional unwrapping pass. The grouper reads the clean graph. In Expression, a graph reference atom to a Structure supplies one Array value when its target fails the operand template check. Translation rejects ambiguous interpretations before effects. Other reached Structures follow the name/actual-parent rule. Reference resolution preserves the actual parent. Whole VALUE/TYPE/DATA material is not automatically reclassified as CODE. `1 + ((2))` is 3; field collectors such as `(copy(Model))` remain containers for zero, one or many fields. `::` and modifiers keep DATA consumption and the common immediate-field reader; they gain no RHS evaluator. P0, ordinary callable W/E and the existing lifetime/effect rules remain intact. See [architecture and acceptance](EXPRESSION_GROUPING.md); execution is **NOT_RUN**.
+Expression is the ordinary Structure graph interpreted with a [structural grouper](#expression-structural-grouping): it determines priorities, complete expression units and streams at the current tree level, independently of source spelling. For a left-hand group of places, the grouper gathers the references in one unnamed Structure. Application adaptation passes one `left` actual and the right arguments as an Array of references in `right`. `arg0 operand arg1 arg2 arg3` is the general form; a binary contract uses one right item, with no automatic fold or movement of the first right item into an absent left. The receiving contract selects whole-value or current-level sequence consumption. `(a b c) := (a c b)` therefore has one left bundle and three right values; three sibling material RHS groups remain three subgroup items. Recursive in-memory normalization already belongs to the grouper; the application adapter adds no conditional unwrapping pass. The grouper reads the clean graph. In Expression, a graph reference atom to a Structure supplies one Array value when its target fails the operand template check. Translation rejects ambiguous interpretations before effects. Other reached Structures follow the name/actual-parent rule. Reference resolution preserves the actual parent. Whole VALUE/TYPE/DATA material is not automatically reclassified as CODE. `1 + ((2))` is 3; field collectors such as `(copy(Model))` remain containers for zero, one or many fields. `::` and modifiers keep DATA consumption and the common immediate-field reader; they gain no RHS evaluator. P0, ordinary callable W/E and the existing lifetime/effect rules remain intact. See [architecture and acceptance](EXPRESSION_GROUPING.md); execution is **NOT_RUN**.
 
 Capture and generated source keep actual parents, ordinary lexical state and the normal
 lifetime rules. Code generation must respect blank-line root termination and

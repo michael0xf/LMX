@@ -157,7 +157,9 @@ Opus, 30 ноября 2026, черновик 5, на проверку Fable, з�
 (`lmx_check_nulled`), иное — `lmx_check_reference` (`lmx_checks.lm2:71`), ответ 4 — сверка `satisfies` проверяемого
 уровня.
 
-Списки экспорта не меняются: новые функции внутренние, сигнатуры выпускаемых входов прежние. build-self не нужен.
+Экспорт (Fable 9.20, 9.21): две точки входа обходчика (`lmx_walk_value_prepare_scalar_place`,
+`lmx_walk_value_store_place`) экспортируются — `walk_value_names` растёт с 200 до 202 (`tools/build.lm2`, три правки),
+и сборка идёт с build-self (`to_fable2_fast_build.md:47`); прочие списки не меняются.
 
 ## 3. Строки
 

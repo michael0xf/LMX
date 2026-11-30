@@ -3856,14 +3856,17 @@ end: lmx_graph_element_scalar_pool
 # a. a place without a value (kinds 3, 8, 9) has no element: 4;
 # b. an int -- of the int pool or the immutable one, as lmx_graph_value_int reads both -- a new int cell of its number;
 # c. a profile scalar: a new cell of the mutable FOREIGN type with its ABI and profile, a copy of its bytes and of its
-#    context (Fable 9.9: a copy is another value; immutable stays with the declaration that guards the original);
+#    context (Fable 9.9: a copy is another value; immutable stays with the declaration that guards the original); a
+#    scalar cell whose context holds no value has no element, as in a: 4;
 # d. a reference of kind 5 or 6: by name a new pointer record of that kind holding its address, by index that address;
 # e. any other value that stands for an address (lmx_graph_address_of): by name a new pointer record holding it -- of
-#    kind 5 when the address is an int cell, else 6 --, by index that address;
+#    kind 5 when the address is an int cell, else 6; an untyped reference to the service pointer of an int place
+#    without a value, an int reference to the int cell of that place --, by index that address;
 # f, g. anything else has no form of a field yet: 4 -- a cell of an ordinary numeric pool among them, whose ABI stays in
 #    the record of its row in the frame (Fable 9.9).
-# A primitive's own cell never goes into the element. named: 1 for the named forms `S\x` and `S\[n]x`, 0 for the index
-# `S[n]`. 0 and the element in out; 4.
+# A primitive's own cell never goes into the element: both executors hand over the literal's or the field's own cell
+# (an int literal, a path read of an int), and only a new cell keeps the graph right there. named: 1 for the named
+# forms `S\x` and `S\[n]x`, 0 for the index `S[n]`. 0 and the element in out; 4.
 fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
     c.LmxArena@: arena 0
     c.LmxPool@: pool 0
@@ -3885,6 +3888,10 @@ fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
     pool := lmx_graph_element_scalar_pool(g, value)
     if: pool != 0
         context := c.lmx_value_cell_context(arena, value)
+        # A scalar cell whose context holds no value is a place without a value: it has no element, as in a (the
+        # capture would give the copy a value its source never had; Fable, OPUS-FABLE-PW-CODE-20261130-03, F2).
+        if: context\present = 0
+            return: 4
         c.lmx_walk_value_clear(@ copy)
         if: c.lmx_walk_value_foreign_capture(arena, value, c.LMX_TYPE_FOREIGN, (cast: (const: c.LmxScalarABI@) pool\scalar_abi), (cast: (c.Lmx@) pool\profile), context, @ copy) != c.LMX_WALK_OK || copy\ref = 0
             return: 4
@@ -3895,6 +3902,13 @@ fn: lmx_graph_element_value (c.LmxGraph@: g; @: value; int: named; @@: out) int
     if: named = 0
         out[0] := address
         return: 0
+    # By name, an untyped reference (kind 7) to the service pointer of an int place without a value (kind 3) stands for
+    # the int cell of that place, as lmx_graph_reference_target reads it: the record is an int reference to that cell
+    # (Fable, OPUS-FABLE-PW-CODE-20261130-03, F1). The index form keeps the address itself.
+    if: kind = 7 && lmx_graph_kind(g, address) = 3
+        address := c.lmx_arena_pointer_void_read(address)
+        kind := 5
+    ---
     if: kind != 5 && kind != 6
         kind := 6
         if: lmx_graph_kind(g, address) = 1

@@ -2028,9 +2028,9 @@ end: lmx_graph_known_int
 # The contract a path write reads its right side with: one value for the interpreter and the emitter
 # (lm_graph_path_contract in the Graph tool). OPEN (Fable 9.8; with Astra,
 # FABLE-CODEX-ASTRA-PHYSICAL-WRITE-NORM-20261130-02): 0 reads a written group by the ordinary evaluation; 2 keeps a
-# written group as written, as the index form reads it.
+# written group as written, as the index form reads it. The candidate carries 2 (Fable, OPUS-FABLE-PW-CODE-20261130-03).
 fn: lmx_graph_path_contract () int
-    return: 0
+    return: 2
 end: lmx_graph_path_contract
 
 # The named element of a path write: the element value makes (lmx_graph_element_value, the named form), named by the
@@ -2639,7 +2639,8 @@ fn: lmx_graph_step (c.LmxGraph@: g; @: value; @: step; @@: out) int
 # (lmx_graph_receiving_place); a step that selected a record by its own word -- `D\const` -- keeps the record's slot.
 # 0 with the Structure holding the place in owner_out and its slot in slot_out; 3 for no such field, an ambiguous name
 # or an atom that refers to no record; 4 for a value that is no Structure; 2 for a record of modifiers that holds no
-# one operand.
+# one operand -- unreachable after a step that found a declared name, which is read only through records of one operand
+# (lmx_graph_receiving_view).
 fn: lmx_graph_step_place (c.LmxGraph@: g; @: value; @: step; @@: owner_out; size_t@: slot_out) int
     @: base void c.lmx_graph_target(g, value)
     c.Lmx@: owner 0

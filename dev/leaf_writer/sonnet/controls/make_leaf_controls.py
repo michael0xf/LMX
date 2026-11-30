@@ -212,22 +212,31 @@ for receiver in [r[1] for r in rows if r[2] == "1" and r[1] != "FILE"] + ["c.int
     writes[name] = program(name, "a write into the clean graph stores a second literal (%s)" % receiver, text)
     written.append((name, receiver, "write", "exit 42", "", "the general writer stores the value of the second literal"))
 
-# Frame reads (Opus, 30 November): the path read received by a declaration of the same type, no comparison, so the rows
-# prove the restorer and the refusal without the evaluator. Recorded apart (set frame_read/).
+# Frame reads (Opus, 30 November; Fable's review of draft 2, 7.6): the path read received by a declaration of the same
+# type, no comparison, so the rows prove the restorer without the evaluator. A declaration receiving a record without a
+# value is admitted and declares its place without a value; required refuses such a place. Recorded apart (frame_read/).
 frames, framed = {}, []
 for receiver, key in ([(r[1], r[1].replace("_Bool", "cBool")) for r in rows if r[2] == "1"]
                       + [("@", "pointer"), ("c.int", "c_int"), ("c.long", "c_long")]):
     first = LITERAL.get(receiver, {"@": "0", "c.int": "-3", "c.long": "-3L"}.get(receiver, ""))
-    for ready in ([True, False] if first else [False]):
-        name = "%s_%s_frame" % (key, "ready" if ready else "novalue")
+    cases = [("ready", True, True)] if first else []
+    cases += [("novalue", False, True), ("novalue_admitted", False, False)]
+    for kind, ready, checked in cases:
+        name = "%s_%s_frame" % (key, kind)
         declared = "%s: x %s" % (receiver, first) if ready else "%s: x" % receiver
-        what = ("a declaration receives the value read by a path" if ready
-                else "a declaration cannot receive a record without a value")
-        text = "@: S (\n    %s\n)\n%s: v S\\x\nint: a 42\n" % (declared, receiver) + END
+        if ready:
+            what = "a declaration receives the value read by a path and passes required"
+            outcome, rule = "exit 42", "the restorer reads the leaf into the frame place"
+        elif checked:
+            what = "required refuses a place declared from a record without a value"
+            outcome, rule = "refusal", "uninit:T does not pass required (#required-receiver)"
+        else:
+            what = "a declaration admits a record without a value"
+            outcome, rule = "exit 42", "the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)"
+        check = "required: v\n" if checked else ""
+        text = "@: S (\n    %s\n)\n%s: v S\\x\n%sint: a 42\n" % (declared, receiver, check) + END
         frames[name] = program(name, "%s (%s)" % (what, receiver), text)
-        framed.append((name, receiver, "frame", "exit 42" if ready else "refusal", "",
-                       "the restorer reads the leaf into the frame place" if ready
-                       else "nobody reads or copies the absent bytes of uninit:T (L2 3.1)"))
+        framed.append((name, receiver, "frame", outcome, "", rule))
 
 GRAMMAR = "docs/spec/LMX_grammar.ru.md"
 INTEGRAL = ("decimal, octal, hexadecimal; suffixes u/U, l/L, ll/LL and their pairs (%s:90-102)" % GRAMMAR)

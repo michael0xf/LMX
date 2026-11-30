@@ -1,0 +1,9 @@
+# unsigned_novalue_admitted_frame: a declaration admits a record without a value (unsigned).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    unsigned: x
+)
+unsigned: v S\x
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

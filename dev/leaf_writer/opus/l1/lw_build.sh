@@ -25,8 +25,7 @@ S=$R/build2/opus-lw/stage-$LABEL
 A=$R/build2/opus-lw/$LABEL
 TAG=opus-$LABEL
 PS="powershell -NoProfile -ExecutionPolicy Bypass -File $R/dev/acceptance/guarded_build.ps1"
-RELS="src/l2src/l2_frontend_emit.lm2 tools/build.lm2 src/l2src/lmx_graph_run.lm2 src/l2src/l2_graph_build.lm2
-src/l2src/l2_graph_tool.lm2 tests/dyn/graph_leaf_rows.lm2 tests/full-suite.tsv inputs.sha256"
+RELS=$(cd "$TREE" && find . -type f | sed 's#^\./##' | sort | tr '\n' ' ')
 [ -e "$S" ] && { echo "LW-REFUSED: the stage exists $S"; exit 5; }
 [ -e "$A" ] && { echo "LW-REFUSED: the receipts exist $A"; exit 5; }
 mkdir -p "$A"

@@ -241,10 +241,22 @@ for key, (src, rel) in FILES.items():
     dst = out / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
     io.open(dst, "w", encoding="utf-8", newline="").write(text[key])
-# The published files the accepted S3 stage holds older (its verification needs them; pwn05 stopped without one).
-for rel in ("src/l2src/lmx_graph_run.lm2", "src/l2src/l2_graph_build.lm2", "src/l2src/l2_graph_tool.lm2"):
+# The published files the accepted S3 stage holds older (its verification needs them; pwn05 stopped without one):
+# every file of the published inputs.sha256 whose stage copy differs, except the files this step changes.
+stage = repo / "build2/opus-s3/stage-s3-01"
+changed = {rel for (src, rel) in FILES.values()}
+for row in (repo / "selfbuild/inputs.sha256").read_text(encoding="utf-8").splitlines():
+    if not row.strip():
+        continue
+    digest, rel = row.split("  ", 1)
+    if rel in changed or rel == "inputs.sha256":
+        continue
+    copy = stage / rel
+    if copy.is_file() and hashlib.sha256(copy.read_bytes()).hexdigest() == digest:
+        continue
     (out / rel).parent.mkdir(parents=True, exist_ok=True)
     (out / rel).write_bytes((repo / "selfbuild" / rel).read_bytes())
+    print("published, newer than the stage:", rel)
 # The kernel self-test of the row operations and its row in the suite list (the dyn/graph_* rows are the kernel set).
 TEST = "tests/dyn/graph_leaf_rows.lm2"
 (out / TEST).parent.mkdir(parents=True, exist_ok=True)

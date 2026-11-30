@@ -74,7 +74,9 @@ values[::-1] := values
 values[:] := 0
 ```
 
-In `(a b c) := (b c a)`, the group of places is represented by a Structure (`[]@`). For execution places, store admission against each selected place's contract is checked before the first write. A slice of physical clean-graph slots uses ordinary array addressing for the execution mode. Each selected slot accepts the corresponding value, including `0`, without checking its content. [Direct graph assignment](LMX_semantics.en.md#graph-fragment-assignment).
+In `(a b c) := (b c a)`, the left-hand Structure (`[]@`) supplies three places. The types on both sides determine positional assignment. Each right-hand value must satisfy the corresponding place's requirement. [Group assignment](LMX_semantics.en.md#group-assign).
+
+For a store through a slice, the source array's element type determines the type of each destination. In `[]int`, storing `0` writes integer zero. In a Structure accessed as `Array<@>`, an element holds an address, and storing `0` writes the null address. The translator checks the types with `satisfies`. Assignment changes only the element's value. Its address and index follow the ordinary array rules for the execution mode. [Graph assignment](LMX_semantics.en.md#receiver-replacement).
 
 A slice matches the element count and shape. All required RHS values and the destination are established before the first store. Overlapping selections therefore read the pre-write values, and RHS effects cannot silently retarget a store. The destination keeps its length and shape. Resizing uses an explicit operation such as `replaceRange` or `splice` under its own contract.
 

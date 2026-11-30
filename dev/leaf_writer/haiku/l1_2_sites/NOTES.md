@@ -83,8 +83,8 @@ Edit labels E2-E16 (used below) are the walker edits in this order: E2 foreign_t
 
 ## Uncertain places (for Opus)
 
-- **U1. Core readers do not accept leaves yet.** `lmx_graph_scalar_typed_text` (Sonnet `lmx_graph.lm2` 1804), `lmx_graph_scalar_text` (1923), `lmx_graph_number_in` (1452), `lmx_graph_number` (1440) read the scalar context of the cell; a leaf has none. R3a and R3b therefore change only the condition: a present leaf is still refused at the refusal line (new 203) until these readers accept a leaf. The change is inert today.
-- **U2. Present-leaf payload is not in the image.** R10 emits value-less leaves only. A present leaf's payload comes through U1; no direct payload read was added (rule 3).
+- **U1. Core readers for present leaves (status after lw12g).** Sonnet's 1f17ae39e makes `lmx_graph_scalar_typed_text` accept a present leaf (its kind-10 branch goes through `lmx_graph_leaf_literal`). `lmx_graph_scalar_text`, the reader of R3b, keeps only the old scalar cells, so R3b does not change leaves. `lmx_graph_number_in` and `lmx_graph_number` have no leaf branch in the committed core. The present-leaf image branch is Sonnet's (built stage `l2_graph_tool.lm2` lines 143-163); my R3a and R3b conditions are not the route for present leaves any more.
+- **U2. Present-leaf payload: closed in the lw12g build by Sonnet's branch** (`lmx_graph_literal_read` and `lmx_graph_leaf_write`). Its native compile is wrong: `	ext` is applied to a value at stage line 160 (ROWS-B.md, fact 1).
 - **U3. Walker-made cells for a leaf.** Formal, result and argument cells are FOREIGN scalar cells built by copying bytes; copying a leaf into one would lose kind 10. Hence `lmx_walk_values_arg_place_scalar` refuses a leaf (UNSUPPORTED, change E14), and the arg, result and witness-place readers refuse a leaf witness. Captures and snapshots copy into leaf records (kind kept). Decide whether formal and result cells of a leaf type must be leaf records.
 - **U4. sys\typeof disagrees for a leaf place.** `lmx_walk_cell_place` now types a leaf place as FOREIGN (change E15). The core `lmx_graph_address_type` (Sonnet `lmx_graph.lm2` 4106) gives `lmx_range_type_of(address)`, which is LEAF for the same address. The walker has no typeof in `lmx_walk_values.lm2`; any typeof built on a place type elsewhere must be checked.
 - **U5. Store refusals.** The walker's `lmx_walk_leaf_store` refuses an absent place or value with INVALID (the core returns 4), and returns THROWN + NAME_CONVERT for a source that is not the place's canonical description or for a value without a source (a literal). The conversion table of step L1.4 is not implemented.
@@ -104,3 +104,11 @@ Edit labels E2-E16 (used below) are the walker edits in this order: E2 foreign_t
 - Dedents of two or more levels use `---` at each level; one-level `if:` blocks close as in the base.
 - Core names used by the new code exist: `lmx_graph_count`, `lmx_graph_leaf_absent`, `lmx_graph_leaf_canonical`, `lmx_arena_take_leaf`, `lmx_l3_type`, `lmx_types_record_reference`, `lmx_types_row_of`, `lmx_call_note_walk_fail`, `lmx_walk_boundary_status`; status constants `c.LMX_GRAPH_COPY_OK/INVALID/NOMEM/UNSUPPORTED`.
 - Not checked: any compile, translation or run.
+
+## Status after the build lw12g (OPUS-HAIKU-L1-2-ROWS-20261130-02)
+
+- Twelve rows classified in `dev/leaf_writer/haiku/l1_2_rows/ROWS-B.md`: A 3, B 3, C 6.
+- U5 is the cause of answer 11 in `path_write_double_field`: a literal has no SOURCE, and `lmx_walk_leaf_store` (line 528 of the built walker) refuses it as a convert throw. The norm says a contextual literal takes the place's type. Fix after Opus decides.
+- The store refusals of `sc_typed_place_unsigned`, `sc_typed_place_char` and `sc_typed_place_wide_copy` return the same code 11 from `lmx_walk_leaf_store` or from the core `lmx_graph_leaf_store`; the logs do not show which one answered.
+- Native emit refusals (`construction_shape_presence`, `declared_model_interface`, `c6_call_argument`, `c6_sub_argument`, `formal_quoted`, `select_operator_u8`) have no reason in the logs; the refusing branch is one of the candidates listed in ROWS-B.md row 10.
+- Native compile defect on present leaves: the stage emitter writes `	ext` on a value (stage `l2_graph_tool.lm2` line 160).

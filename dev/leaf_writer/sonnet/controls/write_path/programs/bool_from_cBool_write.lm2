@@ -1,4 +1,4 @@
-# bool_from_cBool_write: a write into a bool place receives a value of _Bool.
+# bool_from_cBool_write: a bool place receives the value 1 of _Bool.
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     bool: b 0

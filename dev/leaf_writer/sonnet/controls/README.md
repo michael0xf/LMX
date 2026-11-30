@@ -55,9 +55,15 @@ Sonnet, 30 ноября 2026. Поручение Opus `FABLE-OPUS-GENERAL-LEAF-W
   указателя и `FILE` второго литерала нет, программ нет. Запуск:
   `python -I -B dev/leaf_writer/sonnet/controls/run_leaf.py <tool> <метка> write_path`. Эти строки относятся и к
   дизайну записи в поле с местом под значение.
-- Значение другой строки (Fable, ответ по пункту 4.2): `Boolean_from_i8_write` и `bool_from_cBool_write` — запись
-  значения другой строки отклоняется, хотя число лежит в диапазоне места; у каждой есть парная проходящая
-  (`Boolean_from_Boolean_write`, `bool_from_bool_write`, exit 42), отличающаяся только строкой значения.
+- Значение другой строки (поправка Fable от 30 ноября: значение другой строки принимается через таблицу конвертации
+  `primitive.convert`, `selfbuild/src/l2src/convert.lm2`; `#conversion-context`):
+
+  | программа | значение | ожидание |
+  | --- | --- | --- |
+  | `Boolean_from_i8_write` | `i8` 1; строка `i8 -> Boolean` есть | exit 42 |
+  | `Boolean_from_i8_out_write` | `i8` 5; конвертер проверяет диапазон -1..1 | отказ |
+  | `bool_from_cBool_write` | `_Bool` 1; строки `_Bool -> bool` нет | отказ |
+  | `Boolean_from_Boolean_write`, `bool_from_bool_write` | значение строки самого места | exit 42 |
 
 ## Что учесть
 

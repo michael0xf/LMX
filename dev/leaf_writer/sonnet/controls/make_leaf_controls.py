@@ -212,15 +212,21 @@ for receiver in [r[1] for r in rows if r[2] == "1" and r[1] != "FILE"] + ["c.int
     writes[name] = program(name, "a write into the clean graph stores a second literal (%s)" % receiver, text)
     written.append((name, receiver, "write", "exit 42", "", "the general writer stores the value of the second literal"))
 
-# A value of another row is refused, even when it lies in the place's range (Fable, answer on point 4.2; design 5.6;
-# #double-type: a converter is selected explicitly). Each refusal has a twin whose value is of the place's own row.
-for place, other in (("Boolean", "i8"), ("bool", "_Bool")):
-    for source, outcome, rule in ((other, "refusal", "a value of another row is not converted silently"),
-                                  (place, "exit 42", "twin: a value of the same row is copied")):
-        name = "%s_from_%s_write" % (place, source.replace("_Bool", "cBool"))
-        text = "@: S (\n    %s: b 0\n)\n%s: v 1\nS\\b := v\nint: a 42\n" % (place, source) + END
-        writes[name] = program(name, "a write into a %s place receives a value of %s" % (place, source), text)
-        written.append((name, place, "write", outcome, "", rule))
+# A value of another row is received through the conversion table primitive.convert (selfbuild/src/l2src/convert.lm2),
+# the converter selected by the pair of rows (#conversion-context; Fable's correction of 30 November): a row present and
+# not forbidden converts, checking range; no row, no conversion. Twins: a value of the place's own row is copied.
+for place, source, value, name, outcome, rule in (
+        ("Boolean", "i8", "1", "Boolean_from_i8_write", "exit 42",
+         "convert.lm2:89 i8 -> Boolean (flag): the value is converted"),
+        ("Boolean", "i8", "5", "Boolean_from_i8_out_write", "refusal",
+         "the converter checks the range -1..1 (#conversion-context)"),
+        ("Boolean", "Boolean", "1", "Boolean_from_Boolean_write", "exit 42", "twin: a value of the same row is copied"),
+        ("bool", "_Bool", "1", "bool_from_cBool_write", "refusal",
+         "no conversion available: convert.lm2 has no row _Bool -> bool"),
+        ("bool", "bool", "1", "bool_from_bool_write", "exit 42", "twin: a value of the same row is copied")):
+    text = "@: S (\n    %s: b 0\n)\n%s: v %s\nS\\b := v\nint: a 42\n" % (place, source, value) + END
+    writes[name] = program(name, "a %s place receives the value %s of %s" % (place, value, source), text)
+    written.append((name, place, "write", outcome, "", rule))
 
 # Frame reads (Opus, 30 November; Fable's review of draft 2, 7.6): the path read received by a declaration of the same
 # type, no comparison, so the rows prove the restorer without the evaluator. A declaration receiving a record without a

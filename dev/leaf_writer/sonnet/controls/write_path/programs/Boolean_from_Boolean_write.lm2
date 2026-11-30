@@ -1,4 +1,4 @@
-# Boolean_from_Boolean_write: a write into a Boolean place receives a value of Boolean.
+# Boolean_from_Boolean_write: a Boolean place receives the value 1 of Boolean.
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     Boolean: b 0

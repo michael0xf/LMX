@@ -295,6 +295,26 @@ for name, text in programs.items():
 (OUT / "TYPES.tsv").write_text("\n".join(types) + "\n", encoding="utf-8", newline="\n")
 (OUT / "EXPECTED.tsv").write_text("program\treceiver\tcheck\texpected\texpected printed lines\trule\n"
                                   + "".join("\t".join(row) + "\n" for row in expected), encoding="utf-8", newline="\n")
+# A c.X head is one description with the table rows of the spelling X whose bounds are the full bounds of the C type
+# (Fable's review, sections 15 and 16): c.uint8_t is u8 and uint8, c.int8_t is i8 and int8 and not Boolean. The value
+# of a c.X declaration is written into a place of a language row; an accepted write is read back. No c.unsigned row yet.
+for place, source, value, name, outcome, rule in (
+        ("u8", "c.uint8_t", "1", "u8_from_c_uint8_write", "exit 42",
+         "c.uint8_t and u8 are one description by fields: no conversion (Fable 15, 16)"),
+        ("i8", "c.int8_t", "1", "i8_from_c_int8_write", "exit 42",
+         "c.int8_t and i8 are one description by fields: no conversion (Fable 15, 16)"),
+        ("Boolean", "c.int8_t", "1", "Boolean_from_c_int8_write", "exit 42",
+         "c.int8_t is i8, not Boolean: converted by the row i8 -> Boolean (Fable 15.4)"),
+        ("Boolean", "c.int8_t", "5", "Boolean_from_c_int8_out_write", "refusal",
+         "5 is outside -1..1: the converter throws range, the implicit throw convert")):
+    target = "S\\v" if place != "Boolean" else "S\\b"
+    held = target[2:]
+    read = "if: %s = %s\n    a := 42\n" % (target, value) if outcome == "exit 42" else "a := 42\n"
+    text = ("@: S (\n    %s: %s 0\n)\n%s: y %s\n%s := y\nint: a 41\n%s" % (place, held, source, value, target, read)
+            + END)
+    writes[name] = program(name, "a %s place receives the value %s of %s" % (place, value, source), text)
+    written.append((name, place, "write", outcome, "", rule))
+
 apart = OUT / "write_path"
 (apart / "programs").mkdir(parents=True, exist_ok=True)
 for name, text in writes.items():

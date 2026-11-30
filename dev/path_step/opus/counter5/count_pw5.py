@@ -10,7 +10,7 @@ Each DIR is a receipts directory of s2_graph_part.sh (graph-rows/<row>/...) or o
 import collections
 import re
 
-TAGS = re.compile(r"(PS-THROUGH|PS-DECL5|PS-DECL|PS-FN|PS-SERVICE|PS-HEAD|PW-UNINIT)")
+TAGS = re.compile(r"(PS-THROUGH|PS-DECL5|PS-DECL|PS-FN|PS-SERVICE|PS-HEAD|PW-UNINIT)\b")
 import sys
 from pathlib import Path
 

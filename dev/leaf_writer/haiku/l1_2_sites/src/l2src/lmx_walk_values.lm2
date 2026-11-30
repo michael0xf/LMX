@@ -2823,9 +2823,13 @@ fn: lmx_walk_arg_place_witness (c.LmxWalkFrame@: f; size_t: k; int: ty; @: witne
     c.LmxArena@: arena 0
     if: f = 0
         return: c.LMX_WALK_INVALID
+    arena := (cast: (c.LmxArena@) f\arena)
+    # A leaf witness is the place itself (SPEC-L1-2 section 6): no item of the frame is placed, so the zero-fill of
+    # lmx_walk_values_arg_place does not apply. The place is typed as lmx_walk_cell_place types a leaf.
+    if: witness != 0 && lmx_walk_is_leaf(arena, witness) != 0
+        return: lmx_walk_cell_place(arena, witness, witness, out)
     if: c.lmx_type_base(ty) != c.LMX_TYPE_FOREIGN || witness = 0
         return: lmx_walk_arg_place(f, k, ty, out)
-    arena := (cast: (c.LmxArena@) f\arena)
     pool := c.lmx_range_cell_pool(arena, witness)
     if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || c.lmx_type_base(pool\type) != c.LMX_TYPE_FOREIGN || pool\scalar_abi = 0 || pool\stride != pool\scalar_abi\size
         return: c.LMX_WALK_INVALID
@@ -3817,7 +3821,8 @@ fn: lmx_walk_arg_write_witness (c.LmxWalkFrame@: f; size_t: k; int: ty; @: witne
     int: status c.LMX_WALK_OK
     if: f = 0
         return: c.LMX_WALK_INVALID
-    if: c.lmx_type_base(ty) = c.LMX_TYPE_FOREIGN && witness != 0
+    # A leaf witness takes no scalar transport here: its store admits the value (SPEC-L1-2 section 3: copy, literal, convert).
+    if: c.lmx_type_base(ty) = c.LMX_TYPE_FOREIGN && witness != 0 && lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), witness) = 0
         status := lmx_walk_scalar_witness_storage((cast: (c.LmxArena@) f\arena), value, witness)
         if: status != c.LMX_WALK_OK
             return: status
@@ -5411,7 +5416,7 @@ fn: lmx_walk_place_mode_in (c.LmxWalkFrame@: f; @: operand; int: write; int: clo
         own := (cast: (c.LmxWalkValue@) f\argown) + index
         if: own\present <= 0 && (args[index] = 0 || (own\kind = c.LMX_WALK_VALUE_FOREIGN && own\scalar_abi != 0))
             if: c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U) = 0
-                if: c.lmx_type_base(type) = c.LMX_TYPE_FOREIGN
+                if: c.lmx_type_base(type) = c.LMX_TYPE_FOREIGN || lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), witness) != 0
                     return: lmx_walk_arg_place_witness(f, index, type, witness, out)
                 return: c.LMX_WALK_INVALID
             if: f\argown = 0
@@ -9452,7 +9457,8 @@ fn: lmx_walk_eval_result_in (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: ou
         if: input\kind = c.LMX_WALK_VALUE_FOREIGN && input\scalar_abi != 0 && input\present != 0
             want := c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 3U)
             a := lmx_walk_witness_type((cast: (c.LmxArena@) f\arena), want)
-            if: c.lmx_type_base(a) = c.LMX_TYPE_FOREIGN
+            # A leaf witness is checked as a FOREIGN witness is, against its row's ABI (lmx_walk_leaf_witness_abi).
+            if: c.lmx_type_base(a) = c.LMX_TYPE_FOREIGN || lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), want) != 0
                 status := lmx_walk_scalar_witness_storage((cast: (c.LmxArena@) f\arena), input, want)
                 if: status != c.LMX_WALK_OK
                     return: status

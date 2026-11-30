@@ -399,6 +399,7 @@ fn: gs_working_check () int
     @: written void 0
     @: written_pool c.LmxPool 0
     @: immutable_y void 0
+    @: unfilled void 0
     int: captured 0
     int: status 0
     int: opened 0
@@ -498,6 +499,17 @@ fn: gs_working_check () int
         return: 136
     if: c.memcmp((cast: (const: @: void) ctx_new), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
         return: 136
+    # A profile-scalar cell that holds no value (its context has present 0) has no element, as the other places without
+    # a value: the path write answers 4, and the element of the holder stays (table 3.1, rule c; Fable,
+    # OPUS-FABLE-PW-CODE-20261130-03, F2).
+    unfilled := gs_cell(g, "unfilled", abi, source, model_b, physical, 0)
+    ctx_new := c.lmx_value_cell_context(@ arena, unfilled)
+    if: unfilled = 0 || ctx_new = 0 || ctx_new\present != 0
+        return: 137
+    if: c.lmx_graph_path_write_value(g, immutable_data, 0U, c.lmx_graph_word(g, "x", 1U), unfilled) != 4
+        return: 137
+    if: c.lmx_graph_get(immutable_data, 0U) != written
+        return: 137
     rejected := c.lmx_graph_lmx(g, 0, 4U)
     wrong := gs_cell(g, "y", narrow_abi, float_source, 0, physical, @ narrow)
     context := c.lmx_value_cell_context(@ arena, x)

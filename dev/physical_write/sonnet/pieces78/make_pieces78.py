@@ -262,6 +262,17 @@ PROTECTED_NEW = r"""    # `data\x := data\y` over data whose x is immutable (the
         return: 136
     if: c.memcmp((cast: (const: @: void) ctx_new), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
         return: 136
+    # A profile-scalar cell that holds no value (its context has present 0) has no element, as the other places without
+    # a value: the path write answers 4, and the element of the holder stays (table 3.1, rule c; Fable,
+    # OPUS-FABLE-PW-CODE-20261130-03, F2).
+    unfilled := gs_cell(g, "unfilled", abi, source, model_b, physical, 0)
+    ctx_new := c.lmx_value_cell_context(@ arena, unfilled)
+    if: unfilled = 0 || ctx_new = 0 || ctx_new\present != 0
+        return: 137
+    if: c.lmx_graph_path_write_value(g, immutable_data, 0U, c.lmx_graph_word(g, "x", 1U), unfilled) != 4
+        return: 137
+    if: c.lmx_graph_get(immutable_data, 0U) != written
+        return: 137
 """
 
 
@@ -270,7 +281,8 @@ def scalar(text):
                 "    c.LmxWalkValue: before\n    c.LmxWalkValue: absent\n    c.LmxWalkValue: boxed_y\n"
                 "    c.LmxWalkValue: expected\n    @: expected_p c.LmxWalkValue @ expected\n"
                 "    @: ctx_y c.LmxWalkValue 0\n    @: ctx_new c.LmxWalkValue 0\n    @: written void 0\n"
-                "    @: written_pool c.LmxPool 0\n    @: immutable_y void 0\n    int: captured 0\n")
+                "    @: written_pool c.LmxPool 0\n    @: immutable_y void 0\n    @: unfilled void 0\n"
+                "    int: captured 0\n")
     start = text.index("    if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 4 ")
     stop = text.index("        return: 132\n", start) + len("        return: 132\n")
     return text[:start] + PROTECTED_NEW + text[stop:]

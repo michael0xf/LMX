@@ -1,5 +1,6 @@
 # record_element: a path whose last step is the word of a modifier record selects the element that holds the record and does not descend under it (design section 1).
 # Expected after the change: slot 0 of D holds {int 7}; the exit is 47.
+# GRAPH-AFTER D element 0: int: const 7
 # Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
 (
     @: D (

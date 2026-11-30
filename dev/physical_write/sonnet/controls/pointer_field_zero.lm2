@@ -1,0 +1,17 @@
+# pointer_field_zero: a path write of 0 over a field declared @: p int stores a record of the value's type, {int 0} (the book, D\fptr := 0; design table 3.1 and section 7).
+# Expected after the change: the index read of the field gives 0; the exit is 40.
+# Native executor of the write: the emitted store (the root is known at translation: @: shared node[0]).
+(
+    @: S (
+        @: p int 0
+    )
+)
+fn: main () int
+    @: shared node[0]
+    shared\S\p := 0
+    @: q int shared[0][0]
+    return: 40 + \q
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

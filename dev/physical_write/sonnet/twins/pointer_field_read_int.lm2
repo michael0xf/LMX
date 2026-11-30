@@ -1,0 +1,14 @@
+# The read of the pointer controls over an int field: 40 + 5.
+(
+    @: S (
+        int: p 5
+    )
+)
+fn: main () int
+    @: shared node[0]
+    @: q int shared[0][0]
+    return: 40 + \q
+int: a 0
+a := main()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

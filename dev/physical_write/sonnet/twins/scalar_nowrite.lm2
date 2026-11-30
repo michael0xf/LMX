@@ -1,13 +1,26 @@
-# scalar_copy without the path write.
+# scalar_copy without the path write: the field keeps its int 1, T[1] is 41.
 (
     @: S (
         int: x 1
     )
 )
+@: T (
+    int: t0 40
+    int: t1 41
+    int: t2 42
+    int: t3 43
+    int: t4 44
+    int: t5 45
+    int: t6 46
+    int: t7 47
+    int: t8 48
+    int: t9 49
+)
 fn: main () int (size_t: d 3; size_t: later 9)
     @: shared node[0]
     d := later
-    return: 41
+    @: p int T[shared\S\x]
+    return: \p
 int: a 0
 a := main()
 send: exit(exit_code: a; stdout: ""; stderr: "")

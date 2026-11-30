@@ -1,0 +1,17 @@
+# Slice C2 (пин: seen 1) — обнуление ссылки на Structure допустимо.
+# Перевод (правило 48): A и ссылка p в DATA main_case.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: A (
+        int: v 1
+    )
+    @: p A
+    main:
+        int: kk 0
+        p := 0
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

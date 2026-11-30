@@ -1,0 +1,19 @@
+# CONTROL for checks_pointer_nulled_path: та же запись БЕЗ обнулений (присвоение ссылок допустимо) — passes: seen 1.
+@: Observed (
+    int: seen 0
+    @: p 0
+    @: q int
+)
+@: main_case (
+    @: A (
+        int: v 1
+    )
+    int: x 5
+    main:
+        int: kk 0
+        Observed\p := A
+        Observed\q := @x
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

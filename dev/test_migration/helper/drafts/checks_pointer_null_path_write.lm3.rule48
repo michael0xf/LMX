@@ -1,0 +1,18 @@
+# Slice C2 (plan #one-graph-plan, P1): проверка живёт в src/l2src/lmx_checks.lm2.
+# Перевод (правило 48): A/p в DATA main_case (p — ссылка в данных области, как @: h в reference_alias).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: A (
+        int: v 1
+    )
+    @: p A
+    main:
+        int: kk 0
+        p := 0
+        p\v := 5
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

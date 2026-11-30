@@ -1,0 +1,19 @@
+# Witness: end: bump (цель — имя sub) закрывает через открытый if — hits 1.
+# Перевод: тело sub — формой слова bump: (закрываемой по имени). Позитив.
+@: Observed (
+    int: hits 0
+)
+@: BumpArea (
+    return: int
+    bump:
+        if: hits = 0
+            hits := hits + 1
+    end: bump
+)
+@: main_case (
+    main:
+        int: k 0
+        BumpArea\bump()
+    end: main
+)
+main_case\main()

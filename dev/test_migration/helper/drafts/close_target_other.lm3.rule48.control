@@ -1,0 +1,14 @@
+# CONTROL for close_target_other: end: Point — passes.
+@: Observed (
+    int: after 0
+)
+@: main_case (
+    Point:
+        int: x 4
+    end: Point
+    main:
+        int: k 0
+        Observed\after := 1
+    end: main
+)
+main_case\main()

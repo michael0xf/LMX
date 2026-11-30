@@ -1,0 +1,428 @@
+# The row operations of the general leaf writer, step L1.1 (dev/leaf_writer/opus/DESIGN-LEAF-WRITER.md 4.2; Fable's
+# review 7.4, 7.5, 9): the generated receive and text of the shared physical access of a C spelling, and the generated
+# admission of a row from its range column. Each case names a row of the profile, a literal and the answers expected:
+# admission (0, or 1 outside the row's range), receive (0, 1 outside the C type, 2 a floating literal into an integer
+# row) and, when both admit, the canonical text. Values just outside each bound are included (Fable 9).
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_arena.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_walk.h.lm1"
+predef: "l2src/lmx_primitive_profile.h.lm1"
+predef: "l2src/lmx_primitive_profile.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+# The row of the profile named name, or the row count.
+fn: glr_row (@: name char) size_t
+    const: (char@: names c.lmx_primitive_profile_names)
+    size_t: at 0U
+    size_t: i 0U
+    while: i < c.lmx_primitive_profile_count
+        if: c.strcmp(names + at, name) = 0
+            return: i
+        at := at + c.strlen(names + at) + 1U
+        i := i + 1U
+    return: c.lmx_primitive_profile_count
+
+# One case: kind 1 integral (magnitude, negative), 2 floating (text), 3 character (magnitude is the byte). 0 when the
+# answers are the expected ones; the case number otherwise.
+fn: glr_case (int: number; @: name char; int: kind; ullong: magnitude; int: negative; @: text char; int: admit_expected; int: receive_expected; @: printed char) int
+    size_t: row glr_row(name)
+    const: (@: abi c.LmxScalarABI 0)
+    c.LmxScalarLiteral: literal
+    flong: cell_storage (cast: (flong) 0)
+    @: cell void (cast: (@: void) (@ cell_storage))
+    @: out char (cast: (@: char) c.calloc(128U, 1U))
+    int: answer 0
+    if: out = 0 || row >= c.lmx_primitive_profile_count
+        return: number
+    abi := c.lmx_primitive_profile_scalar(row)
+    if: abi = 0 || c.lmx_primitive_profile_admit(row) = 0 || abi\receive = 0 || abi\text = 0 || abi\align = 0U || abi\align > 16U
+        return: number
+    literal\kind := kind
+    literal\magnitude := (cast: (c.LmxScalarMagnitude) magnitude)
+    literal\negative := negative
+    literal\text := text
+    answer := c.lmx_primitive_profile_admit_row(row, @ literal)
+    if: answer != admit_expected
+        c.fprintf(c.stderr, "glr case %d %s: admit %d, expected %d\n", number, name, answer, admit_expected)
+        return: number
+    if: answer != 0
+        c.free((cast: (@: void) out))
+        return: 0
+    answer := (cast: (int) abi\receive(cell, @ literal))
+    if: answer != receive_expected
+        c.fprintf(c.stderr, "glr case %d %s: receive %d, expected %d\n", number, name, answer, receive_expected)
+        return: number
+    if: answer != 0
+        c.free((cast: (@: void) out))
+        return: 0
+    if: abi\text(cell, out, 128U) != 0 || c.strcmp(out, printed) != 0
+        c.fprintf(c.stderr, "glr case %d %s: text %s, expected %s\n", number, name, out, printed)
+        return: number
+    c.free((cast: (@: void) out))
+    return: 0
+
+# The name of row among the NUL-ended names of the profile.
+fn: glr_name (size_t: row) char@
+    const: (char@: names c.lmx_primitive_profile_names)
+    size_t: at 0U
+    size_t: i 0U
+    while: i < row
+        at := at + c.strlen(names + at) + 1U
+        i := i + 1U
+    return: (cast: (char@) (names + at))
+
+# The int cell of field at of a description, or -1.
+fn: glr_number (c.LmxGraph@: graph; c.Lmx@: description; size_t: at) int
+    int: value 0
+    @: cell void c.lmx_graph_get_in(graph, description, at)
+    if: cell = 0 || c.lmx_graph_value_int(graph, cell, @ value) != 0
+        return: -1
+    return: value
+
+# Field at of a description, a Structure or an Array.
+fn: glr_field (c.LmxGraph@: graph; c.Lmx@: description; size_t: at) c.Lmx@
+    return: (cast: (c.Lmx@) c.lmx_graph_get_in(graph, description, at))
+
+# 1 when the rows named first and second have one canonical description (field 3), 0 when not, -1 on a failure.
+fn: glr_one_set (c.LmxArena@: arena; c.LmxGraph@: graph; @: first char; @: second char) int
+    c.Lmx@: a c.lmx_types_row_description(arena, glr_row(first))
+    c.Lmx@: b c.lmx_types_row_description(arena, glr_row(second))
+    if: a = 0 || b = 0
+        return: -1
+    if: glr_field(graph, a, 3U) = glr_field(graph, b, 3U)
+        return: 1
+    return: 0
+
+# The row descriptions and their descriptions of absence (step L1.1b, SPEC-L1-1b). 0 when every answer is the expected
+# one; the case number (31..48) otherwise.
+fn: glr_descriptions () int
+    c.LmxArena: arena
+    c.memset(@ arena, 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 31
+    const: (char@: cells c.lmx_primitive_profile_cells)
+    const: (@: abi c.LmxScalarABI 0)
+    size_t: row 0U
+    size_t: size 0U
+    size_t: align 1U
+    c.Lmx@: description 0
+    c.Lmx@: absence 0
+    # Every description is requested first, so that the arena holds the ranges before the graph opens over them.
+    while: row < c.lmx_primitive_profile_count
+        description := c.lmx_types_row_description(@ arena, row)
+        if: cells[row] = 0 && description != 0
+            return: 32
+        if: cells[row] != 0
+            if: description = 0 || c.lmx_types_row_description(@ arena, row) != description || c.lmx_types_row_of(description) != row
+                return: 33
+            absence := c.lmx_types_uninit_description(@ arena, description)
+            if: absence = 0 || c.lmx_types_uninit_description(@ arena, description) != absence || c.lmx_types_row_of(absence) != row
+                return: 34
+            ---
+        row := row + 1U
+    if: c.lmx_types_row_description(@ arena, c.lmx_primitive_profile_count) != 0
+        return: 35
+    c.LmxGraph@: graph c.lmx_graph_open(@ arena)
+    if: graph = 0
+        return: 36
+    row := 0U
+    while: row < c.lmx_primitive_profile_count
+        if: cells[row] != 0
+            description := c.lmx_types_row_description(@ arena, row)
+            absence := c.lmx_types_uninit_description(@ arena, description)
+            abi := c.lmx_primitive_profile_scalar(row)
+            size := 0U
+            align := 1U
+            if: abi != 0
+                size := abi\size
+                align := abi\align
+            if: glr_number(graph, description, 1U) != (cast: (int) size) || glr_number(graph, description, 2U) != (cast: (int) align)
+                return: 37
+            if: c.lmx_graph_count(description) != 6U || c.lmx_graph_count(absence) != 7U
+                return: 38
+            if: glr_number(graph, description, 4U) != (cast: (int) row) || glr_number(graph, absence, 4U) != (cast: (int) row)
+                return: 39
+            if: glr_number(graph, absence, 1U) != 0 || glr_number(graph, absence, 2U) != 1 || glr_field(graph, absence, 6U) != description
+                return: 40
+            # Field 5 is the profile row as data: its first cell is the row's name.
+            c.Lmx@: record glr_field(graph, description, 5U)
+            c.VoidArray@: text @ record\array
+            if: c.strcmp((cast: (char@) text\data), glr_name(row)) != 0
+                return: 41
+            ---
+        row := row + 1U
+    if: glr_one_set(@ arena, graph, "u8", "uint8") != 1 || glr_one_set(@ arena, graph, "i8", "int8") != 1 || glr_one_set(@ arena, graph, "bool", "_Bool") != 1
+        return: 42
+    if: glr_one_set(@ arena, graph, "float", "f32") != 1 || glr_one_set(@ arena, graph, "double", "f64") != 1
+        return: 43
+    if: glr_one_set(@ arena, graph, "Boolean", "i8") != 0 || glr_one_set(@ arena, graph, "int", "long") != 0 || glr_one_set(@ arena, graph, "char", "schar") != 0
+        return: 44
+    # The first row of a set is its own canonical description; one description of absence stands over it.
+    c.Lmx@: u8_type c.lmx_types_row_description(@ arena, glr_row("u8"))
+    c.Lmx@: u8_absent c.lmx_types_uninit_description(@ arena, u8_type)
+    c.Lmx@: uint8_absent c.lmx_types_uninit_description(@ arena, c.lmx_types_row_description(@ arena, glr_row("uint8")))
+    if: glr_field(graph, u8_type, 3U) != u8_type || glr_field(graph, u8_absent, 3U) != u8_absent || glr_field(graph, uint8_absent, 3U) != u8_absent
+        return: 45
+    # int and char are the row descriptions; an Array description names no row.
+    if: c.lmx_types_reference(@ arena, c.LMX_TYPE_INT) != c.lmx_types_row_description(@ arena, glr_row("int")) || c.lmx_types_reference(@ arena, c.LMX_TYPE_CHAR) != c.lmx_types_row_description(@ arena, glr_row("char"))
+        return: 46
+    if: c.lmx_types_row_of(c.lmx_types_reference(@ arena, c.LMX_TYPE_ARRAY_OF_INT)) != c.lmx_primitive_profile_count
+        return: 48
+    if: c.lmx_graph_close(graph) != 0 || c.lmx_arena_release(@ arena) != 0
+        return: 47
+    return: 0
+
+# One leaf of the row row_name written from the literal written: 0 when the writer answers answer and, for a record,
+# its kind is 10, its description the row's, its size and the alignment of its address the row's, and its text printed.
+fn: glr_leaf (c.LmxGraph@: g; @: row_name char; @: written char; int: answer; @: printed char) int
+    c.Lmx@: description c.lmx_graph_row_description(g, c.lmx_graph_intern(row_name, c.strlen(row_name)))
+    const: (@: abi c.LmxScalarABI 0)
+    c.LmxScalarLiteral: literal
+    @: record void 0
+    c.Lmx@: found 0
+    size_t: size 0U
+    int: status 0
+    if: description = 0 || c.lmx_graph_literal_read(written, c.strlen(written), @ literal) != 0
+        return: 1
+    status := c.lmx_graph_leaf_write(g, description, @ literal, @ record)
+    c.free((cast: (@: void) literal\text))
+    if: status != answer
+        c.fprintf(c.stderr, "glr leaf %s %s: writer %d, expected %d\n", row_name, written, status, answer)
+        return: 1
+    if: answer != 0
+        return: (cast: (int) (record != 0))
+    if: record = 0 || c.lmx_graph_kind(g, record) != 10
+        return: 1
+    if: c.lmx_graph_leaf_read(g, record, @ found, @ size) != 0 || found != description
+        return: 1
+    abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(found))
+    if: abi = 0 || size != abi\size || (cast: (size_t) record) % abi\align != 0U
+        c.fprintf(c.stderr, "glr leaf %s %s: size or alignment\n", row_name, written)
+        return: 1
+    @: text char (cast: (@: char) c.calloc(128U, 1U))
+    status := 1
+    if: text != 0 && abi\text(record, text, 128U) = 0 && c.strcmp(text, printed) = 0
+        status := 0
+    if: status != 0
+        c.fprintf(c.stderr, "glr leaf %s %s: text %s, expected %s\n", row_name, written, text, printed)
+    c.free((cast: (@: void) text))
+    return: status
+
+# A new leaf of the row row_name from the literal written, or without one (written 0); 0 on a failure.
+fn: glr_record (c.LmxGraph@: g; @: row_name char; @: written char) @
+    c.Lmx@: description c.lmx_graph_row_description(g, c.lmx_graph_intern(row_name, c.strlen(row_name)))
+    c.LmxScalarLiteral: literal
+    c.LmxScalarLiteral@: given 0
+    @: record void 0
+    if: description = 0
+        return: 0
+    if: written != 0
+        if: c.lmx_graph_literal_read(written, c.strlen(written), @ literal) != 0
+            return: 0
+        given := @ literal
+    if: c.lmx_graph_leaf_write(g, description, given, @ record) != 0
+        record := 0
+    return: record
+
+# 1 when the value of the leaf record is text.
+fn: glr_holds (c.LmxGraph@: g; @: record void; @: expected char) int
+    c.Lmx@: found 0
+    size_t: size 0U
+    const: (@: abi c.LmxScalarABI 0)
+    @: text char (cast: (@: char) c.calloc(128U, 1U))
+    int: answer 0
+    if: text != 0 && c.lmx_graph_leaf_read(g, record, @ found, @ size) = 0
+        abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(found))
+        if: abi != 0 && abi\text(record, text, 128U) = 0 && c.strcmp(text, expected) = 0
+            answer := 1
+        ---
+    c.free((cast: (@: void) text))
+    return: answer
+
+# The leaf writer, restorer, store and adapter (step L1.2, SPEC-L1-2 part 7). 0 when every answer is the expected one;
+# the case number (49..62) otherwise.
+fn: glr_leaves () int
+    c.LmxArena: arena
+    c.memset(@ arena, 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 49
+    c.LmxGraph@: g c.lmx_graph_open(@ arena)
+    if: g = 0
+        return: 50
+    # Every row at a bound of its range, read back as the canonical text.
+    int: bad 0
+    bad := bad + glr_leaf(g, "char", "-128", 0, "-128")
+    bad := bad + glr_leaf(g, "char", "'a'", 0, "97")
+    bad := bad + glr_leaf(g, "schar", "-128", 0, "-128")
+    bad := bad + glr_leaf(g, "short", "32767", 0, "32767")
+    bad := bad + glr_leaf(g, "int", "-2147483648", 0, "-2147483648")
+    bad := bad + glr_leaf(g, "long", "2147483647L", 0, "2147483647")
+    bad := bad + glr_leaf(g, "llong", "9223372036854775807LL", 0, "9223372036854775807")
+    bad := bad + glr_leaf(g, "signed", "-3", 0, "-3")
+    bad := bad + glr_leaf(g, "uchar", "255U", 0, "255")
+    bad := bad + glr_leaf(g, "ushort", "65535U", 0, "65535")
+    bad := bad + glr_leaf(g, "unsigned", "4294967295U", 0, "4294967295")
+    bad := bad + glr_leaf(g, "uint", "4294967295U", 0, "4294967295")
+    bad := bad + glr_leaf(g, "ulong", "4294967295UL", 0, "4294967295")
+    bad := bad + glr_leaf(g, "ullong", "18446744073709551615ULL", 0, "18446744073709551615")
+    bad := bad + glr_leaf(g, "size_t", "18446744073709551615U", 0, "18446744073709551615")
+    bad := bad + glr_leaf(g, "Boolean", "-1", 0, "-1")
+    bad := bad + glr_leaf(g, "bool", "1", 0, "1")
+    bad := bad + glr_leaf(g, "_Bool", "1", 0, "1")
+    bad := bad + glr_leaf(g, "u8", "255U", 0, "255")
+    bad := bad + glr_leaf(g, "uint8", "255U", 0, "255")
+    bad := bad + glr_leaf(g, "u16", "65535U", 0, "65535")
+    bad := bad + glr_leaf(g, "u32", "4294967295U", 0, "4294967295")
+    bad := bad + glr_leaf(g, "u64", "18446744073709551615U", 0, "18446744073709551615")
+    bad := bad + glr_leaf(g, "i8", "-128", 0, "-128")
+    bad := bad + glr_leaf(g, "int8", "127", 0, "127")
+    bad := bad + glr_leaf(g, "i16", "-32768", 0, "-32768")
+    bad := bad + glr_leaf(g, "i32", "-2147483648", 0, "-2147483648")
+    bad := bad + glr_leaf(g, "i64", "9223372036854775807", 0, "9223372036854775807")
+    bad := bad + glr_leaf(g, "float", "1.5f", 0, "1.5")
+    bad := bad + glr_leaf(g, "double", "1.5", 0, "1.5")
+    bad := bad + glr_leaf(g, "flong", "1.5L", 0, "1.5")
+    bad := bad + glr_leaf(g, "f32", "2.0f", 0, "2.0")
+    bad := bad + glr_leaf(g, "f64", "0.1", 0, "0.1")
+    if: bad != 0
+        return: 51
+    # Refusals take no record.
+    bad := glr_leaf(g, "u8", "256", 1, "") + glr_leaf(g, "Boolean", "2", 1, "") + glr_leaf(g, "int", "1.5", 2, "")
+    if: bad != 0
+        return: 52
+    # A record of absence: its description, no size, no value for the evaluator, no place for a write.
+    c.Lmx@: u8_type c.lmx_graph_row_description(g, c.lmx_graph_intern("u8", 2U))
+    @: seven void glr_record(g, "u8", "7")
+    @: nine void glr_record(g, "u8", "9")
+    @: none void glr_record(g, "u8", 0)
+    c.Lmx@: found 0
+    size_t: size 1U
+    if: seven = 0 || nine = 0 || none = 0 || c.lmx_graph_kind(g, none) != 10
+        return: 53
+    if: c.lmx_graph_leaf_read(g, none, @ found, @ size) != 0 || size != 0U || found != c.lmx_types_uninit_description(@ arena, u8_type)
+        return: 54
+    c.LmxWalkValue: ready
+    c.LmxWalkValue: absent
+    if: c.lmx_graph_leaf_walk_value(g, seven, @ ready) != 0 || c.lmx_graph_leaf_walk_value(g, none, @ absent) != 0
+        return: 55
+    if: ready\present = 0 || ready\ref != seven || ready\source_type != (cast: (@: void) u8_type) || absent\present != 0
+        return: 55
+    c.LmxScalarLiteral: literal
+    if: c.lmx_graph_literal_read("256", 3U, @ literal) != 0
+        return: 56
+    if: c.lmx_graph_leaf_store(g, none, @ ready) != 4 || c.lmx_graph_leaf_store_literal(g, none, @ literal) != 4
+        return: 56
+    # A write keeps the record: a value of the same field set is copied, absence and another set are refused.
+    if: c.lmx_graph_leaf_store(g, nine, @ ready) != 0 || glr_holds(g, nine, "7") = 0
+        return: 57
+    if: c.lmx_graph_leaf_store(g, nine, @ absent) != 4 || glr_holds(g, nine, "7") = 0
+        return: 57
+    @: alias void glr_record(g, "uint8", "5")
+    @: other void glr_record(g, "i8", "3")
+    c.LmxWalkValue: given
+    if: alias = 0 || c.lmx_graph_leaf_walk_value(g, alias, @ given) != 0 || c.lmx_graph_leaf_store(g, nine, @ given) != 0 || glr_holds(g, nine, "5") = 0
+        return: 58
+    if: other = 0 || c.lmx_graph_leaf_walk_value(g, other, @ given) != 0 || c.lmx_graph_leaf_store(g, nine, @ given) != c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+        return: 59
+    if: c.lmx_graph_leaf_store_literal(g, nine, @ literal) != 1 || glr_holds(g, nine, "5") = 0
+        return: 60
+    # A char leaf reaches the evaluator as its number.
+    @: letter void glr_record(g, "char", "'a'")
+    if: letter = 0 || c.lmx_graph_leaf_walk_value(g, letter, @ given) != 0 || given\kind != c.LMX_WALK_VALUE_NUMBER || given\type != c.LMX_TYPE_CHAR || (cast: (int) given\byte) != 97
+        return: 61
+    # More records of one description than a pool chunk holds.
+    @@: many void (cast: (@@) c.calloc(40U, sizeof(@)))
+    size_t: i 0U
+    if: many = 0
+        return: 62
+    c.memset((cast: (@: void) (@ literal)), 0, c.sizeof(c.LmxScalarLiteral))
+    literal\kind := 1
+    @: taken void 0
+    while: i < 40U
+        literal\magnitude := (cast: (c.LmxScalarMagnitude) i)
+        if: c.lmx_graph_leaf_write(g, u8_type, @ literal, @ taken) != 0
+            return: 62
+        many[i] := taken
+        i := i + 1U
+    i := 0U
+    char@: first 0
+    while: i < 40U
+        first := (cast: (char@) many[i])
+        if: c.lmx_graph_kind(g, many[i]) != 10 || (cast: (int) first[0]) != (cast: (int) i)
+            return: 62
+        i := i + 1U
+    c.free((cast: (@: void) many))
+    if: c.lmx_graph_close(g) != 0 || c.lmx_arena_release(@ arena) != 0
+        return: 62
+    return: 0
+
+fn: glr_check () int
+    int: failed 0
+    ullong: u0 (cast: (ullong) 0)
+    failed := glr_case(1, "int", 1, (cast: (ullong) 5), 0, 0, 0, 0, "5")
+    if: failed = 0
+        failed := glr_case(2, "int", 1, (cast: (ullong) 2147483648), 0, 0, 0, 1, "")
+    if: failed = 0
+        failed := glr_case(3, "int", 1, (cast: (ullong) 2147483648), 1, 0, 0, 0, "-2147483648")
+    if: failed = 0
+        failed := glr_case(4, "int", 1, (cast: (ullong) 2147483649), 1, 0, 0, 1, "")
+    if: failed = 0
+        failed := glr_case(5, "int", 2, u0, 0, "1.5", 0, 2, "")
+    if: failed = 0
+        failed := glr_case(6, "Boolean", 1, (cast: (ullong) 1), 1, 0, 0, 0, "-1")
+    if: failed = 0
+        failed := glr_case(7, "Boolean", 1, (cast: (ullong) 2), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(8, "Boolean", 1, (cast: (ullong) 2), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(9, "bool", 1, (cast: (ullong) 1), 0, 0, 0, 0, "1")
+    if: failed = 0
+        failed := glr_case(10, "bool", 1, (cast: (ullong) 2), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(11, "_Bool", 1, (cast: (ullong) 2), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(12, "u8", 1, (cast: (ullong) 255), 0, 0, 0, 0, "255")
+    if: failed = 0
+        failed := glr_case(13, "u8", 1, (cast: (ullong) 256), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(14, "u8", 1, (cast: (ullong) 1), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(15, "i8", 1, (cast: (ullong) 128), 1, 0, 0, 0, "-128")
+    if: failed = 0
+        failed := glr_case(16, "i8", 1, (cast: (ullong) 129), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(17, "i8", 1, (cast: (ullong) 128), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(18, "u64", 1, (cast: (ullong) 18446744073709551615ULL), 0, 0, 0, 0, "18446744073709551615")
+    if: failed = 0
+        failed := glr_case(19, "i64", 1, (cast: (ullong) 9223372036854775808ULL), 1, 0, 0, 0, "-9223372036854775808")
+    if: failed = 0
+        failed := glr_case(20, "llong", 1, (cast: (ullong) 5000000000ULL), 0, 0, 0, 0, "5000000000")
+    if: failed = 0
+        failed := glr_case(21, "u32", 1, (cast: (ullong) 5000000000ULL), 0, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_case(22, "double", 2, u0, 0, "1.5", 0, 0, "1.5")
+    if: failed = 0
+        failed := glr_case(23, "double", 2, u0, 0, "0.1", 0, 0, "0.1")
+    if: failed = 0
+        failed := glr_case(24, "double", 2, u0, 0, "1e999", 0, 1, "")
+    if: failed = 0
+        failed := glr_case(25, "double", 1, (cast: (ullong) 2), 0, 0, 0, 0, "2.0")
+    if: failed = 0
+        failed := glr_case(26, "float", 2, u0, 0, "0.1", 0, 0, "0.1")
+    if: failed = 0
+        failed := glr_case(27, "float", 2, u0, 0, "1e39", 0, 1, "")
+    if: failed = 0
+        failed := glr_case(28, "flong", 2, u0, 1, "1.5", 0, 0, "-1.5")
+    if: failed = 0
+        failed := glr_case(29, "char", 3, (cast: (ullong) 97), 0, 0, 0, 0, "97")
+    if: failed = 0
+        failed := glr_case(30, "schar", 1, (cast: (ullong) 129), 1, 0, 1, 0, "")
+    if: failed = 0
+        failed := glr_descriptions()
+    if: failed = 0
+        failed := glr_leaves()
+    if: failed != 0
+        return: 100 + failed
+    return: 7

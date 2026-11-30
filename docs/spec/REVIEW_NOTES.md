@@ -119,7 +119,7 @@ that representation under an alternative name.
 | Callable structure | Ordinary C executes with its actual parent as DATA; call has code or args/code; R0 has no DATA/user actuals | Semantics, L2, kernel, CORE, guide |
 | Result | return in DATA is a result description; return in CODE returns a value; no synthesized return | Semantics, L2, guide |
 | Named signature | name :: data consumes a declaration identifier and the complete right-hand DATA; it creates a constant positional signature description | Semantics, grammar, L2, guide |
-| Structural versus fn matching | A structural template checks its required tree; positional signature matching checks ordered input types/count and result contract | Semantics, L2, kernel, CORE |
+| Structural versus signature matching | A structural template checks its required tree; positional signature matching checks ordered input types/count and result contract | Semantics, L2, kernel, CORE |
 | Selection | W/E are equal candidates; explicit actuals only; selected mapping is not expanded again | Semantics, L2, guide |
 | Binding | Own actual/default/autofill places; transparent caller place; former own-copy fallback; derived uninit for the specified inline local | Semantics, L2, kernel, CORE |
 | Admission stages | Nonexecuting construction checks; explicit interpreted build tests (after L1/C generation, before machine compilation); interpreted reached-call satisfies; prepared native contract; explicit satisfies in either path | Semantics, guide, kernel, CORE |

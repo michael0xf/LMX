@@ -1227,7 +1227,7 @@ Explicit composition can build a descriptor first, for example a DATA structure 
 but that is a separate field-stream operation. Any method body explicitly included in a model is part of that
 model's requirement; extra implementation fields absent from the model are not.
 
-Fn remains a distinct positional contract. For example,
+A signature remains a distinct positional contract. For example,
 `TripleSignature :: (@: first; int: level; []@: rest; return: int)`
 can match inputs named lhs/level/rhs by position. It does not establish operand discovery, for which the names left,
 depth, right, `PASS_ARGS_AS_IS`, and `PRIORITY` are significant. Through such a signature-constrained reference, public labels map to positions;

@@ -624,7 +624,7 @@ positions.
 A signature-constrained reference matches explicit actual labels against the signature’s public names, maps them
 to positions, and supplies the candidate at the same indexes. The candidate's own names are not
 extra public aliases. Actual evaluation remains in written order; defaults, requiredness,
-throws, and hidden binding use the candidate's real declarations and names. Values in the fn
+throws, and hidden binding use the candidate's real declarations and names. Values in the signature
 template do not overlay parent(C). In `@: p Model`, `p` holds a void pointer to the value `Model`;
 separating requirement and implementation uses the typed head in `@Requirement: p Candidate`.
 

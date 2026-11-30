@@ -2387,10 +2387,12 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     c.Lmx@: owner code
     @: cell void 0
     @: value void 0
+    @: rhs void 0
     size_t: slot 0U
     size_t: token 0U
     int: number 0
     int: kind 0
+    int: rhs_kind 0
     int: contract 0
     int: status 0
     if: state = 0 || c.lmx_graph_count(statement) != 3U
@@ -2426,6 +2428,21 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     if: kind = 0
         if: name != 0 && mode != 0
             cell := c.lmx_graph_get_in(g, owner, slot)
+        # Fable 19 (SPEC §3, OPUS-…-02): a literal right side is the number atom as built; the
+        # executor knows it and calls the atom entry itself -- the store never guesses. Every
+        # other right side keeps the value path (read, then the leaf writer or the scalar store).
+        rhs := c.lmx_graph_get_in(g, statement, 2U)
+        rhs_kind := c.lmx_graph_kind(g, rhs)
+        if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
+            if: name != 0 && mode != 0
+                if: c.lmx_graph_kind(g, cell) = 10
+                    return: c.lmx_graph_leaf_store_atom(g, cell, rhs)
+                ---
+            ---
+            if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
+                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+            ---
+        ---
         status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, statement, 2U), 0, @ value)
         if: status != 0
             return: status

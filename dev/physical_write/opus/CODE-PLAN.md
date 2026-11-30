@@ -50,6 +50,16 @@ Fable chose the graph value (9.6, `OPUS-FABLE-PW-VALUE-FORM-20261130-01`), with 
 
 The design is draft 6.
 
+To check while writing piece 2 (Fable, after 0ba7936ce):
+- Does `scalar_copy`'s bare `d` take rule c or rule f? By Fable's reading it is rule c: a declared `size_t: d 3` is
+  snapshotted into a profile-scalar row cell (`lmx_graph_work_snapshot`, `lmx_graph_run.lm2:300-315`), and int
+  arithmetic over `d` answers 4, as for a scalar-pool row (`:1650`). Either rule gives a copy and exit 43. Correct the
+  closing paragraph of the design if it is c.
+- Where does rule f take the ABI? A row that received a `NUMBER` of another type keeps its ABI in the row's value
+  record (`lmx_graph_work_scalar_contract`, `:103-109`), and the value function receives only the cell. Name the
+  source: the cell's context, or the numeric type of the pool. If neither gives it, rule f answers 4 for every such
+  cell, and the design says so plainly.
+
 ## Order
 
 1. The counter run (Codex's window, after the s2k04 set) and the lists to Fable, before the candidate's run.

@@ -9,13 +9,13 @@
 ## Сборка: нужен build-self
 
 Меняются записи заголовка (`LmxPool.record_pad`, `LmxType.LMX_TYPE_LEAF`) и списки экспорта в `tools/build.lm2`:
-`pool_names` 22 → 23, `arena_names` 38 → 39, `graph_names` 116 → 125 (`types_names` 23 — уже в L1.1b).
+`pool_names` 22 → 23, `arena_names` 38 → 39, `graph_names` 116 → 126 (`types_names` 23 — уже в L1.1b).
 
 ## Что изменено
 
 `tools/build.lm2`: `:1157` `LMX_TYPE_LEAF 41` в конце `LmxType`; `:1181` поле `record_pad`; `:1214` прототип
-`lmx_arena_take_leaf`; `:2339`, `:2341`, `:2376` размеры списков; `:2515-2522`, `:3256`, `:3301` имена;
-`:3459`, `:3467`, `:3493` счётчики.
+`lmx_arena_take_leaf`; `:2339`, `:2341`, `:2376` размеры списков; `:2515-2524`, `:3258`, `:3303` имена;
+`:3460`, `:3468`, `:3494` счётчики.
 
 `src/l2src/lmx_pool.lm2`: `record_pad` обнуляется (`:258`, `:492`, `:618`); значение типизированной записи — после
 добивки и TypeRef (`:405`); новая `lmx_pool_make_leaf` (`:578`).
@@ -37,12 +37,13 @@
 - `:1504` `lmx_graph_row_description`, `:1524` `lmx_graph_literal_read`;
 - `:1559-1573` отсутствие, каноническое описание, приём литерала в новую память;
 - `:1598` `lmx_graph_leaf_write`, `:1640` `lmx_graph_leaf_read`, `:1664` переходник `lmx_graph_leaf_walk_value`,
-  `:1700` `lmx_graph_leaf_store`, `:1725` `lmx_graph_leaf_store_literal`;
-- `:1801` `lmx_graph_row_word`, `:1956` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3442`), `dump_formal`
-  (`:3560`), `dump_block` (`:3689`), `dump_at` (`:3901`);
-- `:2464` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
-- графовому фронтенду: `:1814` `lmx_graph_leaf_word` (экспорт), `:1823` `lmx_graph_row_cell_is`, `:1842`
-  `lmx_graph_leaf_literal`; `:1887` `lmx_graph_scalar_typed_text` отвечает листу со значением.
+  `:1698` `lmx_graph_leaf_value_row`, `:1726` `lmx_graph_leaf_store`, `:1761` `lmx_graph_leaf_store_literal`,
+  `:1789` `lmx_graph_leaf_store_atom` (экспорт);
+- `:1892` `lmx_graph_row_word`, `:2047` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3533`), `dump_formal`
+  (`:3651`), `dump_block` (`:3780`), `dump_at` (`:3992`);
+- `:2555` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
+- графовому фронтенду: `:1905` `lmx_graph_leaf_word` (экспорт), `:1914` `lmx_graph_row_cell_is`, `:1933`
+  `lmx_graph_leaf_literal`; `:1978` `lmx_graph_scalar_typed_text` отвечает листу со значением.
 
 `lmx_graph_value_int` вид 10 не читает (решение Opus): до L1.3 потребители int берут только вид 1 и прежние ячейки,
 а лист другой строки не становится int без конвертации.
@@ -124,6 +125,19 @@ C-литерал листа: текст `abi\text` с суффиксом по к
 - `tests/dyn/graph_typed_terminal.lm2` (поверх `selfbuild`): `r` и `n` — лист вида 10; значение читает восстановитель
   (`gt_leaf`: описание строки `size_t`, её ABI, ширина, величина). Коды 80–87 и ответ 7 прежние.
 - `check_dedent.py` — 0. `l2_check.sh` тесты не проверяет; не транслировались.
+
+## Запись по пути: значение описания и атом-число (поручение Opus, Fable 19)
+
+- `lmx_graph_leaf_store` литерал по данным не угадывает. Описание значения: зарегистрированное (источник);
+  иначе строка по `lmx_graph_leaf_value_row` — текст строки профиля в источнике прежней ячейки или `int` для целого
+  `NUMBER` без источника; прочее — `convert` (11). Затем то же каноническое описание — копия. Проверка регистрации
+  идёт до чтения полей источника.
+- Новый вход `lmx_graph_leaf_store_atom(c.LmxGraph@: g; @: place; @: cell) int` — правая часть записи есть атом-число
+  графа (ячейка `lmx_graph_number`: `int` — вид 1 или неизменяемая ячейка вида 0, прочие — ячейка `FOREIGN` с
+  контекстом): текст по `abi\text` строки ячейки, `lmx_graph_literal_read`, `lmx_graph_leaf_store_literal`. Ответы —
+  как у `leaf_store`: 0; 4 — другая ячейка или без памяти; `LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT` — строка места
+  литерал не берёт (1 и 2 от входа литерала).
+- Проверено: `check_dedent.py` — 0; `l2_check.sh` по стадии `lw12i` — `ok lmx_graph`. Сборки и прогона не было.
 
 ## Для мест чтения (часть 6) и сборки
 

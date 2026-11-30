@@ -1692,15 +1692,42 @@ fn: lmx_graph_leaf_walk_value (c.LmxGraph@: g; @: value; c.LmxWalkValue@: out) i
     return: 0
 end: lmx_graph_leaf_walk_value
 
+# The row of a value whose SOURCE is no registered description (part 3; Fable 19): the profile row text that an old
+# cell carries as SOURCE names its row; an integer NUMBER of the evaluator without a SOURCE is a value of the row int.
+# The number of rows for any other value.
+fn: lmx_graph_leaf_value_row (c.LmxGraph@: g; c.LmxWalkValue@: value) size_t
+    const: (c.LmxScalarABI@: abi 0)
+    @: source void 0
+    @: description void 0
+    size_t: count c.lmx_primitive_profile_count
+    size_t: i 0U
+    source := value\source_type
+    if: source = 0
+        if: value\kind != c.LMX_WALK_VALUE_NUMBER || c.lmx_type_base(value\type) != c.LMX_TYPE_INT
+            return: count
+        abi := lmx_graph_scalar_binding(lmx_graph_intern("int", 3U), @ description)
+        return: lmx_graph_scalar_row(abi)
+    ---
+    while: i < count
+        if: source = (cast: (@) c.lmx_primitive_profile_row(i))
+            return: i
+        i := i + 1U
+    return: count
+end: lmx_graph_leaf_value_row
+
 # A write of a value into an existing leaf (part 3; design 5.6): the record and its TypeRef stay. A record of absence
 # has no value place: 4. An absent value into a record with a value is 4 as well: an assignment never changes the type
-# of a record (the book #frame-and-graph-assignment; Fable 17.2). A value of the place's field set -- the canonical
-# description, field 3 of both -- is copied by the row's ABI; any other value is the implicit throw convert until the
-# conversion table (step L1.4). 0, 4, or LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT.
+# of a record (the book #frame-and-graph-assignment; Fable 17.2). The value is a value of a description (part 3;
+# Fable 19): a registered description it carries as SOURCE, else that of the row lmx_graph_leaf_value_row tells. The
+# store never takes a value for a literal; the executor of an assignment whose right side is a number atom calls
+# lmx_graph_leaf_store_atom. A value of the place's field set -- the canonical description, field 3 of both -- is copied
+# by the row's ABI; any other value is the implicit throw convert until the conversion table (step L1.4). 0, 4, or
+# LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT.
 fn: lmx_graph_leaf_store (c.LmxGraph@: g; @: place; c.LmxWalkValue@: value) int
     c.Lmx@: held 0
     c.Lmx@: source 0
     size_t: size 0U
+    size_t: row 0U
     const: (c.LmxScalarABI@: abi 0)
     @: storage void 0
     if: value = 0 || lmx_graph_leaf_read(g, place, @ held, @ size) != 0
@@ -1708,7 +1735,16 @@ fn: lmx_graph_leaf_store (c.LmxGraph@: g; @: place; c.LmxWalkValue@: value) int
     if: lmx_graph_leaf_absent(held) != 0 || value\present = 0
         return: 4
     source := (cast: (c.Lmx@) value\source_type)
-    if: c.lmx_types_row_of(source) >= c.lmx_primitive_profile_count || lmx_graph_leaf_canonical(source) != lmx_graph_leaf_canonical(held)
+    # The registration test comes before any read of the source's fields: a SOURCE that is a text has none.
+    if: c.lmx_types_row_of(source) >= c.lmx_primitive_profile_count
+        row := lmx_graph_leaf_value_row(g, value)
+        if: row >= c.lmx_primitive_profile_count
+            return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+        source := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), row)
+        if: source = 0
+            return: 4
+    ---
+    if: lmx_graph_leaf_canonical(source) != lmx_graph_leaf_canonical(held)
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
     abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(held))
     storage := c.lmx_walk_value_storage(value)
@@ -1743,6 +1779,61 @@ fn: lmx_graph_leaf_store_literal (c.LmxGraph@: g; @: place; c.LmxScalarLiteral@:
     c.free(made)
     return: status
 end: lmx_graph_leaf_store_literal
+
+# A write of a number atom of the graph -- the literal cell lmx_graph_number made -- into an existing leaf (part 3;
+# Fable 19): the right side of a write whose raw is that atom. Until step L2 the atom is a cell: its text is the
+# canonical spelling of the cell's row (the row's LmxScalarText), and lmx_graph_literal_read and
+# lmx_graph_leaf_store_literal receive it as a declaration receives a literal, with no check of this adapter's own: the
+# admission and the receive of the place's row. 0, 4 for another cell or without memory, or
+# LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT for a literal the place's row does not take.
+fn: lmx_graph_leaf_store_atom (c.LmxGraph@: g; @: place; @: cell) int
+    c.LmxScalarLiteral: literal
+    c.LmxPool@: pool 0
+    c.LmxWalkValue@: context 0
+    const: (c.LmxScalarABI@: abi 0)
+    @: description void 0
+    char@: text 0
+    int: kind 0
+    int: status 0
+    if: g = 0 || cell = 0
+        return: 4
+    kind := lmx_graph_kind(g, cell)
+    if: kind != 0 && kind != 1
+        return: 4
+    if: kind = 0
+        pool := c.lmx_range_cell_pool(g\arena, cell)
+        # An immutable int cell has no saved context of its own.
+        if: pool != 0 && pool\type = 0 - c.LMX_TYPE_INT
+            kind := 1
+    ---
+    if: kind = 1
+        abi := lmx_graph_scalar_binding(lmx_graph_intern("int", 3U), @ description)
+    else:
+        context := c.lmx_value_cell_context(g\arena, cell)
+        if: context = 0 || context\present = 0 || context\ref != cell
+            return: 4
+        abi := (cast: (const: c.LmxScalarABI@) context\scalar_abi)
+    ---
+    if: abi = 0 || abi\text = 0
+        return: 4
+    text := (cast: (char@) c.calloc(128U, 1U))
+    if: text = 0
+        return: 4
+    if: abi\text(cell, text, 128U) != 0
+        c.free((cast: (@) text))
+        return: 4
+    status := lmx_graph_literal_read(text, c.strlen(text), @ literal)
+    c.free((cast: (@) text))
+    if: status = 0
+        status := lmx_graph_leaf_store_literal(g, place, @ literal)
+    ---
+    c.free((cast: (@) literal\text))
+    if: status = 1 || status = 2
+        return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    if: status != 0
+        return: 4
+    return: 0
+end: lmx_graph_leaf_store_atom
 
 # The written magnitude as a value cell of the row of type: the kernel receives the literal by the row's scalar type
 # (lmx_walk_value_lit with the written u, lmx_walk_value_receive: its range is the kernel's), the received value takes

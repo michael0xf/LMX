@@ -9883,13 +9883,14 @@ fn: lmx_graph_merge_replay (c.LmxGraph@: g; c.LmxCopyMap@: groups; c.LmxCopyMap@
                                 # Always read the original late source. Its map entry
                                 # may already denote this receiving cell's old bits.
                                 status := lmx_graph_scalar_store_cell(g, place, part)
-                        else:
-                            if: c.lmx_graph_kind(g, place) = 2 && c.lmx_graph_kind(g, part) = 2
-                                if: c.lmx_charptr_store_known(place, c.lmx_graph_word_text(g, part)) != 0
-                                    status := 4
-                                ---
                             else:
-                                status := lmx_graph_merge_write(g, place, part)
+                                if: c.lmx_graph_kind(g, place) = 2 && c.lmx_graph_kind(g, part) = 2
+                                    if: c.lmx_charptr_store_known(place, c.lmx_graph_word_text(g, part)) != 0
+                                        status := 4
+                                    ---
+                                else:
+                                    status := lmx_graph_merge_write(g, place, part)
+                                ---
                             ---
                         ---
                     ---

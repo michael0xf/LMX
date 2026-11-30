@@ -9,13 +9,13 @@
 ## Сборка: нужен build-self
 
 Меняются записи заголовка (`LmxPool.record_pad`, `LmxType.LMX_TYPE_LEAF`) и списки экспорта в `tools/build.lm2`:
-`pool_names` 22 → 23, `arena_names` 38 → 39, `graph_names` 116 → 126 (`types_names` 23 — уже в L1.1b).
+`pool_names` 22 → 23, `arena_names` 38 → 39, `graph_names` 116 → 128 (`types_names` 23 — уже в L1.1b).
 
 ## Что изменено
 
 `tools/build.lm2`: `:1157` `LMX_TYPE_LEAF 41` в конце `LmxType`; `:1181` поле `record_pad`; `:1214` прототип
-`lmx_arena_take_leaf`; `:2339`, `:2341`, `:2376` размеры списков; `:2515-2524`, `:3258`, `:3303` имена;
-`:3460`, `:3468`, `:3494` счётчики.
+`lmx_arena_take_leaf`; `:2339`, `:2341`, `:2376` размеры списков; `:2515-2526`, `:3260`, `:3305` имена;
+`:3462`, `:3470`, `:3496` счётчики.
 
 `src/l2src/lmx_pool.lm2`: `record_pad` обнуляется (`:258`, `:492`, `:618`); значение типизированной записи — после
 добивки и TypeRef (`:405`); новая `lmx_pool_make_leaf` (`:578`).
@@ -36,14 +36,16 @@
   ответы прежние; `:1489` `lmx_graph_char_scan`, `lmx_graph_char_read` зовёт его;
 - `:1504` `lmx_graph_row_description`, `:1524` `lmx_graph_literal_read`;
 - `:1559-1573` отсутствие, каноническое описание, приём литерала в новую память;
-- `:1598` `lmx_graph_leaf_write`, `:1640` `lmx_graph_leaf_read`, `:1664` переходник `lmx_graph_leaf_walk_value`,
-  `:1698` `lmx_graph_leaf_value_row`, `:1726` `lmx_graph_leaf_store`, `:1761` `lmx_graph_leaf_store_literal`,
-  `:1789` `lmx_graph_leaf_store_atom` (экспорт);
-- `:1892` `lmx_graph_row_word`, `:2047` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3533`), `dump_formal`
-  (`:3651`), `dump_block` (`:3780`), `dump_at` (`:3992`);
-- `:2555` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
-- графовому фронтенду: `:1905` `lmx_graph_leaf_word` (экспорт), `:1914` `lmx_graph_row_cell_is`, `:1933`
-  `lmx_graph_leaf_literal`; `:1978` `lmx_graph_scalar_typed_text` отвечает листу со значением.
+- `:1598` `lmx_graph_leaf_write`, `:1641` `lmx_graph_leaf_record`, `:1660` `lmx_graph_leaf_read`, `:1671` переходник
+  `lmx_graph_leaf_walk_value`;
+- запись в лист: `:1703` `lmx_graph_int_row`, `:1716` `lmx_graph_leaf_value_row`, `:1742` `lmx_graph_leaf_store_in`,
+  `:1774` `lmx_graph_leaf_store`, `:1781` `lmx_graph_leaf_record_literal`, `:1806` `lmx_graph_leaf_store_literal`,
+  `:1818` `lmx_graph_leaf_store_atom_in`, `:1866` `lmx_graph_leaf_store_atom`;
+- `:1926` `lmx_graph_row_word`, `:2081` `lmx_graph_dump_leaf`; вид 10 в `dump_token` (`:3567`), `dump_formal`
+  (`:3685`), `dump_block` (`:3814`), `dump_at` (`:4026`);
+- `:2589` вид 10 в `lmx_graph_declaration_parts`: объявление со значением (1) или без него (0);
+- графовому фронтенду: `:1939` `lmx_graph_leaf_word` (экспорт), `:1948` `lmx_graph_row_cell_is`, `:1967`
+  `lmx_graph_leaf_literal`; `:2012` `lmx_graph_scalar_typed_text` отвечает листу со значением.
 
 `lmx_graph_value_int` вид 10 не читает (решение Opus): до L1.3 потребители int берут только вид 1 и прежние ячейки,
 а лист другой строки не становится int без конвертации.
@@ -137,6 +139,10 @@ C-литерал листа: текст `abi\text` с суффиксом по к
   контекстом): текст по `abi\text` строки ячейки, `lmx_graph_literal_read`, `lmx_graph_leaf_store_literal`. Ответы —
   как у `leaf_store`: 0; 4 — другая ячейка или без памяти; `LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT` — строка места
   литерал не берёт (1 и 2 от входа литерала).
+- Обходчик (`SET_ARG`) графа не имеет. Тела — уровня арены, экспорт: `lmx_graph_leaf_store_in(c.LmxArena@: arena;
+  @: place; c.LmxWalkValue@: value)` и `lmx_graph_leaf_store_atom_in(c.LmxArena@: arena; @: place; @: cell)`; графовые
+  входы зовут их с `g\arena`. От `g` телам не нужно ничего: запись читает `lmx_graph_leaf_record`, строка `int`
+  берётся по имени из профиля (`lmx_graph_int_row`) — без интернирования и состояния графа.
 - Проверено: `check_dedent.py` — 0; `l2_check.sh` по стадии `lw12i` — `ok lmx_graph`. Сборки и прогона не было.
 
 ## Для мест чтения (часть 6) и сборки

@@ -1,0 +1,21 @@
+source	mode	tag	count
+graph/received_assignment_snapshots	forced	PW3-CONTRACT path	1
+graph/received_assignment_snapshots	interp	PW3-CONTRACT path	1
+graph/received_assignment_snapshots	native	PW3-CONTRACT path	1
+graph/received_structure_values	forced	PW3-CONTRACT name	1
+graph/received_structure_values	forced	PW3-CONTRACT path	1
+graph/received_structure_values	interp	PW3-CONTRACT name	1
+graph/received_structure_values	interp	PW3-CONTRACT path	1
+graph/received_structure_values	native	PW3-EMIT-CONTRACT index	1
+selftests/selftests/graph_fn_data_typed-forced/run-root0.log	suite	PW3-BARRIER slot index	1
+selftests/selftests/graph_fn_data_typed-forced/run-root1.log	suite	PW3-BARRIER slot index	1
+selftests/selftests/graph_fn_data_typed-native/run-root0.log	suite	PW3-BARRIER slot index	1
+selftests/selftests/graph_fn_data_typed-native/run-root1.log	suite	PW3-BARRIER slot index	1
+selftests/selftests/graph_scalar_working-forced/run-root0.log	suite	PW3-BARRIER scalar	1
+selftests/selftests/graph_scalar_working-forced/run-root0.log	suite	PW3-IMMUTABLE 0 -40 0	1
+selftests/selftests/graph_scalar_working-forced/run-root1.log	suite	PW3-BARRIER scalar	1
+selftests/selftests/graph_scalar_working-forced/run-root1.log	suite	PW3-IMMUTABLE 0 -40 0	1
+selftests/selftests/graph_scalar_working-native/run-root0.log	suite	PW3-BARRIER scalar	1
+selftests/selftests/graph_scalar_working-native/run-root0.log	suite	PW3-IMMUTABLE 0 -40 0	1
+selftests/selftests/graph_scalar_working-native/run-root1.log	suite	PW3-BARRIER scalar	1
+selftests/selftests/graph_scalar_working-native/run-root1.log	suite	PW3-IMMUTABLE 0 -40 0	1

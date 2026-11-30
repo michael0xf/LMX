@@ -219,10 +219,10 @@ for place, source, value, name, outcome, rule in (
         ("Boolean", "i8", "1", "Boolean_from_i8_write", "exit 42",
          "convert.lm2:89 i8 -> Boolean (flag): the value is converted"),
         ("Boolean", "i8", "5", "Boolean_from_i8_out_write", "refusal",
-         "the converter checks the range -1..1 (#conversion-context)"),
+         "5 is outside -1..1: the converter throws range, the reception takes the implicit throw convert"),
         ("Boolean", "Boolean", "1", "Boolean_from_Boolean_write", "exit 42", "twin: a value of the same row is copied"),
         ("bool", "_Bool", "1", "bool_from_cBool_write", "refusal",
-         "no conversion available: convert.lm2 has no row _Bool -> bool"),
+         "no row _Bool -> bool in convert.lm2: the implicit throw convert"),
         ("bool", "bool", "1", "bool_from_bool_write", "exit 42", "twin: a value of the same row is copied")):
     text = "@: S (\n    %s: b 0\n)\n%s: v %s\nS\\b := v\nint: a 42\n" % (place, source, value) + END
     writes[name] = program(name, "a %s place receives the value %s of %s" % (place, value, source), text)

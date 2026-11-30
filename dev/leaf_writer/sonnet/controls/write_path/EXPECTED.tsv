@@ -34,7 +34,7 @@ f64_write	f64	write	exit 42		the general writer stores the value of the second l
 c_int_write	c.int	write	exit 42		the general writer stores the value of the second literal
 c_long_write	c.long	write	exit 42		the general writer stores the value of the second literal
 Boolean_from_i8_write	Boolean	write	exit 42		convert.lm2:89 i8 -> Boolean (flag): the value is converted
-Boolean_from_i8_out_write	Boolean	write	refusal		the converter checks the range -1..1 (#conversion-context)
+Boolean_from_i8_out_write	Boolean	write	refusal		5 is outside -1..1: the converter throws range, the reception takes the implicit throw convert
 Boolean_from_Boolean_write	Boolean	write	exit 42		twin: a value of the same row is copied
-bool_from_cBool_write	bool	write	refusal		no conversion available: convert.lm2 has no row _Bool -> bool
+bool_from_cBool_write	bool	write	refusal		no row _Bool -> bool in convert.lm2: the implicit throw convert
 bool_from_bool_write	bool	write	exit 42		twin: a value of the same row is copied

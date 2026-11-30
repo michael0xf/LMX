@@ -61,9 +61,13 @@ Sonnet, 30 ноября 2026. Поручение Opus `FABLE-OPUS-GENERAL-LEAF-W
   | программа | значение | ожидание |
   | --- | --- | --- |
   | `Boolean_from_i8_write` | `i8` 1; строка `i8 -> Boolean` есть | exit 42 |
-  | `Boolean_from_i8_out_write` | `i8` 5; конвертер проверяет диапазон -1..1 | отказ |
-  | `bool_from_cBool_write` | `_Bool` 1; строки `_Bool -> bool` нет | отказ |
+  | `Boolean_from_i8_out_write` | `i8` 5; конвертер бросает `range`, приём — неявный `convert` | отказ |
+  | `bool_from_cBool_write` | `_Bool` 1; строки `_Bool -> bool` нет: неявный `convert` | отказ |
   | `Boolean_from_Boolean_write`, `bool_from_bool_write` | значение строки самого места | exit 42 |
+
+  Отказ `bool_from_cBool_write` подтверждён Fable (разбор черновика 4): комментарий `primitive.lm2` о договоре `_Bool`
+  и `bool` говорит о строке (диапазон и C-тип), а не о тождестве описаний; пробел в таблице он сообщает автору, ни
+  таблица, ни контроль не правятся.
 
 ## Что учесть
 

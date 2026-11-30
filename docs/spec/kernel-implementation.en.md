@@ -332,7 +332,7 @@ not an invented global store.
 | `length` | `size_t: length` | Structure field count or Array element count |
 | `storage` | `@: storage` | Address of element storage |
 
-There is no embedded VoidArray, native field, or capacity in the header. A reference points to the
+There is no embedded VoidArray, native-implementation reference, or capacity in the header. A reference points to the
 header start, preceded by the record's TypeRef. Structure and Array<@> store `void *` slots and
 are interchangeable in common indexing, named paths where names exist, admission, copying, and
 execution. A category label alone is not grounds for refusal. Numeric Array<T> stores T densely;
@@ -394,7 +394,7 @@ code and create no auxiliary descriptor. Their zero-argument forms select curren
 ordinary contract; they do not give R0 artificial DATA.
 
 `sys\resize(S,n)` changes length and provides storage; `sys\reserve(S,n)` ensures reserve only.
-Ordinary source paths `S\parent`, `S\length`, `S\storage`, and `S\native` select written fields;
+Ordinary source paths `S\parent`, `S\length`, and `S\storage` select written fields;
 there are no pseudo-fields. Renaming a header's size/data to length/storage does not rename every
 unrelated technical structure. Call takes args/code, and `node` retains its lexical context.
 
@@ -681,7 +681,7 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 <a id="binding-chain"></a>
 **A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place, and `satisfies` compares the types at translation. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
@@ -798,6 +798,26 @@ without promising that the old record address or its name-table row stays the sa
 named record creates its corresponding row with the same canonical string. Collection removes
 rows for dead records.
 
+<a id="names-not-at-execution"></a>
+A node's name is not used during execution: the table `{address → name}` serves printing the graph as
+text and the input boundaries, and execution works with addresses and indexes. The name in a table row
+is a pointer to a string of the common name table (§4), so equal names of different records share one
+string. The arena does not move in memory: addresses of live records do not change, and table rows
+stay valid. The elements of a Structure start directly at element zero of its `storage`; there is no
+hidden service element before them (the author's clarifications of 2026-11-30).
+
+<a id="native-table"></a>
+Native descriptors live in a table of the same kind: its row is
+`{Structure address → native implementation descriptor}`. Explicit compilation enters the row and adds
+nothing to the compiled Structure; `sys\native(S)` reads the row by the address of S ([§7](#native)).
+
+<a id="no-service-structures"></a>
+There are no service structures inside the Lmx graph. The clean graph copies the source completely,
+except the header fields `parent` and `length`, which are computed from the source. Everything else
+lives in service tables and structures built on the same Lmx: names, native descriptors, capacity,
+traversal maps (the author's clarification of 2026-11-30).
+
+<a id="named-field-lookup"></a>
 Named field lookup walks the relevant physical fields and their actual names under the ordinary
 DATA rules. A single occurrence is accessible by name. With multiple DATA declarations of that
 name, a bare path is ambiguous and `S\[N]field` selects its zero-based occurrence in field order.
@@ -1084,11 +1104,12 @@ separate contracts; they are not frame write-back.
 ## 7. Native and the C boundary
 
 A native descriptor is an ordinary Structure containing prepared signature variants,
-binary-module/entry identifiers, and L1/C source paths. Existing call tables store its binding
-to the selected executable occurrence; Lmx has no native header field. Explicit compilation
-registers that binding without injecting a `native` field into the source Structure or catch.
-An explicitly written ordinary user field named native retains only its ordinary field meaning;
-`sys\native(S)` queries the service table. A named signature requirement creates no implementation
+binary-module/entry identifiers, and L1/C source paths. It is found through an arena table with rows
+`{Structure address → native implementation descriptor}`, built like the name table
+`{address → name}` ([§5.1](#native-table)). Explicit compilation enters a row of that table and adds
+nothing to the source Structure or catch: neither the Lmx header nor the elements of the Structure
+hold a record of the implementation. `sys\native(S)` reads the table by the address of S.
+A named signature requirement creates no implementation
 entry. Machine addresses are bindings of the current process, not portable saved addresses.
 
 A known native-to-native call may be emitted directly in C with actual values and necessary
@@ -1199,7 +1220,7 @@ with different ordinary ownership:
 | External name transparently denoting caller | Caller x becomes 9 immediately | Caller cell |
 | Retained fallback copy | Copy becomes 9; source stays 5 | Own activation cell |
 
-All three activation places have language type T. During execution, `const` protects a frame or namespace binding. Direct assignment by `D\x := p`, `D\[n]x := p`, or `D[n] := p` selects a physical clean-graph slot. The address and index undergo the ordinary array-store checks for that execution mode. The selected slot accepts any value, including `0`, without checking its content. The next traversal reads the value from that slot.
+All three activation places have language type T. During execution, `const` protects a frame or namespace binding. Direct assignment by `D\x := p`, `D\[n]x := p`, or `D[n] := p` selects a physical clean-graph slot. The address and index undergo the ordinary array-store checks for that execution mode. An assignment stores a value into the selected slot and does not change the type of the place; `satisfies` compares the types at translation, the native implementation compares no types, and such a store checks no modifiers. The next traversal reads the value from that slot.
 
 For receiving inputs iteration/body, the accepted form
 `iterate(int: item numbers\next(); (item *= 2))` transfers two Structures. At transfer, next

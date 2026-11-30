@@ -106,8 +106,9 @@ During incremental self-build, the translator emits C99 access to a graph Array'
 <a id="method-array"></a>
 ## 6. Native entry and Array
 
-Native descriptors are ordinary Structures in call tables in the Thread's arena, with signature variants,
-binary-module/entry names, and L1/C paths. Compilation does not add a synthetic native field to an executable Structure
+Native descriptors are ordinary Structures with signature variants, binary-module/entry names, and L1/C paths.
+They are found through the Thread arena's table `{Structure address → native implementation descriptor}`, built
+like the name table. Compilation adds nothing to an executable Structure
 or `catch` ([L2 §2](L2_spec_en.md#lmx)). Arrays use the common
 Lmx and variable-size typed storage; separate List growth and embedded capacity are removed. See
 [L2](L2_spec_en.md#method-array).
@@ -223,7 +224,7 @@ An own place uses explicit actual, then its own value/default, then permitted dy
 
 Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place, and `satisfies` compares the types at translation. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
 The former `private` receiver is removed. This anchor is retained only for migration; the current contract is [receiving dynamic](LMX_semantics.en.md#dynamic-binding). Remove old wrappers and adjust their graph paths rather than replacing them mechanically with dynamic.
@@ -359,7 +360,7 @@ A child is built in its own arena. Publication adds its reference to `Thread.chi
 <a id="copy-merge"></a>
 ## 14. Copy and merge
 
-`lmx_graph_copy_owned` and `lmx_merge_owned` use a common source→copy map for fields, internal references, and parent. Native descriptors and ordinary native fields follow ordinary graph-copy rules; copying does not prove machine-entry suitability for a new Structure or register it automatically. Explicit compilation or restoration of saved tables for the selected root establishes entry bindings. See [L2](L2_spec_en.md#copy-merge).
+`lmx_graph_copy_owned` and `lmx_merge_owned` use a common source→copy map for fields, internal references, and parent. Native descriptors follow ordinary graph-copy rules; copying does not prove machine-entry suitability for a new Structure or register it automatically. Explicit compilation or restoration of saved tables for the selected root establishes entry bindings. See [L2](L2_spec_en.md#copy-merge).
 
 sys\toLmx of a selected L3 Thread saves all tables of its arena, including call/native, not merely
 R0's fields. sys\fromLmx restores the clean graph and ready ABI-compatible binary bindings after

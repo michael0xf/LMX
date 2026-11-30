@@ -248,7 +248,8 @@ distinction applies to other T; absence is not a zero value. [Semantics: zero-pa
 ## Header and service tables
 
 Lmx's flat header contains parent/length/storage. `parent(S)`, `length(S)`, and `sys\storage(S)`
-load these fields directly. `sys\native(S)` returns the native descriptor of variants from call's tables,
+load these fields directly. `sys\native(S)` returns the native descriptor of variants from the table
+`{Structure address → descriptor}`,
 or 0; `sys\capacity(S)` returns length when no reserve entry exists, or reads that entry. All five no-argument forms
 select the data of the current call; code requires an explicit argument. Reading neither compiles nor invokes native.
 
@@ -466,7 +467,7 @@ In the second program, replace only the declaration of `D`. The lines from `int:
 )
 ```
 
-Both programs give `a = 7` and exit code `7`. In both, `Inner` is declared in the DATA `D` before `Call` and is visible in its lexical namespace. The name `Inner` has a permanent binding in both examples. In the first, the `const` record also appears on the physical path `D\const\Inner`. Addressing the slot on that path follows the array rules for the execution mode. The slot accepts any value, including `0`. `D\Call()` selects the field `Call` by an explicit step. While `Call` runs as CODE, the bare call `Inner()` executes the declared `Inner`. Its `return: 7` satisfies the `return: int` in `D`.
+Both programs give `a = 7` and exit code `7`. In both, `Inner` is declared in the DATA `D` before `Call` and is visible in its lexical namespace. The name `Inner` has a permanent binding in both examples. In the first, the `const` record also appears on the physical path `D\const\Inner`. Addressing the slot on that path follows the array rules for the execution mode. An assignment stores a value into that slot and does not change the type of the place. `D\Call()` selects the field `Call` by an explicit step. While `Call` runs as CODE, the bare call `Inner()` executes the declared `Inner`. Its `return: 7` satisfies the `return: int` in `D`.
 
 For the two explicit-path checks, keep `const:` and the outer `a := D\Call()` as in the first program. Inside `Call`, the base name `D` must resolve to the original Structure `D`.
 
@@ -661,7 +662,7 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 <a id="binding-chain"></a>
 **A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place, and `satisfies` compares the types at translation. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
@@ -874,7 +875,9 @@ local variables are never written back.
 <a id="native-merge"></a>
 ## Compilation, mutation, and the next turn
 
-Native descriptors for executable Structures belong to call tables in the arena. A named signature description creates
+Native descriptors for executable Structures are found through the arena table
+`{Structure address → native implementation descriptor}`, built like the name table; compilation adds nothing to the
+Structure itself. A named signature description creates
 no native entry. Known native calls may remain direct C calls with appropriate value/place parameters.
 Copying a method occurrence and reusing a compatible machine implementation are distinct operations.
 

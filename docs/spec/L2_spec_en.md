@@ -72,11 +72,9 @@ Parent is the structural parent. Passing an existing value's reference neither c
 expands it into the tree. For a Structure `C` executed in the code role, the data role is performed by its
 actual parent ([§11](#call-receivers)). An Array descriptor retains its address; length and storage use common size
 management. Separate fixed-Array and specially growing List contracts are cancelled.
-Native descriptors reside in the existing call tables. Compilation does not add a synthetic native
-field to an executable Structure or `catch`. An explicitly written user field named `native` remains
-ordinary source material and is not a header pseudo-field or the call-table entry.
-A signature declared with `::` has no executable body or native entry; Structures receive no automatic
-field merely by being present in DATA. [Compilation contract](LMX_semantics.en.md#explicit-compilation).
+Native descriptors are found through the arena table `{Structure address → native implementation descriptor}`,
+built like the name table `{address → name}`. Compilation adds nothing to an executable Structure or `catch`.
+A signature declared with `::` has no executable body or native entry. [Compilation contract](LMX_semantics.en.md#explicit-compilation).
 
 <a id="interpretable-tree"></a>
 ### 2.1. Interpretable tree
@@ -186,7 +184,7 @@ association: it reads that entry when present and otherwise returns length.
 The query allocates no descriptor or table row and does not select a new type.
 These queries construct no auxiliary descriptor. Every zero-argument form selects current data;
 code requires an explicit argument. R0 has no artificial DATA for these queries. Resolved system queries retain their contracts in DATA as well. A path such as `D\for` selects an actually stored field; path lookup does not execute its source or reclassify a receiver application as a declaration.
-Ordinary paths S\parent, S\length, S\storage, and S\native select written fields without pseudo-fields. `S\rank` and `S\shape` likewise gain no service meaning.
+Ordinary paths S\parent, S\length, and S\storage select written fields without pseudo-fields. `S\rank` and `S\shape` likewise gain no service meaning.
 
 The selected Structure performs CODE and its actual parent performs DATA ([§11](#call-receivers));
 `node` is the reserved lexical operation and retains the context needed for that access.
@@ -678,7 +676,7 @@ For `dynamic: x`, `type` in the received `{type value}` gives the actual type. T
 <a id="binding-chain"></a>
 **A → B → C.** A supplies ordinary available fields. C's receiving declaration controls whether it searches the chain. B need not declare a name just to forward it. If B does not consume it, C's retained fallback value does not write into A; if B holds an own copy, C may address that copy; if B already addresses A, C may address the same place. Each consumer needs its own applicable dynamic declaration. No separate source export marks for reading or transitive descendant-requirement closure are introduced; a direct dynamic write still requires dynamic on its selected source declaration.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot accepts any content, including `0`, with ordinary array addressing for the execution mode. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A physical clean-graph slot is addressed as an array element in the execution mode; an assignment stores a value into it and does not change the type of the place, and `satisfies` compares the types at translation. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
@@ -1105,7 +1103,7 @@ In the existing native path, `emit_call_result_value` declares typed `l2_tN`, an
 
 A reference field retains its exact pointer type; a primitive uses its typed cell. An ordinary graph slot physically holds void*; an alias through Lmx** does not replace that representation. Pointer depth is unrestricted; an evaluation temporary's address does not replace a ready place's own address.
 
-Prefix `\p` follows a reference. When `p\field` selects a physical clean-graph slot, addressing follows the rules for an array store in that execution mode. The selected slot accepts any value, including `0`, with no check on its content. When `p` addresses an explicitly imported machine record, its ABI governs field access. `@array[i]` addresses an element of the array's backing storage. Native L2 adds no automatic index bounds check. L3 and interpreted L2 use checked access.
+Prefix `\p` follows a reference. When `p\field` selects a physical clean-graph slot, addressing follows the rules for an array store in that execution mode. An assignment stores a value into the selected slot and does not change the type of the place; `satisfies` compares the types at translation, the native implementation compares no types, and such a store checks no modifiers. When `p` addresses an explicitly imported machine record, its ABI governs field access. `@array[i]` addresses an element of the array's backing storage. Native L2 adds no automatic index bounds check. L3 and interpreted L2 use checked access.
 
 Taking an address does not extend the target's lifetime. During execution, `const` protects a frame or namespace binding and `immutable` protects the value itself. A write to a protected execution place that is visible to the translator is refused at translation time. If such a write reaches native L2 execution, it is unchecked and its result is undefined. [Writing the clean graph](LMX_semantics.en.md#graph-fragment-assignment).
 

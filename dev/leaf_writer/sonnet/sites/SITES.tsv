@@ -61,37 +61,37 @@ l2_graph_tool.lm2	746	lm_graph_emit_number	kind-get lmx_int_value_known	emitter	
 l2_graph_tool.lm2	781	lm_graph_emit_number	kind=4	emitter	no	if: kind = 4 | kind=4 - выражение
 l2_graph_tool.lm2	818	lm_graph_emit_number	kind-get lmx_graph_value_int	emitter	yes	c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_kind(l2_g, l2_v%d) != 5\n       | лист: да
 l2_graph_tool.lm2	834	lm_graph_emit_number	lmx_graph_value_int	emitter	yes	c.fprintf(f, "        int: l2_t%d 0\n        if: lmx_graph_value_int(l2_g, l2_v%d, @ l2_t% | лист: да
-l2_graph_tool.lm2	923	lm_graph_launch_actual	kind-get	other	no	if: state != 0 && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx | роль: см. работу функции | kind=4 - Frame присваивания
-l2_graph_tool.lm2	969	lm_graph_emit_structural_diagnosis	kind-get	other	no	if: resolved = 0 || target = 0 || c.lmx_graph_kind(g, target) != 4 || c.lmx_graph_fn_resul | роль: см. работу функции | kind=4 - цель вызова
-l2_graph_tool.lm2	984	lm_graph_emit_record_diagnosis	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) expression)) != 4 | роль: см. работу функции | kind=4 - выражение
-l2_graph_tool.lm2	1010	lm_graph_literal_call_target	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) actual)) != 4 || c.lmx_graph_count(actual) != 3U | роль: см. работу функции | kind=4 - Structure
-l2_graph_tool.lm2	1022	lm_graph_literal_call_target	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) line)) != 4 || c.lmx_graph_name_of(g, (cast: (@) line)) | роль: см. работу функции | kind=4 - строка тела
-l2_graph_tool.lm2	1024	lm_graph_literal_call_target	kind-get	other	yes	if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, line, 0U)) != state\w_assign || c.lmx_g | роль: см. работу функции | лист: да
-l2_graph_tool.lm2	1027	lm_graph_literal_call_target	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) path)) != 4 || c.lmx_graph_name_of(g, (cast: (@) path)) | роль: см. работу функции | kind=4 - путь
+l2_graph_tool.lm2	923	lm_graph_launch_actual	kind-get	other	no	if: state != 0 && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx | роль: фактический записи запуска | kind=4 - Frame присваивания
+l2_graph_tool.lm2	969	lm_graph_emit_structural_diagnosis	kind-get	other	no	if: resolved = 0 || target = 0 || c.lmx_graph_kind(g, target) != 4 || c.lmx_graph_fn_resul | роль: диагностика вызова при трансляции | kind=4 - цель вызова
+l2_graph_tool.lm2	984	lm_graph_emit_record_diagnosis	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) expression)) != 4 | роль: диагностика выражения при трансляции | kind=4 - выражение
+l2_graph_tool.lm2	1010	lm_graph_literal_call_target	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) actual)) != 4 || c.lmx_graph_count(actual) != 3U | роль: распознавание тела literal-call | kind=4 - Structure
+l2_graph_tool.lm2	1022	lm_graph_literal_call_target	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) line)) != 4 || c.lmx_graph_name_of(g, (cast: (@) line)) | роль: распознавание тела literal-call | kind=4 - строка тела
+l2_graph_tool.lm2	1024	lm_graph_literal_call_target	kind-get	other	yes	if: c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, line, 0U)) != state\w_assign || c.lmx_g | роль: распознавание тела literal-call | лист: да
+l2_graph_tool.lm2	1027	lm_graph_literal_call_target	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) path)) != 4 || c.lmx_graph_name_of(g, (cast: (@) path)) | роль: распознавание тела literal-call | kind=4 - путь
 l2_graph_tool.lm2	1272	lm_graph_emit_field_place	kind-get	emitter	no	if: state = 0 || c.lmx_graph_kind(g, left) != 4 || c.lmx_graph_count(path) != 3U || c.lmx_ | kind=4 - форма пути
-l2_graph_tool.lm2	1305	lm_graph_emit_model_kind	kind-get	other	yes	kind := c.lmx_graph_kind(g, value) | роль: см. работу функции | лист: да
-l2_graph_tool.lm2	1306	lm_graph_emit_model_kind	kind=3	other	yes	if: kind = 3 | роль: см. работу функции | kind=3 - int-место без значения | лист: да
-l2_graph_tool.lm2	1308	lm_graph_emit_model_kind	kind=8,9	other	no	if: kind = 8 || kind = 9 | роль: см. работу функции | виды 8/9 - ссылки
-l2_graph_tool.lm2	1310	lm_graph_emit_model_kind	kind=1,5,6	other	yes	if: kind = 1 || kind = 5 || kind = 6 | роль: см. работу функции | kind=1 - int-контракт | лист: да
-l2_graph_tool.lm2	1312	lm_graph_emit_model_kind	kind=4	other	no	if: kind = 4 && c.lmx_graph_name_of(g, value) = state\w_int | роль: см. работу функции | kind=4 - слово int в модели
-l2_graph_tool.lm2	1341	lm_graph_level2	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) at)) = 4 && c.lmx_graph_name_of(g, (cast: (@) at)) = st | роль: см. работу функции | kind=4 - запись L2
-l2_graph_tool.lm2	1359	lm_graph_context_barrier	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, context_part) != 4 | роль: см. работу функции | kind=4 - часть кода
-l2_graph_tool.lm2	1374	lm_graph_context_runs	kind-get	other	no	if: c.lmx_graph_kind(g, context_part) != 4 || c.lmx_graph_fn_result(g, context_part) != 0 | роль: см. работу функции | kind=4 - часть
-l2_graph_tool.lm2	1391	lm_graph_context_holds	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 | роль: см. работу функции | kind=4 - рекурсия по Structure
-l2_graph_tool.lm2	1405	lm_graph_context_bare	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_name_of(g, value) != 0 || c.lmx_graph_c | роль: см. работу функции | kind=4 - группа
-l2_graph_tool.lm2	1434	lm_graph_context_scan	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, context_part) != 4 || c.lmx_graph_fn_result(g, contex | роль: см. работу функции | kind=4 - часть кода
-l2_graph_tool.lm2	1454	lm_graph_context_scan	kind-get	other	no	if: c.lmx_graph_kind(g, left) = 4 && c.lmx_graph_index_form(g, left) = 0 && lm_graph_conte | роль: см. работу функции | kind=4 - левая часть
-l2_graph_tool.lm2	1464	lm_graph_context_scan	kind-get	other	yes	known := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, lmx, i)) | роль: см. работу функции | виды 1/3/5/6/8/9 - объявления-места имени | лист: да
-l2_graph_tool.lm2	1516	lm_graph_context_structure	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_fn_result(g, value) != 0 | | роль: см. работу функции | kind=4 - Structure
-l2_graph_tool.lm2	1538	lm_graph_context_step	kind-get	other	no	if: word = 0 || c.lmx_graph_kind(g, owner) != 4 | роль: см. работу функции | kind=4 - владелец
-l2_graph_tool.lm2	1542	lm_graph_context_step	kind-get	other	yes	if: c.lmx_graph_kind(g, field) = 2 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_wor | роль: см. работу функции | kind=2 - слово-атом | лист: да
-l2_graph_tool.lm2	1611	lm_graph_context_value	kind-get	other	no	if: c.lmx_graph_kind(g, expression) != 4 || c.lmx_graph_name_of(g, expression) != 0 || c.l | роль: см. работу функции | kind=4 - выражение
-l2_graph_tool.lm2	1623	lm_graph_context_value	kind-get	other	yes	if: c.lmx_graph_kind(g, index) != 1 | роль: см. работу функции | kind=1 - int-литерал индекса | лист: да
-l2_graph_tool.lm2	1625	lm_graph_context_value	lmx_int_value_known	other	yes	k := c.lmx_int_value_known(index) | роль: см. работу функции | лист: да
-l2_graph_tool.lm2	1645	lm_graph_path_context	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, (cast: (@) path)) != 4 || c.lmx_graph_name_of(g, (cas | роль: см. работу функции | kind=4 - форма пути
-l2_graph_tool.lm2	1653	lm_graph_path_context	kind=1,5,6	other	yes	if: kind = 1 || kind = 5 || kind = 6 | роль: см. работу функции | kind=1 - int-контракт поля | лист: да
-l2_graph_tool.lm2	1682	lm_graph_context_walk	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, context_part) != 4 || c.lmx_graph_fn_result(g, contex | роль: см. работу функции | kind=4 - часть кода
-l2_graph_tool.lm2	1692	lm_graph_context_walk	kind-get	other	no	if: c.lmx_graph_kind(g, left) = 4 && c.lmx_graph_name_of(g, left) = 0 && c.lmx_graph_count | роль: см. работу функции | kind=4 - левая часть
+l2_graph_tool.lm2	1305	lm_graph_emit_model_kind	kind-get	other	yes	kind := c.lmx_graph_kind(g, value) | роль: контракты модели данных вызываемого | лист: да
+l2_graph_tool.lm2	1306	lm_graph_emit_model_kind	kind=3	other	yes	if: kind = 3 | роль: контракты модели данных вызываемого | kind=3 - int-место без значения | лист: да
+l2_graph_tool.lm2	1308	lm_graph_emit_model_kind	kind=8,9	other	no	if: kind = 8 || kind = 9 | роль: контракты модели данных вызываемого | виды 8/9 - ссылки
+l2_graph_tool.lm2	1310	lm_graph_emit_model_kind	kind=1,5,6	other	yes	if: kind = 1 || kind = 5 || kind = 6 | роль: контракты модели данных вызываемого | kind=1 - int-контракт | лист: да
+l2_graph_tool.lm2	1312	lm_graph_emit_model_kind	kind=4	other	no	if: kind = 4 && c.lmx_graph_name_of(g, value) = state\w_int | роль: контракты модели данных вызываемого | kind=4 - слово int в модели
+l2_graph_tool.lm2	1341	lm_graph_level2	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) at)) = 4 && c.lmx_graph_name_of(g, (cast: (@) at)) = st | роль: поиск уровня L2 | kind=4 - запись L2
+l2_graph_tool.lm2	1359	lm_graph_context_barrier	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, context_part) != 4 | роль: барьер вызовов части кода | kind=4 - часть кода
+l2_graph_tool.lm2	1374	lm_graph_context_runs	kind-get	other	no	if: c.lmx_graph_kind(g, context_part) != 4 || c.lmx_graph_fn_result(g, context_part) != 0 | роль: обход вызовов части кода | kind=4 - часть
+l2_graph_tool.lm2	1391	lm_graph_context_holds	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 | роль: поиск слова в части кода | kind=4 - рекурсия по Structure
+l2_graph_tool.lm2	1405	lm_graph_context_bare	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_name_of(g, value) != 0 || c.lmx_graph_c | роль: проверка голого слова | kind=4 - группа
+l2_graph_tool.lm2	1434	lm_graph_context_scan	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, context_part) != 4 || c.lmx_graph_fn_result(g, contex | роль: скан объявлений имени в контексте | kind=4 - часть кода
+l2_graph_tool.lm2	1454	lm_graph_context_scan	kind-get	other	no	if: c.lmx_graph_kind(g, left) = 4 && c.lmx_graph_index_form(g, left) = 0 && lm_graph_conte | роль: скан объявлений имени в контексте | kind=4 - левая часть
+l2_graph_tool.lm2	1464	lm_graph_context_scan	kind-get	other	yes	known := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, lmx, i)) | роль: скан объявлений имени в контексте | виды 1/3/5/6/8/9 - объявления-места имени | лист: да
+l2_graph_tool.lm2	1516	lm_graph_context_structure	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_fn_result(g, value) != 0 | | роль: Structure для шага пути | kind=4 - Structure
+l2_graph_tool.lm2	1538	lm_graph_context_step	kind-get	other	no	if: word = 0 || c.lmx_graph_kind(g, owner) != 4 | роль: шаг пути при трансляции | kind=4 - владелец
+l2_graph_tool.lm2	1542	lm_graph_context_step	kind-get	other	yes	if: c.lmx_graph_kind(g, field) = 2 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_wor | роль: шаг пути при трансляции | kind=2 - слово-атом | лист: да
+l2_graph_tool.lm2	1611	lm_graph_context_value	kind-get	other	no	if: c.lmx_graph_kind(g, expression) != 4 || c.lmx_graph_name_of(g, expression) != 0 || c.l | роль: контекст выражения при трансляции | kind=4 - выражение
+l2_graph_tool.lm2	1623	lm_graph_context_value	kind-get	other	yes	if: c.lmx_graph_kind(g, index) != 1 | роль: контекст выражения при трансляции | kind=1 - int-литерал индекса | лист: да
+l2_graph_tool.lm2	1625	lm_graph_context_value	lmx_int_value_known	other	yes	k := c.lmx_int_value_known(index) | роль: контекст выражения при трансляции | лист: да
+l2_graph_tool.lm2	1645	lm_graph_path_context	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, (cast: (@) path)) != 4 || c.lmx_graph_name_of(g, (cas | роль: контракт именованной записи пути | kind=4 - форма пути
+l2_graph_tool.lm2	1653	lm_graph_path_context	kind=1,5,6	other	yes	if: kind = 1 || kind = 5 || kind = 6 | роль: контракт именованной записи пути | kind=1 - int-контракт поля | лист: да
+l2_graph_tool.lm2	1682	lm_graph_context_walk	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, context_part) != 4 || c.lmx_graph_fn_result(g, contex | роль: обход контекстов записей путей | kind=4 - часть кода
+l2_graph_tool.lm2	1692	lm_graph_context_walk	kind-get	other	no	if: c.lmx_graph_kind(g, left) = 4 && c.lmx_graph_name_of(g, left) = 0 && c.lmx_graph_count | роль: обход контекстов записей путей | kind=4 - левая часть
 l2_graph_tool.lm2	1742	lm_graph_emit_assignment_value	kind!=1	emitter	yes	if: kind != 1 | kind=1 - int-контракт пути | лист: да
 l2_graph_tool.lm2	1749	lm_graph_emit_assignment_value	kind!=5,6	emitter	no	if: kind != 5 && kind != 6 | kind - вид ссылки (5/6)
 l2_graph_tool.lm2	1901	lm_graph_emit_declaration	kind-get	emitter	yes	int: kind c.lmx_graph_kind(g, raw) | лист: да
@@ -116,63 +116,63 @@ l2_graph_tool.lm2	2154	lm_graph_emit_block	kind-get	emitter	no	if: c.lmx_graph_k
 l2_graph_tool.lm2	2231	lm_graph_emit_block	kind!=5	emitter	no	if: n != 2U && kind != 5 | kind - вид @: формы (5/6 ссылки)
 l2_graph_tool.lm2	2247	lm_graph_emit_block	kind=6	emitter	yes	if: kind = 6 | лист: да
 l2_graph_tool.lm2	2279	lm_graph_emit_block	lmx_graph_assign_int	emitter	yes	c.fputs("        if: lmx_graph_assign_int(l2_g, lmx_call_code, lmx_graph_visible_slot(l2_g | лист: да
-l2_graph_tool.lm2	2361	lm_graph_collect_methods	kind-get	other	no	if: c.lmx_graph_kind(g, value) = 4 | роль: см. работу функции | kind=4 - Structure
+l2_graph_tool.lm2	2361	lm_graph_collect_methods	kind-get	other	no	if: c.lmx_graph_kind(g, value) = 4 | роль: сбор вызываемых трансляции | kind=4 - Structure
 l2_graph_tool.lm2	2446	lm_graph_emit_literal_bodies	kind-get	emitter	no	if: c.lmx_graph_kind(g, (cast: (@) expression)) = 4 | kind=4 - выражение
 l2_graph_tool.lm2	2455	lm_graph_emit_literal_bodies	kind-get	emitter	no	c.fprintf(f, "external:\n    fn: lm_graph_literal%zu (@: LmxArena arena; @: Lmx code) int\ | kind!=4 в порождённом тексте
-l2_graph_tool.lm2	3239	lm_graph_bounds_kind_name	kind=1	other	no	if: kind = 1 | роль: см. работу функции | row\kind - вид формы разбора P0 (ROUND)
-l2_graph_tool.lm2	3241	lm_graph_bounds_kind_name	kind=2	other	no	if: kind = 2 | роль: см. работу функции | row\kind - вид формы разбора P0 (SQUARE)
-l2_graph_tool.lm2	3556	lm_graph_p0_bounds	kind=1	other	no	if: row\kind = 1 | роль: см. работу функции | row\kind - вид формы разбора P0
-l2_graph_tool.lm2	3559	lm_graph_p0_bounds	kind=2	other	no	if: row\kind = 2 | роль: см. работу функции | row\kind - вид формы разбора P0
-l2_graph_tool.lm2	3562	lm_graph_p0_bounds	kind=3	other	no	if: row\kind = 3 | роль: см. работу функции | row\kind - вид формы разбора P0
-l2_graph_tool.lm2	3621	lm_graph_p0_bounds	kind!=3	other	no	if: row\kind != 3 | роль: см. работу функции | row\kind - вид формы разбора P0
-l2_graph_tool.lm2	4889	lm_graph_intern_check	kind-get	other	yes	fails := fails + lm_graph_intern_report("two-word-cells", (cast: (int) (w1 != 0 && w2 != 0 | роль: см. работу функции | kind=2 - слова - листья | лист: да
-l2_graph_tool.lm2	4892	lm_graph_intern_check	kind-get	other	no	fails := fails + lm_graph_intern_report("spelling-in-neither-graph-arena", (cast: (int) (c | роль: см. работу функции | kind=0 - адрес орфографии вне арены
+l2_graph_tool.lm2	3239	lm_graph_bounds_kind_name	not-leaf-kind	other	no	if: kind = 1 | роль: имя формы разбора P0 для печати | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+l2_graph_tool.lm2	3241	lm_graph_bounds_kind_name	not-leaf-kind	other	no	if: kind = 2 | роль: имя формы разбора P0 для печати | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+l2_graph_tool.lm2	3556	lm_graph_p0_bounds	not-leaf-kind	other	no	if: row\kind = 1 | роль: свидетель границ разбора P0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+l2_graph_tool.lm2	3559	lm_graph_p0_bounds	not-leaf-kind	other	no	if: row\kind = 2 | роль: свидетель границ разбора P0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+l2_graph_tool.lm2	3562	lm_graph_p0_bounds	not-leaf-kind	other	no	if: row\kind = 3 | роль: свидетель границ разбора P0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+l2_graph_tool.lm2	3621	lm_graph_p0_bounds	not-leaf-kind	other	no	if: row\kind != 3 | роль: свидетель границ разбора P0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+l2_graph_tool.lm2	4889	lm_graph_intern_check	kind-get	other	yes	fails := fails + lm_graph_intern_report("two-word-cells", (cast: (int) (w1 != 0 && w2 != 0 | роль: свидетель интерна (адреса орфографий) | kind=2 - слова - листья | лист: да
+l2_graph_tool.lm2	4892	lm_graph_intern_check	kind-get	other	no	fails := fails + lm_graph_intern_report("spelling-in-neither-graph-arena", (cast: (int) (c | роль: свидетель интерна (адреса орфографий) | kind=0 - адрес орфографии вне арены
 l2_graph_tool.lm2	5021	lm_graph_emit_merge	kind-get	emitter	yes	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, literal, i)) = 1 | лист: да
 l2_graph_tool.lm2	5024	lm_graph_emit_merge	kind-get	emitter	no	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, literal, i)) = 4 | kind=4 - Frame поля
-lmx_gc_graph.lm2	550	lmx_gc_mark_execution	kind=1	gc	no	if: active\kind = 1 | active\kind - вид записи активации (walk/graph frame)
-lmx_gc_graph.lm2	553	lmx_gc_mark_execution	kind=2	gc	no	if: active\kind = 2 | active\kind - вид записи активации
+lmx_gc_graph.lm2	550	lmx_gc_mark_execution	not-leaf-kind	gc	no	if: active\kind = 1 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_gc_graph.lm2	553	lmx_gc_mark_execution	not-leaf-kind	gc	no	if: active\kind = 2 | kind - не вид листа: вид записи (работа/Value/активация/P0)
 lmx_graph.lm2	406	lmx_graph_int	lmx_int_store_known	builder	yes	if: c.lmx_int_store_known(cell, value) != 0 | запись в новую int-ячейку | лист: да
 lmx_graph.lm2	433	lmx_graph_ref_int	kind-get	builder	yes	if: g = 0 || lmx_graph_kind(g, cell) != 1 | kind=1 - int-лист | лист: да
 lmx_graph.lm2	860	lmx_graph_place_cell	kind-get	path read	yes	int: kind lmx_graph_kind(g, value) | kind - вид места | лист: да
 lmx_graph.lm2	862	lmx_graph_place_cell	kind-get	path read	yes	kind := lmx_graph_kind(g, value) | kind - вид места | лист: да
 lmx_graph.lm2	863	lmx_graph_place_cell	kind=1	path read	yes	if: kind = 1 | лист: да
 lmx_graph.lm2	865	lmx_graph_place_cell	kind=3	path read	yes	if: kind = 3 | лист: да
-lmx_graph.lm2	879	lmx_graph_slot_name	kind-get	other	no	if: lmx_graph_kind(g, value) = 3 || lmx_graph_kind(g, value) = 8 || lmx_graph_kind(g, valu | роль: см. работу функции | виды 3/8/9 - service-ссылки
-lmx_graph.lm2	915	lmx_graph_fn_result	kind-get	other	no	if: g = 0 || lmx_graph_kind(g, value) != 4 | роль: см. работу функции | kind=4 - Structure
-lmx_graph.lm2	926	lmx_graph_part	kind-get	other	no	if: g = 0 || word = 0 || lmx_graph_kind(g, value) != 4 | роль: см. работу функции | kind=4 - Structure
-lmx_graph.lm2	941	lmx_graph_method	kind-get	other	no	return: (cast: (int) (lmx_graph_kind(g, lmx_graph_part(g, (cast: (@) code), (cast: (char@) | роль: см. работу функции | kind=4 - части data/code
-lmx_graph.lm2	1324	lmx_graph_number_read	kind=0	builder	yes	if: kind = 0 && u != 0 && l = 0 && v <= (cast: (ullong) c.UINT_MAX) | kind - категория числа C99, не вид листа | лист: да
-lmx_graph.lm2	1326	lmx_graph_number_read	kind=0	builder	yes	if: kind = 0 && u = 0 && l <= 1 && v <= (cast: (ullong) c.LONG_MAX) | kind - категория числа C99 | лист: да
-lmx_graph.lm2	1328	lmx_graph_number_read	kind=0	builder	yes	if: kind = 0 && (u != 0 || base != 10) && l <= 1 && v <= (cast: (ullong) c.ULONG_MAX) | kind - категория числа C99 | лист: да
-lmx_graph.lm2	1330	lmx_graph_number_read	kind=0	builder	yes	if: kind = 0 && u = 0 && v <= (cast: (ullong) c.LLONG_MAX) | kind - категория числа C99 | лист: да
-lmx_graph.lm2	1332	lmx_graph_number_read	kind=0	builder	yes	if: kind = 0 && (u != 0 || base != 10) | kind - категория числа C99 | лист: да
-lmx_graph.lm2	1334	lmx_graph_number_read	kind=0	builder	yes	if: kind = 0 | kind - категория числа C99 | лист: да
-lmx_graph.lm2	1336	lmx_graph_number_read	kind=2	builder	yes	if: kind = 2 | kind - категория числа C99 | лист: да
-lmx_graph.lm2	1341	lmx_graph_number_read	kind=3	builder	yes	if: kind = 3 | лист: да
-lmx_graph.lm2	1346	lmx_graph_number_read	kind=4	builder	yes	if: kind = 4 | лист: да
-lmx_graph.lm2	1351	lmx_graph_number_read	kind=5	builder	yes	if: kind = 5 | лист: да
-lmx_graph.lm2	1356	lmx_graph_number_read	kind=6	builder	yes	if: kind = 6 | лист: да
-lmx_graph.lm2	1599	lmx_graph_scalar_text	kind=2	print	yes	if: kind = 2 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1602	lmx_graph_scalar_text	kind=3	print	yes	if: kind = 3 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1605	lmx_graph_scalar_text	kind=4	print	yes	if: kind = 4 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1608	lmx_graph_scalar_text	kind=5	print	yes	if: kind = 5 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1611	lmx_graph_scalar_text	kind=6	print	yes	if: kind = 6 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1614	lmx_graph_scalar_text	kind=7	print	yes	if: kind = 7 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1623	lmx_graph_scalar_text	kind=8	print	yes	if: kind = 8 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1632	lmx_graph_scalar_text	kind=9	print	yes	if: kind = 9 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1647	lmx_graph_scalar_text	kind=7	print	yes	if: kind = 7 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1649	lmx_graph_scalar_text	kind=9	print	yes	if: kind = 9 | kind - категория строки числа | лист: да
-lmx_graph.lm2	1938	lmx_graph_receiving_view	kind-get	other	no	while: lmx_graph_kind(g, current) = 4 | роль: см. работу функции | kind=4 - Structure-ресивер
-lmx_graph.lm2	1947	lmx_graph_receiving_view	kind-get	other	no	if: lmx_graph_kind(g, child) = 4 && lmx_graph_name_of(g, child) = 0 && lmx_graph_count((ca | роль: см. работу функции | kind=4 - Structure
-lmx_graph.lm2	1979	lmx_graph_binding_leaf	kind-get	other	no	if: lmx_graph_kind(g, current) = 4 && lmx_graph_name_of(g, current) = 0 && lmx_graph_count | роль: см. работу функции | kind=4 - группа-обёртка
-lmx_graph.lm2	1988	lmx_graph_type_form	kind-get	other	no	if: raw = 0 || lmx_graph_kind(g, raw) != 4 | роль: см. работу функции | kind=4 - рецепт типа
-lmx_graph.lm2	2031	lmx_graph_declaration_parts	kind-get	other	yes	kind := lmx_graph_kind(g, current) | роль: см. работу функции | лист: да
-lmx_graph.lm2	2032	lmx_graph_declaration_parts	kind!=4	other	yes	if: kind != 4 | роль: см. работу функции | лист: да
-lmx_graph.lm2	2036	lmx_graph_declaration_parts	kind=1,2,5,6	other	yes	if: kind = 1 || kind = 2 || kind = 5 || kind = 6 | роль: см. работу функции | лист: да
-lmx_graph.lm2	2038	lmx_graph_declaration_parts	kind=3,8,9	other	yes	if: kind = 3 || kind = 8 || kind = 9 | роль: см. работу функции | лист: да
-lmx_graph.lm2	2085	lmx_graph_declaration_parts	kind-get	other	yes	if: (family = 1 || family = 4) && (lmx_graph_kind(g, child) != 4 || lmx_graph_declaration_ | роль: см. работу функции | лист: да
-lmx_graph.lm2	2108	lmx_graph_declaration_view	kind-get	other	no	if: name = 0 || lmx_graph_kind(g, leaf) != 4 || lmx_graph_declaration_receiver(lmx_graph_n | роль: см. работу функции | kind=4 - Structure-leaf
-lmx_graph.lm2	2113	lmx_graph_declaration_view	kind-get lmx_int_value_known	other	yes	if: lmx_graph_kind(g, operand) = 1 && c.lmx_int_value_known(operand) = 0 | роль: см. работу функции | лист: да
+lmx_graph.lm2	879	lmx_graph_slot_name	kind-get	other	no	if: lmx_graph_kind(g, value) = 3 || lmx_graph_kind(g, value) = 8 || lmx_graph_kind(g, valu | роль: имя места слота | виды 3/8/9 - service-ссылки
+lmx_graph.lm2	915	lmx_graph_fn_result	kind-get	other	no	if: g = 0 || lmx_graph_kind(g, value) != 4 | роль: проверка вызываемого по FN-пулу | kind=4 - Structure
+lmx_graph.lm2	926	lmx_graph_part	kind-get	other	no	if: g = 0 || word = 0 || lmx_graph_kind(g, value) != 4 | роль: часть Structure по имени | kind=4 - Structure
+lmx_graph.lm2	941	lmx_graph_method	kind-get	other	no	return: (cast: (int) (lmx_graph_kind(g, lmx_graph_part(g, (cast: (@) code), (cast: (char@) | роль: проверка вызываемого (data+code) | kind=4 - части data/code
+lmx_graph.lm2	1324	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 0 && u != 0 && l = 0 && v <= (cast: (ullong) c.UINT_MAX) | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1326	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 0 && u = 0 && l <= 1 && v <= (cast: (ullong) c.LONG_MAX) | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1328	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 0 && (u != 0 || base != 10) && l <= 1 && v <= (cast: (ullong) c.ULONG_MAX) | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1330	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 0 && u = 0 && v <= (cast: (ullong) c.LLONG_MAX) | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1332	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 0 && (u != 0 || base != 10) | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1334	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 0 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1336	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 2 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1341	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 3 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1346	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 4 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1351	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 5 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1356	lmx_graph_number_read	not-leaf-kind	builder	no	if: kind = 6 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1599	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 2 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1602	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 3 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1605	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 4 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1608	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 5 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1611	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 6 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1614	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 7 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1623	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 8 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1632	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 9 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1647	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 7 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1649	lmx_graph_scalar_text	not-leaf-kind	print	no	if: kind = 9 | kind - не вид листа: категория числа/строки, не lmx_graph_kind
+lmx_graph.lm2	1938	lmx_graph_receiving_view	kind-get	other	no	while: lmx_graph_kind(g, current) = 4 | роль: вид цепочки ресиверов (квалификаторы) | kind=4 - Structure-ресивер
+lmx_graph.lm2	1947	lmx_graph_receiving_view	kind-get	other	no	if: lmx_graph_kind(g, child) = 4 && lmx_graph_name_of(g, child) = 0 && lmx_graph_count((ca | роль: вид цепочки ресиверов (квалификаторы) | kind=4 - Structure
+lmx_graph.lm2	1979	lmx_graph_binding_leaf	kind-get	other	no	if: lmx_graph_kind(g, current) = 4 && lmx_graph_name_of(g, current) = 0 && lmx_graph_count | роль: снятие ресивера private | kind=4 - группа-обёртка
+lmx_graph.lm2	1988	lmx_graph_type_form	kind-get	other	no	if: raw = 0 || lmx_graph_kind(g, raw) != 4 | роль: форма рецепта типа | kind=4 - рецепт типа
+lmx_graph.lm2	2031	lmx_graph_declaration_parts	kind-get	other	yes	kind := lmx_graph_kind(g, current) | роль: разбор цепочки ресиверов объявления | лист: да
+lmx_graph.lm2	2032	lmx_graph_declaration_parts	kind!=4	other	yes	if: kind != 4 | роль: разбор цепочки ресиверов объявления | лист: да
+lmx_graph.lm2	2036	lmx_graph_declaration_parts	kind=1,2,5,6	other	yes	if: kind = 1 || kind = 2 || kind = 5 || kind = 6 | роль: разбор цепочки ресиверов объявления | лист: да
+lmx_graph.lm2	2038	lmx_graph_declaration_parts	kind=3,8,9	other	yes	if: kind = 3 || kind = 8 || kind = 9 | роль: разбор цепочки ресиверов объявления | лист: да
+lmx_graph.lm2	2085	lmx_graph_declaration_parts	kind-get	other	yes	if: (family = 1 || family = 4) && (lmx_graph_kind(g, child) != 4 || lmx_graph_declaration_ | роль: разбор цепочки ресиверов объявления | лист: да
+lmx_graph.lm2	2108	lmx_graph_declaration_view	kind-get	other	no	if: name = 0 || lmx_graph_kind(g, leaf) != 4 || lmx_graph_declaration_receiver(lmx_graph_n | роль: вид объявления (наличие умолчания) | kind=4 - Structure-leaf
+lmx_graph.lm2	2113	lmx_graph_declaration_view	kind-get lmx_int_value_known	other	yes	if: lmx_graph_kind(g, operand) = 1 && c.lmx_int_value_known(operand) = 0 | роль: вид объявления (наличие умолчания) | лист: да
 lmx_graph.lm2	2151	lmx_graph_formal_name	kind-get	frame fill	no	if: lmx_graph_kind(g, value) = 4 | kind=4 - Structure формала
 lmx_graph.lm2	2199	lmx_graph_value_int	kind-get	path read	yes	int: kind lmx_graph_kind(g, value) | лист: да
 lmx_graph.lm2	2204	lmx_graph_value_int	kind=3	path read	yes	if: kind = 3 | лист: да
@@ -193,11 +193,11 @@ lmx_graph.lm2	2281	lmx_graph_assign_int	kind!=1,3	path write	yes	if: kind != 1 &
 lmx_graph.lm2	2284	lmx_graph_assign_int	kind=3	path write	yes	if: kind = 3 | лист: да
 lmx_graph.lm2	2286	lmx_graph_assign_int	kind-get	path write	yes	if: lmx_graph_kind(g, cell) != 1 | лист: да
 lmx_graph.lm2	2288	lmx_graph_assign_int	lmx_int_store_known	path write	yes	return: c.lmx_int_store_known(cell, value) | лист: да
-lmx_graph.lm2	2294	lmx_graph_reference_cell	kind-get	other	no	int: kind lmx_graph_kind(g, value) | роль: см. работу функции | kind - вид значения
-lmx_graph.lm2	2296	lmx_graph_reference_cell	kind-get	other	no	kind := lmx_graph_kind(g, value) | роль: см. работу функции | kind - вид после binding_leaf
-lmx_graph.lm2	2298	lmx_graph_reference_cell	kind=5,6	other	no	if: kind = 5 || kind = 6 | роль: см. работу функции | виды 5/6 - ссылки
-lmx_graph.lm2	2300	lmx_graph_reference_cell	kind!=8,9	other	no	if: kind != 8 && kind != 9 | роль: см. работу функции | виды 8/9 - ссылки
-lmx_graph.lm2	2304	lmx_graph_reference_cell	kind-get	other	no	if: lmx_graph_kind(g, value) != expected | роль: см. работу функции | kind - вид ячейки
+lmx_graph.lm2	2294	lmx_graph_reference_cell	kind-get	other	no	int: kind lmx_graph_kind(g, value) | роль: ячейка ссылки через обёртку | kind - вид значения
+lmx_graph.lm2	2296	lmx_graph_reference_cell	kind-get	other	no	kind := lmx_graph_kind(g, value) | роль: ячейка ссылки через обёртку | kind - вид после binding_leaf
+lmx_graph.lm2	2298	lmx_graph_reference_cell	kind=5,6	other	no	if: kind = 5 || kind = 6 | роль: ячейка ссылки через обёртку | виды 5/6 - ссылки
+lmx_graph.lm2	2300	lmx_graph_reference_cell	kind!=8,9	other	no	if: kind != 8 && kind != 9 | роль: ячейка ссылки через обёртку | виды 8/9 - ссылки
+lmx_graph.lm2	2304	lmx_graph_reference_cell	kind-get	other	no	if: lmx_graph_kind(g, value) != expected | роль: ячейка ссылки через обёртку | kind - вид ячейки
 lmx_graph.lm2	2314	lmx_graph_uninit_reference	kind!=5,6	builder	no	if: g = 0 || (kind != 5 && kind != 6) | виды 5/6 - ссылки
 lmx_graph.lm2	2318	lmx_graph_uninit_reference	kind=6	builder	no	if: kind = 6 | kind=6 - ссылка
 lmx_graph.lm2	2323	lmx_graph_uninit_reference	kind-get	builder	no	if: lmx_graph_kind(g, cell) != kind | kind - вид ссылки
@@ -211,12 +211,12 @@ lmx_graph.lm2	2372	lmx_graph_reference_payload	kind-get	path write	no	given := l
 lmx_graph.lm2	2376	lmx_graph_reference_payload	lmx_int_value_known	path write	yes	if: given = 1 && c.lmx_int_value_known(value) = 0 | int-ноль - null-адрес (значение листа) | лист: да
 lmx_graph.lm2	2385	lmx_graph_reference_payload	kind-get	path write	no	status := c.lmx_check_reference(kind, lmx_graph_kind(g, target))
 lmx_graph.lm2	2396	lmx_graph_assign_reference	kind-get	path write	no	if: cell = 0 || lmx_graph_reference_payload(g, lmx_graph_kind(g, cell), value, @ target) ! | kind - вид ячейки ссылки
-lmx_graph.lm2	2433	lmx_graph_statement	kind-get	other	no	if: lmx_graph_kind(g, value) != 4 || lmx_graph_name_of(g, value) = 0 | роль: см. работу функции | kind=4 - Frame
-lmx_graph.lm2	2514	lmx_graph_receiving_place	kind-get	other	no	while: lmx_graph_kind(g, current) = 4 && lmx_graph_declaration_receiver(lmx_graph_name_of( | роль: см. работу функции | вид записи - проверка Structure-ресивера
-lmx_graph.lm2	2520	lmx_graph_receiving_place	kind-get	other	no	if: lmx_graph_kind(g, child) = 4 && lmx_graph_name_of(g, child) = 0 && lmx_graph_count((ca | роль: см. работу функции | kind=4 - Structure
-lmx_graph.lm2	2544	lmx_graph_declared_walk	kind-get	other	no	if: lmx_graph_kind(g, current) != 4 || lmx_graph_declaration_receiver(lmx_graph_name_of(g, | роль: см. работу функции | kind!=4 - не модификатор-Structure
-lmx_graph.lm2	2588	lmx_graph_record_mark_at	kind-get	other	no	if: lmx_graph_kind(g, raw) != 4 || lmx_graph_declaration_receiver(lmx_graph_name_of(g, raw | роль: см. работу функции | kind=4 - запись модификатора
-lmx_graph.lm2	2809	lmx_graph_occurrence	kind-get	other	no	if: index_out = 0 || name_out = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, r | роль: см. работу функции | kind=4 - шаг пути
+lmx_graph.lm2	2433	lmx_graph_statement	kind-get	other	no	if: lmx_graph_kind(g, value) != 4 || lmx_graph_name_of(g, value) = 0 | роль: Frame или значение | kind=4 - Frame
+lmx_graph.lm2	2514	lmx_graph_receiving_place	kind-get	other	no	while: lmx_graph_kind(g, current) = 4 && lmx_graph_declaration_receiver(lmx_graph_name_of( | роль: внутреннее место цепочки ресиверов | вид записи - проверка Structure-ресивера
+lmx_graph.lm2	2520	lmx_graph_receiving_place	kind-get	other	no	if: lmx_graph_kind(g, child) = 4 && lmx_graph_name_of(g, child) = 0 && lmx_graph_count((ca | роль: внутреннее место цепочки ресиверов | kind=4 - Structure
+lmx_graph.lm2	2544	lmx_graph_declared_walk	kind-get	other	no	if: lmx_graph_kind(g, current) != 4 || lmx_graph_declaration_receiver(lmx_graph_name_of(g, | роль: обход объявлений модификаторов | kind!=4 - не модификатор-Structure
+lmx_graph.lm2	2588	lmx_graph_record_mark_at	kind-get	other	no	if: lmx_graph_kind(g, raw) != 4 || lmx_graph_declaration_receiver(lmx_graph_name_of(g, raw | роль: поиск пометки в записи | kind=4 - запись модификатора
+lmx_graph.lm2	2809	lmx_graph_occurrence	kind-get	other	no	if: index_out = 0 || name_out = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, r | роль: разбор шага вхождения пути | kind=4 - шаг пути
 lmx_graph.lm2	2910	lmx_graph_dump_token	kind-get	print	yes	int: kind lmx_graph_kind(g, value) | лист: да
 lmx_graph.lm2	2919	lmx_graph_dump_token	kind=4	print	yes	if: kind = 4 && c.lmx_types_reference_parts(g\arena, value, 0, 0, 0) != 0 | лист: да
 lmx_graph.lm2	2925	lmx_graph_dump_token	kind=0	print	yes	if: kind = 0 | лист: да
@@ -250,8 +250,8 @@ lmx_graph.lm2	3245	lmx_graph_dump_block	kind-get	print	yes	kind := lmx_graph_kin
 lmx_graph.lm2	3246	lmx_graph_dump_block	kind=3,5,6,8,9,1	print	yes	if: kind = 3 || kind = 5 || kind = 6 || kind = 8 || kind = 9 || (kind = 1 && lmx_graph_nam | лист: да
 lmx_graph.lm2	3248	lmx_graph_dump_block	kind=0	print	yes	if: kind = 0 && lmx_graph_typed_place(g, field) != 0 | лист: да
 lmx_graph.lm2	3250	lmx_graph_dump_block	kind=4	print	no	if: kind = 4 && lmx_graph_name_of(g, field) != 0 | kind=4 - Structure-поле
-lmx_graph.lm2	3285	lmx_graph_application_parts	kind-get	other	no	if: state = 0 || lmx_graph_kind(g, value) != 4 || lmx_graph_fn_result(g, value) != 0 | роль: см. работу функции | kind=4 - Structure
-lmx_graph.lm2	3298	lmx_graph_application_parts	kind-get	other	no	if: lmx_graph_kind(g, actuals) != 4 | роль: см. работу функции | kind=4 - Structure фактических
+lmx_graph.lm2	3285	lmx_graph_application_parts	kind-get	other	no	if: state = 0 || lmx_graph_kind(g, value) != 4 || lmx_graph_fn_result(g, value) != 0 | роль: разбор применения на голову и аргументы | kind=4 - Structure
+lmx_graph.lm2	3298	lmx_graph_application_parts	kind-get	other	no	if: lmx_graph_kind(g, actuals) != 4 | роль: разбор применения на голову и аргументы | kind=4 - Structure фактических
 lmx_graph.lm2	3317	lmx_graph_dump_head	kind-get	print	no	if: state != 0 && lmx_graph_kind(g, value) = 4 && lmx_graph_count(link) = 3U | kind=4 - Structure головы селектора
 lmx_graph.lm2	3380	lmx_graph_dump_at	kind-get	print	yes	kind := lmx_graph_kind(g, value) | лист: да
 lmx_graph.lm2	3382	lmx_graph_dump_at	kind=0,4	print	yes	if: (kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0) || (kind = 4 && c.lmx_ | лист: да
@@ -269,7 +269,7 @@ lmx_graph.lm2	3470	lmx_graph_dump_at	lmx_int_value_known	print	yes	c.fprintf(f, 
 lmx_graph.lm2	3473	lmx_graph_dump_at	kind=3	print	yes	if: kind = 3 | лист: да
 lmx_graph.lm2	3480	lmx_graph_dump_at	kind!=2	print	yes	if: kind != 2 | лист: да
 lmx_graph.lm2	3537	lmx_graph_dump_frame	kind-get	print	yes	if: state != 0 && name = state\w_return && lmx_graph_count(inner) = 1U && lmx_graph_kind(g | лист: да
-lmx_graph.lm2	3597	lmx_graph_uninit_int_at	kind-get	other	yes	if: g = 0 || lmx_graph_kind(g, cell) != 1 | роль: см. работу функции | kind=1 - int-лист | лист: да
+lmx_graph.lm2	3597	lmx_graph_uninit_int_at	kind-get	other	yes	if: g = 0 || lmx_graph_kind(g, cell) != 1 | роль: указатель на существующую int-ячейку | kind=1 - int-лист | лист: да
 lmx_graph.lm2	3637	lmx_graph_ref_lmx	kind-get	builder	no	if: g = 0 || lmx_graph_kind(g, (cast: (@) target)) != 4 | kind=4 - Structure-цель
 lmx_graph.lm2	3649	lmx_graph_target	kind-get	path read	no	int: kind lmx_graph_kind(g, value) | kind - вид значения
 lmx_graph.lm2	3650	lmx_graph_target	kind=8,9	path read	no	if: kind = 8 || kind = 9 | виды 8/9 - ссылки
@@ -279,25 +279,25 @@ lmx_graph.lm2	3655	lmx_graph_target	kind=7	path read	no	if: kind = 7 | kind=7 - 
 lmx_graph.lm2	3657	lmx_graph_target	kind-get	path read	no	if: lmx_graph_kind(g, held) = 8 || lmx_graph_kind(g, held) = 9 | виды 8/9 - ссылки
 lmx_graph.lm2	3659	lmx_graph_target	kind-get	path read	no	if: lmx_graph_kind(g, held) = 6 | kind=6 - ссылка
 lmx_graph.lm2	3661	lmx_graph_target	kind-get	path read	no	if: lmx_graph_kind(g, held) = 4 | kind=4 - Structure
-lmx_graph.lm2	3698	lmx_graph_file_code	kind-get	other	no	if: lmx_graph_kind(g, inner) != 4 || lmx_graph_name_of(g, inner) != state\w_l2 | роль: см. работу функции | kind=4 - запись L2
+lmx_graph.lm2	3698	lmx_graph_file_code	kind-get	other	no	if: lmx_graph_kind(g, inner) != 4 || lmx_graph_name_of(g, inner) != state\w_l2 | роль: код файла через запись L2 | kind=4 - запись L2
 lmx_graph.lm2	3708	lmx_graph_address_of	kind-get	typeof	no	int: kind lmx_graph_kind(g, value) | kind - адрес значения
 lmx_graph.lm2	3711	lmx_graph_address_of	kind=8,9	typeof	no	if: kind = 8 || kind = 9 | виды 8/9 - ссылки
 lmx_graph.lm2	3713	lmx_graph_address_of	kind-get	typeof	no	kind := lmx_graph_kind(g, value) | kind - вид ячейки ссылки
-lmx_graph.lm2	3757	lmx_graph_index_form	kind-get	other	no	if: state = 0 || lmx_graph_kind(g, left) != 4 || lmx_graph_name_of(g, left) != 0 || lmx_gr | роль: см. работу функции | kind=4 - выражение
+lmx_graph.lm2	3757	lmx_graph_index_form	kind-get	other	no	if: state = 0 || lmx_graph_kind(g, left) != 4 || lmx_graph_name_of(g, left) != 0 || lmx_gr | роль: форма индексного выражения | kind=4 - выражение
 lmx_graph.lm2	3896	lmx_graph_length	kind-get	path read	no	if: out = 0 || lmx_graph_kind(g, base) != 4 | kind=4 - Structure/массив
-lmx_graph.lm2	3907	lmx_graph_int_ref_of	kind-get	other	no	int: kind lmx_graph_kind(g, value) | роль: см. работу функции | kind - вид значения
-lmx_graph.lm2	3908	lmx_graph_int_ref_of	kind=8	other	no	if: kind = 8 | роль: см. работу функции | kind=8 - ссылка
-lmx_graph.lm2	3910	lmx_graph_int_ref_of	kind-get	other	no	kind := lmx_graph_kind(g, value) | роль: см. работу функции | kind - вид ячейки
-lmx_graph.lm2	3911	lmx_graph_int_ref_of	kind=5	other	no	if: kind = 5 | роль: см. работу функции | kind=5 - ссылка на int
-lmx_graph.lm2	3913	lmx_graph_int_ref_of	kind!=7	other	no	if: kind != 7 | роль: см. работу функции | kind=7 - ссылка
-lmx_graph.lm2	3916	lmx_graph_int_ref_of	kind-get	other	no	if: lmx_graph_kind(g, held) = 3 | роль: см. работу функции | kind=3 - место без значения
-lmx_graph.lm2	3927	lmx_graph_lmx_ref_of	kind-get	other	no	if: lmx_graph_kind(g, target) != 4 | роль: см. работу функции | kind=4 - Structure-цель
-lmx_graph.lm2	4019	lmx_expr_is_chain	kind-get	other	no	if: g = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, raw) != 0 | роль: см. работу функции | kind=4 - операция
+lmx_graph.lm2	3907	lmx_graph_int_ref_of	kind-get	other	no	int: kind lmx_graph_kind(g, value) | роль: значение ссылки на int | kind - вид значения
+lmx_graph.lm2	3908	lmx_graph_int_ref_of	kind=8	other	no	if: kind = 8 | роль: значение ссылки на int | kind=8 - ссылка
+lmx_graph.lm2	3910	lmx_graph_int_ref_of	kind-get	other	no	kind := lmx_graph_kind(g, value) | роль: значение ссылки на int | kind - вид ячейки
+lmx_graph.lm2	3911	lmx_graph_int_ref_of	kind=5	other	no	if: kind = 5 | роль: значение ссылки на int | kind=5 - ссылка на int
+lmx_graph.lm2	3913	lmx_graph_int_ref_of	kind!=7	other	no	if: kind != 7 | роль: значение ссылки на int | kind=7 - ссылка
+lmx_graph.lm2	3916	lmx_graph_int_ref_of	kind-get	other	no	if: lmx_graph_kind(g, held) = 3 | роль: значение ссылки на int | kind=3 - место без значения
+lmx_graph.lm2	3927	lmx_graph_lmx_ref_of	kind-get	other	no	if: lmx_graph_kind(g, target) != 4 | роль: ссылка на Structure по значению | kind=4 - Structure-цель
+lmx_graph.lm2	4019	lmx_expr_is_chain	kind-get	other	no	if: g = 0 || lmx_graph_kind(g, raw) != 4 || lmx_graph_name_of(g, raw) != 0 | роль: распознавание операции выражения | kind=4 - операция
 lmx_graph_copy_owned.lm2	2541	lmx_copy_value	lmx_int_value_known lmx_int_store_known	copy	yes	c.lmx_int_store_known(cell, c.lmx_int_value_known(v)) | копирование int-листа в новый cell | лист: да
 lmx_graph_run.lm2	67	lmx_graph_scalar_snapshot	lmx_graph_scalar_pool	path read	yes	if: lmx_graph_scalar_pool(g, cell) = 0 || out = 0 | пул скаляра - снимок листа | лист: да
 lmx_graph_run.lm2	110	lmx_graph_work_scalar_contract	lmx_graph_scalar_pool	frame fill	yes	actual := lmx_graph_scalar_pool(g, (cast: (@) row\cell)) | пул скаляра ячейки | лист: да
-lmx_graph_run.lm2	209	lmx_graph_binding_declared	kind-get	other	no	if: c.lmx_graph_kind(g, value) = 4 | роль: см. работу функции | kind=4 - объявление
-lmx_graph_run.lm2	233	lmx_graph_deferred_kind	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_fn_result(g, value) != 0 | роль: см. работу функции | kind=4 - запись
+lmx_graph_run.lm2	209	lmx_graph_binding_declared	kind-get	other	no	if: c.lmx_graph_kind(g, value) = 4 | роль: атрибут объявления по происхождению | kind=4 - объявление
+lmx_graph_run.lm2	233	lmx_graph_deferred_kind	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_fn_result(g, value) != 0 | роль: отложенный вид объявления | kind=4 - запись
 lmx_graph_run.lm2	288	lmx_graph_work_snapshot	lmx_graph_scalar_pool	frame fill	yes	c.LmxPool@: pool lmx_graph_scalar_pool(g, raw) | пул скаляра | лист: да
 lmx_graph_run.lm2	292	lmx_graph_work_snapshot	kind-get	frame fill	yes	int: kind c.lmx_graph_kind(g, raw) | kind записи | лист: да
 lmx_graph_run.lm2	294	lmx_graph_work_snapshot	lmx_graph_scalar_pool	frame fill	yes	pool := lmx_graph_scalar_pool(g, raw) | пул после binding_leaf | лист: да
@@ -306,8 +306,8 @@ lmx_graph_run.lm2	320	lmx_graph_work_snapshot	kind=1,2,5,6,4	frame fill	yes	if: 
 lmx_graph_run.lm2	324	lmx_graph_work_snapshot	kind=3	frame fill	yes	if: kind = 3 | kind=3 - uninit int-место | лист: да
 lmx_graph_run.lm2	325	lmx_graph_work_snapshot	lmx_graph_uninit_int(	frame fill	yes	row\cell := c.lmx_graph_uninit_int(g) | лист: да
 lmx_graph_run.lm2	329	lmx_graph_work_snapshot	kind=8,9	frame fill	no	if: kind = 8 || kind = 9 | виды 8/9 - ссылки без значения
-lmx_graph_run.lm2	350	lmx_graph_work_snapshot_value	kind=0	frame fill	no	if: given = 0 || given\kind = 0 | given\kind - вид Value
-lmx_graph_run.lm2	388	lmx_graph_work_value	kind=0	path read	no	if: held = 0 || out = 0 || held\kind = 0 | held\kind - вид Value
+lmx_graph_run.lm2	350	lmx_graph_work_snapshot_value	not-leaf-kind	frame fill	no	if: given = 0 || given\kind = 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_graph_run.lm2	388	lmx_graph_work_value	not-leaf-kind	path read	no	if: held = 0 || out = 0 || held\kind = 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
 lmx_graph_run.lm2	394	lmx_graph_work_value	lmx_graph_value_int	path read	yes	return: c.lmx_graph_value_int(g, row\cell, @ out\number) | чтение int из ячейки | лист: да
 lmx_graph_run.lm2	406	lmx_graph_work_snapshot_selected	kind-get	frame fill	no	if: c.lmx_graph_kind(g, raw) = 4 && lmx_graph_deferred_kind(g, raw) = 0 && lmx_graph_own_k | kind=4 - именованная Structure
 lmx_graph_run.lm2	433	lmx_graph_work_load	kind!=0	path read	yes	if: kind != 0 && (row\loaded & 1) = 0 | отложенный вид места | лист: да
@@ -319,18 +319,18 @@ lmx_graph_run.lm2	478	lmx_graph_work_load	lmx_graph_scalar_pool	path read	yes	if
 lmx_graph_run.lm2	488	lmx_graph_work_load	kind=1	path read	yes	if: kind = 1 | kind=1 - int-ячейка | лист: да
 lmx_graph_run.lm2	489	lmx_graph_work_load	lmx_graph_value_int	path read	yes	return: c.lmx_graph_value_int(g, row\cell, @ row\number) | чтение int значения | лист: да
 lmx_graph_run.lm2	517	lmx_graph_data_cell	lmx_graph_scalar_pool	path read	yes	if: lmx_graph_scalar_pool(g, value) != 0 | пул скаляра места данных | лист: да
-lmx_graph_run.lm2	532	lmx_graph_data_twice	kind-get	other	yes	kind := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, data, i)) | роль: см. работу функции | kind поля данных | лист: да
-lmx_graph_run.lm2	533	lmx_graph_data_twice	lmx_graph_scalar_pool kind=1,3,5,6,8,9	other	yes	if: (kind = 1 || kind = 3 || kind = 5 || kind = 6 || kind = 8 || kind = 9 || lmx_graph_sca | роль: см. работу функции | виды 1/3/5/6/8/9 + пул - места данных | лист: да
-lmx_graph_run.lm2	599	lmx_graph_work_pending	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = state\w_sub) && lmx_graph | роль: см. работу функции | kind=4 - Frame fn/sub
-lmx_graph_run.lm2	614	lmx_graph_work_pending	kind-get	other	no	candidate := (cast: (int) (c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = st | роль: см. работу функции | kind=4 - Frame fn/sub
+lmx_graph_run.lm2	532	lmx_graph_data_twice	kind-get	other	yes	kind := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, data, i)) | роль: повтор имени места в данных | kind поля данных | лист: да
+lmx_graph_run.lm2	533	lmx_graph_data_twice	lmx_graph_scalar_pool kind=1,3,5,6,8,9	other	yes	if: (kind = 1 || kind = 3 || kind = 5 || kind = 6 || kind = 8 || kind = 9 || lmx_graph_sca | роль: повтор имени места в данных | виды 1/3/5/6/8/9 + пул - места данных | лист: да
+lmx_graph_run.lm2	599	lmx_graph_work_pending	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = state\w_sub) && lmx_graph | роль: отложенное имя в лексической цепочке | kind=4 - Frame fn/sub
+lmx_graph_run.lm2	614	lmx_graph_work_pending	kind-get	other	no	candidate := (cast: (int) (c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = st | роль: отложенное имя в лексической цепочке | kind=4 - Frame fn/sub
 lmx_graph_run.lm2	635	lmx_graph_work_local_declared	lmx_graph_scalar_pool kind=1,5,6	frame fill	yes	if: (kind = 1 || kind = 5 || kind = 6 || kind = 10 || lmx_graph_scalar_pool(g, raw) != 0)  | виды 1/5/6/10 + пул - места | лист: да
 lmx_graph_run.lm2	855	lmx_graph_work_capture_context	kind-get	frame fill	no	if: c.lmx_graph_kind(g, value) = 4 && head != 0 && head != state\w_int && head != state\w_ | kind=4 - значение данных
 lmx_graph_run.lm2	869	lmx_graph_work_capture_context	kind-get	frame fill	no	kind := c.lmx_graph_kind(g, value) | kind значения связи
-lmx_graph_run.lm2	1168	lmx_graph_code_body	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 | роль: см. работу функции | kind=4 - поле тела
-lmx_graph_run.lm2	1212	lmx_graph_marked_count	kind-get	other	no	if: c.lmx_graph_kind(g, field) != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_o | роль: см. работу функции | kind=4 - запись модификатора
+lmx_graph_run.lm2	1168	lmx_graph_code_body	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 | роль: тело кода по роли записи | kind=4 - поле тела
+lmx_graph_run.lm2	1212	lmx_graph_marked_count	kind-get	other	no	if: c.lmx_graph_kind(g, field) != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_o | роль: работа функции | kind=4 - запись модификатора
 lmx_graph_run.lm2	1329	lmx_graph_work_open_row	kind-get	frame fill	no	if: c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = state\w_sub) | kind=4 - Frame fn/sub
-lmx_graph_run.lm2	1353	lmx_graph_work_open_row	kind=0	frame fill	no	if: supplied\kind = 0 | supplied\kind - вид Value
-lmx_graph_run.lm2	1414	lmx_graph_walk_passes	kind-get	other	no	if: record = 0 || c.lmx_graph_kind(g, (cast: (@) record)) != 4 || c.lmx_graph_declaration_ | роль: см. работу функции | kind=4 - запись модификатора
+lmx_graph_run.lm2	1353	lmx_graph_work_open_row	not-leaf-kind	frame fill	no	if: supplied\kind = 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_graph_run.lm2	1414	lmx_graph_walk_passes	kind-get	other	no	if: record = 0 || c.lmx_graph_kind(g, (cast: (@) record)) != 4 || c.lmx_graph_declaration_ | роль: проход записи модификаторов | kind=4 - запись модификатора
 lmx_graph_run.lm2	1650	lmx_graph_named_int	lmx_graph_scalar_pool	path read	yes	if: lmx_graph_scalar_pool(g, (cast: (@) row\cell)) != 0 || lmx_graph_own_kind(g, (cast: (@ | пул/kind рабочей ячейки | лист: да
 lmx_graph_run.lm2	1656	lmx_graph_named_int	lmx_graph_value_int	path read	yes	return: c.lmx_graph_value_int(g, value, out) | чтение int значения | лист: да
 lmx_graph_run.lm2	1682	lmx_graph_operand_read	lmx_graph_scalar_pool	path read	yes	if: row != 0 && lmx_graph_scalar_pool(g, (cast: (@) row\cell)) != 0 | пул рабочей ячейки | лист: да
@@ -370,18 +370,18 @@ lmx_graph_run.lm2	2351	lmx_graph_eval_assignment	lmx_graph_scalar_pool	path writ
 lmx_graph_run.lm2	2358	lmx_graph_eval_assignment	kind=0	path write	yes	if: kind = 0 | kind=0 - скалярная ветка | лист: да
 lmx_graph_run.lm2	2369	lmx_graph_eval_assignment	kind=5,6	path write	no	if: kind = 5 || kind = 6 | kind 5/6 - ссылки
 lmx_graph_run.lm2	2397	lmx_graph_store_name	kind!=1	path write	yes	if: kind != 1 | kind=1 - int-контракт | лист: да
-lmx_graph_run.lm2	2432	lmx_graph_binding_method	kind-get	other	no	if: c.lmx_graph_kind(g, row\value) != 4 | роль: см. работу функции | kind=4 - значение реестра
-lmx_graph_run.lm2	2448	lmx_graph_binding_name	kind-get	other	yes	int: kind c.lmx_graph_kind(g, value) | роль: см. работу функции | kind значения контракта | лист: да
-lmx_graph_run.lm2	2453	lmx_graph_binding_name	kind-get	other	yes	kind := c.lmx_graph_kind(g, value) | роль: см. работу функции | kind после binding_leaf | лист: да
-lmx_graph_run.lm2	2456	lmx_graph_binding_name	kind=3,8,9	other	no	if: kind = 3 || kind = 8 || kind = 9 | роль: см. работу функции | виды 3/8/9 - ссылки без значения
-lmx_graph_run.lm2	2459	lmx_graph_binding_name	lmx_graph_scalar_pool kind=1,5,6,2	other	yes	if: kind = 1 || kind = 5 || kind = 6 || lmx_graph_scalar_pool(g, value) != 0 || (kind = 2  | роль: см. работу функции | kind=1/пул/слово - места и слова | лист: да
-lmx_graph_run.lm2	2462	lmx_graph_binding_name	kind=0	other	yes	if: kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0 | роль: см. работу функции | kind=0 - TypeRef/скаляр | лист: да
-lmx_graph_run.lm2	2466	lmx_graph_binding_name	kind!=4	other	no	if: kind != 4 | роль: см. работу функции | kind=4 - Structure
-lmx_graph_run.lm2	2499	lmx_graph_data_find_scope	kind-get	other	no	if: g = 0 || state = 0 || name = 0 || at_out = 0 || c.lmx_graph_kind(g, (cast: (@) data))  | роль: см. работу функции | kind=4 - данные
-lmx_graph_run.lm2	2558	lmx_graph_data_visible	kind-get	other	no	if: g = 0 || name = 0 || c.lmx_graph_kind(g, (cast: (@) data)) != 4 | роль: см. работу функции | kind=4 - данные
+lmx_graph_run.lm2	2432	lmx_graph_binding_method	kind-get	other	no	if: c.lmx_graph_kind(g, row\value) != 4 | роль: реестр данных (конструктор fn) | kind=4 - значение реестра
+lmx_graph_run.lm2	2448	lmx_graph_binding_name	kind-get	other	yes	int: kind c.lmx_graph_kind(g, value) | роль: имя контракта или значения | kind значения контракта | лист: да
+lmx_graph_run.lm2	2453	lmx_graph_binding_name	kind-get	other	yes	kind := c.lmx_graph_kind(g, value) | роль: имя контракта или значения | kind после binding_leaf | лист: да
+lmx_graph_run.lm2	2456	lmx_graph_binding_name	kind=3,8,9	other	no	if: kind = 3 || kind = 8 || kind = 9 | роль: имя контракта или значения | виды 3/8/9 - ссылки без значения
+lmx_graph_run.lm2	2459	lmx_graph_binding_name	lmx_graph_scalar_pool kind=1,5,6,2	other	yes	if: kind = 1 || kind = 5 || kind = 6 || lmx_graph_scalar_pool(g, value) != 0 || (kind = 2  | роль: имя контракта или значения | kind=1/пул/слово - места и слова | лист: да
+lmx_graph_run.lm2	2462	lmx_graph_binding_name	kind=0	other	yes	if: kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0 | роль: имя контракта или значения | kind=0 - TypeRef/скаляр | лист: да
+lmx_graph_run.lm2	2466	lmx_graph_binding_name	kind!=4	other	no	if: kind != 4 | роль: имя контракта или значения | kind=4 - Structure
+lmx_graph_run.lm2	2499	lmx_graph_data_find_scope	kind-get	other	no	if: g = 0 || state = 0 || name = 0 || at_out = 0 || c.lmx_graph_kind(g, (cast: (@) data))  | роль: поиск имени в данных | kind=4 - данные
+lmx_graph_run.lm2	2558	lmx_graph_data_visible	kind-get	other	no	if: g = 0 || name = 0 || c.lmx_graph_kind(g, (cast: (@) data)) != 4 | роль: видимость имени в данных | kind=4 - данные
 lmx_graph_run.lm2	2621	lmx_graph_step_index	kind-get	path read	no	if: g = 0 || step = 0 || c.lmx_graph_kind(g, (cast: (@) owner)) != 4 | kind=4 - владелец
 lmx_graph_run.lm2	2639	lmx_graph_step_index	kind-get	path read	yes	if: c.lmx_graph_kind(g, field) = 2 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_wor | kind=2 - слово-атом | лист: да
-lmx_graph_run.lm2	2661	lmx_graph_binding_source_read	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || (head != state\w_fn && head != state\w_sub) | роль: см. работу функции | kind=4 - Frame fn/sub
+lmx_graph_run.lm2	2661	lmx_graph_binding_source_read	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || (head != state\w_fn && head != state\w_sub) | роль: чтение объявления fn/sub | kind=4 - Frame fn/sub
 lmx_graph_run.lm2	2698	lmx_graph_atom_target_context	kind-get	path read	no	while: word != 0 && c.lmx_graph_kind(g, (cast: (@) current)) = 4 | kind=4 - владельцы атома
 lmx_graph_run.lm2	2749	lmx_graph_declared_value	lmx_graph_int(	path read	yes	out[0] := c.lmx_graph_int(g, number) | int-значение вычисленного объявления | лист: да
 lmx_graph_run.lm2	2765	lmx_graph_step	kind-get	path read	no	if: out = 0 || c.lmx_graph_kind(g, base) != 4 | kind=4 - владелец
@@ -389,19 +389,19 @@ lmx_graph_run.lm2	2774	lmx_graph_step	kind-get	path read	yes	if: c.lmx_graph_kin
 lmx_graph_run.lm2	2781	lmx_graph_step	kind-get	path read	no	if: lmx_graph_deferred_kind(g, field) = 0 && c.lmx_graph_kind(g, field) = 4 && c.lmx_graph | kind=4 - отложенное объявление
 lmx_graph_run.lm2	2804	lmx_graph_step_place	kind-get	path write	no	if: c.lmx_graph_kind(g, base) != 4 | kind=4 - владелец
 lmx_graph_run.lm2	2811	lmx_graph_step_place	kind-get	path write	yes	if: c.lmx_graph_kind(g, field) = 2 && c.lmx_graph_name_of(g, field) = 0 | kind=2 - слово-атом | лист: да
-lmx_graph_run.lm2	2913	lmx_graph_binding_unlowered	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 || head = state\w_int || head = state\w_at | роль: см. работу функции | kind=4 - объявление
-lmx_graph_run.lm2	2980	lmx_graph_select_binding	kind!=0	path read	no	if: (row\loaded & 1) != 0 && input\kind != 0 | input\kind - вид рабочего Value
-lmx_graph_run.lm2	2998	lmx_graph_select_binding	kind!=0	path read	no	if: input\kind != 0 | input\kind - вид рабочего Value
+lmx_graph_run.lm2	2913	lmx_graph_binding_unlowered	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 || head = state\w_int || head = state\w_at | роль: неснижаемое объявление места | kind=4 - объявление
+lmx_graph_run.lm2	2980	lmx_graph_select_binding	not-leaf-kind	path read	no	if: (row\loaded & 1) != 0 && input\kind != 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_graph_run.lm2	2998	lmx_graph_select_binding	not-leaf-kind	path read	no	if: input\kind != 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
 lmx_graph_run.lm2	3059	lmx_graph_select_binding	kind-get	path read	no	if: c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = state\w_sub) && lmx_graph | kind=4 - Frame fn/sub
 lmx_graph_run.lm2	3069	lmx_graph_select_binding	kind-get	path read	no	if: c.lmx_graph_kind(g, value) = 4 && head != 0 && head != state\w_int && head != state\w_ | kind=4 - Structure значения
 lmx_graph_run.lm2	3119	lmx_graph_lexical_binding	kind-get	path read	no	while: c.lmx_graph_kind(g, (cast: (@) current)) = 4 | kind=4 - уровни лексики
-lmx_graph_run.lm2	3132	lmx_graph_lexical_binding	kind!=0	path read	no	if: (row\loaded & 1) != 0 && input\kind != 0 | input\kind - вид рабочего Value
-lmx_graph_run.lm2	3314	lmx_graph_group_expression	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 | роль: см. работу функции | kind=4 - группа
-lmx_graph_run.lm2	3319	lmx_graph_group_expression	kind-get	other	yes	kind := c.lmx_graph_kind(g, child) | роль: см. работу функции | kind ребёнка | лист: да
-lmx_graph_run.lm2	3320	lmx_graph_group_expression	kind=2	other	yes	if: kind = 2 | роль: см. работу функции | kind=2 - слово-операнд | лист: да
-lmx_graph_run.lm2	3322	lmx_graph_group_expression	kind!=4	other	no	if: kind != 4 | роль: см. работу функции | kind=4 - слово-голова
-lmx_graph_run.lm2	3334	lmx_graph_group_expression	kind-get	other	no	return: (cast: (int) (c.lmx_graph_language_receiver(word) != 0 || c.lmx_graph_kind(g, c.lm | роль: см. работу функции | kind=4 - цель слова
-lmx_graph_run.lm2	3350	lmx_graph_written_group	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 | роль: см. работу функции | kind=4 - группа
+lmx_graph_run.lm2	3132	lmx_graph_lexical_binding	not-leaf-kind	path read	no	if: (row\loaded & 1) != 0 && input\kind != 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_graph_run.lm2	3314	lmx_graph_group_expression	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 | роль: группа как выражение | kind=4 - группа
+lmx_graph_run.lm2	3319	lmx_graph_group_expression	kind-get	other	yes	kind := c.lmx_graph_kind(g, child) | роль: группа как выражение | kind ребёнка | лист: да
+lmx_graph_run.lm2	3320	lmx_graph_group_expression	kind=2	other	yes	if: kind = 2 | роль: группа как выражение | kind=2 - слово-операнд | лист: да
+lmx_graph_run.lm2	3322	lmx_graph_group_expression	kind!=4	other	no	if: kind != 4 | роль: группа как выражение | kind=4 - слово-голова
+lmx_graph_run.lm2	3334	lmx_graph_group_expression	kind-get	other	no	return: (cast: (int) (c.lmx_graph_language_receiver(word) != 0 || c.lmx_graph_kind(g, c.lm | роль: группа как выражение | kind=4 - цель слова
+lmx_graph_run.lm2	3350	lmx_graph_written_group	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 | роль: письменная группа (данные ли) | kind=4 - группа
 lmx_graph_run.lm2	3366	lmx_graph_data_contract	kind-get	frame fill	no	int: kind c.lmx_graph_kind(g, formal) | kind формала (контракт)
 lmx_graph_run.lm2	3369	lmx_graph_data_contract	kind=8	frame fill	no	if: kind = 8 | kind=8 - ссылка без значения
 lmx_graph_run.lm2	3371	lmx_graph_data_contract	kind=4	frame fill	no	if: kind = 4 && c.lmx_graph_formal_model(g, (cast: (c.Lmx@) formal)) != 0 | kind=4 - модель формала
@@ -409,7 +409,7 @@ lmx_graph_run.lm2	3400	lmx_graph_written_whole	kind-get	frame fill	yes	kind := c
 lmx_graph_run.lm2	3402	lmx_graph_written_whole	kind!=1,3	frame fill	yes	if: contract = 0 || (contract = 1 && kind != 1 && kind != 3) | контракт 1 - kind 1/3 int места | лист: да
 lmx_graph_run.lm2	3404	lmx_graph_written_whole	kind-get	frame fill	no	if: contract = 2 && c.lmx_graph_kind(g, c.lmx_graph_target(g, field)) != 4 | kind=4 - Structure цель
 lmx_graph_run.lm2	3406	lmx_graph_written_whole	kind!=5,7,8	frame fill	no	if: contract = 3 && kind != 5 && kind != 7 && kind != 8 | виды 5/7/8 - ссылки
-lmx_graph_run.lm2	3423	lmx_graph_call_reading	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | роль: см. работу функции | kind=4 - Frame присваивания
+lmx_graph_run.lm2	3423	lmx_graph_call_reading	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | роль: чтение вызова (пары) до запуска | kind=4 - Frame присваивания
 lmx_graph_run.lm2	3458	lmx_graph_single_candidate	kind-get	frame fill	no	if: g = 0 || state = 0 || c.lmx_graph_kind(g, (cast: (@) expression)) != 4 || c.lmx_graph_ | kind=4 - выражение
 lmx_graph_run.lm2	3461	lmx_graph_single_candidate	kind-get	frame fill	yes	kind := c.lmx_graph_kind(g, raw) | kind фактического | лист: да
 lmx_graph_run.lm2	3462	lmx_graph_single_candidate	kind=2	frame fill	yes	if: kind = 2 | kind=2 - слово-фактический | лист: да
@@ -481,12 +481,12 @@ lmx_graph_run.lm2	4952	lmx_graph_read_formal_value	kind-get	frame fill	yes	kind 
 lmx_graph_run.lm2	4956	lmx_graph_read_formal_value	kind=1	frame fill	yes	if: kind = 1 && c.lmx_graph_name_of(g, raw) != 0 | kind=1 - именованный int-литерал | лист: да
 lmx_graph_run.lm2	4961	lmx_graph_read_formal_value	kind=4	frame fill	no	if: kind = 4 && c.lmx_graph_declaration_place_name(g, form) != 0 | kind=4 - форма-объявление
 lmx_graph_run.lm2	4992	lmx_graph_result_int	lmx_graph_value_int	path read	yes	if: c.lmx_graph_value_int(g, value\ref, out) != 0 | чтение int из результата | лист: да
-lmx_graph_run.lm2	5088	lmx_graph_data_result	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, (cast: (@) data)) != 4 | роль: см. работу функции | kind=4 - данные
-lmx_graph_run.lm2	5094	lmx_graph_data_result	kind-get	other	no	if: c.lmx_graph_kind(g, item) = 4 | роль: см. работу функции | kind=4 - маркер @
-lmx_graph_run.lm2	5099	lmx_graph_data_result	kind-get	other	yes	if: c.lmx_graph_kind(g, item) != 2 || c.lmx_graph_word_text(g, item) != state\w_at | роль: см. работу функции | kind=2 - слово-дескриптор @ | лист: да
-lmx_graph_run.lm2	5103	lmx_graph_data_result	kind-get	other	yes	if: c.lmx_graph_kind(g, item) != 2 | роль: см. работу функции | kind=2 - слово-дескриптор результата | лист: да
-lmx_graph_run.lm2	5119	lmx_graph_data_structure	kind-get	other	no	if: state = 0 || data = 0 || c.lmx_graph_kind(g, (cast: (@) data)) != 4 | роль: см. работу функции | kind=4 - данные
-lmx_graph_run.lm2	5122	lmx_graph_data_structure	kind-get	other	no	if: described = 0 || c.lmx_graph_kind(g, (cast: (@) described)) != 4 || c.lmx_graph_count( | роль: см. работу функции | kind=4 - запись return
+lmx_graph_run.lm2	5088	lmx_graph_data_result	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, (cast: (@) data)) != 4 | роль: результат из записи return данных | kind=4 - данные
+lmx_graph_run.lm2	5094	lmx_graph_data_result	kind-get	other	no	if: c.lmx_graph_kind(g, item) = 4 | роль: результат из записи return данных | kind=4 - маркер @
+lmx_graph_run.lm2	5099	lmx_graph_data_result	kind-get	other	yes	if: c.lmx_graph_kind(g, item) != 2 || c.lmx_graph_word_text(g, item) != state\w_at | роль: результат из записи return данных | kind=2 - слово-дескриптор @ | лист: да
+lmx_graph_run.lm2	5103	lmx_graph_data_result	kind-get	other	yes	if: c.lmx_graph_kind(g, item) != 2 | роль: результат из записи return данных | kind=2 - слово-дескриптор результата | лист: да
+lmx_graph_run.lm2	5119	lmx_graph_data_structure	kind-get	other	no	if: state = 0 || data = 0 || c.lmx_graph_kind(g, (cast: (@) data)) != 4 | роль: Structure-результат данных | kind=4 - данные
+lmx_graph_run.lm2	5122	lmx_graph_data_structure	kind-get	other	no	if: described = 0 || c.lmx_graph_kind(g, (cast: (@) described)) != 4 || c.lmx_graph_count( | роль: Structure-результат данных | kind=4 - запись return
 lmx_graph_run.lm2	5167	lmx_graph_result_receive_structure	kind-get	frame fill	no	if: value\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_graph_kind(g, (cast: (@) value\ref))  | kind=4 - Structure
 lmx_graph_run.lm2	5174	lmx_graph_result_receive_structure	kind-get	frame fill	no	if: c.lmx_graph_kind(g, structure) != 4 | kind=4 - структура
 lmx_graph_run.lm2	5245	lmx_graph_tail_place	lmx_graph_scalar_pool	frame fill	yes	pool := lmx_graph_scalar_pool(g, field) | пул скаляра поля хвоста | лист: да
@@ -509,20 +509,20 @@ lmx_graph_run.lm2	5595	lmx_graph_block_body	kind-get	path read	no	if: n != 2U ||
 lmx_graph_run.lm2	5600	lmx_graph_block_body	kind-get	path read	no	if: c.lmx_graph_kind(g, (cast: (@) header)) != 4 || c.lmx_graph_count(header) != 3U | kind=4 - заголовок for
 lmx_graph_run.lm2	5682	lmx_graph_block_body	kind!=5	path read	yes	if: n != 2U && kind != 5 | лист: да
 lmx_graph_run.lm2	5738	lmx_graph_block_body	lmx_graph_assign_int	path read	yes	status := c.lmx_graph_assign_int(g, code, slot, number) | лист: да
-lmx_graph_run.lm2	5774	lmx_graph_send_field	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) field)) != 4 || c.lmx_graph_count(field) != 1U | роль: см. работу функции | kind=4 - поле письма
-lmx_graph_run.lm2	5777	lmx_graph_send_field	kind-get	other	yes	if: c.lmx_graph_kind(g, operand) = 2 | роль: см. работу функции | kind=2 - слово-операнд | лист: да
-lmx_graph_run.lm2	5785	lmx_graph_send_field	lmx_int_store_known	other	yes	if: cell = 0 || c.lmx_int_store_known(cell, number) != 0 || c.lmx_arena_ref_store(arena, p | роль: см. работу функции | запись int в ячейку письма | лист: да
-lmx_graph_run.lm2	5836	lmx_graph_send	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) message)) != 4 | роль: см. работу функции | kind=4 - письмо
+lmx_graph_run.lm2	5774	lmx_graph_send_field	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) field)) != 4 || c.lmx_graph_count(field) != 1U | роль: поле письма (значение/текст) | kind=4 - поле письма
+lmx_graph_run.lm2	5777	lmx_graph_send_field	kind-get	other	yes	if: c.lmx_graph_kind(g, operand) = 2 | роль: поле письма (значение/текст) | kind=2 - слово-операнд | лист: да
+lmx_graph_run.lm2	5785	lmx_graph_send_field	lmx_int_store_known	other	yes	if: cell = 0 || c.lmx_int_store_known(cell, number) != 0 || c.lmx_arena_ref_store(arena, p | роль: поле письма (значение/текст) | запись int в ячейку письма | лист: да
+lmx_graph_run.lm2	5836	lmx_graph_send	kind-get	other	no	if: c.lmx_graph_kind(g, (cast: (@) message)) != 4 | роль: отправка письма потока | kind=4 - письмо
 lmx_graph_run.lm2	5928	lmx_graph_invoke_data_value	kind-get	frame fill	no	if: c.lmx_graph_kind(g, (cast: (@) code)) != 4 || c.lmx_graph_kind(g, (cast: (@) body)) != | kind=4 - code/body
 lmx_graph_run.lm2	5932	lmx_graph_invoke_data_value	kind-get	frame fill	no	if: data != 0 && c.lmx_graph_kind(g, (cast: (@) data)) != 4 | kind=4 - данные
-lmx_graph_run.lm2	5983	lmx_graph_invoke_data_value	kind!=0	frame fill	no	if: item\kind != 0 || (supplied = 0 && (actuals = 0 || actuals[i] = 0)) | item\kind - вид Value фактического
-lmx_graph_run.lm2	5988	lmx_graph_invoke_data_value	kind=0	frame fill	no	if: item\kind = 0 | item\kind - вид Value
+lmx_graph_run.lm2	5983	lmx_graph_invoke_data_value	not-leaf-kind	frame fill	no	if: item\kind != 0 || (supplied = 0 && (actuals = 0 || actuals[i] = 0)) | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_graph_run.lm2	5988	lmx_graph_invoke_data_value	not-leaf-kind	frame fill	no	if: item\kind = 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
 lmx_graph_run.lm2	5993	lmx_graph_invoke_data_value	kind-get	frame fill	no	if: c.lmx_graph_kind(g, cell) = 3 | kind=3 - service-ссылка на int-ячейку места
 lmx_graph_run.lm2	6143	lmx_graph_call_single_record	kind-get	path read	no	if: status = 0 && c.lmx_graph_kind(g, value) = 4 && c.lmx_graph_method(g, (cast: (c.Lmx@)  | kind=4 - Structure
 lmx_graph_run.lm2	6158	lmx_graph_call_single_record	kind-get	path read	no	if: c.lmx_graph_kind(g, field) != 4 || c.lmx_graph_declaration_place_name(g, field) = 0 | kind=4 - поле-объявление
 lmx_graph_run.lm2	6245	lmx_graph_eval_call_value	kind-get	frame fill	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | kind=4 - Frame имени
 lmx_graph_run.lm2	6300	lmx_graph_eval_record	kind-get	path read	yes	if: c.lmx_graph_kind(g, raw) = 2 | kind=2 - слово-имя | лист: да
-lmx_graph_run.lm2	6311	lmx_graph_eval_record	kind!=0	path read	yes	if: current != 0 && current\kind != 0 | лист: да
+lmx_graph_run.lm2	6311	lmx_graph_eval_record	not-leaf-kind	path read	no	if: current != 0 && current\kind != 0 | kind - не вид листа: вид записи (работа/Value/активация/P0)
 lmx_graph_run.lm2	6316	lmx_graph_eval_record	kind-get	path read	no	if: c.lmx_graph_kind(g, raw) = 4 | kind=4 - Frame
 lmx_graph_run.lm2	6337	lmx_graph_eval_record	kind-get	path read	no	if: c.lmx_graph_kind(g, cell) = 3 | kind=3 - ссылка без значения
 lmx_graph_run.lm2	6352	lmx_graph_normalize_array_type	lmx_graph_value_int	builder	yes	if: c.lmx_graph_value_int(g, c.lmx_graph_get_in(g, recipe, 0U), @ first) != 0 | int-значение поля рецепта | лист: да
@@ -564,12 +564,12 @@ lmx_graph_run.lm2	7068	lmx_graph_eval_number	kind-get	path read	no	if: c.lmx_gra
 lmx_graph_run.lm2	7069	lmx_graph_eval_number	kind-get	path read	no	referent := c.lmx_graph_kind(g, c.lmx_arena_pointer_void_read(value)) | kind цели ссылки
 lmx_graph_run.lm2	7070	lmx_graph_eval_number	kind-get	path read	no	status := c.lmx_check_data_read(c.lmx_graph_kind(g, value), referent) | kind значения/цели
 lmx_graph_run.lm2	7073	lmx_graph_eval_number	lmx_graph_value_int	path read	yes	return: c.lmx_graph_value_int(g, c.lmx_arena_pointer_void_read(value), out) | чтение int за ссылкой | лист: да
-lmx_graph_run.lm2	7133	lmx_graph_call	kind-get	other	no	if: g = 0 || c.lmx_graph_kind(g, (cast: (@) file)) != 4 | роль: см. работу функции | kind=4 - файл
+lmx_graph_run.lm2	7133	lmx_graph_call	kind-get	other	no	if: g = 0 || c.lmx_graph_kind(g, (cast: (@) file)) != 4 | роль: вход вызова по файлу | kind=4 - файл
 lmx_graph_run.lm2	7172	lmx_graph_launch_formals	kind-get	frame fill	no	if: g = 0 || space = 0 || formals = 0 || c.lmx_graph_kind(g, (cast: (@) expression)) != 4 | kind=4 - запись вызова
 lmx_graph_run.lm2	7177	lmx_graph_launch_formals	kind-get	frame fill	no	if: c.lmx_graph_kind(g, (cast: (@) list)) != 4 | kind=4 - список форм
 lmx_graph_run.lm2	7197	lmx_graph_launch_actual	kind-get	frame fill	no	if: state != 0 && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx | kind=4 - Frame присваивания
 lmx_graph_run.lm2	7231	lmx_graph_application_head	kind-get	path read	no	if: c.lmx_graph_kind(g, target) != 4 | kind=4 - цель головы
-lmx_graph_run.lm2	7269	lmx_graph_fn_pending	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = state\w_sub) && lmx_graph | роль: см. работу функции | kind=4 - Frame fn/sub
+lmx_graph_run.lm2	7269	lmx_graph_fn_pending	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = state\w_sub) && lmx_graph | роль: отложенный fn/sub в блоке | kind=4 - Frame fn/sub
 lmx_graph_run.lm2	7354	lmx_graph_select_whole	kind-get	frame fill	no	if: carry != 0 && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_application_parts(g, raw, @  | kind=4 - применение
 lmx_graph_run.lm2	7413	lmx_graph_pair_written	kind-get	frame fill	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | kind=4 - Frame имени
 lmx_graph_run.lm2	7424	lmx_graph_pair_written	kind-get	frame fill	no	if: c.lmx_graph_kind(g, raw) != 4 | kind=4 - фактический
@@ -597,15 +597,15 @@ lmx_graph_run.lm2	8018	lmx_graph_eval_structural	lmx_graph_scalar_pool	frame fil
 lmx_graph_run.lm2	8070	lmx_graph_structural_diagnosis	kind-get	frame fill	no	if: c.lmx_graph_kind(g, (cast: (@) code)) != 4 | kind=4 - code
 lmx_graph_run.lm2	8093	lmx_graph_structural_diagnosis	lmx_graph_scalar_pool	frame fill	yes	if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0 | пул скаляра формала - int-контракт | лист: да
 lmx_graph_run.lm2	8108	lmx_graph_structural_diagnosis	kind-get	frame fill	no	if: c.lmx_graph_kind(g, target) = 4 && c.lmx_graph_method(g, (cast: (c.Lmx@) target)) = 0 | kind=4 - цель whole
-lmx_graph_run.lm2	8219	lmx_graph_field_structure	kind-get	other	no	int: kind c.lmx_graph_kind(g, field) | роль: см. работу функции | kind поля
-lmx_graph_run.lm2	8220	lmx_graph_field_structure	kind=4	other	no	if: kind = 4 && c.lmx_graph_declaration_place_name(g, field) != 0 | роль: см. работу функции | kind=4 - объявление
-lmx_graph_run.lm2	8222	lmx_graph_field_structure	kind=4	other	no	if: kind = 4 && c.lmx_graph_application_parts(g, field, @ name, 0, 0) != 0 && name != 0 | роль: см. работу функции | kind=4 - применение
-lmx_graph_run.lm2	8224	lmx_graph_field_structure	kind-get	other	no	if: c.lmx_graph_kind(g, callee) != 4 || c.lmx_graph_method(g, (cast: (c.Lmx@) callee)) = 0 | роль: см. работу функции | kind=4 - callee
-lmx_graph_run.lm2	8227	lmx_graph_field_structure	kind=4	other	no	if: kind = 4 | роль: см. работу функции | kind=4 - Structure
-lmx_graph_run.lm2	8229	lmx_graph_field_structure	kind=2	other	yes	if: kind = 2 | роль: см. работу функции | kind=2 - слово-имя | лист: да
-lmx_graph_run.lm2	8230	lmx_graph_field_structure	kind-get	other	no	return: (cast: (int) (c.lmx_graph_kind(g, c.lmx_graph_target(g, lmx_graph_resolve(g, scope | роль: см. работу функции | kind=4 - цель имени
-lmx_graph_run.lm2	8231	lmx_graph_field_structure	kind=5,6,7,8,9	other	no	if: kind = 5 || kind = 6 || kind = 7 || kind = 8 || kind = 9 | роль: см. работу функции | виды 5-9 - ссылки
-lmx_graph_run.lm2	8232	lmx_graph_field_structure	kind-get	other	no	return: (cast: (int) (c.lmx_graph_kind(g, c.lmx_graph_target(g, field)) = 4)) | роль: см. работу функции | kind=4 - цель
+lmx_graph_run.lm2	8219	lmx_graph_field_structure	kind-get	other	no	int: kind c.lmx_graph_kind(g, field) | роль: поле как Structure | kind поля
+lmx_graph_run.lm2	8220	lmx_graph_field_structure	kind=4	other	no	if: kind = 4 && c.lmx_graph_declaration_place_name(g, field) != 0 | роль: поле как Structure | kind=4 - объявление
+lmx_graph_run.lm2	8222	lmx_graph_field_structure	kind=4	other	no	if: kind = 4 && c.lmx_graph_application_parts(g, field, @ name, 0, 0) != 0 && name != 0 | роль: поле как Structure | kind=4 - применение
+lmx_graph_run.lm2	8224	lmx_graph_field_structure	kind-get	other	no	if: c.lmx_graph_kind(g, callee) != 4 || c.lmx_graph_method(g, (cast: (c.Lmx@) callee)) = 0 | роль: поле как Structure | kind=4 - callee
+lmx_graph_run.lm2	8227	lmx_graph_field_structure	kind=4	other	no	if: kind = 4 | роль: поле как Structure | kind=4 - Structure
+lmx_graph_run.lm2	8229	lmx_graph_field_structure	kind=2	other	yes	if: kind = 2 | роль: поле как Structure | kind=2 - слово-имя | лист: да
+lmx_graph_run.lm2	8230	lmx_graph_field_structure	kind-get	other	no	return: (cast: (int) (c.lmx_graph_kind(g, c.lmx_graph_target(g, lmx_graph_resolve(g, scope | роль: поле как Structure | kind=4 - цель имени
+lmx_graph_run.lm2	8231	lmx_graph_field_structure	kind=5,6,7,8,9	other	no	if: kind = 5 || kind = 6 || kind = 7 || kind = 8 || kind = 9 | роль: поле как Structure | виды 5-9 - ссылки
+lmx_graph_run.lm2	8232	lmx_graph_field_structure	kind-get	other	no	return: (cast: (int) (c.lmx_graph_kind(g, c.lmx_graph_target(g, field)) = 4)) | роль: поле как Structure | kind=4 - цель
 lmx_graph_run.lm2	8258	lmx_graph_receiver_opened	kind-get	frame fill	no	if: state = 0 || space = 0 || c.lmx_graph_kind(g, target) != 4 || c.lmx_graph_method(g, (c | kind=4 - цель
 lmx_graph_run.lm2	8263	lmx_graph_receiver_opened	kind-get	frame fill	no	if: n = 0U || c.lmx_graph_kind(g, (cast: (@) list)) != 4 | kind=4 - список форм
 lmx_graph_run.lm2	8525	lmx_graph_launch_structure_values	kind-get	frame fill	no	if: out = 0 || c.lmx_graph_kind(g, (cast: (@) code)) != 4 | kind=4 - code
@@ -635,12 +635,12 @@ lmx_graph_run.lm2	9158	lmx_graph_merge_write	kind-get	path write	yes	if: c.lmx_g
 lmx_graph_run.lm2	9160	lmx_graph_merge_write	lmx_int_store_known	path write	yes	if: c.lmx_int_store_known(cell, number) != 0 | запись int | лист: да
 lmx_graph_run.lm2	9172	lmx_graph_merge_alias	kind-get	builder	no	if: c.lmx_graph_kind(g, place) = 3 | kind=3 - место без значения
 lmx_graph_run.lm2	9174	lmx_graph_merge_alias	kind-get	builder	no	if: c.lmx_graph_kind(g, field) = 3 | kind=3 - поле без значения
-lmx_graph_run.lm2	9197	lmx_graph_field_value	kind-get	other	no	if: c.lmx_graph_kind(g, value) = 6 | роль: см. работу функции | kind=6 - ссылка
-lmx_graph_run.lm2	9199	lmx_graph_field_value	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_count((cast: (c.Lmx@) value)) != 1U | роль: см. работу функции | kind=4 - обёртка
-lmx_graph_run.lm2	9202	lmx_graph_field_value	kind-get	other	yes	kind := c.lmx_graph_kind(g, field) | роль: см. работу функции | kind поля | лист: да
-lmx_graph_run.lm2	9203	lmx_graph_field_value	kind=6	other	no	if: kind = 6 | роль: см. работу функции | kind=6 - ссылка
-lmx_graph_run.lm2	9205	lmx_graph_field_value	kind=4	other	no	if: kind = 4 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_ | роль: см. работу функции | kind=4 - Frame присваивания
-lmx_graph_run.lm2	9207	lmx_graph_field_value	kind=2,1,4	other	yes	if: kind = 2 || ((kind = 1 || kind = 4) && c.lmx_graph_name_of(g, field) = 0) | роль: см. работу функции | kind=2/1 - слово или int поле | лист: да
+lmx_graph_run.lm2	9197	lmx_graph_field_value	kind-get	other	no	if: c.lmx_graph_kind(g, value) = 6 | роль: значение поля по частям | kind=6 - ссылка
+lmx_graph_run.lm2	9199	lmx_graph_field_value	kind-get	other	no	if: c.lmx_graph_kind(g, value) != 4 || c.lmx_graph_count((cast: (c.Lmx@) value)) != 1U | роль: значение поля по частям | kind=4 - обёртка
+lmx_graph_run.lm2	9202	lmx_graph_field_value	kind-get	other	yes	kind := c.lmx_graph_kind(g, field) | роль: значение поля по частям | kind поля | лист: да
+lmx_graph_run.lm2	9203	lmx_graph_field_value	kind=6	other	no	if: kind = 6 | роль: значение поля по частям | kind=6 - ссылка
+lmx_graph_run.lm2	9205	lmx_graph_field_value	kind=4	other	no	if: kind = 4 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_ | роль: значение поля по частям | kind=4 - Frame присваивания
+lmx_graph_run.lm2	9207	lmx_graph_field_value	kind=2,1,4	other	yes	if: kind = 2 || ((kind = 1 || kind = 4) && c.lmx_graph_name_of(g, field) = 0) | роль: значение поля по частям | kind=2/1 - слово или int поле | лист: да
 lmx_graph_run.lm2	9380	lmx_graph_merge_close	kind-get	builder	no	if: c.lmx_graph_kind(g, part) = 4 | kind=4 - часть
 lmx_graph_run.lm2	9388	lmx_graph_merge_close	kind-get	builder	no	if: c.lmx_graph_kind(g, part) = 4 | kind=4 - часть источника
 lmx_graph_run.lm2	9521	lmx_graph_merge_seed_group	kind-get	builder	yes	kind := c.lmx_graph_kind(g, first) | kind поля плана | лист: да
@@ -662,23 +662,23 @@ lmx_graph_run.lm2	9779	lmx_graph_merge_replay	kind-get	builder	no	if: status = 0
 lmx_graph_run.lm2	9784	lmx_graph_merge_replay	kind-get	builder	no	if: status = 0 && (c.lmx_graph_kind(g, leaf_first) != 4 || c.lmx_graph_kind(g, first) = 4  | kind=4 - ветка Structure
 lmx_graph_run.lm2	9788	lmx_graph_merge_replay	lmx_graph_scalar_pool	builder	yes	if: lmx_graph_scalar_pool(g, place) != 0 | пул скаляра места | лист: да
 lmx_graph_run.lm2	9793	lmx_graph_merge_replay	kind-get	builder	yes	if: c.lmx_graph_kind(g, place) = 2 && c.lmx_graph_kind(g, part) = 2 | kind 2/2 - слова | лист: да
-lmx_graph_run.lm2	10035	lmx_graph_place_slot	kind-get	other	yes	kind := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, lmx, i)) | роль: см. работу функции | kind поля | лист: да
-lmx_graph_run.lm2	10036	lmx_graph_place_slot	kind=1,3,5,6,8,9	other	yes	if: (kind = 1 || kind = 3 || kind = 5 || kind = 6 || kind = 8 || kind = 9) && c.lmx_graph_ | роль: см. работу функции | виды 1/3/5/6/8/9 - места | лист: да
-lmx_graph_run.lm2	10049	lmx_graph_own_kind	kind-get	other	yes	int: kind c.lmx_graph_kind(g, value) | роль: см. работу функции | kind значения | лист: да
-lmx_graph_run.lm2	10051	lmx_graph_own_kind	kind-get	other	yes	kind := c.lmx_graph_kind(g, value) | роль: см. работу функции | kind после binding_leaf | лист: да
-lmx_graph_run.lm2	10052	lmx_graph_own_kind	kind=0	other	yes	if: kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0 | роль: см. работу функции | kind=0 - TypeRef массива | лист: да
-lmx_graph_run.lm2	10056	lmx_graph_own_kind	kind=3,8,9	other	no	if: kind = 3 || kind = 8 || kind = 9 | роль: см. работу функции | виды 3/8/9 - ссылки без значения
-lmx_graph_run.lm2	10057	lmx_graph_own_kind	kind-get	other	no	return: c.lmx_graph_kind(g, c.lmx_arena_pointer_void_read(value)) | роль: см. работу функции | kind цели ссылки
-lmx_graph_run.lm2	10058	lmx_graph_own_kind	kind!=4	other	yes	if: kind != 4 | роль: см. работу функции | kind!=4 - вид места (int=1) | лист: да
+lmx_graph_run.lm2	10035	lmx_graph_place_slot	kind-get	other	yes	kind := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, lmx, i)) | роль: слот места по имени | kind поля | лист: да
+lmx_graph_run.lm2	10036	lmx_graph_place_slot	kind=1,3,5,6,8,9	other	yes	if: (kind = 1 || kind = 3 || kind = 5 || kind = 6 || kind = 8 || kind = 9) && c.lmx_graph_ | роль: слот места по имени | виды 1/3/5/6/8/9 - места | лист: да
+lmx_graph_run.lm2	10049	lmx_graph_own_kind	kind-get	other	yes	int: kind c.lmx_graph_kind(g, value) | роль: вид места объявления | kind значения | лист: да
+lmx_graph_run.lm2	10051	lmx_graph_own_kind	kind-get	other	yes	kind := c.lmx_graph_kind(g, value) | роль: вид места объявления | kind после binding_leaf | лист: да
+lmx_graph_run.lm2	10052	lmx_graph_own_kind	kind=0	other	yes	if: kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0 | роль: вид места объявления | kind=0 - TypeRef массива | лист: да
+lmx_graph_run.lm2	10056	lmx_graph_own_kind	kind=3,8,9	other	no	if: kind = 3 || kind = 8 || kind = 9 | роль: вид места объявления | виды 3/8/9 - ссылки без значения
+lmx_graph_run.lm2	10057	lmx_graph_own_kind	kind-get	other	no	return: c.lmx_graph_kind(g, c.lmx_arena_pointer_void_read(value)) | роль: вид места объявления | kind цели ссылки
+lmx_graph_run.lm2	10058	lmx_graph_own_kind	kind!=4	other	yes	if: kind != 4 | роль: вид места объявления | kind!=4 - вид места (int=1) | лист: да
 lmx_graph_run.lm2	10184	lmx_graph_fn_data	kind-get	builder	no	if: g = 0 || state = 0 || (args != 0 && c.lmx_graph_kind(g, (cast: (@) args)) != 4) || (wr | kind=4 - args/written
 lmx_graph_run.lm2	10332	lmx_graph_fn_make	kind-get	builder	no	if: g = 0 || state = 0 || decl = 0 || name = 0 || (args != 0 && c.lmx_graph_kind(g, (cast: | kind=4 - args
 lmx_graph_run.lm2	10334	lmx_graph_fn_make	kind-get	builder	no	if: (body != 0 && c.lmx_graph_kind(g, (cast: (@) body)) != 4) || (written != 0 && c.lmx_gr | kind=4 - body/written
 lmx_graph_run.lm2	10347	lmx_graph_fn_make	kind-get	builder	yes	if: c.lmx_graph_kind(g, result) != 2 && c.lmx_graph_kind(g, result) != 4 | kind=2 - слово-результат | лист: да
 lmx_graph_run.lm2	10363	lmx_graph_fn_make	kind-get	builder	yes	if: c.lmx_graph_kind(g, result) = 2 | kind=2 - слово-результат | лист: да
-lmx_graph_run.lm2	10509	lmx_graph_applies	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, value) != 4 | роль: см. работу функции | kind=4 - запись
-lmx_graph_run.lm2	10752	lmx_graph_description_value	kind-get	other	no	while: c.lmx_graph_kind(g, value) = 4 && c.lmx_graph_name_of(g, value) = 0 && c.lmx_graph_ | роль: см. работу функции | kind=4 - группа
-lmx_graph_run.lm2	10754	lmx_graph_description_value	kind-get	other	yes	kind := c.lmx_graph_kind(g, child) | роль: см. работу функции | kind ребёнка | лист: да
-lmx_graph_run.lm2	10755	lmx_graph_description_value	kind!=2,4	other	yes	if: kind != 2 && kind != 4 | роль: см. работу функции | kind=2 - слово-описание | лист: да
+lmx_graph_run.lm2	10509	lmx_graph_applies	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, value) != 4 | роль: проверка применения (вызов ли) | kind=4 - запись
+lmx_graph_run.lm2	10752	lmx_graph_description_value	kind-get	other	no	while: c.lmx_graph_kind(g, value) = 4 && c.lmx_graph_name_of(g, value) = 0 && c.lmx_graph_ | роль: значение словесного описания | kind=4 - группа
+lmx_graph_run.lm2	10754	lmx_graph_description_value	kind-get	other	yes	kind := c.lmx_graph_kind(g, child) | роль: значение словесного описания | kind ребёнка | лист: да
+lmx_graph_run.lm2	10755	lmx_graph_description_value	kind!=2,4	other	yes	if: kind != 2 && kind != 4 | роль: значение словесного описания | kind=2 - слово-описание | лист: да
 lmx_graph_run.lm2	10787	lmx_graph_receiver_admit	kind-get	frame fill	yes	int: kind c.lmx_graph_kind(g, value) | kind значения | лист: да
 lmx_graph_run.lm2	10788	lmx_graph_receiver_admit	kind-get kind=2,4	frame fill	yes	if: c.lmx_graph_kind(g, formal) = 2 && (kind = 2 || kind = 4) | kind=2/4 - слово или форма | лист: да
 lmx_graph_run.lm2	10790	lmx_graph_receiver_admit	kind-get kind=4	frame fill	no	if: c.lmx_graph_kind(g, formal) = 4 && kind = 4 | kind=4 - Structure формал
@@ -690,50 +690,50 @@ lmx_graph_run.lm2	10951	lmx_graph_receiver_bind	kind-get	frame fill	no	if: c.lmx
 lmx_graph_run.lm2	10961	lmx_graph_receiver_bind	kind-get	frame fill	no	if: c.lmx_graph_kind(g, value) = 4 | kind=4 - Structure
 lmx_graph_run.lm2	10988	lmx_graph_receiver_bind	kind-get	frame fill	yes	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, chosen, slot)) = 2 | лист: да
 lmx_graph_run.lm2	11041	lmx_graph_receiver_make	kind-get	builder	no	if: c.lmx_graph_kind(g, values[slot]) != 4 | kind=4 - части формы
-lmx_graph_run.lm2	11095	lmx_graph_fn_decl_name	kind-get	other	no	if: g = 0 || state = 0 || w_name = 0 || c.lmx_graph_kind(g, (cast: (@) decl)) != 4 | роль: см. работу функции | kind=4 - Frame
-lmx_graph_run.lm2	11100	lmx_graph_fn_decl_name	kind-get	other	no	if: raw != decl && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lm | роль: см. работу функции | kind=4 - whole-дескриптор
-lmx_graph_run.lm2	11106	lmx_graph_fn_decl_name	kind-get	other	yes	if: whole = 0 && n > 1U && c.lmx_graph_kind(g, lmx_graph_description_value(g, c.lmx_graph_ | роль: см. работу функции | kind=2 - слово-имя | лист: да
-lmx_graph_run.lm2	11111	lmx_graph_fn_decl_name	kind-get	other	no	if: whole = 0 && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_ | роль: см. работу функции | kind=4 - Frame имени
-lmx_graph_run.lm2	11135	lmx_graph_fn_written	kind-get	other	no	if: g = 0 || values = 0 || c.lmx_graph_kind(g, (cast: (@) decl)) != 4 | роль: см. работу функции | kind=4 - Frame
+lmx_graph_run.lm2	11095	lmx_graph_fn_decl_name	kind-get	other	no	if: g = 0 || state = 0 || w_name = 0 || c.lmx_graph_kind(g, (cast: (@) decl)) != 4 | роль: письменное имя fn/sub | kind=4 - Frame
+lmx_graph_run.lm2	11100	lmx_graph_fn_decl_name	kind-get	other	no	if: raw != decl && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lm | роль: письменное имя fn/sub | kind=4 - whole-дескриптор
+lmx_graph_run.lm2	11106	lmx_graph_fn_decl_name	kind-get	other	yes	if: whole = 0 && n > 1U && c.lmx_graph_kind(g, lmx_graph_description_value(g, c.lmx_graph_ | роль: письменное имя fn/sub | kind=2 - слово-имя | лист: да
+lmx_graph_run.lm2	11111	lmx_graph_fn_decl_name	kind-get	other	no	if: whole = 0 && c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_ | роль: письменное имя fn/sub | kind=4 - Frame имени
+lmx_graph_run.lm2	11135	lmx_graph_fn_written	kind-get	other	no	if: g = 0 || values = 0 || c.lmx_graph_kind(g, (cast: (@) decl)) != 4 | роль: письменные аргументы fn/sub | kind=4 - Frame
 lmx_graph_run.lm2	11198	lmx_graph_space_declarations_part	kind-get	builder	no	if: c.lmx_graph_kind(g, value) = 4 && (head = state\w_fn || head = state\w_sub) | kind=4 - Frame fn/sub
 lmx_graph_run.lm2	11255	lmx_graph_fn_apply	kind-get	frame fill	no	if: c.lmx_graph_kind(g, (cast: (@) decl)) != 4 || (head != state\w_fn && head != state\w_s | kind=4 - Frame fn/sub
-lmx_graph_run.lm2	11315	lmx_graph_data_reach_next	kind-get	other	no	candidate := (cast: (int) (c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = st | роль: см. работу функции | kind=4 - Frame fn/sub
-lmx_graph_run.lm2	11430	lmx_graph_place_without_value	kind-get	other	no	int: kind c.lmx_graph_kind(g, c.lmx_graph_binding_leaf(g, raw)) | роль: см. работу функции | kind листа места
-lmx_graph_run.lm2	11431	lmx_graph_place_without_value	kind=3,8,9	other	no	return: (cast: (int) (kind = 3 || kind = 8 || kind = 9)) | роль: см. работу функции | виды 3/8/9 - ссылки без значения
+lmx_graph_run.lm2	11315	lmx_graph_data_reach_next	kind-get	other	no	candidate := (cast: (int) (c.lmx_graph_kind(g, raw) = 4 && (head = state\w_fn || head = st | роль: применение отложенного fn/sub | kind=4 - Frame fn/sub
+lmx_graph_run.lm2	11430	lmx_graph_place_without_value	kind-get	other	no	int: kind c.lmx_graph_kind(g, c.lmx_graph_binding_leaf(g, raw)) | роль: место без значения | kind листа места
+lmx_graph_run.lm2	11431	lmx_graph_place_without_value	kind=3,8,9	other	no	return: (cast: (int) (kind = 3 || kind = 8 || kind = 9)) | роль: место без значения | виды 3/8/9 - ссылки без значения
 lmx_graph_run.lm2	11464	lmx_graph_work_autofill	kind-get	frame fill	yes	if: c.lmx_graph_kind(g, cell) = 3 | kind=3 - ссылка на int-ячейку места | лист: да
-lmx_graph_run.lm2	11474	lmx_graph_required_names	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != c.lmx_graph_intern("re | роль: см. работу функции | kind=4 - запись required
-lmx_graph_run.lm2	11478	lmx_graph_required_names	kind-get	other	yes	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, raw, j)) != 2 | роль: см. работу функции | kind=2 - слова-имена | лист: да
-lmx_graph_run.lm2	11517	lmx_graph_written_of	kind-get	other	no	while: up != 0 && c.lmx_graph_kind(g, (cast: (@) up)) = 4 && c.lmx_graph_declaration_recei | роль: см. работу функции | kind=4 - запись модификатора
-lmx_graph_run.lm2	11530	lmx_graph_record_effect	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 | роль: см. работу функции | kind=4 - запись
-lmx_graph_run.lm2	11553	lmx_graph_actual_effect_as	kind-get	other	yes	int: kind c.lmx_graph_kind(g, raw) | роль: см. работу функции | kind фактического | лист: да
-lmx_graph_run.lm2	11554	lmx_graph_actual_effect_as	kind!=4	other	no	if: kind != 4 | роль: см. работу функции | kind=4 - записанная форма
-lmx_graph_run.lm2	11568	lmx_graph_data_effect	kind-get	other	no	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, expression, i)) != 4 | роль: см. работу функции | kind=4 - фактический
-lmx_graph_run.lm2	11582	lmx_graph_computed_structure	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_declaration_place_name(g, raw) != 0 | роль: см. работу функции | kind=4 - применение
-lmx_graph_run.lm2	11594	lmx_graph_primitive_operator	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 | роль: см. работу функции | kind=4 - запись
-lmx_graph_run.lm2	11608	lmx_graph_described_root	kind-get	other	no	while: c.lmx_graph_kind(g, root) = 4 && c.lmx_graph_name_of(g, root) = 0 && c.lmx_graph_co | роль: см. работу функции | kind=4 - группа
-lmx_graph_run.lm2	11610	lmx_graph_described_root	kind-get	other	no	if: c.lmx_graph_kind(g, inner) != 4 | роль: см. работу функции | kind=4 - внутреннее
-lmx_graph_run.lm2	11651	lmx_graph_described_class_of	kind-get	other	no	if: c.lmx_graph_kind(g, root) != 4 | роль: см. работу функции | kind=4 - корень описания
-lmx_graph_run.lm2	11813	lmx_graph_carry_needed	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | роль: см. работу функции | kind=4 - Frame
-lmx_graph_run.lm2	11817	lmx_graph_carry_needed	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_application_parts(g, raw, @ name, @ head,  | роль: см. работу функции | kind=4 - применение
+lmx_graph_run.lm2	11474	lmx_graph_required_names	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != c.lmx_graph_intern("re | роль: имена строки required | kind=4 - запись required
+lmx_graph_run.lm2	11478	lmx_graph_required_names	kind-get	other	yes	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, raw, j)) != 2 | роль: имена строки required | kind=2 - слова-имена | лист: да
+lmx_graph_run.lm2	11517	lmx_graph_written_of	kind-get	other	no	while: up != 0 && c.lmx_graph_kind(g, (cast: (@) up)) = 4 && c.lmx_graph_declaration_recei | роль: письменная запись объявления | kind=4 - запись модификатора
+lmx_graph_run.lm2	11530	lmx_graph_record_effect	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 | роль: эффект записи | kind=4 - запись
+lmx_graph_run.lm2	11553	lmx_graph_actual_effect_as	kind-get	other	yes	int: kind c.lmx_graph_kind(g, raw) | роль: эффект фактического по контракту | kind фактического | лист: да
+lmx_graph_run.lm2	11554	lmx_graph_actual_effect_as	kind!=4	other	no	if: kind != 4 | роль: эффект фактического по контракту | kind=4 - записанная форма
+lmx_graph_run.lm2	11568	lmx_graph_data_effect	kind-get	other	no	if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, expression, i)) != 4 | роль: эффект фактического на формале | kind=4 - фактический
+lmx_graph_run.lm2	11582	lmx_graph_computed_structure	kind-get	other	no	if: c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_declaration_place_name(g, raw) != 0 | роль: вычисляемая Structure по описанию | kind=4 - применение
+lmx_graph_run.lm2	11594	lmx_graph_primitive_operator	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 | роль: встроенный оператор выражения | kind=4 - запись
+lmx_graph_run.lm2	11608	lmx_graph_described_root	kind-get	other	no	while: c.lmx_graph_kind(g, root) = 4 && c.lmx_graph_name_of(g, root) = 0 && c.lmx_graph_co | роль: корень описания (группа) | kind=4 - группа
+lmx_graph_run.lm2	11610	lmx_graph_described_root	kind-get	other	no	if: c.lmx_graph_kind(g, inner) != 4 | роль: корень описания (группа) | kind=4 - внутреннее
+lmx_graph_run.lm2	11651	lmx_graph_described_class_of	kind-get	other	no	if: c.lmx_graph_kind(g, root) != 4 | роль: класс описания вызова | kind=4 - корень описания
+lmx_graph_run.lm2	11813	lmx_graph_carry_needed	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | роль: потребность в carry вызова | kind=4 - Frame
+lmx_graph_run.lm2	11817	lmx_graph_carry_needed	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_application_parts(g, raw, @ name, @ head,  | роль: потребность в carry вызова | kind=4 - применение
 lmx_graph_run.lm2	11849	lmx_graph_declared_abi	lmx_graph_scalar_pool	frame fill	yes	c.LmxPool@: pool lmx_graph_scalar_pool(g, root) | пул скаляра места | лист: да
 lmx_graph_run.lm2	11859	lmx_graph_declared_abi	kind-get	frame fill	no	if: c.lmx_graph_kind(g, root) = 4 | kind=4 - запись объявления
-lmx_graph_run.lm2	11895	lmx_graph_carry_free	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | роль: см. работу функции | kind=4 - Frame присваивания
-lmx_graph_run.lm2	11910	lmx_graph_grouped_name	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 || c.lm | роль: см. работу функции | kind=4 - группа
-lmx_graph_run.lm2	11913	lmx_graph_grouped_name	kind-get	other	yes	if: c.lmx_graph_kind(g, inner) = 2 | роль: см. работу функции | kind=2 - слово внутри группы | лист: да
-lmx_graph_run.lm2	11915	lmx_graph_grouped_name	kind-get	other	no	if: c.lmx_graph_kind(g, inner) != 4 || c.lmx_graph_name_of(g, inner) != 0 | роль: см. работу функции | kind=4 - путь
-lmx_graph_run.lm2	11926	lmx_graph_form_actual	kind-get	other	no	if: raw = 0 || c.lmx_graph_kind(g, raw) != 4 | роль: см. работу функции | kind=4 - запись
+lmx_graph_run.lm2	11895	lmx_graph_carry_free	kind-get	other	no	if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_te | роль: освобождение carry фактических | kind=4 - Frame присваивания
+lmx_graph_run.lm2	11910	lmx_graph_grouped_name	kind-get	other	no	if: state = 0 || c.lmx_graph_kind(g, raw) != 4 || c.lmx_graph_name_of(g, raw) != 0 || c.lm | роль: группа имени | kind=4 - группа
+lmx_graph_run.lm2	11913	lmx_graph_grouped_name	kind-get	other	yes	if: c.lmx_graph_kind(g, inner) = 2 | роль: группа имени | kind=2 - слово внутри группы | лист: да
+lmx_graph_run.lm2	11915	lmx_graph_grouped_name	kind-get	other	no	if: c.lmx_graph_kind(g, inner) != 4 || c.lmx_graph_name_of(g, inner) != 0 | роль: группа имени | kind=4 - путь
+lmx_graph_run.lm2	11926	lmx_graph_form_actual	kind-get	other	no	if: raw = 0 || c.lmx_graph_kind(g, raw) != 4 | роль: форма места среди аргументов | kind=4 - запись
 lmx_graph_run.lm2	11939	lmx_graph_form_record	lmx_graph_value_int	frame fill	yes	if: made = 0 || c.lmx_graph_value_int(g, cell, @ number) != 0 | чтение int-ячейки формы | лист: да
 lmx_graph_run.lm2	11941	lmx_graph_form_record	lmx_graph_int(	frame fill	yes	copy := c.lmx_graph_int(g, number) | int-лист копии формы | лист: да
 lmx_walk_values.lm2	94	lmx_walk_store_int	lmx_int_store_known	path write	yes	if: c.lmx_int_store_known(cell, value) != 0 || c.lmx_graph_ref_store_in(arena, code, slot, | запись int-листа в слот | лист: да
 lmx_walk_values.lm2	209	lmx_walk_load_numeric	lmx_int_value_known	path read	yes	\out := (cast: (size_t) c.lmx_int_value_known(cell)) | чтение int-листа | лист: да
 lmx_walk_values.lm2	243	lmx_walk_store_numeric_into	lmx_int_store_known	path write	yes	if: c.lmx_int_store_known(cell, (cast: (int) value)) != 0 | запись int-листа | лист: да
 lmx_walk_values.lm2	275	lmx_walk_store_numeric_raw	lmx_int_store_known	path write	yes	if: c.lmx_int_store_known(cell, (cast: (int) value)) != 0 | запись int-листа | лист: да
-lmx_walk_values.lm2	605	lmx_walk_values_entry	kind=2	frame fill	no	if: record != 0 && record\kind = 2 | record\kind - вид записи активации
-lmx_walk_values.lm2	1287	lmx_walk_value_load	lmx_int_value_known	other	yes	current_value\number := (cast: (int) c.lmx_int_value_known(storage)) | роль: см. работу функции | чтение int-листа из ячейки | лист: да
-lmx_walk_values.lm2	9535	lmx_walk_eval_result_in	kind=3,!=3	path read	no	if: (work\kind = 3 && lmx_walk_immutable(f, (cast: (@) slot)) != 0) || (work\kind != 3 &&  | work\kind - вид рабочей записи (1 число, 3 слот)
-lmx_walk_values.lm2	9537	lmx_walk_eval_result_in	kind!=1	path read	no	if: work\kind != 1 | work\kind - вид рабочей записи
-lmx_walk_values.lm2	9542	lmx_walk_eval_result_in	kind=3	path read	no	if: work\kind = 3 | work\kind - вид рабочей записи
+lmx_walk_values.lm2	605	lmx_walk_values_entry	not-leaf-kind	frame fill	no	if: record != 0 && record\kind = 2 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_walk_values.lm2	1287	lmx_walk_value_load	lmx_int_value_known	other	yes	current_value\number := (cast: (int) c.lmx_int_value_known(storage)) | роль: загрузка типизированного значения из ячейки | чтение int-листа из ячейки | лист: да
+lmx_walk_values.lm2	9535	lmx_walk_eval_result_in	not-leaf-kind	path read	no	if: (work\kind = 3 && lmx_walk_immutable(f, (cast: (@) slot)) != 0) || (work\kind != 3 &&  | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_walk_values.lm2	9537	lmx_walk_eval_result_in	not-leaf-kind	path read	no	if: work\kind != 1 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_walk_values.lm2	9542	lmx_walk_eval_result_in	not-leaf-kind	path read	no	if: work\kind = 3 | kind - не вид листа: вид записи (работа/Value/активация/P0)
 lmx_walk_values.lm2	9751	lmx_walk_eval_result_in	lmx_int_value_known	path read	yes	a := c.lmx_int_value_known(c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), wholder, in | лист: да
 lmx_walk_values.lm2	9767	lmx_walk_eval_result_in	lmx_int_value_known	path read	yes	return: lmx_walk_value_num(out, c.LMX_TYPE_INT, (cast: (size_t) (c.lmx_int_value_known(lea | лист: да
-lmx_walk_values.lm2	10185	lmx_activation_record_find	kind=2	path read	no	if: record\kind = 2 | record\kind - вид записи активации (2 - запуск)
-lmx_walk_values.lm2	10279	lmx_activation_launch_value	kind!=2	frame fill	no	if: launch = 0 || launch\kind != 2 || launch\frame != (cast: (@) data) | launch\kind - вид записи активации
+lmx_walk_values.lm2	10185	lmx_activation_record_find	not-leaf-kind	path read	no	if: record\kind = 2 | kind - не вид листа: вид записи (работа/Value/активация/P0)
+lmx_walk_values.lm2	10279	lmx_activation_launch_value	not-leaf-kind	frame fill	no	if: launch = 0 || launch\kind != 2 || launch\frame != (cast: (@) data) | kind - не вид листа: вид записи (работа/Value/активация/P0)

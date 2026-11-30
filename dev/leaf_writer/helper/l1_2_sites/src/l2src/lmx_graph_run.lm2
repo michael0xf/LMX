@@ -4955,9 +4955,18 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
     branch := lmx_graph_primitive_branch(g, formal, pool)
     if: branch = 1
         return: lmx_graph_result_receive_as(g, c.LMX_TYPE_FOREIGN, (cast: (@) pool\scalar_abi), out)
-    # L1.2 part 6, rule 3: a kind-10 formal receives through the leaf writer; a value of another
-    # canonical description is the implicit throw convert (the leaf writer's answer passed on).
+    # L1.2 part 6, rule 3 (SPEC §3 applied to formals; OPUS-…-02 decision 1): a value of the
+    # formal's own canonical description (field 3 of both) is admitted through the leaf writer;
+    # any other value has no pair before L1.4 and is refused as today.
     if: c.lmx_graph_kind(g, formal) = 10
+        c.Lmx@: held_description 0
+        size_t: held_size 0U
+        c.Lmx@: source_description 0
+        if: c.lmx_graph_leaf_read(g, formal, @ held_description, @ held_size) != 0
+            return: 4
+        source_description := (cast: (c.Lmx@) out\source_type)
+        if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
+            return: 4
         return: c.lmx_graph_leaf_store(g, formal, out)
     if: branch = 2
         # This field is physically C int. The active language word int can
@@ -5002,8 +5011,9 @@ fn: lmx_graph_primitive_branch (c.LmxGraph@: g; @: formal; c.LmxPool@: pool) int
 # 1 or 0.
 fn: lmx_graph_admit_primitive (c.LmxGraph@: g; c.Lmx@: data; size_t: index) int
     @: formal void lmx_graph_formal_raw(g, data, index)
-    # L1.2 part 6, rule 1: a kind-10 formal admits its row's primitive value.
-    return: (cast: (int) (lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0 || c.lmx_graph_kind(g, formal) = 10))
+    # L1.2 (OPUS-…-02 decision 1): a leaf formal admits no class-(b) primitive; the pair is
+    # refused at selection, as today, until the conversion table (L1.4, step 21.8 (a)).
+    return: (cast: (int) (lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0))
 
 fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; size_t: index; @: raw; c.LmxWalkValue@: out) int
     int: contract lmx_graph_data_contract(g, data, index)
@@ -6399,6 +6409,11 @@ fn: lmx_graph_eval_record (c.LmxGraph@: g; c.Lmx@: scope; @: raw; c.LmxWalkValue
         return: status
     if: c.lmx_graph_kind(g, cell) = 3
         cell := c.lmx_arena_pointer_void_read(cell)
+    # L1.2 part 6, rule 1 (OPUS-…-02 decision 2): a leaf record read as a value record goes as a
+    # present value by the transitional adapter -- the typed result of a call is carried to the
+    # caller with it.
+    if: c.lmx_graph_kind(g, cell) = 10
+        return: c.lmx_graph_leaf_walk_value(g, cell, out)
     if: c.lmx_walk_value_cell(g\arena, cell, out) != c.LMX_WALK_OK
         return: 4
     return: 0
@@ -7865,7 +7880,7 @@ fn: lmx_graph_select_call (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@@: candidates; s
     # clarification of 2026-11-26).
     if: status = 0 && admitted = 1U && count = 1U && whole\present = 0 && lmx_graph_actual_pure(g, expression, 0U) = 0 && lmx_graph_single_candidate(g, scope, expression) != 0
         formal := lmx_graph_formal_raw(g, c.lmx_graph_method_data(g, chosen[0]), taken)
-        if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0 && c.lmx_graph_kind(g, formal) != 10
+        if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0
             return: 3
         ---
     if: admitted > 1U
@@ -8097,7 +8112,7 @@ fn: lmx_graph_eval_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: given_code
         # value one reading alone (the author's clarification of 2026-11-26).
         if: status = 0 && admitted = 1 && lmx_graph_actual_pure(g, expression, 0U) = 0 && lmx_graph_single_candidate(g, scope, expression) != 0
             formal := lmx_graph_formal_raw(g, data, bindings[0])
-            if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0 && c.lmx_graph_kind(g, formal) != 10
+            if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0
                 status := 3
             ---
         # The call of the one admitted pair as written: each actual evaluated once, in written order. The opened pair
@@ -8172,7 +8187,7 @@ fn: lmx_graph_structural_diagnosis (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code;
         status := lmx_graph_pair_structural(g, scope, code, data, expression, @ whole, values, bindings, @ stage, 0, 0)
         if: status = 0 && stage = 0
             formal := lmx_graph_formal_raw(g, data, bindings[0])
-            if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0 && c.lmx_graph_kind(g, formal) != 10
+            if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) = 0
                 status := 3
             ---
         ---

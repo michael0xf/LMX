@@ -8,20 +8,16 @@ predef: "l2src/lmx_arena.h.lm1"
 predef: "l2src/lmx_types.h.lm1"
 predef: "l2src/lmx_walk.h.lm1"
 predef: "l2src/lmx_primitive_profile.h.lm1"
-predef: "l2src/lmx_primitive_profile.lm1"
 include: "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 # The row of the profile named name, or the row count.
 fn: glr_row (@: name char) size_t
-    const: (char@: names c.lmx_primitive_profile_names)
-    size_t: at 0U
     size_t: i 0U
-    while: i < c.lmx_primitive_profile_count
-        if: c.strcmp(names + at, name) = 0
+    while: i < c.lmx_primitive_profile_rows()
+        if: c.strcmp(c.lmx_primitive_profile_name(i), name) = 0
             return: i
-        at := at + c.strlen(names + at) + 1U
         i := i + 1U
-    return: c.lmx_primitive_profile_count
+    return: (cast: (size_t) c.lmx_primitive_profile_rows())
 
 # One case: kind 1 integral (magnitude, negative), 2 floating (text), 3 character (magnitude is the byte). 0 when the
 # answers are the expected ones; the case number otherwise.
@@ -33,7 +29,7 @@ fn: glr_case (int: number; @: name char; int: kind; ullong: magnitude; int: nega
     @: cell void (cast: (@: void) (@ cell_storage))
     @: out char (cast: (@: char) c.calloc(128U, 1U))
     int: answer 0
-    if: out = 0 || row >= c.lmx_primitive_profile_count
+    if: out = 0 || row >= c.lmx_primitive_profile_rows()
         return: number
     abi := c.lmx_primitive_profile_scalar(row)
     if: abi = 0 || c.lmx_primitive_profile_admit(row) = 0 || abi\receive = 0 || abi\text = 0 || abi\align = 0U || abi\align > 16U
@@ -62,15 +58,9 @@ fn: glr_case (int: number; @: name char; int: kind; ullong: magnitude; int: nega
     c.free((cast: (@: void) out))
     return: 0
 
-# The name of row among the NUL-ended names of the profile.
+# The name of row in the profile.
 fn: glr_name (size_t: row) char@
-    const: (char@: names c.lmx_primitive_profile_names)
-    size_t: at 0U
-    size_t: i 0U
-    while: i < row
-        at := at + c.strlen(names + at) + 1U
-        i := i + 1U
-    return: (cast: (char@) (names + at))
+    return: (cast: (char@) c.lmx_primitive_profile_name(row))
 
 # The int cell of field at of a description, or -1.
 fn: glr_number (c.LmxGraph@: graph; c.Lmx@: description; size_t: at) int
@@ -101,7 +91,6 @@ fn: glr_descriptions () int
     c.memset(@ arena, 0, c.sizeof(c.LmxArena))
     if: c.lmx_arena_open(@ arena) != 0
         return: 31
-    const: (char@: cells c.lmx_primitive_profile_cells)
     const: (@: abi c.LmxScalarABI 0)
     size_t: row 0U
     size_t: size 0U
@@ -109,11 +98,11 @@ fn: glr_descriptions () int
     c.Lmx@: description 0
     c.Lmx@: absence 0
     # Every description is requested first, so that the arena holds the ranges before the graph opens over them.
-    while: row < c.lmx_primitive_profile_count
+    while: row < c.lmx_primitive_profile_rows()
         description := c.lmx_types_row_description(@ arena, row)
-        if: cells[row] = 0 && description != 0
+        if: c.lmx_primitive_profile_cell(row) = 0 && description != 0
             return: 32
-        if: cells[row] != 0
+        if: c.lmx_primitive_profile_cell(row) != 0
             if: description = 0 || c.lmx_types_row_description(@ arena, row) != description || c.lmx_types_row_of(description) != row
                 return: 33
             absence := c.lmx_types_uninit_description(@ arena, description)
@@ -121,14 +110,14 @@ fn: glr_descriptions () int
                 return: 34
             ---
         row := row + 1U
-    if: c.lmx_types_row_description(@ arena, c.lmx_primitive_profile_count) != 0
+    if: c.lmx_types_row_description(@ arena, c.lmx_primitive_profile_rows()) != 0
         return: 35
     c.LmxGraph@: graph c.lmx_graph_open(@ arena)
     if: graph = 0
         return: 36
     row := 0U
-    while: row < c.lmx_primitive_profile_count
-        if: cells[row] != 0
+    while: row < c.lmx_primitive_profile_rows()
+        if: c.lmx_primitive_profile_cell(row) != 0
             description := c.lmx_types_row_description(@ arena, row)
             absence := c.lmx_types_uninit_description(@ arena, description)
             abi := c.lmx_primitive_profile_scalar(row)
@@ -167,7 +156,7 @@ fn: glr_descriptions () int
     # int and char are the row descriptions; an Array description names no row.
     if: c.lmx_types_reference(@ arena, c.LMX_TYPE_INT) != c.lmx_types_row_description(@ arena, glr_row("int")) || c.lmx_types_reference(@ arena, c.LMX_TYPE_CHAR) != c.lmx_types_row_description(@ arena, glr_row("char"))
         return: 46
-    if: c.lmx_types_row_of(c.lmx_types_reference(@ arena, c.LMX_TYPE_ARRAY_OF_INT)) != c.lmx_primitive_profile_count
+    if: c.lmx_types_row_of(c.lmx_types_reference(@ arena, c.LMX_TYPE_ARRAY_OF_INT)) != c.lmx_primitive_profile_rows()
         return: 48
     if: c.lmx_graph_close(graph) != 0 || c.lmx_arena_release(@ arena) != 0
         return: 47

@@ -331,12 +331,27 @@ fn: lmx_graph_work_snapshot (c.LmxGraph@: g; c.LmxGraphWork@: row; @: raw) int
         row\cell := copy
         row\loaded := row\loaded | 1
         return: 0
-    # L1.2 part 6, rule 1: a leaf record binds with the walker's value the transitional adapter
-    # builds; the record itself stays the row's cell.
+    # L1.2 part 6, rule 1 (Fable 18, OPUS-…-02): the leaf of a declaration is the source record;
+    # the variable lives in the frame. The row takes its own record -- a copy of the declaration's
+    # leaf made at row open, the pool branch's materialized copy in the leaf world -- so a bare
+    # write changes the frame record and never the declaration's leaf.
     if: c.lmx_graph_kind(g, raw) = 10
         if: c.lmx_graph_leaf_walk_value(g, raw, value) != 0
             return: 4
-        row\cell := raw
+        c.Lmx@: leaf_description 0
+        size_t: leaf_size 0U
+        @: leaf_copy void 0
+        if: c.lmx_graph_leaf_read(g, raw, @ leaf_description, @ leaf_size) != 0
+            return: 4
+        leaf_copy := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), leaf_description)
+        if: leaf_copy = 0
+            return: 4
+        if: value\present != 0
+            if: c.lmx_graph_leaf_store(g, leaf_copy, value) != 0
+                return: 4
+            ---
+        ---
+        row\cell := leaf_copy
         row\loaded := row\loaded | 1
         return: 0
     if: lmx_graph_deferred_kind(g, raw) != 0
@@ -2387,10 +2402,12 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     c.Lmx@: owner code
     @: cell void 0
     @: value void 0
+    @: rhs void 0
     size_t: slot 0U
     size_t: token 0U
     int: number 0
     int: kind 0
+    int: rhs_kind 0
     int: contract 0
     int: status 0
     if: state = 0 || c.lmx_graph_count(statement) != 3U
@@ -2426,6 +2443,33 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     if: kind = 0
         if: name != 0 && mode != 0
             cell := c.lmx_graph_get_in(g, owner, slot)
+        # Fable 19 (SPEC §3, OPUS-…-02): a literal right side is the number atom as built; the
+        # executor knows it and calls the atom entry itself -- the store never guesses. Every
+        # other right side keeps the value path (read, then the leaf writer or the scalar store).
+        rhs := c.lmx_graph_get_in(g, statement, 2U)
+        rhs_kind := c.lmx_graph_kind(g, rhs)
+        if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
+            if: name != 0 && mode != 0
+                if: c.lmx_graph_kind(g, cell) = 10
+                    return: c.lmx_graph_leaf_store_atom(g, cell, rhs)
+                ---
+            ---
+            if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
+                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+            ---
+            # The frame record of a formal given by place_site: the row's cell is the frame's own
+            # copy of the declaration's leaf (work_snapshot), the atom writes it.
+            if: name != 0 && mode = 0
+                c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+                if: active != 0 && active\code = code && active\frame != 0 && token >= active\width
+                    c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
+                    c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
+                    if: drow != 0 && c.lmx_graph_kind(g, drow\cell) = 10
+                        return: c.lmx_graph_leaf_store_atom(g, drow\cell, rhs)
+                    ---
+                ---
+            ---
+        ---
         status := lmx_graph_read_received_value(g, code, c.lmx_graph_get_in(g, statement, 2U), 0, @ value)
         if: status != 0
             return: status

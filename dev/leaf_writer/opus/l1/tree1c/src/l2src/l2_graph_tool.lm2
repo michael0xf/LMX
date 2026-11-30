@@ -136,28 +136,29 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
             return: lm_graph_emit_name_row(g, f, value, local)
         ---
     ---
-    # L1.2 (kind 10, value-less): the record of absence is made again from its absence description -- the description
-    # of its TypeRef (lmx_types_record_reference), emitted as any description -- and a leaf of that description, no value.
-    # A present leaf is made again by the writer from the description of its row and its C literal
+    # L1.2 (kind 10): a leaf is made again by the writer over the description of its row, which the generated program
+    # asks for by the row's word (lmx_graph_leaf_word); the description of absence stays the type family's own, never a
+    # copy. Without a value the writer takes no literal; with one it takes the leaf's C literal
     # (lmx_graph_scalar_typed_text, read back by lmx_graph_literal_read): a leaf of the same row and value.
     if: kind = 10
         c.Lmx@: leaf_ref c.lmx_types_record_reference(g\arena, value)
-        if: leaf_ref != 0 && c.lmx_graph_leaf_absent(leaf_ref) != 0
-            status := lm_graph_emit_node(g, f, (cast: (@) leaf_ref), map, next, @ target)
-            if: status != 0 || target = 0U
-                return: 1
-            ---
-            c.fprintf(f, "        l2_gv%zu: lmx_arena_take_leaf(arena, (cast: (@: Lmx) l2_gv%zu))\n        if: l2_gv%zu = 0\n            return: 1\n", id, target, id)
-            c.snprintf(local, 64U, "l2_gv%zu", id)
-            return: lm_graph_emit_name_row(g, f, value, local)
-        ---
-        if: leaf_ref = 0 || c.lmx_graph_scalar_typed_text(g, value, @ source_word, spelled, 64U) != 0
+        source_word := c.lmx_graph_leaf_word(g, value)
+        if: leaf_ref = 0 || source_word = 0
             return: 1
-        c.fprintf(f, "        LmxScalarLiteral: l2_lit%zu\n        if: lmx_graph_literal_read(", id)
-        lm_graph_emit_quoted(f, spelled)
-        c.fprintf(f, ", %zuU, @ l2_lit%zu) != 0\n            return: 1\n        if: lmx_graph_leaf_write(l2_g, lmx_graph_row_description(l2_g, lmx_graph_intern(", (cast: (size_t) c.strlen(spelled)), id)
-        lm_graph_emit_quoted(f, source_word)
-        c.fprintf(f, ", %zuU)), @ l2_lit%zu, @ l2_gv%zu) != 0\n            return: 1\n        c.free((cast: (@: void) l2_lit%zu\\text))\n", (cast: (size_t) c.strlen(source_word)), id, id, id)
+        if: c.lmx_graph_leaf_absent(leaf_ref) != 0
+            c.fputs("        if: lmx_graph_leaf_write(l2_g, lmx_graph_row_description(l2_g, lmx_graph_intern(", f)
+            lm_graph_emit_quoted(f, source_word)
+            c.fprintf(f, ", %zuU)), 0, @ l2_gv%zu) != 0\n            return: 1\n", (cast: (size_t) c.strlen(source_word)), id)
+        else:
+            if: c.lmx_graph_scalar_typed_text(g, value, @ source_word, spelled, 64U) != 0
+                return: 1
+            c.fprintf(f, "        LmxScalarLiteral: l2_lit%zu\n        if: lmx_graph_literal_read(", id)
+            lm_graph_emit_quoted(f, spelled)
+            c.fprintf(f, ", %zuU, @ l2_lit%zu) != 0\n            return: 1\n        if: lmx_graph_leaf_write(l2_g, lmx_graph_row_description(l2_g, lmx_graph_intern(", (cast: (size_t) c.strlen(spelled)), id)
+            lm_graph_emit_quoted(f, source_word)
+            c.fprintf(f, ", %zuU)), @ l2_lit%zu, @ l2_gv%zu) != 0\n            return: 1\n", (cast: (size_t) c.strlen(source_word)), id, id)
+            c.fprintf(f, "        @: LmxScalarLiteral l2_litp%zu @ l2_lit%zu\n        c.free((cast: (@: void) l2_litp%zu\\text))\n", id, id, id)
+        ---
         c.snprintf(local, 64U, "l2_gv%zu", id)
         return: lm_graph_emit_name_row(g, f, value, local)
     ---

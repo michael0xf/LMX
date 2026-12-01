@@ -1194,6 +1194,151 @@ fn: lm_compiler_emit_profile_full (c.FILE@: out; int: rows; int@: ids; int: head
     return: 0
 end: lm_compiler_emit_profile_full
 
+# 1 when a program part declares a function of name: the converter module defines the receiver.
+fn: lm_compiler_profile_part_defines (const: (c.LmP0Text@: name)) int
+    c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
+    int@: part_loaded_cell (cast: (int@) (@ c.l2_part_loaded))
+    const: (c.LmP0Node@: root)
+    const: (c.LmP0Node@: item)
+    c.LmP0Field@: field 0
+    c.LmP0Field@: first 0
+    int: k 0
+    while: k < part_loaded_cell[0]
+        root := c.lm_p0_document_root((cast: (const: c.LmP0Document@) part_doc_cell[0][k]))
+        field := 0
+        if: root != 0 && root\kind = c.LM_P0_NODE_STRUCTURE && root\as != 0 && root\as\structure != 0
+            field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (root\as\structure\first_field)))
+        ---
+        while: field != 0
+            item := field\value
+            if: c.lm_compiler_decl_type_is(item, "fn") != 0
+                first := c.lm_compiler_decl_name_field(item)
+                if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (first\value\as\atom)), name) != 0
+                    return: 1
+                ---
+            ---
+            field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
+        ---
+        k := k + 1
+    return: 0
+end: lm_compiler_profile_part_defines
+
+# The conversion table `primitive.convert`, projected when it is loaded (the build names convert.lm2 and the converter
+# module as parts; SPEC-L1-4 section 6): for each pair whose two types are rows of the primitive profile, the row
+# numbers, the forbidden flag and the entry -- the address of the pair's ABI adapter, `int (const void*, void*)`, when
+# the pair is allowed, its receiver is a function of a part and both rows carry a scalar C type; else no entry. The
+# adapter reads the source cell, calls the converter and writes the destination cell: an ABI operation of the profile, it
+# holds no conversion rule. With header the prototypes, else the data. 0, or 1.
+fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: header) int
+    int@@: tb_nrow_cell (cast: (int@@) (@ c.l2_tb_nrow))
+    int@@: tb_ncol_cell (cast: (int@@) (@ c.l2_tb_ncol))
+    int@@: tb_cell0_cell (cast: (int@@) (@ c.l2_tb_cell0))
+    char@@@: tbx_name_cell (cast: (char@@@) (@ c.l2_tbx_name))
+    c.LmP0Node@@@: tbx_arg_cell (cast: (c.LmP0Node@@@) (@ c.l2_tbx_arg))
+    c.LmP0Text@: from_name 0
+    c.LmP0Text@: to_name 0
+    c.LmP0Text@: receiver 0
+    c.LmP0Text@: refused 0
+    int: convert_table c.lm_compiler_table_find("primitive.convert")
+    int: from_col 0
+    int: to_col 0
+    int: forbidden_col 0
+    int: receiver_col 0
+    int: count 0
+    int: pair 0
+    int: slot 0
+    int: source 0
+    int: target 0
+    int: n 0
+    int: entries 0
+    int: status 0
+    int@: pairs 0
+    if: convert_table < 0
+        return: 0
+    if: header != 0
+        if: c.fputs("\nprototype:\n    fn: lmx_primitive_convert_count () size_t\n    fn: lmx_primitive_convert_from (size_t: pair) size_t\n    fn: lmx_primitive_convert_to (size_t: pair) size_t\n    fn: lmx_primitive_convert_forbidden (size_t: pair) int\n    fn: lmx_primitive_convert_entry (size_t: pair) @: void\nend: prototype\n", out) < 0
+            return: 1
+        return: 0
+    from_col := c.lm_compiler_table_col(convert_table, "from")
+    to_col := c.lm_compiler_table_col(convert_table, "to")
+    forbidden_col := c.lm_compiler_table_col(convert_table, "forbidden")
+    receiver_col := c.lm_compiler_table_col(convert_table, "receiver")
+    if: from_col < 0 || to_col < 0 || forbidden_col < 0 || receiver_col < 0 || ids = 0 || rows <= 0
+        return: 1
+    count := tb_nrow_cell[0][convert_table]
+    # [from row, to row, forbidden, entry] of each projected pair
+    pairs := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) (count + 1)) * 4U * c.sizeof(c.int)))
+    if: pairs = 0
+        return: 1
+    while: pair < count && status = 0
+        slot := tb_cell0_cell[0][convert_table] + pair * tb_ncol_cell[0][convert_table]
+        pair := pair + 1
+        if: tbx_name_cell[0][slot + from_col] = 0 || tbx_name_cell[0][slot + to_col] = 0 || tbx_name_cell[0][slot + forbidden_col] = 0
+            continue
+        from_name := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + from_col]\as\atom))
+        to_name := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + to_col]\as\atom))
+        refused := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + forbidden_col]\as\atom))
+        source := c.lm_compiler_prim_row(from_name, 0)
+        target := c.lm_compiler_prim_row(to_name, 0)
+        if: source < 0 || target < 0 || source >= rows || target >= rows
+            continue
+        pairs[n * 4] := source
+        pairs[n * 4 + 1] := target
+        pairs[n * 4 + 2] := c.lm_compiler_payload_eq(refused, "1")
+        pairs[n * 4 + 3] := 0
+        if: pairs[n * 4 + 2] = 0 && tbx_name_cell[0][slot + receiver_col] != 0 && ids[source] >= 0 && ids[target] >= 0
+            receiver := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + receiver_col]\as\atom))
+            if: c.lm_compiler_payload_eq(receiver, "None") = 0 && lm_compiler_profile_part_defines(receiver) != 0
+                pairs[n * 4 + 3] := 1
+                if: entries = 0 && c.fputs("\npredef: \"l2src/convert_impl.h.lm1\"\n", out) < 0
+                    status := 1
+                entries := entries + 1
+                if: c.fprintf(out, "\nfn: lmx_primitive_convert_call%d (@: void source; @: void destination) int\n    if: source = 0 || destination = 0\n        return: 1\n    end: if\n    @: LmxScalarType%d from_cell (cast: (@: LmxScalarType%d) source)\n    @: LmxScalarType%d to_cell (cast: (@: LmxScalarType%d) destination)\n    \\to_cell: ", n, ids[source], ids[source], ids[target], ids[target]) < 0
+                    status := 1
+                if: c.fwrite(receiver\data, 1U, receiver\length, out) != receiver\length || c.fprintf(out, "(\\from_cell)\n    return: 0\nend: lmx_primitive_convert_call%d\n", n) < 0
+                    status := 1
+            ---
+        ---
+        n := n + 1
+    ---
+    if: status = 0 && c.fprintf(out, "\nfn: lmx_primitive_convert_count () size_t\n    return: %dU\nend: lmx_primitive_convert_count\n", n) < 0
+        status := 1
+    if: status = 0
+        status := lm_compiler_emit_profile_convert_column(out, pairs, n, 0, "lmx_primitive_convert_from", "size_t")
+    if: status = 0
+        status := lm_compiler_emit_profile_convert_column(out, pairs, n, 1, "lmx_primitive_convert_to", "size_t")
+    if: status = 0
+        status := lm_compiler_emit_profile_convert_column(out, pairs, n, 2, "lmx_primitive_convert_forbidden", "int")
+    if: status = 0
+        status := lm_compiler_emit_profile_convert_column(out, pairs, n, 3, "lmx_primitive_convert_entry", "@: void")
+    c.lm_compiler_xfree((cast: (@) pairs))
+    return: status
+end: lm_compiler_emit_profile_convert
+
+# One generated reading of the projected pairs: column 0 the source row, 1 the destination row, 2 the forbidden flag,
+# 3 the adapter. A pair past the count answers 0 (the row count for the rows, which names no row). 0, or 1.
+fn: lm_compiler_emit_profile_convert_column (c.FILE@: out; int@: pairs; int: n; int: column; const: (char@: name); const: (char@: type_word)) int
+    int: i 0
+    if: c.fprintf(out, "\nfn: %s (size_t: pair) %s\n", name, type_word) < 0
+        return: 1
+    while: i < n
+        if: column < 2 && c.fprintf(out, "    if: pair = %dU\n        return: %dU\n    end: if\n", i, pairs[i * 4 + column]) < 0
+            return: 1
+        if: column = 2 && c.fprintf(out, "    if: pair = %dU\n        return: %d\n    end: if\n", i, pairs[i * 4 + column]) < 0
+            return: 1
+        if: column = 3 && pairs[i * 4 + 3] != 0 && c.fprintf(out, "    if: pair = %dU\n        return: (cast: (@: void) c.lmx_primitive_convert_call%d)\n    end: if\n", i, i) < 0
+            return: 1
+        i := i + 1
+    ---
+    if: column < 2 && c.fputs("    return: lmx_primitive_profile_count\n", out) < 0
+        return: 1
+    if: column >= 2 && c.fputs("    return: 0\n", out) < 0
+        return: 1
+    if: c.fprintf(out, "end: %s\n", name) < 0
+        return: 1
+    return: 0
+end: lm_compiler_emit_profile_convert_column
+
 # Generate exact scalar access contracts from the SAME selected source rows.
 # Equal C spellings can share access functions; source descriptions stay distinct.
 # None/void, reference/opaque/callable/descriptor rows have no scalar binding.
@@ -1318,6 +1463,8 @@ fn: lm_compiler_emit_profile_scalar_bindings (int: header) int
         if: status = 0 && lm_compiler_emit_profile_full(out, rows, ids, 0) != 0
             status := 1
     ---
+    if: status = 0 && lm_compiler_emit_profile_convert(out, rows, ids, header) != 0
+        status := 1
     c.lm_compiler_xfree((cast: (@) ids))
     c.lm_compiler_xfree((cast: (@) names))
     c.lm_compiler_xfree((cast: (@) columns))

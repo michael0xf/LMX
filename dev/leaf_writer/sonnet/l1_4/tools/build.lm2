@@ -1331,7 +1331,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("# holds its model and the code number it was made at.\n", f) < 0
         return: 1
-    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    int: ctor\n    size_t: depth\n    size_t: rank\n    @: size_t axes\n    @: Lmx element\n    @: LmxArena holder\n    int: since\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRefRow retired_refs\n    size_t: open_axis\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
+    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    int: ctor\n    size_t: depth\n    size_t: rank\n    @: size_t axes\n    @: Lmx element\n    @: LmxArena holder\n    int: since\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRefRow retired_refs\n    size_t: open_axis\n    # The conversion pairs by their canonical rows (SPEC-L1-4 section 6), made at the first search.\n    @: size_t convert\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
         return: 1
     if: c.fputs("    size_t: free_head\n    @: size_t by_key\n    @: size_t by_model\n", f) < 0
         return: 1
@@ -1369,7 +1369,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("    fn: lmx_types_level (@: LmxArena arena; @: Lmx description; @: int ctor; @: size_t count; @@: size_t axes; @@: Lmx element) int\n    fn: lmx_types_is_description (@: LmxArena arena; @: void value) int\n    fn: lmx_types_deref (@: LmxArena arena; @: Lmx description) @: Lmx\n", f) < 0
         return: 1
-    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n    fn: lmx_types_square (@: LmxArena arena) @: Lmx\n    fn: lmx_types_admits (@: LmxArena arena; @: Lmx want; @: Lmx have) int\n", f) < 0
+    if: c.fputs("    fn: lmx_types_payload_kind (@: Lmx description) int\n    fn: lmx_types_absent_of (@: Lmx description) @: Lmx\n    fn: lmx_types_computed_type (@: LmxArena arena) @: Lmx\n    fn: lmx_types_declaration (@: LmxArena arena; @: Lmx head) @: Lmx\n    fn: lmx_types_square (@: LmxArena arena) @: Lmx\n    fn: lmx_types_admits (@: LmxArena arena; @: Lmx want; @: Lmx have) int\n    fn: lmx_types_convert_find (@: Lmx from_desc; @: Lmx to_desc; @@: void entry) int\n", f) < 0
         return: 1
     if: c.fputs("end: prototype\n", f) < 0
         return: 1
@@ -2364,7 +2364,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
     char@@: ids_names c.calloc(6U, sizeof(char@))
-    char@@: types_names c.calloc(36U, sizeof(char@))
+    char@@: types_names c.calloc(39U, sizeof(char@))
     char@@: gc_graph_names c.calloc(5U, sizeof(char@))
     char@@: implements_names c.calloc(78U, sizeof(char@))
     char@@: copy_names c.calloc(32U, sizeof(char@))
@@ -3503,6 +3503,9 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     types_names[33] := "lmx_types_declaration"
     types_names[34] := "lmx_types_square"
     types_names[35] := "lmx_types_admits"
+    types_names[36] := "lmx_types_canonical_row"
+    types_names[37] := "lmx_types_convert_table"
+    types_names[38] := "lmx_types_convert_find"
     gc_graph_names[0] := "lmx_gc_note"
     gc_graph_names[1] := "lmx_gc_cells"
     gc_graph_names[2] := "lmx_gc_mark_value"
@@ -3552,7 +3555,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1
     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 36, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 39, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
         return: 1
@@ -4643,7 +4646,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     char@@: frontend_useplan_names c.calloc(149U, sizeof(char@))
     char@@: frontend_lower_names c.calloc(428U, sizeof(char@))
     char@@: frontend_core_names c.calloc(445U, sizeof(char@))
-    char@@: frontend_emit_names c.calloc(308U, sizeof(char@))
+    char@@: frontend_emit_names c.calloc(311U, sizeof(char@))
     char@@: generated c.calloc(90U, sizeof(char@))
     int: k 0
     if: src = 0 || libc_dir = 0 || libc_abi = 0 || own_names = 0 || text_names = 0 || scan_names = 0 || copy_names = 0 || parser_names = 0 || type_names = 0 || receiving_names = 0 || consumer_names = 0 || frontend_names = 0 || frontend_alloc_names = 0 || frontend_value_names = 0 || frontend_view_names = 0 || frontend_context_names = 0 || frontend_type_names = 0 || frontend_coord_names = 0 || frontend_resolve_names = 0 || frontend_intern_names = 0 || frontend_useplan_names = 0 || frontend_lower_names = 0 || frontend_core_names = 0 || frontend_emit_names = 0 || generated = 0 || previous_fe = 0 || file_exists(previous_fe) = 0
@@ -7067,6 +7070,9 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_emit_names[305] := "lm_compiler_emit_unit"
     frontend_emit_names[306] := "lm_compiler_translate_program"
     frontend_emit_names[307] := "lm_compiler_cli_main"
+    frontend_emit_names[308] := "lm_compiler_profile_part_defines"
+    frontend_emit_names[309] := "lm_compiler_emit_profile_convert"
+    frontend_emit_names[310] := "lm_compiler_emit_profile_convert_column"
     generated[0] := "src/l1src/p0.h.lm1"
     generated[1] := "src/l1src/p0_own_state.lm1"
     generated[2] := "src/l1src/own.h.lm1"
@@ -7329,7 +7335,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_emit") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_emit", frontend_emit_names, 308, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_emit", frontend_emit_names, 311, 1) != 0
             return: 1
         ---
     ---

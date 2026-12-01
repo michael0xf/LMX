@@ -26,8 +26,6 @@ L2TestPair	declaration head T: name in the L2 sources (capitalised or c.X)
 L2TestTickFn	declaration head T: name in the L2 sources (capitalised or c.X)
 Lacks	declaration head T: name in the L2 sources (capitalised or c.X)
 Left	declaration head T: name in the L2 sources (capitalised or c.X)
-LmBranch	declaration head T: name in the L2 sources (capitalised or c.X)
-LmMessageThread	declaration head T: name in the L2 sources (capitalised or c.X)
 LmOwnArena	kernel header struct: l1src/p0.h
 LmOwnPtrStack	kernel header struct: l1src/p0.h
 LmP0Diagnostic	kernel header struct: l1src/p0.h

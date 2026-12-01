@@ -3387,6 +3387,29 @@ fn: lmx_graph_binding_leaf (c.LmxGraph@: g; @: raw) @
     return: leaf
 end: lmx_graph_binding_leaf
 
+# The TypeRef sys\typeof answers for the value at address (the book #get-type): the canonical description of its typed
+# record, an absence one included; for a primitive cell without a record -- a code atom, a dense Array's element --, the
+# description of its row, the contract of its place; for a Structure without one, the reference Array `[]@` it is; 0
+# when none: the absence of a type.
+fn: lmx_graph_typeof (c.LmxGraph@: g; @: address) c.Lmx@
+    if: g = 0 || address = 0
+        return: 0
+    c.LmxArena@: arena (cast: (c.LmxArena@) g\arena)
+    c.Lmx@: reference c.lmx_types_record_reference(arena, address)
+    if: reference != 0
+        return: lmx_graph_leaf_canonical(reference)
+    if: lmx_graph_kind(g, address) = 4
+        size_t: open (cast: (size_t) -1)
+        c.Lmx@: universal c.lmx_types_pointer_of(arena, 0, 1U)
+        if: universal = 0
+            return: 0
+        return: c.lmx_types_array_of(arena, universal, @ open, 1U)
+    size_t: row lmx_graph_code_row(c.lmx_type_base(c.lmx_range_type_of(arena, address)))
+    if: row >= c.lmx_primitive_profile_count
+        return: 0
+    return: c.lmx_types_row_description(arena, row)
+end: lmx_graph_typeof
+
 # The form of a Structure that concerns TYPEs: 1 a type description, 2 a computed TYPE record, 3 a declaration whose
 # head is computed -- the application of such a record to its name and values (DESIGN-TYPE-CONSUMER section 5) --, 4
 # a `typeof` Frame; 0 any other value.

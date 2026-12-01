@@ -103,6 +103,14 @@ transport type by `lmx_graph_pointer_transport`).
    - any other value (a call, an expression): leave it; execution composes it.
    Answers: 0 published, 1 stays a carrier, 3 memory, 4 refused. An Array with a value stays a carrier.
 
+8. typeof (the book #get-type): both executors answer a TypeRef, never a type code, where TypeRefs are compared.
+   - `=`: drop the condition `(left_form != 4 || right_form != 4)` (the interpreter's `==` branch before
+     `lmx_graph_eval_value`), so two typeof operands compare their descriptions; the tool did.
+   - the typeof branch of `lmx_graph_eval_value`: answer `lmx_graph_typeof(g, received)` of the operand's value (the
+     `sys\typeof` path to a leaf as today); 0 is the absence of a type.
+   - Left as it is, for Opus: a typeof read as a number still answers the region's code (`lmx_graph_address_type`),
+     which #get-type does not give.
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

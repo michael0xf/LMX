@@ -913,7 +913,7 @@ fn: lm_graph_emit_number (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: hol
             @: second void c.lmx_graph_get_in(g, expression, 2U)
             int: left_form c.lmx_graph_type_form(g, first)
             int: right_form c.lmx_graph_type_form(g, second)
-            if: left_form != 0 && left_form != 3 && right_form != 0 && right_form != 3 && (left_form != 4 || right_form != 4)
+            if: left_form != 0 && left_form != 3 && right_form != 0 && right_form != 3
                 status := lm_graph_emit_operand(g, f, scope, expression, 0U, temps, decl_names, decl_slots, decl_n, @ left)
                 if: status != 0
                     return: status

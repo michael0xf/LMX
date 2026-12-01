@@ -464,7 +464,7 @@ fn: lm_graph_build_return (c.LmxGraph@: g; c.LmP0Trailer@: tail; int: described;
         value := c.lmx_graph_word_of(g, spelling)
         out[0] := value
         return: (cast: (int) (value = 0))
-    return: lm_graph_build_sequence(g, 0, 0, body, spelling, 0, 0, described, out)
+    return: lm_graph_build_sequence(g, 0, 0, body, spelling, 0, 0, described, 0, out)
 
 # The trailer return as the field of result at slot, after the written fields; status stands when it is not 0.
 fn: lm_graph_put_return (c.LmxGraph@: g; c.Lmx@: result; size_t: slot; c.LmP0Trailer@: tail; int: described; int: status) int
@@ -499,7 +499,7 @@ fn: lm_graph_build_return_body (c.LmxGraph@: g; c.LmP0Trailer@: tail; int: descr
 # named structure of its receiver -- fn is its name -- with its arguments; §3.3); an anonymous Structure (head 0) has
 # no name. An operation written as a Frame (`-(2 + 3)`) has no name: lead is its operator word, field 0 as in every
 # expression. The role of the head is the consumers' resolution.
-fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0Structure@: source; char@: head; @: lead; c.LmP0Trailer@: tail; int: described; @@: out) int
+fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0Structure@: source; char@: head; @: lead; c.LmP0Trailer@: tail; int: described; c.Lmx@: declared; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     size_t: capacity (cast: (size_t) (lm_graph_count_active(source) + 1U))
     @@: items void (cast: (@@) c.calloc(capacity, sizeof(@)))
@@ -530,7 +530,7 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
     if: source != 0
         cursor := lm_graph_next_active(lm_graph_p0_first(source))
     # The written name of a declaration is its first argument, not the left operand of its initializer.
-    if: cursor != 0 && (head = state\w_int || head = state\w_at)
+    if: cursor != 0 && (head = state\w_int || head = state\w_at || declared != 0)
         status := lm_graph_build_node(g, 0, scope, lm_graph_p0_value(cursor), described, @ items[count])
         if: status = 0
             count := count + 1U
@@ -545,7 +545,7 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
             here := 1
         if: body_part != 0 && lm_graph_return_tail(tail) != 0U && lm_graph_last_structure(cursor) != 0
             absorbed := 1
-            status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_structure(lm_graph_p0_value(cursor)), 0, 0, tail, described, @ items[count])
+            status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_structure(lm_graph_p0_value(cursor)), 0, 0, tail, described, 0, @ items[count])
             cursor := lm_graph_next_active(lm_graph_p0_next(cursor))
         else:
             status := lm_graph_build_expression(g, scope, @ cursor, 1, @ boundary, here, @ items[count])
@@ -557,7 +557,11 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
         status := lm_graph_build_return_body(g, tail, described, @ items[count])
         count := count + 1U
     if: status = 0
-        result := c.lmx_graph_lmx(g, parent, count + own)
+        if: declared = 0
+            result := c.lmx_graph_lmx(g, parent, count + own)
+        else:
+            result := c.lmx_graph_record(g, c.lmx_types_declaration(g\arena, declared), parent, count + own)
+        ---
         if: result = 0
             status := 1
         if: status = 0 && head != 0 && c.lmx_graph_name_address(g, (cast: (@) result), head) != 0
@@ -585,7 +589,7 @@ fn: lm_graph_build_application (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; @
     @: actuals void 0
     @: op void 0
     c.Lmx@: application 0
-    int: status lm_graph_build_sequence(g, 0, scope, source, 0, 0, 0, 0, @ actuals)
+    int: status lm_graph_build_sequence(g, 0, scope, source, 0, 0, 0, 0, 0, @ actuals)
     if: status != 0
         return: status
     application := c.lmx_graph_lmx(g, parent, 3U)
@@ -707,7 +711,7 @@ fn: lm_graph_build_assignment (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.
     status := lm_graph_build_selector(g, bytes, text_size, @ left)
     if: status != 0
         return: status
-    status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_body(frame), 0, 0, (cast: (c.LmP0Trailer@) frame\trailer), 0, @ rhs)
+    status := lm_graph_build_sequence(g, 0, scope, lm_graph_p0_body(frame), 0, 0, (cast: (c.LmP0Trailer@) frame\trailer), 0, 0, @ rhs)
     if: status != 0
         return: status
     operand := rhs
@@ -1415,10 +1419,20 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     ---
     # A pointer TYPE: a leaf, or the declaration stays written (a ready name, a computation).
     if: name != 0 && c.lmx_graph_type_form(g, reference) != 2 && c.lmx_types_payload_kind(reference) = 2
-        if: field != 0 && lm_graph_next_active(lm_graph_p0_next(field)) != 0
+        if: field = 0 || lm_graph_next_active(lm_graph_p0_next(field)) = 0
+            rejected := lm_graph_build_pointer(g, reference, name, item, out)
+            if: rejected != 0 || out[0] != 0
+                return: rejected
+            ---
+        ---
+        if: lm_graph_declaring(g, frame) = 0
             return: 0
         ---
-        return: lm_graph_build_pointer(g, reference, name, item, out)
+        char@: word lm_graph_p0_name_word(head)
+        if: word = 0
+            return: 1
+        ---
+        return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), word, 0, (cast: (c.LmP0Trailer@) frame\trailer), 0, reference, out)
     ---
     if: bytes[0] = '@' && item != 0
         return: 0
@@ -1467,6 +1481,23 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     ---
     return: 0
 end: lm_graph_build_typed_composition
+
+# 1 when the Frame is written as a declaration of a place with a value, `T: name value`: a colon Frame of a name and the
+# written value -- one field or the fields of one expression, `@int: p @i` --, with no until trailer.
+fn: lm_graph_declaring (c.LmxGraph@: g; c.LmP0Frame@: fr) int
+    c.LmP0Field@: first 0
+    c.LmP0Node@: item 0
+    int: v 0
+    if: g = 0 || fr = 0 || fr\body = 0 || (fr\flags & c.LM_P0_FRAME_COLON) = 0U || lm_graph_until_tail((cast: (c.LmP0Trailer@) fr\trailer)) != 0
+        return: 0
+    if: lm_graph_count_active(lm_graph_p0_body(fr)) < 2U
+        return: 0
+    first := lm_graph_next_active(lm_graph_p0_first(lm_graph_p0_body(fr)))
+    item := lm_graph_p0_value(first)
+    if: item\kind != c.LM_P0_NODE_ATOM || lm_graph_int_literal(lm_graph_p0_atom(item), @ v) != 0
+        return: 0
+    return: 1
+end: lm_graph_declaring
 
 fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0Node@: nd; int: described; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
@@ -1617,11 +1648,18 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
             value := c.lmx_graph_word_of(g, head)
             if: value = 0
                 return: 1
-            return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), 0, value, (cast: (c.LmP0Trailer@) frame\trailer), described, out)
-        return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), head, 0, (cast: (c.LmP0Trailer@) frame\trailer), described, out)
+            return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), 0, value, (cast: (c.LmP0Trailer@) frame\trailer), described, 0, out)
+        c.Lmx@: declared 0
+        if: described = 0 && lm_graph_declaring(g, frame) != 0
+            declared := c.lmx_graph_row_description(g, head)
+            if: declared = 0 && head = state\w_at
+                declared := c.lmx_types_pointer_of(g\arena, 0, 1U)
+            ---
+        ---
+        return: lm_graph_build_sequence(g, parent, scope, lm_graph_p0_body(frame), head, 0, (cast: (c.LmP0Trailer@) frame\trailer), described, declared, out)
     if: nd\kind = c.LM_P0_NODE_STRUCTURE
         source := lm_graph_p0_structure(nd)
-        return: lm_graph_build_sequence(g, parent, scope, source, 0, 0, (cast: (c.LmP0Trailer@) source\trailer), described, out)
+        return: lm_graph_build_sequence(g, parent, scope, source, 0, 0, (cast: (c.LmP0Trailer@) source\trailer), described, 0, out)
     return: 2
 end: lm_graph_build_node
 

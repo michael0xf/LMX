@@ -37,7 +37,7 @@ Not found, or not established:
 
 - `bulk_cleanup_build2.ps1` and `bulk_cleanup_runs.ps1` are not on disk: not in p09, not in helper-ports-20261129 (depth ≤ 3), helper-28nov2-audit-20261128, the build2 top level, or the user temp folder (depth ≤ 5). UNKNOWN location.
 - The keep list the run used is not established. `build2-keep.txt` was last written at 08:56, after both bulk reports (08:34 and 08:39). The other keep files are older (current-config-keep.txt 08:25, current-runs-keep.txt 08:29).
-- Kept but absent: `fable-review-20261129` is named in build2-keep.txt and is not on disk. UNKNOWN cause.
+- Kept but absent: `fable-review-20261129` is named in build2-keep.txt and is not on disk. Resolved by fable_pc (FABLE-HELPER-CODER-WORK-20261201-02): its materials were moved into dev on 29 Nov by Opus's commit 0b437d35b ("Move the v3 design and probe materials from build2 into dev by topic and agent", 12:48, after the keep list was written at 08:56). They are tracked at dev/names_p1_2/fable (REVIEW-P1-2.md, NORM-INVENTORY.md, norm_findings_verified.json) and dev/structural_call/fable. I checked the commit and the tracked paths with git.
 - Not kept, present, and older than the bulk reports: `stage-p0a4-02-wide` (mtime 06:20). So the run did not delete every non-kept folder. Not kept and written later: `closure-p0a402` (12:18) and `stage-p0a4-02-pure` (12:27).
 
 Verdicts for the ten bare folders:
@@ -229,7 +229,7 @@ After 006a6ae33 (in main): by opus, 29–30 Nov: `59867c678` (the P0/MIX A4 chec
 
 ## 9. UNKNOWN
 
-- The cleanup script's location and candidate set; the keep list the run used (build2-keep.txt was written after both bulk reports); whether the ten held unpublished sources; `fable-review-20261129` absent though kept; `stage-p0a4-02-wide` kept by the same run.
+- The cleanup script's location and candidate set; the keep list the run used (build2-keep.txt was written after both bulk reports); whether the ten held unpublished sources; `stage-p0a4-02-wide` kept by the same run. (`fable-review-20261129` is resolved, see section 2.)
 - Where, in main, the refusals for the table's forms sit.
 - The origin of the 32 stage-only unit files with `sizeof(@: void)`.
 - The second copy of `@@: entry void 0` (lmx_graph_run.lm2:7566): the origin commit is not established.

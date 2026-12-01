@@ -427,6 +427,10 @@ fn: lmx_graph_work_snapshot_value (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWa
     if: cell = 0
         return: 4
     row\cell := cell
+    # L1.3: a NUMBER actual fills the row's number with itself.
+    if: value\kind = c.LMX_WALK_VALUE_NUMBER
+        row\number := value\number
+    ---
     row\loaded := row\loaded | 1
     return: 0
 end: lmx_graph_work_snapshot_value
@@ -559,6 +563,11 @@ fn: lmx_graph_work_load (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
         if: current\ref != (cast: (@) row\cell)
             return: 4
         return: 0
+    # L1.3: a kind 1 cell is a code atom or an expression value (class E, SPEC-L1-3 section 1);
+    # frames still hold such cells from copies -- the row's number refreshes from the cell.
+    if: kind = 1
+        return: c.lmx_graph_value_int(g, (cast: (@) row\cell), @ row\number)
+    ---
     return: 0
 end: lmx_graph_work_load
 

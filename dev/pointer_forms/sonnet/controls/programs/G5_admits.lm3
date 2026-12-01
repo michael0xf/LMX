@@ -1,6 +1,6 @@
 # G5_admits: a one-axis value of current length 3 meets [3] (ARRAY_STORAGE.en.md:338-343)
 # Form: b := u
-# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+# Norm: PENDING-AUTHOR (Opus, 1 December: against «наоборот не принимает»); TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
 Case:
     int: seen 0
     Model:

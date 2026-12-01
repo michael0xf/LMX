@@ -224,9 +224,10 @@ admits("G3", MODEL, [THREE, "[]Model: a", "a := m", "data\\seen := length(a) + 3
        "[]Model admits [3]Model")
 refused("G4", MODEL, ["[]Model: u [Model Model]", THREE.replace(" m ", " b "), "b := u"], "b := u",
         "two elements are not [3]Model")
-admits("G5", MODEL, ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b "), "b := u",
-                     "data\\seen := length(b) + 39"], "b := u",
-       "a one-axis value of current length 3 meets [3] (ARRAY_STORAGE.en.md:338-343)")
+case("G5_admits", "b := u", "admits", MODEL,
+     ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b "), "b := u", "data\\seen := length(b) + 39"],
+     "exit 0", "int: seen 42", "PENDING-AUTHOR (Opus, 1 December: against «наоборот не принимает»); " + GEN,
+     "a one-axis value of current length 3 meets [3] (ARRAY_STORAGE.en.md:338-343)")
 admits("G6", [], [MATRIX, "[]int: a", "a := m", "data\\seen := length(a) + 36"], "[]int: a",
        "one open axis admits a flat matrix")
 refused("G7", [], ["[3][2]int: m [[1 2] [3 4] [5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := m"], "b := m",

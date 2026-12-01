@@ -346,6 +346,59 @@ fn: glr_leaves () int
         return: 62
     return: 0
 
+# The int row as every other row, the references to an int leaf and the heads c.X of the table (step L1.3, SPEC-L1-3
+# parts 3 and 4).  0 when every answer is the expected one; the case number (63..74) otherwise.
+fn: glr_places () int
+    c.LmxArena: arena
+    c.memset(@ arena, 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 63
+    c.LmxGraph@: g c.lmx_graph_open(@ arena)
+    if: g = 0
+        return: 64
+    @: five void glr_record(g, "int", "5")
+    @: none void glr_record(g, "int", 0)
+    @: byte void glr_record(g, "u8", "5")
+    int: value 0
+    if: five = 0 || none = 0 || byte = 0 || c.lmx_graph_kind(g, five) != 10 || c.lmx_graph_kind(g, none) != 10
+        return: 65
+    # A computed int is a value of the int row: copied into an int leaf, refused by a record of absence, the implicit
+    # throw convert into another field set.
+    if: c.lmx_graph_leaf_store_int(g, five, 9) != 0 || glr_holds(g, five, "9") = 0 || c.lmx_graph_leaf_store_int(g, none, 9) != 4
+        return: 66
+    if: c.lmx_graph_leaf_store_int(g, byte, 9) != c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT || glr_holds(g, byte, "5") = 0
+        return: 67
+    # An int reference takes the int leaf, with a value or without, and no leaf of another field set.
+    if: c.lmx_graph_target_kind(g, five) != 1 || c.lmx_graph_target_kind(g, none) != 1 || c.lmx_graph_target_kind(g, byte) != 10
+        return: 68
+    if: c.lmx_graph_int_value(g, five, @ value) != 0 || value != 9 || c.lmx_graph_int_value(g, none, @ value) = 0 || c.lmx_graph_int_value(g, byte, @ value) = 0
+        return: 69
+    if: c.lmx_graph_ref_int(g, five) = 0 || c.lmx_graph_ref_int(g, none) = 0 || c.lmx_graph_ref_int(g, byte) != 0
+        return: 70
+    # A c.X head of the table: its own description over the full rows, the head as the leaf's word, a bound of the C
+    # type read back, a value of the same field set copied.
+    int: bad glr_leaf(g, "c.uint8_t", "255U", 0, "255") + glr_leaf(g, "c.uint8_t", "256", 1, "")
+    bad := bad + glr_leaf(g, "c.int8_t", "-128", 0, "-128") + glr_leaf(g, "c.int", "-2147483648", 0, "-2147483648")
+    if: bad != 0
+        return: 71
+    c.Lmx@: door_type c.lmx_graph_row_description(g, c.lmx_graph_intern("c.uint8_t", 9U))
+    c.Lmx@: u8_type c.lmx_graph_row_description(g, c.lmx_graph_intern("u8", 2U))
+    @: door void glr_record(g, "c.uint8_t", "7")
+    if: door_type = 0 || u8_type = 0 || door_type = u8_type || door = 0 || c.lmx_graph_leaf_canonical(door_type) != c.lmx_graph_leaf_canonical(u8_type)
+        return: 72
+    c.LmxWalkValue: given
+    if: c.lmx_graph_leaf_word(g, door) != c.lmx_graph_intern("c.uint8_t", 9U) || c.lmx_graph_leaf_walk_value(g, byte, @ given) != 0 || c.lmx_graph_leaf_store(g, door, @ given) != 0 || glr_holds(g, door, "5") = 0
+        return: 73
+    # `c.FILE: f` is the leaf of absence of its head, as `FILE: f` is.
+    @: stream void glr_record(g, "c.FILE", 0)
+    c.Lmx@: found 0
+    size_t: size 1U
+    if: stream = 0 || c.lmx_graph_kind(g, stream) != 10 || c.lmx_graph_leaf_read(g, stream, @ found, @ size) != 0 || size != 0U || c.lmx_graph_leaf_absent(found) = 0 || c.lmx_graph_leaf_word(g, stream) != c.lmx_graph_intern("c.FILE", 6U)
+        return: 74
+    if: c.lmx_graph_close(g) != 0 || c.lmx_arena_release(@ arena) != 0
+        return: 74
+    return: 0
+
 fn: glr_check () int
     int: failed 0
     ullong: u0 (cast: (ullong) 0)
@@ -412,6 +465,8 @@ fn: glr_check () int
         failed := glr_descriptions()
     if: failed = 0
         failed := glr_leaves()
+    if: failed = 0
+        failed := glr_places()
     if: failed != 0
         return: 100 + failed
     return: 7

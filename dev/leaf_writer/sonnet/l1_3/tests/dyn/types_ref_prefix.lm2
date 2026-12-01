@@ -54,7 +54,7 @@ fn: type_ref_prefix_check () int
     if: c.lmx_graph_write_slot(graph, type_ref, 1U, 0) = 0 || c.lmx_graph_get_in(graph, type_ref, 1U) != int_ref
         return: 116
     ---
-    if: c.lmx_graph_assign_int(graph, type_ref, 2U, 2) = 0 || c.lmx_graph_value_int(graph, rank_value, @ rank) != 0 || rank != 1
+    if: c.lmx_graph_leaf_store_int(graph, c.lmx_graph_get_in(graph, type_ref, 2U), 2) = 0 || c.lmx_graph_value_int(graph, rank_value, @ rank) != 0 || rank != 1
         return: 118
     ---
     if: c.lmx_graph_close(graph) != 0

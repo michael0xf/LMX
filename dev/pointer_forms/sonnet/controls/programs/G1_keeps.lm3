@@ -1,6 +1,6 @@
 # G1_keeps: admission does not change the place's type
 # Form: [][]int: a
-# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (the place keeps its type)
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8) (the place keeps its type)
 Case:
     int: seen 0
     run:

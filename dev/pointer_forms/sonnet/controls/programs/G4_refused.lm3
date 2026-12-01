@@ -1,6 +1,6 @@
 # G4_refused: two elements are not [3]Model
 # Form: b := u
-# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
 Case:
     int: seen 0
     Model:

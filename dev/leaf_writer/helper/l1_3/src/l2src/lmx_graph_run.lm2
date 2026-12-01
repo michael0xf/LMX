@@ -523,6 +523,11 @@ fn: lmx_graph_work_load (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
         if: kind = 1
             status := lmx_graph_eval(g, (cast: (c.Lmx@) active\code), declaration, 1U, c.lmx_graph_count(declaration), @ number)
             if: status = 0
+                # The evaluation may have grown the owner's rows, and grown rows move: the row
+                # is taken again by its index BEFORE the store writes through it
+                # (bind_place_stale_caller: the stale pointer's cell answered a foreign kind
+                # and the store refused).
+                row := owner\rows + at
                 # L1.3: the frame record of the declaration is its leaf copy; the computed value
                 # goes by the frame leaf store (the absent variable takes its new leaf), and the
                 # leaf stays the row's cell.

@@ -8102,8 +8102,9 @@ fn: lm_p0_lower_types_base (c.LmP0Document@: document; c.LmP0Structure@: structu
     tail\flags := tail\flags | mark
     return: lm_p0_lower_types_splice(structure, after, read)
 
-# A static pointer declaration `@..T: name tail` and its historical spelling `T@..:` use the same internal Frame `@..: name T tail`.
-# The base is an atom for a word or exact name, or the fields P0 reads for a path or group. This pass consumes only declaration heads.
+# A written prefix TYPE head (`@..T: name tail`) is left as written (pf04 stage 5): the TYPE consumer reads the head and the fields stay
+# `name tail`. Its historical spelling `T@..:` is lowered to the internal Frame `@..: name T tail`. The base is an atom for a word or
+# exact name, or the fields P0 reads for a path or group. This pass consumes only the historical declaration heads.
 fn: lm_p0_lower_types_frame (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
     c.LmP0Frame@: frame
     c.LmP0Structure@: body
@@ -8132,42 +8133,19 @@ fn: lm_p0_lower_types_frame (c.LmP0Document@: document; c.LmP0Node@: p0_node) in
     head_size := frame\head\length
     line := p0_node\span\line
     column := p0_node\span\column
+    # A written prefix TYPE stays as written: the one consumer reads its head (pf04 stage 5).
     if: head_size > 1U && head_text[0] = '@'
-        while: base_start < head_size && head_text[base_start] = '@'
-            base_start := base_start + 1U
-        ---
-        # A counted pointer (LMX_grammar 32): the count group `(X)` stays in the run when a plain word is the base, as `@(2)int: p`.
-        if: base_start < head_size && head_text[base_start] = '('
-            size_t: count_end
-            count_end := 0U
-            if: lm_p0_skip_bounded(head_text, head_size, base_start, @ count_end) != 0 && count_end < head_size && lm_p0_is_word_start_byte(head_text[count_end]) != 0
-                base_start := count_end
-            ---
-        ---
-        if: base_start = head_size || head_text[base_start] = '['
-            return: 1
-        ---
-        if: (lm_p0_is_word_start_byte(head_text[base_start]) = 0) && head_text[base_start] != 96
-            return: 1
-        ---
-        if: lm_p0_split_base(head_text + base_start, head_size - base_start, @ base_end, @ base_kind) = 0 || base_start + base_end != head_size
-            return: 1
-        ---
-        if: base_kind = 2 && c.memchr((cast: (const: @) (head_text + base_start)), '[', base_end) != 0
-            return: 1
-        ---
-        run_size := base_start
-    else:
-        class := lm_p0_lower_types_head(head_text, head_size, @ base_end, @ base_kind)
-        if: class = 0
-            return: 1
-        if: class = 2
-            lm_p0_set_diagnostic(document, 34, line, column, "the array type in a head waits for the answer of the author")
-            return: 0
-        ---
-        run_start := base_end
-        run_size := head_size - run_start
+        return: 1
     ---
+    class := lm_p0_lower_types_head(head_text, head_size, @ base_end, @ base_kind)
+    if: class = 0
+        return: 1
+    if: class = 2
+        lm_p0_set_diagnostic(document, 34, line, column, "the array type in a head waits for the answer of the author")
+        return: 0
+    ---
+    run_start := base_end
+    run_size := head_size - run_start
     body := frame\body
     start := body\first_field
     first := lm_p0_lower_types_first_live(start)

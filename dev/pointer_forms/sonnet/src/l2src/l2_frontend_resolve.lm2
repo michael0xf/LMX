@@ -314,10 +314,10 @@ fn: lm_compiler_unit_value_above (const: (c.LmP0Text@: a); const: (c.LmP0Node@: 
             if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(it))), a) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (it\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (it\as\frame)), it) != 0 && lm_compiler_head_absent(a, a, it) != 0
                 return: (cast: (int) (1))
             if: c.lm_compiler_decl_depth(it) = 1
-                g := c.lm_compiler_next_active((cast: (c.LmP0Field@) (it\as\frame\body\first_field)))
+                g := c.lm_compiler_decl_name_field(it)
                 h := 0
                 if: g != 0
-                    h := c.lm_compiler_next_active((cast: (c.LmP0Field@) (g\next)))
+                    h := c.lm_compiler_decl_value_field(g)
                 if: g != 0 && h != 0 && g\value != 0 && h\value != 0 && g\value\kind = c.LM_P0_NODE_ATOM && h\value\kind = c.LM_P0_NODE_ATOM && g\value\as != 0 && h\value\as != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (g\value\as\atom)), a) != 0 && lm_compiler_unit_defines_struct((cast: (const: c.LmP0Text@) (h\value\as\atom)), it) != 0
                     return: (cast: (int) (1))
                 ---
@@ -449,12 +449,12 @@ fn: lm_compiler_unit_declares (const: (c.LmP0Text@: name); const: (c.LmP0Node@: 
             # K03 S5: receive declares the name it binds (its contract, l2_receive_msg_shape, one name or two).
             if: c.lm_compiler_receive_msg_shape(item, @ bound, 0) = 0 && c.lm_compiler_text_same(bound, name) != 0
                 return: (cast: (int) (1))
-            first := c.lm_compiler_next_active((cast: (c.LmP0Field@) (item\as\frame\body\first_field)))
+            first := c.lm_compiler_decl_name_field(item)
             # A declaration's name is its first argument, including flat
             # `@: name Requirement`. A nested `@: Requirement: name` carries
             # that name inside the sole receiver argument instead.
             if: c.lm_compiler_decl_depth(item) != 0 && first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_FRAME && first\value\as != 0 && first\value\as\frame != 0 && first\value\as\frame\body != 0
-                first := c.lm_compiler_next_active((cast: (c.LmP0Field@) (first\value\as\frame\body\first_field)))
+                first := c.lm_compiler_frame_first_active((cast: (const: c.LmP0Node@) (first\value)))
             ---
             if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM && first\value\as != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (first\value\as\atom)), name) != 0
                 if: (c.lm_compiler_prim_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))) != 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))) < 0) || c.lm_compiler_predef_receiver((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))) != 0 || c.lm_compiler_decl_depth(item) != 0

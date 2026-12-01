@@ -1,0 +1,2 @@
+fn: ctl_two (@int: a; @@char: b) int
+    return: 0

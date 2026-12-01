@@ -1,0 +1,10 @@
+program	function	outcome	must	must not
+f_ptr	ctl_ptr	ok	^fn: ctl_ptr \(@: char l2_p0_0_s\) int$	
+f_depth	ctl_depth	ok	^fn: ctl_depth \(@@: int l2_p0_0_p\) int$	
+f_count	ctl_count	ok	^fn: ctl_count \(@@: int l2_p0_0_p\) int$	
+f_const	ctl_const	ok	^fn: ctl_const \(const: @\(char l2_p0_0_s\)\) int$	
+f_foreign	ctl_foreign	ok	^fn: ctl_foreign \(@: Lmx l2_p0_0_m\) int$	
+f_postfix	ctl_postfix	ok	^fn: ctl_postfix \(@: char l2_p0_0_s\) int$	
+f_two	ctl_two	ok	^fn: ctl_two \(@: int l2_p0_0_a; @@: char l2_p0_1_b\) int$	
+f_scalar	ctl_scalar	ok	^fn: ctl_scalar \(int: l2_p0_0_a; size_t: l2_p0_1_n\) int$	
+f_mismatch	ctl_mismatch	refuse: incompatible entry signature		

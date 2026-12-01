@@ -1,0 +1,2 @@
+fn: ctl_ptr (@char: s) int
+    return: 0

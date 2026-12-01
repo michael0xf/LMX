@@ -7148,15 +7148,14 @@ fn: lmx_call_obligation (c.LmxArena@: arena; c.Lmx@: callee; c.Lmx@: caller; c.L
 end: lmx_call_obligation
 
 fn: lmx_walk_body (c.LmxWalkFrame@: f; c.Lmx@: body; size_t: first) int
-    size_t: active 0U
     int: status
     if: f = 0
         return: c.LMX_WALK_INVALID
-    active := f\nwork
+    # L1.3 (Opus #declaration-visibility, Fable 18): the bindings of a body are the activation's places. The block does not
+    # retire the rows it appended: a name is lexical (it is not visible outside the block), and a reached declaration
+    # again in this activation finds its row by its slot (lmx_walk_work_make), keeps its value without a right side and
+    # is assigned with one.
     status := lmx_walk_body_in(f, body, first)
-    # Only the reached block's appended bindings leave scope. Existing rows
-    # retain their mutated Values, and cached scratch rows can be reused.
-    f\nwork := active
     return: status
 end: lmx_walk_body
 
@@ -10070,21 +10069,8 @@ fn: lmx_walk_eval_result_in (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: ou
     if: op = c.LMX_WALK_OP_CONTINUE
         return: c.LMX_WALK_CONTINUE
     if: op = c.LMX_WALK_OP_UNTIL || op = c.LMX_WALK_OP_WHILE || op = c.LMX_WALK_OP_FOR
-        loop_active := f\nwork
-        if: op = c.LMX_WALK_OP_FOR
-            # The emitter places the counter's initializer just before FOR.
-            # Its physical owner is this FOR, so retain it through the body
-            # and increment, then retire this loop's own binding on exit.
-            work := (cast: (c.LmxWalkWork@) f\work)
-            index := 0U
-            while: work != 0 && index < f\nwork
-                if: work\holder = code
-                    loop_active := index
-                    break
-                work := (cast: (c.LmxWalkWork@) work\next)
-                index := index + 1U
-            ---
-        ---
+        # L1.3 (Opus #declaration-visibility): a loop retires none of the bindings of its body or its counter; the
+        # initializer of a FOR assigns its counter again when the FOR is reached again.
         while: going != 0
             if: c.lmx_msg_poll_escape() != 0
                 status := c.LMX_WALK_STOPPED
@@ -10127,12 +10113,6 @@ fn: lmx_walk_eval_result_in (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: ou
                     going := 0
                 ---
             ---
-            if: op = c.LMX_WALK_OP_UNTIL
-                f\nwork := loop_active
-            ---
-        ---
-        if: op = c.LMX_WALK_OP_UNTIL || op = c.LMX_WALK_OP_FOR
-            f\nwork := loop_active
         ---
         return: status
     if: op = c.LMX_WALK_OP_RET

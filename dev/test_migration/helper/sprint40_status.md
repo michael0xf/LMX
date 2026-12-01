@@ -770,3 +770,10 @@ L1.3 ОТПРАВКА В СЛОТ FRAME закрыта: 2ae13702a. Правка 
 (place_type даёт собственный вид — 10 для листа, тест вида стоял до ветви листа); ветви
 листа/Frame теперь до теста вида в store_path_int и path_int_store. Проверки: dedent 0,
 l2_check ok (scratch stage).
+
+L1.3 ПУТЬ В FRAME ПРИНИМАЕТ закрыто: e0f6fc10a. Opus + sonnet по 2ae13702a: отказывал Frame
+только слот (assign_int); путь принимал (store_path_int заменял, path_int_store без теста вида,
+хвост пути eval_assignment шёл в store_path_int) — наблюдаемое сохранить. Три отказа пути
+сняты; замена — новый лист строки головы (helper lmx_graph_frame_path_leaf: binding_leaf +
+row_description головы Frame, take_leaf, leaf_store_int/_atom, replace_leaf), не kind-1 ячейка
+(SPEC-L1-3 §1). Отказ слота в store_field стоит. Проверки: dedent 0, l2_check ok (scratch).

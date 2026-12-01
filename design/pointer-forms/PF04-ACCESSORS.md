@@ -23,6 +23,13 @@ a Frame answers 0 (as `lm_compiler_frame_head` does).
 | `fn: lm_compiler_sig_args_field (const: (c.LmP0Node@: sig)) @c.LmP0Field` | the args field of a signature, its first active field | the args read in `lm_compiler_t7_take_sig` |
 | `fn: lm_compiler_sig_result_text (const: (c.LmP0Node@: sig)) const: c.LmP0Text@` | the result atom text when the result field, its value and the value's data are present, else 0 | the result presence test and the atom passed to `lm_compiler_ret_type_word` |
 
+| `fn: lm_compiler_decl_head_name (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@` | the written head, 0 for no Frame; compared with names, never reinterpreted | a `frame\head` read as a name where it can reach a TYPE head (Opus, 1 December) |
+| `fn: lm_compiler_app_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@` | the head `lm_compiler_app_head` answers, read as a TYPE or qualifier word | the TYPE and qualifier uses of `lm_compiler_app_head` |
+| `fn: lm_compiler_frame_type_word (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@` | the head of a Frame pointer read as a TYPE word | a TYPE read of `frame\head` where no node is at hand |
+| `fn: lm_compiler_frame_head_name (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@` | the written head of a Frame pointer, compared with names, never reinterpreted | the name read of `frame\head` where no node is at hand and it can reach a TYPE head |
+
+A TYPE use and a name use never share an accessor: the last step changes the inside of the TYPE ones only.
+
 A site that takes the TYPE itself takes it from the answering function the table names
 (`DIRECT-TYPE-READS.tsv`, column `nearest_answering_function`) when that gives the same value for every input; where it
 would not, add no new meaning: report the site.

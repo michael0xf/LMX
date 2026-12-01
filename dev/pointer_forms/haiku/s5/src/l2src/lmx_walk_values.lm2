@@ -10040,6 +10040,9 @@ fn: lmx_walk_eval_result_in (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: ou
         if: status != c.LMX_WALK_OK
             return: status
         return: lmx_walk_value_unary(op, @ value, out)
+    # NIL-ITEM section 3 (Haiku, the walker): a comparison with the word nil answers by presence (lmx_walk_nil_compare).
+    if: op = c.LMX_WALK_OP_EQ && code_fields\size = 3U && (lmx_walk_node(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 1U)) = c.LMX_WALK_OP_NIL || lmx_walk_node(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 2U)) = c.LMX_WALK_OP_NIL)
+        return: lmx_walk_nil_compare(f, (cast: (@) code), out)
     if: op = c.LMX_WALK_OP_ADD || op = c.LMX_WALK_OP_SUB || op = c.LMX_WALK_OP_MUL || op = c.LMX_WALK_OP_DIV || op = c.LMX_WALK_OP_MOD || op = c.LMX_WALK_OP_LT || op = c.LMX_WALK_OP_EQ || op = c.LMX_WALK_OP_BAND || op = c.LMX_WALK_OP_BOR || op = c.LMX_WALK_OP_BXOR || op = c.LMX_WALK_OP_SHL || op = c.LMX_WALK_OP_SHR
         status := lmx_walk_eval(f, c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), code, 1U), @ value)
         if: status != c.LMX_WALK_OK
@@ -10212,6 +10215,62 @@ fn: lmx_walk_eval_result (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: out) 
     status := lmx_walk_eval_result_in(f, operand, out)
     c.lmx_execution_roots_restore(arena, roots_mark)
     return: status
+
+# NIL-ITEM section 3 (Haiku, the walker): the presence of one operand of a comparison with nil, 1 when it has no value.  A
+# formal of the frame is asked by its own presence (the value the walker passes to the callee), so an absent formal is
+# neither placed nor read.  Any other operand is evaluated: an absent leaf (lmx_walk_leaf_take) and an absent foreign
+# cell (lmx_walk_value_load) answer cleared, with present 0, before any byte is read.
+fn: lmx_walk_nil_absent (c.LmxWalkFrame@: f; @: operand; int@: absent) int
+    c.LmxWalkValue: value
+    c.LmxWalkValue@: input 0
+    size_t: index 0U
+    int: status c.LMX_WALK_OK
+    if: f = 0 || operand = 0 || absent = 0
+        return: c.LMX_WALK_INVALID
+    if: lmx_walk_node(f, operand) = c.LMX_WALK_OP_ARG
+        index := c.lmx_size_value_known(c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), (cast: (c.Lmx@) operand), 1U))
+        if: index >= f\nargs || f\argown = 0
+            return: c.LMX_WALK_INVALID
+        input := (cast: (c.LmxWalkValue@) f\argown) + index
+        if: input\present < 0
+            return: c.LMX_WALK_INVALID
+        \absent := (cast: (int) (input\present = 0))
+        return: c.LMX_WALK_OK
+    lmx_walk_value_clear(@ value)
+    status := lmx_walk_eval(f, operand, @ value)
+    if: status != c.LMX_WALK_OK
+        return: status
+    \absent := (cast: (int) (value\present = 0))
+    return: c.LMX_WALK_OK
+end: lmx_walk_nil_absent
+
+# NIL-ITEM section 3 (Haiku, the walker): a comparison with the word nil answers by presence -- 1 when the other operand has
+# no value, 0 when it has one -- and reads nothing of an absent value.  The word nil on both sides is equal.  Reached only
+# from the EQ branch of lmx_walk_eval_result_in.  The word is the walker's op LMX_WALK_OP_NIL: this file does not define it;
+# the shared header and the graph's language words must (the switch).
+fn: lmx_walk_nil_compare (c.LmxWalkFrame@: f; @: code; c.LmxWalkValue@: out) int
+    @: left void 0
+    @: right void 0
+    int: left_nil 0
+    int: right_nil 0
+    int: absent 0
+    int: status c.LMX_WALK_OK
+    if: f = 0 || code = 0 || out = 0
+        return: c.LMX_WALK_INVALID
+    left := (cast: (@) c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), (cast: (c.Lmx@) code), 1U))
+    right := (cast: (@) c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), (cast: (c.Lmx@) code), 2U))
+    left_nil := (cast: (int) (lmx_walk_node(f, left) = c.LMX_WALK_OP_NIL))
+    right_nil := (cast: (int) (lmx_walk_node(f, right) = c.LMX_WALK_OP_NIL))
+    if: left_nil != 0 && right_nil != 0
+        return: lmx_walk_value_num(out, c.LMX_TYPE_INT, 1U)
+    if: left_nil != 0
+        status := lmx_walk_nil_absent(f, right, @ absent)
+    else:
+        status := lmx_walk_nil_absent(f, left, @ absent)
+    if: status != c.LMX_WALK_OK
+        return: status
+    return: lmx_walk_value_num(out, c.LMX_TYPE_INT, (cast: (size_t) absent))
+end: lmx_walk_nil_compare
 
 fn: lmx_walk_eval (c.LmxWalkFrame@: f; @: operand; c.LmxWalkValue@: out) int
     c.LmxWalkValue: result

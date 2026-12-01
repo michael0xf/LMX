@@ -5133,8 +5133,9 @@ fn: lm_compiler_collect_method_body (const: (c.LmP0Node@: fn_node); const: (char
     fr := fn_node\as\frame
     if: c.lm_compiler_frame_head(fn_node, "sub")
         is_sub := 1
+    # A result TYPE written in several fields counts as one part (pf04 stage 2).
     if: fr\body != 0
-        part_count := c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body)))
+        part_count := c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) - c.lm_compiler_fn_result_extra(fn_node)
     if: anon = 0 && is_sub = 0 && part_count != 5 && part_count != 4 && part_count != 3
         return: (cast: (int) (c.lm_compiler_error(path, fn_node, "incompatible entry signature")))
     if: anon != 0 && (is_sub != 0 || part_count != 2)
@@ -5249,24 +5250,36 @@ fn: lm_compiler_collect_method_body (const: (c.LmP0Node@: fn_node); const: (char
     # Return descriptions use the same resolved type contract as inputs and
     # body declarations. A callable-return header keeps its existing semantic
     # signature projection, independent of machine pointer representation.
+    @c.L2TypeContract: result_contract 0
+    @c.LmP0Field: result_after 0
     if: is_sub = 0
         if: c.lm_compiler_frame_head((cast: (const: c.LmP0Node@) (field\value)), "fn") != 0
             if: c.lm_compiler_mad_sig((cast: (const: c.LmP0Node@) (field\value))) = 0
                 return: (cast: (int) (c.lm_compiler_error(path, fn_node, "incompatible entry signature")))
             m_ret_cell[0][m_n_cell[0]] := 16
+            result_contract := c.lm_compiler_contract_type((cast: (@c.LmP0Node) field\value))
+            result_after := c.lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
         else:
-            if: c.lm_compiler_ret_type_node((cast: (const: c.LmP0Node@) (field\value)), @ ty) != 0
+            int: result_status c.lm_compiler_result_read(field, @ result_contract, @ result_after)
+            if: result_status = 3
+                return: (cast: (int) (c.lm_compiler_error(path, (cast: (const: c.LmP0Node@) (field\value)), "out of memory")))
+            if: result_status != 1
+                return: (cast: (int) (c.lm_compiler_error(path, (cast: (const: c.LmP0Node@) (field\value)), c.lm_compiler_type_refusal(result_status))))
+            int: result_ft 0
+            if: c.lm_compiler_contract_formal(result_contract, @ result_ft) != 0 || c.lm_compiler_ret_code_of_formal(result_ft, @ ty) != 0
                 return: (cast: (int) (c.lm_compiler_error(path, (cast: (const: c.LmP0Node@) (field\value)), "unknown type")))
             m_ret_cell[0][m_n_cell[0]] := ty
         ---
     ---
     ret_node := 0
+    @c.LmP0Field: result_field 0
     if: is_sub = 0
         ret_node := field\value
-        k := c.lm_compiler_contract_model(c.lm_compiler_contract_type(ret_node), 1)
+        result_field := field
+        k := c.lm_compiler_contract_model(result_contract, 1)
         if: k >= 0 && c.lm_compiler_nsty_set(m_n_cell[0], 0 - 1, k) != 0
             return: (cast: (int) (c.lm_compiler_error(path, fn_node, "out of memory")))
-        field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
+        field := result_after
     vars := c.lm_compiler_fn_var_source(fn_node)
     if: anon = 0 && is_sub = 0 && part_count = 5
         if: vars = 0
@@ -5283,7 +5296,7 @@ fn: lm_compiler_collect_method_body (const: (c.LmP0Node@: fn_node); const: (char
     ---
     if: anon = 0 && body = 0 && c.lm_compiler_ret_tr(fr) = 0
         bound := 0
-        if: c.lm_compiler_bind_same_unit_forward(fn_node, nm, is_sub, params, ret_node, path, @ bound) != 0
+        if: c.lm_compiler_bind_same_unit_forward(fn_node, nm, is_sub, params, result_field, path, @ bound) != 0
             c.lm_compiler_free_method(m_n_cell[0])
             return: (cast: (int) (1))
         if: bound != 0

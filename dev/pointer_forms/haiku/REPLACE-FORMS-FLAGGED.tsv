@@ -1,29 +1,2 @@
 reason	word	occurrences	first example
-capitalised word after the name, not on the list: type or role?	Missing	4	selfbuild/tests/graph/deferred_reference_places.lm3:43
-capitalised word first (a name or a type?): type or role?	Hw	15	selfbuild/tests/dyn/bound_order_axby.lm2:99
-capitalised word first (a name or a type?): type or role?	Hv	6	selfbuild/tests/dyn/callable_place_fields.lm2:103
-capitalised word first (a name or a type?): type or role?	Hb	3	selfbuild/tests/dyn/callable_place_signature.lm2:217
-capitalised word first (a name or a type?): type or role?	Banana	2	l2src/tests/unit_addr_unknown_type_refused.lm2:12
-capitalised word first (a name or a type?): type or role?	Hq	2	selfbuild/tests/dyn/bound_order_axby.lm2:100
-capitalised word first (a name or a type?): type or role?	Hf	2	selfbuild/tests/dyn/immutable_reached_write.lm2:46
-capitalised word first (a name or a type?): type or role?	Hi	2	selfbuild/tests/dyn/immutable_reached_write.lm2:101
-capitalised word first (a name or a type?): type or role?	Hd	1	selfbuild/tests/dyn/bound_order_axby.lm2:101
-capitalised word first (a name or a type?): type or role?	Ww	1	selfbuild/tests/dyn/bound_typed_reception.lm2:88
-capitalised word first (a name or a type?): type or role?	Hc	1	selfbuild/tests/dyn/callable_place_fields.lm2:81
-capitalised word first (a name or a type?): type or role?	Ho	1	selfbuild/tests/dyn/callable_place_fields.lm2:218
-capitalised word first (a name or a type?): type or role?	Hs	1	selfbuild/tests/dyn/callable_place_signature.lm2:214
-capitalised word first (a name or a type?): type or role?	Hh	1	selfbuild/tests/dyn/callable_place_signature.lm2:215
-capitalised word first (a name or a type?): type or role?	Hu	1	selfbuild/tests/dyn/callable_place_signature.lm2:216
-capitalised word first (a name or a type?): type or role?	Hb2	1	selfbuild/tests/dyn/callable_place_signature.lm2:218
-capitalised word first (a name or a type?): type or role?	Hn	1	selfbuild/tests/dyn/entry_admission_order.lm2:270
-capitalised word first (a name or a type?): type or role?	Hp	1	selfbuild/tests/dyn/entry_admission_order.lm2:271
-capitalised word first (a name or a type?): type or role?	Hx	1	selfbuild/tests/dyn/whole_arguments.lm2:160
-capitalised word first (a name or a type?): type or role?	R1	1	selfbuild/tests/graph/fn_return_forms.lm2:13
-capitalised word first (a name or a type?): type or role?	R2	1	selfbuild/tests/graph/fn_return_forms.lm2:14
-capitalised word first (a name or a type?): type or role?	R3	1	selfbuild/tests/graph/fn_return_forms.lm2:15
-capitalised word first (a name or a type?): type or role?	Number	1	selfbuild/tests/graph/received_assignment_snapshots.lm3:23
-capitalised word first (a name or a type?): type or role?	Literal	1	selfbuild/tests/graph/received_assignment_snapshots.lm3:24
-capitalised word first (a name or a type?): type or role?	Ref	1	selfbuild/tests/graph/sc_reference_keeps_parent.lm3:11
-capitalised word first (a name or a type?): type or role?	Src	1	selfbuild/tests/graph/slot_atom_copy.lm3:26
-capitalised word first (a name or a type?): type or role?	Mixed	1	selfbuild/tests/graph/uninit_reference_merge.lm3:10
 group after or before a prefix: word not on the list and not a size word	Foo	2	l2src/tests/unit_unknown_type.lm2:1

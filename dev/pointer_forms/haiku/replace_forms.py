@@ -541,29 +541,39 @@ class Stats:
 
 
 CAP_DECISIONS = {}
+VALUE_DECISIONS = {}
 
 
 def load_cap_decisions():
     """Opus (c) and (7): the per-file decisions on capitalised words after a single name (CAPWORD-DECISIONS.tsv) and
     first in a line (CAPNAME-DECISIONS.tsv), with their evidence. A decided word is a type in its file only.
-    Decisions other than 'type' (value, out of scope) are not applied."""
+    A decided 'value' word is a name or a place in its file (haiku, 1 Dec): kept there as a role word, not flagged.
+    TYPEPOS decisions are not read as values."""
     CAP_DECISIONS.clear()
+    VALUE_DECISIONS.clear()
     for name in ('CAPWORD-DECISIONS.tsv', 'CAPNAME-DECISIONS.tsv', 'TYPEPOS-DECISIONS.tsv'):
         with open(os.path.join(REPO, 'dev', 'pointer_forms', 'haiku', name), encoding='utf-8') as fh:
             for row in csv.DictReader(fh, delimiter='\t'):
                 if row['decision'] == 'type':
                     CAP_DECISIONS.setdefault(row['path'], set()).add(row['word'])
+                elif row['decision'] == 'value' and name != 'TYPEPOS-DECISIONS.tsv':
+                    VALUE_DECISIONS.setdefault(row['path'], set()).add(row['word'])
 
 
 def process_text(text, path, st, rows):
     extra = [w for w in sorted(CAP_DECISIONS.get(path, ())) if w not in CONCRETE]
     for w in extra:
         CONCRETE[w] = 'per-file decision (Opus (c)) in ' + path
+    values = [w for w in sorted(VALUE_DECISIONS.get(path, ())) if w not in ROLE]
+    for w in values:
+        ROLE[w] = 'per-file value decision (haiku, 1 Dec) in ' + path
     try:
         return process_text_lines(text, path, st, rows)
     finally:
         for w in extra:
             CONCRETE.pop(w, None)
+        for w in values:
+            ROLE.pop(w, None)
 
 
 def process_text_lines(text, path, st, rows):

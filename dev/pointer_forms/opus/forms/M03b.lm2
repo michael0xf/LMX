@@ -1,0 +1,6 @@
+fn: pf_m03 (@int: values; size_t: n) int
+    @size_t: count 0
+    if: n = 0U
+        return: 0
+    return: 1
+end: pf_m03

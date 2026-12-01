@@ -1,0 +1,58 @@
+file	line	function	written_result	verdict	field_read_lines	helper_lines	stored_code_lines	cast_of_result_lines	note
+l2_frontend_context.lm2	2020	lm_compiler_mad_has_return	int	CAST				2024 2026 2029 2035 2037 2041 2044	
+l2_frontend_coords.lm2	349	lm_compiler_own_after_factory_return	int	CAST				357 360 364 369	
+l2_frontend_coords.lm2	1768	lm_compiler_mad_return_point	int	CAST				1774 1777 1779 1781 1785 1789 1790	
+l2_frontend_coords.lm2	1845	lm_compiler_t7_return_stmt	int	CAST				1850 1853 1854	
+l2_frontend_core.lm2	1498	lm_compiler_check_return_literal	int	CAST				1503 1506 1509 1510	
+l2_frontend_core.lm2	1514	lm_compiler_emit_ret_tr	int	CAST				1524 1530 1532 1534 1545 1548 1553 1555 1557 1560 1562 1564 1565	
+l2_frontend_core.lm2	3595	lm_compiler_check_ret_kind	int	CAST				3601 3604 3607 3610 3612 3615 3616	
+l2_frontend_core.lm2	8701	lm_compiler_retained_atom	int	CAST				8706 8709 8711 8713 8715 8716	
+l2_frontend_core.lm2	9556	lm_compiler_mrs_retire_code	int	CAST				9591 9618	
+l2_frontend_core.lm2	10325	lm_compiler_admit_return	int	CAST				10334 10336 10345 10346 10348 10351 10355 10358 10363 10376 10377 10379 10382 10387 10390	
+l2_frontend_core.lm2	15642	lm_compiler_mad_return_confirmed	int	CAST				15648 15650 15654 15658 15662 15665	
+l2_frontend_core.lm2	15699	lm_compiler_held_result_site	int	CAST				15705 15708	
+l2_frontend_core.lm2	15712	lm_compiler_held_result_operands	int	CAST				15719 15725	
+l2_frontend_core.lm2	16179	lm_compiler_t7_take_sig	int	FIELD; HELPER; CAST	16193 16194 16195 16197	16197		16192 16196 16198 16205 16210 16219	the signature frame: its args field, then the result field retf and its atom (passed to ret_type_word)
+l2_frontend_core.lm2	16223	lm_compiler_t7_take_contract	int	CAST				16232 16236 16242	
+l2_frontend_emit.lm2	252	lm_compiler_check_ret_tr	int	CAST				256 259 261 263 265 267 270 274 276 277	
+l2_frontend_emit.lm2	1741	lm_compiler_check_ret_convert	int	STORED; CAST			1742 1744 1750	1745 1751 1753 1754	the stored result class of the method, not the written node
+l2_frontend_emit.lm2	9549	lm_compiler_rw_ret_own	int	CAST				9558 9560 9561 9562 9564 9565	
+l2_frontend_emit.lm2	11882	lm_compiler_rw_ret	int	CAST				11885 11886 11887	
+l2_frontend_emit.lm2	14039	lm_compiler_rw_mad_ret	int	CAST				14045 14047 14049 14050 14051 14052 14053	
+l2_frontend_emit.lm2	14749	lm_compiler_t7_from_return	int	CAST				14750	
+l2_frontend_emit.lm2	16129	lm_compiler_check_return_merge	int	CAST				16134 16136 16138 16139	
+l2_frontend_helpers.lm2	369	lm_compiler_lit_kind_from_ret	int	CAST				371 373 375 377 379 380	
+l2_frontend_helpers.lm2	516	lm_compiler_source_ret_tr	pointer to c.LmP0Structure	CAST				518 520 521	its result is a pointer to the structure type: its own cast lines
+l2_frontend_helpers.lm2	711	lm_compiler_retained_body	int	CAST				712	
+l2_frontend_helpers.lm2	3323	lm_compiler_ret_own	int	CAST				3325 3326	
+l2_frontend_helpers.lm2	3329	lm_compiler_held_result_receive	int	CAST				3332	
+l2_frontend_helpers.lm2	3335	lm_compiler_held_result_span	int	CAST				3338 3340 3342 3344 3345	
+l2_frontend_lower.lm2	1552	lm_compiler_emit_ret_convert	int	CAST				1555 1556	
+l2_frontend_lower.lm2	7735	lm_compiler_return_opaque	int	CAST				7738 7740 7742 7745	
+l2_frontend_lower.lm2	7750	lm_compiler_emit_normal_return_full	int	HELPER; STORED		7778	7779 7798 7822 7823 7827 7828		the stored result formal (ret_ft): its raw code and pointer depth
+l2_frontend_lower.lm2	7856	lm_compiler_emit_return_path	int	CAST				7864 7867	
+l2_frontend_lower.lm2	9462	lm_compiler_cproto_type_ft	int	FIELD	9470 9472 9477 9480 9482 9484 9486 9488 9489 9491				the written TYPE passed in (a parameter), read as a lowered frame and its word; called for result types by cproto_decl_read
+l2_frontend_lower.lm2	9515	lm_compiler_cproto_decl_read	int	FIELD; HELPER	9534 9535	9535 9547			the result node rtf (the field after the parameter group) read as its value, passed to cproto_type_ft
+l2_frontend_lower.lm2	9556	lm_compiler_cproto_param_file	int	HELPER; CAST		9581 9585		9567 9571 9602	the declaration node is passed to cproto_decl_read (its result field)
+l2_frontend_lower.lm2	9607	lm_compiler_cproto_param_ft	int	CAST				9615 9625 9627 9630	
+l2_frontend_lower.lm2	15300	lm_compiler_mad_ret_body_number	int	HELPER; CAST		15306		15304 15307 15308	the body's only field: its written type is read by colon_field_ty
+l2_frontend_lower.lm2	15312	lm_compiler_mad_returns_number	int	HELPER; CAST		15318 15320 15328		15316 15318 15321 15327 15329 15333 15336	mad_ret_body_number on the body and on a return trailer
+l2_frontend_lower.lm2	15654	lm_compiler_mad_held_ret_ty	int	FIELD; HELPER; CAST	15659	15659		15660 15663 15664	the written result node of the held header: its atom passed to ret_type_word
+l2_frontend_lower.lm2	17876	lm_compiler_return_merge	int	CAST				17880 17883 17885 17887 17888	
+l2_frontend_lower.lm2	18131	lm_compiler_emit_return_merge	int	CAST				18141 18143 18145 18146 18147 18148 18150 18152 18154 18156 18157	
+l2_frontend_types.lm2	545	lm_compiler_ret_type_word	int	FIELD; CAST	546 549 552 555 558 561 564 567 573 577 580 583 586 589			547 551 554 557 560 563 566 570 571 575 576 579 582 585 588 590 591	the word parameter is the written TYPE word: its text is compared with each primitive word
+l2_frontend_types.lm2	594	lm_compiler_ret_type_node	int	HELPER; CAST		601		597 600 602 603	the written node rt is passed to contract_type and contract_formal
+l2_frontend_useplan.lm2	2681	lm_compiler_d105_note_return	int	CAST				2684 2685	
+l2_frontend_values.lm2	46	lm_compiler_emit_empty_return	int	CAST				50 51	
+l2_frontend_values.lm2	235	lm_compiler_ret_code_of_formal	int	STORED; CAST			239 251 252 254	253 256 259	the stored result formal code (ft) is read by its raw code and pointer depth, not the written node
+l2_frontend_values.lm2	811	lm_compiler_emit_foreign_return	int	CAST				817 821 822 825 826 828 829	
+l2_frontend_values.lm2	972	lm_compiler_ret_uns	int	STORED; CAST			973 974 976	975 977 978	the stored result class of the method
+l2_frontend_values.lm2	1065	lm_compiler_colon_ret_ty	int	STORED; CAST			1066 1071	1072	the stored result formal of the method (method table), read through formal_raw
+l2_frontend_values.lm2	1192	lm_compiler_ret_ft	int	STORED; CAST			1193 1194	1194	the stored result value type of the method (method table)
+l2_frontend_values.lm2	2400	lm_compiler_sig_ret	int	STORED; CAST			2401 2402	2402	the stored result formal of the method (method table)
+l2_frontend_values.lm2	2858	lm_compiler_mad_is_return	int	CAST				2861 2864 2865	
+l2_frontend_values.lm2	2878	lm_compiler_mad_trailer_return	int	HELPER; CAST		2883 2894		2882 2884 2886 2893 2894	a return trailer frame passed to source_ret_tr: not this method's result
+l2_frontend_values.lm2	3108	lm_compiler_ret_cell_ty	int	HELPER; STORED; CAST		3111	3111 3113 3114 3115 3116 3126 3128 3130 3132 3134 3135	3115 3117 3119 3121 3123 3125 3127 3129 3131 3133 3135 3136	rt is the stored result formal (sig_ret): its class, its scalar row and its pointer depth are read
+l2_frontend_views.lm2	77	lm_compiler_ret_tr	pointer to c.LmP0Structure	HELPER; CAST		85		83 85	its result is a pointer to the structure type: its own cast lines; source_ret_tr reads a return trailer
+p0_parser.lm2	608	lm_p0_return_closes_declaration	int	none					reads node kinds and frame fields of the target only
+p0_parser.lm2	7367	lm_p0_probe_returned_open	size_t	CAST				7368	its result is size_t: its casts are the size_t values of its probe row

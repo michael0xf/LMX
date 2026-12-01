@@ -854,3 +854,13 @@ declared_type по тождеству (lmx_implements :1604) → описанн�
 СТРОКУ — absence даёт её полем 6 (та же развязка, что target_kind и формальные допуски);
 пара сравнивает описания строк. lmx_implements (ядро) не трогал. Проверки: dedent 0,
 l2_check ok (scratch).
+
+L1.3 ОЖИДАНИЕ СТРОКИ И ИДЕНТИЧНОСТЬ ПРАВОПИСАНИЯ ЗАКРЫТЫ: 6c446160f. (graph_call_frames 106)
+work_open_row's хвост row\expected_kind := expected затирал вид записи (10) после leaf/Frame
+store — объявление Frame-формала даёт 1 → первое чтение a — 4 (пробы g1-g8 на инструменте
+lw13j: любой вызов computed-default fn; маршрут interpreter 3 / invoke_value 4 — одна причина).
+Присваивание перенесено в не-листовую ветвь. (graph_call_values 181) admit_value: walk несёт
+SOURCE/ABI строки (leaf_walk → описание строки), тест требует правописание actual (gv_binding
+даёт профильную строку как SOURCE, c.int ABI) — после leaf walk out берёт source_type и
+scalar_abi actual, когда actual их назвал (обе ветви: atom и value); без них — строчные.
+Проверки: dedent 0, l2_check ok (scratch).

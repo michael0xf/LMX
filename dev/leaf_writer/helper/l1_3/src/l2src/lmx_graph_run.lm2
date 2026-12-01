@@ -1138,6 +1138,7 @@ fn: lmx_graph_work_site (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: holder
     int: required lmx_graph_own_kind(g, raw)
     int: filled 0
     int: status 0
+    int: actual 0
     if: frame = 0 || name = 0 || at = 0 || frame\lexical_scope = 0
         return: 3
     if: required = 0
@@ -1219,7 +1220,16 @@ fn: lmx_graph_work_site (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: holder
             ---
         ---
     ---
-    if: lmx_graph_own_kind(g, (cast: (@) row\cell)) != required || (row\expected_kind != 0 && row\expected_kind != required)
+    # L1.3: an int-canonical leaf answers an int-required declaration (the target kind
+    # decides) -- for the cell's own kind and for the row's expectation, which describes
+    # the leaf record itself.
+    actual := lmx_graph_own_kind(g, (cast: (@) row\cell))
+    if: actual = 10 && required = 1 && c.lmx_graph_target_kind(g, (cast: (@) row\cell)) = 1
+        actual := 1
+    ---
+    if: actual != required
+        return: 4
+    if: row\expected_kind != 0 && row\expected_kind != required && row\expected_kind != lmx_graph_own_kind(g, (cast: (@) row\cell))
         return: 4
     return: 0
 end: lmx_graph_work_site
@@ -1423,6 +1433,7 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     c.LmxGraphWork@: rows 0
     c.LmxGraphWork@: row 0
     c.LmxWalkValue@: supplied 0
+    c.LmxWalkValue@: admitted 0
     char@: name 0
     c.LmxPool@: atom_pool 0
     @: atom_cell void 0
@@ -1488,6 +1499,22 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
                 ---
             else:
                 status := lmx_graph_frame_leaf_store(g, row, supplied)
+            ---
+        ---
+        # L1.3: an admission is not an assignment -- the frame place takes the supplied
+        # actual's context (the model, references, referent and profile, and the spelling's
+        # source and ABI when the actual names them); the assignment stores keep theirs.
+        if: status = 0 && supplied != 0
+            admitted := (cast: (c.LmxWalkValue@) (@ row\value))
+            admitted\model := supplied\model
+            admitted\references := supplied\references
+            admitted\referent := supplied\referent
+            admitted\physical_profile := supplied\physical_profile
+            if: supplied\source_type != 0
+                admitted\source_type := supplied\source_type
+            ---
+            if: supplied\scalar_abi != 0
+                admitted\scalar_abi := supplied\scalar_abi
             ---
         ---
     else:
@@ -1969,10 +1996,11 @@ fn: lmx_graph_place_site (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: 
     row := frame\rows + at
     actual := lmx_graph_own_kind(g, (cast: (@) row\cell))
     # L1.3: the cell the computation left is a leaf; an int-required statement takes it
-    # as an int place when its canonical description is the int row's.
+    # as an int place when its canonical description is the int row's. The row's
+    # expectation describes the leaf record itself and stands with it.
     if: actual = 10 && required = 1 && c.lmx_graph_target_kind(g, (cast: (@) row\cell)) = 1
         actual := 1
-    if: actual != required || (row\expected_kind != 0 && actual != row\expected_kind)
+    if: actual != required || (row\expected_kind != 0 && actual != row\expected_kind && row\expected_kind != 10)
         return: 4
     if: at >= (cast: (size_t) -1) - active\width
         return: 4
@@ -9725,7 +9753,9 @@ fn: lmx_graph_frame_leaf_value (c.LmxGraph@: g; c.LmxGraphWork@: row) int
     current\references := prior\references
     current\referent := prior\referent
     current\physical_profile := prior\physical_profile
-    if: prior\source_type != 0
+    # SOURCE carried must name a value's description: a registered description or a row
+    # text; an absence record's description is not one and is not carried.
+    if: prior\source_type != 0 && c.lmx_types_row_of(prior\source_type) < c.lmx_primitive_profile_count
         current\source_type := prior\source_type
     ---
     if: prior\scalar_abi != 0

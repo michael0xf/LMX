@@ -866,6 +866,7 @@ end: lm_compiler_contract_new
 #   `[]`                               kind 1, extent unspecified ((size_t) -1)
 #   `[N]`                              kind 1, extent N
 #   `[](R)`                            R levels of kind 1, extent unspecified
+#   `[]([N M])`                        the sizes Array literal: levels of kind 1, extents N, M
 #   a base: a run of adjacent atoms    kind 0, its word (`Lib\T` one word)
 #   no base (a chain ending in `@`)    kind 0, the word void: the universal reference
 # A constant count or size is obtained here at translation. The answers: 1 a contract; 0 no prefix TYPE here (the
@@ -948,6 +949,8 @@ fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c
     size_t: count 0U
     size_t: i 0U
     llong: value 0
+    size_t@: sizes 0
+    int: listed 0
     int: kind 0
     int: status 0
     if: field = 0
@@ -956,7 +959,18 @@ fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c
     if: c.lm_p0_type_level((cast: (@c.LmP0Field) field), array_chain, @ kind, @ depth, @ operand, @ next) = 0
         return: lm_compiler_type_base(field, out_contract, out_next)
     ---
-    if: operand != 0
+    if: operand != 0 && kind = c.LM_P0_TYPE_RANK
+        sizes := (cast: (size_t@) c.lm_compiler_xmalloc(64U * c.sizeof(c.size_t)))
+        if: sizes = 0
+            return: 3
+        ---
+        status := c.lm_compiler_type_sizes(operand, sizes, @ count)
+        if: status != 0 && status != 1
+            return: status
+        ---
+        listed := status
+    ---
+    if: operand != 0 && listed = 0
         status := c.lm_compiler_type_constant(operand, @ value)
         if: status != 1
             return: status
@@ -1014,6 +1028,9 @@ fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c
         level := inner
         while: i < count && level != 0
             level := lm_compiler_contract_new(1, 0, 0, level)
+            if: level != 0 && listed != 0
+                level\extent := sizes[count - 1U - i]
+            ---
             i := i + 1U
         ---
     ---

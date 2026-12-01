@@ -12224,6 +12224,48 @@ fn: lm_compiler_emit_sig (int: mi) int
     return: lm_compiler_emit_sig_with_position(mi, (cast: (c.long) 0))
 end: lm_compiler_emit_sig
 
+# The out-storage of a status body's normal value, the parameter `l2_out_result`, a pointer to the result's type --
+# after other parameters with its `; `, as the first one without it; a sub has none. 0, or 1.
+fn: lm_compiler_emit_out_result (int: mi; int: first) int
+    c.FILE@@: out_cell (cast: (c.FILE@@) (@ c.l2_out))
+    const: (char@: text 0)
+    size_t: skip 0U
+    int: ret_ty c.lm_compiler_sig_ret(mi)
+    c.L2FrontendScratchChar1024: declaration_own_storage
+    char@: declaration_own (cast: (char@) declaration_own_storage\buffer)
+    c.L2Tx: declaration_tx
+    c.L2Tx@: declaration c.lm_compiler_tx_local(@ declaration_tx, declaration_own, 1024U)
+    if: first != 0
+        skip := 2U
+    if: ret_ty = 1
+        text := "; @: char l2_out_result"
+    if: ret_ty = 2
+        text := "; @: size_t l2_out_result"
+    if: ret_ty = 33
+        text := "; @: unsigned l2_out_result"
+    if: ret_ty = 36
+        text := "; @: ulong l2_out_result"
+    if: ret_ty = 3
+        text := "; @@: char l2_out_result"
+    if: ret_ty = 16
+        text := "; @@: void l2_out_result"
+    if: ret_ty = 35
+        text := "; const: @@(char l2_out_result)"
+    if: ret_ty = 32
+        text := "; @@@: char l2_out_result"
+    if: ret_ty >= 100
+        if: c.lm_compiler_value_decl_text(ret_ty, 1, "l2_out_result", declaration) != 0
+            return: (cast: (int) (1))
+        if: first = 0 && c.fputs("; ", out_cell[0]) < 0
+            return: (cast: (int) (1))
+        return: (cast: (int) (c.fputs(declaration\data, out_cell[0]) < 0))
+    if: c.lm_compiler_ret_uns(mi) = 0 && ret_ty != 1 && ret_ty != 3 && ret_ty != 8 && ret_ty != 16 && ret_ty != 32 && ret_ty != 35 && ret_ty < 100
+        text := "; @: int l2_out_result"
+    if: text != 0 && c.fputs(text + skip, out_cell[0]) < 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (0))
+end: lm_compiler_emit_out_result
+
 fn: lm_compiler_emit_sig_with_position (int: mi; c.long: mark) int
     c.FILE@@: out_cell (cast: (c.FILE@@) (@ c.l2_out))
     int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
@@ -12232,12 +12274,6 @@ fn: lm_compiler_emit_sig_with_position (int: mi; c.long: mark) int
     c.LmP0Node@@@: m_node_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
     int@@: m_throws_cell (cast: (int@@) (@ c.l2_m_throws))
     int: j 0
-    int: ret_ty
-    c.L2FrontendScratchChar1024: declaration_own_storage
-    char@: declaration_own (cast: (char@) declaration_own_storage\buffer)
-    c.L2Tx: declaration_tx
-    c.L2Tx@: declaration c.lm_compiler_tx_local(@ declaration_tx, declaration_own, 1024U)
-    ret_ty := c.lm_compiler_sig_ret(mi)
     if: c.fputs(" (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code; @@: void l2_input_refs; @: LmxWalkValue l2_input_values; @: LmxWalkValue l2_result_context", out_cell[0]) < 0
         return: (cast: (int) (1))
     while: j < m_arity_cell[0][mi]
@@ -12257,25 +12293,7 @@ fn: lm_compiler_emit_sig_with_position (int: mi; c.long: mark) int
         j := j + 1
     # Every ordinary graph body returns only its control status. The normal
     # value has exact typed out-storage, independently of declared exits.
-    if: ret_ty = 1 && c.fputs("; @: char l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 2 && c.fputs("; @: size_t l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 33 && c.fputs("; @: unsigned l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 36 && c.fputs("; @: ulong l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 3 && c.fputs("; @@: char l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 16 && c.fputs("; @@: void l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 35 && c.fputs("; const: @@(char l2_out_result)", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty = 32 && c.fputs("; @@@: char l2_out_result", out_cell[0]) < 0
-        return: (cast: (int) (1))
-    if: ret_ty >= 100 && (c.lm_compiler_value_decl_text(ret_ty, 1, "l2_out_result", declaration) != 0 || c.fprintf(out_cell[0], "; %s", declaration\data) < 0)
-        return: (cast: (int) (1))
-    if: c.lm_compiler_ret_uns(mi) = 0 && ret_ty != 1 && ret_ty != 3 && ret_ty != 8 && ret_ty != 16 && ret_ty != 32 && ret_ty != 35 && ret_ty < 100 && c.fputs("; @: int l2_out_result", out_cell[0]) < 0
+    if: lm_compiler_emit_out_result(mi, 0) != 0
         return: (cast: (int) (1))
     if: m_throws_cell[0] != 0 && m_throws_cell[0][mi] != 0 && c.fputs("; @@: Lmx l2_out_throw", out_cell[0]) < 0
         return: (cast: (int) (1))
@@ -12307,11 +12325,13 @@ fn: lm_compiler_emit_machine_sig (int: mi) int
     c.LmP0Text@@@: m_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_m_name))
     int@: sig_first_cell (cast: (int@) (@ c.l2_sig_first))
     int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
+    int@@: m_throws_cell (cast: (int@@) (@ c.l2_m_throws))
     int: j 0
     int: ret_ty c.lm_compiler_sig_ret(mi)
-    if: m_ret_cell[0][mi] = 8 && c.fputs("sub: ", out_cell[0]) < 0
+    int: raising (cast: (int) (m_throws_cell[0] != 0 && m_throws_cell[0][mi] != 0))
+    if: m_ret_cell[0][mi] = 8 && raising = 0 && c.fputs("sub: ", out_cell[0]) < 0
         return: (cast: (int) (1))
-    if: m_ret_cell[0][mi] != 8 && c.fputs("fn: ", out_cell[0]) < 0
+    if: (m_ret_cell[0][mi] != 8 || raising != 0) && c.fputs("fn: ", out_cell[0]) < 0
         return: (cast: (int) (1))
     if: c.lm_compiler_write_text(out_cell[0], m_name_cell[0][mi]) != 0 || c.fputs(" (", out_cell[0]) < 0
         return: (cast: (int) (1))
@@ -12323,6 +12343,12 @@ fn: lm_compiler_emit_machine_sig (int: mi) int
         j := j + 1
     ---
     sig_first_cell[0] := 0
+    # A raising machine function (SPEC-L1-4 section 5): the normal value goes out through l2_out_result, the return is
+    # the status.
+    if: m_throws_cell[0] != 0 && m_throws_cell[0][mi] != 0
+        if: m_ret_cell[0][mi] != 8 && lm_compiler_emit_out_result(mi, (cast: (int) (m_arity_cell[0][mi] = 0))) != 0
+            return: (cast: (int) (1))
+        return: (cast: (int) (c.fputs(") int", out_cell[0]) < 0))
     if: ret_ty = 1 && c.fputs(") char", out_cell[0]) < 0
         return: (cast: (int) (1))
     if: ret_ty = 2 && c.fputs(") size_t", out_cell[0]) < 0
@@ -12374,6 +12400,10 @@ fn: lm_compiler_emit_machine_method (int: i) int
     c.L2Tx@: dcl c.lm_compiler_tx_local(@ dcl_tx, dcl_own, 1024U)
     const: (char@: cty 0)
     if: lm_compiler_emit_machine_sig(i) != 0 || c.fputs("\n", out_cell[0]) < 0
+        return: (cast: (int) (1))
+    # A raising machine function has no payload: the cell the status writers fill is the body's own.
+    int@@: m_throws_cell (cast: (int@@) (@ c.l2_m_throws))
+    if: m_throws_cell[0] != 0 && m_throws_cell[0][i] != 0 && c.fputs("    @: void l2_machine_throw 0\n    @@: void l2_out_throw @ l2_machine_throw\n", out_cell[0]) < 0
         return: (cast: (int) (1))
     unit_ref_cell[0] := "l2_machine_has_no_unit"
     cur_mi_cell[0] := i
@@ -12526,8 +12556,10 @@ fn: lm_compiler_machine_validate () int
             return: (cast: (int) (c.lm_compiler_error(src_cell[0], m_node_cell[0][i], "a method of a machine module is not a function with a body at its root: it has no graph to hold it")))
         if: c.lm_compiler_m_machine(i) != 0 && m_dyn_cell[0][i] != 0
             return: (cast: (int) (c.lm_compiler_error(src_cell[0], m_node_cell[0][i], "a machine function reads a name of its unit: it has no unit")))
-        if: c.lm_compiler_m_machine(i) != 0 && (c.lm_compiler_throws_declared(i) > 0 || (m_throws_cell[0] != 0 && m_throws_cell[0][i] != 0))
-            return: (cast: (int) (c.lm_compiler_error(src_cell[0], m_node_cell[0][i], "a machine function raises a name: it has no status channel yet")))
+        # A machine function raises only the names it declares (SPEC-L1-4 section 5); an implicit raise in its body has
+        # no declared status and stays refused, an open gap of the plan (machine-throw-payload).
+        if: c.lm_compiler_m_machine(i) != 0 && c.lm_compiler_throws_declared(i) = 0 && m_throws_cell[0] != 0 && m_throws_cell[0][i] != 0
+            return: (cast: (int) (c.lm_compiler_error(src_cell[0], m_node_cell[0][i], "a machine function raises an implicit name: it declares no status channel")))
         if: c.lm_compiler_m_machine(i) != 0 && m_name_cell[0][i]\length >= 3U && c.strncmp(m_name_cell[0][i]\data, "l2_", 3U) = 0
             return: (cast: (int) (c.lm_compiler_error(src_cell[0], m_node_cell[0][i], "a machine function's C name is not l2_, the translator's own")))
         if: c.lm_compiler_m_machine(i) != 0 && c.lm_compiler_nsty_get(i, 0 - 1) >= 0

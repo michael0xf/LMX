@@ -1194,7 +1194,8 @@ fn: lm_compiler_emit_profile_full (c.FILE@: out; int: rows; int@: ids; int: head
     return: 0
 end: lm_compiler_emit_profile_full
 
-# 1 when a program part declares a function of name: the converter module defines the receiver.
+# The converter module's receiver of name among the program parts: 0 none, 1 a function that declares no throws, 2 one
+# that declares them -- it is on the status channel (SPEC-L1-4 section 5).
 fn: lm_compiler_profile_part_defines (const: (c.LmP0Text@: name)) int
     c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
     int@: part_loaded_cell (cast: (int@) (@ c.l2_part_loaded))
@@ -1214,6 +1215,13 @@ fn: lm_compiler_profile_part_defines (const: (c.LmP0Text@: name)) int
             if: c.lm_compiler_decl_type_is(item, "fn") != 0
                 first := c.lm_compiler_decl_name_field(item)
                 if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (first\value\as\atom)), name) != 0
+                    const: (c.LmP0Node@: body c.lm_compiler_fn_body_source(item))
+                    if: body != 0 && body\kind = c.LM_P0_NODE_STRUCTURE && body\as != 0 && body\as\structure != 0
+                        c.LmP0Field@: head c.lm_compiler_next_active((cast: (c.LmP0Field@) (body\as\structure\first_field)))
+                        if: head != 0 && c.lm_compiler_frame_head((cast: (const: c.LmP0Node@) (head\value)), "throws") != 0
+                            return: 2
+                        ---
+                    ---
                     return: 1
                 ---
             ---
@@ -1252,6 +1260,7 @@ fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: h
     int: n 0
     int: entries 0
     int: status 0
+    int: defined 0
     int@: pairs 0
     if: convert_table < 0
         return: 0
@@ -1288,14 +1297,23 @@ fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: h
         pairs[n * 4 + 3] := 0
         if: pairs[n * 4 + 2] = 0 && tbx_name_cell[0][slot + receiver_col] != 0 && ids[source] >= 0 && ids[target] >= 0
             receiver := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + receiver_col]\as\atom))
-            if: c.lm_compiler_payload_eq(receiver, "None") = 0 && lm_compiler_profile_part_defines(receiver) != 0
+            defined := 0
+            if: c.lm_compiler_payload_eq(receiver, "None") = 0
+                defined := lm_compiler_profile_part_defines(receiver)
+            ---
+            if: defined != 0
                 pairs[n * 4 + 3] := 1
                 if: entries = 0 && c.fputs("\npredef: \"l2src/convert_impl.h.lm1\"\n", out) < 0
                     status := 1
                 entries := entries + 1
-                if: c.fprintf(out, "\nfn: lmx_primitive_convert_call%d (@: void source; @: void destination) int\n    if: source = 0 || destination = 0\n        return: 1\n    end: if\n    @: LmxScalarType%d from_cell (cast: (@: LmxScalarType%d) source)\n    @: LmxScalarType%d to_cell (cast: (@: LmxScalarType%d) destination)\n    \\to_cell: ", n, ids[source], ids[source], ids[target], ids[target]) < 0
+                if: c.fprintf(out, "\nfn: lmx_primitive_convert_call%d (@: void source; @: void destination) int\n    if: source = 0 || destination = 0\n        return: 1\n    end: if\n    @: LmxScalarType%d from_cell (cast: (@: LmxScalarType%d) source)\n    @: LmxScalarType%d to_cell (cast: (@: LmxScalarType%d) destination)\n", n, ids[source], ids[source], ids[target], ids[target]) < 0
                     status := 1
-                if: c.fwrite(receiver\data, 1U, receiver\length, out) != receiver\length || c.fprintf(out, "(\\from_cell)\n    return: 0\nend: lmx_primitive_convert_call%d\n", n) < 0
+                # A converter that declares throws returns its status and writes the result through the pointer.
+                if: defined = 2 && (c.fputs("    return: ", out) < 0 || c.fwrite(receiver\data, 1U, receiver\length, out) != receiver\length || c.fputs("(\\from_cell, to_cell)\n", out) < 0)
+                    status := 1
+                if: defined = 1 && (c.fputs("    \\to_cell: ", out) < 0 || c.fwrite(receiver\data, 1U, receiver\length, out) != receiver\length || c.fputs("(\\from_cell)\n    return: 0\n", out) < 0)
+                    status := 1
+                if: c.fprintf(out, "end: lmx_primitive_convert_call%d\n", n) < 0
                     status := 1
             ---
         ---
@@ -4569,6 +4587,10 @@ fn: lm_compiler_check_throw (const: (c.LmP0Node@: stmt); int: mi; const: (char@:
     if: what\as\frame\trailer != 0 || what\as\frame\body = 0 || what\as\frame\body\trailer != 0
         return: (cast: (int) (c.lm_compiler_error(path, stmt, "unsupported trailer")))
     a0 := c.lm_compiler_next_active((cast: (c.LmP0Field@) (what\as\frame\body\first_field)))
+    # A machine function's throw carries no payload yet: it has no graph or arena to hold one (the plan,
+    # machine-throw-payload).
+    if: a0 != 0 && c.lm_compiler_m_machine(mi) != 0
+        return: (cast: (int) (c.lm_compiler_error(path, stmt, "a machine function's throw carries no payload yet")))
     while: a0 != 0
         span := c.lm_compiler_expr_span(a0)
         if: span < 1 || lm_compiler_check_fields(a0, span, mi, path, stmt) != 0
@@ -17145,7 +17167,9 @@ fn: lm_compiler_throws_close () int
         while: caller < m_n_cell[0]
             callee := 0
             while: callee < m_n_cell[0]
-                if: m_edge_cell[0][c.lm_compiler_edge_off(caller, callee)] != 0 && m_throws_cell[0][callee] != 0 && m_throws_cell[0][caller] = 0
+                # A machine function's status channel is its own declaration (S8.2): a caller of a raising one handles
+                # its names or declares them, and takes the channel only when it declares.
+                if: c.lm_compiler_m_machine(caller) = 0 && m_edge_cell[0][c.lm_compiler_edge_off(caller, callee)] != 0 && m_throws_cell[0][callee] != 0 && m_throws_cell[0][caller] = 0
                     m_throws_cell[0][caller] := 1
                     changed := 1
                 callee := callee + 1

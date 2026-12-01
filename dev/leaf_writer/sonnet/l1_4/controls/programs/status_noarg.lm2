@@ -1,0 +1,4 @@
+fn: ctl_always () int
+    throws: range
+    throw: range
+return: 0

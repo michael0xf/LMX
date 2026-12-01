@@ -1,0 +1,5 @@
+fn: ctl_payload (int: n) int
+    throws: range
+    if: n < 0
+        throw: range(n)
+return: n

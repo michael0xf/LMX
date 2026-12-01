@@ -859,6 +859,14 @@ fn: lm_compiler_fn_defined (const: (c.LmP0Node@: fn_node)) int
         field := c.lm_compiler_next_active(field\next)
         if: field = 0
             return: (cast: (int) (0))
+        # a result TYPE of several fields is one part (pf04 stage 2)
+        int: extra c.lm_compiler_fn_result_extra(fn_node)
+        while: extra > 0 && field != 0
+            field := c.lm_compiler_next_active(field\next)
+            extra := extra - 1
+        ---
+        if: field = 0
+            return: (cast: (int) (0))
         ---
     field := c.lm_compiler_next_active(field\next)
     if: field = 0 || field\value = 0

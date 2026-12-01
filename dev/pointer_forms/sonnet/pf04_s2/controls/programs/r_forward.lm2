@@ -1,0 +1,4 @@
+fn: ctl_forward (int@: p) int@
+
+fn: ctl_forward (@int: p) @int
+    return: p

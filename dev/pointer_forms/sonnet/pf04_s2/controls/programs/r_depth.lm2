@@ -1,0 +1,2 @@
+fn: ctl_depth (@@int: p) @@int
+    return: p

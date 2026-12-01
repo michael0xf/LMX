@@ -1928,6 +1928,11 @@ fn: lmx_copy_ensure_graph (c.Lmx@: src; c.LmxCopyMap@: map; c.LmxCopyMap@: whole
         # descriptors of Arrays of int and char only; a typed Array of a ref or of a pointer is refused, not copied
         # without its TypeRef.
         if: source_pool\type_ref != 0
+            # TRANSITION: a typed Array whose element is a pointer, a reference or a record kind (LMX, DESC) is refused
+            # here until the ARRAY-ELEMENT-ROW step (design/pointer-forms/ARRAY-ELEMENT-ROW.md). There the element
+            # description comes from the Array's TypeRef, and an element of payload kind 2 is copied like a pointer leaf:
+            # each element's target is relocated through the copy map, and no address bytes are copied. This refusal
+            # closes a route for those Arrays; its end belongs to that step.
             if: base_type = c.LMX_TYPE_ARRAY_OF_LMX || base_type = c.LMX_TYPE_ARRAY_OF_DESC || base_type >= c.LMX_TYPE_ARRAY_OF_POINTER_BASE
                 \status := c.LMX_GRAPH_COPY_UNSUPPORTED
                 return: 1

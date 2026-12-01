@@ -1037,6 +1037,51 @@ fn: lm_graph_literal_operand (@c.LmP0Node: region; @int: out) int
     return: lm_graph_int_literal(lm_graph_p0_atom(item), out)
 end: lm_graph_literal_operand
 
+# The axis sizes a region after `[]` writes as one Array literal of number literals, `[]([2 3])int`, equal to
+# `[2][3]int`: their count, and in sizes a new array of them for the caller to free; 0 for another region, which is a
+# rank. rejected[0] is 1 without memory.
+fn: lm_graph_literal_sizes (@c.LmP0Node: region; @@size_t: sizes; @int: rejected) size_t
+    @c.LmP0Structure: body lm_graph_p0_structure(region)
+    @c.LmP0Field: field lm_graph_next_active(lm_graph_p0_first(body))
+    @c.LmP0Node: square 0
+    @c.LmP0Node: item 0
+    @size_t: held 0
+    size_t: n 0U
+    size_t: i 0U
+    int: number 0
+    sizes[0] := 0
+    if: field = 0 || lm_graph_count_active(body) != 1U
+        return: 0
+    ---
+    square := lm_graph_p0_value(field)
+    if: square\kind != c.LM_P0_NODE_STRUCTURE || (square\flags & c.LM_P0_NODE_SQUARE) = 0U
+        return: 0
+    ---
+    body := lm_graph_p0_structure(square)
+    n := lm_graph_count_active(body)
+    if: n = 0U
+        return: 0
+    ---
+    held := (cast: (@size_t) c.calloc(n, c.sizeof(c.size_t)))
+    if: held = 0
+        rejected[0] := 1
+        return: 0
+    ---
+    field := lm_graph_next_active(lm_graph_p0_first(body))
+    while: i < n
+        item := lm_graph_p0_value(field)
+        if: item\kind != c.LM_P0_NODE_ATOM || lm_graph_int_literal(lm_graph_p0_atom(item), @ number) = 0 || number < 0
+            c.free((cast: (@) held))
+            return: 0
+        ---
+        held[i] := (cast: (size_t) number)
+        i := i + 1U
+        field := lm_graph_next_active(lm_graph_p0_next(field))
+    ---
+    sizes[0] := held
+    return: n
+end: lm_graph_literal_sizes
+
 # A fully literal TYPE -- every count and size a number literal -- whose base is a catalog row or c.X, or any (a chain
 # ending in `@`), is composed at build from the one P0 reading (lm_p0_type_level), the
 # innermost level first. 0 when source is no such TYPE: the caller goes on (a computed TYPE and a model base wait for
@@ -1056,6 +1101,7 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
     @int: kinds 0
     @size_t: values 0
     @size_t: axes 0
+    @@size_t: listed 0
     int: kind 0
     int: array_chain 0
     int: number 0
@@ -1075,7 +1121,8 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
     ---
     kinds := (cast: (@int) c.calloc(count, c.sizeof(c.int)))
     values := (cast: (@size_t) c.calloc(count, c.sizeof(c.size_t)))
-    if: kinds = 0 || values = 0
+    listed := (cast: (@@size_t) c.calloc(count, sizeof(@)))
+    if: kinds = 0 || values = 0 || listed = 0
         rejected[0] := 1
         fits := 0
     ---
@@ -1084,13 +1131,23 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
             break
         ---
         number := 0
-        if: operand != 0
+        axis := 0U
+        if: operand != 0 && kind = c.LM_P0_TYPE_RANK
+            axis := lm_graph_literal_sizes(operand, @ listed[n], rejected)
+            if: rejected[0] != 0
+                fits := 0
+            ---
+        ---
+        if: operand != 0 && axis = 0U
             if: lm_graph_literal_operand(operand, @ number) = 0 || number < 0 || (kind != c.LM_P0_TYPE_SIZE && number = 0)
                 fits := 0
             ---
         ---
         kinds[n] := kind
         values[n] := (cast: (size_t) number)
+        if: axis != 0U
+            values[n] := axis
+        ---
         if: kind = c.LM_P0_TYPE_ADDRESS
             values[n] := depth + (cast: (size_t) number)
         ---
@@ -1129,7 +1186,10 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
             ---
             reference := c.lmx_types_array_of(g\arena, reference, @ axis, 1U)
         ---
-        if: kinds[i] = c.LM_P0_TYPE_RANK
+        if: kinds[i] = c.LM_P0_TYPE_RANK && listed[i] != 0
+            reference := c.lmx_types_array_of(g\arena, reference, listed[i], values[i])
+        ---
+        if: kinds[i] = c.LM_P0_TYPE_RANK && listed[i] = 0
             axes := (cast: (@size_t) c.calloc(values[i], c.sizeof(c.size_t)))
             reference := 0
             if: axes != 0
@@ -1147,6 +1207,12 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
             fits := 0
         ---
     ---
+    i := 0U
+    while: listed != 0 && i < count
+        c.free((cast: (@) listed[i]))
+        i := i + 1U
+    ---
+    c.free((cast: (@) listed))
     c.free((cast: (@) kinds))
     c.free((cast: (@) values))
     if: fits = 0

@@ -1085,6 +1085,55 @@ fn: lm_compiler_type_constant (const: (@c.LmP0Node: region); @llong: out) int
     return: status
 end: lm_compiler_type_constant
 
+# The axis sizes a region after `[]` writes as one Array literal, `[]([2 3])T`: the region holds one Square Structure
+# whose fields are constant sizes, each a number literal or a parenthesised constant expression (the author's equality
+# `[]([2 3])Model` = `[2][3]Model`). 0 for a region that is no such literal -- it is a rank --; 1 and count sizes in
+# sizes (room for 64); 2 an empty literal, more than 64 sizes or a size that is negative or no int; 4 a size that reads
+# the execution state.
+fn: lm_compiler_type_sizes (const: (c.LmP0Node@: region); size_t@: sizes; size_t@: count) int
+    c.LmP0Structure@: body 0
+    c.LmP0Field@: first 0
+    c.LmP0Field@: cursor 0
+    c.LmP0Node@: square 0
+    llong: value 0
+    size_t: n 0U
+    int: status 0
+    count[0] := 0U
+    if: region = 0 || region\kind != c.LM_P0_NODE_STRUCTURE || region\as = 0 || region\as\structure = 0
+        return: 0
+    ---
+    body := (cast: (c.LmP0Structure@) region\as\structure)
+    first := lm_compiler_next_active((cast: (c.LmP0Field@) body\first_field))
+    if: first = 0 || lm_compiler_next_active((cast: (c.LmP0Field@) first\next)) != 0
+        return: 0
+    ---
+    square := (cast: (c.LmP0Node@) first\value)
+    if: square = 0 || square\kind != c.LM_P0_NODE_STRUCTURE || (square\flags & c.LM_P0_NODE_SQUARE) = 0U || square\as = 0 || square\as\structure = 0
+        return: 0
+    ---
+    body := (cast: (c.LmP0Structure@) square\as\structure)
+    cursor := lm_compiler_next_active((cast: (c.LmP0Field@) body\first_field))
+    while: cursor != 0
+        if: n = 64U
+            return: 2
+        ---
+        status := lm_compiler_type_operand(@ cursor, @ value)
+        if: status != 1
+            return: status
+        ---
+        if: value < 0
+            return: 2
+        ---
+        sizes[n] := (cast: (size_t) value)
+        n := n + 1U
+    ---
+    if: n = 0U
+        return: 2
+    ---
+    count[0] := n
+    return: 1
+end: lm_compiler_type_sizes
+
 # The count of a counted pointer head `@…@(X)` (LMX_grammar 32): the head of `@(X)int: p` keeps its group as its end. The head is
 # read by the P0 parser, the same one that read the source. The boundary here is cheap (the `@` run, the `(` after it and the `)`
 # that ends the head); the tree and the count are checked on the parsed head. Status: 0 not a counted head; 1 a literal count,

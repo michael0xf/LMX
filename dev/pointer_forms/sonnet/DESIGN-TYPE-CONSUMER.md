@@ -51,7 +51,8 @@ A requirement is a **base** or **one constructor over an element**; the element 
   - a catalog row or `c.X` description (canonical);
   - "any", the base of a chain ending in `@`;
   - a Structure model: a **system description of kind "model"** chosen by the model's address. The model Structure is
-    source data and its own address is not a type. The description leaves with the model's arena;
+    source data and its own address is not a type. Its table row leaves with the model's arena; the description itself is never freed, neither with the model
+    nor with any array of the type: it belongs to the canonicalization, one for every value of the type;
 - Today's flat answers of `lmx_types_reference_details` stay for the shapes it names:
 
 | Description | flat answer (base, depth, rank, axes) |

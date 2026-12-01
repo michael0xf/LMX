@@ -853,10 +853,281 @@ fn: lm_compiler_contract_new (int: kind; int: depth; const: (c.LmP0Text@: word);
     result\depth := depth
     result\word := (cast: (c.LmP0Text@) word)
     result\operand := operand
+    result\extent := (cast: (size_t) -1)
     result\allocated_next := contracts_cell[0]
     contracts_cell[0] := result
     return: (cast: (c.L2TypeContract@) (result))
 end: lm_compiler_contract_new
+
+# ---- The one translator consumer of a prefix TYPE (FABLE-OPUS-POINTER-FORMS-20261201-01; DESIGN-TYPE-CONSUMER 4) ----
+# The reading is P0's: lm_p0_type_level over the compact pieces of a field, lm_p0_type_head over a head. This consumer
+# composes the contract the translator receives, one L2TypeContract per level, the outermost first:
+#   `@` x d, with a literal count c    kind 2, depth d + c, operand the rest
+#   `[]`                               kind 1, extent unspecified ((size_t) -1)
+#   `[N]`                              kind 1, extent N
+#   `[](R)`                            R levels of kind 1, extent unspecified
+#   a base: a run of adjacent atoms    kind 0, its word (`Lib\T` one word)
+#   a grouped base of one member       the contract of the member
+#   no base (a chain ending in `@`)    kind 0, the word void: the universal reference
+# A count or size that is no number literal is no static C type. The answers: 1 a contract; 0 no prefix TYPE here (the
+# caller reads what stands there as before); 2 a TYPE the translator refuses; 3 without memory. The words of a contract
+# are copies that live as long as the contracts.
+
+# The number of a count or size region: 1 and the number of its one literal atom, else 0.
+fn: lm_compiler_type_count (const: (@c.LmP0Node: region); @size_t: out) int
+    @c.LmP0Structure: body 0
+    @c.LmP0Field: field 0
+    @c.LmP0Node: item 0
+    @c.LmP0Text: word 0
+    size_t: number 0U
+    size_t: i 0U
+    if: region = 0 || region\kind != c.LM_P0_NODE_STRUCTURE || region\as = 0 || region\as\structure = 0
+        return: 0
+    ---
+    body := (cast: (@c.LmP0Structure) region\as\structure)
+    field := c.lm_compiler_next_active((cast: (@c.LmP0Field) body\first_field))
+    if: field = 0 || c.lm_compiler_next_active((cast: (@c.LmP0Field) field\next)) != 0
+        return: 0
+    ---
+    item := (cast: (@c.LmP0Node) field\value)
+    if: item = 0 || item\kind != c.LM_P0_NODE_ATOM || item\as = 0
+        return: 0
+    ---
+    word := (cast: (@c.LmP0Text) item\as\atom)
+    if: word = 0 || word\length = 0U
+        return: 0
+    ---
+    while: i < word\length
+        if: word\data[i] < 48 || word\data[i] > 57
+            return: 0
+        ---
+        if: number > ((cast: (size_t) -2) - 9U) / 10U
+            return: 0
+        ---
+        number := number * 10U + (cast: (size_t) (word\data[i] - 48))
+        i := i + 1U
+    ---
+    out[0] := number
+    return: 1
+end: lm_compiler_type_count
+
+# The word contract of the base that begins at field: the run of atoms with no byte between, copied. out_next: the field
+# after the run.
+fn: lm_compiler_type_base (const: (@c.LmP0Field: field); @@c.L2TypeContract: out_contract; @@c.LmP0Field: out_next) int
+    @c.LmP0Field: at 0
+    @c.LmP0Field: stop 0
+    @c.LmP0Node: item 0
+    @c.LmP0Node: before 0
+    @c.LmP0Text: word 0
+    @c.LmP0Text: copy 0
+    @char: bytes 0
+    size_t: total 0U
+    size_t: done 0U
+    at := (cast: (@c.LmP0Field) field)
+    while: at != 0
+        item := (cast: (@c.LmP0Node) at\value)
+        if: item = 0 || item\kind != c.LM_P0_NODE_ATOM || item\as = 0 || item\as\atom = 0
+            break
+        ---
+        if: before != 0 && item\span\offset != before\span\offset + before\span\length
+            break
+        ---
+        word := (cast: (@c.LmP0Text) item\as\atom)
+        total := total + word\length
+        before := item
+        at := (cast: (@c.LmP0Field) at\next)
+    ---
+    if: total = 0U
+        return: 2
+    ---
+    stop := at
+    copy := (cast: (@c.LmP0Text) c.lm_compiler_xmalloc(c.sizeof(c.LmP0Text) + total + 1U))
+    if: copy = 0
+        return: 3
+    ---
+    bytes := (cast: (@char) (copy + 1U))
+    at := (cast: (@c.LmP0Field) field)
+    while: at != stop
+        item := (cast: (@c.LmP0Node) at\value)
+        word := (cast: (@c.LmP0Text) item\as\atom)
+        c.memcpy((cast: (@) (bytes + done)), (cast: (const: @) word\data), word\length)
+        done := done + word\length
+        at := (cast: (@c.LmP0Field) at\next)
+    ---
+    bytes[total] := 0
+    copy\data := bytes
+    copy\length := total
+    out_contract[0] := lm_compiler_contract_new(0, 0, copy, 0)
+    if: out_contract[0] = 0
+        return: 3
+    ---
+    out_next[0] := stop
+    return: 1
+end: lm_compiler_type_base
+
+# The contract of the chain or the base that begins at field, after the levels array_chain has seen. out_next: the field
+# after the TYPE.
+fn: lm_compiler_type_chain (const: (@c.LmP0Field: field); @int: array_chain; @@c.L2TypeContract: out_contract; @@c.LmP0Field: out_next) int
+    @c.LmP0Field: next 0
+    @c.LmP0Field: after 0
+    @c.LmP0Field: member 0
+    @c.LmP0Node: operand 0
+    @c.LmP0Node: item 0
+    @c.LmP0Structure: body 0
+    @c.L2TypeContract: inner 0
+    @c.L2TypeContract: level 0
+    @c.LmP0Text: none 0
+    size_t: depth 0U
+    size_t: count 0U
+    size_t: i 0U
+    int: kind 0
+    int: status 0
+    if: field = 0
+        return: 2
+    ---
+    if: c.lm_p0_type_level((cast: (@c.LmP0Field) field), array_chain, @ kind, @ depth, @ operand, @ next) = 0
+        item := (cast: (@c.LmP0Node) field\value)
+        if: item != 0 && item\kind = c.LM_P0_NODE_STRUCTURE && (item\flags & c.LM_P0_NODE_SQUARE) = 0U
+            # a grouped base of one member
+            body := (cast: (@c.LmP0Structure) item\as\structure)
+            member := c.lm_compiler_next_active((cast: (@c.LmP0Field) body\first_field))
+            int: inner_chain 0
+            status := lm_compiler_type_chain(member, @ inner_chain, out_contract, @ after)
+            if: status != 1
+                return: status
+            ---
+            if: c.lm_compiler_next_active(after) != 0
+                return: 2
+            ---
+            out_next[0] := (cast: (@c.LmP0Field) field\next)
+            return: 1
+        ---
+        return: lm_compiler_type_base(field, out_contract, out_next)
+    ---
+    if: operand != 0 && lm_compiler_type_count(operand, @ count) = 0
+        return: 2
+    ---
+    if: next = 0
+        # the chain ends here: only an address level has an implicit base, the universal reference
+        if: kind != c.LM_P0_TYPE_ADDRESS
+            return: 2
+        ---
+        after := (cast: (@c.LmP0Field) field\next)
+        if: operand != 0 && after != 0 && (cast: (@c.LmP0Node) after\value) = operand
+            after := (cast: (@c.LmP0Field) after\next)
+        ---
+        none := (cast: (@c.LmP0Text) c.lm_compiler_xmalloc(c.sizeof(c.LmP0Text)))
+        if: none = 0
+            return: 3
+        ---
+        none\data := "void"
+        none\length := 4U
+        inner := lm_compiler_contract_new(0, 0, none, 0)
+        if: inner = 0
+            return: 3
+        ---
+        out_next[0] := after
+    else:
+        status := lm_compiler_type_chain(next, array_chain, @ inner, out_next)
+        if: status != 1
+            return: status
+        ---
+    ---
+    if: kind = c.LM_P0_TYPE_ADDRESS
+        if: operand != 0
+            depth := depth + count
+        ---
+        if: depth = 0U || depth > (cast: (size_t) c.INT_MAX)
+            return: 2
+        ---
+        level := lm_compiler_contract_new(2, (cast: (int) depth), 0, inner)
+    ---
+    if: kind = c.LM_P0_TYPE_OPEN || kind = c.LM_P0_TYPE_SIZE
+        level := lm_compiler_contract_new(1, 0, 0, inner)
+        if: level != 0 && kind = c.LM_P0_TYPE_SIZE
+            level\extent := count
+        ---
+    ---
+    if: kind = c.LM_P0_TYPE_RANK
+        if: count = 0U || count > 64U
+            return: 2
+        ---
+        level := inner
+        while: i < count && level != 0
+            level := lm_compiler_contract_new(1, 0, 0, level)
+            i := i + 1U
+        ---
+    ---
+    if: level = 0
+        return: 3
+    ---
+    out_contract[0] := level
+    return: 1
+end: lm_compiler_type_chain
+
+# The TYPE written in field position from field: a prefix chain and its base. 0 when field starts no prefix level.
+fn: lm_compiler_type_read (const: (@c.LmP0Field: field); @@c.L2TypeContract: out_contract; @@c.LmP0Field: out_next) int
+    @c.LmP0Field: next 0
+    @c.LmP0Node: operand 0
+    size_t: depth 0U
+    int: kind 0
+    int: seen 0
+    int: array_chain 0
+    out_contract[0] := 0
+    out_next[0] := 0
+    if: field = 0
+        return: 0
+    ---
+    seen := c.lm_p0_type_level((cast: (@c.LmP0Field) field), @ array_chain, @ kind, @ depth, @ operand, @ next)
+    if: seen = 0
+        return: 0
+    ---
+    array_chain := 0
+    return: lm_compiler_type_chain(field, @ array_chain, out_contract, out_next)
+end: lm_compiler_type_read
+
+# The TYPE written as a Frame head in a TYPE role (`@int:`, `[4]char:`, `@(Model):`). 0 for a word head, for `[]` and
+# for a run of `@` alone: the universal heads `[]:` and `@:` keep their readers.
+fn: lm_compiler_type_head_read (const: (@c.LmP0Text: head); @@c.L2TypeContract: out_contract) int
+    @c.LmP0Document: document 0
+    @c.LmP0Node: root 0
+    @c.LmP0Structure: body 0
+    @c.LmP0Field: first 0
+    @c.LmP0Field: next 0
+    size_t: i 0U
+    int: status 0
+    out_contract[0] := 0
+    if: head = 0 || head\length < 2U || (head\data[0] != '@' && head\data[0] != '[')
+        return: 0
+    ---
+    if: head\length = 2U && head\data[0] = '[' && head\data[1] = ']'
+        return: 0
+    ---
+    while: i < head\length && head\data[i] = '@'
+        i := i + 1U
+    ---
+    if: i = head\length
+        return: 0
+    ---
+    if: c.lm_p0_type_head(head\data, head\length, @ document) != 0 || document = 0
+        if: document != 0
+            c.lm_p0_document_destroy(document)
+        ---
+        return: 2
+    ---
+    root := (cast: (@c.LmP0Node) c.lm_p0_document_root(document))
+    body := (cast: (@c.LmP0Structure) root\as\structure)
+    first := c.lm_compiler_next_active((cast: (@c.LmP0Field) body\first_field))
+    status := lm_compiler_type_read(first, out_contract, @ next)
+    if: status = 1 && c.lm_compiler_next_active(next) != 0
+        status := 2
+    ---
+    c.lm_p0_document_destroy(document)
+    if: status != 1
+        out_contract[0] := 0
+    ---
+    return: status
+end: lm_compiler_type_head_read
 
 # A field attribute borrows the receiver's one written operand. It is not a
 # type constructor, and never unwraps an arbitrary singleton value.
@@ -955,7 +1226,11 @@ fn: lm_compiler_contract_supply (c.L2TypeContract@: target; c.L2TypeContract@: s
     operand := lm_compiler_contract_supply((cast: (c.L2TypeContract@) (target\operand)), supplied)
     if: operand = 0
         return: (cast: (c.L2TypeContract@) (0))
-    return: (cast: (c.L2TypeContract@) (lm_compiler_contract_new((cast: (int) (target\kind)), (cast: (int) (target\depth)), (cast: (const: c.LmP0Text@) (target\word)), operand)))
+    c.L2TypeContract@: made lm_compiler_contract_new((cast: (int) (target\kind)), (cast: (int) (target\depth)), (cast: (const: c.LmP0Text@) (target\word)), operand)
+    if: made != 0
+        made\extent := target\extent
+    ---
+    return: (cast: (c.L2TypeContract@) (made))
 end: lm_compiler_contract_supply
 
 fn: lm_compiler_bare_chain (int: levels) c.L2TypeContract@

@@ -2766,7 +2766,7 @@ fn: lm_compiler_collect_decls (const: (c.LmP0Structure@: body); int: mi; const: 
                 if: c.lm_compiler_own_is_array(ty) != 0
                     c.lm_compiler_scope_pop()
                     return: (cast: (int) (c.lm_compiler_error(path, (cast: (const: c.LmP0Node@) (nxt\value)), "unsupported own array declaration")))
-                fa := lm_compiler_port249_1_LmP0Field_value_as_atom((cast: (const: c.LmP0Field@) (c.lm_compiler_next_active((cast: (c.LmP0Field@) (nxt\value\as\frame\body\first_field))))))
+                fa := lm_compiler_port249_1_LmP0Field_value_as_atom((cast: (const: c.LmP0Field@) (c.lm_compiler_decl_name_field((cast: (const: c.LmP0Node@) (nxt\value))))))
                 j := c.lm_compiler_own_add(mi, fa, c.lm_compiler_own_store_ty(ty), path, (cast: (const: c.LmP0Node@) (nxt\value)))
                 if: j < 0
                     c.lm_compiler_scope_pop()
@@ -4144,7 +4144,7 @@ fn: lm_compiler_src_one (c.LmP0Field@: field; int: mi; int: commit; int@: cursor
             if: stmt\as = 0 || stmt\as\frame = 0 || stmt\as\frame\body = 0
                 return: (cast: (int) (1))
             if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))) = 1
-                f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)))
+                f := c.lm_compiler_decl_name_field(stmt)
                 if: f = 0 || f\value = 0 || f\value\kind != c.LM_P0_NODE_ATOM
                     return: (cast: (int) (1))
                 if: commit != 0
@@ -4163,7 +4163,7 @@ fn: lm_compiler_src_one (c.LmP0Field@: field; int: mi; int: commit; int@: cursor
             own_uchild_cell[0][oi] := \cursor
         \cursor := \cursor + 1
         \seen_own := \seen_own + 1
-        f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)))
+        f := c.lm_compiler_decl_name_field(stmt)
         if: f = 0
             return: (cast: (int) (1))
         step := c.lm_compiler_numeric_decl_actions(stmt, mi)
@@ -6530,7 +6530,7 @@ fn: lm_compiler_check_body (const: (c.LmP0Structure@: body); int: mi; const: (ch
         # refused by merge's contract at the merge, whatever the outer name is; with operands it is the merge
         # declaration below, its operands checked at emission.
         if: stmt != 0 && stmt\kind = c.LM_P0_NODE_FRAME && stmt\as != 0 && stmt\as\frame != 0 && c.lm_compiler_stmt_word_head(stmt, mi) = 0 && c.lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (stmt\as\frame)), stmt, mi, 0 - 1) = 3
-            mg := lm_compiler_port249_1_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_next_active((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field))))))
+            mg := lm_compiler_port249_1_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_frame_first_active(stmt))))
             if: c.lm_compiler_count_active(c.lm_compiler_app_actuals(mg)) = 0
                 return: (cast: (int) (c.lm_compiler_error(path, mg, "merge needs at least one operand")))
             ---
@@ -6732,7 +6732,7 @@ fn: lm_compiler_check_body (const: (c.LmP0Structure@: body); int: mi; const: (ch
         if: c.lm_compiler_frame_head(stmt, "if") = 0 && stmt != 0 && stmt\as != 0 && stmt\as\frame != 0 && c.lm_compiler_decl_head_name(stmt) != 0 && c.lm_compiler_ml_array_head((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(stmt)))) >= 0
             if: c.lm_compiler_index_head(stmt, mi) != 0
                 return: (cast: (int) (c.lm_compiler_error(path, stmt, "unsupported index")))
-            if: stmt\as\frame\body = 0 || lm_compiler_check_fields((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)), (cast: (int) (c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))))), mi, path, stmt) != 0
+            if: stmt\as\frame\body = 0 || lm_compiler_check_fields((cast: (c.LmP0Field@) (c.lm_compiler_frame_body_first_field(stmt))), (cast: (int) (c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))))), mi, path, stmt) != 0
                 return: (cast: (int) (1))
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
@@ -6754,9 +6754,9 @@ fn: lm_compiler_check_body (const: (c.LmP0Structure@: body); int: mi; const: (ch
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
         if: c.lm_compiler_frame_head(stmt, "if") = 0 && c.lm_compiler_struct_local(stmt, @ lnm) = 0 && c.lm_compiler_ml_find(lnm) >= 0
-            last := c.lm_compiler_next_active((cast: (c.LmP0Field@) stmt\as\frame\body\first_field))
+            last := c.lm_compiler_decl_name_field(stmt)
             n := c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) stmt\as\frame\body))
-            if: n > 1 && lm_compiler_check_fields(c.lm_compiler_next_active((cast: (c.LmP0Field@) last\next)), n - 1, mi, path, stmt) != 0
+            if: n > 1 && lm_compiler_check_fields(c.lm_compiler_decl_value_field(last), n - 1, mi, path, stmt) != 0
                 return: 1
             ---
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
@@ -6800,7 +6800,7 @@ fn: lm_compiler_check_body (const: (c.LmP0Structure@: body); int: mi; const: (ch
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
         if: c.lm_compiler_frame_head(stmt, "if") = 0 && c.lm_compiler_ptr_local_ty(stmt, @ lnm, @ lty) = 2
-            return: (cast: (int) (c.lm_compiler_error(path, (cast: (const: c.LmP0Node@) (lm_compiler_port249_1_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_next_active((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)))))))), "unknown type")))
+            return: (cast: (int) (c.lm_compiler_error(path, (cast: (const: c.LmP0Node@) (lm_compiler_port249_1_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_decl_name_field(stmt)))))), "unknown type")))
         if: c.lm_compiler_frame_head(stmt, "if") = 0 && c.lm_compiler_ptr_local_ty(stmt, @ lnm, @ lty) = 0 && c.lm_compiler_ml_find(lnm) >= 0
             if: lm_compiler_check_reference_init(stmt, mi, path) != 0
                 return: (cast: (int) (1))
@@ -6869,7 +6869,7 @@ fn: lm_compiler_check_body (const: (c.LmP0Structure@: body); int: mi; const: (ch
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
         if: c.lm_compiler_frame_head(stmt, "if") = 0 && stmt != 0 && stmt\as != 0 && stmt\as\frame != 0 && c.lm_compiler_decl_head_name(stmt) != 0 && c.lm_compiler_ml_find((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(stmt)))) >= 0
-            if: stmt\as\frame\body = 0 || lm_compiler_check_fields((cast: (c.LmP0Field@) (stmt\as\frame\body\first_field)), (cast: (int) (c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))))), mi, path, stmt) != 0
+            if: stmt\as\frame\body = 0 || lm_compiler_check_fields((cast: (c.LmP0Field@) (c.lm_compiler_frame_body_first_field(stmt))), (cast: (int) (c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (stmt\as\frame\body))))), mi, path, stmt) != 0
                 return: (cast: (int) (1))
             if: lm_compiler_colon_check_assignment(stmt, mi, path) != 0
                 return: (cast: (int) (1))

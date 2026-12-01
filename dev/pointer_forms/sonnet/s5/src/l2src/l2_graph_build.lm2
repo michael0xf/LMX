@@ -998,31 +998,6 @@ fn: lm_graph_type_adjacent (c.LmP0Node@: left; c.LmP0Node@: right) int
     return: right != 0 && right\span\offset = left\span\offset + left\span\length
 end: lm_graph_type_adjacent
 
-# Use the ordinary bounded Expression builder for every written prefix operand.
-fn: lm_graph_type_entry (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Node@: region; int: mode; @@: out) int
-    c.LmP0Structure@: body lm_graph_p0_structure(region)
-    c.LmP0Field@: cursor lm_graph_next_active(lm_graph_p0_first(body))
-    @: operand void 0
-    int: boundary 0
-    if: cursor = 0
-        return: 2
-    ---
-    int: status lm_graph_build_expression(g, scope, @ cursor, 1, @ boundary, 0, @ operand)
-    if: status != 0 || cursor != 0
-        return: 2
-    ---
-    return: lm_graph_type_operation(g, mode, operand, out)
-end: lm_graph_type_entry
-
-fn: lm_graph_type_operation (c.LmxGraph@: g; int: mode; @: operand; @@: out) int
-    c.Lmx@: entry c.lmx_graph_lmx(g, 0, 2U)
-    if: operand = 0 || entry = 0 || lm_graph_build_put(g, entry, 0U, c.lmx_graph_int(g, mode)) != 0 || lm_graph_build_put(g, entry, 1U, operand) != 0
-        return: 1
-    ---
-    out[0] := (cast: (@) entry)
-    return: 0
-end: lm_graph_type_operation
-
 # A count or a size written as one number literal in its region: 1 and the number in out, else 0.
 fn: lm_graph_literal_operand (@c.LmP0Node: region; @int: out) int
     @c.LmP0Structure: body lm_graph_p0_structure(region)
@@ -1221,7 +1196,115 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
     return: reference
 end: lm_graph_literal_type
 
-# Only a fully literal TYPE is interned before the code starts.
+# 1 when source is a computed TYPE: adjacent pieces, prefix levels, then one base word or nothing after `@`, with at
+# least one count or size that is not a literal (lm_p0_type_level, the one reading). rejected[0] is 1 without memory.
+fn: lm_graph_computed_chain (@c.LmP0Structure: source; @int: rejected) int
+    @c.LmP0Field: field lm_graph_next_active(lm_graph_p0_first(source))
+    @c.LmP0Field: each field
+    @c.LmP0Field: next 0
+    @c.LmP0Node: operand 0
+    @c.LmP0Node: item 0
+    @size_t: held 0
+    size_t: depth 0U
+    size_t: n 0U
+    int: array_chain 0
+    int: kind 0
+    int: number 0
+    int: computed 0
+    while: each != 0
+        next := lm_graph_next_active(lm_graph_p0_next(each))
+        if: next != 0 && lm_graph_type_adjacent(lm_graph_p0_value(each), lm_graph_p0_value(next)) = 0
+            return: 0
+        ---
+        each := next
+    ---
+    while: field != 0
+        if: c.lm_p0_type_level(field, @ array_chain, @ kind, @ depth, @ operand, @ next) = 0
+            break
+        ---
+        if: operand != 0
+            held := 0
+            if: kind = c.LM_P0_TYPE_RANK && lm_graph_literal_sizes(operand, @ held, rejected) != 0U
+                c.free((cast: (@) held))
+            else:
+                if: lm_graph_literal_operand(operand, @ number) = 0
+                    computed := 1
+                ---
+            ---
+            if: rejected[0] != 0
+                return: 0
+            ---
+        ---
+        n := n + 1U
+        field := next
+    ---
+    if: n = 0U || computed = 0
+        return: 0
+    ---
+    if: field = 0
+        return: (cast: (int) (kind = c.LM_P0_TYPE_ADDRESS))
+    ---
+    item := lm_graph_p0_value(field)
+    return: (cast: (int) (lm_graph_next_active(lm_graph_p0_next(field)) = 0 && item\kind = c.LM_P0_NODE_ATOM))
+end: lm_graph_computed_chain
+
+# A written square group of a TYPE: the Structure its fields build, as a record of the description of square brackets
+# (an empty one included).
+fn: lm_graph_build_square (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Node@: nd; @@: out) int
+    @: plain void 0
+    @: item void 0
+    size_t: i 0U
+    int: status lm_graph_build_node(g, 0, scope, nd, 0, @ plain)
+    if: status != 0
+        return: status
+    c.Lmx@: written (cast: (c.Lmx@) plain)
+    size_t: n c.lmx_graph_count(written)
+    c.Lmx@: description c.lmx_types_square(g\arena)
+    c.Lmx@: record c.lmx_graph_record(g, description, 0, n)
+    if: record = 0
+        return: 1
+    while: i < n
+        item := c.lmx_graph_get_in(g, written, i)
+        if: item != 0 && lm_graph_build_put(g, record, i, item) != 0
+            return: 1
+        i := i + 1U
+    out[0] := (cast: (@) record)
+    return: 0
+end: lm_graph_build_square
+
+# A computed TYPE: the record of its written pieces, each as the source wrote it -- a word (`@`, `[]`, the base), a
+# round group as an ordinary Structure, a square group as its record. The execution that reaches it composes the
+# TypeRef; the record never changes.
+fn: lm_graph_computed_type (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: source; @@: out) int
+    c.Lmx@: description c.lmx_types_computed_type(g\arena)
+    size_t: n lm_graph_count_active(source)
+    c.Lmx@: record c.lmx_graph_record(g, description, 0, n)
+    c.LmP0Field@: field lm_graph_next_active(lm_graph_p0_first(source))
+    c.LmP0Node@: nd 0
+    @: piece void 0
+    size_t: i 0U
+    int: status 0
+    if: record = 0
+        return: 1
+    while: field != 0 && status = 0
+        nd := lm_graph_p0_value(field)
+        piece := 0
+        if: nd\kind = c.LM_P0_NODE_STRUCTURE && (nd\flags & c.LM_P0_NODE_SQUARE) != 0U
+            status := lm_graph_build_square(g, scope, nd, @ piece)
+        else:
+            status := lm_graph_build_node(g, 0, scope, nd, 0, @ piece)
+        if: status = 0 && lm_graph_build_put(g, record, i, piece) != 0
+            status := 1
+        i := i + 1U
+        field := lm_graph_next_active(lm_graph_p0_next(field))
+    ---
+    out[0] := (cast: (@) record)
+    return: status
+end: lm_graph_computed_type
+
+# The TypeRef of a written TYPE: composed at build when every count and size is a literal and the base a word of the
+# language; the record of its pieces for a computed one; 0 for another written head -- a model base waits for the
+# consumer, a VALUE keeps its reading. rejected[0] is the status of a failed construction.
 fn: lm_graph_build_type_reference (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: source; int@: rejected) c.Lmx@
     rejected[0] := 0
     if: source = 0
@@ -1231,154 +1314,30 @@ fn: lm_graph_build_type_reference (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structur
     if: literal != 0 || rejected[0] != 0
         return: literal
     ---
+    # the bare base int or char alone names its row
     c.LmP0Field@: field lm_graph_next_active(lm_graph_p0_first(source))
     if: field = 0
         return: 0
     ---
-    @@: ops void (cast: (@@) c.calloc(lm_graph_count_active(source), sizeof(@)))
-    if: ops = 0
-        rejected[0] := 1
-        return: 0
-    ---
     c.LmP0Node@: nd lm_graph_p0_value(field)
-    c.LmP0Node@: following 0
-    c.LmP0Node@: operand 0
-    size_t: n 0U
-    int: base c.LMX_TYPE_NONE
-    int: status 0
-    c.Lmx@: reference 0
-    while: nd != 0 && (nd\flags & c.LM_P0_NODE_SQUARE) != 0U && status = 0
-        int: sequence 0
-        operand := nd
-        field := lm_graph_next_active(lm_graph_p0_next(field))
-        if: field = 0
-            break
-        ---
-        following := lm_graph_p0_value(field)
-        if: lm_graph_count_active(lm_graph_p0_structure(nd)) = 0U
-            if: following != 0 && following\kind = c.LM_P0_NODE_STRUCTURE && (following\flags & c.LM_P0_NODE_SQUARE) = 0U && lm_graph_type_adjacent(nd, following) != 0
-                operand := following
-                sequence := 1
-                field := lm_graph_next_active(lm_graph_p0_next(field))
-                if: field = 0
-                    break
-                ---
-                following := lm_graph_p0_value(field)
-            else:
-                operand := 0
-            ---
-        ---
-        if: lm_graph_type_adjacent(nd, following) = 0 && (operand = 0 || lm_graph_type_adjacent(operand, following) = 0)
-            break
-        ---
-        if: operand = 0
-            ops[n] := c.lmx_graph_int(g, 0 - 1)
-            if: ops[n] = 0
-                status := 1
-            ---
-        else:
-            status := lm_graph_type_entry(g, scope, operand, sequence, @ ops[n])
-        ---
-        n := n + 1U
-        nd := following
-    ---
-    size_t: array_ops n
-    while: nd != 0 && nd\kind = c.LM_P0_NODE_ATOM && status = 0
+    if: nd\kind = c.LM_P0_NODE_ATOM && lm_graph_next_active(lm_graph_p0_next(field)) = 0
         c.LmP0Text@: token lm_graph_p0_atom(nd)
-        const: (char@: bytes lm_graph_p0_data(token))
-        size_t: width lm_graph_p0_length(token)
-        int: depth 0
-        while: (cast: (size_t) depth) < width && bytes[depth] = '@'
-            depth := depth + 1
+        if: lm_graph_p0_length(token) = 3U && c.memcmp((cast: (const: @) lm_graph_p0_data(token)), "int", 3U) = 0
+            return: c.lmx_types_reference(g\arena, c.LMX_TYPE_INT)
         ---
-        field := lm_graph_next_active(lm_graph_p0_next(field))
-        if: width = 3U && c.memcmp((cast: (const: @) bytes), "int", 3U) = 0 && field = 0
-            base := c.LMX_TYPE_INT
-            nd := 0
-            break
-        ---
-        # The base char of a written Array of char (the prerequisite П1 of the names, Sol and Astra 2026-11-28): the
-        # same literal TYPE as int, built by the same construction of an array (lm_graph_build_typed_composition).
-        if: width = 4U && c.memcmp((cast: (const: @) bytes), "char", 4U) = 0 && field = 0
-            base := c.LMX_TYPE_CHAR
-            nd := 0
-            break
-        ---
-        if: depth = 0 || (cast: (size_t) depth) != width
-            break
-        ---
-        following := 0
-        if: field != 0
-            following := lm_graph_p0_value(field)
-            if: lm_graph_type_adjacent(nd, following) = 0
-                break
-            ---
-        ---
-        if: following != 0 && following\kind = c.LM_P0_NODE_STRUCTURE && (following\flags & c.LM_P0_NODE_SQUARE) = 0U
-            operand := following
-            field := lm_graph_next_active(lm_graph_p0_next(field))
-            following := 0
-            if: field != 0
-                following := lm_graph_p0_value(field)
-                if: lm_graph_type_adjacent(operand, following) = 0
-                    break
-                ---
-            else:
-                if: array_ops = 0U
-                    break
-                ---
-            ---
-            if: depth > 1
-                status := lm_graph_type_operation(g, 2, c.lmx_graph_int(g, depth - 1), @ ops[n])
-                n := n + 1U
-            ---
-            if: status = 0
-                status := lm_graph_type_entry(g, scope, operand, 2, @ ops[n])
-                n := n + 1U
-            ---
-        else:
-            status := lm_graph_type_operation(g, 2, c.lmx_graph_int(g, depth), @ ops[n])
-            n := n + 1U
-        ---
-        nd := following
-    ---
-    if: nd = 0 && status = 0
-        if: n = 0U && base = c.LMX_TYPE_INT
-            reference := c.lmx_types_reference(g\arena, base)
-        else:
-            # the two literal bases, int and char, are composed by the same recipe (lm_graph_make_type)
-            if: n > array_ops || base != c.LMX_TYPE_NONE
-                status := lm_graph_make_type(g, scope, base, ops, n, @ reference)
-            ---
+        if: lm_graph_p0_length(token) = 4U && c.memcmp((cast: (const: @) lm_graph_p0_data(token)), "char", 4U) = 0
+            return: c.lmx_types_reference(g\arena, c.LMX_TYPE_CHAR)
         ---
     ---
-    c.free((cast: (@) ops))
-    rejected[0] := status
-    return: reference
-end: lm_graph_build_type_reference
-
-fn: lm_graph_make_type (c.LmxGraph@: g; c.Lmx@: scope; int: base; @@: ops; size_t: n; c.Lmx@@: out) int
-    c.Lmx@: recipe c.lmx_graph_lmx(g, 0, n + 1U)
-    size_t: i 0U
-    if: recipe = 0 || c.lmx_graph_name_address(g, recipe, c.lmx_graph_intern("$type", 5U)) != 0 || lm_graph_build_put(g, recipe, 0U, c.lmx_graph_int(g, base)) != 0
-        return: 1
-    ---
-    while: i < n
-        if: lm_graph_build_put(g, recipe, i + 1U, ops[i]) != 0
-            return: 1
-        ---
-        i := i + 1U
-    ---
-    int: status c.lmx_graph_normalize_array_type(g, scope, recipe, 0, out)
-    if: status = 5
-        out[0] := recipe
+    if: lm_graph_computed_chain(source, rejected) = 0
         return: 0
     ---
-    if: status = 4
-        return: 2
-    ---
-    return: status
-end: lm_graph_make_type
+    @: computed void 0
+    rejected[0] := lm_graph_computed_type(g, scope, source, @ computed)
+    if: rejected[0] != 0
+        return: 0
+    return: (cast: (c.Lmx@) computed)
+end: lm_graph_build_type_reference
 
 # The static admission of the elements of a written literal of an Array of char (the prerequisite П1 of the names): a
 # number is received by the char row, as `char: c 65` receives it (lm_graph_build_leaf), and what the row does
@@ -1413,6 +1372,53 @@ fn: lm_graph_char_literals (c.LmxGraph@: g; c.LmP0Structure@: literal) int
     ---
     return: 1
 end: lm_graph_char_literals
+
+# A declaration whose head is computed (R1): the application of head to its actuals -- the name as one node, then the
+# written values as expressions.
+fn: lm_graph_declared_application (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; @: head; c.LmP0Structure@: source; @@: out) int
+    size_t: capacity (cast: (size_t) (lm_graph_count_active(source) + 1U))
+    @@: items void (cast: (@@) c.calloc(capacity, sizeof(@)))
+    c.LmP0Field@: cursor lm_graph_next_active(lm_graph_p0_first(source))
+    c.Lmx@: actuals 0
+    c.Lmx@: application 0
+    @: op void 0
+    size_t: count 0U
+    size_t: i 0U
+    int: boundary 0
+    int: status 0
+    if: items = 0
+        return: 1
+    if: cursor != 0
+        status := lm_graph_build_node(g, 0, scope, lm_graph_p0_value(cursor), 0, @ items[0])
+        count := 1U
+        cursor := lm_graph_next_active(lm_graph_p0_next(cursor))
+    ---
+    while: cursor != 0 && status = 0
+        boundary := 0
+        status := lm_graph_build_expression(g, scope, @ cursor, 1, @ boundary, 0, @ items[count])
+        if: status = 0
+            count := count + 1U
+    ---
+    if: status = 0
+        actuals := c.lmx_graph_lmx(g, 0, count)
+        application := c.lmx_graph_lmx(g, parent, 3U)
+        op := c.lmx_graph_word(g, "()", 2U)
+        if: actuals = 0 || application = 0 || op = 0
+            status := 1
+        ---
+    ---
+    while: status = 0 && i < count
+        status := lm_graph_build_put(g, actuals, i, items[i])
+        i := i + 1U
+    ---
+    c.free((cast: (@) items))
+    if: status != 0
+        return: status
+    if: lm_graph_build_put(g, application, 0U, head) != 0 || lm_graph_build_put(g, application, 1U, op) != 0 || lm_graph_build_put(g, application, 2U, (cast: (@) actuals)) != 0
+        return: 1
+    out[0] := (cast: (@) application)
+    return: 0
+end: lm_graph_declared_application
 
 fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0Frame@: frame; @@: out) int
     c.LmP0Text@: head lm_graph_p0_head(frame)
@@ -1449,6 +1455,13 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
             ---
         ---
     ---
+    # A declaration with a computed head: the application of the computed TYPE record to the written name and values.
+    if: c.lmx_graph_record_class(g, (cast: (@) reference)) = c.LMX_TYPE_CTOR_COMPUTED
+        if: name = 0
+            return: 2
+        ---
+        return: lm_graph_declared_application(g, parent, scope, (cast: (@) reference), lm_graph_p0_body(frame), out)
+    ---
     # A base of char engages the construction of an array only for a written square literal: without one the Frame is
     # left to the later branches, as it was before the base was known. With one, every number among the elements is
     # received by the char row here, at its place (lm_graph_char_literals); what the row does not take is refused.
@@ -1465,7 +1478,7 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
         ---
     ---
     # A pointer TYPE: a leaf, or the declaration stays written (a ready name, a computation).
-    if: name != 0 && c.lmx_graph_type_form(g, reference) != 2 && c.lmx_types_payload_kind(reference) = 2
+    if: name != 0 && c.lmx_types_payload_kind(reference) = 2
         if: field = 0 || lm_graph_next_active(lm_graph_p0_next(field)) = 0
             rejected := lm_graph_build_pointer(g, reference, name, item, out)
             if: rejected != 0 || out[0] != 0
@@ -1496,21 +1509,6 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
         if: rejected != 0
             return: rejected
         ---
-    ---
-    if: c.lmx_graph_type_form(g, reference) = 2
-        if: name = 0
-            return: 2
-        ---
-        size_t: width 2U + (cast: (size_t) (initializer != 0))
-        c.Lmx@: declaration c.lmx_graph_lmx(g, parent, width)
-        if: declaration = 0 || c.lmx_graph_name_address(g, declaration, c.lmx_graph_intern("$array-place", 12U)) != 0 || lm_graph_build_put(g, declaration, 0U, c.lmx_graph_word_of(g, lm_graph_p0_name_word(name))) != 0 || lm_graph_build_put(g, declaration, 1U, reference) != 0
-            return: 1
-        ---
-        if: initializer != 0 && lm_graph_build_put(g, declaration, 2U, initializer) != 0
-            return: 1
-        ---
-        out[0] := (cast: (@) declaration)
-        return: 0
     ---
     if: initializer = 0
         out[0] := c.lmx_types_uninit_composed(g\arena, reference)

@@ -11154,7 +11154,7 @@ fn: lmx_graph_own_kind (c.LmxGraph@: g; @: value) int
                         return: 6
                     ---
                     char@: bw c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, pieces, pn - 1U))
-                    if: bw != 0 && bw = state\w_int
+                    if: bw != 0 && bw = c.lmx_graph_intern("int", 3U)
                         return: 5
                     return: 6
                 ---

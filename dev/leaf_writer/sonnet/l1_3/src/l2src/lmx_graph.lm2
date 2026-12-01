@@ -1879,6 +1879,19 @@ fn: lmx_graph_leaf_store_atom (c.LmxGraph@: g; @: place; @: cell) int
     return: lmx_graph_leaf_store_atom_in((cast: (c.LmxArena@) g\arena), place, cell, 0)
 end: lmx_graph_leaf_store_atom
 
+# A write of a computed int into an existing leaf (part 3; Fable 19.2): a value, not a literal -- the evaluator's int
+# NUMBER, written by lmx_graph_leaf_store: a place of the row that value names copies it, any other row converts. 0, 4,
+# or LMX_WALK_THROWN + LMX_WALK_NAME_CONVERT.
+fn: lmx_graph_leaf_store_int (c.LmxGraph@: g; @: place; int: number) int
+    c.LmxWalkValue: value
+    int: held number
+    if: g = 0
+        return: 4
+    if: c.lmx_walk_value_load(0, (cast: (@) (@ held)), c.LMX_TYPE_INT, @ value) != c.LMX_WALK_OK
+        return: 4
+    return: lmx_graph_leaf_store(g, place, @ value)
+end: lmx_graph_leaf_store_int
+
 # The written magnitude as a value cell of the row of type: the kernel receives the literal by the row's scalar type
 # (lmx_walk_value_lit with the written u, lmx_walk_value_receive: its range is the kernel's), the received value takes
 # the row's ABI and description, and lmx_graph_scalar_box copies its C object into a cell of that ABI. The answers are

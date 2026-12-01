@@ -36,3 +36,9 @@
 - Проверено: `check_dedent.py` — 0; эмиттер — полный список `--machine` сборки по стадии `lw12k`, `ok`; `lmx_types`
   и `lmx_graph` — `l2_check.sh` по копии стадии с новыми объявлениями в заголовках, `ok`. Порождённый профиль не
   собирался.
+
+## Вычисленное целое — значение (поручение Opus, Fable 19.2)
+
+- `lmx_graph_leaf_store_int(c.LmxGraph@: g; @: place; int: number) int` (экспорт, `graph_names` 128 → 129): строит
+  `NUMBER` `int` (`lmx_walk_value_load`) и пишет его `lmx_graph_leaf_store`: место своей строки копирует, прочее —
+  `convert`. Арена-вариант не добавлен: обходчик пишет свои значения через `lmx_graph_leaf_store_in`.

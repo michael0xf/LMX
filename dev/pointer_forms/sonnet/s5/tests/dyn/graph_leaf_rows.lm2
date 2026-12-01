@@ -410,7 +410,8 @@ fn: glr_places () int
     # The receiver typeof of an int leaf answers a TypeRef, never a code (the book #get-type): the int description for a
     # leaf with a value, its description of absence for one without; the address-of leaf is a pointer to int.
     c.Lmx@: int_type c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
-    if: int_type = 0 || c.lmx_graph_typeof(g, five) != int_type || c.lmx_graph_typeof(g, none) != c.lmx_types_absent_of(int_type) || c.lmx_graph_reference_kind(g, c.lmx_graph_ref_int(g, five)) != 5 || c.lmx_graph_reference_kind(g, c.lmx_graph_ref_int(g, none)) != 5
+    c.Lmx@: int_absence c.lmx_types_uninit_description((cast: (c.LmxArena@) g\arena), int_type)
+    if: int_type = 0 || int_absence = 0 || c.lmx_graph_typeof(g, five) != c.lmx_graph_leaf_canonical(int_type) || c.lmx_graph_typeof(g, none) != c.lmx_graph_leaf_canonical(int_absence) || c.lmx_graph_reference_kind(g, c.lmx_graph_ref_int(g, five)) != 5 || c.lmx_graph_reference_kind(g, c.lmx_graph_ref_int(g, none)) != 5
         return: 76
     # A frame place of a declaration without a value keeps its address: absent for every reader until the first write,
     # which establishes it in place, so a reference taken before sees the value. A record of the graph has no such place.

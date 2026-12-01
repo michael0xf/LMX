@@ -2680,6 +2680,21 @@ fn: lmx_graph_print_visible (c.LmxGraphPrint@: p; @: segment; @: from) int
     return: 0
 end: lmx_graph_print_visible
 
+# One segment of a path, the value walked in its holder: its name, after `\` when joined, or its index `[N]`. 0, or 1.
+fn: lmx_graph_print_segment (c.LmxGraph@: g; @: walked; c.FILE@: f; int: joined) int
+    c.LmxGraphPrint@: p g\printing
+    char@: name lmx_graph_name_of(g, walked)
+    if: name != 0
+        if: joined != 0 && c.fputs("\\", f) < 0
+            return: 1
+        return: (cast: (int) (c.fputs(name, f) < 0))
+    size_t: at lmx_graph_print_find(p, walked)
+    if: at = 0U
+        return: 1
+    size_t: slot (cast: (size_t) p\indexes[at - 1U])
+    return: (cast: (int) (c.fprintf(f, "[%zu]", slot) < 0))
+end: lmx_graph_print_segment
+
 # Write the path of target, a value of the index, from the place of from: the nearest segment of its chain of holders
 # that is named and visible from from, then the names below it, an index `[N]` for an unnamed one (Fable 23.3); without
 # a visible base, from the topmost named segment. A bare name takes short_lead; a longer path long_lead and long_tail.
@@ -2708,6 +2723,24 @@ fn: lmx_graph_print_path (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; const:
         c.free((cast: (@) chain))
         return: 1
     ---
+    @: lead void 0
+    if: at != 0U
+        lead := (cast: (@) p\through[at - 1U])
+    if: lead != 0
+        # the chain ends in a Structure written whole at the pointer lead: the path goes on from that pointer
+        status := (cast: (int) (c.fputs(long_lead, f) < 0))
+        if: status = 0
+            status := lmx_graph_print_path(g, lead, from, f, "", "", "")
+        k := n
+        while: k > 0U && status = 0
+            k := k - 1U
+            status := lmx_graph_print_segment(g, chain[k], f, 1)
+        ---
+        if: status = 0
+            status := (cast: (int) (c.fputs(long_tail, f) < 0))
+        c.free((cast: (@) chain))
+        return: status
+    ---
     base := n
     while: k < n && base = n
         if: lmx_graph_name_of(g, chain[k]) != 0 && lmx_graph_print_visible(p, chain[k], from) != 0
@@ -2731,16 +2764,7 @@ fn: lmx_graph_print_path (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; const:
         k := base + 1U
         while: k > 0U && status = 0
             k := k - 1U
-            name := lmx_graph_name_of(g, chain[k])
-            if: name != 0
-                if: k != base
-                    c.fputs("\\", f)
-                status := (cast: (int) (c.fputs(name, f) < 0))
-            else:
-                at := lmx_graph_print_find(p, chain[k])
-                size_t: slot (cast: (size_t) p\indexes[at - 1U])
-                status := (cast: (int) (c.fprintf(f, "[%zu]", slot) < 0))
-            ---
+            status := lmx_graph_print_segment(g, chain[k], f, (cast: (int) (k != base)))
         ---
         if: status = 0
             status := (cast: (int) (c.fputs(long_tail, f) < 0))
@@ -2749,6 +2773,85 @@ fn: lmx_graph_print_path (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; const:
     c.free((cast: (@) chain))
     return: status
 end: lmx_graph_print_path
+
+# The indices of element flat of a dense Array of the TypeRef type_ref, row by row, `[i][j]` for the axes it fixes; one
+# axis, `[flat]`. 1 written, 0 for several axes of which one is open (no spelling), -1 on a write failure.
+fn: lmx_graph_print_indices (c.LmxGraph@: g; c.Lmx@: type_ref; size_t: flat; c.FILE@: f) int
+    int: ctor 0
+    size_t: rank 0U
+    size_t@: axes 0
+    size_t: j 0U
+    size_t: k 0U
+    size_t: span 1U
+    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), type_ref, @ ctor, @ rank, @ axes, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY
+        return: 0
+    if: rank <= 1U
+        if: c.fprintf(f, "[%zu]", flat) < 0
+            return: 0 - 1
+        return: 1
+    ---
+    while: j < rank
+        if: axes[j] = (cast: (size_t) -1) || axes[j] = 0U
+            return: 0
+        j := j + 1U
+    ---
+    j := 0U
+    while: j < rank
+        span := 1U
+        k := j + 1U
+        while: k < rank
+            span := span * axes[k]
+            k := k + 1U
+        ---
+        if: c.fprintf(f, "[%zu]", flat / span) < 0
+            return: 0 - 1
+        flat := flat % span
+        j := j + 1U
+    ---
+    return: 1
+end: lmx_graph_print_indices
+
+# When target is an element of a dense Array of int or char that a slot of the printed graph holds, write its address,
+# `@(path[i])`: 1 and the outcome in status; 0 when it is no such element.
+fn: lmx_graph_print_element (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; int@: status) int
+    c.LmxGraphPrint@: p g\printing
+    size_t: cap (cast: (size_t) p\cap)
+    size_t: i 0U
+    @: value void 0
+    size_t: stride 0U
+    status[0] := 0
+    while: i < cap
+        value := (cast: (@) p\targets[i])
+        i := i + 1U
+        if: value = 0 || lmx_graph_kind(g, value) != 0 || c.lmx_types_record_reference(g\arena, value) = 0
+            continue
+        int: items c.lmx_range_type_of(g\arena, value)
+        stride := 0U
+        if: items = c.LMX_TYPE_ARRAY_OF_INT
+            stride := c.sizeof(c.int)
+        if: items = c.LMX_TYPE_ARRAY_OF_CHAR
+            stride := c.sizeof(c.char)
+        if: stride = 0U
+            continue
+        c.LmxArray@: array (cast: (c.LmxArray@) value)
+        c.VoidArray@: payload @ array\array
+        size_t: low (cast: (size_t) payload\data)
+        size_t: held (cast: (size_t) target)
+        if: held < low || (held - low) % stride != 0U || (held - low) / stride >= (cast: (size_t) payload\size)
+            continue
+        status[0] := (cast: (int) (c.fputs("@(", f) < 0))
+        if: status[0] = 0
+            status[0] := lmx_graph_print_path(g, value, from, f, "", "", "")
+        if: status[0] = 0
+            int: written lmx_graph_print_indices(g, c.lmx_types_record_reference(g\arena, value), (held - low) / stride, f)
+            if: written != 1 || c.fputc(')', f) = c.EOF
+                status[0] := 1
+            ---
+        ---
+        return: 1
+    ---
+    return: 0
+end: lmx_graph_print_element
 
 # The pointer leaf value of the pointer description pointer (DESIGN-LEAF-WRITER 11.5): `@int: p 0`, without a value
 # `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target in a slot of the
@@ -2786,9 +2889,17 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
         return: lmx_graph_print_path(g, target, value, f, "@", "@(", ")")
     ---
     if: printing != 0 && lmx_graph_kind(g, target) = 4
-        if: lmx_graph_print_add(printing, target, 0, 0U, value) != 0
+        if: lmx_graph_print_add(printing, target, 0, 0U, value) != 0 || lmx_graph_print_walk(g, printing, (cast: (c.Lmx@) target)) != 0
             return: 1
         return: lmx_graph_dump_token(g, target, f, 0)
+    ---
+    if: printing != 0
+        int: status 0
+        if: lmx_graph_print_element(g, target, value, f, @ status) != 0
+            return: status
+        # A live primitive that no slot of the printed graph holds: the documents give it no written form; with the
+        # author (Opus, 1 December).
+        return: 1
     ---
     held := lmx_graph_name_of(g, target)
     if: held = 0

@@ -137,6 +137,12 @@ transport type by `lmx_graph_pointer_transport`).
     is refused. Walker (haiku): `LMX_WALK_OP_NIL` 66, `LMX_WALK_OP_COUNT` 67 in the walk header; `!=` arrives there as
     `SUB(1, EQ(a, b))`. The module translator does not lower the word `nil` yet (an unassigned part).
 
+12. The print by level (the author, 1 December; design/leaf-writer 11.5): a pointer's primitive target in no slot is a
+    graph destroyed by a physical write. No new form. The checked print (`lmx_graph_dump`, `lmx_graph_dump_marked`:
+    the interpreter and native L3) answers 1 and writes the cause to stderr; native L2 emits
+    `lmx_graph_dump_marked_unchecked` (struct field `unchecked`), which adds no slot check and writes the address. A
+    consistent graph prints the same in both.
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

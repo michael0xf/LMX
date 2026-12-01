@@ -1,0 +1,95 @@
+name	source	forms	first_literal_line
+bind_inner_other_type	tests/graph/bind_inner_other_type.lm3	int-requirement,other-value	11: @: x int @y
+bind_place_address_fallback	tests/graph/bind_place_address_fallback.lm3	int-requirement,other-value	8: @: p int @x
+bind_place_code_autofill_kind	tests/graph/bind_place_code_autofill_kind.lm3	int-requirement,other-value	12: @: x int @y
+checks_reference_path_int_takes_structure	tests/graph/checks_reference_path_int_takes_structure.lm3	int-requirement,other-value	7: @: q int
+declaration_site_reference	tests/graph/declaration_site_reference.lm3	other-value,int-requirement	4: fn: declaration (@: p int) int (@: p int @(A\x))
+declarg_a05_outer_named_inner_name	tests/graph/declarg_a05_outer_named_inner_name.lm3	uninit,other-value	7: fn: h (@: it; int: y 0) int
+declsel_b02	tests/graph/declsel_b02.lm3	other-value,uninit	14: fn: f (@: v) int
+declsel_g01	tests/graph/declsel_g01.lm3	other-value,uninit	13: fn: g (@: a) int
+deferred_reference_head_refused	tests/graph/deferred_reference_head_refused.lm3	other-value,int-requirement	8: @: p int data[touch()]
+marks_ref_code_public	tests/graph/marks_ref_code_public.lm3	other-value,int-requirement	15: @: p int @x
+merge_reference	tests/graph/merge_reference.lm3	int-requirement,other-value	8: @: R merge(M; N; (@: p int @N\a))
+physical_reference_type_only	tests/graph/physical_reference_type_only.lm3	int-requirement,other-value	23: @: p int @i
+sc_nested_bare_return	tests/graph/sc_nested_bare_return.lm3	null	4: @: result 0
+sc_nested_extra_field	tests/graph/sc_nested_extra_field.lm3	null	4: @: result 0
+sc_nested_one_field	tests/graph/sc_nested_one_field.lm3	null	4: @: result 0
+sc_result_at_place	tests/graph/sc_result_at_place.lm3	null	7: @: p 0
+sc_tail_independent	tests/graph/sc_tail_independent.lm3	null	3: @: a 0
+sc_tail_no_description	tests/graph/sc_tail_no_description.lm3	null	3: @: result 0
+sc_tail_statement	tests/graph/sc_tail_statement.lm3	null	4: @: result 0
+slot_atom_copy	tests/graph/slot_atom_copy.lm3	int-requirement,other-value	7: @: p int @j
+typeof	tests/graph/typeof.lm3	int-requirement,other-value	7: @: p int @i
+uninit_reference_visibility	tests/graph/uninit_reference_visibility.lm3	int-requirement,other-value	16: @: p int
+bind_place_address_free	tests/graph/bind_place_address_free.lm3	int-requirement,other-value	8: @: p int @x
+bind_place_autofill_kind	tests/graph/bind_place_autofill_kind.lm3	int-requirement,other-value	11: @: x int @y
+bridge_explicit_store	tests/graph/bridge_explicit_store.lm3	null	3: @: selected 0
+bridge_local_head	tests/graph/bridge_local_head.lm3	null	11: @: c 0
+c6_one_decl_refused	tests/graph/c6_one_decl_refused.lm3	other-value,uninit	13: fn: f (@: s) int
+checks_data_pointer_null_read	tests/graph/checks_data_pointer_null_read.lm3	int-requirement,other-value	10: @: q int @x
+checks_pointer_nulled_path	tests/graph/checks_pointer_nulled_path.lm3	null,int-requirement,other-value	7: @: p 0
+checks_reference_path_structure_takes_int	tests/graph/checks_reference_path_structure_takes_int.lm3	null,other-value	7: @: p 0
+declsel_g02	tests/graph/declsel_g02.lm3	other-value,uninit	14: fn: g (@: a) int
+deferred_reference_places	tests/graph/deferred_reference_places.lm3	int-requirement,other-value	31: @: p int Self[0]
+formal_declarations	tests/graph/formal_declarations.lm2	int-requirement,other-value	24: fn: qualified (const: (@: p int); immutable: (int: fixed); independent: (@: handle c.FILE)
+indirect_int	tests/graph/indirect_int.lm3	int-requirement,other-value	21: @: p int @i
+physical_reference_int_refused	tests/graph/physical_reference_int_refused.lm3	other-value,int-requirement	23: @: p int
+root_frame_snapshots	tests/graph/root_frame_snapshots.lm3	int-requirement,other-value	26: @: p int @left
+sc_nested_emitted_body	tests/graph/sc_nested_emitted_body.lm3	null	4: @: result 0
+sc_nested_identity	tests/graph/sc_nested_identity.lm3	null	6: @: result 0
+sc_nested_one_field_number	tests/graph/sc_nested_one_field_number.lm3	null	3: @: result 0
+sc_tail_later_unknown	tests/graph/sc_tail_later_unknown.lm3	null	5: @: result 0
+sc_tail_order	tests/graph/sc_tail_order.lm3	null	4: @: result 0
+sc_tail_three	tests/graph/sc_tail_three.lm3	null	3: @: result 0
+scan_free_name_address_assigned	tests/graph/scan_free_name_address_assigned.lm3	int-requirement,other-value	13: @: p int
+struct_index	tests/graph/struct_index.lm3	int-requirement	11: @: p int S[0]
+uninit_reference_merge	tests/graph/uninit_reference_merge.lm3	other-value,int-requirement	9: @: p int @(Source\x)
+uninit_reference_wrong	tests/graph/uninit_reference_wrong.lm3	other-value,int-requirement	6: fn: take (@: p int) int
+bind_place_address_own	tests/graph/bind_place_address_own.lm3	int-requirement,other-value	8: @: p int @x
+bind_place_autofill_kind_read	tests/graph/bind_place_autofill_kind_read.lm3	int-requirement,other-value	11: @: x int @y
+bind_place_reference	tests/graph/bind_place_reference.lm3	other-value,uninit	15: fn: keep (@: selected) int
+bridge_reference_store	tests/graph/bridge_reference_store.lm3	null	2: @: selected 0
+c6_receiver_result	tests/graph/c6_receiver_result.lm3	other-value,uninit	14: fn: f (@: s) int
+checks_data_pointer_nulled	tests/graph/checks_data_pointer_nulled.lm3	int-requirement,other-value	10: @: q int @x
+construction_shape_presence	tests/graph/construction_shape_presence.lm3	null	8: fn: null_ref (@: p 0) int (return: 1)
+copy_held_state	tests/graph/copy_held_state.lm3	other-value,int-requirement	8: @: count_place int @(leaf\data\count)
+declarg_a03_absent_name_alone	tests/graph/declarg_a03_absent_name_alone.lm3	uninit,other-value	7: fn: h (@: it; int: y 6) int
+declarg_a03c_absent_computed_untyped	tests/graph/declarg_a03c_absent_computed_untyped.lm3	other-value,uninit	11: fn: h (@: it; int: y 6) int
+declarg_a17_structure_passed_as_value	tests/graph/declarg_a17_structure_passed_as_value.lm3	uninit,other-value	9: fn: k (@: s) int
+declsel_g03	tests/graph/declsel_g03.lm3	other-value,uninit	14: fn: g (@: a) int
+deferred_reference_read_refused	tests/graph/deferred_reference_read_refused.lm3	other-value,int-requirement	9: @: p int data[touch()]
+k3_reference_places	tests/graph/k3_reference_places.lm3	uninit,int-requirement,null,other-value	7: @: plain
+path_context_alias_chain	tests/graph/path_context_alias_chain.lm2	int-requirement,other-value	15: @: p int 0
+physical_reference_records	tests/graph/physical_reference_records.lm3	int-requirement,other-value	8: @: ip int @j
+received_structure_values	tests/graph/received_structure_values.lm3	other-value,int-requirement	43: @: pointer int Numbers[touch() - 6]
+saved_address	tests/graph/saved_address.lm3	int-requirement,other-value	9: @: p int @i
+sc_nested_end_of_body	tests/graph/sc_nested_end_of_body.lm3	null	4: @: result 0
+sc_nested_missing_field	tests/graph/sc_nested_missing_field.lm3	null	4: @: result 0
+sc_nested_statement	tests/graph/sc_nested_statement.lm3	null	4: @: result 0
+sc_tail_extra	tests/graph/sc_tail_extra.lm3	null	3: @: result 0
+sc_tail_later_wrong	tests/graph/sc_tail_later_wrong.lm3	null	5: @: result 0
+sc_tail_scalar_description	tests/graph/sc_tail_scalar_description.lm3	null	3: @: result 0
+sc_tail_wrong_type	tests/graph/sc_tail_wrong_type.lm3	null	4: @: result 0
+scan_free_name_address_first_use	tests/graph/scan_free_name_address_first_use.lm3	int-requirement,other-value	13: @: p int @x
+slot_fact_growth	tests/graph/slot_fact_growth.lm3	int-requirement,other-value	15: @: p int @j
+uninit_reference_missing	tests/graph/uninit_reference_missing.lm3	int-requirement	5: fn: take (@: p int) int
+c6_effect_in_expression	tests/graph/c6_effect_in_expression.lm3	other-value,uninit	18: fn: f (@: s; int: b) int
+c6_no_effect_no_pair	tests/graph/c6_no_effect_no_pair.lm3	other-value,uninit	14: fn: f (@: s) int
+checks_data_read	tests/graph/checks_data_read.lm3	int-requirement,other-value	10: @: q int @x
+checks_reference_int_takes_structure	tests/graph/checks_reference_int_takes_structure.lm3	int-requirement,other-value	11: @: q int @x
+declarg_a03_absent_name_then_positional	tests/graph/declarg_a03_absent_name_then_positional.lm3	uninit,other-value	7: fn: h (@: it; int: y 0) int
+deferred_reference_type_refused	tests/graph/deferred_reference_type_refused.lm3	int-requirement	21: @: p int data[touch()]
+known_assignment	tests/graph/known_assignment.lm3	int-requirement,other-value	9: @: p int @i
+marks_ref_code_private	tests/graph/marks_ref_code_private.lm3	other-value,int-requirement	16: private: @: p int @x
+path_write_native_level2	tests/graph/path_write_native_level2.lm2	int-requirement,other-value	13: @: p int 0
+physical_reference_structure_refused	tests/graph/physical_reference_structure_refused.lm3	int-requirement,other-value	27: @: p int data[touch()]
+reference_int_work	tests/graph/reference_int_work.lm3	int-requirement	5: @: q int @(data\x)
+saved_address_unfilled	tests/graph/saved_address_unfilled.lm3	int-requirement	3: @: p int @i
+sc_nested_explicit_call	tests/graph/sc_nested_explicit_call.lm3	null	4: @: result 0
+sc_nested_number	tests/graph/sc_nested_number.lm3	null	3: @: result 0
+sc_result_contract_parent	tests/graph/sc_result_contract_parent.lm3	null	19: @: p 0
+sc_result_reference_identity	tests/graph/sc_result_reference_identity.lm3	null	14: @: p 0
+sc_tail_fields	tests/graph/sc_tail_fields.lm3	null	4: @: result 0
+sc_tail_local_name	tests/graph/sc_tail_local_name.lm3	null	4: @: result 0
+sc_tail_short	tests/graph/sc_tail_short.lm3	null	4: @: result 0
+uninit_reference_places	tests/graph/uninit_reference_places.lm3	int-requirement,other-value	3: @: S (int: x 10; int: y 20; @: p int)

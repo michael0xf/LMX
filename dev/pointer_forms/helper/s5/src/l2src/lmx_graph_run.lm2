@@ -6025,6 +6025,51 @@ end: lmx_graph_block
 # A reached declaration, the field index of holder, writes its invocation-local place. CODE names become visible here; a
 # supplied actual suppresses only the original DATA initializer. Later declarations and loop reaches run normally.
 # declared, when not 0, is the record the place was declared by (a record of modifiers holding this declaration).
+# The reach of a declaration RECORD (`@int: p @i`, class DECLARATION; s5 item 5): the
+# parts come by lmx_graph_declaration_parts (leaf = the record, model = the head's TypeRef,
+# candidate = the written value). The candidate evaluates, the destination is the place's
+# leaf, and lmx_graph_pointer_store admits the value by the leaf's requirement (the head's
+# TypeRef) and writes the address. A reach without a value keeps the leaf as it is.
+fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: raw; int: mode) int
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
+    @: value void 0
+    size_t: token 0U
+    int: presence 0
+    int: known 0
+    int: required_kind 0
+    int: status 0
+    char@: name c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known)
+    if: name = 0
+        return: 4
+    if: presence = 0
+        # No written value: the builder's leaf stands; nothing runs.
+        return: 0
+    if: mode = 0
+        status := lmx_graph_place_site(g, code, holder, index, @ token, @ required_kind)
+        if: status != 0
+            return: status
+        c.lmx_graph_place_declared(g, code, token, raw)
+    ---
+    if: mode = 2
+        leaf := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, holder, index))
+    ---
+    status := lmx_graph_eval_value(g, code, candidate, @ value)
+    if: status != 0
+        return: status
+    if: value = 0 || c.lmx_graph_kind(g, value) != 10
+        # The value of a pointer declaration is a pointer leaf (a name resolves to one;
+        # the written 0 publishes a null leaf on the graph side).
+        return: 4
+    c.Lmx@: description 0
+    @: target void 0
+    status := c.lmx_graph_pointer_read(g, value, @ description, @ target)
+    if: status != 0 && status != 1
+        return: 4
+    return: c.lmx_graph_pointer_store(g, leaf, value, target)
+end: lmx_graph_block_declaration_record
+
 fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: declared; int: mode) int
     @: raw void c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, holder, index))
     char@: name c.lmx_graph_slot_name(g, holder, index)
@@ -6037,6 +6082,12 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
     int: status 0
     if: c.lmx_graph_type_form(g, raw) = 3
         return: lmx_graph_reach_array_place(g, code, holder, index)
+    ---
+    # s5 (item 5): a declaration record (`@int: p @i`, class DECLARATION) -- the value
+    # evaluates and the place's leaf receives it by the head's TypeRef; the tool emits
+    # block_declaration for it as for a leaf declaration.
+    if: c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
+        return: lmx_graph_block_declaration_record(g, code, holder, index, raw, mode)
     ---
     if: name = 0
         return: 0

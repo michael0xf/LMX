@@ -18,7 +18,7 @@ Norm: sonnet's `dev/pointer_forms/sonnet/s5/INTERFACE.md` (read fully; items 1-9
 9. [ ] dense literal construction: any profile row by the receiver's element description, leaf store rule 19; void Array; a ready value to [] keeps its actual type
 10. [ ] lmx_types_admits for Array/pointer admissions
 11. [ ] program-name base TypeRef at execution (what construct_field leaves: call/expression -> compose at execution; pieces_base/publish_typed/source_interface)
-12. [ ] copy_owned: typed records keep TypeRef (lmx_arena_take_record; take_struct_role refuses), pointer leaves relocate the target (payload kind 2), the stride guard
+12. [x] copy_owned DONE by haiku (57603f50b): typed records keep TypeRef (lmx_arena_take_record; take_struct_role refuses), pointer leaves relocate the target (payload kind 2), the stride guard
 13. [ ] nil comparison — AFTER the switch (separate item)
 
 ## Key contracts (sonnet's side, committed under dev/pointer_forms/sonnet/s5/src/l2src/)

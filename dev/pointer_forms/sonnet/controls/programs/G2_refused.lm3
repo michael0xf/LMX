@@ -1,0 +1,10 @@
+# G2_refused: two unspecified axes do not give [2][3]
+# Form: b := u
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+Case:
+    int: seen 0
+    run:
+        [][]int: u [[1 2 3] [4 5 6]]
+        [2][3]int: b [[0 0 0] [0 0 0]]
+        b := u
+        data\seen := 1

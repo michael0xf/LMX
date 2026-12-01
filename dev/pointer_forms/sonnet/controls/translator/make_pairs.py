@@ -18,6 +18,20 @@ PAIRS = {
     "E4_sum": ("[]([(1 + 1) 3])int: a", "[2][3]int: a"),
 }
 
+# Generality at assignment on the translator (TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE
+# #array-admission): the formal's requirement, the place, and whether the type pair is admitted. A static pair knows no
+# length, so a one-axis open source is refused at a fixed place.
+ADMIT = {
+    "A1_admits": ("@[2][3]int", "@[][]int", "translates"),
+    "A2_refused": ("@[][]int", "@[2][3]int", "refused"),
+    "A3_admits": ("@[3]c.Lmx", "@[]c.Lmx", "translates"),
+    "A4_refused": ("@[]c.Lmx", "@[3]c.Lmx", "refused"),
+    "A5_admits": ("@[3]int", "@[]int", "translates"),
+    "A6_refused": ("@[]int", "@[3]int", "refused"),
+    "A7_admits": ("@[2][3]int", "@[]int", "translates"),
+    "A8_refused": ("@[3][2]int", "@[2][3]int", "refused"),
+}
+
 
 def module(line, cast):
     body = ["fn: probe (@: x) int"]
@@ -36,7 +50,15 @@ def main():
             (folder / "probe.lm2").write_text(module(line, name == "E1_cast"), encoding="utf-8", newline="\n")
         rows.append("\t".join([name, first, second, "both translate, identical L1"]))
     (HERE / "EXPECTED.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
-    print("pairs", len(PAIRS))
+    rows = ["module\tsource requirement\tplace\texpected"]
+    for name, (source, place, expected) in ADMIT.items():
+        folder = HERE / name
+        folder.mkdir(parents=True, exist_ok=True)
+        text = "fn: probe (%s: m) int\n    %s: p 0\n    p := m\n    return: 42\n" % (source, place)
+        (folder / "probe.lm2").write_text(text, encoding="utf-8", newline="\n")
+        rows.append("\t".join([name, source, place, expected]))
+    (HERE / "ADMISSION.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+    print("pairs", len(PAIRS), "admission", len(ADMIT))
 
 
 main()

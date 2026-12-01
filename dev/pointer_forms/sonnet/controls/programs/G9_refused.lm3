@@ -1,0 +1,10 @@
+# G9_refused: a reference to [3] refuses an Array of two
+# Form: q := @t
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+Case:
+    int: seen 0
+    run:
+        []int: t [1 2]
+        @[3]int: q 0
+        q := @t
+        data\seen := 1

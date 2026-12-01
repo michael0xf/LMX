@@ -791,3 +791,12 @@ value для листа; place_store_scalar ведёт полный Value лис
 Оба самотеста lw13b (graph_place_owner 204, graph_structure_result 208) — класс K, та же
 причина: второе чтение вычисленного x; запуск D1 (чтение листовых мест через строки кадров).
 Проверки: dedent 0, l2_check ok (scratch stage).
+
+L1.3 K-2/K-3/K-5 закрыты: 74ced63b7 (после K-1 = 6acc92bc8, принят opus в lw13c). K-2
+(admit_field, admit_value): описание actual — через lmx_graph_value_description_in (экспорт
+sonnet 68ae42f05; зарегистрированный source, текст строки профиля, NUMBER по коду типа —
+Fable 19.2); absence-формал сравнивает поле 6; атом кода (неизменяемый int-pool, тип
+-LMX_TYPE_INT) — в literal entry leaf_store_atom до сравнения (Fable 19.3). K-3: \p —
+referent по target_kind (int-лист = int-место), чтение int_value. K-5: deref/index путь —
+int_value. Ожидаемые самотесты: graph_scalar_working, graph_mutation, graph_call_values.
+Проверки: dedent 0, l2_check ok (scratch с ядром 68ae42f05).

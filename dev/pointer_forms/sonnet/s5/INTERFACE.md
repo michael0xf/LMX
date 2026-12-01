@@ -19,35 +19,40 @@ or profile to learn a kind.
 
 ## 2. What the graph side provides
 
-`lmx_types` (every leaf description starts: 0 name, 1 size, 2 alignment, 3 canonical, 4 payload kind -- 0 absent,
-1 bytes, 2 address; rows then 5 row number, 6 profile row, absent rows 7 row description; pointer 5 depth,
-6 element; absent pointer 5 pointer description):
+`lmx_types`: every description that stands in a TypeRef prefix starts 0 name, 1 size, 2 alignment, 3 canonical, 4
+payload kind (0 nothing, 1 bytes, 2 address, 3 flat Lmx; Fable 23.1). Rows then 5 row number, 6 profile row, absent
+rows 7 row description (the readers of old slots 4-6, among them `slots[6]` of an absence in `lmx_graph_run`, change:
+use `lmx_types_absent_of`). Pointer 5 depth, 6 element; absence over a pointer 5 pointer; Array 5 element, 6 rank,
+7+ extents; model 5 model; declaration 5 the head's TypeRef.
 
 ```
-fn: lmx_types_payload_kind (@c.Lmx: description) int            # 0, 1, 2; -1 not a leaf description
-fn: lmx_types_computed_type (@c.LmxArena: arena) @(c.Lmx)        # the one description "computed TYPE"
-fn: lmx_types_declaration (@c.LmxArena: arena; @c.Lmx: type_ref) @(c.Lmx)   # interned over type_ref
+fn: lmx_types_payload_kind (@c.Lmx: description) int            # field 4; -1 for another value
+fn: lmx_types_absent_of (@c.Lmx: description) @(c.Lmx)           # the description an absence stands over, or 0
+fn: lmx_types_computed_type (@c.LmxArena: arena) @(c.Lmx)
+fn: lmx_types_declaration (@c.LmxArena: arena; @c.Lmx: head) @(c.Lmx)
 fn: lmx_types_uninit_description (...)                           # also over a pointer description
 ```
 
-`lmx_types_level(arena, description, @ctor, ...)` answers `LMX_TYPE_CTOR_COMPUTED` and `LMX_TYPE_CTOR_DECLARATION`
-(element: the head's TypeRef) beside today's constructors; the two kind descriptions are prefixes only, never TYPE
-values (`lmx_types_is_description` answers 0 for them).
-
-Arena: `fn: lmx_arena_take_record (@c.LmxArena: arena; @c.Lmx: description) @(c.Lmx)` -- a Structure record whose
-TypeRef stands before the Lmx (`lmx_types_record_reference` reads it; the collector keeps it). Graph:
+`lmx_types_level` answers `LMX_TYPE_CTOR_COMPUTED` / `_DECLARATION` (element: the head); `lmx_types_is_description`
+answers 0 for them. Arena: `lmx_arena_take_record(arena, description)`. Graph (committed `fda8fe2c1`):
 
 ```
-fn: lmx_graph_record (@c.LmxGraph: g; @c.Lmx: description; @c.Lmx: parent; size_t: n) @(c.Lmx)   # as lmx_graph_lmx
-fn: lmx_graph_record_class (@c.LmxGraph: g; @: value) int      # 0 no record; the TypeRef's ctor
-fn: lmx_graph_pointer_read (@c.LmxGraph: g; @: leaf; @@c.Lmx: description; @@: target) int   # 0; 4 not a pointer leaf; 1 absent (description answered)
-fn: lmx_graph_pointer_store (@c.LmxGraph: g; @: place; @c.Lmx: source; @: target) int   # admission by source's requirement, then the address; 4 absent place or refused
-fn: lmx_graph_pointer_new (@c.LmxGraph: g; @c.Lmx: description; @: target; @@: out) int      # a new pointer leaf; admission
+fn: lmx_graph_record (g; description; parent; count) @(c.Lmx)       # typed Structure, as lmx_graph_lmx
+fn: lmx_graph_record_class (g; value) int                           # COMPUTED, DECLARATION, or 0
+fn: lmx_graph_leaf_kind (description) int                           # field 4 of a leaf's description
+fn: lmx_graph_pointer_read (g; leaf; @@description; @@target) int   # 0; 1 absent (description: the absence); 4 other
+fn: lmx_graph_pointer_admit (g; place; source; target) int          # 0; 4; 2 the requirement is a model or a group
+fn: lmx_graph_pointer_set (g; place; target) int                    # write an already admitted address; 0, 4
+fn: lmx_graph_pointer_store (g; place; source; target) int          # admit, then set; 0, 4, 2
+fn: lmx_graph_pointer_new (g; description; target; @@out) int       # 0, 4, 2, 3
 ```
 
-The writer `lmx_graph_leaf_write(g, description, literal, out)` takes a pointer description (literal 0 or none); the
-restorer `lmx_graph_leaf_read` is unchanged; `lmx_graph_leaf_walk_value` answers a pointer leaf as the walker's
-reference value (say what fields you need: this is the point to settle first).
+Answer 2: the graph does not run structural admission; admit the Structure at the target against the model
+(`lmx_types_level` of the place gives it), then `pointer_set` (for a new leaf: `pointer_new` with target 0, admit, set).
+`lmx_graph_leaf_store_in` and the literal stores take pointer places: a reference value gives its address and source
+description, an int number an address (0: null). The writer `lmx_graph_leaf_write` takes a pointer description (no
+literal, or an address literal); `lmx_graph_leaf_walk_value` answers a pointer leaf as agreed (reference value, the
+transport type by `lmx_graph_pointer_transport`).
 
 ## 3. What the interpreter side changes (helper)
 

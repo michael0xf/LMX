@@ -1507,6 +1507,10 @@ fn: lmx_walk_value_cell (c.LmxArena@: arena; @: cell; c.LmxWalkValue@: out) int
     int: kind 0
     if: cell = 0
         return: lmx_walk_value_ref(out, c.LMX_TYPE_LMX, 0)
+    # K-4 (OPUS-HAIKU-L1-3-SITES-20261130-03): a graph leaf record is a value by the arena restorer, lmx_walk_leaf_take,
+    # the same take as the FOREIGN leaf of lmx_walk_value_load. The domain test below refuses a leaf (not a primitive cell).
+    if: lmx_walk_is_leaf(arena, cell) != 0
+        return: lmx_walk_leaf_take(arena, cell, 0, out)
     kind := (cast: (int) c.lmx_domain_kind(arena, cell))
     if: kind = c.LMX_KIND_STRUCT
         return: lmx_walk_value_ref(out, c.LMX_TYPE_LMX, cell)

@@ -7598,7 +7598,7 @@ fn: lm_compiler_typed_formal (const: (c.LmP0Node@: source_node); const: (char@: 
     # A callable signature written in place is the existing explicit fn contract.
     if: source_node != 0 && source_node\kind = c.LM_P0_NODE_FRAME && source_node\as != 0 && source_node\as\frame != 0 && source_node\as\frame\trailer = 0 && source_node\as\frame\body != 0 && source_node\as\frame\body\trailer = 0 && c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (source_node\as\frame\body))) = 1
         first := c.lm_compiler_next_active((cast: (c.LmP0Field@) (source_node\as\frame\body\first_field)))
-        if: first != 0 && c.lm_compiler_frame_head((cast: (const: c.LmP0Node@) (first\value)), "fn") != 0
+        if: first != 0 && c.lm_compiler_decl_type_is((cast: (const: c.LmP0Node@) (first\value)), "fn") != 0
             if: c.lm_compiler_bind_spelling((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(source_node)))) = 0
                 return: (cast: (int) (c.lm_compiler_error(path, source_node, "incompatible entry signature")))
             if: lm_compiler_bind_admit((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(source_node))), source_node, path) != 0

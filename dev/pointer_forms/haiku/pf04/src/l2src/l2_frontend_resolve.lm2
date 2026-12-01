@@ -34,7 +34,7 @@ fn: lm_compiler_alloc_or (const: (char@: path); const: (c.LmP0Node@: at); const:
 end: lm_compiler_alloc_or
 
 # Original: l2src/l2trans.lm1:4039
-fn: lm_compiler_head_absent (const: (c.LmP0Text@: t); const: (c.LmP0Node@: item)) int
+fn: lm_compiler_head_absent (const: (c.LmP0Text@: t); const: (c.LmP0Text@: tw); const: (c.LmP0Node@: item)) int
     const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
     c.LmP0Field@: f
     c.LmP0Text@: got
@@ -52,7 +52,7 @@ fn: lm_compiler_head_absent (const: (c.LmP0Text@: t); const: (c.LmP0Node@: item)
             f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (f\next)))
         ---
     ---
-    if: lm_compiler_unit_declares(t, site) != 0 || c.lm_compiler_is_known(t) != 0 || c.lm_compiler_predef_receiver(t) != 0 || (c.lm_compiler_prim_type_word(t) != 0 && c.lm_compiler_ns_find(t) < 0) || c.lm_compiler_head_word(t) != 0
+    if: lm_compiler_unit_declares(t, site) != 0 || c.lm_compiler_is_known(t) != 0 || c.lm_compiler_predef_receiver(t) != 0 || (c.lm_compiler_prim_type_word(tw) != 0 && c.lm_compiler_ns_find(t) < 0) || c.lm_compiler_head_word(t) != 0
         return: (cast: (int) (0))
     if: cur_unit_cell[0] = 0
         return: (cast: (int) (1))
@@ -219,7 +219,7 @@ fn: lm_compiler_decl_content_core (const: (c.LmP0Frame@: fr); const: (c.LmP0Node
             return: (cast: (int) (4))
         if: me < 0 && mi >= 0 && lm_compiler_head_resolve(mi, (cast: (const: c.LmP0Text@) (nested\name)), 0, 0) != 0
             return: (cast: (int) (4))
-        if: me < 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (nested\name)), site) = 0
+        if: me < 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (nested\name)), (cast: (const: c.LmP0Text@) (nested\name)), site) = 0
             return: (cast: (int) (4))
         ---
     ---
@@ -311,7 +311,7 @@ fn: lm_compiler_unit_value_above (const: (c.LmP0Text@: a); const: (c.LmP0Node@: 
         if: it != 0 && it\kind = c.LM_P0_NODE_FRAME && it\as != 0 && it\as\frame != 0 && c.lm_compiler_decl_head_name(it) != 0 && it\as\frame\body != 0
             if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(it))), a) != 0 && lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (it\as\frame)), it, 0 - 1, 0 - 1) = 3
                 return: (cast: (int) (1))
-            if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(it))), a) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (it\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (it\as\frame)), it) != 0 && lm_compiler_head_absent(a, it) != 0
+            if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(it))), a) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (it\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (it\as\frame)), it) != 0 && lm_compiler_head_absent(a, a, it) != 0
                 return: (cast: (int) (1))
             if: c.lm_compiler_decl_depth(it) = 1
                 g := c.lm_compiler_next_active((cast: (c.LmP0Field@) (it\as\frame\body\first_field)))
@@ -377,6 +377,8 @@ end: lm_compiler_unit_ref_bind
 
 # Original: l2src/l2trans.lm1:4474
 fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
+    c.LmP0Text@: ur_name
+    c.LmP0Text@: ur_type
     int@@: ns_parent_cell (cast: (int@@) (@ c.l2_ns_parent))
     const: (c.LmP0Frame@: fr)
     c.LmP0Text@: ah c.lm_compiler_app_head(item)
@@ -399,7 +401,9 @@ fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
     # only an as-yet absent name introduces a new named Structure.
     if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(fr)))) >= 0 && ns_parent_cell[0][c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(fr))))] < 0
         return: (cast: (int) (0))
-    if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item))), item) != 0
+    ur_name := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(item)))
+    ur_type := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))
+    if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (ur_name)), (cast: (const: c.LmP0Text@) (ur_type)), item) != 0
         return: (cast: (int) (5))
     # General resolution (book §9, docs/LMX_semantics.ru.md :559-:565; the author, Q54): a head that resolves to
     # nothing, with a Structure tail, declares a named Structure -- whatever closes the frame: `end: Name`, a bare
@@ -413,7 +417,9 @@ fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
     # as its child.  A tail that begins with a known method declares the Structure too and calls nothing,
     # in every spelling (Q58): `add5: makeAdder 5` is a definition.  A factory's result is
     # received by `@: add5 makeAdder(5)` (the author, 2026-10-05; l2_receiver_call).
-    if: lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item))), item) != 0 && c.lm_compiler_retained_body(fr) != 0
+    ur_name := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(item)))
+    ur_type := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))
+    if: lm_compiler_head_absent((cast: (const: c.LmP0Text@) (ur_name)), (cast: (const: c.LmP0Text@) (ur_type)), item) != 0 && c.lm_compiler_retained_body(fr) != 0
         if: lm_compiler_decl_content(fr, item, 0 - 1, 0 - 1) = 3 || lm_compiler_decl_content(fr, item, 0 - 1, 0 - 1) = 4
             return: (cast: (int) (0))
         # K03 NS-ROLES-1: the reference binding `b: A` is a statement of E, no definition of b.
@@ -437,7 +443,7 @@ fn: lm_compiler_unit_declares (const: (c.LmP0Text@: name); const: (c.LmP0Node@: 
     while: field != 0 && (stop = 0 || field\value != stop)
         item := field\value
         # K03 NS-ROLES-1: a root reference binding `name: A` declares name (l2_unit_ref_bind).
-        if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && c.lm_compiler_decl_head_name(item) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item))), name) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (item\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (item\as\frame)), item) != 0 && lm_compiler_head_absent(name, item) != 0
+        if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && c.lm_compiler_decl_head_name(item) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item))), name) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (item\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (item\as\frame)), item) != 0 && lm_compiler_head_absent(name, name, item) != 0
             return: (cast: (int) (1))
         if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && item\as\frame\body != 0 && c.lm_compiler_decl_head_name(item) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item))), name) = 0
             # K03 S5: receive declares the name it binds (its contract, l2_receive_msg_shape, one name or two).
@@ -801,6 +807,7 @@ fn: lm_compiler_declaration_known_tail (const: (c.LmP0Node@: source_node); c.LmP
 end: lm_compiler_declaration_known_tail
 
 fn: lm_compiler_declaration (const: (c.LmP0Node@: source_node)) c.L2Declaration@
+    c.LmP0Text@: rtail
     c.L2Declaration@@: declarations_cell (cast: (c.L2Declaration@@) (@ c.l2_declarations))
     int@: here_mi_cell (cast: (int@) (@ c.l2_here_mi))
     c.L2Declaration@: result declarations_cell[0]
@@ -953,7 +960,8 @@ fn: lm_compiler_declaration (const: (c.LmP0Node@: source_node)) c.L2Declaration@
     # tail name. An already known tail is a value for the existing head, not a
     # second declaration of the tail.
     if: kind = 0 && n = 1 && c.lm_compiler_ref_tail_atom(frame) != 0 && lm_compiler_head_structure(here_mi_cell[0], (cast: (const: c.LmP0Text@) (frame\head))) != 0
-        if: lm_compiler_head_absent(c.lm_compiler_ref_tail_atom(frame), source_node) != 0 && lm_compiler_declaration_known_tail(source_node, frame) = 0 && c.lm_compiler_written_put_node(source_node) = 0
+        rtail := (cast: (c.LmP0Text@) (c.lm_compiler_ref_tail_atom(frame)))
+        if: lm_compiler_head_absent(rtail, rtail, source_node) != 0 && lm_compiler_declaration_known_tail(source_node, frame) = 0 && c.lm_compiler_written_put_node(source_node) = 0
             named_reference := 1
         else:
             return: (cast: (c.L2Declaration@) (0))
@@ -2054,7 +2062,7 @@ fn: lm_compiler_ns_site_known (const: (c.LmP0Text@: t); int: me) int
         if: first != 0
             stop := first\value
         ---
-    if: lm_compiler_head_absent(t, stop) = 0
+    if: lm_compiler_head_absent(t, t, stop) = 0
         return: (cast: (int) (1))
     return: (cast: (int) ((cast: (int) (ns_take_mi_cell[0] >= 0 && lm_compiler_head_resolve(ns_take_mi_cell[0], t, 0, 0) != 0))))
 end: lm_compiler_ns_site_known

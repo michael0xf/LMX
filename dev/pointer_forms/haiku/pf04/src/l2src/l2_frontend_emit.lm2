@@ -544,6 +544,8 @@ end: lm_compiler_source_directives
 
 # Original: l2src/l2trans.lm1:3727
 fn: lm_compiler_translate_unit (const: (c.LmP0Structure@: unit); const: (char@: path)) int
+    c.LmP0Text@: tu_name
+    c.LmP0Text@: tu_type
     int@: library_mode_cell (cast: (int@) (@ c.l2_library_mode))
     int@: library_flag_cell (cast: (int@) (@ c.l2_library_flag))
     int@: ns_n_cell (cast: (int@) (@ c.l2_ns_n))
@@ -710,7 +712,9 @@ fn: lm_compiler_translate_unit (const: (c.LmP0Structure@: unit); const: (char@: 
         q_path_cell[0] := path
         role := c.lm_compiler_unit_role(item)
         # A written Structure at a root head already declared (lm_compiler_written_form_split): the definition is a named root like any other, and the line is the statement.
-        if: role = 0 && item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && ((c.lm_compiler_ident((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item)))) != 0 && c.lm_compiler_is_asgn(item, -1) != 0 && c.lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item))), item) = 0 && c.lm_compiler_written_tail((cast: (const: c.LmP0Frame@) (item\as\frame)), -1) != 0) || c.lm_compiler_written_path_form(item, -1) != 0)
+        tu_name := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(item)))
+        tu_type := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))
+        if: role = 0 && item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && ((c.lm_compiler_ident((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item)))) != 0 && c.lm_compiler_is_asgn(item, -1) != 0 && c.lm_compiler_head_absent((cast: (const: c.LmP0Text@) (tu_name)), (cast: (const: c.LmP0Text@) (tu_type)), item) = 0 && c.lm_compiler_written_tail((cast: (const: c.LmP0Frame@) (item\as\frame)), -1) != 0) || c.lm_compiler_written_path_form(item, -1) != 0)
             if: c.lm_compiler_written_form_split((cast: (const: c.LmP0Structure@) unit), field, path) != 0
                 return: 1
             ---

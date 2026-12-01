@@ -344,6 +344,9 @@ fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: 
     if: kind = c.LMX_TYPE_CTOR_COMPUTED
         c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_computed_type(arena))\n", id)
     ---
+    if: kind = c.LMX_TYPE_CTOR_SQUARE
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_square(arena))\n", id)
+    ---
     if: kind = c.LMX_TYPE_CTOR_DECLARATION
         if: element = 0
             return: 2

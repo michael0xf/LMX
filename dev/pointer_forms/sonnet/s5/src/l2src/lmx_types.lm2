@@ -1067,8 +1067,9 @@ end: lmx_types_ref_visible
 # [name, size, alignment, itself, payload kind] (lmx_types_head), then its own fields: a pointer ["@", ..., 2, depth,
 # element?]; the absence over one ["uninit:@", 0, 1, itself, 0, pointer]; an Array [..., 3, element, rank, extent...]
 # (an unspecified extent is an empty slot); a model [..., 3, model]; the kinds of the records of a clean graph, which
-# stand before a Structure, "computed TYPE" [..., 3] and "declaration" [..., 3, the head's TypeRef]. 0 without
-# memory.
+# stand before a Structure, "computed TYPE" [..., 3], "declaration" [..., 3, the head's TypeRef] and "[]", a group
+# written in square brackets [..., 3, the reference-array requirement `[]@`], whose canonical description (field 3) is
+# that requirement: it is a Structure, only written so. 0 without memory.
 fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element) @(c.Lmx)
     @char: label "@"
     size_t: count 2U
@@ -1094,6 +1095,10 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
     if: ctor = c.LMX_TYPE_CTOR_COMPUTED
         label := "computed TYPE"
         count := 5U
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_SQUARE
+        label := "[]"
+        count := 6U
     ---
     if: ctor = c.LMX_TYPE_CTOR_DECLARATION
         label := "declaration"
@@ -1134,6 +1139,11 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
         return: 0
     ---
     if: ctor = c.LMX_TYPE_CTOR_COMPUTED
+        return: description
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_SQUARE
+        slots[3] := (cast: (@) element)
+        slots[5] := (cast: (@) element)
         return: description
     ---
     if: ctor = c.LMX_TYPE_CTOR_MODEL || ctor = c.LMX_TYPE_CTOR_DECLARATION || ctor = c.LMX_TYPE_CTOR_UNINIT
@@ -1485,7 +1495,7 @@ fn: lmx_types_is_description (@c.LmxArena: arena; @: value) int
     if: lmx_types_level(arena, (cast: (@c.Lmx) value), @ ctor, 0, 0, 0) = 0
         return: 0
     ---
-    return: (cast: (int) (ctor != c.LMX_TYPE_CTOR_COMPUTED && ctor != c.LMX_TYPE_CTOR_DECLARATION))
+    return: (cast: (int) (ctor != c.LMX_TYPE_CTOR_COMPUTED && ctor != c.LMX_TYPE_CTOR_DECLARATION && ctor != c.LMX_TYPE_CTOR_SQUARE))
 end: lmx_types_is_description
 
 # 1 when description is a description of the family that starts with the common head -- a row, c.X or absence one, a
@@ -1597,6 +1607,97 @@ end: lmx_types_kind_description
 fn: lmx_types_computed_type (@c.LmxArena: arena) @(c.Lmx)
     return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_COMPUTED, 0)
 end: lmx_types_computed_type
+
+# The description of a group written in square brackets, one for the process: a record of it is an ordinary reference
+# Array -- a Structure -- that prints in square brackets, an empty one included. 0 without memory.
+fn: lmx_types_square (@c.LmxArena: arena) @(c.Lmx)
+    size_t: open (cast: (size_t) -1)
+    @c.Lmx: reference lmx_types_pointer_of(arena, 0, 1U)
+    if: reference = 0
+        return: 0
+    ---
+    @c.Lmx: references lmx_types_array_of(arena, reference, @ open, 1U)
+    if: references = 0
+        return: 0
+    ---
+    return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_SQUARE, references)
+end: lmx_types_square
+
+# 1 when the requirement want admits a value of the type have (the author 1 December: a more general type admits a less
+# general one, no type changes, the reverse is not admitted; ARRAY_STORAGE #array-admission), else 0 -- a decision of
+# the two TYPES alone, without a value's length. The same description or field set admits. A universal pointer admits a
+# pointer of its depth or any pointer at depth 1; another pointer admits one of its depth whose element its element
+# admits. An Array of one axis is a flat sequence: unspecified, it admits any axes; specified, axes whose known product
+# it is. An Array of more axes admits its rank with every axis unspecified or equal. Elements admit by this rule.
+fn: lmx_types_admits (@c.LmxArena: arena; @c.Lmx: want; @c.Lmx: have) int
+    int: ctor 0
+    int: given 0
+    size_t: count 0U
+    size_t: other 0U
+    @size_t: axes 0
+    @size_t: actual 0
+    @c.Lmx: element 0
+    @c.Lmx: under 0
+    size_t: i 0U
+    size_t: product 1U
+    if: want = 0 || have = 0
+        return: 0
+    ---
+    if: want = have
+        return: 1
+    ---
+    if: lmx_types_level(arena, want, @ ctor, @ count, @ axes, @ element) = 0 || lmx_types_level(arena, have, @ given, @ other, @ actual, @ under) = 0
+        return: 0
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_NONE && given = c.LMX_TYPE_CTOR_NONE
+        @c.VoidArray: wanted @ want\array
+        @c.VoidArray: offered @ have\array
+        @@: a void (cast: (@@) wanted\data)
+        @@: b void (cast: (@@) offered\data)
+        return: (cast: (int) (a[3] = b[3]))
+    ---
+    if: ctor != given
+        return: 0
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_POINTER
+        if: element = 0
+            return: (cast: (int) (count = other || count = 1U))
+        ---
+        if: count != other || under = 0
+            return: 0
+        ---
+        return: lmx_types_admits(arena, element, under)
+    ---
+    if: ctor != c.LMX_TYPE_CTOR_ARRAY || axes = 0 || actual = 0
+        return: 0
+    ---
+    if: lmx_types_admits(arena, element, under) = 0
+        return: 0
+    ---
+    if: count = 1U
+        if: axes[0] = (cast: (size_t) -1)
+            return: 1
+        ---
+        while: i < other
+            if: actual[i] = (cast: (size_t) -1) || (actual[i] != 0U && product > ((cast: (size_t) -1) - 1U) / actual[i])
+                return: 0
+            ---
+            product := product * actual[i]
+            i := i + 1U
+        ---
+        return: (cast: (int) (product = axes[0]))
+    ---
+    if: count != other
+        return: 0
+    ---
+    while: i < count
+        if: axes[i] != (cast: (size_t) -1) && axes[i] != actual[i]
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    return: 1
+end: lmx_types_admits
 
 # The description of a declaration record over the TypeRef of its literal head, interned by that TypeRef.
 fn: lmx_types_declaration (@c.LmxArena: arena; @c.Lmx: head) @(c.Lmx)

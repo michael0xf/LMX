@@ -491,8 +491,8 @@ fn: lmx_graph_record (c.LmxGraph@: g; c.Lmx@: description; c.Lmx@: parent; size_
     return: value
 end: lmx_graph_record
 
-# The constructor of the TypeRef of a Structure record -- LMX_TYPE_CTOR_COMPUTED or _DECLARATION --, 0 for a value that
-# is no such record.
+# The constructor of the TypeRef of a Structure record -- LMX_TYPE_CTOR_COMPUTED, _DECLARATION or _SQUARE, a group
+# written in square brackets --, 0 for a value that is no such record.
 fn: lmx_graph_record_class (c.LmxGraph@: g; @: value) int
     int: ctor 0
     if: g = 0 || lmx_graph_kind(g, value) != 4
@@ -500,7 +500,7 @@ fn: lmx_graph_record_class (c.LmxGraph@: g; @: value) int
     c.Lmx@: description c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), value)
     if: description = 0 || c.lmx_types_level((cast: (c.LmxArena@) g\arena), description, @ ctor, 0, 0, 0) = 0
         return: 0
-    if: ctor != c.LMX_TYPE_CTOR_COMPUTED && ctor != c.LMX_TYPE_CTOR_DECLARATION
+    if: ctor != c.LMX_TYPE_CTOR_COMPUTED && ctor != c.LMX_TYPE_CTOR_DECLARATION && ctor != c.LMX_TYPE_CTOR_SQUARE
         return: 0
     return: ctor
 end: lmx_graph_record_class
@@ -1755,7 +1755,8 @@ fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: sourc
         if: ctor = c.LMX_TYPE_CTOR_MODEL
             return: 2
         if: ctor = c.LMX_TYPE_CTOR_ARRAY
-            if: c.lmx_types_record_reference(arena, target) != element
+            # a more general Array requirement admits a more specific Array (lmx_types_admits)
+            if: c.lmx_types_admits(arena, element, c.lmx_types_record_reference(arena, target)) = 0
                 return: 4
             return: 0
         ---
@@ -1777,7 +1778,7 @@ fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: sourc
             return: 4
         held := c.lmx_types_row_description(arena, row)
     ---
-    if: held = 0 || lmx_graph_leaf_canonical(held) != lmx_graph_leaf_canonical(want)
+    if: held = 0 || c.lmx_types_admits(arena, want, held) = 0
         return: 4
     return: 0
 end: lmx_graph_pointer_admit_in
@@ -3904,6 +3905,31 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
     size_t: n 0U
     int: printed 0
     int: status 0
+    # a group written in square brackets prints so, an empty one included
+    if: lmx_graph_record_class(g, value) = c.LMX_TYPE_CTOR_SQUARE
+        inner := (cast: (c.Lmx@) value)
+        if: lmx_graph_dump_on_path(path, value) != 0
+            lmx_graph_dump_again(g, value, f)
+            return: 0
+        ---
+        link := lmx_graph_dump_enter(path, value)
+        if: link = 0
+            return: 1
+        c.fputs("[", f)
+        n := lmx_graph_count(inner)
+        while: i < n && status = 0
+            if: lmx_graph_get_in(g, inner, i) != 0
+                if: printed != 0
+                    c.fputs(" ", f)
+                printed := 1
+                status := lmx_graph_dump_token(g, lmx_graph_get_in(g, inner, i), f, link)
+            ---
+            i := i + 1U
+        ---
+        c.fputs("]", f)
+        c.free((cast: (@) link))
+        return: status
+    ---
     if: kind = 4 && c.lmx_types_is_description(g\arena, value) != 0
         c.fputs("sys\\descriptor(", f)
         lmx_graph_dump_type_head(g, (cast: (c.Lmx@) value), f)
@@ -4333,7 +4359,7 @@ fn: lmx_graph_dump_at (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: depth; @@: 
             continue
         kind := lmx_graph_kind(g, value)
         lmx_graph_dump_indent(f, depth)
-        if: (kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0) || (kind = 4 && c.lmx_types_is_description(g\arena, value) != 0)
+        if: (kind = 0 && c.lmx_types_record_reference(g\arena, value) != 0) || (kind = 4 && c.lmx_types_is_description(g\arena, value) != 0) || lmx_graph_record_class(g, value) = c.LMX_TYPE_CTOR_SQUARE
             if: lmx_graph_dump_token(g, value, f, path) != 0
                 return: 1
             ---

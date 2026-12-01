@@ -1366,7 +1366,39 @@ fn: lm_compiler_frame_type_word (const: (c.LmP0Frame@: frame)) const: c.LmP0Text
         return: (cast: (const: c.LmP0Text@) (0))
     return: (cast: (const: c.LmP0Text@) (frame\head))
 
+# 1 when the Frame's head is a written prefix TYPE -- more than a run of `@` (`@char`, `@@char`, `@(2)int`, `@Model`,
+# `@Lib\T`), the base in the head text, the name its only field --, and the TYPE the consumer reads from it in out. A
+# lowered Frame (head a run of `@`, the base a field) and a word head answer 0: they keep their readers. pf04 stage 4.
+fn: lm_compiler_decl_prefix_contract (const: (c.LmP0Node@: source_node); @@c.L2TypeContract: out) int
+    @c.LmP0Text: head 0
+    out[0] := 0
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
+        return: 0
+    ---
+    # The Frame is a typed head as P0 reads one: a colon Frame that is no assignment; an expression Frame stays what it was.
+    if: (source_node\as\frame\flags & c.LM_P0_FRAME_COLON) = 0U || (source_node\as\frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U
+        return: 0
+    ---
+    head := (cast: (@c.LmP0Text) source_node\as\frame\head)
+    if: head = 0 || head\length < 2U || (head\data[0] != '@' && head\data[0] != '[') || lm_compiler_address_depth((cast: (const: c.LmP0Text@) head)) != 0
+        return: 0
+    ---
+    return: (cast: (int) (c.lm_compiler_type_head_read((cast: (const: c.LmP0Text@) head), out) = 1))
+end: lm_compiler_decl_prefix_contract
+
 fn: lm_compiler_decl_type_is (const: (c.LmP0Node@: source_node); const: (char@: word)) int
+    @c.L2TypeContract: written 0
+    if: lm_compiler_decl_prefix_contract(source_node, @ written) != 0
+        # A written prefix TYPE is no word. Where the lowered head is `@` (one level of pointer) or `[]` (an Array), the
+        # TYPE answers as that head did.
+        if: c.strcmp(word, "@") = 0
+            return: (cast: (int) (written\kind = 2 && written\depth = 1))
+        ---
+        if: c.strcmp(word, "[]") = 0
+            return: (cast: (int) (written\kind = 1))
+        ---
+        return: 0
+    ---
     return: (cast: (int) (lm_compiler_frame_head(source_node, word)))
 
 fn: lm_compiler_decl_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@
@@ -1375,15 +1407,22 @@ fn: lm_compiler_decl_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0
     return: (cast: (const: c.LmP0Text@) (source_node\as\frame\head))
 
 fn: lm_compiler_decl_depth (const: (c.LmP0Node@: source_node)) int
+    @c.L2TypeContract: written 0
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
         return: (cast: (int) (0))
+    if: lm_compiler_decl_prefix_contract(source_node, @ written) != 0
+        if: written\kind = 2
+            return: (cast: (int) (written\depth))
+        ---
+        return: 0
+    ---
     return: (cast: (int) (lm_compiler_address_depth((cast: (const: c.LmP0Text@) (source_node\as\frame\head)))))
 
 fn: lm_compiler_decl_is_array (const: (c.LmP0Node@: source_node)) int
-    return: (cast: (int) (lm_compiler_frame_head(source_node, "[]")))
+    return: (cast: (int) (lm_compiler_decl_type_is(source_node, "[]")))
 
 fn: lm_compiler_decl_is_reference (const: (c.LmP0Node@: source_node)) int
-    return: (cast: (int) (lm_compiler_frame_head(source_node, "@")))
+    return: (cast: (int) (lm_compiler_decl_type_is(source_node, "@")))
 
 fn: lm_compiler_decl_name_field (const: (c.LmP0Node@: source_node)) c.LmP0Field@
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0 || source_node\as\frame\body = 0

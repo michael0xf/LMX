@@ -9,24 +9,46 @@ Norm:
 Evidence:
 - `ACCEPTANCE-TABLE.md` in this folder: one program per form, on lw13n and pwc02;
 - Sonnet's probes on both translators and on l1trans;
-- the inventories: `dev/pointer_forms/helper/INVENTORY-A.*` for documents, plan, tools and dev, and haiku's `INVENTORY-B.*` for sources and tests.
+- the inventories: `dev/pointer_forms/helper/INVENTORY-A.*` for documents, plan, tools and dev, and haiku's
+  `INVENTORY-B.*` for sources and tests.
 
 ## 1. What is accepted today
 
-| Route | Accepted | Refused (findings, fixed before any replacement) |
-|---|---|---|
-| L2 module translator (p0 lowering, `lm_p0_lower_types`) | `@T: name [v]` locals, formals, casts, depth 1-3, `const: (@char: q 0)` | function result `fn: f () @int` ("incompatible entry signature"); type group `(@int)` ("unknown type"); `sizeof(@int)` ("no known storage contract"); `(cast: (const: @char) p)` ("unsupported cast contract"); `[N]T` locals ("a name glued to a value's index"); array locals ("unsupported body") |
-| Clean graph (builder `l2_graph_build`, interpreter) | `@int: name`, `@@int`, `[]`/`[N]`/`[](N)`/`@(N)`/`[]@` forms without a value, `@: p Model` | every `@Type: name value`, `@size_t:`, `@@:` (answer 3: the head `@Type` is not a declaration, `lmx_graph_declaration_receiver`, lmx_graph.lm2:2608-2617, takes `@` alone); every `@[`… head (build 2); `@: p 0` at the root (4) |
-| L1 translator | `@: T name`, `(cast: (@: T) x)`, result `@(T)`, `sizeof(@(T))` | neither `@T:` nor `T@:` (L1 has its own spelling, section 3) |
+L2 module translator (p0 lowering, `lm_p0_lower_types`):
+- accepted: `@T: name [v]` as locals, formals and casts, depth 1-3, `const: (@char: q 0)`;
+- refused (findings, fixed before any replacement):
+  - a function result `fn: f () @int` ("incompatible entry signature");
+  - a type group `(@int)` ("unknown type");
+  - `sizeof(@int)` ("no known storage contract");
+  - `(cast: (const: @char) p)` ("unsupported cast contract");
+  - `[N]T` locals ("a name glued to a value's index");
+  - array locals ("unsupported body").
+
+Clean graph (builder `l2_graph_build`, interpreter):
+- accepted: `@int: name`, `@@int`, and the `[]`, `[N]`, `[](N)`, `@(N)` and `[]@` forms without a value; `@: p Model`;
+- refused:
+  - every `@Type: name value`, `@size_t:` and `@@:` answer 3: the head `@Type` is not a declaration, since
+    `lmx_graph_declaration_receiver` (lmx_graph.lm2:2608-2617) takes `@` alone;
+  - every `@[`… head is refused at build (2);
+  - `@: p 0` at the root answers 4.
+
+L1 translator:
+- accepted: `@: T name`, `(cast: (@: T) x)`, result `@(T)`, `sizeof(@(T))`;
+- refused: both `@T:` and `T@:`. L1 has its own spelling (section 3).
 
 pwc02 answers the same on every program, so these are the state of the published kernel, not of L1.3.
 
 ## 2. Phase A: acceptance (before any source is converted)
 
-- A1, the parser (Sonnet). In `lm_p0_lower_types_slot` (p0_parser.lm2:7951), join an attached `@T` in every type slot: result, sizeof, const group and type group, not only the cast group (`lm_p0_lower_cast_pointer`, :8021).
-- A2, the clean graph (Sonnet and helper). A head `@Type` (any depth, any base, `@[`… included) is a typed reference declaration with an optional value, in the builder (receiver) and the interpreter. Today only `@` is.
-- A3, the module translator's arrays: the sized heads `[N]T` and array locals in a machine body. The question for the norm (Fable): does the machine subset hold array locals? If yes, it is part of A; if not, the refusal message names the subset rule.
-- A4, controls (Sonnet). Every documented form gets a control with its expectation written from the document before a run; the set has none for most of them. That includes `@Model:` with a requirement written the way the norm says.
+- A1, the parser (Sonnet). In `lm_p0_lower_types_slot` (p0_parser.lm2:7951), join an attached `@T` in every type slot:
+  result, sizeof, const group and type group, not only the cast group (`lm_p0_lower_cast_pointer`, :8021).
+- A2, the clean graph (Sonnet and helper). A head `@Type` (any depth, any base, `@[`… included) is a typed reference
+  declaration with an optional value, in the builder (receiver) and the interpreter. Today only `@` is.
+- A3, the module translator's arrays: the sized heads `[N]T` and array locals in a machine body. The question for the
+  norm (Fable): does the machine subset hold array locals? If yes, it is part of A; if not, the refusal message names
+  the subset rule.
+- A4, controls (Sonnet). Every documented form gets a control with its expectation written from the document before a
+  run; the set has none for most of them. That includes `@Model:` with a requirement written the way the norm says.
 - Criterion: the table of section 1 has no refusal left, except those the norm itself defines.
 
 ## 3. Phase B: the mass replacement (helper and haiku, a script)
@@ -44,20 +66,27 @@ Rules, applied to the L2/LMX text only: .lm2 and .lm3 sources, tests, tools, and
 | formal `(@: p int)` | `(@int: p)` |
 | `@: name void v` | `@: name v` |
 
-- Kept: `@: name Role` and `@: name value`. In these the second word supplies the target, the universal reference of TYPE_DECLARATION_FORMS section 3, so they are not withdrawn.
-- The script tells a concrete type from a role by a list: the profile rows, `c.*` door types, and the kernel's C struct names. A word not on the list is flagged for a person, never guessed.
-- The script is written out with its rules. It first runs on a dry copy, which is built in the window. Its outputs must equal today's, byte for byte, for the kernel's generated C and for the set's prints.
+- Kept: `@: name Role` and `@: name value`. In these the second word supplies the target, the universal reference of
+  TYPE_DECLARATION_FORMS section 3, so they are not withdrawn.
+- The script tells a concrete type from a role by a list: the profile rows, `c.*` door types, and the kernel's C struct
+  names. A word not on the list is flagged for a person, never guessed.
+- The script is written out with its rules. It first runs on a dry copy, which is built in the window. Its outputs must
+  equal today's, byte for byte, for the kernel's generated C and for the set's prints.
 - Not converted:
-  - L1 text (`*.lm1`, l1src, generated `.lm1`): L1 has its own grammar (L2 section 17). Fable checks whether L1's specification defines its form; if not, that is a separate finding for the author.
+  - L1 text (`*.lm1`, l1src, generated `.lm1`): L1 has its own grammar (L2 section 17). Fable checks whether L1's
+    specification defines its form; if not, that is a separate finding for the author.
   - HISTORY lines.
 
 ## 4. Phase C: removal and check
 
-- The withdrawn forms leave the parser: `lm_p0_lower_types` no longer lowers `T@:` or `@: name T v`, and they are refused with a message naming the norm's form. They also leave the grammar and the documents.
+- The withdrawn forms leave the parser: `lm_p0_lower_types` no longer lowers `T@:` or `@: name T v`, and they are
+  refused with a message naming the norm's form. They also leave the grammar and the documents.
 - The inventory script runs again and finds no withdrawn form outside HISTORY and L1.
 
 ## 5. Order
 
-- A starts now, in parallel with the last L1.3 fixes. Its files (p0_parser, l2_graph_build, lmx_graph's receiver) are separate code paths from the leaf work.
-- B and C follow on the published L1 tree (L1.2 + L1.3). Converting about 18.8k casts while the executors' L1.3 copies are open would conflict with every one of them.
+- A starts now, in parallel with the last L1.3 fixes. Its files (p0_parser, l2_graph_build, lmx_graph's receiver) are
+  separate code paths from the leaf work.
+- B and C follow on the published L1 tree (L1.2 + L1.3). Converting about 18.8k casts while the executors' L1.3 copies
+  are open would conflict with every one of them.
 - If the author wants B before L1 is published, B runs on the L1.3 tree and the copies are re-based once.

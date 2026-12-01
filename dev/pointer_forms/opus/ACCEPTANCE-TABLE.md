@@ -5,14 +5,16 @@ Opus, 1 Dec 2026, FABLE-OPUS-POINTER-FORMS-20261201-01, point 2.
 Scope:
 - Sources of the forms: docs/spec/TYPE_DECLARATION_FORMS.md sections 1, 2 and 6, and L2 section 18.
 - One program per form, in `forms/`, made by `gen_forms.py`.
-- What is checked: acceptance only. The expectations of the values are Sonnet's controls, written from the document before a run.
+- What is checked: acceptance only. The expectations of the values are Sonnet's controls, written from the document
+  before a run.
 
 Tools:
 - clean graph: build2/opus-lw/stage-lw13n/opus-lw13n-graph02/graph_trans-prod.exe `run FILE 1`;
 - the same programs on the published pwc02 (build2/opus-pw/stage-pwc02): every answer is identical;
 - module translator: dev/leaf_writer/opus/l1/l2_check.sh on stage-lw13n.
 
-Since pwc02 gives every answer identically, none of these refusals is an L1.3 regression. They are the state of the published kernel.
+Since pwc02 gives every answer identically, none of these refusals is an L1.3 regression. They are the state of the
+published kernel.
 
 ## Clean graph (builder and interpreter)
 
@@ -81,6 +83,7 @@ The Model forms are open; the programs may be wrong.
 Patterns seen:
 - every pointer form of L2 section 18 is accepted in a module;
 - sized Array heads `[N]T` are read as a name glued to an index;
-- array locals are outside what a machine function body supports today. Whether the machine subset is meant to hold them is a question for the norm.
+- array locals are outside what a machine function body supports today. Whether the machine subset is meant to hold them
+  is a question for the norm.
 
 The kernel sources use `c.array:` blocks and the postfix `T@:`; the inventory (part B) lists them.

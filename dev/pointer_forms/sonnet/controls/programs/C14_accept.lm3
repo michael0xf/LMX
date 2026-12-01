@@ -1,0 +1,10 @@
+# C14_accept: the declaration is accepted
+# Form: @[]Model: modelsPtr
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        @[]Model: modelsPtr
+        data\seen := 42

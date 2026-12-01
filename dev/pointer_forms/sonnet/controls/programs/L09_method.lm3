@@ -1,0 +1,13 @@
+# L09_method: `@: ptr method` writes the reference, and ptr() calls it
+# Form: @: ptr method
+# Norm: L2 section 18 (L2_spec_ru.md:1049-1050)
+Case:
+    int: seen 0
+    First:
+        data\seen := 1
+    Second:
+        data\seen := 42
+    run:
+        @: ptr First
+        @: ptr Second
+        ptr()

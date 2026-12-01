@@ -1,0 +1,8 @@
+# L06_accept: the declaration is accepted
+# Form: @@: storage
+# Norm: L2 section 2.2 (L2_spec_ru.md:118-123)
+Case:
+    int: seen 0
+    run:
+        @@: storage
+        data\seen := 42

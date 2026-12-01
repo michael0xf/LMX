@@ -1,0 +1,84 @@
+program	form	check	expected	expected printed line after the run	rule
+T01_accept	@Model: p	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T01_absent	@Model: p	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+T01_assign	@Model: p	assign	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :740 (a later address write)
+T02_accept	@int: left	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T02_absent	@int: left	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+T02_assign	@int: left	assign	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; section 2 (address initializer)
+T03_accept	[]Model: arr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T03_absent	[]Model: arr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+T04_accept	[]int: values	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T04_absent	[]int: values	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1; semantics :724 (nil by the absence state)
+T05_accept	[]Model: arr [Model Model]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T05_identity	[]Model: arr [Model Model]	identity	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (both elements keep the reference identity of Model, no copy)
+T06_accept	[]Model: [Model Model]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T07_accept	[]int: values [1 2 3]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+T07_values	[]int: values [1 2 3]	read	exit 0	int: seen 133	TYPE_DECLARATION_FORMS section 1
+T08_accept	[]int: [1 2 3]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1
+S1_empty	[]int: cells []	empty	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (an explicit empty initializer creates an empty Array, not absence)
+S1_null	@int: q 0	null	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (an explicit 0 initializer of a pointer is null)
+C01_accept	@@int: pp	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C01_absent	@@int: pp	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C02_accept	@@@int: ppp	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C02_absent	@@@int: ppp	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C03_accept	[]@int: pointers	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C03_absent	[]@int: pointers	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C04_accept	@[]int: arrayPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C04_absent	@[]int: arrayPtr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C04_address	@[]int: arrayPtr	initializer	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2 (an address initializer after the name)
+C05_accept	[][]int: plane	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C05_absent	[][]int: plane	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C06_accept	[][][]int: arr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C06_absent	[][][]int: arr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C07_accept	[][3]int: plane	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C07_absent	[][3]int: plane	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C08_accept	[2][5]int: plane	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C08_absent	[2][5]int: plane	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C09_accept	[2]Model: models	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C09_absent	[2]Model: models	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C10_accept	[]@[]int: links	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C10_absent	[]@[]int: links	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C11_accept	[]@@int: chains	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C11_absent	[]@@int: chains	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C12_accept	@[]@int: pointerArrayPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C12_absent	@[]@int: pointerArrayPtr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C13_accept	[]@: refs	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C13_absent	[]@: refs	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C14_accept	@[]Model: modelsPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2
+C14_absent	@[]Model: modelsPtr	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+C_order	@[]int: b	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2 (the leftmost prefix is outermost)
+C15_accept	@@@int: p3 @p2	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2 (address initializers)
+C15_read	@@@int: p3 @p2	read	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (loads at any depth)
+C15_write	@@@int: p3 @p2	write	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 2; L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (stores at any depth)
+D01_accept	[](1)int: [1 2 3 4]	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D02_accept	@(2)int: ptr_to_ptr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D02_same_type	@(2)int: ptr_to_ptr	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D03_accept	[](1 + 2)int: volume	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D03_same_type	[](1 + 2)int: volume	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D04_accept	@(1 + 2)int: ptr3	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D04_same_type	@(1 + 2)int: ptr3	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D05_accept	[](sizes)int: customTypeArray	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D05_same_type	[](sizes)int: customTypeArray	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D06_accept	[](2)@(3)int: pointers	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D06_same_type	[](2)@(3)int: pointers	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D07_accept	@(3)[](2)int: arrayPtr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D07_same_type	@(3)[](2)int: arrayPtr	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D08_accept	[5]@: voidarray	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D08_absent	[5]@: voidarray	absent	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6; semantics :724 (nil by the absence state)
+D09_accept	[](2)@(3): arr	accept	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+D09_same_type	[](2)@(3): arr	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 6
+L08_accept	@: p	accept	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the first `@: p` declares an absent reference)
+L08_absent	@: p	absent	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the first `@: p` declares an absent reference); semantics :724 (nil by the absence state)
+L08_later	@: p	assign	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (a later address write imposes no model)
+L01_null	@: p 0	null	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (`@: p 0` is an initialized null reference)
+L02_target	@: p myModel	target	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791
+L03_null	@Model: p 0	null	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791
+L04_target	@Model: ptr myModel	target	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791
+L04_refusal	@Model: ptr Other	refusal	refusal		L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791 (the head requires the target to satisfy Model)
+L09_method	@: ptr method	call	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1049-1050)
+L10_address	@int: p @i	address	exit 0	int: seen 42	L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791; L2_spec_ru.md:1057-1059 (`@x` addresses the local place)
+L05_accept	@size_t: count	accept	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123)
+L05_absent	@size_t: count	absent	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123); semantics :724 (nil by the absence state)
+L06_accept	@@: storage	accept	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123)
+L06_absent	@@: storage	absent	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123); semantics :724 (nil by the absence state)
+L07_null	@@int: q 0	null	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (an explicit 0 initializer of a pointer is null)

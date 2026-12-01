@@ -1,0 +1,8 @@
+# C07_accept: the declaration is accepted
+# Form: [][3]int: plane
+# Norm: TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    run:
+        [][3]int: plane
+        data\seen := 42

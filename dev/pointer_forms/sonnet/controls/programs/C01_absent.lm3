@@ -1,0 +1,9 @@
+# C01_absent: no value, so it is nil
+# Form: @@int: pp
+# Norm: TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+Case:
+    int: seen 0
+    run:
+        @@int: pp
+        if: pp = nil
+            data\seen := 42

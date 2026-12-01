@@ -1,0 +1,10 @@
+# L10_address: a write through the address of a local
+# Form: @int: p @i
+# Norm: L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791; L2_spec_ru.md:1057-1059 (`@x` addresses the local place)
+Case:
+    int: seen 0
+    run:
+        int: i 5
+        @int: p @i
+        \p := 42
+        data\seen := i

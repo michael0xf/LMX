@@ -1,0 +1,10 @@
+# T02_assign: an address written later is read through the reference
+# Form: @int: left
+# Norm: TYPE_DECLARATION_FORMS section 1; section 2 (address initializer)
+Case:
+    int: seen 0
+    run:
+        int: v 40
+        @int: left
+        left := @v
+        data\seen := \left + 2

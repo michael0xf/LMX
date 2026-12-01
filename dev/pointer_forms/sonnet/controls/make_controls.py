@@ -1,0 +1,172 @@
+"""Write the controls of the documented declaration forms: programs/*.lm3 and EXPECTED.tsv.
+
+    python -I -B dev/pointer_forms/sonnet/controls/make_controls.py
+
+Sonnet, 1 December 2026 (FABLE-OPUS-POINTER-FORMS-20261201-01, phase A, point A4). Every expectation is written from
+docs/spec before any run; a program that does not build is a finding and is not changed to make it pass. The harness is
+the entry profile of the accepted rows entry_body: the file is a description of data, `run FILE 1 Case\\run` launches
+the code `run`, and the observation is a line of the printed graph after the run.
+"""
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROWS = []
+MODEL = ["Model:", "    int: x 1"]
+
+
+def case(name, form, check, data, code, expected, line, rule, purpose):
+    """One program: the data Structures before `run`, the code of `run`, the expected answer and printed line."""
+    text = ["# %s: %s" % (name, purpose), "# Form: %s" % form, "# Norm: %s" % rule, "Case:", "    int: seen 0"]
+    text += ["    " + d for d in data]
+    text += ["    run:"] + ["        " + c for c in code]
+    (HERE / "programs" / (name + ".lm3")).write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
+    ROWS.append((name, form, check, expected, line, rule))
+
+
+def accept(ident, form, data, before, rule):
+    """The declaration alone is accepted and the next statement runs."""
+    case(ident + "_accept", form, "accept", data, before + [form, "data\\seen := 42"], "exit 0", "int: seen 42", rule,
+         "the declaration is accepted")
+
+
+def absent(ident, form, name, data, before, rule):
+    """A place declared without a value holds typed absence: it equals nil."""
+    case(ident + "_absent", form, "absent", data, before + [form, "if: %s = nil" % name, "    data\\seen := 42"],
+         "exit 0", "int: seen 42", rule + "; semantics :724 (nil by the absence state)", "no value, so it is nil")
+
+
+def place(ident, form, name, data, rule):
+    accept(ident, form, data, [], rule)
+    absent(ident, form, name, data, [], rule)
+
+
+def same_type(ident, form, name, other, data, before, rule):
+    """Two spellings of one complete requirement have one TypeRef."""
+    case(ident + "_same_type", form, "same type", data,
+         before + [form, other + ": other", "if: typeof(%s) = typeof(other)" % name, "    data\\seen := 42"], "exit 0",
+         "int: seen 42", rule, "its type is the type of %s" % other)
+
+
+S1 = "TYPE_DECLARATION_FORMS section 1"
+S2 = "TYPE_DECLARATION_FORMS section 2"
+S6 = "TYPE_DECLARATION_FORMS section 6"
+L18 = "L2 section 18 (L2_spec_ru.md:1030-1049); semantics :791"
+
+# Section 1, the eight author-approved forms.
+place("T01", "@Model: p", "p", MODEL, S1)
+case("T01_assign", "@Model: p", "assign", MODEL,
+     ["@Model: p", "p := Model", "p\\x := 5", "data\\seen := Model\\x + 37"], "exit 0", "int: seen 42",
+     S1 + "; semantics :740 (a later address write)", "a later write of the existing Model gives its reference")
+place("T02", "@int: left", "left", [], S1)
+case("T02_assign", "@int: left", "assign", [],
+     ["int: v 40", "@int: left", "left := @v", "data\\seen := \\left + 2"], "exit 0", "int: seen 42",
+     S1 + "; section 2 (address initializer)", "an address written later is read through the reference")
+place("T03", "[]Model: arr", "arr", MODEL, S1)
+place("T04", "[]int: values", "values", [], S1)
+accept("T05", "[]Model: arr [Model Model]", MODEL, [], S1)
+case("T05_identity", "[]Model: arr [Model Model]", "identity", MODEL,
+     ["[]Model: arr [Model Model]", "arr[0]\\x := 20", "data\\seen := Model\\x + arr[1]\\x + length(arr)"], "exit 0",
+     "int: seen 42", S1 + " (both elements keep the reference identity of Model, no copy)",
+     "two references to the one Model")
+accept("T06", "[]Model: [Model Model]", MODEL, [], S1)
+accept("T07", "[]int: values [1 2 3]", [], [], S1)
+case("T07_values", "[]int: values [1 2 3]", "read", [],
+     ["[]int: values [1 2 3]", "data\\seen := values[0] * 100 + values[2] * 10 + length(values)"], "exit 0",
+     "int: seen 133", S1, "three elements in order")
+accept("T08", "[]int: [1 2 3]", [], [], S1)
+case("S1_empty", "[]int: cells []", "empty", [],
+     ["[]int: cells []", "if: cells = nil", "    data\\seen := 1", "else:", "    data\\seen := 42 + length(cells)"],
+     "exit 0", "int: seen 42", S1 + " (an explicit empty initializer creates an empty Array, not absence)",
+     "the explicit [] is an empty array")
+case("S1_null", "@int: q 0", "null", [],
+     ["@int: q 0", "if: q = nil", "    data\\seen := 1", "else:", "    if: q = 0", "        data\\seen := 42"],
+     "exit 0", "int: seen 42", S1 + " (an explicit 0 initializer of a pointer is null)", "0 is null, not absence")
+
+# Section 2, composed types.
+place("C01", "@@int: pp", "pp", [], S2)
+place("C02", "@@@int: ppp", "ppp", [], S2)
+place("C03", "[]@int: pointers", "pointers", [], S2)
+place("C04", "@[]int: arrayPtr", "arrayPtr", [], S2)
+case("C04_address", "@[]int: arrayPtr", "initializer", [],
+     ["[]int: a [1 2 3]", "@[]int: arrayPtr @a", "if: arrayPtr = nil", "    data\\seen := 1", "else:",
+      "    data\\seen := 42"], "exit 0", "int: seen 42", S2 + " (an address initializer after the name)",
+     "an address initializer gives a value")
+place("C05", "[][]int: plane", "plane", [], S2)
+place("C06", "[][][]int: arr", "arr", [], S2)
+place("C07", "[][3]int: plane", "plane", [], S2)
+place("C08", "[2][5]int: plane", "plane", [], S2)
+place("C09", "[2]Model: models", "models", MODEL, S2)
+place("C10", "[]@[]int: links", "links", [], S2)
+place("C11", "[]@@int: chains", "chains", [], S2)
+place("C12", "@[]@int: pointerArrayPtr", "pointerArrayPtr", [], S2)
+place("C13", "[]@: refs", "refs", [], S2)
+place("C14", "@[]Model: modelsPtr", "modelsPtr", MODEL, S2)
+case("C_order", "@[]int: b", "order", [],
+     ["[]@int: a", "@[]int: b", "if: typeof(a) = typeof(b)", "    data\\seen := 1", "else:", "    data\\seen := 42"],
+     "exit 0", "int: seen 42", S2 + " (the leftmost prefix is outermost)",
+     "an array of references and a reference to an array are different types")
+CHAIN = ["int: value 7", "@int: p1 @value", "@@int: p2 @p1", "@@@int: p3 @p2"]
+case("C15_accept", "@@@int: p3 @p2", "accept", [], CHAIN + ["data\\seen := 42"], "exit 0", "int: seen 42",
+     S2 + " (address initializers)", "the chain is declared")
+case("C15_read", "@@@int: p3 @p2", "read", [], CHAIN + ["data\\seen := \\\\\\p3 + 35"], "exit 0", "int: seen 42",
+     S2 + "; " + L18 + " (loads at any depth)", "three dereferences read the value")
+case("C15_write", "@@@int: p3 @p2", "write", [], CHAIN + ["\\\\\\p3 := 40", "data\\seen := value + 2"], "exit 0",
+     "int: seen 42", S2 + "; " + L18 + " (stores at any depth)", "three dereferences write the value")
+
+# Section 6, dynamic prefix counts and the size vector.
+accept("D01", "[](1)int: [1 2 3 4]", [], [], S6)
+accept("D02", "@(2)int: ptr_to_ptr", [], [], S6)
+same_type("D02", "@(2)int: ptr_to_ptr", "ptr_to_ptr", "@@int", [], [], S6)
+accept("D03", "[](1 + 2)int: volume", [], [], S6)
+same_type("D03", "[](1 + 2)int: volume", "volume", "[][][]int", [], [], S6)
+accept("D04", "@(1 + 2)int: ptr3", [], [], S6)
+same_type("D04", "@(1 + 2)int: ptr3", "ptr3", "@@@int", [], [], S6)
+SIZES = ["[]int: sizes [2 2 3 3]"]
+accept("D05", "[](sizes)int: customTypeArray", [], SIZES, S6)
+same_type("D05", "[](sizes)int: customTypeArray", "customTypeArray", "[2][2][3][3]int", [], SIZES, S6)
+accept("D06", "[](2)@(3)int: pointers", [], [], S6)
+same_type("D06", "[](2)@(3)int: pointers", "pointers", "[][]@@@int", [], [], S6)
+accept("D07", "@(3)[](2)int: arrayPtr", [], [], S6)
+same_type("D07", "@(3)[](2)int: arrayPtr", "arrayPtr", "@@@[][]int", [], [], S6)
+place("D08", "[5]@: voidarray", "voidarray", [], S6)
+accept("D09", "[](2)@(3): arr", [], [], S6)
+same_type("D09", "[](2)@(3): arr", "arr", "[][]@@@", [], [], S6)
+
+# L2 section 18 (and the forms of section 2.2 that need no C type).
+MYMODEL = MODEL + ["myModel:", "    int: x 40"]
+place("L08", "@: p", "p", [], L18 + " (the first `@: p` declares an absent reference)")
+case("L08_later", "@: p", "assign", MYMODEL, ["@: p", "p := myModel", "data\\seen := p\\x + 2"], "exit 0",
+     "int: seen 42", L18 + " (a later address write imposes no model)", "a later write gives a target")
+case("L01_null", "@: p 0", "null", [],
+     ["@: p 0", "if: p = nil", "    data\\seen := 1", "else:", "    if: p = 0", "        data\\seen := 42"], "exit 0",
+     "int: seen 42", L18 + " (`@: p 0` is an initialized null reference)", "null, not absence")
+case("L02_target", "@: p myModel", "target", MYMODEL,
+     ["@: p myModel", "p\\x := 30", "data\\seen := myModel\\x + 12"], "exit 0", "int: seen 42", L18,
+     "the reference writes the existing Structure")
+case("L03_null", "@Model: p 0", "null", MODEL,
+     ["@Model: p 0", "if: p = nil", "    data\\seen := 1", "else:", "    if: p = 0", "        data\\seen := 42"],
+     "exit 0", "int: seen 42", L18, "a null of the requirement")
+case("L04_target", "@Model: ptr myModel", "target", MYMODEL,
+     ["@Model: ptr myModel", "ptr\\x := 30", "data\\seen := myModel\\x + 12"], "exit 0", "int: seen 42", L18,
+     "a satisfying Structure is the target")
+case("L04_refusal", "@Model: ptr Other", "refusal", MODEL + ["Other:", "    double: y 1.0"],
+     ["@Model: ptr Other", "data\\seen := 1"], "refusal", "", L18 + " (the head requires the target to satisfy Model)",
+     "a Structure that does not satisfy Model is not admitted")
+case("L09_method", "@: ptr method", "call", ["First:", "    data\\seen := 1", "Second:", "    data\\seen := 42"],
+     ["@: ptr First", "@: ptr Second", "ptr()"], "exit 0", "int: seen 42",
+     "L2 section 18 (L2_spec_ru.md:1049-1050)", "`@: ptr method` writes the reference, and ptr() calls it")
+case("L10_address", "@int: p @i", "address", [],
+     ["int: i 5", "@int: p @i", "\\p := 42", "data\\seen := i"], "exit 0", "int: seen 42",
+     L18 + "; L2_spec_ru.md:1057-1059 (`@x` addresses the local place)", "a write through the address of a local")
+place("L05", "@size_t: count", "count", [], "L2 section 2.2 (L2_spec_ru.md:118-123)")
+place("L06", "@@: storage", "storage", [], "L2 section 2.2 (L2_spec_ru.md:118-123)")
+case("L07_null", "@@int: q 0", "null", [],
+     ["@@int: q 0", "if: q = nil", "    data\\seen := 1", "else:", "    if: q = 0", "        data\\seen := 42"],
+     "exit 0", "int: seen 42", S1 + " (an explicit 0 initializer of a pointer is null)", "a null of depth two")
+
+names = [r[0] for r in ROWS]
+assert len(names) == len(set(names)), "two controls share a name"
+head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"
+(HERE / "EXPECTED.tsv").write_text("\n".join([head] + ["\t".join(r) for r in ROWS]) + "\n", encoding="utf-8",
+                                   newline="\n")
+print("controls", len(ROWS))

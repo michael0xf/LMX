@@ -1,0 +1,12 @@
+# C_order: an array of references and a reference to an array are different types
+# Form: @[]int: b
+# Norm: TYPE_DECLARATION_FORMS section 2 (the leftmost prefix is outermost)
+Case:
+    int: seen 0
+    run:
+        []@int: a
+        @[]int: b
+        if: typeof(a) = typeof(b)
+            data\seen := 1
+        else:
+            data\seen := 42

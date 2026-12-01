@@ -1,0 +1,8 @@
+# L05_accept: the declaration is accepted
+# Form: @size_t: count
+# Norm: L2 section 2.2 (L2_spec_ru.md:118-123)
+Case:
+    int: seen 0
+    run:
+        @size_t: count
+        data\seen := 42

@@ -1,0 +1,8 @@
+# D07_accept: the declaration is accepted
+# Form: @(3)[](2)int: arrayPtr
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        @(3)[](2)int: arrayPtr
+        data\seen := 42

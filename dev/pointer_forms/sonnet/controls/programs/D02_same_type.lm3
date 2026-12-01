@@ -1,0 +1,10 @@
+# D02_same_type: its type is the type of @@int
+# Form: @(2)int: ptr_to_ptr
+# Norm: TYPE_DECLARATION_FORMS section 6
+Case:
+    int: seen 0
+    run:
+        @(2)int: ptr_to_ptr
+        @@int: other
+        if: typeof(ptr_to_ptr) = typeof(other)
+            data\seen := 42

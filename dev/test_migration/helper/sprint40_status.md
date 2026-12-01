@@ -920,3 +920,17 @@ source/scalar_abi, когда названы) на обновлённый walk; 
 Цепь: метаданные поставки → row\value (memcpy snapshot_value) → атом-store через
 frame_leaf_value → чтения → результат. Ожидаемый движущий: 182; 121 — f2802608b в lw13m.
 Проверки: dedent 0, l2_check ok.
+
+L1.3 ЗАХВАЧЕННЫЙ ЛИСТ — КОПИЯ-ЛИСТ: 83e99417d + 46b11a7b3 (bind_place_address_fallback,
+bind_place_fallback_lexical — pin haiku на lw13l). `@x` в free: захват через
+work_snapshot_value materializовал kind-1 ячейку; `x := 9` попадало в computed-branch
+frame_leaf_store_atom (row_description безымянной ячейки = 0) → 4. По SPEC-L1-3 §1:
+собственная копия захваченного ЛИСТА — лист описания источника (источник едет в ref walk'а):
+take_leaf / take_absent_frame + leaf store + frame_leaf_value; копия значения выражения
+остаётся kind-1 ячейкой с номером (f2802608b). ИНЦИДЕНТ: 83e99417d ушёл с ошибкой
+трансляции — пайп съел статус l2_check; исправлено 46b11a7b3; правило: exit-статус
+проверяющей команды тестировать явно, не через пайп. (post_loop, 3 vs pwc02 5):
+place_name/space_binding/work_method_scope идентичны базе — отказа-вида kind-теста нет;
+отказ в состоянии строки захвата для полей данных call-кадра (input_take → capture_context →
+work_require; haiku: строки x нет вовсе). Жду gdb-pin: существование строки, cell/slot в
+момент отказа. Проверки: dedent 0, l2_check ok (явный exit).

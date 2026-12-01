@@ -42,3 +42,21 @@
 - `lmx_graph_leaf_store_int(c.LmxGraph@: g; @: place; int: number) int` (экспорт, `graph_names` 128 → 129): строит
   `NUMBER` `int` (`lmx_walk_value_load`) и пишет его `lmx_graph_leaf_store`: место своей строки копирует, прочее —
   `convert`. Арена-вариант не добавлен: обходчик пишет свои значения через `lmx_graph_leaf_store_in`.
+
+## Ядро: `src/l2src/lmx_graph.lm2` (раздел 4, каталог `SITES-A`)
+
+- Два новых экспорта. `lmx_graph_target_kind(g, address)`: 1 для ячейки `int` и для листа (со значением или без) строки
+  с кодом ядра `INT`, иначе вид графа. `lmx_graph_int_value(g, address, out)`: число ячейки `int` или листа со
+  значением, иначе 1.
+- Ссылки на `int` идут по ним: `lmx_graph_ref_int`, `lmx_graph_int_ref_of`, `lmx_graph_reference_payload`,
+  `lmx_graph_reference_target`, `lmx_graph_deref_int`; места `int` — `lmx_graph_place_cell`, `lmx_graph_place_ready`,
+  `lmx_graph_read_int` (лист без значения — 2); ноль по умолчанию в `lmx_graph_declaration_view`.
+- Удалены `lmx_graph_uninit_int`, `lmx_graph_assign_int`, `lmx_graph_uninit_int_at`: вид 3 ядро не производит и не
+  разбирает. `lmx_graph_value_int` — только ячейки (вида 10 в нём нет).
+- Печать: ветви именованной ячейки `int` и вида 3 удалены; лист печатается формой своей строки, ячейка `int` — атом
+  (одно число). Следствие: именованная ячейка `int`, если какой-то путь ещё её делает, напечатается без имени; в
+  `lmx_graph_run` такие пути — `lmx_graph_tail_place`, `lmx_graph_merge_literal_put`, `lmx_graph_form_record`.
+- Экспорт `graph_names` — 128 (замены на местах удалённых).
+- Не сделано здесь: эмиттер `l2_graph_tool.lm2` ещё зовёт `lmx_graph_assign_int` (`:1973`, `:2305`) — часть 4;
+  самотесты, зовущие удалённые входы, — часть 5.
+- Проверено: `check_dedent.py` — 0; перевод с полным списком экспортов по копии стадии — `ok`. Не собиралось.

@@ -2373,7 +2373,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: walk_value_names c.calloc(202U, sizeof(char@))
     char@@: checks_names c.calloc(6U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
-    char@@: graph_names c.calloc(129U, sizeof(char@))
+    char@@: graph_names c.calloc(128U, sizeof(char@))
     char@@: graph_run_names c.calloc(98U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
@@ -2404,7 +2404,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[5] := "lmx_graph_word"
     graph_names[6] := "lmx_graph_word_text"
     graph_names[7] := "lmx_graph_int"
-    graph_names[8] := "lmx_graph_uninit_int"
+    graph_names[8] := "lmx_graph_target_kind"
     graph_names[9] := "lmx_graph_lmx"
     graph_names[10] := "lmx_graph_count"
     graph_names[11] := "lmx_graph_get"
@@ -2417,7 +2417,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[18] := "lmx_graph_named"
     graph_names[19] := "lmx_graph_place_ready"
     graph_names[20] := "lmx_graph_read_int"
-    graph_names[21] := "lmx_graph_assign_int"
+    graph_names[21] := "lmx_graph_int_value"
     graph_names[22] := "lmx_graph_dump"
     graph_names[23] := "lmx_graph_dump_marked"
     graph_names[24] := "lmx_graph_intern_owned"
@@ -2433,7 +2433,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[34] := "lmx_graph_has_result"
     graph_names[35] := "lmx_graph_method_data"
     graph_names[36] := "lmx_graph_method_code"
-    graph_names[37] := "lmx_graph_uninit_int_at"
+    graph_names[37] := "lmx_graph_leaf_store_int"
     graph_names[38] := "lmx_graph_descriptor"
     graph_names[39] := "lmx_graph_lmx_ref_of"
     graph_names[40] := "lmx_graph_word_of"
@@ -2524,7 +2524,6 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_names[125] := "lmx_graph_leaf_store_atom"
     graph_names[126] := "lmx_graph_leaf_store_in"
     graph_names[127] := "lmx_graph_leaf_store_atom_in"
-    graph_names[128] := "lmx_graph_leaf_store_int"
     # The module of checks and the types of L3 (plan #one-graph-plan, P1), below lmx_graph: the graph's operations and the
     # interpreter call it.
     checks_names[0] := "lmx_l3_type"
@@ -3495,7 +3494,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     language_names[2] := "lmx_language_call_word"
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 129, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 128, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 98, 1) != 0
         return: 1

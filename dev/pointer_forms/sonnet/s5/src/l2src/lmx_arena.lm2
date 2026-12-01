@@ -579,6 +579,12 @@ fn: lmx_arena_pointer_cells_profiled (c.LmxArena@: arena; int: type; c.Lmx@: poo
     return: cell
 end: lmx_arena_pointer_cells_profiled
 
+# A Structure record with the TypeRef description before its Lmx (lmx_pool_take_struct_record); the caller opens its
+# elements as of any Structure. 0 without memory.
+fn: lmx_arena_take_record (c.LmxArena@: arena; c.Lmx@: description) c.Lmx@
+    return: (cast: (c.Lmx@) c.lmx_pool_take_struct_record(arena, description))
+end: lmx_arena_take_record
+
 # The value address of a new leaf record (the general leaf writer, SPEC-L1-2 part 1): a record of a pool of typed
 # records of description -- a row description of the type family or its description of absence, whose field 1 is the
 # size and field 2 the alignment of its values (lmx_types) -- with the TypeRef in the sizeof(@) bytes right before the

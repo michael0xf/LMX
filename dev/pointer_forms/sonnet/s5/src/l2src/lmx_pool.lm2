@@ -572,6 +572,34 @@ fn: lmx_pool_take_array_record (c.LmxArena@: arena; int: type; c.Lmx@: pool_prof
     return: (cast: (c.LmxArray@) ((cast: (char@) lmx_chunk_data(head)) + sizeof(@)))
 end: lmx_pool_take_array_record
 
+# A Structure record whose TypeRef type_ref stands right before its Lmx: a computed TYPE or a declaration of the clean
+# graph (DESIGN-TYPE-CONSUMER section 5). A pool of such records of the TypeRef, one record taken. 0 without arena, for
+# a TypeRef that is no immutable Structure, or without memory.
+fn: lmx_pool_take_struct_record (c.LmxArena@: arena; c.Lmx@: type_ref) c.Lmx@
+    c.LmxPool@: pool 0
+    c.LmxChunk@: head 0
+    size_t: stride c.sizeof(c.Lmx) + sizeof(@)
+    if: arena = 0 || arena\source_view != 0U || type_ref = 0 || c.lmx_range_classify(arena, (cast: (@) type_ref)) != c.LMX_KIND_STRUCT
+        return: 0
+    ---
+    if: c.lmx_type_is_immutable(c.lmx_range_type_of(arena, (cast: (@) type_ref))) = 0
+        return: 0
+    ---
+    pool := (cast: (LmxPool@) arena\arrays)
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_STRUCT && pool\type = c.LMX_TYPE_STRUCT && pool\type_ref = type_ref
+            return: (cast: (c.Lmx@) lmx_pool_take(arena, pool))
+        ---
+        pool := pool\next
+    ---
+    pool := lmx_pool_make_storage(arena, stride, stride, c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, 0, type_ref)
+    if: pool = 0
+        return: 0
+    ---
+    head := pool\head
+    return: (cast: (c.Lmx@) ((cast: (char@) lmx_chunk_data(head)) + sizeof(@)))
+end: lmx_pool_take_struct_record
+
 # A new pool of leaf records of description (the general leaf writer, SPEC-L1-2 part 1; lmx_arena_take_leaf), stride
 # bytes a record with pad bytes before its TypeRef, and the value address of its first record. Its later chunks hold 16
 # records each. 0 without memory.

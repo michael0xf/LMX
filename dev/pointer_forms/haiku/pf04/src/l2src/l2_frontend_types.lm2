@@ -861,8 +861,8 @@ fn: lm_compiler_struct_local (const: (c.LmP0Node@: stmt); c.LmP0Text@@: out_name
     \out_name := 0
     if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0 || stmt\as\frame\head = 0 || stmt\as\frame\body = 0
         return: (cast: (int) (1))
-    if: here[0] >= 0 && c.lm_compiler_m_machine(here[0]) != 0 && c.lm_compiler_primitive_scalar_row((cast: (const: c.LmP0Text@) stmt\as\frame\head)) >= 0
-        if: lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) stmt\as\frame\head), 0, 0, @ scalar) != 0
+    if: here[0] >= 0 && c.lm_compiler_m_machine(here[0]) != 0 && c.lm_compiler_primitive_scalar_row((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) >= 0
+        if: lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt))), 0, 0, @ scalar) != 0
             scalar := -1
         ---
     if: (scalar < 100 && c.lm_compiler_count_active(stmt\as\frame\body) != 1) || c.lm_compiler_count_active(stmt\as\frame\body) < 1
@@ -870,7 +870,7 @@ fn: lm_compiler_struct_local (const: (c.LmP0Node@: stmt); c.LmP0Text@@: out_name
     f := c.lm_compiler_next_active(stmt\as\frame\body\first_field)
     if: f = 0 || f\value = 0 || f\value\kind != c.LM_P0_NODE_ATOM || c.lm_compiler_bind_spelling(f\value\as\atom) = 0
         return: (cast: (int) (1))
-    if: (scalar < 100 && lm_compiler_predef_has_type((cast: (const: c.LmP0Text@) (stmt\as\frame\head))) = 0) || lm_compiler_predef_has_fnptr((cast: (const: c.LmP0Text@) (stmt\as\frame\head))) != 0
+    if: (scalar < 100 && lm_compiler_predef_has_type((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) = 0) || lm_compiler_predef_has_fnptr((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))) != 0
         return: (cast: (int) (1))
     \out_name := f\value\as\atom
     return: (cast: (int) (0))

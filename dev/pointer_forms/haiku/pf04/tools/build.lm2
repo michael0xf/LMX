@@ -4607,7 +4607,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     char@@: type_names c.calloc(2U, sizeof(char@))
     char@@: receiving_names c.calloc(1U, sizeof(char@))
     char@@: consumer_names c.calloc(6U, sizeof(char@))
-    char@@: frontend_names c.calloc(266U, sizeof(char@))
+    char@@: frontend_names c.calloc(274U, sizeof(char@))
     char@@: frontend_alloc_names c.calloc(23U, sizeof(char@))
     char@@: frontend_value_names c.calloc(187U, sizeof(char@))
     char@@: frontend_view_names c.calloc(83U, sizeof(char@))
@@ -4985,6 +4985,14 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_names[263] := "lm_compiler_counted_reason"
     frontend_names[264] := "lm_compiler_type_constant"
     frontend_names[265] := "lm_compiler_type_sizes"
+    frontend_names[266] := "lm_compiler_const_operand"
+    frontend_names[267] := "lm_compiler_decl_depth"
+    frontend_names[268] := "lm_compiler_decl_is_array"
+    frontend_names[269] := "lm_compiler_decl_is_reference"
+    frontend_names[270] := "lm_compiler_decl_name_field"
+    frontend_names[271] := "lm_compiler_decl_type_is"
+    frontend_names[272] := "lm_compiler_decl_type_word"
+    frontend_names[273] := "lm_compiler_sig_result_field"
     frontend_alloc_names[0] := "lm_compiler_xmalloc"
     frontend_alloc_names[1] := "lm_compiler_xfree"
     frontend_alloc_names[2] := "lm_compiler_prep_drop"
@@ -7221,7 +7229,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_helpers") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_helpers", frontend_names, 266, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_helpers", frontend_names, 274, 1) != 0
             return: 1
         ---
     ---

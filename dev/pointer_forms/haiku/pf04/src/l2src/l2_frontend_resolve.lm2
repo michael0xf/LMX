@@ -313,7 +313,7 @@ fn: lm_compiler_unit_value_above (const: (c.LmP0Text@: a); const: (c.LmP0Node@: 
                 return: (cast: (int) (1))
             if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (it\as\frame\head)), a) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (it\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (it\as\frame)), it) != 0 && lm_compiler_head_absent(a, it) != 0
                 return: (cast: (int) (1))
-            if: c.lm_compiler_address_depth((cast: (const: c.LmP0Text@) (it\as\frame\head))) = 1
+            if: c.lm_compiler_decl_depth(it) = 1
                 g := c.lm_compiler_next_active((cast: (c.LmP0Field@) (it\as\frame\body\first_field)))
                 h := 0
                 if: g != 0
@@ -447,11 +447,11 @@ fn: lm_compiler_unit_declares (const: (c.LmP0Text@: name); const: (c.LmP0Node@: 
             # A declaration's name is its first argument, including flat
             # `@: name Requirement`. A nested `@: Requirement: name` carries
             # that name inside the sole receiver argument instead.
-            if: c.lm_compiler_address_depth((cast: (const: c.LmP0Text@) (item\as\frame\head))) != 0 && first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_FRAME && first\value\as != 0 && first\value\as\frame != 0 && first\value\as\frame\body != 0
+            if: c.lm_compiler_decl_depth(item) != 0 && first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_FRAME && first\value\as != 0 && first\value\as\frame != 0 && first\value\as\frame\body != 0
                 first := c.lm_compiler_next_active((cast: (c.LmP0Field@) (first\value\as\frame\body\first_field)))
             ---
             if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM && first\value\as != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (first\value\as\atom)), name) != 0
-                if: (c.lm_compiler_prim_type_word((cast: (const: c.LmP0Text@) (item\as\frame\head))) != 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (item\as\frame\head))) < 0) || c.lm_compiler_predef_receiver((cast: (const: c.LmP0Text@) (item\as\frame\head))) != 0 || c.lm_compiler_address_depth((cast: (const: c.LmP0Text@) (item\as\frame\head))) != 0
+                if: (c.lm_compiler_prim_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))) != 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))) < 0) || c.lm_compiler_predef_receiver((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item)))) != 0 || c.lm_compiler_decl_depth(item) != 0
                     return: (cast: (int) (1))
                 ---
             ---
@@ -754,7 +754,7 @@ fn: lm_compiler_binding_frame (const: (c.LmP0Node@: source_node)) int
     c.LmP0Text@: h
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0 || source_node\as\frame\body = 0 || source_node\as\frame\trailer != 0
         return: (cast: (int) (0))
-    h := source_node\as\frame\head
+    h := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(source_node)))
     if: h = 0 || c.lm_compiler_bind_spelling(h) = 0 || c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (source_node\as\frame\body))) = 0
         return: (cast: (int) (0))
     if: c.lm_compiler_text_eq(h, "[]") != 0 || c.lm_compiler_address_depth(h) != 0 || c.lm_compiler_text_eq(h, "const") != 0 || c.lm_compiler_text_eq(h, "immutable") != 0 || c.lm_compiler_text_eq(h, "independent") != 0
@@ -1642,7 +1642,7 @@ fn: lm_compiler_own_is_slot (int: k) int
     declaration := lm_compiler_declaration(own_decl_cell[0][k])
     if: declaration != 0 && declaration\contract != 0 && declaration\contract\kind = 2
         return: (cast: (int) (0))
-    return: (cast: (int) (c.lm_compiler_frame_head(own_decl_cell[0][k], "@") = 0))
+    return: (cast: (int) (c.lm_compiler_decl_is_reference(own_decl_cell[0][k]) = 0))
 end: lm_compiler_own_is_slot
 
 # Original: l2src/l2trans.lm1:14510

@@ -1338,6 +1338,44 @@ fn: lm_compiler_address_depth (const: (c.LmP0Text@: head)) int
     return: (cast: (int) ((cast: (int) head\length)))
 end: lm_compiler_address_depth
 
+# pf04 step 1 (design/pointer-forms/PF04-ACCESSORS.md): the declaration and TYPE reads of a frame go through these.
+# Each answers as the read it replaces; a node that is not a Frame answers 0.
+fn: lm_compiler_decl_type_is (const: (c.LmP0Node@: source_node); const: (char@: word)) int
+    return: (cast: (int) (lm_compiler_frame_head(source_node, word)))
+
+fn: lm_compiler_decl_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
+        return: (cast: (const: c.LmP0Text@) (0))
+    return: (cast: (const: c.LmP0Text@) (source_node\as\frame\head))
+
+fn: lm_compiler_decl_depth (const: (c.LmP0Node@: source_node)) int
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
+        return: (cast: (int) (0))
+    return: (cast: (int) (lm_compiler_address_depth((cast: (const: c.LmP0Text@) (source_node\as\frame\head)))))
+
+fn: lm_compiler_decl_is_array (const: (c.LmP0Node@: source_node)) int
+    return: (cast: (int) (lm_compiler_frame_head(source_node, "[]")))
+
+fn: lm_compiler_decl_is_reference (const: (c.LmP0Node@: source_node)) int
+    return: (cast: (int) (lm_compiler_frame_head(source_node, "@")))
+
+fn: lm_compiler_decl_name_field (const: (c.LmP0Node@: source_node)) c.LmP0Field@
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0 || source_node\as\frame\body = 0
+        return: (cast: (c.LmP0Field@) (0))
+    return: (cast: (c.LmP0Field@) (lm_compiler_next_active((cast: (c.LmP0Field@) (source_node\as\frame\body\first_field)))))
+
+fn: lm_compiler_const_operand (const: (c.LmP0Node@: source_node)) c.LmP0Field@
+    if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0 || source_node\as\frame\body = 0
+        return: (cast: (c.LmP0Field@) (0))
+    return: (cast: (c.LmP0Field@) (lm_compiler_next_active((cast: (c.LmP0Field@) (source_node\as\frame\body\first_field)))))
+
+fn: lm_compiler_sig_result_field (const: (c.LmP0Node@: sig)) c.LmP0Field@
+    c.LmP0Field@: args
+    if: sig = 0 || sig\kind != c.LM_P0_NODE_FRAME || sig\as = 0 || sig\as\frame = 0 || sig\as\frame\body = 0
+        return: (cast: (c.LmP0Field@) (0))
+    args := lm_compiler_next_active((cast: (c.LmP0Field@) (sig\as\frame\body\first_field)))
+    return: (cast: (c.LmP0Field@) (lm_compiler_next_active((cast: (c.LmP0Field@) (args\next)))))
+
 fn: lm_compiler_emit_address_marks (c.FILE@: out; int: depth) int
     int: i 0
     if: out = 0 || depth < 1
@@ -2230,31 +2268,31 @@ fn: lm_compiler_unimpl_numeric (const: (c.LmP0Node@: stmt)) const: char@
         return: (cast: (const: char@) (0))
     if: lm_compiler_count_active((cast: (const: c.LmP0Structure@) stmt\as\frame\body)) != 1 && lm_compiler_count_active((cast: (const: c.LmP0Structure@) stmt\as\frame\body)) != 2
         return: (cast: (const: char@) (0))
-    if: here[0] >= 0 && c.lm_compiler_m_machine(here[0]) != 0 && c.lm_compiler_primitive_scalar_row((cast: (const: c.LmP0Text@) stmt\as\frame\head)) >= 0
+    if: here[0] >= 0 && c.lm_compiler_m_machine(here[0]) != 0 && c.lm_compiler_primitive_scalar_row((cast: (const: c.LmP0Text@) (lm_compiler_decl_type_word(stmt)))) >= 0
         return: (cast: (const: char@) 0)
-    if: lm_compiler_frame_head(stmt, "float")
+    if: lm_compiler_decl_type_is(stmt, "float")
         return: (cast: (const: char@) ("by-value float local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "short")
+    if: lm_compiler_decl_type_is(stmt, "short")
         return: (cast: (const: char@) ("by-value short local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "signed")
+    if: lm_compiler_decl_type_is(stmt, "signed")
         return: (cast: (const: char@) ("by-value signed local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "_Bool")
+    if: lm_compiler_decl_type_is(stmt, "_Bool")
         return: (cast: (const: char@) ("by-value _Bool local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "double")
+    if: lm_compiler_decl_type_is(stmt, "double")
         return: (cast: (const: char@) ("by-value double local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "long")
+    if: lm_compiler_decl_type_is(stmt, "long")
         return: (cast: (const: char@) ("by-value long local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "llong")
+    if: lm_compiler_decl_type_is(stmt, "llong")
         return: (cast: (const: char@) ("by-value llong local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "ullong")
+    if: lm_compiler_decl_type_is(stmt, "ullong")
         return: (cast: (const: char@) ("by-value ullong local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "uint")
+    if: lm_compiler_decl_type_is(stmt, "uint")
         return: (cast: (const: char@) ("by-value uint local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "u8") || lm_compiler_frame_head(stmt, "u16") || lm_compiler_frame_head(stmt, "u32") || lm_compiler_frame_head(stmt, "u64")
+    if: lm_compiler_decl_type_is(stmt, "u8") || lm_compiler_decl_type_is(stmt, "u16") || lm_compiler_decl_type_is(stmt, "u32") || lm_compiler_decl_type_is(stmt, "u64")
         return: (cast: (const: char@) ("by-value unsigned fixed-width local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "i8") || lm_compiler_frame_head(stmt, "i16") || lm_compiler_frame_head(stmt, "i32") || lm_compiler_frame_head(stmt, "i64")
+    if: lm_compiler_decl_type_is(stmt, "i8") || lm_compiler_decl_type_is(stmt, "i16") || lm_compiler_decl_type_is(stmt, "i32") || lm_compiler_decl_type_is(stmt, "i64")
         return: (cast: (const: char@) ("by-value signed fixed-width local not yet implemented"))
-    if: lm_compiler_frame_head(stmt, "wchar_t")
+    if: lm_compiler_decl_type_is(stmt, "wchar_t")
         return: (cast: (const: char@) ("by-value wchar_t local not yet implemented"))
     return: (cast: (const: char@) (0))
 end: lm_compiler_unimpl_numeric

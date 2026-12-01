@@ -187,6 +187,17 @@ for ident, form in (("Z02", "[2][0]int: m []"), ("Z03", "[0][]int: m []"), ("Z04
          [form, "if: m = nil", "    data\\seen := 1", "else:", "    data\\seen := 42 + length(m)"], "exit 0",
          "int: seen 42", ZERO + " (a ready empty value of length 0)", "a ready empty array")
 
+# The author's equalities of prefix counts (Fable, 1 December 2026): one TypeRef for the two spellings.
+EQ = "TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md"
+same_type("E1", "@(2)int: a", "a", "@@int", [], [], EQ)
+same_type("E2", "[](2)int: a", "a", "[][]int", [], [], EQ)
+same_type("E3", "[]([2 3])Model: a", "a", "[2][3]Model", MODEL, [], EQ)
+same_type("E4", "[]([2 3])int: a", "a", "[2][3]int", [], [], EQ)
+case("E5_order", "[]([2 3])int: a", "order", [],
+     ["[]([2 3])int: a", "[3][2]int: b", "if: typeof(a) = typeof(b)", "    data\\seen := 1", "else:",
+      "    data\\seen := 42"], "exit 0", "int: seen 42", EQ + " (the sizes are the axes in written order)",
+     "other axis sizes are another type")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

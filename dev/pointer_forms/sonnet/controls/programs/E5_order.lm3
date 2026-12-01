@@ -1,0 +1,12 @@
+# E5_order: other axis sizes are another type
+# Form: []([2 3])int: a
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md (the sizes are the axes in written order)
+Case:
+    int: seen 0
+    run:
+        []([2 3])int: a
+        [3][2]int: b
+        if: typeof(a) = typeof(b)
+            data\seen := 1
+        else:
+            data\seen := 42

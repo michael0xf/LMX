@@ -94,6 +94,17 @@
 - `lmx_graph_leaf_canonical(c.Lmx@: description) c.Lmx@` экспортирован тоже (поручение Opus, `graph_names` 130):
   исполнитель и обходчик сравнивают канонические описания через объявленный вход.
 
+## Печать листа в строчной позиции (поручение Opus, lw13c)
+
+- Одно правило для листа любой строки: поле своей строки и формал печатаются `T: имя текст` (как было); в строчной
+  (токенной) позиции — списочной формой записи `(T имя текст)`, без значения `(T имя)`, как там печатается всякая
+  запись; безымянное значение — один текст. Вход `lmx_graph_dump_leaf_as(g, value, f, head_mark)`;
+  `lmx_graph_dump_leaf` — строчная форма.
+- Относительно `pwc02` по записанным логам `lw13c` (GRAPH-BEFORE): строки из `PRINT-ROWS-lw13c.txt` снова равны;
+  остаются отличия канонической печати значения (`literal_typed_spellings`, `bridge_explicit_wide`,
+  `sc_result_scalar_size_t`, `sc_typed_place_unsigned`, `construction_shape_presence`) и блочная печать Structure с
+  листом против компактной в `path_write_double_field` (в `pwc02` строка красная).
+
 ## Самопроверки (раздел 6)
 
 - `tests/dyn/graph_leaf_rows.lm2`, `glr_places` (случаи 63–74): лист `int` и `lmx_graph_leaf_store_int` (копия, отказ

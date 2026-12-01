@@ -2131,10 +2131,12 @@ fn: lmx_graph_dump_typed (c.LmxGraph@: g; @: value; c.FILE@: f) int
     return: status
 end: lmx_graph_dump_typed
 
-# A leaf in its line form (SPEC-L1-2 part 6): `T: name text` for a record of row T, text its value in the row's
-# canonical spelling (the row's LmxScalarText); `T: name` for a record of absence; the text alone for a value without a
-# name. 0, or 1 when value is no such record or without memory.
-fn: lmx_graph_dump_leaf (c.LmxGraph@: g; @: value; c.FILE@: f) int
+# A leaf (SPEC-L1-2 part 6), by one rule for every row.  head_mark stands after the head: ":" for the line form of a
+# field and of a formal, `T: name text`; "" for the list form of a record in a token position, `T name text` (its
+# parentheses are the caller's).  text is the value in the row's canonical spelling (the row's LmxScalarText); a record
+# of absence has none; a value without a name is its text alone.  0, or 1 when value is no such record or without
+# memory.
+fn: lmx_graph_dump_leaf_as (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@: head_mark)) int
     c.Lmx@: description 0
     const: (c.LmxScalarABI@: abi 0)
     size_t: size 0U
@@ -2153,19 +2155,24 @@ fn: lmx_graph_dump_leaf (c.LmxGraph@: g; @: value; c.FILE@: f) int
     if: lmx_graph_leaf_absent(description) != 0
         if: name = 0
             return: 1
-        return: (cast: (int) (c.fprintf(f, "%s: %s", word, name) < 0))
+        return: (cast: (int) (c.fprintf(f, "%s%s %s", word, head_mark, name) < 0))
     abi := c.lmx_primitive_profile_scalar(row)
     text := (cast: (char@) c.calloc(128U, 1U))
     if: abi != 0 && abi\text != 0 && text != 0
         if: abi\text(value, text, 128U) = 0
             if: name != 0
-                status := (cast: (int) (c.fprintf(f, "%s: %s %s", word, name, text) < 0))
+                status := (cast: (int) (c.fprintf(f, "%s%s %s %s", word, head_mark, name, text) < 0))
             else:
                 status := (cast: (int) (c.fputs(text, f) < 0))
             ---
         ---
     c.free((cast: (@) text))
     return: status
+end: lmx_graph_dump_leaf_as
+
+# The line form of a leaf, `T: name text` (lmx_graph_dump_leaf_as).
+fn: lmx_graph_dump_leaf (c.LmxGraph@: g; @: value; c.FILE@: f) int
+    return: lmx_graph_dump_leaf_as(g, value, f, ":")
 end: lmx_graph_dump_leaf
 
 # The text of a value cell of a literal row (lmx_graph_number_kind) in the canonical C99 form lmx_graph_number reads
@@ -3591,12 +3598,13 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
             c.fprintf(f, "(@ %s %s)", name, text)
         ---
         return: 0
-    # A leaf (the general leaf writer): the line form of the row, in parentheses when it is named.
+    # A leaf (the general leaf writer) in a token position: the list form of its record, `(T name text)`, as every
+    # record prints there; a value without a name, its text alone.
     if: kind = 10
         name := lmx_graph_name_of(g, value)
         if: name != 0
             c.fputs("(", f)
-        if: lmx_graph_dump_leaf(g, value, f) != 0
+        if: lmx_graph_dump_leaf_as(g, value, f, "") != 0
             return: 1
         if: name != 0
             c.fputs(")", f)

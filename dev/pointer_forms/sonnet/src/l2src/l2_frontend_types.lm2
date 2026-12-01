@@ -998,6 +998,16 @@ fn: lm_compiler_declaration_initial_word (const: (c.L2Declaration@: declaration)
     outer := c.lm_compiler_application(declaration\source)
     if: outer = 0
         return: (cast: (c.LmP0Text@) (0))
+    # pf04 stage 4: a written prefix TYPE (`@Model: p`) holds its base in the head; the initial referent of a one-level
+    # reference to the word the contract names is that word, as `@: p Model` gave.
+    @c.L2TypeContract: written 0
+    if: c.lm_compiler_decl_prefix_contract(declaration\source, @ written) != 0
+        word := c.lm_compiler_contract_leaf(declaration\contract, @ depth, @ qualified)
+        if: depth = 1 && word != 0 && written\kind = 2
+            return: (cast: (c.LmP0Text@) (word))
+        ---
+        return: (cast: (c.LmP0Text@) (0))
+    ---
     # A known Structure's one-name declaration has the same initial referent
     # as the general reference receiver.  The contract above already fixed
     # this source Frame's role, so no later name lookup can change it.

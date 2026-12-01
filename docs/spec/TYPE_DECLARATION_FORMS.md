@@ -146,9 +146,10 @@ the arrays or pointees described by it.
 | `[]@` | `[]@: refs` | The existing Structure/reference-array requirement. |
 | `@[]Model` | `@[]Model: modelsPtr` | Reference to an array with the complete Model element requirement. |
 
-A prefix applies to the entire base type. `[]@Lib\Model` is an Array of references to `Lib\Model`, and `@[]Lib\Model` is a reference to an Array of that type. Qualified bases retain their path as written. In TYPE, `@(Model)` and
-`[](Model)` normalize the written grouped description; the group is not silently
-erased as if it were necessarily identical to bare Model. Different derived
+A prefix applies to the entire base type. `[]@Lib\Model` is an Array of references to `Lib\Model`, and `@[]Lib\Model` is a reference to an Array of that type. Qualified bases retain their path as written. A round group attached to a
+prefix is never a description of the base: after `[]` it is the rank or the
+array of axis sizes, after `@` the depth (section 6). An Array of `Model` is
+written `[]Model` (the author's clarification of 2026-12-01). Different derived
 requirements are not merged merely because their machine sizes match.
 
 An address initializer is a value expression after the declaration name:
@@ -295,6 +296,23 @@ prefixes before T. `@(N)T` applies N consecutive `@` prefixes before T. They do 
 replace the repeated spellings: `[](3)int` equals `[][][]int`, and `@(3)int`
 equals `@@@int`. Each form preserves the entire left requirement.
 
+| Written | The same requirement |
+| --- | --- |
+| `@(2)T` | `@@T` |
+| `[](2)T` | `[][]T` |
+| `[]([2 3])T` | `[2][3]T` |
+| `[]([2 3])Model` | `[2][3]Model` |
+
+The group holds an ordinary expression. An integer result is the number of
+axes after `[]` and the depth after `@`; an Array of integers after `[]` gives
+the exact axis sizes. The result is stored in the canonical type description.
+The group is never a description of the base.
+
+The general spelling is `[](axes)Model`: the axes are given by a number (axes
+without sizes) or by an array (axes with sizes). A more general type admits a
+less general one at assignment, and the types do not change; the reverse is
+not admitted.
+
 ```lmx
 [](1)int: [1 2 3 4]
 @(2)int: ptr_to_ptr
@@ -330,7 +348,8 @@ exact axis size in outer-to-inner order. For example, given an element type `T`:
 [](sizes)T: customTypeArray
 ```
 
-The declaration has the complete type `[2][2][3][3]T`. The two spellings
+The declaration has the complete type `[2][2][3][3]T`. The sizes may be written
+in place: `[]([2 3])Model` is `[2][3]Model`. The two spellings
 produce the same canonical TypeRef, including when consumed as standalone
 TYPEs. The TYPE consumer obtains the Array once and snapshots its sizes before
 admitting any initializer elements. Each zero is an exact extent. An empty
@@ -357,8 +376,8 @@ an Array index, an initializer, a size tail, or the arguments of a subsequent
 call to a constructed type value. The common P0 and receiving-role machinery
 retain these boundaries; a separate parser or textual expansion into N source
 prefix nodes is not introduced. In a completed declaration Frame, `@(name)` and
-`[](name)` use the ordinary NAME contract. In TYPE, `@(Model)` and `[](Model)`
-apply the prefix to the grouped base. In `@(N)T` and `[](N)T` a base T follows
+`[](name)` use the ordinary NAME contract. In TYPE the attached group is always
+a count and never a description of the base. In `@(N)T` and `[](N)T` a base T follows
 the attached count. In an Array prefix chain the last counted address prefix
 can instead end the TYPE with an implicit address base. `[](2)@(3)` is the
 same requirement as `[][]@@@`: two unspecified axes with depth-three

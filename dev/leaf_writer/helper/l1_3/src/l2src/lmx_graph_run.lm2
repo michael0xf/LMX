@@ -9271,6 +9271,10 @@ fn: lmx_graph_launch_structure_values (c.LmxGraph@: g; c.Lmx@: given_code; c.Lmx
     if: data = code || c.lmx_graph_method(g, code) != 0
         if: want_result != 0 || count != 0U
             return: 5
+        # A callable is launched over its own parts (lmx_graph_launch_value; SPEC-L1-3, Fable 22): no data is passed.
+        if: c.lmx_graph_method(g, code) != 0
+            data := 0
+        ---
         return: lmx_graph_launch_value(g, 0, data, 0, code, out)
     ---
     return: lmx_graph_launch_prepared(g, code, data, supplied, count, bindings, want_result, out)
@@ -9401,6 +9405,11 @@ fn: lmx_graph_launch_value (c.LmxGraph@: g; c.Lmx@: given_args; c.Lmx@: given_da
         return: 5
     if: given_args != 0 && c.lmx_graph_kind(g, (cast: (@) args)) != 4
         return: 5
+    # A callable launched over itself without actuals runs its CODE part over its DATA part, each formal bound as
+    # omitted (SPEC-L1-3, Fable 22): its own `data` is never applied to its formals, and its places are still created.
+    if: data = code && args = 0 && c.lmx_graph_method(g, code) != 0
+        return: lmx_graph_invoke_data_value(g, code, c.lmx_graph_method_data(g, code), c.lmx_graph_method_code(g, code), result, 0, 0, 0, 0U, 0, out)
+    ---
     count := c.lmx_graph_count(args)
     # The width the binder gives the formals of the data (lmx_graph_bind_fields_mode): from is indexed by it, and the
     # search for the slot of an actual runs to it -- a declaration given to the modifiers of a field has a number of its

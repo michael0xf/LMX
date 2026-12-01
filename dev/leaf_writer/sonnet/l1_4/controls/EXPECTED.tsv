@@ -1,0 +1,9 @@
+program	function	outcome	must	must not
+status_fn	ctl_narrow	ok	^fn: ctl_narrow \([^)]*; @: char l2_out_result\) int$ ;; ^    @: void l2_machine_throw 0$ ;; ^    @@: void l2_out_throw @ l2_machine_throw$ ;; l2_out_throw\[0\]: 0\n\s+return: 1$ ;; l2_out_result\[0\]: .*\n\s+return: 0$	
+status_sub	ctl_check	ok	^fn: ctl_check \([^)]*\) int$ ;; l2_out_throw\[0\]: 0\n\s+return: 1$ ;; ^    return: 0$	l2_out_result ;; ^sub: 
+status_noarg	ctl_always	ok	^fn: ctl_always \(@: int l2_out_result\) int$ ;; return: 1$ ;; l2_out_result\[0\]: .*\n\s+return: 0$	
+status_propagate	ctl_inner	ok	^fn: ctl_inner \([^)]*; @: int l2_out_result\) int$	
+status_propagate	ctl_outer	ok	^fn: ctl_outer \([^)]*; @: int l2_out_result\) int$ ;; l2_ts\d+: ctl_inner\(.*, @ l2_t\d+\)$ ;; if: l2_ts\d+ != 0$ ;; if: l2_ts\d+ = 1\n\s+return: 1$	l2_out_throw\[0\]: l2_te ;; return: l2_ts
+status_catch	ctl_guard	ok	^fn: ctl_guard \([^;)]*\) int$ ;; l2_ts\d+: ctl_inner\(.*, @ l2_t\d+\)$ ;; if: l2_ts\d+ = 1$ ;; l2_pl\d+: l2_te\d+$	l2_out_result ;; l2_machine_throw ;; l2_out_throw ;; return: l2_ts
+status_payload	ctl_payload	refuse: a machine function's throw carries no payload yet		
+status_unhandled	ctl_loose	refuse: unhandled throw: range		

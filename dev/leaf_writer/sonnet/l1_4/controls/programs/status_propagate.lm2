@@ -1,0 +1,11 @@
+fn: ctl_inner (int: n) int
+    throws: range
+    if: n < 0
+        throw: range
+return: n
+
+fn: ctl_outer (int: n) int
+    throws: range
+    int: r 0
+    r := ctl_inner(n)
+return: r + 1

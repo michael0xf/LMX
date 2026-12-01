@@ -1471,6 +1471,15 @@ fn: lm_compiler_cast_resolve (const: (c.LmP0Node@: source_node); int@: out_ty; c
     if: source_node = 0 || source_node\as = 0 || out_ty = 0
         return: (cast: (int) (1))
     contract := c.lm_compiler_contract_type(source_node)
+    # A prefix TYPE of several pieces, `(@(2)int)`: the one consumer composes its contract.
+    if: contract = 0 && source_node\kind = c.LM_P0_NODE_STRUCTURE && source_node\as\structure != 0
+        c.L2TypeContract@: composed 0
+        c.LmP0Field@: after 0
+        f := c.lm_compiler_next_active(source_node\as\structure\first_field)
+        if: c.lm_compiler_type_read(f, @ composed, @ after) = 1 && c.lm_compiler_next_active(after) = 0
+            contract := composed
+        ---
+    ---
     if: contract = 0
         # Existing multi-word raw C type syntax is checked by C, not an L2
         # primitive conversion. It has no inferred L2 value type.

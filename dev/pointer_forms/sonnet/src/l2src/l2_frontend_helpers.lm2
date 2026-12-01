@@ -866,11 +866,232 @@ fn: lm_compiler_bind_at (const: (c.LmP0Node@: at); const: (c.LmP0Text@: t)) cons
     return: (cast: (const: c.LmP0Node@) (at))
 end: lm_compiler_bind_at
 
+# A count or size is an ordinary integer expression (TYPE_DECLARATION_FORMS section 6). A constant one -- number
+# literals and machine operations over them, `@(1 + 1)int` -- is obtained here, once, at translation: the same value and
+# no effect, as at execution. The answers: 1 the value; 2 refused -- no int value (overflow, division by zero, a shift
+# out of range); 4 it reads the execution state (a name, a call, any other form): the translator composes no TYPE for it.
+
+# The text of the atom at field, or 0 for another form.
+fn: lm_compiler_type_atom (const: (@c.LmP0Field: field)) @(c.LmP0Text)
+    @c.LmP0Node: item 0
+    if: field = 0
+        return: 0
+    ---
+    item := (cast: (@c.LmP0Node) field\value)
+    if: item = 0 || item\kind != c.LM_P0_NODE_ATOM || item\as = 0
+        return: 0
+    ---
+    return: (cast: (@c.LmP0Text) item\as\atom)
+end: lm_compiler_type_atom
+
+# The binding level of a binary operator, from `||` (1) to `*` (10), or 0.
+fn: lm_compiler_type_level_of (const: (@c.LmP0Text: word)) int
+    if: word = 0
+        return: 0
+    ---
+    if: lm_compiler_text_eq(word, "||") != 0
+        return: 1
+    ---
+    if: lm_compiler_text_eq(word, "&&") != 0
+        return: 2
+    ---
+    if: lm_compiler_text_eq(word, "|") != 0
+        return: 3
+    ---
+    if: lm_compiler_text_eq(word, "^") != 0
+        return: 4
+    ---
+    if: lm_compiler_text_eq(word, "&") != 0
+        return: 5
+    ---
+    if: lm_compiler_text_eq(word, "=") != 0 || lm_compiler_text_eq(word, "!=") != 0
+        return: 6
+    ---
+    if: lm_compiler_text_eq(word, "<") != 0 || lm_compiler_text_eq(word, "<=") != 0 || lm_compiler_text_eq(word, ">") != 0 || lm_compiler_text_eq(word, ">=") != 0
+        return: 7
+    ---
+    if: lm_compiler_text_eq(word, "<<") != 0 || lm_compiler_text_eq(word, ">>") != 0
+        return: 8
+    ---
+    if: lm_compiler_text_eq(word, "+") != 0 || lm_compiler_text_eq(word, "-") != 0
+        return: 9
+    ---
+    if: lm_compiler_text_eq(word, "*") != 0 || lm_compiler_text_eq(word, "/") != 0 || lm_compiler_text_eq(word, "%") != 0
+        return: 10
+    ---
+    return: 0
+end: lm_compiler_type_level_of
+
+# out := left op right as an int: 1, or 2 when the operation has no int value.
+fn: lm_compiler_type_apply (const: (@c.LmP0Text: word); llong: left; llong: right; @llong: out) int
+    llong: value 0
+    if: lm_compiler_text_eq(word, "||") != 0
+        value := (cast: (llong) (left != 0 || right != 0))
+    ---
+    if: lm_compiler_text_eq(word, "&&") != 0
+        value := (cast: (llong) (left != 0 && right != 0))
+    ---
+    if: lm_compiler_text_eq(word, "|") != 0
+        value := left | right
+    ---
+    if: lm_compiler_text_eq(word, "^") != 0
+        value := left ^ right
+    ---
+    if: lm_compiler_text_eq(word, "&") != 0
+        value := left & right
+    ---
+    if: lm_compiler_text_eq(word, "=") != 0
+        value := (cast: (llong) (left = right))
+    ---
+    if: lm_compiler_text_eq(word, "!=") != 0
+        value := (cast: (llong) (left != right))
+    ---
+    if: lm_compiler_text_eq(word, "<") != 0
+        value := (cast: (llong) (left < right))
+    ---
+    if: lm_compiler_text_eq(word, "<=") != 0
+        value := (cast: (llong) (left <= right))
+    ---
+    if: lm_compiler_text_eq(word, ">") != 0
+        value := (cast: (llong) (left > right))
+    ---
+    if: lm_compiler_text_eq(word, ">=") != 0
+        value := (cast: (llong) (left >= right))
+    ---
+    if: lm_compiler_text_eq(word, "<<") != 0 || lm_compiler_text_eq(word, ">>") != 0
+        if: right < 0 || right > 31 || left < 0
+            return: 2
+        ---
+        if: lm_compiler_text_eq(word, "<<") != 0
+            value := left * ((cast: (llong) 1) << right)
+        else:
+            value := left >> right
+        ---
+    ---
+    if: lm_compiler_text_eq(word, "+") != 0
+        value := left + right
+    ---
+    if: lm_compiler_text_eq(word, "-") != 0
+        value := left - right
+    ---
+    if: lm_compiler_text_eq(word, "*") != 0
+        value := left * right
+    ---
+    if: lm_compiler_text_eq(word, "/") != 0 || lm_compiler_text_eq(word, "%") != 0
+        if: right = 0
+            return: 2
+        ---
+        if: lm_compiler_text_eq(word, "/") != 0
+            value := left / right
+        else:
+            value := left % right
+        ---
+    ---
+    # the operands are ints, so each result above fits 64 bits; it must be an int again
+    if: value < (cast: (llong) (0 - c.INT_MAX - 1)) || value > (cast: (llong) c.INT_MAX)
+        return: 2
+    ---
+    out[0] := value
+    return: 1
+end: lm_compiler_type_apply
+
+# The operand at cursor: a number literal, a round group holding one constant expression, or a prefix operator over one.
+fn: lm_compiler_type_operand (@@c.LmP0Field: cursor; @llong: out) int
+    @c.LmP0Node: item 0
+    @c.LmP0Text: word 0
+    size_t: bits 0U
+    int: status 0
+    llong: value 0
+    if: cursor[0] = 0
+        return: 4
+    ---
+    item := (cast: (@c.LmP0Node) cursor[0]\value)
+    word := lm_compiler_type_atom(cursor[0])
+    if: word != 0 && (lm_compiler_text_eq(word, "-") != 0 || lm_compiler_text_eq(word, "+") != 0 || lm_compiler_text_eq(word, "!") != 0 || lm_compiler_text_eq(word, "~") != 0)
+        cursor[0] := lm_compiler_next_active((cast: (@c.LmP0Field) cursor[0]\next))
+        status := lm_compiler_type_operand(cursor, @ value)
+        if: status != 1
+            return: status
+        ---
+        if: lm_compiler_text_eq(word, "-") != 0
+            return: lm_compiler_type_apply(word, 0, value, out)
+        ---
+        if: lm_compiler_text_eq(word, "!") != 0
+            value := (cast: (llong) (value = 0))
+        ---
+        if: lm_compiler_text_eq(word, "~") != 0
+            value := ~ value
+        ---
+        out[0] := value
+        return: 1
+    ---
+    cursor[0] := lm_compiler_next_active((cast: (@c.LmP0Field) cursor[0]\next))
+    if: word != 0
+        status := lm_compiler_int_literal_bits(word, @ bits)
+        if: status = 2
+            return: 2
+        ---
+        if: status != 1
+            return: 4
+        ---
+        # the literal reader returns a negative int literal as its bits
+        out[0] := (cast: (llong) (cast: (int) bits))
+        return: 1
+    ---
+    if: item != 0 && item\kind = c.LM_P0_NODE_STRUCTURE && (item\flags & c.LM_P0_NODE_SQUARE) = 0U
+        return: lm_compiler_type_constant(item, out)
+    ---
+    return: 4
+end: lm_compiler_type_operand
+
+# The expression from cursor with the binary operators of level and above.
+fn: lm_compiler_type_binary (@@c.LmP0Field: cursor; int: level; @llong: out) int
+    @c.LmP0Text: word 0
+    llong: left 0
+    llong: right 0
+    int: status 0
+    if: level > 10
+        return: lm_compiler_type_operand(cursor, out)
+    ---
+    status := lm_compiler_type_binary(cursor, level + 1, @ left)
+    while: status = 1 && cursor[0] != 0 && lm_compiler_type_level_of(lm_compiler_type_atom(cursor[0])) = level
+        word := lm_compiler_type_atom(cursor[0])
+        cursor[0] := lm_compiler_next_active((cast: (@c.LmP0Field) cursor[0]\next))
+        status := lm_compiler_type_binary(cursor, level + 1, @ right)
+        if: status = 1
+            status := lm_compiler_type_apply(word, left, right, @ left)
+        ---
+    ---
+    if: status = 1
+        out[0] := left
+    ---
+    return: status
+end: lm_compiler_type_binary
+
+# The value of a count or size region, one constant expression and nothing after it.
+fn: lm_compiler_type_constant (const: (@c.LmP0Node: region); @llong: out) int
+    @c.LmP0Structure: body 0
+    @c.LmP0Field: cursor 0
+    int: status 0
+    if: region = 0 || region\kind != c.LM_P0_NODE_STRUCTURE || region\as = 0 || region\as\structure = 0
+        return: 4
+    ---
+    body := (cast: (@c.LmP0Structure) region\as\structure)
+    cursor := lm_compiler_next_active((cast: (@c.LmP0Field) body\first_field))
+    status := lm_compiler_type_binary(@ cursor, 1, out)
+    if: status = 1 && cursor != 0
+        return: 4
+    ---
+    return: status
+end: lm_compiler_type_constant
+
 # The count of a counted pointer head `@…@(X)` (LMX_grammar 32): the head of `@(X)int: p` keeps its group as its end. The head is
 # read by the P0 parser, the same one that read the source. The boundary here is cheap (the `@` run, the `(` after it and the `)`
 # that ends the head); the tree and the count are checked on the parsed head. Status: 0 not a counted head; 1 a literal count,
 # out_depth = the `@`s before the group plus the count; 2 zero; 3 negative (a single `-` and digits); 4 not an integer;
-# 5 a name, a count known only at run time; 6 an expression this backend cannot prove; 7 out of range.
+# 5 a name, a count known only at run time; 6 an expression that reads the execution state; 7 out of range or no int
+# value. A constant expression -- number literals and machine operations over them, `@(1 + 1)` -- is a count like a
+# literal one (lm_compiler_type_constant).
 fn: lm_compiler_counted_pointer_read (c.LmP0Document@: document; size_t: run; int@: out_depth) int
     const: (c.LmP0Node@: root)
     c.LmP0Structure@: root_structure
@@ -907,12 +1128,29 @@ fn: lm_compiler_counted_pointer_read (c.LmP0Document@: document; size_t: run; in
         return: (cast: (int) (0))
     ---
     body := frame_node\body
-    if: lm_compiler_count_active((cast: (const: c.LmP0Structure@) (body))) != 1
-        return: (cast: (int) (6))
-    ---
     arg := lm_compiler_next_active((cast: (c.LmP0Field@) (body\first_field)))
-    if: arg = 0 || arg\value = 0 || arg\value\kind != c.LM_P0_NODE_ATOM || arg\value\as = 0 || arg\value\as\atom = 0
-        return: (cast: (int) (6))
+    if: lm_compiler_count_active((cast: (const: c.LmP0Structure@) (body))) != 1 || arg = 0 || arg\value = 0 || arg\value\kind != c.LM_P0_NODE_ATOM || arg\value\as = 0 || arg\value\as\atom = 0
+        c.LmP0Field@: cursor 0
+        llong: value 0
+        cursor := arg
+        st2 := lm_compiler_type_binary(@ cursor, 1, @ value)
+        if: st2 = 2
+            return: (cast: (int) (7))
+        ---
+        if: st2 != 1 || cursor != 0
+            return: (cast: (int) (6))
+        ---
+        if: value = 0
+            return: (cast: (int) (2))
+        ---
+        if: value < 0
+            return: (cast: (int) (3))
+        ---
+        if: value + (cast: (llong) (cast: (int) (run - 1U))) > (cast: (llong) c.INT_MAX)
+            return: (cast: (int) (7))
+        ---
+        out_depth[0] := (cast: (int) value) + (cast: (int) (run - 1U))
+        return: (cast: (int) (1))
     ---
     text := arg\value\as\atom
     if: text\length = 0U
@@ -1020,11 +1258,8 @@ fn: lm_compiler_counted_reason (const: (c.LmP0Node@: source_node)) char@
     if: st = 4
         return: "pointer count must be an integer"
     ---
-    if: st = 5
-        return: "pointer count must be a literal integer in this backend"
-    ---
-    if: st = 6
-        return: "computed pointer count is not provable by this backend yet"
+    if: st = 5 || st = 6
+        return: "this translator does not yet compose a TYPE whose count reads the execution state (plan 29.9)"
     ---
     if: st = 7
         return: "pointer count is out of range"

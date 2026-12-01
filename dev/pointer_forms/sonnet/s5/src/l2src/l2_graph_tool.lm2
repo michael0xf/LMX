@@ -2827,10 +2827,15 @@ fn: lm_graph_emit_program (c.LmxGraph@: g; c.Lmx@: root; const: (char@: out_path
         c.free((cast: (@) methods))
         c.lmx_graph_space_close(g, opened)
         return: r
+    # Native L2 prints the graph without the slot check, native L3 with it (the checks by level)
+    const: (char@: print_name "lmx_graph_dump_marked")
+    if: lm_graph_level2(g, (cast: (@) code)) != 0
+        print_name := "lmx_graph_dump_marked_unchecked"
+    ---
     c.fputs("external:\n    fn: lm_graph_root (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n        @: LmxGraph l2_g 0\n        @: void l2_c 0\n        l2_g: lmx_call_arena\\graph_metadata\n", f)
     c.fputs("        if: l2_g = 0 || lmx_call_code = 0\n            return: 1\n", f)
     if: check_root = 0
-        c.fputs("        if: lmx_graph_dump_marked(l2_g, lmx_call_code, c.stdout, \"BEFORE\") != 0\n            return: 1\n", f)
+        c.fprintf(f, "        if: %s(l2_g, lmx_call_code, c.stdout, \"BEFORE\") != 0\n            return: 1\n", print_name)
     if: entry != 0
         c.fputs("        if: lm_graph_entry(l2_g, lmx_call_code) != 0\n            return: 1\n", f)
     else:
@@ -2858,7 +2863,7 @@ fn: lm_graph_emit_program (c.LmxGraph@: g; c.Lmx@: root; const: (char@: out_path
     # when it is entered inside a live one. R0's frame has no data (the book #root-entry).
     c.fputs("external:\n    fn: lm_graph_body (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n        @: LmxGraph l2_g lmx_call_arena\\graph_metadata\n        LmxGraphFrame: l2_frame\n        int: l2_opened 0\n        int: l2_status 0\n        if: l2_g = 0 || lmx_call_code = 0\n            return: 1\n        if: lmx_graph_space_open(l2_g, lmx_call_code, @ l2_opened) != 0\n            return: 1\n        l2_status: lmx_graph_work_open_data(l2_g, lmx_call_code, 0, @ l2_frame)\n        if: l2_status != 0\n            lmx_graph_space_close(l2_g, l2_opened)\n            return: 1\n        l2_status: lm_graph_root(owner, refs, nargs, dest, out, lmx_call_arena, lmx_call_code, lmx_input_values, lmx_result_context)\n        l2_status: lmx_graph_work_finish(l2_g, @ l2_frame, l2_status)\n", f)
     if: check_root = 0
-        c.fputs("        if: l2_status = 0\n            if: lmx_graph_dump_marked(l2_g, lmx_call_code, c.stdout, \"AFTER\") != 0\n                l2_status: 1\n            ---\n        ---\n", f)
+        c.fprintf(f, "        if: l2_status = 0\n            if: %s(l2_g, lmx_call_code, c.stdout, \"AFTER\") != 0\n                l2_status: 1\n            ---\n        ---\n", print_name)
     c.fputs("        lmx_graph_space_close(l2_g, l2_opened)\n        return: l2_status\n    end: lm_graph_body\nend: external\n\n", f)
     if: code != root
         c.fputs("external:\n    fn: lm_graph_file (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int\n        @: LmxGraph l2_g lmx_call_arena\\graph_metadata\n        if: l2_g = 0 || lmx_call_code = 0\n            return: 1\n        return: lmx_graph_call(l2_g, lmx_call_code)\n    end: lm_graph_file\nend: external\n\n", f)

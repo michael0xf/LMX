@@ -2890,8 +2890,9 @@ end: lmx_graph_dump_nil
 # `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target in a slot of the
 # printed graph is written by its path (lmx_graph_print_path) -- a Structure bare, a primitive with `@` --; a Structure
 # outside every slot is written whole at the first pointer to it and by the dereference of that pointer's path after
-# it. A primitive outside every slot has no written form in the documents, and a print without an index (one value
-# alone) writes a target by its name: 1 when there is none.
+# it. A primitive in no slot means a physical write destroyed the graph (design 11.5; the author, 1 December): the
+# checked print reports it and answers 1, the native L2 print adds no check and writes the address. A print without an
+# index (one value alone) writes a target by its name: 1 when there is none.
 fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@: head_mark); c.Lmx@: pointer; int: present) int
     char@: name lmx_graph_name_of(g, value)
     char@: held 0
@@ -2942,8 +2943,10 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
         int: status 0
         if: lmx_graph_print_element(g, target, value, f, @ status) != 0
             return: status
-        # A live primitive that no slot of the printed graph holds: the documents give it no written form; with the
-        # author (Opus, 1 December).
+        # A live primitive that no slot of the printed graph holds: a physical write destroyed the graph.
+        if: printing\unchecked != 0
+            return: (cast: (int) (c.fprintf(f, "%zu", (cast: (size_t) target)) < 0))
+        c.fputs("graph: the print: a pointer's target lies in no slot -- a physical write destroyed the graph\n", c.stderr)
         return: 1
     ---
     held := lmx_graph_name_of(g, target)
@@ -5191,13 +5194,17 @@ fn: lmx_graph_dump_frame (c.LmxGraph@: g; c.Lmx@: inner; c.FILE@: f; int: depth;
     return: 0
 end: lmx_graph_dump_frame
 
-# The toLmx-like text of the fields of lmx (a root) to f. 0, or 1 when a cell is none of the graph's.
-fn: lmx_graph_dump (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f) int
+# The toLmx-like text of the fields of lmx (a root) to f, checked, or unchecked as native L2 compiles it (the checks
+# by level). 0, or 1 when a cell is none of the graph's or, checked, a pointer's target lies in no slot.
+fn: lmx_graph_dump_by_level (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: unchecked) int
     if: g = 0 || lmx = 0 || f = 0
         return: 1
     c.LmxGraphPrint@: printing (cast: (c.LmxGraphPrint@) c.calloc(1U, c.sizeof(c.LmxGraphPrint)))
     c.LmxGraphPrint@: prior g\printing
     int: status 1
+    if: printing != 0
+        printing\unchecked := unchecked
+    ---
     if: printing != 0 && lmx_graph_print_add(printing, (cast: (@) lmx), 0, 0U, 0) = 0
         if: lmx_graph_print_walk(g, printing, lmx) = 0
             g\printing := printing
@@ -5207,19 +5214,32 @@ fn: lmx_graph_dump (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f) int
     ---
     lmx_graph_print_free(printing)
     return: status
+end: lmx_graph_dump_by_level
+
+fn: lmx_graph_dump (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f) int
+    return: lmx_graph_dump_by_level(g, lmx, f, 0)
 end: lmx_graph_dump
 
 # The same text between the lines `GRAPH-<mark>-BEGIN` and `GRAPH-<mark>-END`: what a check reads from a run's log.
-fn: lmx_graph_dump_marked (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; const: (char@: mark)) int
+fn: lmx_graph_dump_marked_by_level (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; const: (char@: mark); int: unchecked) int
     int: r 0
     if: f = 0 || mark = 0
         return: 1
     c.fprintf(f, "GRAPH-%s-BEGIN\n", mark)
-    r := lmx_graph_dump(g, lmx, f)
+    r := lmx_graph_dump_by_level(g, lmx, f, unchecked)
     c.fprintf(f, "GRAPH-%s-END\n", mark)
     c.fflush(f)
     return: r
+end: lmx_graph_dump_marked_by_level
+
+fn: lmx_graph_dump_marked (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; const: (char@: mark)) int
+    return: lmx_graph_dump_marked_by_level(g, lmx, f, mark, 0)
 end: lmx_graph_dump_marked
+
+# The print of native L2: no slot check.
+fn: lmx_graph_dump_marked_unchecked (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; const: (char@: mark)) int
+    return: lmx_graph_dump_marked_by_level(g, lmx, f, mark, 1)
+end: lmx_graph_dump_marked_unchecked
 
 # ---- Copy primitive of merge (kernel §6.4) -----------------------------------------------------------------------
 

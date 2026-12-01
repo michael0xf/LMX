@@ -1426,8 +1426,10 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     # L1.3: the record of a leaf formal is the frame's own copy -- the snapshot takes it, the
     # actual's value goes by the frame leaf store (an absent formal takes its new leaf of the
     # row's field 6), and the row's cell is that leaf. The declaration leaf is never written
-    # and the actual's cell is not aliased (Fable 18; #binding-omitted-actual).
-    if: (row\loaded & 32) != 0 && c.lmx_graph_kind(g, raw) = 10
+    # and the actual's cell is not aliased (Fable 18; #binding-omitted-actual). The Frame of a
+    # computed default takes the same shape: the frame leaf stores answer it by a new leaf of
+    # the head's row.
+    if: (row\loaded & 32) != 0 && (c.lmx_graph_kind(g, raw) = 10 || lmx_graph_deferred_kind(g, raw) = 1)
         status := lmx_graph_work_snapshot(g, row, raw)
         if: status = 0 && supplied != 0
             # A number atom of the code is received by the formal row's literal entry, as a
@@ -2220,7 +2222,9 @@ fn: lmx_graph_place_type (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int@: kin
     if: value_type = c.LMX_TYPE_GRAPH_LMX_REF
         kind[0] := 6
     if: kind[0] = 0
-        kind[0] := lmx_graph_own_kind(g, raw)
+        # L1.3: the kind is the descended leaf's own (a modifier record whose element is a
+        # leaf declaration is that leaf's place -- modifiers keep the root meaning).
+        kind[0] := lmx_graph_own_kind(g, leaf)
         if: kind[0] = 1
             return: c.LMX_TYPE_INT
         if: kind[0] = 5
@@ -2555,10 +2559,13 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
     @: left void c.lmx_graph_get_in(g, statement, 1U)
     char@: name c.lmx_graph_word_text(g, left)
     c.Lmx@: owner code
+    c.Lmx@: inner 0
     @: cell void 0
     @: value void 0
     @: rhs void 0
+    @: inner_field void 0
     size_t: slot 0U
+    size_t: at 0U
     size_t: token 0U
     int: number 0
     int: kind 0
@@ -2580,6 +2587,15 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
         status := lmx_graph_path_field(g, code, left, @ owner, @ slot)
         if: status != 0
             return: status
+        # L1.3: a modifier record whose element is a leaf declaration is that leaf's place --
+        # the write targets the inner leaf (modifiers keep the root meaning).
+        if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) = 0
+            inner_field := c.lmx_graph_value_in(g\arena, inner, at)
+            if: inner_field != 0 && c.lmx_graph_kind(g, inner_field) = 10
+                owner := inner
+                slot := at
+            ---
+        ---
         # The kind of the place by the base of its full type, a declaration record -- R0's own places among them -- by
         # its declared kind (lmx_graph_place_type, the second physical-write design 2.4); a profile-scalar cell takes the
         # scalar branch (kind 0); any other place is refused.
@@ -5307,7 +5323,16 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
                 status := c.lmx_graph_leaf_store_atom(g, fresh, out\ref)
                 if: status != 0
                     return: status
-                return: c.lmx_graph_leaf_walk_value(g, fresh, out)
+                status := c.lmx_graph_leaf_walk_value(g, fresh, out)
+                if: status != 0
+                    return: status
+                # The context fields carry the isolated graph dependencies the call's input
+                # contexts retain; the row gives Value, type and SOURCE.
+                out\model := actual\model
+                out\references := actual\references
+                out\referent := actual\referent
+                out\physical_profile := actual\physical_profile
+                return: 0
             ---
         ---
         source_description := c.lmx_graph_value_description_in(g\arena, out)
@@ -5316,7 +5341,16 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         status := c.lmx_graph_leaf_store(g, fresh, out)
         if: status != 0
             return: status
-        return: c.lmx_graph_leaf_walk_value(g, fresh, out)
+        status := c.lmx_graph_leaf_walk_value(g, fresh, out)
+        if: status != 0
+            return: status
+        # The context fields carry the isolated graph dependencies the call's input contexts
+        # retain; the row gives Value, type and SOURCE.
+        out\model := actual\model
+        out\references := actual\references
+        out\referent := actual\referent
+        out\physical_profile := actual\physical_profile
+        return: 0
     if: branch = 2
         # This field is physically C int. The active language word int can
         # describe another C scalar; it is not proof for reading these bytes.

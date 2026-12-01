@@ -934,3 +934,11 @@ place_name/space_binding/work_method_scope идентичны базе — от�
 отказ в состоянии строки захвата для полей данных call-кадра (input_take → capture_context →
 work_require; haiku: строки x нет вовсе). Жду gdb-pin: существование строки, cell/slot в
 момент отказа. Проверки: dedent 0, l2_check ok (явный exit).
+
+L1.3 СПИСКИ ИМЁН BINDING ПРИНИМАЮТ KIND 10: 165d9a458 (post_loop — pin haiku+opus, lw13l
+:4009). bind_inputs' naming test (kinds 1/3/5/6/8/9 + kind-4 declarations) не называл
+present-лист Data.x → привязка по позиции в чужой вход → неизвестное имя 3 позже (pwc02
+отказывал 5 на допуске, т.к. его kind-1 поле называлось). Kind 10 добавлен в bind_inputs и
+сибилиста (named-DATA-arguments приёмника, :3934) — других списков этого набора нет
+(grep). Ожидаемо: post_loop 5 как pwc02; собственная 0 теста — отдельная запись. Проверки:
+dedent 0, l2_check ok (exit явный).

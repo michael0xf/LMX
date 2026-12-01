@@ -1534,8 +1534,10 @@ end: lmx_types_head_of
 # The number in field `field` of the common head of a description a caller trusts -- the TypeRef a record carries, the
 # key of a pool (DESIGN-LEAF-WRITER 11.1): 1 the size and 2 the alignment of what stands after the TypeRef, 4 its payload
 # kind. Read without the table or its gate, as the restorer reads: the hot paths (the leaf record, the leaf taker, the
-# collector) use it. -1 for no description, a head without that field, another field. The one reader of those fields:
-# nothing outside this module reads them directly.
+# collector) use it. A fast path, not a second rule: PRECONDITION -- the description was taken from a TypeRef prefix (or
+# from the key of a pool that was made from one), canonical by construction; every other caller uses lmx_types_size,
+# lmx_types_align and lmx_types_payload_kind, which show the value to the table first. -1 for no description, a head
+# without that field, another field. The one reader of those fields: nothing outside this module reads them directly.
 fn: lmx_types_head_cell (@c.Lmx: description; size_t: field) int
     if: description = 0 || (field != 1U && field != 2U && field != 4U)
         return: 0 - 1

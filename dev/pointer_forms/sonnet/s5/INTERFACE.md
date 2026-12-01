@@ -108,8 +108,11 @@ transport type by `lmx_graph_pointer_transport`).
      `lmx_graph_eval_value`), so two typeof operands compare their descriptions; the tool did.
    - the typeof branch of `lmx_graph_eval_value`: answer `lmx_graph_typeof(g, received)` of the operand's value (the
      `sys\typeof` path to a leaf as today); 0 is the absence of a type.
-   - Left as it is, for Opus: a typeof read as a number still answers the region's code (`lmx_graph_address_type`),
-     which #get-type does not give.
+   - A typeof is never a number (Opus, 1 December): the `w_typeof` branch of the int evaluation evaluates the typeof
+     value (its operand's refusals first) and takes the ordinary admission refusal of a reference into an int;
+     `lmx_graph_address_type` is removed (graph and tool). typeof is no longer an int-returning word where the run
+     classifies words by a known ABI (the places that list it with `length`); `typeof(@x)` answers the TypeRef of
+     `@x`'s description. The rows that read the number: `dev/pointer_forms/sonnet/TYPEOF-ROWS.md`.
 
 ## 4. Open for helper
 

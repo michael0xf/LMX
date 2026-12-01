@@ -48,3 +48,9 @@ check_dedent.py + l2_check.sh against a scratch stage: copy stage-lw13n (or pf03
 - formal_model is SONNET's (lmx_graph.lm2 :3674) — her pointer-leaf support; my two call sites gated.
 - REMAINING: 8 block_declaration records; 9 dense literals (cut to Sonnet per opus); 10 admits sites; 11 program-name composition at execution (incl. computed counts + run-time extents); pointer-formal model read depth; nil (after switch).
 - Translation check chain (scratch stage-pf03 + sonnet s5 overlay + my files) running in background; per-module rc lines print on completion.
+
+## Item 10 site map (lmx_types_admits)
+a. admit_value's absence arm: the canonical compare (actual_description vs formal_description) -> lmx_types_admits(g\arena, formal_description, actual_description) = 0 -> 5. The void requirement (a `@`/`[]` without a base) must admit any element -- canonical equality refuses it.
+b. admit_value's graph path: a POINTER actual (walk value REFERENCE, source_type = a pointer description) materializes an OLD-STYLE ref cell at the `materialize` branch (:5480-era). s5: the branch takes pointer_new(g, source_type, target, @cell) when payload_kind(source_type) = 2.
+c. block_declaration_record + the pointer stores already route through sonnet's pointer_store/pointer_set (her admits inside) -- no change.
+d. admit_field's leaf-formal canonical compare: int-canonical only (pointer leaves excluded) -- canonical equality stays.

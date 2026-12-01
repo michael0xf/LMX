@@ -613,25 +613,31 @@ fn: lmx_types_number (c.LmxArena@: arena; size_t: value) int@
         \cell := (cast: (int) value)
     return: cell
 
-# One system Structure of a row's family (points 1 and 2), immutable like lmx_types_fixed_description: 0 the name
-# (label), 1 the size, 2 the alignment, 3 the canonical description of the field set (the new Structure itself when
-# canonical is 0), 4 the profile row number, 5 the profile row as data; a description of absence has field 6, its row
-# description, and so seven fields against six. 0 without memory.
+# One system Structure of a row's family (points 1 and 2), immutable like lmx_types_fixed_description. Every
+# description that can stand before a leaf starts alike (DESIGN-LEAF-WRITER 11.1): 0 the name (label), 1 the size of the
+# payload, 2 its alignment, 3 the canonical description of the field set (the new Structure itself when canonical is 0),
+# 4 the payload kind -- 0 none, an absence or a row without access operations; 1 the value's bytes; 2 an address. A row
+# then has 5 its profile row number and 6 the profile row as data; a description of absence also 7, its row
+# description. 0 without memory.
 fn: lmx_types_system_description (c.LmxArena@: arena; const: (char@: label); size_t: row; size_t: size; size_t: align; c.Lmx@: canonical; c.Lmx@: row_description) c.Lmx@
     c.Lmx@: description (cast: (c.Lmx@) c.lmx_arena_take(arena, c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, 0 - c.LMX_TYPE_STRUCT))
     size_t: width lmx_types_row_width(row)
-    size_t: count 6U
+    size_t: count 7U
+    size_t: kind 0U
     if: description = 0 || width = 0U
         return: 0
+    if: row_description = 0 && size != 0U
+        kind := 1U
     c.Lmx@: name lmx_types_text(arena, description, label, c.strlen(label))
     c.Lmx@: record lmx_types_text(arena, description, c.lmx_primitive_profile_row(row), width)
     int@: size_cell lmx_types_number(arena, size)
     int@: align_cell lmx_types_number(arena, align)
+    int@: kind_cell lmx_types_number(arena, kind)
     int@: row_cell lmx_types_number(arena, row)
-    if: name = 0 || record = 0 || size_cell = 0 || align_cell = 0 || row_cell = 0
+    if: name = 0 || record = 0 || size_cell = 0 || align_cell = 0 || kind_cell = 0 || row_cell = 0
         return: 0
     if: row_description != 0
-        count := 7U
+        count := 8U
     if: c.lmx_arena_refs_open_owned(arena, description, count) != 0
         return: 0
     c.VoidArray@: fields @ description\array
@@ -642,10 +648,11 @@ fn: lmx_types_system_description (c.LmxArena@: arena; const: (char@: label); siz
     slots[3] := (cast: (@) description)
     if: canonical != 0
         slots[3] := (cast: (@) canonical)
-    slots[4] := (cast: (@) row_cell)
-    slots[5] := (cast: (@) record)
+    slots[4] := (cast: (@) kind_cell)
+    slots[5] := (cast: (@) row_cell)
+    slots[6] := (cast: (@) record)
     if: row_description != 0
-        slots[6] := (cast: (@) row_description)
+        slots[7] := (cast: (@) row_description)
     return: description
 
 # The description of absence over a row description (point 2): the name "uninit:" and name -- the row's, or c.X of a C
@@ -898,15 +905,15 @@ fn: lmx_types_row_visible (c.LmxArena@: arena; size_t: row; int: kind) c.Lmx@
     lmx_types_leave()
     return: result
 
-# The row field 4 of a system Structure of the type arena names, when it is that row's description, the description of
+# The row field 5 of a system Structure of the type arena names, when it is that row's description, the description of
 # c.X that stands at the row, or one of their descriptions of absence; else the number of rows. Under the gate.
 fn: lmx_types_field_row (c.LmxTypes@: ctx; c.Lmx@: description) size_t
     size_t: count c.lmx_primitive_profile_count
     c.VoidArray@: fields @ description\array
-    if: fields\size < 6U
+    if: fields\size < 7U
         return: count
     @@: slots void (cast: (@@) fields\data)
-    int@: cell (cast: (int@) slots[4])
+    int@: cell (cast: (int@) slots[5])
     if: cell = 0 || \cell < 0 || (cast: (size_t) \cell) >= count
         return: count
     size_t: row (cast: (size_t) \cell)
@@ -938,16 +945,19 @@ fn: lmx_types_c_description (c.LmxArena@: arena; const: (char@: name)) c.Lmx@
         row := row + 1U
     return: result
 
-# The description of absence, uninit:T, over a row description or a description of c.X (point 2); 0 for anything else.
+# The description of absence, uninit:T, over a row description, a description of c.X (point 2) or a pointer
+# description (DESIGN-LEAF-WRITER 11.1); 0 for anything else.
 fn: lmx_types_uninit_description (c.LmxArena@: arena; c.Lmx@: row_description) c.Lmx@
     size_t: row lmx_types_row_of(row_description)
+    if: row >= c.lmx_primitive_profile_count
+        return: lmx_types_absent_pointer(arena, row_description)
     if: lmx_types_row_visible(arena, row, 0) = row_description
         return: lmx_types_row_visible(arena, row, 1)
     if: lmx_types_row_visible(arena, row, 2) = row_description
         return: lmx_types_row_visible(arena, row, 3)
     return: 0
 
-# The profile row of a description of the family -- a row's or its description of absence -- read from its field 4
+# The profile row of a description of the family -- a row's or its description of absence -- read from its field 5
 # (point 4); the number of rows for another address. The operations of the row are the generated profile functions by
 # that number; no read of a value calls this.
 fn: lmx_types_row_of (c.Lmx@: description) size_t
@@ -1042,8 +1052,11 @@ fn: lmx_types_ref_visible (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: descrip
     return: 0
 end: lmx_types_ref_visible
 
-# The description of one row: ["@", depth, element?], ["Array", element, rank, extent...] (an unspecified extent is an
-# empty slot), ["model", model] or ["group", member...]. 0 without memory.
+# The description of one row. A pointer and the absence over one stand before leaves and start like every such
+# description (lmx_types_system_description): ["@", size, alignment, itself, 2, depth, element?] and ["uninit:@", 0, 1,
+# itself, 0, pointer]. The others: ["Array", element, rank, extent...] (an unspecified extent is an empty slot),
+# ["model", model], ["group", member...], and the kinds of the records of a clean graph, which stand before a Structure:
+# ["computed TYPE"] and ["declaration", the head's TypeRef]. 0 without memory.
 fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element; @@c.Lmx: members) @(c.Lmx)
     @char: label "@"
     size_t: count 2U
@@ -1056,8 +1069,22 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
         label := "Array"
         count := 3U + rank
     ---
-    if: ctor = c.LMX_TYPE_CTOR_POINTER && element != 0
-        count := 3U
+    if: ctor = c.LMX_TYPE_CTOR_POINTER
+        count := 6U
+        if: element != 0
+            count := 7U
+        ---
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_UNINIT
+        label := "uninit:@"
+        count := 6U
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_COMPUTED
+        label := "computed TYPE"
+        count := 1U
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_DECLARATION
+        label := "declaration"
     ---
     if: ctor = c.LMX_TYPE_CTOR_MODEL
         label := "model"
@@ -1077,8 +1104,46 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
     @c.VoidArray: fields @ description\array
     slots := (cast: (@@) fields\data)
     slots[0] := (cast: (@) name)
-    if: ctor = c.LMX_TYPE_CTOR_MODEL
+    if: ctor = c.LMX_TYPE_CTOR_MODEL || ctor = c.LMX_TYPE_CTOR_DECLARATION
         slots[1] := (cast: (@) element)
+        return: description
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_COMPUTED
+        return: description
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_POINTER || ctor = c.LMX_TYPE_CTOR_UNINIT
+        size_t: width 0U
+        size_t: align 1U
+        size_t: kind 0U
+        # an object pointer is aligned to its size on the supported targets
+        if: ctor = c.LMX_TYPE_CTOR_POINTER
+            width := sizeof(@)
+            align := sizeof(@)
+            kind := 2U
+        ---
+        @int: size_cell lmx_types_number(arena, width)
+        @int: align_cell lmx_types_number(arena, align)
+        @int: kind_cell lmx_types_number(arena, kind)
+        if: size_cell = 0 || align_cell = 0 || kind_cell = 0
+            return: 0
+        ---
+        slots[1] := (cast: (@) size_cell)
+        slots[2] := (cast: (@) align_cell)
+        slots[3] := (cast: (@) description)
+        slots[4] := (cast: (@) kind_cell)
+        if: ctor = c.LMX_TYPE_CTOR_UNINIT
+            slots[5] := (cast: (@) element)
+            return: description
+        ---
+        @size_t: levels (cast: (@size_t) c.lmx_arena_take(arena, c.sizeof(c.size_t), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_SIZE_T))
+        if: levels = 0
+            return: 0
+        ---
+        levels[0] := depth
+        slots[5] := (cast: (@) levels)
+        if: element != 0
+            slots[6] := (cast: (@) element)
+        ---
         return: description
     ---
     if: ctor = c.LMX_TYPE_CTOR_GROUP
@@ -1091,14 +1156,6 @@ fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; con
     number := (cast: (@size_t) c.lmx_arena_take(arena, c.sizeof(c.size_t), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_SIZE_T))
     if: number = 0
         return: 0
-    ---
-    if: ctor = c.LMX_TYPE_CTOR_POINTER
-        number[0] := depth
-        slots[1] := (cast: (@) number)
-        if: element != 0
-            slots[2] := (cast: (@) element)
-        ---
-        return: description
     ---
     number[0] := rank
     slots[1] := (cast: (@) element)
@@ -1470,9 +1527,114 @@ fn: lmx_types_level (@c.LmxArena: arena; @c.Lmx: description; @int: ctor; @size_
 end: lmx_types_level
 
 # 1 when value is a type description of arena -- a row, c.X or absence description, a composed, model or group one.
+# The kind descriptions of the graph's records are prefixes only, never TYPE values.
 fn: lmx_types_is_description (@c.LmxArena: arena; @: value) int
-    return: lmx_types_level(arena, (cast: (@c.Lmx) value), 0, 0, 0, 0)
+    int: ctor 0
+    if: lmx_types_level(arena, (cast: (@c.Lmx) value), @ ctor, 0, 0, 0) = 0
+        return: 0
+    ---
+    return: (cast: (int) (ctor != c.LMX_TYPE_CTOR_COMPUTED && ctor != c.LMX_TYPE_CTOR_DECLARATION))
 end: lmx_types_is_description
+
+# What stands after the TypeRef of description (field 4 of a leaf description): 0 nothing, 1 the value's bytes, 2 an
+# address; -1 for a description that types no leaf.
+fn: lmx_types_payload_kind (@c.LmxArena: arena; @c.Lmx: description) int
+    int: ctor 0
+    if: lmx_types_row_of(description) < c.lmx_primitive_profile_count
+        @c.VoidArray: fields @ description\array
+        @@: slots void (cast: (@@) fields\data)
+        @int: cell (cast: (@int) slots[4])
+        return: cell[0]
+    ---
+    if: lmx_types_level(arena, description, @ ctor, 0, 0, 0) = 0
+        return: 0 - 1
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_POINTER
+        return: 2
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_UNINIT
+        return: 0
+    ---
+    return: 0 - 1
+end: lmx_types_payload_kind
+
+# The description an absence description stands over -- its row description or its pointer --, or 0.
+fn: lmx_types_absent_of (@c.LmxArena: arena; @c.Lmx: description) @(c.Lmx)
+    int: ctor 0
+    @c.Lmx: under 0
+    if: lmx_types_row_of(description) < c.lmx_primitive_profile_count
+        @c.VoidArray: fields @ description\array
+        if: fields\size != 8U
+            return: 0
+        ---
+        @@: slots void (cast: (@@) fields\data)
+        return: (cast: (@c.Lmx) slots[7])
+    ---
+    if: lmx_types_level(arena, description, @ ctor, 0, 0, @ under) = 0 || ctor != c.LMX_TYPE_CTOR_UNINIT
+        return: 0
+    ---
+    return: under
+end: lmx_types_absent_of
+
+# The description of absence over the pointer description pointer, seen by arena; 0 for another description.
+fn: lmx_types_absent_pointer (@c.LmxArena: arena; @c.Lmx: pointer) @(c.Lmx)
+    @c.LmxTypes: ctx 0
+    @c.LmxTypeRefRow: row 0
+    @c.Lmx: result 0
+    if: arena = 0 || pointer = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_state()
+    if: ctx != 0
+        row := lmx_types_ref_of(ctx, pointer)
+    ---
+    if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_POINTER
+        row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_UNINIT, 0U, 0, 0U, pointer, 0)
+        if: row != 0
+            if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) = 0
+                result := (cast: (@c.Lmx) row\description)
+            ---
+        ---
+    ---
+    lmx_types_leave()
+    return: result
+end: lmx_types_absent_pointer
+
+# The one description of a kind record: ctor COMPUTED (head 0) or DECLARATION over head, seen by arena.
+fn: lmx_types_kind_description (@c.LmxArena: arena; int: ctor; @c.Lmx: head) @(c.Lmx)
+    @c.LmxTypes: ctx 0
+    @c.LmxTypeRefRow: row 0
+    @c.Lmx: result 0
+    if: arena = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_ready()
+    if: ctx != 0
+        row := lmx_types_ref_intern(ctx, ctor, 0U, 0, 0U, head, 0)
+    ---
+    if: row != 0
+        if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) = 0
+            result := (cast: (@c.Lmx) row\description)
+        ---
+    ---
+    lmx_types_leave()
+    return: result
+end: lmx_types_kind_description
+
+# The description of a computed TYPE record.
+fn: lmx_types_computed_type (@c.LmxArena: arena) @(c.Lmx)
+    return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_COMPUTED, 0)
+end: lmx_types_computed_type
+
+# The description of a declaration record over the TypeRef of its literal head, interned by that TypeRef.
+fn: lmx_types_declaration (@c.LmxArena: arena; @c.Lmx: head) @(c.Lmx)
+    if: head = 0
+        return: 0
+    ---
+    return: lmx_types_kind_description(arena, c.LMX_TYPE_CTOR_DECLARATION, head)
+end: lmx_types_declaration
 
 # The type of one dereference (section 3): a pointer of a depth above 1 loses one level, a pointer of depth 1 gives its
 # element. 0 for a description that is no pointer, for a universal pointer of depth 1, or without memory.

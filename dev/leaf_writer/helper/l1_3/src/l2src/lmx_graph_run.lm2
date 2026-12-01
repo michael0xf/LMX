@@ -1459,8 +1459,10 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
             if: filled = 0 && status = 0
                 status := lmx_graph_work_snapshot(g, row, raw)
         ---
+        # L1.3: the leaf and Frame stores above set the row's expectation to the record they
+        # made (own kind 10); only the other arms take the declaration's.
+        row\expected_kind := expected
     ---
-    row\expected_kind := expected
     frame\count := frame\count + 1U
     return: status
 
@@ -5341,11 +5343,18 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
                 if: status != 0
                     return: status
                 # The context fields carry the isolated graph dependencies the call's input
-                # contexts retain; the row gives Value, type and SOURCE.
+                # contexts retain; the row gives Value, type and number. The spelling's own
+                # identity (its ABI and SOURCE) stays with the value when the actual named it.
                 out\model := actual\model
                 out\references := actual\references
                 out\referent := actual\referent
                 out\physical_profile := actual\physical_profile
+                if: actual\source_type != 0
+                    out\source_type := actual\source_type
+                ---
+                if: actual\scalar_abi != 0
+                    out\scalar_abi := actual\scalar_abi
+                ---
                 return: 0
             ---
         ---
@@ -5359,11 +5368,18 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         if: status != 0
             return: status
         # The context fields carry the isolated graph dependencies the call's input contexts
-        # retain; the row gives Value, type and SOURCE.
+        # retain; the row gives Value, type and number. The spelling's own identity (its ABI
+        # and SOURCE) stays with the value when the actual named it.
         out\model := actual\model
         out\references := actual\references
         out\referent := actual\referent
         out\physical_profile := actual\physical_profile
+        if: actual\source_type != 0
+            out\source_type := actual\source_type
+        ---
+        if: actual\scalar_abi != 0
+            out\scalar_abi := actual\scalar_abi
+        ---
         return: 0
     if: branch = 2
         # This field is physically C int. The active language word int can

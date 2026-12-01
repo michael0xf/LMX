@@ -2568,14 +2568,14 @@ fn: lmx_copy_value (@: v; c.LmxArena@: src_arena; c.LmxArena@: dst_arena; c.Lmx@
                 return: 0
             c.lmx_char_store_known(cell, c.lmx_char_value_known(v))
         if: base_type = c.LMX_TYPE_INT
-            # L1.3: an int value copies as a leaf of the int row -- a kind 1 cell is no
-            # owned form of the destination graph (the leaf copy keeps the value bytes
-            # and the row's record form).
-            cell := c.lmx_value_leaf_owned_copy(dst_arena, c.lmx_types_row_description(dst_arena, c.lmx_graph_code_row(c.LMX_TYPE_INT)), v)
+            # L1.3: a copy keeps the form (kernel 6.4): code atoms, expression cells and the
+            # int cells of type descriptions copy as cells; a leaf record copies as a leaf by
+            # its own branch above (l3 type 10).
+            cell := c.lmx_scalar_new_physical_profiled(dst_arena, target_type, cell_profile)
             if: cell = 0
                 \status := c.LMX_GRAPH_COPY_NOMEM
                 return: 0
-            ---
+            c.lmx_int_store_known(cell, c.lmx_int_value_known(v))
         if: base_type = c.LMX_TYPE_SIZE_T
             cell := c.lmx_scalar_new_physical_profiled(dst_arena, target_type, cell_profile)
             if: cell = 0

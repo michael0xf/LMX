@@ -2378,10 +2378,23 @@ end: lmx_graph_store_reference
 # Explicit paths write the graph, even when they address this activation's data. They neither publish nor refresh
 # bare working values; a later bare write changes only the local place.
 fn: lmx_graph_store_field (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
+    int: kind 0
+    int: type 0
+    c.Lmx@: inner 0
+    size_t: at 0U
+    @: field void 0
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
-    # L1.3: the int field is a leaf; the computed int goes by the leaf store of an int NUMBER.
-    return: c.lmx_graph_leaf_store_int(g, c.lmx_graph_get_in(g, owner, slot), number)
+    type := lmx_graph_place_type(g, owner, slot, @ kind)
+    # L1.3: the leaf field keeps its record -- the number goes into it by the leaf store; another
+    # record (the Frame of a computed declaration, a fragment) is replaced as before.
+    if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) = 0
+        field := c.lmx_graph_value_in(g\arena, inner, at)
+        if: field != 0 && c.lmx_graph_kind(g, field) = 10
+            return: c.lmx_graph_leaf_store_int(g, field, number)
+        ---
+    ---
+    return: lmx_graph_replace_leaf(g, owner, slot, lmx_graph_int_typed(g, type, number))
 end: lmx_graph_store_field
 
 # The field a written path `owner\field` names, for a write through it: the owner evaluated -- a Structure, or the
@@ -2546,8 +2559,42 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
                 return: lmx_graph_place_store_reference(g, code, token, value)
             return: lmx_graph_store_reference(g, code, name, mode, value)
         return: lmx_graph_store_path_reference(g, owner, slot, value)
-    # L1.3: no place answers kind 1 any more -- the scalar and reference branches above covered
-    # every declared place; the former int tail is gone.
+    if: kind = 1
+        # L1.3: the place answering kind 1 is the Frame cell of a computed declaration (its
+        # own kind) or the int-canonical leaf place_site answers as 1. The write goes by the
+        # leaf stores: the frame row through the frame leaf store, a slot or path into its
+        # leaf, another record replaced as before.
+        rhs := c.lmx_graph_get_in(g, statement, 2U)
+        rhs_kind := c.lmx_graph_kind(g, rhs)
+        if: rhs_kind = 4 && c.lmx_graph_name_of(g, rhs) = 0 && c.lmx_graph_count(rhs) = 1U
+            rhs := c.lmx_graph_get_in(g, rhs, 0U)
+            rhs_kind := c.lmx_graph_kind(g, rhs)
+        ---
+        if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
+            if: name != 0 && mode = 0
+                c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+                if: active != 0 && active\code = code && active\frame != 0 && token >= active\width
+                    c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
+                    c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
+                    if: drow = 0
+                        return: 3
+                    return: lmx_graph_frame_leaf_store_atom(g, drow, rhs)
+                return: 4
+            if: name != 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
+                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+            ---
+            if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
+                return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
+            ---
+        ---
+        status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
+        if: status != 0
+            return: status
+        if: name != 0 && mode = 0
+            return: lmx_graph_place_store_int(g, code, token, number)
+        if: name = 0
+            return: lmx_graph_store_path_int(g, owner, slot, number)
+        return: lmx_graph_store_field(g, owner, slot, number)
     return: status
 end: lmx_graph_eval_assignment
 

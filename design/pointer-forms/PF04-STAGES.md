@@ -16,8 +16,8 @@ Sonnet, 1 декабря 2026. Продолжение [PF04-ACCESSORS](PF04-ACCE
 | 2 | результат функции | `lm_compiler_ret_type_node` и вызывающие (`take_fn`, прототипы в `types.lm2`), разбор частей `fn` (`fn_part_source`, `fn_var_source`, `fn_body_source`, число частей), `bind_same_unit_forward` (`type_nodes_same`), источник результата (`header_source`, `rw_declared_source`) | ветвь `fn` в `lm_p0_lower_types_slot` (голый `@` — потребителем) |
 | 2b | результат подписи вызываемого | `sig_result_field`, `sig_result_text`, `t7_take_sig`, `mad_sig`: сегодня только одно слово, префиксный и указательный результат подписи не читаются ни одним путём | нет |
 | 3 | операнд типа: группа `cast`, `sizeof`, группа `const:` | `check_sizeof`, чтения контрактов cast | `lm_p0_lower_cast_pointer`; остальные случаи `lm_p0_lower_types_slot` и `lm_p0_lower_types_bare` |
-| 4 | формальные параметры | `typed_formal`, `formal_raw` | префиксная ветвь `lm_p0_lower_types_frame` для формальных |
-| 5 | объявления и поля (голова `@T:`, `[]T:`, `[N]T:`) | `decl_*` аксессоры (меняется только их внутренность) | префиксная ветвь `lm_p0_lower_types_frame` целиком, проверка головы `fn` |
+| 4 | читатели формалов и объявлений ([PF04-STAGE4](PF04-STAGE4.md)): `lm_compiler_declaration` и `decl_*` отвечают из потребителя для Frame с префиксной головой типа; P0 не меняется (никакого места: автор отверг разбор по `fn`) | `typed_formal`, `formal_decl(_at)`, `decl_contract` и всё, что их достигает | нет (переходная запись: пока P0 понижает, читатели отвечают и из пониженной формы) |
+| 5 | всё: объявления, поля, формалы (голова `@T:`, `[]T:`, `[N]T:`) | те же читатели, их пониженная ветвь уходит | префиксная ветвь `lm_p0_lower_types_frame` для каждого Frame сразу, без проверки места |
 
 ## Этап 2: результат из нескольких полей
 

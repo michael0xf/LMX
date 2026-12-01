@@ -3931,6 +3931,20 @@ fn: lm_compiler_unit_defines_struct (const: (c.LmP0Text@: t); const: (c.LmP0Node
 end: lm_compiler_unit_defines_struct
 
 # Original: l2src/l2trans.lm1:31348
+# The first field of a registered header's result, in its original coordinates -- optional name, args, result --, or 0.
+# Shared by descriptor classification and SOURCE writing.
+fn: lm_compiler_header_result_field (int: mi) c.LmP0Field@
+    @@@c.LmP0Node: nodes (cast: (@@@c.LmP0Node) (@ c.l2_m_node))
+    @c.LmP0Field: field 0
+    if: mi < 0 || nodes[0][mi] = 0 || nodes[0][mi]\as = 0 || nodes[0][mi]\as\frame = 0 || nodes[0][mi]\as\frame\body = 0
+        return: 0
+    field := c.lm_compiler_next_active((cast: (@c.LmP0Field) nodes[0][mi]\as\frame\body\first_field))
+    if: field != 0 && field\value != 0 && field\value\kind = c.LM_P0_NODE_ATOM
+        field := c.lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
+    if: field != 0
+        field := c.lm_compiler_next_active((cast: (@c.LmP0Field) field\next))
+    return: field
+
 fn: lm_compiler_header_source (int: mi; int: input) c.LmP0Node@
     c.LmP0Node@@@: nodes (cast: (c.LmP0Node@@@) (@ c.l2_m_node))
     c.LmP0Field@: field 0
@@ -3940,13 +3954,7 @@ fn: lm_compiler_header_source (int: mi; int: input) c.LmP0Node@
         return: c.lm_compiler_formal_decl_at(mi, input)
     if: input != -1 || nodes[0][mi] = 0 || nodes[0][mi]\as = 0 || nodes[0][mi]\as\frame = 0 || nodes[0][mi]\as\frame\body = 0
         return: (cast: (c.LmP0Node@) 0)
-    # The registered header's original coordinates: optional name, args,
-    # result. This is shared by descriptor classification and SOURCE writing.
-    field := c.lm_compiler_next_active((cast: (c.LmP0Field@) nodes[0][mi]\as\frame\body\first_field))
-    if: field != 0 && field\value != 0 && field\value\kind = c.LM_P0_NODE_ATOM
-        field := c.lm_compiler_next_active((cast: (c.LmP0Field@) field\next))
-    if: field != 0
-        field := c.lm_compiler_next_active((cast: (c.LmP0Field@) field\next))
+    field := lm_compiler_header_result_field(mi)
     if: field = 0
         return: (cast: (c.LmP0Node@) 0)
     return: (cast: (c.LmP0Node@) field\value)

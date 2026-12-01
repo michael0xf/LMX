@@ -1109,7 +1109,7 @@ end: lm_graph_literal_sizes
 # ending in `@`), is composed at build from the one P0 reading (lm_p0_type_level), the
 # innermost level first. 0 when source is no such TYPE: the caller goes on (a computed TYPE and a model base wait for
 # their own step; a VALUE keeps its reading). rejected[0] is 1 without memory.
-fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejected) @(c.Lmx)
+fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejected) c.Lmx@
     @c.LmP0Field: field lm_graph_next_active(lm_graph_p0_first(source))
     @c.LmP0Field: each 0
     @c.LmP0Field: next 0

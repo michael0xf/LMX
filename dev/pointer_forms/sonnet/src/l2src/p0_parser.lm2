@@ -3070,7 +3070,7 @@ end: lm_p0_append_compact_atom_pieces
 # or reads a chain of its own. Nothing is looked up or evaluated.
 
 # The field after field when its node is active and follows field's node with no byte between, or 0.
-fn: lm_p0_type_adjacent (@c.LmP0Field: field) @(c.LmP0Field)
+fn: lm_p0_type_adjacent (@c.LmP0Field: field) c.LmP0Field@
     @c.LmP0Field: next (cast: (@c.LmP0Field) field\next)
     @c.LmP0Node: left (cast: (@c.LmP0Node) field\value)
     @c.LmP0Node: right 0
@@ -8102,8 +8102,8 @@ fn: lm_p0_lower_types_base (c.LmP0Document@: document; c.LmP0Structure@: structu
     tail\flags := tail\flags | mark
     return: lm_p0_lower_types_splice(structure, after, read)
 
-# The field that holds the type of a Frame whose head says so: the only field of the type group of a `cast`, the only field of a `sizeof` and of a `const:`, the third field of an `fn` -- after the
-# name and the formals --; 0 for any other Frame and when the field is not there.
+# The field that holds the type of a Frame whose head says so: the only field of the type group of a `cast`, the only field of a `sizeof` and of a `const:`; 0 for any other Frame and when the
+# field is not there. A function result is read by the translator's TYPE consumer (pf04 stage 2).
 fn: lm_p0_lower_types_slot (const: (c.LmP0Node@: p0_node)) c.LmP0Field@
     c.LmP0Structure@: body
     c.LmP0Structure@: group
@@ -8129,17 +8129,9 @@ fn: lm_p0_lower_types_slot (const: (c.LmP0Node@: p0_node)) c.LmP0Field@
         if: second != 0
             return: 0
         return: field
-    if: lm_p0_node_head_is(p0_node, "fn") != 0
-        start := field\next
-        second := lm_p0_lower_types_first_live(start)
-        if: second = 0
-            return: 0
-        start := second\next
-        field := lm_p0_lower_types_first_live(start)
-        return: field
     return: 0
 
-# A run of `@` alone where a type stands is the reference to `void`, as `@: void` writes it: `(cast: (@) x)`, `sizeof(@)`, `const: @`, `fn: f () @`. The Frame says where the type stands. 1 done or
+# A run of `@` alone where a type stands is the reference to `void`, as `@: void` writes it: `(cast: (@) x)`, `sizeof(@)`, `const: @`. The Frame says where the type stands. 1 done or
 # nothing to do, 0 failed.
 fn: lm_p0_lower_types_bare (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
     c.LmP0Field@: slot

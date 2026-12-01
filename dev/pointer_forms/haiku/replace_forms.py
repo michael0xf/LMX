@@ -2,20 +2,22 @@
 """Phase B of FABLE-OPUS-POINTER-FORMS-20261201-01: the mass replacement of the withdrawn
 pointer forms by the norm (haiku, 1 Dec 2026). It runs on a DRY copy only.
 
-The rule table, the lists and the decisions are described in REPLACE-FORMS-README.md next to
-this file. A line changes only when every type word it names is on the concrete list. Anything
-else is a flag, grouped by the word, for a person to decide. Nothing is guessed.
+The rules, the lists and the decisions are in REPLACE-FORMS-README.md next to this file.
+A line changes only when every type word it names is on the concrete list. Any other word is a
+flag, grouped by the word, for a person to decide. Nothing is guessed.
 
   python -I dev/pointer_forms/haiku/replace_forms.py --selftest
-  python -I dev/pointer_forms/haiku/replace_forms.py --dst build2/haiku-pf-dry
+  python -I dev/pointer_forms/haiku/replace_forms.py            (writes build2/haiku-pf-dry)
 
-Writes go only to --dst (inside build2/, which .gitignore covers), to --report-dir (inside
-dev/pointer_forms/) and to --lines (inside build2/). The repository's tracked files are read only.
+Writes go only to --dst (inside build2/, which .gitignore covers; it is removed and rebuilt on
+each run), to --report-dir (inside dev/pointer_forms/) and to --lines (inside build2/).
+The tracked files of the repository are read through git only.
 """
 import argparse
 import collections
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -24,37 +26,53 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 REV = 'main'
 DOCS = ('docs/',)
+DEV = ('dev/',)
 DERIVED = ('tests/doc_examples/', 'tests/spec_revision_examples/', 'tests/draft_examples/')
 FROZEN = ('steps/handoff/',)
 HIST = re.compile(r'(^|/)history', re.I)
+OVERLAY = re.compile(r'(^|/)(overlay|live)[^/]*/', re.I)
 
 TY = r'[A-Za-z_]\w*(?:\.\w+)*'
+PFX = r'(@@|@|\[\d*\])'
 POST = re.compile(r'(?<![\w.@])(' + TY + r')(@{1,3})(?![\w@])')
 PREF = re.compile(r'(?<![\w.@])@(@?):(\s*)(' + TY + r')(?:(\s+)(' + TY + r'))?')
 PREF_TRIPLE = re.compile(r'(?<![\w.@])@@@:\s*(' + TY + r')?')
+GROUP_AFTER = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r'|\d+)\)')
+GROUP_BEFORE = re.compile(r'\((' + TY + r')\)' + PFX + r'(?=\s*:)')
+GROUP_NAMED = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r')\s+(\w+)\)(?!\w)')
+GROUP_OTHER = re.compile(r'(?<![\w.])' + PFX + r'\(([^()]+)\)')
+ARITH = re.compile(r'[\d\s+\-*/]+')
 CAST_CTX = re.compile(r'\(cast:\s*\((?:const:\s*)?$')
 SIZEOF_CTX = re.compile(r'sizeof\($')
 HEAD = re.compile(r'\s*(fn|sub):')
 VALUE_NEXT = ('(', '[', '\\')
 
-# The lists (filled by build_lists): concrete type words, and role words that are kept.
+# The lists. CONCRETE is filled by build_lists from git; the others are fixed here.
 CONCRETE = {}
 ROLE = {
     'value': 'design section 3: "@: name value" is kept',
     'Model': 'TYPE_DECLARATION_FORMS section 3: "@: model Model", Model supplies the target',
     'Resource': 'TYPE_DECLARATION_FORMS section 3: "@: resource Resource", Resource supplies the target',
 }
+ROLE_TYPES = {'Model', 'Resource'}   # requirement names that stand for a type in a group, cast or result
+SIZE_WORDS = {
+    'N': 'TYPE_DECLARATION_FORMS section 6: [](N)T and @(N)T, a dynamic count',
+    'sizes': 'TYPE_DECLARATION_FORMS section 6: [](sizes)T, a sizes form',
+}
 
 RULE_TABLE = [
     ('R1', 'postfix declaration: T@: name v -> @T: name v (T@@ -> @@T)', 'design section 3, row 1'),
     ('R2', 'postfix cast: (T@) -> (@T), also (const: T@) inside a cast', 'design section 3, row 2'),
+    ('R2b', '2-argument cast: (cast: (@: T) x) -> (cast: (@T) x); (@: void) -> (@); (@@: T) -> (@@T)', 'Opus decision 1 (the author: @: T is a type)'),
     ('R3', 'sizeof(T@) -> sizeof(@T)', 'design section 3, row 3 (after A1)'),
-    ('R4', 'postfix result T@ -> @T', 'design section 3, row 4 (after A1); result positions are in fn:/sub: heads, held by scope'),
+    ('R4', 'postfix result T@ -> @T, at paren depth 0 of a fn:/sub: head', 'design section 3, row 4 (after A1); Opus decision 3'),
     ('R5', '@: name T v -> @T: name v (T concrete, a value follows)', 'design section 3, row 5'),
     ('R6', '@: name T -> @T: name (T concrete, statement end)', 'design section 3, row 6'),
     ('R7', 'formal (@: p T) -> (@T: p) (T concrete, the group closes)', 'design section 3, row 7'),
-    ('R8', 'result @: T -> @T', 'design section 3, row 8; result positions are in heads, held by scope'),
+    ('R8', 'result @: T -> @T, at paren depth 0 of a fn:/sub: head (@: void -> @)', 'design section 3, row 8; Opus decision 1'),
     ('R9', '@: name void v -> @: name v', 'design section 3, row 9'),
+    ('R10', 'no grouped base: (T)@@: n -> @@T: n; (T)[]: n -> []T: n; @(T) -> @T; [](T) -> []T; @(void) -> @', 'Opus decision 0 (the author: no grouped base)'),
+    ('R11', 'a group after a prefix holding a type and a name: @(T n) -> @T: n; [](T n) -> []T: n', 'Opus decision 0 (no group after a prefix that is not a rank, size or depth)'),
 ]
 
 R_POST_TRIPLE = 'postfix with three @ (not in the table)'
@@ -62,16 +80,19 @@ R_POST_OTHER = 'postfix in another context (not in the table)'
 R_POST_NOTLIST = 'postfix type not on the concrete list'
 R_DOUBLE = 'double prefix @@: with a type (not in the table)'
 R_TRIPLE = 'triple prefix @@@: (not in the table)'
-R_CAST2 = '2-argument cast @: T (not in the table)'
+R_CAST2 = '2-argument cast @: W, W not on the list (not changed)'
+R_RESULT_NOTLIST = 'result @: W in a head, W not on the list (not changed)'
 R_TBN = 'type before the name (@: T name)'
 R_CAPNAME = 'capitalised name first (@: Name word): type or role?'
 R_CNOT = 'c.X word not on the concrete list'
 R_CAPWORD = 'capitalised word after the name, not on the list: type or role?'
+R_GROUP_NOTLIST = 'group after or before a prefix: word not on the list and not a size word'
 K_ROLE = 'role word after the name (value, Model, Resource)'
 K_CALL = 'value expression after the name (call, path or index)'
 K_LOWER = 'lowercase word after the name: value (inventory-B rule)'
 K_UNTYPED = 'untyped reference @: name or @@: name'
-H_HEAD = 'fn:/sub: head line (held by scope)'
+K_RANK = 'rank or depth digits in a group: [](2)T, @(3)T'
+K_SIZE = 'size word in a group: [](N)T, [](sizes)T'
 H_CARRAY = 'c.array line (decided after the inventory)'
 
 
@@ -100,6 +121,14 @@ def code_spans(line):
     return spans
 
 
+def paren_depth(text):
+    total = 0
+    for a, b in code_spans(text):
+        seg = text[a:b]
+        total += seg.count('(') - seg.count(')')
+    return total
+
+
 def count_forms(line):
     total = 0
     for a, b in code_spans(line):
@@ -108,22 +137,60 @@ def count_forms(line):
     return total
 
 
-def one_pass(seg):
+def one_pass(seg, depth0, is_head):
     flags, keeps, fired = [], [], []
+
+    def depth_at(s, pos):
+        return depth0 + s[:pos].count('(') - s[:pos].count(')')
+
+    def group_after_cb(m):
+        pfx, cont = m.group(1), m.group(2)
+        if cont.isdigit():
+            keeps.append((K_RANK, cont))
+            return m.group(0)
+        if cont == 'void':
+            fired.append('R10')
+            return pfx
+        if cont in CONCRETE or cont in ROLE_TYPES:
+            fired.append('R10')
+            return pfx + cont
+        if cont in SIZE_WORDS:
+            keeps.append((K_SIZE, cont))
+            return m.group(0)
+        flags.append((R_GROUP_NOTLIST, cont))
+        return m.group(0)
+
+    def group_before_cb(m):
+        cont, pfx = m.group(1), m.group(2)
+        if cont in CONCRETE or cont in ROLE_TYPES:
+            fired.append('R10')
+            return pfx + cont
+        flags.append((R_GROUP_NOTLIST, cont))
+        return m.group(0)
+
+    def group_named_cb(m):
+        pfx, typ, name = m.group(1), m.group(2), m.group(3)
+        if typ in CONCRETE or typ in ROLE_TYPES:
+            fired.append('R11')
+            return pfx + typ + ': ' + name
+        flags.append((R_GROUP_NOTLIST, typ))
+        return m.group(0)
 
     def post_cb(m):
         t, ats = m.group(1), m.group(2)
-        before = m.string[:m.start()]
-        after = m.string[m.end():]
+        s = m.string
+        after = s[m.end():]
         if len(ats) == 3:
             flags.append((R_POST_TRIPLE, t + ats))
             return m.group(0)
         if after.startswith(':'):
             rule = 'R1'
-        elif SIZEOF_CTX.search(before):
+        elif SIZEOF_CTX.search(s[:m.start()]):
             rule = 'R3'
-        elif CAST_CTX.search(before):
+        elif CAST_CTX.search(s[:m.start()]):
             rule = 'R2'
+        elif is_head and depth_at(s, m.start()) == 0:
+            rule = 'R4'
         else:
             flags.append((R_POST_OTHER, t + ats))
             return m.group(0)
@@ -133,15 +200,27 @@ def one_pass(seg):
         fired.append(rule)
         return ats + t
 
+    def cast_or_result(name, dbl, rule, reason, m):
+        pre = '@@' if dbl else '@'
+        if name == 'void':
+            fired.append(rule)
+            return pre
+        if name in CONCRETE or name in ROLE_TYPES:
+            fired.append(rule)
+            return pre + name
+        flags.append((reason, name))
+        return m.group(0)
+
     def pref_cb(m):
         dbl = m.group(1) == '@'
         ws2, name, w2 = m.group(2), m.group(3), m.group(5)
         s = m.string
         if w2 is None:
             if CAST_CTX.search(s[:m.start()]):
-                flags.append((R_CAST2, name))
-            else:
-                keeps.append((K_UNTYPED, ('@@: ' if dbl else '@: ') + name))
+                return cast_or_result(name, dbl, 'R2b', R_CAST2, m)
+            if is_head and depth_at(s, m.start()) == 0:
+                return cast_or_result(name, dbl, 'R8', R_RESULT_NOTLIST, m)
+            keeps.append((K_UNTYPED, ('@@: ' if dbl else '@: ') + name))
             return m.group(0)
         if dbl:
             flags.append((R_DOUBLE, w2))
@@ -161,10 +240,10 @@ def one_pass(seg):
                 keeps.append((K_CALL, w2))
                 return m.group(0)
             rest = s[m.end():].strip()
-            if rest == '' or rest.startswith(';'):
-                rule = 'R6'
-            elif rest.startswith(')'):
+            if rest.startswith((')', ';')) and depth_at(s, m.start()) > 0:
                 rule = 'R7'
+            elif rest == '' or rest.startswith(';'):
+                rule = 'R6'
             else:
                 rule = 'R5'
             fired.append(rule)
@@ -186,17 +265,28 @@ def one_pass(seg):
 
     for m in PREF_TRIPLE.finditer(seg):
         flags.append((R_TRIPLE, m.group(1) or ''))
-    new = POST.sub(post_cb, seg)
+    def group_other_cb(m):
+        c = m.group(2).strip()
+        if c.isdigit() or ARITH.fullmatch(c) or c in SIZE_WORDS or '\\' in c:
+            return m.group(0)
+        flags.append((R_GROUP_NOTLIST, c))
+        return m.group(0)
+
+    new = GROUP_BEFORE.sub(group_before_cb, seg)
+    new = GROUP_NAMED.sub(group_named_cb, new)
+    new = GROUP_AFTER.sub(group_after_cb, new)
+    new = GROUP_OTHER.sub(group_other_cb, new)
+    new = POST.sub(post_cb, new)
     new = PREF.sub(pref_cb, new)
     return new, fired, flags, keeps
 
 
-def transform_span(seg):
+def transform_span(seg, depth0, is_head):
     """Rewrite one code span to its fixpoint. Flags and keeps come from the last pass,
     where the span no longer changes, so they describe the final text."""
     fired_all = []
     for _ in range(8):
-        new, fired, flags, keeps = one_pass(seg)
+        new, fired, flags, keeps = one_pass(seg, depth0, is_head)
         fired_all.extend(fired)
         if new == seg:
             return seg, fired_all, flags, keeps
@@ -208,22 +298,22 @@ def handle_line(line):
     """Return (new_line, info). info is None for comments and plain lines."""
     if line.lstrip().startswith('#'):
         return line, None
-    if HEAD.match(line):
-        return line, {'held': 'head', 'forms': count_forms(line)}
     if 'c.array' in line:
         return line, {'held': 'c.array', 'forms': count_forms(line)}
+    is_head = HEAD.match(line) is not None
     pieces, pos = [], 0
     fired, flags, keeps = [], [], []
     for a, b in code_spans(line):
         pieces.append(line[pos:a])
-        new, f, fl, kp = transform_span(line[a:b])
+        depth0 = paren_depth(''.join(pieces))
+        new, f, fl, kp = transform_span(line[a:b], depth0, is_head)
         pieces.append(new)
         pos = b
         fired.extend(f)
         flags.extend(fl)
         keeps.extend(kp)
     pieces.append(line[pos:])
-    return ''.join(pieces), {'held': None, 'fired': fired, 'flags': flags, 'keeps': keeps}
+    return ''.join(pieces), {'held': None, 'head': is_head, 'fired': fired, 'flags': flags, 'keeps': keeps}
 
 
 def folder_of(path):
@@ -239,6 +329,8 @@ class Stats:
         self.files_changed = 0
         self.lines_changed = 0
         self.lines_flagged = 0
+        self.head_lines = 0
+        self.head_lines_changed = 0
         self.rule_lines = collections.Counter()
         self.rule_apps = collections.Counter()
         self.samples = collections.defaultdict(list)
@@ -266,9 +358,13 @@ def process_text(text, path, st, rows):
             f['held lines'] += 1
             continue
         fired = info['fired']
+        if info['head'] and (fired or info['flags']):
+            st.head_lines += 1
         if new != line:
             st.lines_changed += 1
             f['changed lines'] += 1
+            if info['head']:
+                st.head_lines_changed += 1
             for r in set(fired):
                 st.rule_lines[r] += 1
                 if len(st.samples[r]) < 3:
@@ -320,12 +416,15 @@ def git_paths(directory):
 
 def scope():
     kept, excl = [], collections.Counter()
+    overlay = []
     for line in git(['ls-tree', '-r', '-l', REV]).decode('utf-8', 'replace').splitlines():
         meta, path = line.split('\t', 1)
         parts = meta.split()
         if not path.endswith(('.lm2', '.lm3')):
             continue
-        if path.startswith(DOCS):
+        if path.startswith(DEV):
+            excl['dev/ (out: Opus decision 4)'] += 1
+        elif path.startswith(DOCS):
             excl['docs/ (documents; spec examples go through their registrars)'] += 1
         elif path.startswith(DERIVED):
             excl['tests/*examples (derived from docs/, through their registrars)'] += 1
@@ -335,6 +434,10 @@ def scope():
             excl['history-named paths'] += 1
         else:
             kept.append((path, parts[2], int(parts[3]) if parts[3].isdigit() else 0))
+            if OVERLAY.search(path):
+                overlay.append(path)
+    if overlay:
+        sys.exit('refused: overlay or live folders in the scope (Opus decision 4): ' + ', '.join(overlay[:5]))
     return kept, excl
 
 
@@ -418,6 +521,14 @@ def check_targets(dst, report_dir, lines_path):
         sys.exit('refused: --lines inside the repository outside build2/: ' + lines_path)
 
 
+def reset_dst(dst):
+    if os.path.lexists(dst):
+        if not (inside(dst, os.path.join(REPO, 'build2')) and os.path.basename(dst).endswith('haiku-pf-dry')):
+            sys.exit('refused: will not remove ' + dst)
+        shutil.rmtree(dst)
+    os.makedirs(dst)
+
+
 def tsv_clean(value):
     return str(value).replace('\t', ' ').replace('\n', ' ').replace('\r', ' ')
 
@@ -438,9 +549,9 @@ def write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, rows
             fh.write('\t'.join(tsv_clean(x) for x in row) + '\n')
     lines = []
     w = lines.append
-    w('# REPLACE-FORMS-REPORT: phase B dry run (haiku, 1 Dec 2026)')
+    w('# REPLACE-FORMS-REPORT: phase B dry run, rerun with heads, casts, groups (haiku, 1 Dec 2026)')
     w('')
-    w('Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B preparation (Opus). Rules and decisions: REPLACE-FORMS-README.md.')
+    w('Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus decisions 0-4). Rules and decisions: REPLACE-FORMS-README.md.')
     w('Run on a dry copy only (build2/haiku-pf-dry/, ignored by git). The tracked tree is not changed.')
     w('Source: %s (commit %s). Script: replace_forms.py.' % (REV, commit))
     w('')
@@ -451,21 +562,22 @@ def write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, rows
     for reason, count in excl.most_common():
         w('- %s: %d' % (reason, count))
     w('')
-    w('## 2. Rules: changed lines and applications (run 1)')
+    w('## 2. Rules: changed lines and applications')
     w('')
     w('| rule | meaning | lines changed | applications |')
     w('|---|---|---:|---:|')
     for rid, meaning, _src in RULE_TABLE:
         w('| %s | %s | %d | %d |' % (rid, meaning, st1.rule_lines[rid], st1.rule_apps[rid]))
     w('')
-    w('Lines changed (any rule): %d in %d files. Lines flagged: %d.' % (st1.lines_changed, st1.files_changed, st1.lines_flagged))
+    w('Lines changed (any rule): %d in %d files. Lines flagged: %d. Head lines (fn:/sub:) changed: %d of %d with a form.' % (
+        st1.lines_changed, st1.files_changed, st1.lines_flagged, st1.head_lines_changed, st1.head_lines))
     w('')
     w('## 3. Flags: not changed, for a person (grouped by reason)')
     w('')
     w('| reason | occurrences | distinct words | most frequent words (count) |')
     w('|---|---:|---:|---|')
     for reason, count in st1.flag.most_common():
-        top = ', '.join('%s (%d)' % (k, v) for k, v in st1.flag_keys[reason].most_common(6))
+        top = ', '.join('%s (%d)' % (k, v) for k, v in st1.flag_keys[reason].most_common(8))
         w('| %s | %d | %d | %s |' % (reason, count, len(st1.flag_keys[reason]), top))
     w('')
     w('Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines file (build2, not versioned).')
@@ -480,7 +592,6 @@ def write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, rows
     w('')
     w('## 5. Held by scope (not changed)')
     w('')
-    w('- fn:/sub: head lines: %d lines, %d withdrawn-looking forms in them. Phase C refuses these forms, so the heads need a decision before phase C.' % (st1.held['head'], st1.held_forms['head']))
     w('- c.array lines: %d lines (decided after the inventory, per Fable 3).' % st1.held['c.array'])
     w('')
     w('## 6. Per folder (run 1)')
@@ -512,60 +623,84 @@ def write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, rows
     w('')
     w('- Concrete type words: %d (REPLACE-FORMS-TYPES.tsv, with the source of each word).' % len(types_rows))
     w('- Role words kept: %s.' % ', '.join(sorted(ROLE)))
+    w('- Size words kept in groups: %s.' % ', '.join(sorted(SIZE_WORDS)))
     w('')
     with open(os.path.join(report_dir, 'REPLACE-FORMS-REPORT.md'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('\n'.join(lines) + '\n')
 
 
+SELFTEST_CONCRETE = {'int': 't', 'char': 't', 'size_t': 't', 'c.LmP0Node': 't', 'c.LmxArena': 't', 'c.Lmx': 't'}
+SELFTEST_CASES = [
+    ('    char@@: names 0', '    @@char: names 0', {'R1'}, []),
+    ('    int@: cursor', '    @int: cursor', {'R1'}, []),
+    ('    h (cast: (c.LmP0Node@) y)', '    h (cast: (@c.LmP0Node) y)', {'R2'}, []),
+    ('    v (cast: (const: char@) s)', '    v (cast: (const: @char) s)', {'R2'}, []),
+    ('    z := sizeof(char@)', '    z := sizeof(@char)', {'R3'}, []),
+    ('    @: p int 0', '    @int: p 0', {'R5'}, []),
+    ('    @: p int', '    @int: p', {'R6'}, []),
+    ('    h (@: p int)', '    h (@int: p)', {'R7'}, []),
+    ('    @: head void item', '    @: head item', {'R9'}, []),
+    ('    @: p void c.LmxArena 0', '    @c.LmxArena: p 0', {'R9', 'R5'}, []),
+    ('    @: sh Model', '    @: sh Model', set(), []),
+    ('    @: slot value', '    @: slot value', set(), []),
+    ('    @: add5 makeAdder(5)', '    @: add5 makeAdder(5)', set(), []),
+    ('    @: point Point', '    @: point Point', set(), [R_CAPWORD]),
+    ('    @: Long shared', '    @: Long shared', set(), [R_CAPNAME]),
+    ('    @: p q', '    @: p q', set(), []),
+    ('    k (cast: (@: int) v)', '    k (cast: (@int) v)', {'R2b'}, []),
+    ('    k (cast: (@: void) v)', '    k (cast: (@) v)', {'R2b'}, []),
+    ('    k (cast: (@@: void) v)', '    k (cast: (@@) v)', {'R2b'}, []),
+    ('    k (cast: (@: Zed) v)', '    k (cast: (@: Zed) v)', set(), [R_CAST2]),
+    ('    @@: p int 0', '    @@: p int 0', set(), [R_DOUBLE]),
+    ('    @@@: p char', '    @@@: p char', set(), [R_TRIPLE]),
+    ('    int@@@: p', '    int@@@: p', set(), [R_POST_TRIPLE]),
+    ('    # int@: p is a comment', '    # int@: p is a comment', set(), []),
+    ('    s := "int@: p in a string"', '    s := "int@: p in a string"', set(), []),
+    ('fn: f (int: a) int@', 'fn: f (int: a) @int', {'R4'}, []),
+    ('fn: f (int@: s) c.Lmx@', 'fn: f (@int: s) @c.Lmx', {'R1', 'R4'}, []),
+    ('fn: f (@: p int) @: int', 'fn: f (@int: p) @int', {'R7', 'R8'}, []),
+    ('fn: f (x) @: void', 'fn: f (x) @', {'R8'}, []),
+    ('fn: text () const: @(char)', 'fn: text () const: @char', {'R10'}, []),
+    ('sub: g (@: p int; int: n)', 'sub: g (@int: p; int: n)', {'R7'}, []),
+    ('    c.array: x', '    c.array: x', set(), []),
+    ('    @: p c.Zz 0', '    @: p c.Zz 0', set(), [R_CNOT]),
+    ('    @: void b 0', '    @: void b 0', set(), [R_TBN]),
+    ('    []int: a', '    []int: a', set(), []),
+    ('    @: p', '    @: p', set(), []),
+    ('    (Model)@@: p', '    @@Model: p', {'R10'}, []),
+    ('    (int)[]: arr', '    []int: arr', {'R10'}, []),
+    ('    [](Model): p', '    []Model: p', {'R10'}, []),
+    ('    @@(int): q', '    @@int: q', {'R10'}, []),
+    ('    [](2)int: x', '    [](2)int: x', set(), []),
+    ('    [](N)int: x', '    [](N)int: x', set(), []),
+    ('    [](sizes)int: x', '    [](sizes)int: x', set(), []),
+    ('    h @(name): x', '    h @(name): x', set(), [R_GROUP_NOTLIST]),
+    ('    (Zed)@@: p', '    (Zed)@@: p', set(), [R_GROUP_NOTLIST]),
+    ('    h (const: @(char source); size_t: length)', '    h (const: @char: source; size_t: length)', {'R11'}, []),
+    ('    h (const: @(p int))', '    h (const: @(p int))', set(), [R_GROUP_NOTLIST]),
+    ('    h @(A\\x)', '    h @(A\\x)', set(), []),
+    ('    [](1 + 1)int: x', '    [](1 + 1)int: x', set(), []),
+    ('    h (const: @(char label 0))', '    h (const: @(char label 0))', set(), [R_GROUP_NOTLIST]),
+]
+
+
 def selftest():
     saved = dict(CONCRETE)
     CONCRETE.clear()
-    CONCRETE.update({'int': 't', 'char': 't', 'size_t': 't', 'c.LmP0Node': 't', 'c.LmxArena': 't'})
-    cases = [
-        ('    char@@: names 0', '    @@char: names 0', {'R1'}, []),
-        ('    int@: cursor', '    @int: cursor', {'R1'}, []),
-        ('    h (cast: (c.LmP0Node@) y)', '    h (cast: (@c.LmP0Node) y)', {'R2'}, []),
-        ('    v (cast: (const: char@) s)', '    v (cast: (const: @char) s)', {'R2'}, []),
-        ('    z := sizeof(char@)', '    z := sizeof(@char)', {'R3'}, []),
-        ('    @: p int 0', '    @int: p 0', {'R5'}, []),
-        ('    @: p int', '    @int: p', {'R6'}, []),
-        ('    h (@: p int)', '    h (@int: p)', {'R7'}, []),
-        ('    @: head void item', '    @: head item', {'R9'}, []),
-        ('    @: p void c.LmxArena 0', '    @c.LmxArena: p 0', {'R9', 'R5'}, []),
-        ('    @: sh Model', '    @: sh Model', set(), []),
-        ('    @: slot value', '    @: slot value', set(), []),
-        ('    @: add5 makeAdder(5)', '    @: add5 makeAdder(5)', set(), []),
-        ('    @: point Point', '    @: point Point', set(), [R_CAPWORD]),
-        ('    @: Long shared', '    @: Long shared', set(), [R_CAPNAME]),
-        ('    @: p q', '    @: p q', set(), []),
-        ('    k (cast: (@: int) v)', '    k (cast: (@: int) v)', set(), [R_CAST2]),
-        ('    @@: p int 0', '    @@: p int 0', set(), [R_DOUBLE]),
-        ('    @@@: p char', '    @@@: p char', set(), [R_TRIPLE]),
-        ('    int@@@: p', '    int@@@: p', set(), [R_POST_TRIPLE]),
-        ('    # int@: p is a comment', '    # int@: p is a comment', set(), []),
-        ('    s := "int@: p in a string"', '    s := "int@: p in a string"', set(), []),
-        ('fn: f (int: a) int@', 'fn: f (int: a) int@', set(), []),
-        ('    c.array: x', '    c.array: x', set(), []),
-        ('    @: p c.Zz 0', '    @: p c.Zz 0', set(), [R_CNOT]),
-        ('    @: void b 0', '    @: void b 0', set(), [R_TBN]),
-        ('    []int: a', '    []int: a', set(), []),
-        ('    @: p', '    @: p', set(), []),
-    ]
+    CONCRETE.update(SELFTEST_CONCRETE)
     failures = 0
-    for inp, exp, want_rules, want_flags in cases:
+    for inp, exp, want_rules, want_flags in SELFTEST_CASES:
         new, info = handle_line(inp)
         got_rules = set(info.get('fired', [])) if info and not info.get('held') else set()
         got_flags = sorted(set(r for r, _k in info.get('flags', []))) if info and not info.get('held') else []
         ok = (new == exp and got_rules == want_rules and got_flags == sorted(set(want_flags)))
-        if inp.startswith('fn:') or '    c.array' in inp:
-            ok = ok and info is not None and info.get('held')
         new2, info2 = handle_line(exp)
         ok2 = new2 == exp and not (info2 and info2.get('fired'))
         if not (ok and ok2):
             failures += 1
             print('FAIL: %r -> %r rules %s flags %s (want %r rules %s flags %s); idempotence %s' % (
                 inp, new, sorted(got_rules), got_flags, exp, sorted(want_rules), want_flags, ok2))
-    print('selftest: %d cases, %d failures' % (len(cases), failures))
+    print('selftest: %d cases, %d failures' % (len(SELFTEST_CASES), failures))
     CONCRETE.clear()
     CONCRETE.update(saved)
     return failures
@@ -584,11 +719,12 @@ def main():
     report_dir = args.report_dir if os.path.isabs(args.report_dir) else os.path.join(REPO, args.report_dir)
     lines_path = args.lines if os.path.isabs(args.lines) else os.path.join(REPO, args.lines)
     check_targets(dst, report_dir, lines_path)
-    commit = git(['rev-parse', REV]).decode().strip()
     if selftest():
         sys.exit('selftest failed; nothing written')
+    commit = git(['rev-parse', REV]).decode().strip()
     build_lists()
     files, excl = scope()
+    reset_dst(dst)
     snapshot(dst, files)
     rows = []
     st1 = Stats()
@@ -603,8 +739,9 @@ def main():
     types_rows = sorted(CONCRETE.items())
     types_rows += [(r, 'role: ' + src) for r, src in sorted(ROLE.items())]
     write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, lines_path, rows, commit)
-    print('files %d; run 1: lines changed %d in %d files, flagged %d; run 2: lines changed %d in %d files'
-          % (len(files), st1.lines_changed, st1.files_changed, st1.lines_flagged, st2.lines_changed, st2.files_changed))
+    print('files %d; run 1: lines changed %d in %d files, flagged %d, heads changed %d; run 2: lines changed %d in %d files'
+          % (len(files), st1.lines_changed, st1.files_changed, st1.lines_flagged, st1.head_lines_changed,
+             st2.lines_changed, st2.files_changed))
 
 
 if __name__ == '__main__':

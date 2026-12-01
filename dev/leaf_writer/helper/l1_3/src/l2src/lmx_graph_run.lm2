@@ -1421,7 +1421,9 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
         row\loaded := row\loaded | 32
     else:
         if: supply != 0 && active\refs != 0 && ordinal < active\width && active\refs[ordinal] != 0
+            raw := active\refs[ordinal]
             row\loaded := row\loaded | 32
+        ---
     ---
     # L1.3: the record of a leaf formal is the frame's own copy -- the snapshot takes it, the
     # actual's value goes by the frame leaf store (an absent formal takes its new leaf of the
@@ -1451,8 +1453,6 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
         if: supplied != 0
             status := lmx_graph_work_snapshot_value(g, row, supplied)
         else:
-            if: supply != 0 && active\refs != 0 && ordinal < active\width && active\refs[ordinal] != 0
-                raw := active\refs[ordinal]
             # An own place opened with no actual and no value of its own: autofill first (lmx_graph_work_autofill).
             if: (row\loaded & 32) = 0 && lmx_graph_place_without_value(g, raw) != 0
                 filled := lmx_graph_work_autofill(g, frame, row, name, raw, (cast: (@) row\declared), @ status)

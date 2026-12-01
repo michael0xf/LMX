@@ -2095,7 +2095,7 @@ fn: lm_compiler_check_receiving_value_at (const: (c.LmP0Node@: stmt); c.LmP0Fiel
                 # receives that type -- not a word of the language without a value.  The form that holds it is judged
                 # by its own rule after that: a form with a colon on a known place is refused where it would be
                 # lowered as a write (lm_compiler_colon_write).
-                if: only != 0 && only\value != 0 && only\value\kind = c.LM_P0_NODE_FRAME && c.lm_compiler_stmt_word_head((cast: (const: c.LmP0Node@) (only\value)), mi) != 0 && c.lm_compiler_prim_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_app_head((cast: (const: c.LmP0Node@) (only\value)))))) != 0 && c.lm_compiler_consumed_type_value((cast: (const: c.LmP0Node@) (only\value)), @ typed_contract, @ typed_first, @ typed_n) != 0 && typed_contract != 0 && typed_n > 0
+                if: only != 0 && only\value != 0 && only\value\kind = c.LM_P0_NODE_FRAME && c.lm_compiler_stmt_word_head((cast: (const: c.LmP0Node@) (only\value)), mi) != 0 && c.lm_compiler_prim_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word((cast: (const: c.LmP0Node@) (only\value)))))) != 0 && c.lm_compiler_consumed_type_value((cast: (const: c.LmP0Node@) (only\value)), @ typed_contract, @ typed_first, @ typed_n) != 0 && typed_contract != 0 && typed_n > 0
                     if: c.lm_compiler_contract_formal(typed_contract, @ value_ty) = 0 && c.lm_compiler_prim_code_name(value_ty) != 0
                         if: lm_compiler_check_receiving_value_at(stmt, typed_first, typed_n, value_ty, -1, 0, mi, path, 0) != 0
                             return: (cast: (int) (1))
@@ -2622,7 +2622,7 @@ fn: lm_compiler_collect_decls (const: (c.LmP0Structure@: body); int: mi; const: 
             c.lm_compiler_scope_pop()
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
-        if: c.lm_compiler_frame_head(stmt, "[]") && c.lm_compiler_array_binding_stmt(stmt) = 0 && (c.lm_compiler_own_array_count(stmt) = 0 || depth != scope_n_cell[0])
+        if: c.lm_compiler_decl_is_array(stmt) && c.lm_compiler_array_binding_stmt(stmt) = 0 && (c.lm_compiler_own_array_count(stmt) = 0 || depth != scope_n_cell[0])
             return: (cast: (int) (c.lm_compiler_error(path, stmt, "unsupported own array declaration")))
         if: c.lm_compiler_frame_head(stmt, "if") = 0 && c.lm_compiler_unimpl_numeric(stmt) != 0
             return: (cast: (int) (c.lm_compiler_error(path, stmt, c.lm_compiler_unimpl_numeric(stmt))))
@@ -3712,7 +3712,7 @@ fn: lm_compiler_src_one (c.LmP0Field@: field; int: mi; int: commit; int@: cursor
         return: (cast: (int) (0))
     if: stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0
         return: (cast: (int) (1))
-    h := stmt\as\frame\head
+    h := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))
     # A top-level if or while is one source step. The walked IF or WHILE already
     # holds the condition and that body, including a nested body that declares no
     # local. A local, or a nested body that declares one, stays in the shell at
@@ -6403,7 +6403,7 @@ fn: lm_compiler_check_body (const: (c.LmP0Structure@: body); int: mi; const: (ch
                 return: (cast: (int) (1))
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
-        if: c.lm_compiler_frame_head(stmt, "[]") && c.lm_compiler_array_binding_stmt(stmt) = 0 && (c.lm_compiler_own_array_count(stmt) = 0 || depth != scope_n_cell[0])
+        if: c.lm_compiler_decl_is_array(stmt) && c.lm_compiler_array_binding_stmt(stmt) = 0 && (c.lm_compiler_own_array_count(stmt) = 0 || depth != scope_n_cell[0])
             return: (cast: (int) (c.lm_compiler_error(path, stmt, "unsupported own array declaration")))
         if: stmt != 0 && stmt\kind = c.LM_P0_NODE_FRAME && stmt\as != 0 && stmt\as\frame != 0
             array_status := lm_compiler_check_indexed_write(stmt, mi, path)
@@ -13289,7 +13289,7 @@ fn: lm_compiler_rw_stmt_content (c.LmP0Field@: field; c.LmP0Field@@: next; int: 
         return: (cast: (int) (0))
     if: stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0
         return: (cast: (int) (c.lm_compiler_rw_refuse(stmt, "this statement")))
-    h := stmt\as\frame\head
+    h := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))
     # A known ordinary Structure with an already bound tail receives a value
     # in its existing graph slot. Its defining source Frame remains inert.
     # That slot is a direct Structure slot, written by PUT_REF [put_ref, holder, slot, value]; PUT writes cells only

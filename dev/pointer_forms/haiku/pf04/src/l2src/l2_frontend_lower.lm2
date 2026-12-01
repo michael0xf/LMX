@@ -2048,7 +2048,7 @@ fn: lm_compiler_local_absent_def (const: (c.LmP0Node@: stmt); int: mi) int
     if: mi < 0 || mi = e_cell[0] || stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0
         return: (cast: (int) (0))
     fr := stmt\as\frame
-    h := fr\head
+    h := (cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt)))
     if: h = 0 || c.lm_compiler_ident(h) = 0 || lm_compiler_is_asgn(stmt, mi) = 0 || fr\body = 0 || fr\body\trailer != 0
         return: (cast: (int) (0))
     if: lm_compiler_is_char_decl(stmt) != 0
@@ -4817,7 +4817,7 @@ fn: lm_compiler_slot_decl_ty (const: (c.LmP0Node@: stmt)) int
     c.LmP0Text@: requirement
     int: depth 0
     int: qualified 0
-    if: c.lm_compiler_frame_head(stmt, "@") = 0
+    if: c.lm_compiler_decl_is_reference(stmt) = 0
         return: (cast: (int) (0))
     declaration := c.lm_compiler_declaration(stmt)
     if: declaration = 0 || declaration\contract = 0 || declaration\candidate_count != 0

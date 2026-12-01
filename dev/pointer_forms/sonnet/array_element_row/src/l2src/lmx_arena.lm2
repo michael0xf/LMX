@@ -1,0 +1,1086 @@
+# The manager of the arena. Lingvamyxa_spec.txt 2, 6.5; Mikhail, 2026-09-17: "У нас есть
+# арена (там менеджер)".
+#
+# It is the only writer of the index (through lmx_range_add / lmx_range_drop), the only
+# holder of the arena's arrays (the descriptors linked through LmxPool.next) and the only
+# owner of the arena's storage (the block list of lmx_arena_blocks).  Ownership and typing
+# move together: a block's storage IS the interval it registered, so a block never leaves
+# the list with its entry still in the index, and no entry ever names storage no arena
+# holds -- and every array the list holds is live as well, because the block that carries
+# an array's descriptor record goes with the array (lmx_arena_drop takes the array off
+# the list as that block leaves).
+#
+# A by-value arena must be cleared before it is opened; opening a non-empty one is
+# refused, exactly as a pool refuses to be opened twice.
+#
+# A machine module (L2 section 20): each function has a direct C-compatible entry, and the kernel's code calls it with
+# its explicit arguments. The arena's record (LmxArena), the rows of its index (LmxRange), the correspondences of its
+# `implements` table and the prototypes the kernel calls are in lmx_arena.h.lm1, which L3 code of the recipe writes as
+# L1 text (decls_write_all in tools/l2/build.lm2, the author's route of 2026-10-24). The arrays' acts (lmx_pool_*,
+# lmx_chunk_*), the block list's (lmx_arena_blocks_*), the index's (lmx_range_*) and the graph's lmx_graph_node_in are
+# the kernel's C functions, called through the C door; the block list's and the index's modules come before the
+# manager in the kernel's translation unit.
+predef: "l2src/lmx_arena.h.lm1"
+predef: "l2src/lmx_call.h.lm1"
+predef: "l2src/lmx_pool.h.lm1"
+predef: "l2src/lmx_arena_refs.h.lm1"
+predef: "l2src/lmx_primitive.h.lm1"
+predef: "l2src/lmx_walk.h.lm1"
+predef: "l2src/lmx_value_owned.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_arena_blocks.lm1"
+predef: "l2src/lmx_range.lm1"
+include: "<stdlib.h>"
+include: "<stdint.h>"
+include: "<string.h>"
+
+# The arena's index: its rows, their count and its room, through the address of the arena's by-value dynamic array.
+fn: lmx_arena_index_data (c.LmxArena@: arena) c.LmxRange@
+    c.LmxRangeDynamicArray@: da 0
+    c.LmxRangeArray@: base 0
+    if: arena = 0
+        return: 0
+    da := @ arena\index
+    base := (cast: (LmxRangeArray@) da)
+    return: (cast: (LmxRange@) base\data)
+end: lmx_arena_index_data
+
+fn: lmx_arena_index_len (c.LmxArena@: arena) size_t
+    c.LmxRangeDynamicArray@: da 0
+    c.LmxRangeArray@: base 0
+    if: arena = 0
+        return: 0U
+    da := @ arena\index
+    base := (cast: (LmxRangeArray@) da)
+    return: (cast: (size_t) base\len)
+end: lmx_arena_index_len
+
+fn: lmx_arena_index_cap (c.LmxArena@: arena) size_t
+    c.LmxRangeDynamicArray@: da 0
+    if: arena = 0
+        return: 0U
+    da := @ arena\index
+    return: (cast: (size_t) da\capacity)
+end: lmx_arena_index_cap
+
+sub: lmx_arena_index_set_data (c.LmxArena@: arena; c.LmxRange@: data)
+    c.LmxRangeDynamicArray@: da 0
+    c.LmxRangeArray@: base 0
+    if: arena = 0
+        return
+    da := @ arena\index
+    base := (cast: (LmxRangeArray@) da)
+    base\data := data
+    return
+end: lmx_arena_index_set_data
+
+sub: lmx_arena_index_set_len (c.LmxArena@: arena; size_t: len)
+    c.LmxRangeDynamicArray@: da 0
+    c.LmxRangeArray@: base 0
+    if: arena = 0
+        return
+    da := @ arena\index
+    base := (cast: (LmxRangeArray@) da)
+    base\len := len
+    return
+end: lmx_arena_index_set_len
+
+sub: lmx_arena_index_set_cap (c.LmxArena@: arena; size_t: capacity)
+    c.LmxRangeDynamicArray@: da 0
+    if: arena = 0
+        return
+    da := @ arena\index
+    da\capacity := capacity
+    return
+end: lmx_arena_index_set_cap
+
+fn: lmx_arena_open (c.LmxArena@: arena) int
+    if: arena = 0
+        return: 1
+    if: arena\blocks != 0 || arena\arrays != 0 || arena\hot_arrays != 0 || lmx_arena_index_data(arena) != 0
+        return: 1
+    if: lmx_arena_index_len(arena) != 0U || lmx_arena_index_cap(arena) != 0U
+        return: 1
+    if: arena\impl != 0 || arena\impl_len != 0U || arena\impl_cap != 0U
+        return: 1
+    c.LmxNativeTable@: native_table @ arena\native_calls
+    if: native_table\rows != 0 || native_table\len != 0U || native_table\cap != 0U
+        return: 1
+    arena\generation := 0U
+    arena\simple := 0U
+    arena\source_view := 0U
+    arena\activation := 0
+    arena\call_places := 0
+    arena\execution_roots := 0
+    # The type rows of its models (lmx_types.lm2, Р155): none in a new arena.
+    arena\type_rows := 0U
+    arena\type_rows_count := 0U
+    return: 0
+end: lmx_arena_open
+
+# This arena is a disposable read-only classification union for graph copy.
+# Unlike a live Message arena it can inspect unsealed foreign lexical context;
+# no allocation or ownership transfer may target it.
+fn: lmx_arena_open_source_view (c.LmxArena@: arena) int
+    if: lmx_arena_open(arena) != 0
+        return: 1
+    arena\source_view := 1U
+    return: 0
+end: lmx_arena_open_source_view
+
+# Letter-scale arena: open, mark simple, pre-reserve a small fixed index so a
+# short letter does not pay full GC / unbounded growth. The address->descriptor
+# index, array descriptors and address stability are the same acts as a full arena.
+fn: lmx_arena_open_simple (c.LmxArena@: arena) int
+    if: lmx_arena_open(arena) != 0
+        return: 1
+    arena\simple := 1U
+    # Eight intervals cover a typical letter (Message + a few arrays); further
+    # growth is still allowed up to a small cap in lmx_range_reserve for simple.
+    if: c.lmx_range_reserve(arena, 8U) != 0
+        arena\simple := 0U
+        return: 1
+    return: 0
+end: lmx_arena_open_simple
+
+# The arena's ordinary array of this kind and type, or null when it has none yet.
+# Reference cells have physical access contracts: this lookup selects the
+# default representation of their type, never another typed T * pool with the
+# same unit-local numeric type.
+fn: lmx_arena_find (c.LmxArena@: arena; int: kind; int: type) c.LmxPool@
+    return: lmx_arena_find_profiled(arena, kind, type, 0)
+end: lmx_arena_find
+
+# The hot kinds of the arena's arrays (K5a, 2026-11-25): PRIMITIVE and STRUCT, the kinds every taking of a cell
+# looks for. Their arrays also form an ordered subsequence of the list of arrays (arena\hot_arrays, linked through
+# hot_next): a Structure made at run time brings an array of slots of its own into the list
+# (lmx_arena_refs_open_profiled), and a lookup that walks the whole list pays for every Structure made before it.
+# The subsequence equals the filtering of the list by the hot kind: an array joins it as it joins the list
+# (lmx_arena_array), leaves it as it leaves the list, before its storage goes (lmx_arena_array_drop: a sweep, a
+# revert, a release), it is emptied as the list is emptied (lmx_arena_release) and at an attach the donor's
+# subsequence is prepended as its list is (lmx_arena_attach). 1 for a hot kind, else 0.
+fn: lmx_arena_hot_kind (int: kind) int
+    if: kind = c.LMX_KIND_PRIMITIVE || kind = c.LMX_KIND_STRUCT
+        return: 1
+    return: 0
+end: lmx_arena_hot_kind
+
+# The list a lookup of arrays of a kind walks: the subsequence of the hot kinds, the whole list for every other kind.
+# The subsequence keeps the order of the list (the same joins, leaves and attaches make it), so the first array that
+# suits is the same. The fields a lookup compares (role, pointer_read, pointer_write, scalar_abi) are written after
+# the array joined the list, so they are read from the array at every lookup and kept nowhere else.
+fn: lmx_arena_kind_list (c.LmxArena@: arena; int: kind) c.LmxPool@
+    if: lmx_arena_hot_kind(kind) != 0
+        return: (cast: (LmxPool@) arena\hot_arrays)
+    return: (cast: (LmxPool@) arena\arrays)
+end: lmx_arena_kind_list
+
+fn: lmx_arena_find_profiled (c.LmxArena@: arena; int: kind; int: type; c.Lmx@: pool_profile) c.LmxPool@
+    c.LmxPool@: pool 0
+    if: arena = 0
+        return: 0
+    pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, kind))
+    while: pool != 0
+        if: pool\scalar_abi != 0
+            pool := pool\next
+            continue
+        if: pool\kind = kind && pool\type = type && pool\profile = pool_profile && pool\role = c.LMX_POOL_ROLE_PLAIN
+            if: kind != c.LMX_KIND_PRIMITIVE || c.lmx_type_reference_cell(type) = 0
+                return: pool
+            if: c.lmx_type_base(type) = c.LMX_TYPE_CHAR_PTR
+                if: pool\stride = sizeof(char@) && pool\pointer_read = c.lmx_arena_pointer_char_read && pool\pointer_write = c.lmx_arena_pointer_char_write
+                    return: pool
+                ---
+            else:
+                if: pool\stride = sizeof(@) && pool\pointer_read = c.lmx_arena_pointer_void_read && pool\pointer_write = c.lmx_arena_pointer_void_write
+                    return: pool
+                ---
+            ---
+        ---
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+    return: 0
+end: lmx_arena_find_profiled
+
+# An array joins the arena: its descriptor is linked into the arena's list of its N arrays,
+# and the block that carries the descriptor -- when the array has one of its own -- joins
+# the arena's block list, so the arena owns what describes it.  The descriptor is in no
+# list: lmx_pool_make_profiled has just made it, lmx_pool_open_profiled takes only an
+# array with no chunk (one never opened, or released, which unlinks it), and the sweep
+# unlinks every array of a block it frees (D-43).  Constant time: the list is not walked.
+fn: lmx_arena_array (c.LmxArena@: arena; c.LmxPool@: array; c.LmxArenaBlock@: record) int
+    if: arena = 0 || array = 0 || arena\source_view != 0U
+        return: 1
+    if: record != 0
+        if: c.lmx_arena_blocks_push(@ arena\blocks, record) != c.LMX_ARENA_BLOCKS_OK
+            return: 1
+        ---
+    ---
+    array\next := arena\arrays
+    arena\arrays := array
+    if: lmx_arena_hot_kind(array\kind) != 0
+        array\hot_next := arena\hot_arrays
+        arena\hot_arrays := array
+    else:
+        array\hot_next := 0
+    ---
+    return: 0
+end: lmx_arena_array
+
+# An array leaves the arena's list: it is no longer one of the arena's N arrays.  Its
+# intervals are retired one by one by the caller (a chunk at a time), because only the
+# caller knows which chunk is going.
+fn: lmx_arena_array_drop (c.LmxArena@: arena; c.LmxPool@: array) int
+    c.LmxPool@@: slot 0
+    c.LmxPool@: pool 0
+    if: arena = 0 || array = 0
+        return: 1
+    slot := @ arena\arrays
+    pool := \slot
+    while: pool != 0
+        if: pool = array
+            \slot := pool\next
+            pool\next := 0
+            lmx_arena_hot_unlink(arena, array)
+            return: 0
+        ---
+        slot := @ pool\next
+        pool := \slot
+    ---
+    return: 1
+end: lmx_arena_array_drop
+
+# The array leaves the subsequence of the hot kinds too (K5a): it is in it exactly when it is in the list and its
+# kind is hot. The subsequence is short -- the arrays of slots are not in it -- so the walk is by pointer, and an
+# array of another kind ends it without a find.
+sub: lmx_arena_hot_unlink (c.LmxArena@: arena; c.LmxPool@: array)
+    c.LmxPool@@: slot 0
+    c.LmxPool@: pool 0
+    slot := @ arena\hot_arrays
+    pool := \slot
+    while: pool != 0
+        if: pool = array
+            \slot := pool\hot_next
+            pool\hot_next := 0
+            return
+        ---
+        slot := @ pool\hot_next
+        pool := \slot
+    ---
+end: lmx_arena_hot_unlink
+
+# One interval [base, base + bytes) of one array joins the arena's index.  This is the
+# insertion into the table -- the manager's act, and the only one.
+fn: lmx_arena_span (c.LmxArena@: arena; c.LmxPool@: array; @: base; size_t: bytes) int
+    if: arena = 0 || array = 0 || base = 0 || bytes = 0U || arena\source_view != 0U
+        return: 1
+    if: bytes % (cast: (size_t) array\stride) != 0U
+        return: 1
+    return: c.lmx_range_add(arena, array, base, (cast: (@) ((cast: (char@) base) + bytes)))
+end: lmx_arena_span
+
+# One block leaves the arena: its interval leaves the index FIRST, then the block leaves
+# the list.  The interval is exactly [base, base + n), because a block of the arena holds
+# the very storage it registered; a block that registered nothing (the record carrying an
+# array's descriptor) drops as a miss and nothing else happens.
+#
+# The block that CARRIES a descriptor goes with its array: as the block leaves, the array
+# it describes leaves the arena's list of its N arrays too, so the arena never keeps a
+# descriptor whose record it has given up -- whether the block is dropped by a revert or
+# by a release.  Every other block drops as a MISS on that walk: a payload block's base is
+# storage and not a descriptor, and the walk only compares addresses (it never
+# dereferences what it compares), so a block that carries no descriptor leaves exactly as
+# it did before.  A miss is not a failure here: the block's own removal is what this call
+# reports, and that is the same answer either way.
+#
+# The addresses are compared as integers (C99 7.18.1.4 gives uintptr_t, but a system header's typedef names no L2
+# local -- `c.uintptr_t: lo 0` is an unresolved name -- so size_t holds them, as the index's module does).
+fn: lmx_arena_drop (c.LmxArena@: arena; c.LmxArenaBlock@: block) int
+    c.LmxPool@: pool 0
+    c.LmxPool@: next_pool 0
+    c.LmxChunk@: chunk 0
+    c.LmxChunk@: next_chunk 0
+    c.LmxArenaBlock@: member 0
+    c.LmxArenaBlock@: tail 0
+    size_t: lo 0U
+    size_t: hi 0U
+    size_t: at 0U
+    if: arena = 0 || block = 0
+        return: 1
+    if: c.lmx_arena_blocks_tail(arena\blocks, @ tail) != c.LMX_ARENA_BLOCKS_OK
+        return: 1
+    member := (cast: (LmxArenaBlock@) arena\blocks)
+    while: member != 0 && member != block
+        member := (cast: (LmxArenaBlock@) member\next)
+    ---
+    if: member = 0
+        return: 1
+    lo := (cast: (size_t) block\base)
+    hi := lo + (cast: (size_t) block\n)
+    if: hi < lo
+        return: 1
+    # The types whose model lies in this block leave with it (Р155): a revert takes back a model, and no later model at
+    # the same address inherits its code. One comparison in an arena without models.
+    if: arena\type_rows_count != 0U && block\base != 0 && block\n != 0U
+        c.lmx_types_forget(arena, block\base, (cast: (@) hi), 0)
+    # All owners detach through this operation, before any disposer runs.
+    # A chunk's record and payload are separate blocks. Either one leaving
+    # unlinks that chunk, so an old pool never keeps a freed head/tail.
+    # An embedded pool follows the containing block, not just an equal base.
+    pool := (cast: (LmxPool@) arena\arrays)
+    while: pool != 0
+        next_pool := (cast: (LmxPool@) pool\next)
+        at := (cast: (size_t) pool)
+        if: block\base != 0 && block\n != 0U && at >= lo && at < hi
+            lmx_arena_array_drop(arena, pool)
+            pool\head := 0
+            pool\tail := 0
+            pool\chain_gen := pool\chain_gen + 1U
+            pool\next := 0
+            pool\hot_next := 0
+            pool\stride := 0U
+            pool\chunk_capacity := 0U
+            pool\kind := 0
+            pool\type := 0
+            pool\profile := 0
+            pool\sealed := 0U
+        else:
+            chunk := (cast: (LmxChunk@) pool\head)
+            while: chunk != 0
+                next_chunk := (cast: (LmxChunk@) chunk\next)
+                if: (cast: (@) c.lmx_chunk_data(chunk)) = block\base || (cast: (@) chunk) = block\base
+                    c.lmx_pool_chunk_drop(pool, chunk)
+                ---
+                chunk := next_chunk
+            ---
+        ---
+        pool := next_pool
+    ---
+    if: block\base != 0 && block\n != 0U
+        c.lmx_range_drop(arena, block\base, (cast: (@) ((cast: (char@) block\base) + (cast: (size_t) block\n))))
+    ---
+    return: c.lmx_arena_blocks_remove(@ arena\blocks, block)
+end: lmx_arena_drop
+
+# A restore point: the arena's block list as it stands now.  The list is a stack, so the
+# mark is simply its head.
+fn: lmx_arena_mark (c.LmxArena@: arena) c.LmxArenaBlock@
+    if: arena = 0
+        return: 0
+    return: (cast: (LmxArenaBlock@) arena\blocks)
+end: lmx_arena_mark
+
+# Drop every block added since the mark, retiring each one's interval first.  Blocks the
+# arena already held before the mark are untouched, so a construction that fails leaves
+# no half-made array behind and disturbs nothing that was already there -- "the whole, or
+# nothing", exactly as merge and graph copy require.
+fn: lmx_arena_revert (c.LmxArena@: arena; c.LmxArenaBlock@: mark) int
+    c.LmxArenaBlock@: block 0
+    if: arena = 0
+        return: 1
+    while: arena\blocks != 0 && arena\blocks != mark
+        block := (cast: (LmxArenaBlock@) arena\blocks)
+        if: lmx_arena_drop(arena, block) != 0
+            return: 1
+        # drop is detach-only, also used by GC. Dispose this now unlinked
+        # singleton with the same ownership/disposer contract as release.
+        if: c.lmx_arena_blocks_dispose_all(@ block) != c.LMX_ARENA_BLOCKS_OK
+            return: 1
+    ---
+    # D-105: a correspondence of a value the revert took back leaves with it.
+    lmx_arena_impl_prune(arena)
+    return: 0
+end: lmx_arena_revert
+
+# A cell of the arena's ordinary array of this kind and type.  The array is the arena's own: it is
+# found among the arena's N arrays, or MADE when the arena has none of that kind and type
+# yet.  So a mutable value is an element of the big array of its type (Mikhail,
+# 2026-09-17: "N массивов где лежат дескрипторы или примитивные значения") and never an
+# array of its own -- which is what keeps the index one line per array instead of one per
+# value.
+fn: lmx_arena_take_n (c.LmxArena@: arena; size_t: stride; int: kind; int: type; size_t: count) @
+    return: lmx_arena_take_n_profiled(arena, stride, kind, type, 0, count)
+end: lmx_arena_take_n
+
+fn: lmx_arena_take_n_profiled (c.LmxArena@: arena; size_t: stride; int: kind; int: type; c.Lmx@: pool_profile; size_t: count) @
+    c.LmxPool@: array 0
+    if: arena = 0 || stride = 0U || count = 0U || arena\source_view != 0U
+        return: 0
+    if: kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_base(type) = c.LMX_TYPE_FOREIGN
+        return: 0
+    if: pool_profile != 0 && c.lmx_range_classify(arena, (cast: (@) pool_profile)) != c.LMX_KIND_STRUCT
+        return: 0
+    if: count > ((cast: (size_t) -1) / stride)
+        return: 0
+    # The physical C object follows the default reference ABI. CHAR_PTR is
+    # a char * object; other graph reference cells are void * objects.
+    if: kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_reference_cell(type) != 0
+        if: c.lmx_type_base(type) = c.LMX_TYPE_CHAR_PTR
+            if: stride != sizeof(char@)
+                return: 0
+            ---
+            return: lmx_arena_pointer_cells_profiled(arena, type, pool_profile, stride, c.lmx_arena_pointer_char_read, c.lmx_arena_pointer_char_write, count)
+        ---
+        if: stride != sizeof(@)
+            return: 0
+        ---
+        return: lmx_arena_pointer_cells_profiled(arena, type, pool_profile, stride, c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, count)
+    ---
+    array := lmx_arena_find_profiled(arena, kind, type, pool_profile)
+    if: array = 0
+        # The first request of that kind and type creates the array with exactly the room
+        # it asks for; every later request of the same kind and type is seated there.
+        array := (cast: (LmxPool@) c.lmx_pool_make_profiled(arena, count * stride, stride, kind, type, pool_profile))
+        if: array = 0
+            return: 0
+        ---
+        return: (cast: (@) c.lmx_chunk_data(array\head))
+    ---
+    if: (cast: (size_t) array\stride) != stride
+        return: 0
+    return: (cast: (@) c.lmx_pool_take_n(arena, array, count))
+end: lmx_arena_take_n_profiled
+
+fn: lmx_arena_take (c.LmxArena@: arena; size_t: stride; int: kind; int: type) @
+    return: lmx_arena_take_n(arena, stride, kind, type, 1U)
+end: lmx_arena_take
+
+# Seal every array of this arena that carries the exact nonzero profile -- a qualified branch's own pools -- so
+# no cell of them is handed out again (lmx_pool_take_n refuses a sealed array); the index and every address are
+# unchanged, and arrays of any other profile, the unprofiled ones included, are untouched.  The prologue of a
+# generated program seals a static branch this way through the index; a value qualified at run time (RR2a,
+# steps/qualifier-receivers-20261010.md) seals here, after lmx_qualify_tree_preflight_full and before publication.
+# 0 when at least one array carried the profile; 1 for a null arena or profile, or when no array carries it.
+fn: lmx_arena_seal_profile (c.LmxArena@: arena; c.Lmx@: pool_profile) int
+    c.LmxPool@: pool 0
+    int: found 0
+    if: arena = 0 || pool_profile = 0
+        return: 1
+    pool := (cast: (LmxPool@) arena\arrays)
+    while: pool != 0
+        if: pool\profile = pool_profile
+            if: c.lmx_pool_seal(pool) != 0
+                return: 1
+            found := 1
+        ---
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+    if: found = 0
+        return: 1
+    return: 0
+end: lmx_arena_seal_profile
+
+fn: lmx_arena_take_profiled (c.LmxArena@: arena; size_t: stride; int: kind; int: type; c.Lmx@: pool_profile) @
+    return: lmx_arena_take_n_profiled(arena, stride, kind, type, pool_profile, 1U)
+end: lmx_arena_take_profiled
+
+# Receiver results keep their role in the physical pool, not in graph fields
+# or the source-name inventory. A copied Structure can request this same role
+# in the destination arena without moving or retyping any existing address.
+fn: lmx_arena_take_struct_role (c.LmxArena@: arena; c.Lmx@: pool_profile; unsigned: role) c.Lmx@
+    return: lmx_arena_take_struct_physical_role(arena, c.LMX_TYPE_STRUCT, pool_profile, role)
+end: lmx_arena_take_struct_role
+
+fn: lmx_arena_take_struct_physical_role (c.LmxArena@: arena; int: physical_type; c.Lmx@: pool_profile; unsigned: role) c.Lmx@
+    c.LmxPool@: pool 0
+    if: c.lmx_type_base(physical_type) != c.LMX_TYPE_STRUCT
+        return: 0
+    if: role = c.LMX_POOL_ROLE_PLAIN
+        return: (cast: (Lmx@) lmx_arena_take_profiled(arena, c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, physical_type, pool_profile))
+    if: role != c.LMX_POOL_ROLE_FN || arena = 0 || arena\source_view != 0U
+        return: 0
+    if: pool_profile != 0 && c.lmx_range_classify(arena, (cast: (@) pool_profile)) != c.LMX_KIND_STRUCT
+        return: 0
+    pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_STRUCT))
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_STRUCT && pool\type = physical_type && pool\profile = pool_profile && pool\role = role && pool\stride = c.sizeof(c.Lmx)
+            return: (cast: (Lmx@) c.lmx_pool_take_n(arena, pool, 1U))
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+    pool := (cast: (LmxPool@) c.lmx_pool_make_profiled(arena, c.sizeof(c.Lmx), c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, physical_type, pool_profile))
+    if: pool = 0
+        return: 0
+    pool\role := role
+    return: (cast: (Lmx@) c.lmx_chunk_data(pool\head))
+end: lmx_arena_take_struct_physical_role
+
+fn: lmx_arena_pointer_void_read (@: cell) @
+    @@: p void 0
+    if: cell = 0
+        return: 0
+    p := (cast: (@@) cell)
+    return: \p
+end: lmx_arena_pointer_void_read
+
+fn: lmx_arena_pointer_void_write (@: cell; @: value) int
+    @@: p void 0
+    if: cell = 0
+        return: 1
+    p := (cast: (@@) cell)
+    \p := value
+    return: 0
+end: lmx_arena_pointer_void_write
+
+fn: lmx_arena_pointer_char_read (@: cell) @
+    char@@: p 0
+    if: cell = 0
+        return: 0
+    p := (cast: (char@@) cell)
+    return: (cast: (@) p[0])
+end: lmx_arena_pointer_char_read
+
+fn: lmx_arena_pointer_char_write (@: cell; @: value) int
+    char@@: p 0
+    if: cell = 0
+        return: 1
+    p := (cast: (char@@) cell)
+    p[0] := (cast: (char@) value)
+    return: 0
+end: lmx_arena_pointer_char_write
+
+fn: lmx_arena_pointer_cells_profiled (c.LmxArena@: arena; int: type; c.Lmx@: pool_profile; size_t: stride; c.LmxPointerCellRead: read; c.LmxPointerCellWrite: write; size_t: count) @
+    c.LmxPool@: pool 0
+    @: cell void 0
+    size_t: i 0U
+    if: arena = 0 || arena\source_view != 0U || c.lmx_type_reference_cell(type) = 0 || stride = 0U || read = 0 || write = 0 || count = 0U || count > ((cast: (size_t) -1) / stride)
+        return: 0
+    if: pool_profile != 0 && c.lmx_range_classify(arena, (cast: (@) pool_profile)) != c.LMX_KIND_STRUCT
+        return: 0
+    # The numeric type is unit-local. Two C99 pointer types (or two distinct
+    # access contracts) may use the same number in one arena after import.
+    # Keep their cells in separate arrays; the address index identifies the
+    # physical pool for every later read, copy, walk and collection.
+    pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_PRIMITIVE))
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_PRIMITIVE && pool\type = type && pool\profile = pool_profile && pool\stride = stride && pool\pointer_read = read && pool\pointer_write = write
+            break
+        ---
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+    if: pool = 0
+        pool := (cast: (LmxPool@) c.lmx_pool_make_profiled(arena, count * stride, stride, c.LMX_KIND_PRIMITIVE, type, pool_profile))
+        if: pool = 0
+            return: 0
+        ---
+        cell := (cast: (@) c.lmx_chunk_data(pool\head))
+        pool\pointer_read := read
+        pool\pointer_write := write
+    else:
+        cell := (cast: (@) c.lmx_pool_take_n(arena, pool, count))
+        if: cell = 0
+            return: 0
+        ---
+    ---
+    while: i < count
+        if: write((cast: (@) ((cast: (char@) cell) + i * stride)), 0) != 0
+            return: 0
+        i := i + 1U
+    ---
+    return: cell
+end: lmx_arena_pointer_cells_profiled
+
+# A Structure record with the TypeRef description before its Lmx, in the pools of pool_profile (0: no profile;
+# lmx_pool_take_struct_record); the caller opens its elements as of any Structure. 0 for a refused request or without
+# memory.
+fn: lmx_arena_take_record_profiled (@c.LmxArena: arena; @c.Lmx: description; @c.Lmx: pool_profile) c.Lmx@
+    return: (cast: (@c.Lmx) c.lmx_pool_take_struct_record(arena, pool_profile, description))
+end: lmx_arena_take_record_profiled
+
+# A Structure record with the TypeRef description before its Lmx, of no profile.
+fn: lmx_arena_take_record (@c.LmxArena: arena; @c.Lmx: description) c.Lmx@
+    return: lmx_arena_take_record_profiled(arena, description, 0)
+end: lmx_arena_take_record
+
+# The value address of a new leaf record (the general leaf writer, SPEC-L1-2 part 1): a record of a pool of typed
+# records of description -- a row description of the type family or its description of absence, whose field 1 is the
+# size and field 2 the alignment of its values (lmx_types) -- with the TypeRef in the sizeof(@) bytes right before the
+# address. A record takes the padding, the prefix and the value, rounded up to the alignment and at least to a
+# pointer's, so every value is aligned in a block that calloc aligns to 16; an alignment above 16 is refused. A value of
+# size 0 takes one byte of its record all the same, so that its address lies inside the record. 0 without arena,
+# description or memory.
+fn: lmx_arena_take_leaf (c.LmxArena@: arena; c.Lmx@: description) @
+    c.LmxPool@: pool 0
+    @: taken void 0
+    size_t: size 0U
+    size_t: align 0U
+    size_t: pad 0U
+    size_t: unit 0U
+    size_t: stride 0U
+    int: size_value 0
+    int: align_value 0
+    if: arena = 0 || arena\source_view != 0U || description = 0 || c.lmx_range_classify(arena, (cast: (@) description)) != c.LMX_KIND_STRUCT
+        return: 0
+    # A pool of the description that cannot grow (a sealed one, a simple arena) is passed over: a new one is made.
+    pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_PRIMITIVE))
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_PRIMITIVE && pool\type = c.LMX_TYPE_LEAF && pool\type_ref = description
+            taken := (cast: (@) c.lmx_pool_take(arena, pool))
+            if: taken != 0
+                return: taken
+            ---
+        pool := (cast: (LmxPool@) pool\next)
+    c.VoidArray@: fields @ description\array
+    if: fields\size < 6U
+        return: 0
+    size_value := c.lmx_types_head_cell(description, 1U)
+    align_value := c.lmx_types_head_cell(description, 2U)
+    if: size_value < 0 || align_value < 1 || align_value > 16
+        return: 0
+    size := (cast: (size_t) size_value)
+    align := (cast: (size_t) align_value)
+    if: align > sizeof(@)
+        pad := (align - sizeof(@) % align) % align
+    unit := align
+    if: unit < sizeof(@)
+        unit := sizeof(@)
+    if: size = 0U
+        size := 1U
+    stride := (pad + sizeof(@) + size + unit - 1U) / unit * unit
+    return: (cast: (@) c.lmx_pool_make_leaf(arena, description, stride, pad))
+end: lmx_arena_take_leaf
+
+# The cells of a dense store of the element description `element` (ARRAY-ELEMENT-ROW): `count` consecutive cells of
+# `stride` bytes each -- the element's size rounded up to its alignment, at least one byte, chosen by the caller from
+# the description --, with no TypeRef before a cell. They stand in a pool of the arena that is keyed by the
+# description, the profile and the stride and laid out as LMX_TYPE_DENSE, a layout code that no consumer reads as an
+# element type. The bytes are zero: memory hygiene, never an observable value -- a store exists only from a
+# construction that writes every element. The address of the first cell; 0 without arena or memory, for a source
+# view, a count that does not fit, or a profile that is no Structure of the arena.
+fn: lmx_arena_take_dense (c.LmxArena@: arena; c.Lmx@: element; size_t: stride; c.Lmx@: pool_profile; size_t: count) @
+    c.LmxPool@: pool 0
+    @: taken void 0
+    if: arena = 0 || arena\source_view != 0U || element = 0 || stride = 0U || count = 0U || count > (cast: (size_t) -1) / stride
+        return: 0
+    if: pool_profile != 0 && c.lmx_range_classify(arena, (cast: (@) pool_profile)) != c.LMX_KIND_STRUCT
+        return: 0
+    # A pool of the description that cannot grow (a sealed one, a simple arena) is passed over: a new one is made.
+    pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_PRIMITIVE))
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_PRIMITIVE && pool\type = c.LMX_TYPE_DENSE && pool\role = c.LMX_POOL_ROLE_DENSE && pool\element = element && pool\profile = pool_profile && pool\stride = stride
+            taken := (cast: (@) c.lmx_pool_take_n(arena, pool, count))
+            if: taken != 0
+                return: taken
+            ---
+        ---
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+    pool := c.lmx_pool_make_profiled(arena, count * stride, stride, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_DENSE, pool_profile)
+    if: pool = 0
+        return: 0
+    pool\role := c.LMX_POOL_ROLE_DENSE
+    pool\element := element
+    return: (cast: (@) c.lmx_chunk_data(pool\head))
+end: lmx_arena_take_dense
+
+# Exact scalar objects share the ordinary arena arrays. The physical access
+# contract is part of the pool key, separately from any language Model/profile.
+fn: lmx_arena_scalar_cells_profiled (c.LmxArena@: arena; int: type; c.Lmx@: pool_profile; const: (c.LmxScalarABI@: abi); size_t: count) @
+    c.LmxPool@: pool 0
+    @: cell void 0
+    @: item void 0
+    c.LmxWalkValue@: context 0
+    size_t: i 0U
+    if: arena = 0 || arena\source_view != 0U || c.lmx_type_base(type) != c.LMX_TYPE_FOREIGN || abi = 0 || abi\size = 0U || abi\init = 0 || abi\copy = 0 || count = 0U || count > (cast: (size_t) -1) / abi\size
+        return: (cast: (@) 0)
+    if: pool_profile != 0 && c.lmx_range_classify(arena, (cast: (@) pool_profile)) != c.LMX_KIND_STRUCT
+        return: (cast: (@) 0)
+    pool := (cast: (c.LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_PRIMITIVE))
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_PRIMITIVE && pool\type = type && pool\profile = pool_profile && pool\stride = abi\size && pool\scalar_abi = abi
+            break
+        pool := pool\next
+    if: pool = 0
+        pool := c.lmx_pool_make_profiled(arena, count * abi\size, abi\size, c.LMX_KIND_PRIMITIVE, type, pool_profile)
+        if: pool = 0
+            return: (cast: (@) 0)
+        pool\scalar_abi := abi
+        cell := c.lmx_chunk_data(pool\head)
+    else:
+        cell := c.lmx_pool_take_n(arena, pool, count)
+    if: cell = 0
+        return: (cast: (@) 0)
+    while: i < count
+        item := (cast: (@) ((cast: (char@) cell) + i * abi\size))
+        if: abi\init(item) != 0
+            return: (cast: (@) 0)
+        context := (cast: (c.LmxWalkValue@) c.lmx_value_cell_context(arena, item))
+        if: context = 0
+            return: (cast: (@) 0)
+        # C object initialization does not publish a language value.
+        c.memset((cast: (@) context), 0, c.sizeof(c.LmxWalkValue))
+        context\kind := c.LMX_WALK_VALUE_FOREIGN
+        context\type := type
+        context\ref := item
+        context\scalar_abi := abi
+        context\physical_profile := pool_profile
+        i := i + 1U
+    return: cell
+
+# An arena-local primitive owner is the arena object, not a cell in one of its
+# arrays. Attaching the arrays transfers that ownership too. This is a
+# representation fixup after a successful transfer, not a graph edge or a
+# reason to copy the primitive's signature/subject.
+sub: lmx_arena_rehome_primitive_owners (c.LmxArena@: arena; c.LmxArena@: other)
+    c.LmxPool@: pool 0
+    c.LmxChunk@: chunk 0
+    c.LmxPrimitive@: records 0
+    c.LmxPrimitive@: record 0
+    size_t: i 0U
+    size_t: n 0U
+    pool := (cast: (LmxPool@) other\arrays)
+    while: pool != 0
+        if: pool\kind = c.LMX_DOMAIN_KIND_PRIMITIVE && c.lmx_type_base(pool\type) = c.LMX_DOMAIN_PRIMITIVE && pool\stride = c.sizeof(c.LmxPrimitive)
+            chunk := (cast: (LmxChunk@) c.lmx_pool_chunk_head(pool))
+            while: chunk != 0
+                records := (cast: (LmxPrimitive@) c.lmx_chunk_data(chunk))
+                n := (cast: (size_t) c.lmx_chunk_cells(chunk, (cast: (size_t) pool\stride)))
+                i := 0U
+                while: i < n
+                    record := records + i
+                    if: record\owner = (cast: (Lmx@) other)
+                        record\owner := (cast: (Lmx@) arena)
+                    ---
+                    i := i + 1U
+                ---
+                chunk := (cast: (LmxChunk@) chunk\next)
+            ---
+        ---
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+end: lmx_arena_rehome_primitive_owners
+
+# Another arena attaches to this one.  The whole act is "increase the number of arrays and
+# do not worry about the addresses": the attached arena's intervals join this index (their
+# addresses are unchanged, so every entry still names the very same interval and the very
+# same descriptor -- only the table that holds it changes), its arrays join this arena's
+# list of its N arrays, and its blocks join this arena's block list, so ONE arena owns
+# both and after this call the attached arena is empty.  Nothing is copied and nothing
+# moves, which is what attaching exists for.  A refusal part-way takes back exactly the
+# entries this call added and disturbs nothing else.
+fn: lmx_arena_attach (c.LmxArena@: arena; c.LmxArena@: other) int
+    c.LmxGraph@: donor_names 0
+    c.LmxNativeTable@: donor_native 0
+    c.LmxRange@: entry 0
+    c.LmxRange@: present 0
+    c.LmxRange@: inserted 0
+    c.LmxPool@: pool 0
+    c.LmxPool@: next 0
+    c.LmxArena@: new_owner 0
+    size_t: index 0U
+    size_t: scan 0U
+    size_t: needed 0U
+    size_t: added 0U
+    int: exact 0
+    if: arena = 0 || other = 0 || arena\source_view != 0U || other\source_view != 0U
+        return: 1
+    if: arena = other
+        return: 1
+    donor_names := other\graph_metadata
+    donor_native := @ other\native_calls
+    if: lmx_arena_index_len(other) = 0U && other\arrays = 0 && other\blocks = 0 && donor_native\rows = 0 && (donor_names = 0 || donor_names\names_len = 0U)
+        return: 0
+    # The final ownership-list splice is fallible on malformed/intersecting lists. Preflight it
+    # before adding one range, relinking one Array or clearing one donor field; after this succeeds
+    # the same owner-exclusive lists cannot change until the final constant-time splice.
+    if: c.lmx_arena_blocks_can_move(@ arena\blocks, @ other\blocks) != c.LMX_ARENA_BLOCKS_OK
+        return: 1
+    if: c.lmx_native_attach_prepare(arena, other) != 0
+        return: 1
+    # D-105: the donor's `implements` correspondences name its values, whose addresses do not
+    # change -- they join this arena's table.  Room first, so a refusal disturbs nothing.
+    if: other\impl_len != 0U && lmx_arena_impl_room(arena, (cast: (size_t) arena\impl_len) + (cast: (size_t) other\impl_len)) != 0
+        return: 1
+    # The index is sorted by address, not insertion order. Validate all of
+    # the donor's intervals and reserve their room before changing one row;
+    # length alone cannot identify which rows an attempted attach inserted.
+    index := 0U
+    while: index < lmx_arena_index_len(other)
+        entry := lmx_arena_index_data(other) + index
+        if: entry\array = 0 || entry\owner = 0 || entry\lo = 0 || entry\hi <= entry\lo
+            return: 1
+        new_owner := (cast: (LmxArena@) entry\owner)
+        if: new_owner = other
+            new_owner := arena
+        ---
+        if: new_owner != arena && entry\array\sealed = 0U
+            return: 1
+        exact := 0
+        scan := 0U
+        while: scan < lmx_arena_index_len(arena)
+            present := lmx_arena_index_data(arena) + scan
+            if: entry\lo < present\hi && entry\hi > present\lo
+                if: entry\lo = present\lo && entry\hi = present\hi && entry\array = present\array && new_owner = present\owner
+                    exact := 1
+                else:
+                    return: 1
+                ---
+                break
+            ---
+            scan := scan + 1U
+        ---
+        if: exact = 0
+            if: needed = (cast: (size_t) -1)
+                return: 1
+            needed := needed + 1U
+        ---
+        index := index + 1U
+    ---
+    if: needed > (cast: (size_t) -1) - lmx_arena_index_len(arena) || needed > (cast: (size_t) -1) / c.sizeof(c.LmxRange)
+        return: 1
+    if: needed != 0U
+        inserted := (cast: (LmxRange@) c.calloc(needed, c.sizeof(c.LmxRange)))
+        if: inserted = 0 || c.lmx_range_reserve(arena, lmx_arena_index_len(arena) + needed) != 0
+            c.free((cast: (@) inserted))
+            return: 1
+        ---
+    ---
+    index := 0U
+    while: index < lmx_arena_index_len(other)
+        entry := lmx_arena_index_data(other) + index
+        # Ownership of local arrays transfers; borrowed views keep their
+        # original owner. Exact pre-existing destination rows are untouched.
+        new_owner := (cast: (LmxArena@) entry\owner)
+        if: new_owner = other
+            new_owner := arena
+        ---
+        present := (cast: (LmxRange@) c.lmx_range_entry_at(arena, entry\lo))
+        exact := (cast: (int) (present != 0 && entry\lo = present\lo && entry\hi = present\hi && entry\array = present\array && new_owner = present\owner))
+        if: exact = 0
+            if: c.lmx_range_add_view(arena, new_owner, entry\array, entry\lo, entry\hi) != 0
+                while: added != 0U
+                    added := added - 1U
+                    present := inserted + added
+                    c.lmx_range_forget_view(arena, present\lo, present\hi)
+                ---
+                c.free((cast: (@) inserted))
+                return: 1
+            ---
+            present := inserted + added
+            present\lo := entry\lo
+            present\hi := entry\hi
+            added := added + 1U
+        ---
+        index := index + 1U
+    ---
+    # All fallible name merging precedes ownership-list changes. On refusal forget only range views inserted here.
+    if: c.lmx_graph_names_attach(arena, other) != 0
+        while: added != 0U
+            added := added - 1U
+            present := inserted + added
+            c.lmx_range_forget_view(arena, present\lo, present\hi)
+        ---
+        c.free((cast: (@) inserted))
+        return: 1
+    ---
+    c.free((cast: (@) inserted))
+    c.lmx_native_attach_move(arena, other)
+    # The arrays follow the entries, and the storage follows the arrays: after this the
+    # attached arena holds nothing at all.
+    lmx_arena_rehome_primitive_owners(arena, other)
+    pool := (cast: (LmxPool@) other\arrays)
+    while: pool != 0
+        next := (cast: (LmxPool@) pool\next)
+        pool\next := arena\arrays
+        arena\arrays := pool
+        pool := next
+    ---
+    other\arrays := 0
+    pool := (cast: (LmxPool@) other\hot_arrays)
+    while: pool != 0
+        next := (cast: (LmxPool@) pool\hot_next)
+        pool\hot_next := arena\hot_arrays
+        arena\hot_arrays := pool
+        pool := next
+    ---
+    other\hot_arrays := 0
+    lmx_arena_index_set_len(other, 0U)
+    if: lmx_arena_index_data(other) != 0
+        c.free((cast: (@) lmx_arena_index_data(other)))
+    ---
+    lmx_arena_index_set_data(other, 0)
+    lmx_arena_index_set_cap(other, 0U)
+    other\generation := 0U
+    other\simple := 0U
+    other\source_view := 0U
+    index := 0U
+    while: index < other\impl_len
+        arena\impl[arena\impl_len] := other\impl[index]
+        arena\impl_len := arena\impl_len + 1U
+        index := index + 1U
+    ---
+    if: other\impl != 0
+        c.free((cast: (@) other\impl))
+    ---
+    other\impl := 0
+    other\impl_len := 0U
+    other\impl_cap := 0U
+    # The donor's type rows follow its models (Р155): their codes do not change.
+    if: other\type_rows_count != 0U
+        c.lmx_types_attach(arena, other)
+    return: c.lmx_arena_blocks_move_all(@ arena\blocks, @ other\blocks)
+end: lmx_arena_attach
+
+# Release everything the arena owns: its blocks, its index and its implements table go
+# whole.  The arrays live inside those blocks, so nothing else is freed.  No interval is
+# retired one by one, as lmx_arena_drop retires a block that leaves a living arena: its
+# source-name rows live in this arena's own pools and go with them, and the index goes
+# with its entries -- a retirement per block searched the index, scanned every name row
+# and shifted the index, quadratic over a large arena (ARENA-RELEASE-QUADRATIC).
+fn: lmx_arena_release (c.LmxArena@: arena) int
+    int: status 0
+    if: arena = 0
+        return: 1
+    # The types whose models this arena holds leave with it (Р155); their numbers are never given again.
+    if: arena\type_rows_count != 0U
+        c.lmx_types_forget(arena, 0, 0, 1)
+    if: arena\graph_metadata != 0
+        c.lmx_graph_close(arena\graph_metadata)
+    ---
+    c.lmx_native_table_dispose(@ arena\native_calls)
+    status := c.lmx_arena_blocks_dispose_all(@ arena\blocks)
+    arena\arrays := 0
+    arena\hot_arrays := 0
+    if: lmx_arena_index_data(arena) != 0
+        c.free((cast: (@) lmx_arena_index_data(arena)))
+    ---
+    lmx_arena_index_set_data(arena, 0)
+    lmx_arena_index_set_len(arena, 0U)
+    lmx_arena_index_set_cap(arena, 0U)
+    lmx_arena_impl_truncate(arena, 0U)
+    if: arena\impl != 0
+        c.free((cast: (@) arena\impl))
+    ---
+    arena\impl := 0
+    arena\impl_len := 0U
+    arena\impl_cap := 0U
+    arena\generation := 0U
+    arena\simple := 0U
+    arena\source_view := 0U
+    arena\activation := 0
+    arena\call_places := 0
+    arena\execution_roots := 0
+    return: status
+end: lmx_arena_release
+
+# The next mark generation for a collection pass.  Bumping is the whole act: a chunk's stamp
+# is compared with this value, so a pass never clears anything and never walks a chunk twice.
+# Zero is never returned -- a freshly cleared chunk holds zero and must not match the first
+# pass's stamp.
+fn: lmx_arena_generation_next (c.LmxArena@: arena) unsigned
+    if: arena = 0
+        return: 0U
+    # Letter-scale arenas have no GC pass (Mikhail 19.09 simplified).
+    if: arena\simple != 0U
+        return: 0U
+    arena\generation := arena\generation + 1U
+    if: arena\generation = 0U
+        arena\generation := 1U
+    ---
+    return: (cast: (unsigned) arena\generation)
+end: lmx_arena_generation_next
+
+# D-105: room for `need` correspondences in the arena's `implements` table (malloc'd, grown by
+# doubling like the index).  0 = there is room.
+fn: lmx_arena_impl_room (c.LmxArena@: arena; size_t: need) int
+    size_t: capacity 0U
+    c.LmxImplEntry@: grown 0
+    if: arena = 0
+        return: 1
+    if: need <= arena\impl_cap
+        return: 0
+    capacity := (cast: (size_t) arena\impl_cap)
+    if: capacity = 0U
+        capacity := 8U
+    ---
+    while: capacity < need
+        if: capacity > ((cast: (size_t) -1) / 2U)
+            return: 1
+        ---
+        capacity := capacity * 2U
+    ---
+    if: capacity > ((cast: (size_t) -1) / c.sizeof(c.LmxImplEntry))
+        return: 1
+    grown := (cast: (LmxImplEntry@) c.realloc((cast: (@) arena\impl), capacity * c.sizeof(c.LmxImplEntry)))
+    if: grown = 0
+        return: 1
+    arena\impl := grown
+    arena\impl_cap := capacity
+    return: 0
+end: lmx_arena_impl_room
+
+# D-105: drop every correspondence whose value, model or admitting frame no longer classifies as a live
+# Structure of this arena. Before a GC sweep, lmx_gc_mark_impl keeps a live value's
+# required model; an unretained admitting frame still retires its own record. A static map is the program's, outside the arena; a computed
+# map belongs to its entry and is freed at retirement. Run where storage leaves -- the sweep, after its blocks are gone, and
+# a revert -- so an entry never outlives its value by one pass: the next Structure at that address
+# starts with no correspondence.  Order is kept (lookups scan the table).
+sub: lmx_arena_impl_truncate (c.LmxArena@: arena; size_t: keep)
+    size_t: i 0U
+    c.LmxImplEntry@: e 0
+    if: arena = 0 || keep >= arena\impl_len
+        return
+    i := keep
+    while: i < arena\impl_len
+        e := (cast: (LmxImplEntry@) arena\impl) + i
+        lmx_arena_impl_contract_release((cast: (LmxImplContract@) e\contract))
+        if: e\owned_map != 0 && e\map != 0
+            c.free((cast: (@) e\map))
+        ---
+        if: e\exec_map != 0
+            c.free((cast: (@) e\exec_map))
+        ---
+        i := i + 1U
+    ---
+    arena\impl_len := keep
+end: lmx_arena_impl_truncate
+
+sub: lmx_arena_impl_prune (c.LmxArena@: arena)
+    size_t: i 0U
+    size_t: kept 0U
+    c.LmxImplEntry@: e 0
+    if: arena = 0 || arena\impl = 0
+        return
+    while: i < arena\impl_len
+        e := (cast: (LmxImplEntry@) arena\impl) + i
+        if: c.lmx_graph_node_in(arena, (cast: (@) e\value)) != 0 && c.lmx_graph_node_in(arena, (cast: (@) e\req)) != 0 && (e\frame = 0 || c.lmx_graph_node_in(arena, (cast: (@) e\frame)) != 0)
+            if: kept != i
+                arena\impl[kept] := arena\impl[i]
+            ---
+            kept := kept + 1U
+        else:
+            lmx_arena_impl_contract_release((cast: (LmxImplContract@) e\contract))
+            if: e\owned_map != 0 && e\map != 0
+                c.free((cast: (@) e\map))
+            ---
+            if: e\exec_map != 0
+                c.free((cast: (@) e\exec_map))
+            ---
+        ---
+        i := i + 1U
+    ---
+    arena\impl_len := kept
+end: lmx_arena_impl_prune
+
+# Stored-entry ownership only. Moves of the arena index transfer ownership;
+# scratch/view copies never retain or release a borrowed contract pointer.
+sub: lmx_arena_impl_contract_retain (c.LmxImplContract@: contract)
+    if: contract != 0
+        contract\owners := contract\owners + 1U
+    ---
+end: lmx_arena_impl_contract_retain
+
+# The facts' storage is the contract's by-value dynamic array; its data is read through the address of that member.
+sub: lmx_arena_impl_contract_release (c.LmxImplContract@: contract)
+    c.LmxImplContractFactDynamicArray@: facts 0
+    c.LmxImplContractFactArray@: list 0
+    if: contract = 0
+        return
+    if: contract\owners > 1U
+        contract\owners := contract\owners - 1U
+        return
+    facts := @ contract\facts
+    list := (cast: (LmxImplContractFactArray@) facts)
+    if: list\data != 0
+        c.free((cast: (@) list\data))
+    c.free((cast: (@) contract))
+end: lmx_arena_impl_contract_release

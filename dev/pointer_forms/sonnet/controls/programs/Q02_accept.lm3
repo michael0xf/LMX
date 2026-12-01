@@ -1,0 +1,11 @@
+# Q02_accept: the declaration is accepted
+# Form: @[]Lib\T: arrayPtr
+# Norm: plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
+Case:
+    int: seen 0
+    Lib:
+        T:
+            int: x 1
+    run:
+        @[]Lib\T: arrayPtr
+        data\seen := 42

@@ -14,6 +14,8 @@ Sonnet, 1 декабря 2026. Поручение Opus `FABLE-OPUS-POINTER-FORMS
 - `docs/spec/TYPE_DECLARATION_FORMS.md`, разделы 1 (T01–T08, S1_*), 2 (C01–C15, C_order), 6 (D01–D09).
 - L2 §18, `L2_spec_ru.md:1030-1059`, и §2.2 `:118-123` (L01–L10).
 - Книга, `LMX_semantics.en.md` :724 (отсутствие сравнивается с `nil`), :740 и :791 (формы ссылки).
+- План §29.9 (`next_core_tasks_v3.md:1516-1518`): квалифицированная основа `Lib\T` в обеих цепочках (Q01, Q02,
+  Q_order) и нулевой размер оси (Z01–Z04; `ARRAY_STORAGE.en.md` :632-634). Эти 14 добавлены после прогона lw13n.
 
 ## Как программа называет требование `Model`
 
@@ -100,3 +102,59 @@ Case:
         if: typeof(a) = typeof(b)
             data\seen := 42
 ```
+
+## Находка: `call(C)` на методе (не фаза A, не регрессия L1.3)
+
+Книга, `LMX_semantics.en.md` :1740-1742: `S()` равно `call(S)`, данные — `parent(S)`. Вызываемое свой формал не читает;
+по Fable 22 опущенный формал отсутствует, и отказывает (5) только чтение. Запуск `run FILE 1 Case\run`, lw13n и pwc02.
+
+Вызываемое с формалом `u`, без чтения. `call(bump)` — `run 5`; `call: bump` и `call(code := bump)` — то же; `bump()`
+на том же файле — успех, `int: seen 1`:
+
+```text
+Counter:
+    int: calls 0
+sub: bump (int: u)
+    Counter\calls := Counter\calls + 1
+---
+Case:
+    int: seen 0
+    run:
+        call(bump)
+        data\seen := Counter\calls
+```
+
+Вызываемое без формалов. `call(bump)` — успех, но тело не исполнено (`int: seen 0`); `bump()` — `int: seen 1`:
+
+```text
+Counter:
+    int: calls 0
+sub: bump ()
+    Counter\calls := Counter\calls + 1
+---
+Case:
+    int: seen 0
+    run:
+        call(bump)
+        data\seen := Counter\calls
+```
+
+Вызов с результатом, формал `u` без чтения. `int: t call(give)` — `run 5`; `int: t give()` на том же файле —
+успех, `int: seen 15`:
+
+```text
+Counter:
+    int: calls 0
+fn: give (int: u) int
+    Counter\calls := Counter\calls + 1
+    return: 5
+---
+Case:
+    int: seen 0
+    run:
+        int: t call(give)
+        data\seen := Counter\calls * 10 + t
+```
+
+Эмуляция изменения 124 (`1bdd6de98`) в gdb на lw13n: оба `call(bump)` отвечают `int: seen 1`, `call(give)` по-прежнему
+`run 5`. Сборкой это не проверено.

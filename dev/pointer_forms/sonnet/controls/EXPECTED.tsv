@@ -82,3 +82,17 @@ L05_absent	@size_t: count	absent	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.
 L06_accept	@@: storage	accept	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123)
 L06_absent	@@: storage	absent	exit 0	int: seen 42	L2 section 2.2 (L2_spec_ru.md:118-123); semantics :724 (nil by the absence state)
 L07_null	@@int: q 0	null	exit 0	int: seen 42	TYPE_DECLARATION_FORMS section 1 (an explicit 0 initializer of a pointer is null)
+Q01_accept	[]@Lib\T: refs	accept	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
+Q01_absent	[]@Lib\T: refs	absent	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+Q01_same_type	[]@Lib\T: refs	same type	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
+Q02_accept	@[]Lib\T: arrayPtr	accept	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
+Q02_absent	@[]Lib\T: arrayPtr	absent	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2; semantics :724 (nil by the absence state)
+Q02_same_type	@[]Lib\T: arrayPtr	same type	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2
+Q_order	@[]Lib\T: b	order	exit 0	int: seen 42	plan 29.9 (next_core_tasks_v3.md:1516-1518); TYPE_DECLARATION_FORMS section 2 (the leftmost prefix is outermost)
+Z01_accept	[0]int: z	accept	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value)
+Z01_absent	[0]int: z	absent	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an initializer is still required for a ready empty value); semantics :724 (nil by the absence state)
+Z01_same_type	[0]int: z	same type	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634)
+Z01_open	[0]int: z	order	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (an exact zero differs from an unspecified size)
+Z02_empty	[2][0]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
+Z03_empty	[0][]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
+Z04_empty	[][0]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)

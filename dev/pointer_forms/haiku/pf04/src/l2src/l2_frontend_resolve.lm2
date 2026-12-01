@@ -399,7 +399,7 @@ fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
     # only an as-yet absent name introduces a new named Structure.
     if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (fr\head))) >= 0 && ns_parent_cell[0][c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (fr\head)))] < 0
         return: (cast: (int) (0))
-    if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (fr\head)), item) != 0
+    if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item))), item) != 0
         return: (cast: (int) (5))
     # General resolution (book §9, docs/LMX_semantics.ru.md :559-:565; the author, Q54): a head that resolves to
     # nothing, with a Structure tail, declares a named Structure -- whatever closes the frame: `end: Name`, a bare
@@ -413,7 +413,7 @@ fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
     # as its child.  A tail that begins with a known method declares the Structure too and calls nothing,
     # in every spelling (Q58): `add5: makeAdder 5` is a definition.  A factory's result is
     # received by `@: add5 makeAdder(5)` (the author, 2026-10-05; l2_receiver_call).
-    if: lm_compiler_head_absent((cast: (const: c.LmP0Text@) (fr\head)), item) != 0 && c.lm_compiler_retained_body(fr) != 0
+    if: lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item))), item) != 0 && c.lm_compiler_retained_body(fr) != 0
         if: lm_compiler_decl_content(fr, item, 0 - 1, 0 - 1) = 3 || lm_compiler_decl_content(fr, item, 0 - 1, 0 - 1) = 4
             return: (cast: (int) (0))
         # K03 NS-ROLES-1: the reference binding `b: A` is a statement of E, no definition of b.

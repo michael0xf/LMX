@@ -17357,7 +17357,7 @@ fn: lm_compiler_merge_scan (const: (c.LmP0Structure@: body); int: mi) int
                 qmerge_n_cell[0] := qmerge_n_cell[0] + 1
             own := c.lm_compiler_own_find_decl(mi, (cast: (const: c.LmP0Text@) (stmt\as\frame\head)), stmt)
             if: own < 0
-                own := c.lm_compiler_own_add(mi, (cast: (const: c.LmP0Text@) (stmt\as\frame\head)), (cast: (int) (c.lm_compiler_graph_own())), c.lm_compiler_method_src(mi, src_cell[0]), stmt)
+                own := c.lm_compiler_own_add(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt))), (cast: (int) (c.lm_compiler_graph_own())), c.lm_compiler_method_src(mi, src_cell[0]), stmt)
             if: own < 0
                 return: (cast: (int) (1))
             res := c.lm_compiler_mres_of_own(own)

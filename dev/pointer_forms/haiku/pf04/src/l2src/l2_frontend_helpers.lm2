@@ -719,7 +719,7 @@ fn: lm_compiler_tree_branch_root (const: (c.LmP0Node@: n); const: (c.LmP0Text@: 
     f := lm_compiler_next_active((cast: (c.LmP0Field@) n\as\frame\body\first_field))
     if: lm_compiler_frame_head(n, "()") != 0
         return: (cast: (int) ((cast: (int) (f != 0 && f\value != 0 && f\value\kind = c.LM_P0_NODE_ATOM && f\value\as != 0 && lm_compiler_text_same((cast: (const: c.LmP0Text@) f\value\as\atom), t) != 0))))
-    if: lm_compiler_frame_head(n, "independent") = 0 && lm_compiler_frame_head(n, "const") = 0 && lm_compiler_frame_head(n, "immutable") = 0
+    if: lm_compiler_decl_type_is(n, "independent") = 0 && lm_compiler_decl_type_is(n, "const") = 0 && lm_compiler_decl_type_is(n, "immutable") = 0
         return: (cast: (int) (0))
     while: f != 0
         if: lm_compiler_tree_branch_root((cast: (const: c.LmP0Node@) f\value), t) != 0
@@ -1375,6 +1375,18 @@ fn: lm_compiler_sig_result_field (const: (c.LmP0Node@: sig)) c.LmP0Field@
         return: (cast: (c.LmP0Field@) (0))
     args := lm_compiler_next_active((cast: (c.LmP0Field@) (sig\as\frame\body\first_field)))
     return: (cast: (c.LmP0Field@) (lm_compiler_next_active((cast: (c.LmP0Field@) (args\next)))))
+
+fn: lm_compiler_sig_args_field (const: (c.LmP0Node@: sig)) c.LmP0Field@
+    if: sig = 0 || sig\kind != c.LM_P0_NODE_FRAME || sig\as = 0 || sig\as\frame = 0 || sig\as\frame\body = 0
+        return: (cast: (c.LmP0Field@) (0))
+    return: (cast: (c.LmP0Field@) (lm_compiler_next_active((cast: (c.LmP0Field@) (sig\as\frame\body\first_field)))))
+
+fn: lm_compiler_sig_result_text (const: (c.LmP0Node@: sig)) const: c.LmP0Text@
+    c.LmP0Field@: retf
+    retf := lm_compiler_sig_result_field(sig)
+    if: retf = 0 || retf\value = 0 || retf\value\as = 0
+        return: (cast: (const: c.LmP0Text@) (0))
+    return: (cast: (const: c.LmP0Text@) (retf\value\as\atom))
 
 fn: lm_compiler_emit_address_marks (c.FILE@: out; int: depth) int
     int: i 0

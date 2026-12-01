@@ -7597,7 +7597,7 @@ fn: lm_compiler_typed_formal (const: (c.LmP0Node@: source_node); const: (char@: 
         if: first != 0 && c.lm_compiler_frame_head((cast: (const: c.LmP0Node@) (first\value)), "fn") != 0
             if: c.lm_compiler_bind_spelling((cast: (const: c.LmP0Text@) (source_node\as\frame\head))) = 0
                 return: (cast: (int) (c.lm_compiler_error(path, source_node, "incompatible entry signature")))
-            if: lm_compiler_bind_admit((cast: (const: c.LmP0Text@) (source_node\as\frame\head)), source_node, path) != 0
+            if: lm_compiler_bind_admit((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(source_node))), source_node, path) != 0
                 return: (cast: (int) (1))
             \out_ty := c.lm_compiler_graph_ft()
             if: \out_ty = 0
@@ -17668,7 +17668,7 @@ fn: lm_compiler_emit_loc_stmt (const: (c.LmP0Node@: stmt); int: mi; const: (char
             return: (cast: (int) (0))
         ---
     ---
-    if: c.lm_compiler_frame_head(stmt, "immutable")
+    if: c.lm_compiler_decl_type_is(stmt, "immutable")
         if: stmt\as = 0 || stmt\as\frame = 0 || stmt\as\frame\body = 0
             return: (cast: (int) (2))
         if: c.fprintf(out_cell[0], "%simmutable:\n", ind) < 0

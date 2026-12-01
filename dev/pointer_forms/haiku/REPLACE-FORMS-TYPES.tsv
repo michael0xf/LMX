@@ -1,0 +1,246 @@
+name	source
+Boolean	primitive.lm2 profile row
+FILE	primitive.lm2 profile row
+LmOwnArena	kernel header struct: l1src/p0.h
+LmOwnPtrStack	kernel header struct: l1src/p0.h
+LmP0Diagnostic	kernel header struct: l1src/p0.h
+LmP0DisabledState	kernel header struct: l1src/p0.h
+LmP0Document	kernel header struct: l1src/p0.h
+LmP0Dump	kernel header struct: l1src/p0.h
+LmP0DumpFrame	kernel header struct: l1src/p0.h
+LmP0Field	kernel header struct: l1src/p0.h
+LmP0FieldParseLoopFrame	kernel header struct: l1src/p0.h
+LmP0Frame	kernel header struct: l1src/p0.h
+LmP0IndentStack	kernel header struct: l1src/p0.h
+LmP0Node	kernel header struct: l1src/p0.h
+LmP0NodeAs	kernel header struct: l1src/p0.h
+LmP0PendingDelimiter	kernel header struct: l1src/p0.h
+LmP0PendingMix	kernel header struct: l1src/p0.h
+LmP0PostprocessFrame	kernel header struct: l1src/p0.h
+LmP0Span	kernel header struct: l1src/p0.h
+LmP0Stack	kernel header struct: l1src/p0.h
+LmP0StreamEvent	kernel header struct: l1src/p0.h
+LmP0Structure	kernel header struct: l1src/p0.h
+LmP0Text	kernel header struct: l1src/p0.h
+LmP0Trailer	kernel header struct: l1src/p0.h
+Lmx	postfix type in the kernel L2 sources
+LmxArena	postfix type in the kernel L2 sources
+LmxArenaBlock	postfix type in the kernel L2 sources
+LmxArray	postfix type in the kernel L2 sources
+LmxCharArray	postfix type in the kernel L2 sources
+LmxChunk	postfix type in the kernel L2 sources
+LmxImplContract	postfix type in the kernel L2 sources
+LmxImplContractFactArray	postfix type in the kernel L2 sources
+LmxImplEntry	postfix type in the kernel L2 sources
+LmxPool	postfix type in the kernel L2 sources
+LmxPrimitive	postfix type in the kernel L2 sources
+LmxRange	postfix type in the kernel L2 sources
+LmxRangeArray	postfix type in the kernel L2 sources
+LmxSourceName	postfix type in the kernel L2 sources
+LmxWalkValue	postfix type in the kernel L2 sources
+VoidArray	postfix type in the kernel L2 sources
+VoidDynamicArray	postfix type in the kernel L2 sources
+_Bool	primitive.lm2 profile row
+bool	primitive.lm2 profile row
+c.FILE	postfix type in the kernel L2 sources
+c.L2Address	postfix type in the kernel L2 sources
+c.L2AdmissionPlan	postfix type in the kernel L2 sources
+c.L2ApplicationActual	postfix type in the kernel L2 sources
+c.L2ApplicationActuals	postfix type in the kernel L2 sources
+c.L2ApplicationSite	postfix type in the kernel L2 sources
+c.L2ArrayPlace	postfix type in the kernel L2 sources
+c.L2CallBodySite	postfix type in the kernel L2 sources
+c.L2ConstructionTemp	postfix type in the kernel L2 sources
+c.L2ConsumerCallUse	postfix type in the kernel L2 sources
+c.L2D105Catalog	postfix type in the kernel L2 sources
+c.L2D105CatalogRow	postfix type in the kernel L2 sources
+c.L2D105Plan	postfix type in the kernel L2 sources
+c.L2D105Step	postfix type in the kernel L2 sources
+c.L2D105StepDynamicArray	postfix type in the kernel L2 sources
+c.L2Declaration	postfix type in the kernel L2 sources
+c.L2ExpressionSite	postfix type in the kernel L2 sources
+c.L2GraphField	postfix type in the kernel L2 sources
+c.L2GraphPlace	postfix type in the kernel L2 sources
+c.L2HeadExpression	postfix type in the kernel L2 sources
+c.L2NumericReceive	postfix type in the kernel L2 sources
+c.L2OwnReuse	postfix type in the kernel L2 sources
+c.L2Path	postfix type in the kernel L2 sources
+c.L2PathFact	postfix type in the kernel L2 sources
+c.L2PathStep	postfix type in the kernel L2 sources
+c.L2PrimaryBody	postfix type in the kernel L2 sources
+c.L2ReferenceSource	postfix type in the kernel L2 sources
+c.L2SchemaField	postfix type in the kernel L2 sources
+c.L2SourceContainer	postfix type in the kernel L2 sources
+c.L2SourceField	postfix type in the kernel L2 sources
+c.L2SourcePlanState	postfix type in the kernel L2 sources
+c.L2SourceSite	postfix type in the kernel L2 sources
+c.L2StructCallPlan	postfix type in the kernel L2 sources
+c.L2Tx	postfix type in the kernel L2 sources
+c.L2TypeContract	postfix type in the kernel L2 sources
+c.L2UsePlanEdge	postfix type in the kernel L2 sources
+c.L2UsePlanLevel	postfix type in the kernel L2 sources
+c.L2UsePlanLink	postfix type in the kernel L2 sources
+c.L2UseReceiver	postfix type in the kernel L2 sources
+c.L2UseScope	postfix type in the kernel L2 sources
+c.L2ValueSource	postfix type in the kernel L2 sources
+c.L2ValueSpan	postfix type in the kernel L2 sources
+c.LmOwnArena	postfix type in the kernel L2 sources
+c.LmOwnPtrStack	postfix type in the kernel L2 sources
+c.LmP0BoundaryProbe	postfix type in the kernel L2 sources
+c.LmP0BoundaryRow	postfix type in the kernel L2 sources
+c.LmP0Diagnostic	postfix type in the kernel L2 sources
+c.LmP0DisabledScan	postfix type in the kernel L2 sources
+c.LmP0DisabledState	postfix type in the kernel L2 sources
+c.LmP0Document	postfix type in the kernel L2 sources
+c.LmP0Dump	postfix type in the kernel L2 sources
+c.LmP0DumpFrame	postfix type in the kernel L2 sources
+c.LmP0FenceScan	postfix type in the kernel L2 sources
+c.LmP0Field	postfix type in the kernel L2 sources
+c.LmP0FieldParseLoopFrame	postfix type in the kernel L2 sources
+c.LmP0Frame	postfix type in the kernel L2 sources
+c.LmP0IndentStack	postfix type in the kernel L2 sources
+c.LmP0LayoutScan	postfix type in the kernel L2 sources
+c.LmP0Node	postfix type in the kernel L2 sources
+c.LmP0NodeAs	postfix type in the kernel L2 sources
+c.LmP0PendingDelimiter	postfix type in the kernel L2 sources
+c.LmP0PendingMix	postfix type in the kernel L2 sources
+c.LmP0PostprocessFrame	postfix type in the kernel L2 sources
+c.LmP0Span	postfix type in the kernel L2 sources
+c.LmP0Stack	postfix type in the kernel L2 sources
+c.LmP0StreamEvent	postfix type in the kernel L2 sources
+c.LmP0StreamState	postfix type in the kernel L2 sources
+c.LmP0Structure	postfix type in the kernel L2 sources
+c.LmP0Text	postfix type in the kernel L2 sources
+c.LmP0Trailer	postfix type in the kernel L2 sources
+c.Lmx	postfix type in the kernel L2 sources
+c.LmxActivation	postfix type in the kernel L2 sources
+c.LmxActivationBinding	postfix type in the kernel L2 sources
+c.LmxArena	postfix type in the kernel L2 sources
+c.LmxArenaBlock	postfix type in the kernel L2 sources
+c.LmxArray	postfix type in the kernel L2 sources
+c.LmxCallInputRows	postfix type in the kernel L2 sources
+c.LmxCallPlaces	postfix type in the kernel L2 sources
+c.LmxCharArray	postfix type in the kernel L2 sources
+c.LmxCharDynamicArray	postfix type in the kernel L2 sources
+c.LmxChunk	postfix type in the kernel L2 sources
+c.LmxCopyMap	postfix type in the kernel L2 sources
+c.LmxCopyStack	postfix type in the kernel L2 sources
+c.LmxExecutionRoots	postfix type in the kernel L2 sources
+c.LmxGraph	postfix type in the kernel L2 sources
+c.LmxGraphFrame	postfix type in the kernel L2 sources
+c.LmxGraphInput	postfix type in the kernel L2 sources
+c.LmxGraphInputCursor	postfix type in the kernel L2 sources
+c.LmxGraphMergeJob	postfix type in the kernel L2 sources
+c.LmxGraphMergeLayout	postfix type in the kernel L2 sources
+c.LmxGraphSpace	postfix type in the kernel L2 sources
+c.LmxGraphSpaceRow	postfix type in the kernel L2 sources
+c.LmxGraphState	postfix type in the kernel L2 sources
+c.LmxGraphWork	postfix type in the kernel L2 sources
+c.LmxIds	postfix type in the kernel L2 sources
+c.LmxImplContract	postfix type in the kernel L2 sources
+c.LmxImplContractFact	postfix type in the kernel L2 sources
+c.LmxImplContractFactArray	postfix type in the kernel L2 sources
+c.LmxImplContractFactDynamicArray	postfix type in the kernel L2 sources
+c.LmxImplEntry	postfix type in the kernel L2 sources
+c.LmxImplObligation	postfix type in the kernel L2 sources
+c.LmxImplPreparedView	postfix type in the kernel L2 sources
+c.LmxImplResolve	postfix type in the kernel L2 sources
+c.LmxImplSourceReader	postfix type in the kernel L2 sources
+c.LmxImplTemplate	postfix type in the kernel L2 sources
+c.LmxImplUses	postfix type in the kernel L2 sources
+c.LmxImplementsFrame	postfix type in the kernel L2 sources
+c.LmxManager	postfix type in the kernel L2 sources
+c.LmxManagerApi	postfix type in the kernel L2 sources
+c.LmxManagerRound	postfix type in the kernel L2 sources
+c.LmxManagerWork	postfix type in the kernel L2 sources
+c.LmxMergePair	postfix type in the kernel L2 sources
+c.LmxMsg	postfix type in the kernel L2 sources
+c.LmxName	postfix type in the kernel L2 sources
+c.LmxNativeBinding	postfix type in the kernel L2 sources
+c.LmxNativeTable	postfix type in the kernel L2 sources
+c.LmxOp	postfix type in the kernel L2 sources
+c.LmxOrphanLedger	postfix type in the kernel L2 sources
+c.LmxPointerCellRead	postfix type in the kernel L2 sources
+c.LmxPointerCellWrite	postfix type in the kernel L2 sources
+c.LmxPool	postfix type in the kernel L2 sources
+c.LmxPost	postfix type in the kernel L2 sources
+c.LmxPostApi	postfix type in the kernel L2 sources
+c.LmxPostCursor	postfix type in the kernel L2 sources
+c.LmxPostInboxSlot	postfix type in the kernel L2 sources
+c.LmxPostInboxSlotArray	postfix type in the kernel L2 sources
+c.LmxPostInboxSlotDynamicArray	postfix type in the kernel L2 sources
+c.LmxPostLink	postfix type in the kernel L2 sources
+c.LmxPrimitive	postfix type in the kernel L2 sources
+c.LmxPrimitiveEntry	postfix type in the kernel L2 sources
+c.LmxQualifySpan	postfix type in the kernel L2 sources
+c.LmxQualifySpansDynamicArray	postfix type in the kernel L2 sources
+c.LmxRange	postfix type in the kernel L2 sources
+c.LmxRangeArray	postfix type in the kernel L2 sources
+c.LmxRangeDynamicArray	postfix type in the kernel L2 sources
+c.LmxReparentCopyStage	postfix type in the kernel L2 sources
+c.LmxReparentEdge	postfix type in the kernel L2 sources
+c.LmxReparentEdges	postfix type in the kernel L2 sources
+c.LmxReparentEdit	postfix type in the kernel L2 sources
+c.LmxReparentEdits	postfix type in the kernel L2 sources
+c.LmxReservation	postfix type in the kernel L2 sources
+c.LmxRoot	postfix type in the kernel L2 sources
+c.LmxRootBeforeTurn	postfix type in the kernel L2 sources
+c.LmxRootExit	postfix type in the kernel L2 sources
+c.LmxRootLaunch	postfix type in the kernel L2 sources
+c.LmxScalarABI	postfix type in the kernel L2 sources
+c.LmxScalarMagnitude	postfix type in the kernel L2 sources
+c.LmxSchedule	postfix type in the kernel L2 sources
+c.LmxScratch	postfix type in the kernel L2 sources
+c.LmxScratchMark	postfix type in the kernel L2 sources
+c.LmxService	postfix type in the kernel L2 sources
+c.LmxServiceEntry	postfix type in the kernel L2 sources
+c.LmxServiceEntryArray	postfix type in the kernel L2 sources
+c.LmxServiceEntryDynamicArray	postfix type in the kernel L2 sources
+c.LmxSourceName	postfix type in the kernel L2 sources
+c.LmxThread	postfix type in the kernel L2 sources
+c.LmxThreadApi	postfix type in the kernel L2 sources
+c.LmxThreadMailApi	postfix type in the kernel L2 sources
+c.LmxTypeRefRow	postfix type in the kernel L2 sources
+c.LmxTypeRow	postfix type in the kernel L2 sources
+c.LmxTypes	postfix type in the kernel L2 sources
+c.LmxWalkContext	postfix type in the kernel L2 sources
+c.LmxWalkFrame	postfix type in the kernel L2 sources
+c.LmxWalkPlace	postfix type in the kernel L2 sources
+c.LmxWalkReceiving	postfix type in the kernel L2 sources
+c.LmxWalkValue	postfix type in the kernel L2 sources
+c.LmxWalkWork	postfix type in the kernel L2 sources
+c.VoidArray	postfix type in the kernel L2 sources
+c.VoidDynamicArray	postfix type in the kernel L2 sources
+c.uchar	postfix type in the kernel L2 sources
+char	primitive.lm2 profile row
+double	primitive.lm2 profile row
+f32	primitive.lm2 profile row
+f64	primitive.lm2 profile row
+float	primitive.lm2 profile row
+flong	primitive.lm2 profile row
+i16	primitive.lm2 profile row
+i32	primitive.lm2 profile row
+i64	primitive.lm2 profile row
+i8	primitive.lm2 profile row
+int	primitive.lm2 profile row
+int8	primitive.lm2 profile row
+llong	primitive.lm2 profile row
+long	primitive.lm2 profile row
+schar	primitive.lm2 profile row
+short	primitive.lm2 profile row
+signed	primitive.lm2 profile row
+size_t	primitive.lm2 profile row
+u16	primitive.lm2 profile row
+u32	primitive.lm2 profile row
+u64	primitive.lm2 profile row
+u8	primitive.lm2 profile row
+uchar	primitive.lm2 profile row
+uint	primitive.lm2 profile row
+uint8	primitive.lm2 profile row
+ullong	primitive.lm2 profile row
+ulong	primitive.lm2 profile row
+unsigned	primitive.lm2 profile row
+ushort	primitive.lm2 profile row
+Model	role: TYPE_DECLARATION_FORMS section 3: "@: model Model", Model supplies the target
+Resource	role: TYPE_DECLARATION_FORMS section 3: "@: resource Resource", Resource supplies the target
+value	role: design section 3: "@: name value" is kept

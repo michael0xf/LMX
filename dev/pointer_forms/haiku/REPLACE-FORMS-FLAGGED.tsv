@@ -1,0 +1,1115 @@
+reason	word	occurrences	first example
+2-argument cast @: T (not in the table)	void	4780	dev/l2src_sandbox/l1_backend_state_helpers.lm2:204
+2-argument cast @: T (not in the table)	c.Lmx	1785	dev/l2src_sandbox/l2_driver.lm2:232
+2-argument cast @: T (not in the table)	int	1041	dev/l2src_sandbox/l1_backend_state_helpers.lm2:96
+2-argument cast @: T (not in the table)	char	522	dev/l2src_sandbox/l1_backend_state_helpers.lm2:129
+2-argument cast @: T (not in the table)	c.LmxArena	484	dev/l2src_sandbox/l2_driver.lm2:677
+2-argument cast @: T (not in the table)	c.LmP0Text	263	dev/l2src_sandbox/l1_backend_state_helpers.lm2:374
+2-argument cast @: T (not in the table)	c.LmP0Node	227	dev/l2src_sandbox/l1_backend_state_helpers.lm2:399
+2-argument cast @: T (not in the table)	c.VoidArray	183	dev/l2src_sandbox/lmx_graph_copy_owned.lm2:28
+2-argument cast @: T (not in the table)	c.LmP0Structure	156	dev/l2src_sandbox/l1_backend_state_helpers.lm2:1027
+2-argument cast @: T (not in the table)	c.LmP0Field	116	dev/l2src_sandbox/l1_backend_state_helpers.lm2:102
+2-argument cast @: T (not in the table)	size_t	115	dev/l2src_sandbox/l1_backend_state_helpers.lm2:487
+2-argument cast @: T (not in the table)	c.LmxWalkValue	58	dev/l2src_sandbox/lmx_value_owned.lm2:353
+2-argument cast @: T (not in the table)	LmxPool	49	dev/l2src_sandbox/lmx_arena.lm2:144
+2-argument cast @: T (not in the table)	c.LmxImplEntry	40	dev/l2src_sandbox/lmx_implements.lm2:263
+2-argument cast @: T (not in the table)	c.L2ValueSpan	35	dev/l2src_sandbox/l2_frontend_helpers.lm2:1848
+2-argument cast @: T (not in the table)	c.LmxThread	31	dev/l2src_sandbox/l2_driver.lm2:2794
+2-argument cast @: T (not in the table)	c.L2TypeContract	27	dev/l2src_sandbox/l2_frontend_coords.lm2:122
+2-argument cast @: T (not in the table)	LmxChunk	26	dev/l2src_sandbox/lmx_arena.lm2:265
+2-argument cast @: T (not in the table)	c.LmxMsg	25	dev/l2src_sandbox/l2_driver.lm2:2787
+2-argument cast @: T (not in the table)	c.LmxArray	21	dev/l2src_sandbox/l2_driver.lm2:316
+2-argument cast @: T (not in the table)	c.FILE	21	dev/l2src_sandbox/l2_frontend_alloc.lm2:247
+2-argument cast @: T (not in the table)	c.LmP0Frame	19	dev/l2src_sandbox/l1_backend_state_helpers.lm2:406
+2-argument cast @: T (not in the table)	c.L2SourceContainer	19	dev/l2src_sandbox/l2_consumer_uses.lm2:196
+2-argument cast @: T (not in the table)	c.LmxPrimitive	19	dev/l2src_sandbox/lmx_graph_copy_owned.lm2:962
+2-argument cast @: T (not in the table)	c.LmxChunk	19	dev/l2src_sandbox/lmx_value_owned.lm2:350
+2-argument cast @: T (not in the table)	c.LmP0Trailer	18	dev/l2src_sandbox/l2_receiving_source.lm2:86
+2-argument cast @: T (not in the table)	Lmx	17	dev/l2src_sandbox/lmx_arena.lm2:400
+2-argument cast @: T (not in the table)	c.LmxImplContractFactDynamicArray	16	dev/l2src_sandbox/lmx_implements.lm2:929
+2-argument cast @: T (not in the table)	VoidDynamicArray	16	dev/l2src_sandbox/lmx_list_owned.lm2:32
+2-argument cast @: T (not in the table)	c.LmxOp	15	dev/l2src_sandbox/l2_driver.lm2:235
+2-argument cast @: T (not in the table)	c.LmxWalkContext	15	dev/l2src_sandbox/lmx_walk_values.lm2:525
+2-argument cast @: T (not in the table)	c.LmxScalarABI	15	dev/leaf_writer/haiku/l1_3/tests/dyn/graph_scalar_working.lm2:57
+2-argument cast @: T (not in the table)	wchar_t	15	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:30
+2-argument cast @: T (not in the table)	c.LmxImplContractFactArray	14	dev/l2src_sandbox/lmx_implements.lm2:932
+2-argument cast @: T (not in the table)	VoidArray	14	dev/l2src_sandbox/lmx_list_owned.lm2:33
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CApplicationModel_CDataTransfer_CIDataPackage	14	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1088
+2-argument cast @: T (not in the table)	c.L2GraphPlace	13	dev/l2src_sandbox/l2_consumer_uses.lm2:241
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CApplicationModel_CDataTransfer_CIDataRequestDeferral	13	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1092
+2-argument cast @: T (not in the table)	c.LmxSchedule	12	dev/l2src_sandbox/l2_driver.lm2:2833
+2-argument cast @: T (not in the table)	unsigned	12	dev/l2src_sandbox/lmx_root.lm2:790
+2-argument cast @: T (not in the table)	LmP0Text	12	dev/l2src_sandbox/tests/unit_c_member_len.lm2:11
+2-argument cast @: T (not in the table)	c.L2Path	11	dev/l2src_sandbox/l2_frontend_helpers.lm2:2430
+2-argument cast @: T (not in the table)	c.LmxPostInboxSlot	11	dev/l2src_sandbox/lmx_post.lm2:63
+2-argument cast @: T (not in the table)	c.LmxPool	11	dev/l2src_sandbox/lmx_value_owned.lm2:160
+2-argument cast @: T (not in the table)	c.LmxScratch	11	dev/l2src_sandbox/lmx_walk_values.lm2:875
+2-argument cast @: T (not in the table)	MixaCell	11	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:254
+2-argument cast @: T (not in the table)	c.LmxScalarType9	11	selfbuild/tests/dyn/exact_scalar_storage.lm2:139
+2-argument cast @: T (not in the table)	c.L2ConsumerCallUse	10	dev/l2src_sandbox/l2_consumer_uses.lm2:38
+2-argument cast @: T (not in the table)	LmxArenaBlock	10	dev/l2src_sandbox/lmx_arena.lm2:234
+2-argument cast @: T (not in the table)	c.L2ExpressionSite	9	dev/l2src_sandbox/l2_consumer_uses.lm2:163
+2-argument cast @: T (not in the table)	c.LmxPost	9	dev/l2src_sandbox/l2_driver.lm2:2788
+2-argument cast @: T (not in the table)	c.L2GraphField	9	dev/l2src_sandbox/l2_frontend_coords.lm2:622
+2-argument cast @: T (not in the table)	c.LmxActivation	9	dev/leaf_writer/haiku/l1_3/tests/dyn/graph_call_values.lm2:168
+2-argument cast @: T (not in the table)	MixaHeadless	9	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:81
+2-argument cast @: T (not in the table)	MixaWin32	9	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:489
+2-argument cast @: T (not in the table)	__FIAsyncOperation_1_Windows__CStorage__CStorageFile	9	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:912
+2-argument cast @: T (not in the table)	c.LmP0NodeAs	8	dev/l2src_sandbox/l2_frontend_helpers.lm2:913
+2-argument cast @: T (not in the table)	LmOwnPtrStack	8	dev/l2src_sandbox/tests/repro_fnptr_value.lm2:30
+2-argument cast @: T (not in the table)	MixaAudioButtonCtx	8	dev/mixa_sandbox/mixa_manager/mixa_audio_button.lm2:8
+2-argument cast @: T (not in the table)	MixaStorageItemIterObj	8	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:443
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CStorage_CIStorageItem	8	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:521
+2-argument cast @: T (not in the table)	IDataTransferManagerInterop	8	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1486
+2-argument cast @: T (not in the table)	c.LmP0Document	7	dev/l2src_sandbox/l2_frontend_types.lm2:1386
+2-argument cast @: T (not in the table)	LmxRange	7	dev/l2src_sandbox/lmx_arena.lm2:40
+2-argument cast @: T (not in the table)	c.LmxManager	7	dev/l2src_sandbox/lmx_root.lm2:208
+2-argument cast @: T (not in the table)	c.LmxWalkWork	7	dev/l2src_sandbox/lmx_walk_values.lm2:1463
+2-argument cast @: T (not in the table)	c.L2PathStep	6	dev/l2src_sandbox/l2_frontend_helpers.lm2:2002
+2-argument cast @: T (not in the table)	c.VoidDynamicArray	6	dev/l2src_sandbox/lmx_graph_copy_owned.lm2:941
+2-argument cast @: T (not in the table)	LmxCharArray	6	dev/l2src_sandbox/lmx_pool.lm2:63
+2-argument cast @: T (not in the table)	ulong	6	dev/l2src_sandbox/lmx_root.lm2:793
+2-argument cast @: T (not in the table)	c.LmxCharArray	6	dev/l2src_sandbox/lmx_root.lm2:850
+2-argument cast @: T (not in the table)	MixaU8	6	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:291
+2-argument cast @: T (not in the table)	MixaDirEntry	6	dev/mixa_sandbox/mixa_manager/mixa_audio_scan.lm2:72
+2-argument cast @: T (not in the table)	MixaShareHandlerObj	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:157
+2-argument cast @: T (not in the table)	MixaFileOpHandlerObj	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:295
+2-argument cast @: T (not in the table)	MixaShareWin32Ctx	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1002
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CApplicationModel_CDataTransfer_CIDataRequest	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1242
+2-argument cast @: T (not in the table)	c.L2SourceSite	5	dev/l2src_sandbox/l2_consumer_uses.lm2:40
+2-argument cast @: T (not in the table)	c.L2PathFact	5	dev/l2src_sandbox/l2_consumer_uses.lm2:119
+2-argument cast @: T (not in the table)	c.L2Tx	5	dev/l2src_sandbox/l2_consumer_uses.lm2:208
+2-argument cast @: T (not in the table)	c.L2SourceField	5	dev/l2src_sandbox/l2_frontend_coords.lm2:523
+2-argument cast @: T (not in the table)	c.L2ApplicationActual	5	dev/l2src_sandbox/l2_frontend_helpers.lm2:1122
+2-argument cast @: T (not in the table)	LmxArena	5	dev/l2src_sandbox/lmx_arena.lm2:552
+2-argument cast @: T (not in the table)	c.LmxReservation	5	dev/l2src_sandbox/lmx_child.lm2:58
+2-argument cast @: T (not in the table)	c.LmxQualifySpan	5	dev/l2src_sandbox/lmx_graph_copy_owned.lm2:544
+2-argument cast @: T (not in the table)	c.LmxPostLink	5	dev/l2src_sandbox/lmx_post.lm2:270
+2-argument cast @: T (not in the table)	c.LmOwnPtrStack	5	dev/l2src_sandbox/p0_own.lm2:98
+2-argument cast @: T (not in the table)	MixaStorageItemIterableObj	5	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:640
+2-argument cast @: T (not in the table)	c.L2ReferenceSource	4	dev/l2src_sandbox/l2_frontend_coords.lm2:188
+2-argument cast @: T (not in the table)	c.L2PrimaryBody	4	dev/l2src_sandbox/l2_frontend_values.lm2:1943
+2-argument cast @: T (not in the table)	LmxRangeArray	4	dev/l2src_sandbox/lmx_arena.lm2:39
+2-argument cast @: T (not in the table)	LmxImplEntry	4	dev/l2src_sandbox/lmx_arena.lm2:721
+2-argument cast @: T (not in the table)	c.LmxProcessDeadline	4	dev/l2src_sandbox/lmx_process_deadline.lm2:59
+2-argument cast @: T (not in the table)	c.LmxServiceEntryArray	4	dev/l2src_sandbox/lmx_service.lm2:14
+2-argument cast @: T (not in the table)	LmxSourceName	4	dev/l2src_sandbox/lmx_source_names.lm2:36
+2-argument cast @: T (not in the table)	c.LmP0StreamEvent	4	dev/l2src_sandbox/p0_parser.lm2:2878
+2-argument cast @: T (not in the table)	LmP0Document	4	dev/l2src_sandbox/tests/unit_c_member_twohop.lm2:11
+2-argument cast @: T (not in the table)	MixaEvent	4	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:110
+2-argument cast @: T (not in the table)	MixaButtonPanel	4	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:133
+2-argument cast @: T (not in the table)	MixaWin32GlyphEntry	4	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1240
+2-argument cast @: T (not in the table)	MixaCopyState	4	dev/mixa_sandbox/mixa_manager/mixa_copy.lm2:208
+2-argument cast @: T (not in the table)	MixaRemoveState	4	dev/mixa_sandbox/mixa_manager/mixa_remove.lm2:30
+2-argument cast @: T (not in the table)	MixaShareRequest	4	dev/mixa_sandbox/mixa_manager/mixa_share.lm2:142
+2-argument cast @: T (not in the table)	c.LmxPrimitiveEntry	3	dev/l2src_sandbox/l2_driver.lm2:2364
+2-argument cast @: T (not in the table)	c.L2ConstructionTemp	3	dev/l2src_sandbox/l2_frontend_coords.lm2:439
+2-argument cast @: T (not in the table)	c.L2HeadExpression	3	dev/l2src_sandbox/l2_frontend_types.lm2:969
+2-argument cast @: T (not in the table)	c.L2UsePlanEdge	3	dev/l2src_sandbox/l2_frontend_values.lm2:2143
+2-argument cast @: T (not in the table)	LmxArray	3	dev/l2src_sandbox/lmx_array_owned.lm2:85
+2-argument cast @: T (not in the table)	c.LmxService	3	dev/l2src_sandbox/lmx_child.lm2:117
+2-argument cast @: T (not in the table)	LmxWalkValue	3	dev/l2src_sandbox/lmx_gc_graph.lm2:111
+2-argument cast @: T (not in the table)	c.LmxImplContract	3	dev/l2src_sandbox/lmx_implements.lm2:1041
+2-argument cast @: T (not in the table)	c.LmxPostInboxSlotArray	3	dev/l2src_sandbox/lmx_post.lm2:62
+2-argument cast @: T (not in the table)	c.LmP0Span	3	dev/l2src_sandbox/p0_parser.lm2:1401
+2-argument cast @: T (not in the table)	c.LmP0FieldParseLoopFrame	3	dev/l2src_sandbox/p0_parser.lm2:2165
+2-argument cast @: T (not in the table)	c.LmP0IndentStack	3	dev/l2src_sandbox/p0_parser.lm2:2169
+2-argument cast @: T (not in the table)	MixaAppFmPanel	3	dev/mixa_sandbox/mixa_manager/mixa_app_fmpanel.lm2:107
+2-argument cast @: T (not in the table)	MixaSelWalkSink	3	dev/mixa_sandbox/mixa_manager/mixa_app_fmpanel.lm2:713
+2-argument cast @: T (not in the table)	WIN32_FIND_DATAW	3	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:599
+2-argument cast @: T (not in the table)	MixaAudioWin32Ctx	3	dev/mixa_sandbox/mixa_manager/mixa_audio_win32.lm2:88
+2-argument cast @: T (not in the table)	MixaBackendVTable	3	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:368
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CStorage_CIStorageFileStatics	3	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:909
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CStorage_CIStorageFile	3	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1031
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CApplicationModel_CDataTransfer_CIDataPackagePropertySet	3	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1284
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CApplicationModel_CDataTransfer_CIDataTransferManager	3	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1398
+2-argument cast @: T (not in the table)	c.L2Declaration	2	dev/l2src_sandbox/l2_frontend_context.lm2:1092
+2-argument cast @: T (not in the table)	c.L2SchemaField	2	dev/l2src_sandbox/l2_frontend_coords.lm2:1882
+2-argument cast @: T (not in the table)	LmxImplContract	2	dev/l2src_sandbox/lmx_arena.lm2:743
+2-argument cast @: T (not in the table)	c.LmxSourceName	2	dev/l2src_sandbox/lmx_graph_copy_owned.lm2:2661
+2-argument cast @: T (not in the table)	c.LmxMergePair	2	dev/l2src_sandbox/lmx_merge_owned.lm2:1092
+2-argument cast @: T (not in the table)	c.LmxServiceEntry	2	dev/l2src_sandbox/lmx_service.lm2:15
+2-argument cast @: T (not in the table)	c.LmP0Stack	2	dev/l2src_sandbox/p0_parser.lm2:2858
+2-argument cast @: T (not in the table)	c.LmP0PendingMix	2	dev/l2src_sandbox/p0_parser.lm2:2942
+2-argument cast @: T (not in the table)	c.LmP0PostprocessFrame	2	dev/l2src_sandbox/p0_parser.lm2:4116
+2-argument cast @: T (not in the table)	c.LmP0DumpFrame	2	dev/l2src_sandbox/p0_parser.lm2:4763
+2-argument cast @: T (not in the table)	LmP0Diagnostic	2	dev/l2src_sandbox/tests/unit_c_member_twohop.lm2:12
+2-argument cast @: T (not in the table)	LmP0Field	2	dev/l2src_sandbox/tests/unit_exprtext_raw_path.lm2:22
+2-argument cast @: T (not in the table)	MixaHelpCtx	2	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:203
+2-argument cast @: T (not in the table)	MixaTextRect	2	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:233
+2-argument cast @: T (not in the table)	MixaAppEntry	2	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:80
+2-argument cast @: T (not in the table)	MixaBackend	2	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:115
+2-argument cast @: T (not in the table)	POINT	2	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:978
+2-argument cast @: T (not in the table)	MixaFile	2	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:40
+2-argument cast @: T (not in the table)	MixaFio	2	dev/mixa_sandbox/mixa_manager/mixa_fileio_win32.lm2:55
+2-argument cast @: T (not in the table)	MixaFmCopyHereCtx	2	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:56
+2-argument cast @: T (not in the table)	LARGE_INTEGER	2	dev/mixa_sandbox/mixa_manager/mixa_process_marker.lm2:37
+2-argument cast @: T (not in the table)	MixaRemoveConfirmCtx	2	dev/mixa_sandbox/mixa_manager/mixa_remove_confirm.lm2:50
+2-argument cast @: T (not in the table)	APTTYPE	2	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1018
+2-argument cast @: T (not in the table)	APTTYPEQUALIFIER	2	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1018
+2-argument cast @: T (not in the table)	IAsyncInfo	2	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1670
+2-argument cast @: T (not in the table)	c.LmxScalarType31	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:161
+2-argument cast @: T (not in the table)	c.LmxIds	2	steps/witnesses/colon-refusal-20261111/records/probes/m8r-lmx_ids.lm2:190
+2-argument cast @: T (not in the table)	c.WCHAR	2	tools/l2/lmxchild.lm2:18
+2-argument cast @: T (not in the table)	c.L2AdmissionPlan	1	dev/l2src_sandbox/l2_consumer_uses.lm2:232
+2-argument cast @: T (not in the table)	c.L2UseScope	1	dev/l2src_sandbox/l2_consumer_uses.lm2:234
+2-argument cast @: T (not in the table)	c.L2D105StepDynamicArray	1	dev/l2src_sandbox/l2_frontend_helpers.lm2:2751
+2-argument cast @: T (not in the table)	c.L2ValueSource	1	dev/l2src_sandbox/l2_frontend_values.lm2:1397
+2-argument cast @: T (not in the table)	c.L2UsePlanLink	1	dev/l2src_sandbox/l2_frontend_values.lm2:2130
+2-argument cast @: T (not in the table)	c.L2OwnReuse	1	dev/l2src_sandbox/l2_frontend_views.lm2:243
+2-argument cast @: T (not in the table)	LmxPrimitive	1	dev/l2src_sandbox/lmx_arena.lm2:492
+2-argument cast @: T (not in the table)	LmxImplContractFactArray	1	dev/l2src_sandbox/lmx_arena.lm2:800
+2-argument cast @: T (not in the table)	c.LmxImplPreparedView	1	dev/l2src_sandbox/lmx_implements.lm2:281
+2-argument cast @: T (not in the table)	c.LmxImplContractFact	1	dev/l2src_sandbox/lmx_implements.lm2:959
+2-argument cast @: T (not in the table)	c.LmxImplementsFrame	1	dev/l2src_sandbox/lmx_implements.lm2:1657
+2-argument cast @: T (not in the table)	c.LmxImplTemplate	1	dev/l2src_sandbox/lmx_implements.lm2:3252
+2-argument cast @: T (not in the table)	c.LmxReparentEdge	1	dev/l2src_sandbox/lmx_reparent.lm2:127
+2-argument cast @: T (not in the table)	c.LmxReparentEdit	1	dev/l2src_sandbox/lmx_reparent.lm2:873
+2-argument cast @: T (not in the table)	c.LmxOrphanLedger	1	dev/l2src_sandbox/lmx_root.lm2:634
+2-argument cast @: T (not in the table)	c.LmxRootExit	1	dev/l2src_sandbox/lmx_root.lm2:1006
+2-argument cast @: T (not in the table)	c.LmxRootLaunch	1	dev/l2src_sandbox/lmx_root.lm2:1043
+2-argument cast @: T (not in the table)	c.LmxThreadApi	1	dev/l2src_sandbox/lmx_thread.lm2:142
+2-argument cast @: T (not in the table)	c.LmxThreadMailApi	1	dev/l2src_sandbox/lmx_thread.lm2:148
+2-argument cast @: T (not in the table)	c.uchar	1	dev/l2src_sandbox/p0_parser.lm2:2772
+2-argument cast @: T (not in the table)	c.LmP0PendingDelimiter	1	dev/l2src_sandbox/p0_parser.lm2:2873
+2-argument cast @: T (not in the table)	c.LmP0DisabledState	1	dev/l2src_sandbox/p0_parser.lm2:2992
+2-argument cast @: T (not in the table)	c.LmP0Diagnostic	1	dev/l2src_sandbox/p0_parser.lm2:4694
+2-argument cast @: T (not in the table)	c.LmP0Dump	1	dev/l2src_sandbox/p0_parser.lm2:4965
+2-argument cast @: T (not in the table)	c.L2ForeignPair	1	dev/l2src_sandbox/tests/unit_uniform_foreign_results.lm2:31
+2-argument cast @: T (not in the table)	MixaAppController	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:87
+2-argument cast @: T (not in the table)	MixaCellMetrics	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:107
+2-argument cast @: T (not in the table)	MixaFmAllocVTable	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:108
+2-argument cast @: T (not in the table)	MixaAppLoop	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:109
+2-argument cast @: T (not in the table)	MixaCopySink	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:111
+2-argument cast @: T (not in the table)	MixaCmdLine	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:219
+2-argument cast @: T (not in the table)	MixaConsolePending	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:220
+2-argument cast @: T (not in the table)	MixaConsoleView	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:232
+2-argument cast @: T (not in the table)	MixaAppPanelEntry	1	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:51
+2-argument cast @: T (not in the table)	SHFILEINFOW	1	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:154
+2-argument cast @: T (not in the table)	SHELLEXECUTEINFOW	1	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:554
+2-argument cast @: T (not in the table)	MixaAppList	1	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:595
+2-argument cast @: T (not in the table)	MixaAppWindow	1	dev/mixa_sandbox/mixa_manager/mixa_app_window.lm2:75
+2-argument cast @: T (not in the table)	MixaAudio	1	dev/mixa_sandbox/mixa_manager/mixa_audio.lm2:736
+2-argument cast @: T (not in the table)	MixaAudioPanel	1	dev/mixa_sandbox/mixa_manager/mixa_audio_launch.lm2:38
+2-argument cast @: T (not in the table)	MixaAudioLaunchCtx	1	dev/mixa_sandbox/mixa_manager/mixa_audio_launch.lm2:89
+2-argument cast @: T (not in the table)	MixaAudioScanResult	1	dev/mixa_sandbox/mixa_manager/mixa_audio_mp3.lm2:20
+2-argument cast @: T (not in the table)	MixaAudioDevice	1	dev/mixa_sandbox/mixa_manager/mixa_audio_win32.lm2:103
+2-argument cast @: T (not in the table)	MixaAudioVTable	1	dev/mixa_sandbox/mixa_manager/mixa_audio_win32.lm2:316
+2-argument cast @: T (not in the table)	MixaEventFifo	1	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:88
+2-argument cast @: T (not in the table)	MixaBackendTableRef	1	dev/mixa_sandbox/mixa_manager/mixa_backend_table.lm2:35
+2-argument cast @: T (not in the table)	TEXTMETRICW	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:124
+2-argument cast @: T (not in the table)	SIZE	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:125
+2-argument cast @: T (not in the table)	BITMAPINFO	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:319
+2-argument cast @: T (not in the table)	RECT	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:634
+2-argument cast @: T (not in the table)	WNDCLASSA	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:655
+2-argument cast @: T (not in the table)	MSG	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:845
+2-argument cast @: T (not in the table)	MAT2	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1290
+2-argument cast @: T (not in the table)	GLYPHMETRICS	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1291
+2-argument cast @: T (not in the table)	MixaButtonAction	1	dev/mixa_sandbox/mixa_manager/mixa_button_dispatch.lm2:40
+2-argument cast @: T (not in the table)	MixaButtonLine	1	dev/mixa_sandbox/mixa_manager/mixa_buttons.lm2:100
+2-argument cast @: T (not in the table)	MixaButton	1	dev/mixa_sandbox/mixa_manager/mixa_buttons.lm2:136
+2-argument cast @: T (not in the table)	MixaCmdDispatch	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:60
+2-argument cast @: T (not in the table)	MixaProcessMarkerGen	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:66
+2-argument cast @: T (not in the table)	MixaProcessMarkerScanner	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:91
+2-argument cast @: T (not in the table)	MixaProcessMarkerSink	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:165
+2-argument cast @: T (not in the table)	MixaGlyph	1	dev/mixa_sandbox/mixa_manager/mixa_composite_glyphs.lm2:70
+2-argument cast @: T (not in the table)	MixaDir	1	dev/mixa_sandbox/mixa_manager/mixa_dir_win32.lm2:124
+2-argument cast @: T (not in the table)	MixaFmEntry	1	dev/mixa_sandbox/mixa_manager/mixa_file_manager.lm2:239
+2-argument cast @: T (not in the table)	MixaPump	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:159
+2-argument cast @: T (not in the table)	MixaSelection	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:169
+2-argument cast @: T (not in the table)	MixaFm	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:179
+2-argument cast @: T (not in the table)	SECURITY_ATTRIBUTES	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:156
+2-argument cast @: T (not in the table)	STARTUPINFOW	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:191
+2-argument cast @: T (not in the table)	PROCESS_INFORMATION	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:192
+2-argument cast @: T (not in the table)	JOBOBJECT_EXTENDED_LIMIT_INFORMATION	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:243
+2-argument cast @: T (not in the table)	MixaProcess	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:284
+2-argument cast @: T (not in the table)	MixaRemoveSink	1	dev/mixa_sandbox/mixa_manager/mixa_remove_confirm.lm2:90
+2-argument cast @: T (not in the table)	MixaSelRev	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:218
+2-argument cast @: T (not in the table)	MixaShareSendCtx	1	dev/mixa_sandbox/mixa_manager/mixa_share_button.lm2:11
+2-argument cast @: T (not in the table)	MixaStorageItemIterVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:728
+2-argument cast @: T (not in the table)	MixaStorageItemIterableVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:780
+2-argument cast @: T (not in the table)	MixaFileOpHandlerVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:921
+2-argument cast @: T (not in the table)	__FIAsyncOperationCompletedHandler_1_Windows__CStorage__CStorageFile	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:944
+2-argument cast @: T (not in the table)	__FIIterable_1_Windows__CStorage__CIStorageItem	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1158
+2-argument cast @: T (not in the table)	__x_ABI_CWindows_CApplicationModel_CDataTransfer_CIDataRequestedEventArgs	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1242
+2-argument cast @: T (not in the table)	MixaShareHandlerVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1495
+2-argument cast @: T (not in the table)	__FITypedEventHandler_2_Windows__CApplicationModel__CDataTransfer__CDataTransferManager_Windows__CApplicationModel__CDataTransfer__CDataRequestedEventArgs	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1527
+2-argument cast @: T (not in the table)	MixaShareVTable	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1717
+2-argument cast @: T (not in the table)	c.LmxScalarType26	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:182
+2-argument cast @: T (not in the table)	c.LmxScalarType10	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:190
+2-argument cast @: T (not in the table)	c.LmxScalarType8	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:198
+2-argument cast @: T (not in the table)	c.LmxGraphFrame	1	selfbuild/tests/dyn/graph_structure_result.lm2:110
+c.X word not on the concrete list	c.void	13	tools/l2/lmxtool.lm2:56
+c.X word not on the concrete list	c.LmxScalarType9	12	selfbuild/tests/dyn/exact_scalar_storage.lm2:113
+c.X word not on the concrete list	c.WCHAR	6	tools/l2/lmxchild.lm2:18
+c.X word not on the concrete list	c.LmxProcessDeadline	4	dev/l2src_sandbox/lmx_process_deadline.lm2:54
+c.X word not on the concrete list	c.L2ForeignPair	3	dev/l2src_sandbox/tests/unit_uniform_foreign_results.lm2:31
+c.X word not on the concrete list	c.PNode	3	steps/witnesses/fix238-20261027/probes/probeN.lm2:11
+c.X word not on the concrete list	c.L2Tm	2	selfbuild/tests/cdoor/define_struct_tm.lm2:9
+c.X word not on the concrete list	c.LmxScalarType8	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:116
+c.X word not on the concrete list	c.LmxScalarType10	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:118
+c.X word not on the concrete list	c.LmxScalarType31	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:120
+c.X word not on the concrete list	c.LmxScalarType26	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:122
+c.X word not on the concrete list	c.int8_t	2	selfbuild/tests/dyn/index_integer_value.lm2:78
+c.X word not on the concrete list	c.L2Lconv	2	steps/witnesses/fix171-20261023/defects/cmember_char_actual.lm2:9
+c.X word not on the concrete list	c.uint64_t	1	selfbuild/tests/dyn/index_integer_value.lm2:163
+c.X word not on the concrete list	c.DWORD	1	steps/witnesses/l2tools170-20261023/defects/dword_deref.lm2:4
+c.X word not on the concrete list	c.Member139Table	1	steps/witnesses/used-scope-20261020/ready-member139-statement-open.lm2:3
+c.X word not on the concrete list	c.SECURITY_ATTRIBUTES	1	tools/l2/lmxtool.lm2:51
+c.X word not on the concrete list	c.STARTUPINFOW	1	tools/l2/lmxtool.lm2:52
+c.X word not on the concrete list	c.PROCESS_INFORMATION	1	tools/l2/lmxtool.lm2:53
+c.X word not on the concrete list	c.JOBOBJECT_BASIC_ACCOUNTING_INFORMATION	1	tools/l2/lmxtool.lm2:66
+c.X word not on the concrete list	c.WIN32_FIND_DATAW	1	tools/l2/lmxtool.lm2:306
+c.X word not on the concrete list	c.LmxToolTimespec	1	tools/l2/lmxtool.lm2:538
+c.X word not on the concrete list	c.DIR	1	tools/l2/lmxtool.lm2:598
+c.X word not on the concrete list	c.LmxToolDirent	1	tools/l2/lmxtool.lm2:599
+c.X word not on the concrete list	c.LmxToolStat	1	tools/l2/lmxtool.lm2:600
+capitalised name first (@: Name word): type or role?	Hw	65	selfbuild/tests/dyn/bound_order_axby.lm2:99
+capitalised name first (@: Name word): type or role?	MainLetter	24	dev/l2src_sandbox/tests/entry_arg_len.lm2:7
+capitalised name first (@: Name word): type or role?	MixaCell	21	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:80
+capitalised name first (@: Name word): type or role?	Inner	18	dev/l2src_sandbox/tests/unit_local_model_anchor_body.lm2:7
+capitalised name first (@: Name word): type or role?	A	17	dev/l2src_sandbox/tests/unit_local_source_layout.lm2:14
+capitalised name first (@: Name word): type or role?	R	15	dev/test_migration/helper/path_step/declare_merge.lm2:22
+capitalised name first (@: Name word): type or role?	Other	12	dev/l2src_sandbox/tests/unit_free_path_null.lm2:22
+capitalised name first (@: Name word): type or role?	Hc	12	selfbuild/tests/dyn/callable_place_fields.lm2:81
+capitalised name first (@: Name word): type or role?	MixaU8	11	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:24
+capitalised name first (@: Name word): type or role?	MixaFmEntry	11	dev/mixa_sandbox/mixa_manager/mixa_file_manager.lm2:147
+capitalised name first (@: Name word): type or role?	B	9	dev/l2src_sandbox/tests/unit_merge_value_schema.lm2:15
+capitalised name first (@: Name word): type or role?	MixaAppWindow	9	dev/mixa_sandbox/mixa_manager/mixa_app_window.lm2:16
+capitalised name first (@: Name word): type or role?	MixaHeadless	9	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:14
+capitalised name first (@: Name word): type or role?	MixaWin32	9	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:441
+capitalised name first (@: Name word): type or role?	MixaSelRev	9	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:114
+capitalised name first (@: Name word): type or role?	Hv	9	selfbuild/tests/dyn/callable_place_fields.lm2:103
+capitalised name first (@: Name word): type or role?	MixaAudioButtonCtx	8	dev/mixa_sandbox/mixa_manager/mixa_audio_button.lm2:5
+capitalised name first (@: Name word): type or role?	MixaAudioWin32Ctx	8	dev/mixa_sandbox/mixa_manager/mixa_audio_win32.lm2:100
+capitalised name first (@: Name word): type or role?	MixaStorageItemIterObj	8	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:435
+capitalised name first (@: Name word): type or role?	Integer	7	dev/l2src_sandbox/tests/unit_rr2_return_merge.lm2:20
+capitalised name first (@: Name word): type or role?	GUID	7	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:116
+capitalised name first (@: Name word): type or role?	Hb	7	selfbuild/tests/dyn/callable_place_signature.lm2:217
+capitalised name first (@: Name word): type or role?	MixaDirEntry	6	dev/mixa_sandbox/mixa_manager/mixa_audio_scan.lm2:53
+capitalised name first (@: Name word): type or role?	MixaShareHandlerObj	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:149
+capitalised name first (@: Name word): type or role?	MixaFileOpHandlerObj	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:287
+capitalised name first (@: Name word): type or role?	MixaShareWin32Ctx	6	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:986
+capitalised name first (@: Name word): type or role?	Wide	5	dev/l2src_sandbox/tests/unit_formal_many_admitted.lm2:297
+capitalised name first (@: Name word): type or role?	MixaEvent	5	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:281
+capitalised name first (@: Name word): type or role?	MixaWin32GlyphEntry	5	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:258
+capitalised name first (@: Name word): type or role?	MixaButton	5	dev/mixa_sandbox/mixa_manager/mixa_buttons.lm2:42
+capitalised name first (@: Name word): type or role?	MixaButtonLine	5	dev/mixa_sandbox/mixa_manager/mixa_buttons.lm2:82
+capitalised name first (@: Name word): type or role?	MixaStorageItemIterableObj	5	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:632
+capitalised name first (@: Name word): type or role?	P	5	dev/test_migration/haiku/batches/g4/selfbuild/tests/graph/reference_alias.lm3:24
+capitalised name first (@: Name word): type or role?	Hp	5	selfbuild/tests/dyn/entry_admission_order.lm2:271
+capitalised name first (@: Name word): type or role?	Node	4	dev/l2src_sandbox/tests/unit_ref_field_value_read.lm2:9
+capitalised name first (@: Name word): type or role?	MixaAppPanelEntry	4	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:33
+capitalised name first (@: Name word): type or role?	MixaButtonPanel	4	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:116
+capitalised name first (@: Name word): type or role?	MixaDir	4	dev/mixa_sandbox/mixa_manager/mixa_audio_scan.lm2:52
+capitalised name first (@: Name word): type or role?	MixaFio	4	dev/mixa_sandbox/mixa_manager/mixa_copy.lm2:148
+capitalised name first (@: Name word): type or role?	MixaCopyState	4	dev/mixa_sandbox/mixa_manager/mixa_copy.lm2:202
+capitalised name first (@: Name word): type or role?	MixaRemoveState	4	dev/mixa_sandbox/mixa_manager/mixa_remove.lm2:29
+capitalised name first (@: Name word): type or role?	MixaShareRequest	4	dev/mixa_sandbox/mixa_manager/mixa_share.lm2:136
+capitalised name first (@: Name word): type or role?	Number	4	dev/test_migration/haiku/part6/attempts/g3/received_assignment_snapshots.lm3:26
+capitalised name first (@: Name word): type or role?	Literal	4	dev/test_migration/haiku/part6/attempts/g3/received_assignment_snapshots.lm3:27
+capitalised name first (@: Name word): type or role?	Mixed	4	dev/test_migration/haiku/part6/attempts/g9/uninit_reference_merge.lm3:21
+capitalised name first (@: Name word): type or role?	Alias	4	dev/test_migration/haiku/part6/d53/selector_collision.old.lm3:15
+capitalised name first (@: Name word): type or role?	Hf	4	selfbuild/tests/dyn/immutable_reached_write.lm2:46
+capitalised name first (@: Name word): type or role?	Box	3	dev/l2src_sandbox/tests/unit_local_init_graph_ref_admit_refused.lm2:18
+capitalised name first (@: Name word): type or role?	C	3	dev/l2src_sandbox/tests/unit_site_hidden_model_views.lm2:13
+capitalised name first (@: Name word): type or role?	MixaAppFmPanel	3	dev/mixa_sandbox/mixa_manager/mixa_app_fmpanel.lm2:104
+capitalised name first (@: Name word): type or role?	MixaSelWalkSink	3	dev/mixa_sandbox/mixa_manager/mixa_app_fmpanel.lm2:706
+capitalised name first (@: Name word): type or role?	WIN32_FIND_DATAW	3	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:574
+capitalised name first (@: Name word): type or role?	MixaBackendVTable	3	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:10
+capitalised name first (@: Name word): type or role?	MixaCalcOp	3	dev/mixa_sandbox/mixa_manager/mixa_calculator_syntax.lm2:62
+capitalised name first (@: Name word): type or role?	Src	3	dev/test_migration/haiku/part6/attempts/g8/slot_atom_copy.lm3:28
+capitalised name first (@: Name word): type or role?	Hq	3	selfbuild/tests/dyn/bound_order_axby.lm2:100
+capitalised name first (@: Name word): type or role?	Banana	2	dev/l2src_sandbox/tests/unit_addr_unknown_type_refused.lm2:12
+capitalised name first (@: Name word): type or role?	InA	2	dev/l2src_sandbox/tests/unit_walk_d105_nested.lm2:15
+capitalised name first (@: Name word): type or role?	InB	2	dev/l2src_sandbox/tests/unit_walk_d105_nested.lm2:18
+capitalised name first (@: Name word): type or role?	MixaAppController	2	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:75
+capitalised name first (@: Name word): type or role?	MixaAppList	2	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:72
+capitalised name first (@: Name word): type or role?	MixaAppEntry	2	dev/mixa_sandbox/mixa_manager/mixa_app_panel.lm2:73
+capitalised name first (@: Name word): type or role?	POINT	2	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:831
+capitalised name first (@: Name word): type or role?	MixaFile	2	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:35
+capitalised name first (@: Name word): type or role?	LARGE_INTEGER	2	dev/mixa_sandbox/mixa_manager/mixa_process_marker.lm2:30
+capitalised name first (@: Name word): type or role?	MixaRemoveConfirmCtx	2	dev/mixa_sandbox/mixa_manager/mixa_remove_confirm.lm2:49
+capitalised name first (@: Name word): type or role?	S	2	dev/test_migration/helper/path_step/merge_reference.lm2:19
+capitalised name first (@: Name word): type or role?	Hd	2	selfbuild/tests/dyn/bound_order_axby.lm2:101
+capitalised name first (@: Name word): type or role?	Hs	2	selfbuild/tests/dyn/callable_place_signature.lm2:214
+capitalised name first (@: Name word): type or role?	Hu	2	selfbuild/tests/dyn/callable_place_signature.lm2:216
+capitalised name first (@: Name word): type or role?	Hn	2	selfbuild/tests/dyn/entry_admission_order.lm2:270
+capitalised name first (@: Name word): type or role?	Hi	2	selfbuild/tests/dyn/immutable_reached_write.lm2:101
+capitalised name first (@: Name word): type or role?	Hx	2	selfbuild/tests/dyn/whole_arguments.lm2:160
+capitalised name first (@: Name word): type or role?	LongLetter	1	dev/l2src_sandbox/tests/unit_admit_letter_extra_field.lm2:8
+capitalised name first (@: Name word): type or role?	D00	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:333
+capitalised name first (@: Name word): type or role?	D01	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:338
+capitalised name first (@: Name word): type or role?	D02	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:343
+capitalised name first (@: Name word): type or role?	D03	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:348
+capitalised name first (@: Name word): type or role?	D04	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:353
+capitalised name first (@: Name word): type or role?	D05	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:358
+capitalised name first (@: Name word): type or role?	D06	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:363
+capitalised name first (@: Name word): type or role?	D07	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:368
+capitalised name first (@: Name word): type or role?	D08	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:373
+capitalised name first (@: Name word): type or role?	D09	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:378
+capitalised name first (@: Name word): type or role?	D10	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:383
+capitalised name first (@: Name word): type or role?	D11	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:388
+capitalised name first (@: Name word): type or role?	D12	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:393
+capitalised name first (@: Name word): type or role?	D13	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:398
+capitalised name first (@: Name word): type or role?	D14	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:403
+capitalised name first (@: Name word): type or role?	D15	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:408
+capitalised name first (@: Name word): type or role?	D16	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:413
+capitalised name first (@: Name word): type or role?	D17	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:418
+capitalised name first (@: Name word): type or role?	D18	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:423
+capitalised name first (@: Name word): type or role?	D19	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:428
+capitalised name first (@: Name word): type or role?	D20	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:433
+capitalised name first (@: Name word): type or role?	D21	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:438
+capitalised name first (@: Name word): type or role?	D22	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:443
+capitalised name first (@: Name word): type or role?	D23	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:448
+capitalised name first (@: Name word): type or role?	D24	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:453
+capitalised name first (@: Name word): type or role?	D25	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:458
+capitalised name first (@: Name word): type or role?	D26	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:463
+capitalised name first (@: Name word): type or role?	D27	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:468
+capitalised name first (@: Name word): type or role?	D28	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:473
+capitalised name first (@: Name word): type or role?	D29	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:478
+capitalised name first (@: Name word): type or role?	D30	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:483
+capitalised name first (@: Name word): type or role?	D31	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:488
+capitalised name first (@: Name word): type or role?	D32	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:493
+capitalised name first (@: Name word): type or role?	D33	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:498
+capitalised name first (@: Name word): type or role?	D34	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:503
+capitalised name first (@: Name word): type or role?	D35	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:508
+capitalised name first (@: Name word): type or role?	D36	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:513
+capitalised name first (@: Name word): type or role?	D37	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:518
+capitalised name first (@: Name word): type or role?	D38	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:523
+capitalised name first (@: Name word): type or role?	D39	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:528
+capitalised name first (@: Name word): type or role?	D40	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:533
+capitalised name first (@: Name word): type or role?	D41	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:538
+capitalised name first (@: Name word): type or role?	D42	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:543
+capitalised name first (@: Name word): type or role?	D43	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:548
+capitalised name first (@: Name word): type or role?	D44	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:553
+capitalised name first (@: Name word): type or role?	D45	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:558
+capitalised name first (@: Name word): type or role?	D46	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:563
+capitalised name first (@: Name word): type or role?	D47	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:568
+capitalised name first (@: Name word): type or role?	D48	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:573
+capitalised name first (@: Name word): type or role?	D49	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:578
+capitalised name first (@: Name word): type or role?	D50	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:583
+capitalised name first (@: Name word): type or role?	D51	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:588
+capitalised name first (@: Name word): type or role?	D52	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:593
+capitalised name first (@: Name word): type or role?	D53	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:598
+capitalised name first (@: Name word): type or role?	D54	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:603
+capitalised name first (@: Name word): type or role?	D55	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:608
+capitalised name first (@: Name word): type or role?	D56	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:613
+capitalised name first (@: Name word): type or role?	D57	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:618
+capitalised name first (@: Name word): type or role?	D58	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:623
+capitalised name first (@: Name word): type or role?	D59	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:628
+capitalised name first (@: Name word): type or role?	D60	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:633
+capitalised name first (@: Name word): type or role?	D61	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:638
+capitalised name first (@: Name word): type or role?	D62	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:643
+capitalised name first (@: Name word): type or role?	D63	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:648
+capitalised name first (@: Name word): type or role?	D64	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:653
+capitalised name first (@: Name word): type or role?	D65	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:658
+capitalised name first (@: Name word): type or role?	D66	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:663
+capitalised name first (@: Name word): type or role?	D67	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:668
+capitalised name first (@: Name word): type or role?	D68	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:673
+capitalised name first (@: Name word): type or role?	D69	1	dev/l2src_sandbox/tests/unit_free_path_many_declarations.lm2:678
+capitalised name first (@: Name word): type or role?	Long	1	dev/l2src_sandbox/tests/unit_letter_place_hidden.lm2:20
+capitalised name first (@: Name word): type or role?	Leaf	1	dev/l2src_sandbox/tests/unit_local_model_anchor_deep.lm2:9
+capitalised name first (@: Name word): type or role?	Middle	1	dev/l2src_sandbox/tests/unit_local_model_anchor_deep.lm2:11
+capitalised name first (@: Name word): type or role?	Source	1	dev/l2src_sandbox/tests/unit_merge_future_decl.lm2:8
+capitalised name first (@: Name word): type or role?	Frozen	1	dev/l2src_sandbox/tests/unit_merge_value_retained.lm2:23
+capitalised name first (@: Name word): type or role?	First	1	dev/l2src_sandbox/tests/unit_ns_reference_last_other_field_refused.lm2:5
+capitalised name first (@: Name word): type or role?	Last	1	dev/l2src_sandbox/tests/unit_ns_reference_last_other_field_refused.lm2:5
+capitalised name first (@: Name word): type or role?	Outer	1	dev/l2src_sandbox/tests/unit_reference_long_path_coverage.lm2:19
+capitalised name first (@: Name word): type or role?	D	1	dev/l2src_sandbox/tests/unit_site_layout_collision.lm2:17
+capitalised name first (@: Name word): type or role?	Later	1	dev/l2src_sandbox/tests/unit_vis_typed_ref_below_refused.lm2:5
+capitalised name first (@: Name word): type or role?	MixaHighlight	1	dev/mixa_sandbox/mixa_manager/mixa_app_fmpanel.lm2:459
+capitalised name first (@: Name word): type or role?	SHFILEINFOW	1	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:144
+capitalised name first (@: Name word): type or role?	SHELLEXECUTEINFOW	1	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:530
+capitalised name first (@: Name word): type or role?	MixaAudio	1	dev/mixa_sandbox/mixa_manager/mixa_audio.lm2:727
+capitalised name first (@: Name word): type or role?	MixaAudioLaunchCtx	1	dev/mixa_sandbox/mixa_manager/mixa_audio_launch.lm2:85
+capitalised name first (@: Name word): type or role?	MixaAudioScanResult	1	dev/mixa_sandbox/mixa_manager/mixa_audio_mp3.lm2:12
+capitalised name first (@: Name word): type or role?	MixaAudioDevice	1	dev/mixa_sandbox/mixa_manager/mixa_audio_win32.lm2:99
+capitalised name first (@: Name word): type or role?	MixaAudioVTable	1	dev/mixa_sandbox/mixa_manager/mixa_audio_win32.lm2:311
+capitalised name first (@: Name word): type or role?	MixaEventFifo	1	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:25
+capitalised name first (@: Name word): type or role?	MixaBackendTableRef	1	dev/mixa_sandbox/mixa_manager/mixa_backend_table.lm2:14
+capitalised name first (@: Name word): type or role?	MixaBackend	1	dev/mixa_sandbox/mixa_manager/mixa_backend_table.lm2:82
+capitalised name first (@: Name word): type or role?	TEXTMETRICW	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:119
+capitalised name first (@: Name word): type or role?	SIZE	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:120
+capitalised name first (@: Name word): type or role?	BITMAPINFO	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:301
+capitalised name first (@: Name word): type or role?	BITMAPINFOHEADER	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:302
+capitalised name first (@: Name word): type or role?	WNDCLASSA	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:451
+capitalised name first (@: Name word): type or role?	RECT	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:452
+capitalised name first (@: Name word): type or role?	MSG	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:819
+capitalised name first (@: Name word): type or role?	GLYPHMETRICS	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1181
+capitalised name first (@: Name word): type or role?	MAT2	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1182
+capitalised name first (@: Name word): type or role?	FIXED	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1183
+capitalised name first (@: Name word): type or role?	MixaButtonAction	1	dev/mixa_sandbox/mixa_manager/mixa_button_dispatch.lm2:32
+capitalised name first (@: Name word): type or role?	MixaCmdDispatch	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:49
+capitalised name first (@: Name word): type or role?	MixaProcessMarkerGen	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:50
+capitalised name first (@: Name word): type or role?	MixaProcessMarkerSink	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:152
+capitalised name first (@: Name word): type or role?	MixaGlyph	1	dev/mixa_sandbox/mixa_manager/mixa_composite_glyphs.lm2:54
+capitalised name first (@: Name word): type or role?	MixaFmCopyHereCtx	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:48
+capitalised name first (@: Name word): type or role?	MixaFm	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:49
+capitalised name first (@: Name word): type or role?	MixaSelection	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:50
+capitalised name first (@: Name word): type or role?	MixaHelpCtx	1	dev/mixa_sandbox/mixa_manager/mixa_help.lm2:29
+capitalised name first (@: Name word): type or role?	MixaProcess	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:106
+capitalised name first (@: Name word): type or role?	SECURITY_ATTRIBUTES	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:113
+capitalised name first (@: Name word): type or role?	STARTUPINFOW	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:118
+capitalised name first (@: Name word): type or role?	PROCESS_INFORMATION	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:119
+capitalised name first (@: Name word): type or role?	JOBOBJECT_EXTENDED_LIMIT_INFORMATION	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:120
+capitalised name first (@: Name word): type or role?	JOBOBJECT_BASIC_LIMIT_INFORMATION	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:121
+capitalised name first (@: Name word): type or role?	MixaRemoveSink	1	dev/mixa_sandbox/mixa_manager/mixa_remove_confirm.lm2:72
+capitalised name first (@: Name word): type or role?	MixaShareSendCtx	1	dev/mixa_sandbox/mixa_manager/mixa_share_button.lm2:5
+capitalised name first (@: Name word): type or role?	MixaStorageItemIterVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:720
+capitalised name first (@: Name word): type or role?	MixaStorageItemIterableVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:773
+capitalised name first (@: Name word): type or role?	MixaFileOpHandlerVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:876
+capitalised name first (@: Name word): type or role?	MixaShareHandlerVtbl	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1434
+capitalised name first (@: Name word): type or role?	MixaShareVTable	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1712
+capitalised name first (@: Name word): type or role?	Row	1	dev/mixa_sandbox/mixa_manager/mixa_shell.lm2:36
+capitalised name first (@: Name word): type or role?	Ww	1	selfbuild/tests/dyn/bound_typed_reception.lm2:88
+capitalised name first (@: Name word): type or role?	Ho	1	selfbuild/tests/dyn/callable_place_fields.lm2:218
+capitalised name first (@: Name word): type or role?	Hh	1	selfbuild/tests/dyn/callable_place_signature.lm2:215
+capitalised name first (@: Name word): type or role?	Hb2	1	selfbuild/tests/dyn/callable_place_signature.lm2:218
+capitalised name first (@: Name word): type or role?	Part	1	selfbuild/tests/dyn/immutable_reached_write.lm2:168
+capitalised name first (@: Name word): type or role?	R1	1	selfbuild/tests/graph/fn_return_forms.lm2:13
+capitalised name first (@: Name word): type or role?	R2	1	selfbuild/tests/graph/fn_return_forms.lm2:14
+capitalised name first (@: Name word): type or role?	R3	1	selfbuild/tests/graph/fn_return_forms.lm2:15
+capitalised name first (@: Name word): type or role?	Ref	1	selfbuild/tests/graph/sc_reference_keeps_parent.lm3:11
+capitalised name first (@: Name word): type or role?	Need	1	steps/witnesses/used-scope-20261020/contract-source145-before_binding_01.lm2:5
+capitalised word after the name, not on the list: type or role?	ZeroX	78	dev/l2src_sandbox/tests/unit_used_hidden_growth.lm2:92
+capitalised word after the name, not on the list: type or role?	Point	76	dev/l2src_sandbox/tests/graph_shape_method_explicit_copy.lm2:7
+capitalised word after the name, not on the list: type or role?	A	44	dev/l2src_sandbox/tests/unit_named_struct_call_held_rebound.lm2:10
+capitalised word after the name, not on the list: type or role?	E	39	steps/witnesses/used-scope-20261020/declared-result-model98.lm2:25
+capitalised word after the name, not on the list: type or role?	Box	36	selfbuild/tests/dyn/comma_boundary.lm2:25
+capitalised word after the name, not on the list: type or role?	D	36	selfbuild/tests/dyn/source_occurrences.lm2:160
+capitalised word after the name, not on the list: type or role?	Inner	32	dev/l2src_sandbox/tests/unit_cursor_host_reference.lm2:10
+capitalised word after the name, not on the list: type or role?	R	30	dev/physical_write/sonnet/controls2/programs/index_group.lm2:9
+capitalised word after the name, not on the list: type or role?	Leaf	21	dev/l2src_sandbox/tests/unit_array_reference_crossing.lm2:5
+capitalised word after the name, not on the list: type or role?	S	19	dev/test_migration/haiku/part6/attempts/g9/struct_launch_operand_root.control.lm3:6
+capitalised word after the name, not on the list: type or role?	Thin	14	selfbuild/tests/dyn/entry_admission_order.lm2:250
+capitalised word after the name, not on the list: type or role?	RefHolder	14	selfbuild/tests/dyn/structure_slot_write.lm2:298
+capitalised word after the name, not on the list: type or role?	First	13	dev/l2src_sandbox/tests/unit_local_reference_sibling_initializer.lm2:8
+capitalised word after the name, not on the list: type or role?	Holder	13	dev/test_migration/haiku/part6/attempts/g4/receiving_group_roles.lm2:53
+capitalised word after the name, not on the list: type or role?	RefBox	13	selfbuild/tests/dyn/structure_slot_write.lm2:283
+capitalised word after the name, not on the list: type or role?	Empty	11	dev/l2src_sandbox/tests/unit_empty_pointer_rebound_call.lm2:7
+capitalised word after the name, not on the list: type or role?	Other	10	dev/l2src_sandbox/tests/unit_addr_slot_structure_projection.lm2:19
+capitalised word after the name, not on the list: type or role?	B	8	dev/l2src_sandbox/tests/unit_empty_pointer_rebound_call.lm2:8
+capitalised word after the name, not on the list: type or role?	MainLetter	7	dev/l2src_sandbox/tests/unit_arr_path_inner_value.lm2:8
+capitalised word after the name, not on the list: type or role?	Long	7	dev/l2src_sandbox/tests/unit_compound_letter_direct_later_refused.lm2:10
+capitalised word after the name, not on the list: type or role?	Q	7	dev/test_migration/haiku/batches/g2/selfbuild/tests/graph/p0_argument_structure.lm3:12
+capitalised word after the name, not on the list: type or role?	T	7	selfbuild/tests/dyn/written_form.lm2:159
+capitalised word after the name, not on the list: type or role?	Code	7	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ak_im_own.lm2:14
+capitalised word after the name, not on the list: type or role?	OnlyY	6	dev/l2src_sandbox/tests/unit_used_hidden_consumers.lm2:11
+capitalised word after the name, not on the list: type or role?	Near	6	selfbuild/tests/dyn/map_chain.lm2:115
+capitalised word after the name, not on the list: type or role?	FullRead	6	selfbuild/tests/dyn/structure_slot_write.lm2:148
+capitalised word after the name, not on the list: type or role?	Second	5	dev/pointer_forms/sonnet/controls/programs/L09_method.lm3:12
+capitalised word after the name, not on the list: type or role?	Observed	5	dev/test_migration/haiku/batches/g2/selfbuild/tests/graph/path_context_alias_after_call.lm2:11
+capitalised word after the name, not on the list: type or role?	Missing	5	dev/test_migration/haiku/part6/attempts/g4/received_structure_values.lm3:33
+capitalised word after the name, not on the list: type or role?	Inner2	5	selfbuild/tests/dyn/structure_slot_write.lm2:41
+capitalised word after the name, not on the list: type or role?	M	4	dev/l2src_sandbox/tests/unit_n4_split_reference_staged.lm2:8
+capitalised word after the name, not on the list: type or role?	OnlyX	4	dev/l2src_sandbox/tests/unit_used_hidden_consumers.lm2:12
+capitalised word after the name, not on the list: type or role?	Any	4	dev/test_migration/haiku/part6/attempts/g4/receiving_group_roles.lm2:38
+capitalised word after the name, not on the list: type or role?	Node	4	selfbuild/tests/dyn/held_structure_places.lm2:35
+capitalised word after the name, not on the list: type or role?	Far	4	selfbuild/tests/dyn/map_chain.lm2:114
+capitalised word after the name, not on the list: type or role?	LibM	4	selfbuild/tests/lib/lib_owner.lm2:90
+capitalised word after the name, not on the list: type or role?	Middle	3	dev/l2src_sandbox/tests/unit_array_reference_crossing.lm2:6
+capitalised word after the name, not on the list: type or role?	Base	3	dev/l2src_sandbox/tests/unit_compound_outer_asserted_refused.lm2:15
+capitalised word after the name, not on the list: type or role?	Last	3	dev/l2src_sandbox/tests/unit_merge_value_repeat.lm2:12
+capitalised word after the name, not on the list: type or role?	LeafModel	3	dev/l2src_sandbox/tests/unit_values_after_index_permuted.lm2:22
+capitalised word after the name, not on the list: type or role?	Flat	3	dev/test_migration/haiku/part6/attempts/g1/nested_expressions.lm3:60
+capitalised word after the name, not on the list: type or role?	FactModel	3	dev/test_migration/helper/batches/19/selfbuild/tests/graph/declared_model_interface.lm3:26
+capitalised word after the name, not on the list: type or role?	AltRead	3	selfbuild/tests/dyn/structure_slot_write.lm2:117
+capitalised word after the name, not on the list: type or role?	LibA	3	selfbuild/tests/lib/lib_owner.lm2:125
+capitalised word after the name, not on the list: type or role?	Alt	3	steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281e_local.lm2:18
+capitalised word after the name, not on the list: type or role?	Takes	3	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283au_im_catch_param.lm2:22
+capitalised word after the name, not on the list: type or role?	ModelA	2	dev/l2src_sandbox/tests/unit_used_hidden_order.lm2:4
+capitalised word after the name, not on the list: type or role?	ModelB	2	dev/l2src_sandbox/tests/unit_used_hidden_order.lm2:5
+capitalised word after the name, not on the list: type or role?	C	2	dev/l2src_sandbox/tests/unit_values_deep_mixed.lm2:18
+capitalised word after the name, not on the list: type or role?	Extra	2	dev/test_migration/haiku/part6/attempts/g9/whole_arguments.lm3:66
+capitalised word after the name, not on the list: type or role?	Bare	2	selfbuild/tests/dyn/immutable_reached_write.lm2:157
+capitalised word after the name, not on the list: type or role?	Req	2	selfbuild/tests/dyn/place_map.lm2:143
+capitalised word after the name, not on the list: type or role?	Branch	2	selfbuild/tests/dyn/source_occurrences.lm2:326
+capitalised word after the name, not on the list: type or role?	NoData	2	selfbuild/tests/dyn/unary_data_selection.lm2:34
+capitalised word after the name, not on the list: type or role?	OccNothing	2	selfbuild/tests/dyn/written_form.lm2:330
+capitalised word after the name, not on the list: type or role?	OccRead	2	selfbuild/tests/dyn/written_form.lm2:343
+capitalised word after the name, not on the list: type or role?	Pair	2	selfbuild/tests/graph/declarg_a03r_reference_declaration_absent_name.lm3:12
+capitalised word after the name, not on the list: type or role?	Target	2	selfbuild/tests/graph/deferred_numeric_type_refused.lm3:22
+capitalised word after the name, not on the list: type or role?	LibD	2	steps/witnesses/fix175-20261023/probes/probe_owner.lm2:15
+capitalised word after the name, not on the list: type or role?	OnlyQ	2	steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281b_forms.lm2:26
+capitalised word after the name, not on the list: type or role?	Outer	1	dev/l2src_sandbox/tests/unit_path_long_names.lm2:51
+capitalised word after the name, not on the list: type or role?	M1	1	dev/test_migration/helper/batches/20/selfbuild/tests/graph/declsel_t06.lm3:7
+capitalised word after the name, not on the list: type or role?	Callables	1	selfbuild/tests/dyn/callable_place_fields.lm2:73
+capitalised word after the name, not on the list: type or role?	S1	1	selfbuild/tests/dyn/code_write_words.lm2:79
+capitalised word after the name, not on the list: type or role?	LinkCode	1	selfbuild/tests/dyn/held_structure_places.lm2:45
+capitalised word after the name, not on the list: type or role?	OnlyWrites	1	selfbuild/tests/dyn/immutable_reached_write.lm2:158
+capitalised word after the name, not on the list: type or role?	WritesC	1	selfbuild/tests/dyn/immutable_reached_write.lm2:159
+capitalised word after the name, not on the list: type or role?	WritesSlot	1	selfbuild/tests/dyn/immutable_reached_write.lm2:160
+capitalised word after the name, not on the list: type or role?	HeldTwo	1	selfbuild/tests/dyn/source_occurrences.lm2:135
+capitalised word after the name, not on the list: type or role?	Note1	1	selfbuild/tests/dyn/source_occurrences.lm2:318
+capitalised word after the name, not on the list: type or role?	Note2	1	selfbuild/tests/dyn/source_occurrences.lm2:322
+capitalised word after the name, not on the list: type or role?	FreeOnly	1	selfbuild/tests/dyn/unary_data_selection.lm2:51
+capitalised word after the name, not on the list: type or role?	Read	1	selfbuild/tests/dyn/written_path_form.lm2:19
+capitalised word after the name, not on the list: type or role?	Add	1	selfbuild/tests/graph/place_reference_launch.lm3:12
+capitalised word after the name, not on the list: type or role?	LibC	1	selfbuild/tests/lib/lib_owner.lm2:83
+capitalised word after the name, not on the list: type or role?	LibB	1	selfbuild/tests/lib/lib_owner.lm2:127
+capitalised word after the name, not on the list: type or role?	LibR	1	steps/witnesses/fix175-20261023/probes/probe_owner.lm2:14
+capitalised word after the name, not on the list: type or role?	Copy	1	steps/witnesses/fix264-20261103/records/probe-split_copy_scope.lm2:22
+capitalised word after the name, not on the list: type or role?	BelowD	1	steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280h_below.lm2:53
+capitalised word after the name, not on the list: type or role?	WritesChar	1	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ar_im_own_char.lm2:14
+capitalised word after the name, not on the list: type or role?	WritesCatch	1	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283as_im_own_catch.lm2:19
+capitalised word after the name, not on the list: type or role?	F	1	steps/witnesses/used-scope-20261020/declared-result-model98.lm2:41
+capitalised word after the name, not on the list: type or role?	Short	1	steps/witnesses/used-scope-20261020/receiving-hidden-synthetic-used-views.lm2:20
+capitalised word after the name, not on the list: type or role?	TopModel	1	steps/witnesses/used-scope-20261020/receiving-reference-copy-address.lm2:23
+double prefix @@: with a type (not in the table)	void	1696	dev/l2src_sandbox/l2_driver.lm2:274
+double prefix @@: with a type (not in the table)	int	369	dev/l2src_sandbox/l1_backend_state_helpers.lm2:184
+double prefix @@: with a type (not in the table)	char	152	dev/l2src_sandbox/l1_backend_state_helpers.lm2:168
+double prefix @@: with a type (not in the table)	c.Lmx	45	dev/l2src_sandbox/l2_driver.lm2:636
+double prefix @@: with a type (not in the table)	c.FILE	19	dev/l2src_sandbox/l2_frontend_alloc.lm2:247
+double prefix @@: with a type (not in the table)	c.LmP0Text	15	dev/l2src_sandbox/l1_backend_state_helpers.lm2:1184
+double prefix @@: with a type (not in the table)	Point	14	selfbuild/tests/dyn/free_graph_address.lm2:27
+double prefix @@: with a type (not in the table)	c.LmP0Structure	12	dev/l2src_sandbox/l2_frontend_context.lm2:206
+double prefix @@: with a type (not in the table)	c.LmP0Node	12	dev/l2src_sandbox/l2_frontend_context.lm2:563
+double prefix @@: with a type (not in the table)	c.L2SourceContainer	10	dev/l2src_sandbox/l2_frontend_coords.lm2:527
+double prefix @@: with a type (not in the table)	c.LmxArena	7	dev/l2src_sandbox/l2_driver.lm2:677
+double prefix @@: with a type (not in the table)	items	6	dev/mixa_sandbox/mixa_manager/mixa_audio_scan.lm2:54
+double prefix @@: with a type (not in the table)	lm_stg_convert_int_size_t	6	steps/witnesses/used-scope-20261020/application161-receive-values.lm2:23
+double prefix @@: with a type (not in the table)	size_t	5	dev/l2src_sandbox/l2_frontend_coords.lm2:1211
+double prefix @@: with a type (not in the table)	Model	5	dev/l2src_sandbox/tests/unit_address_reference_cell.lm2:21
+double prefix @@: with a type (not in the table)	fresh	5	dev/l2src_sandbox/tests/unit_sizeof_type_frame.lm2:23
+double prefix @@: with a type (not in the table)	Inner	5	selfbuild/tests/dyn/comma_boundary.lm2:13
+double prefix @@: with a type (not in the table)	c.L2ReferenceSource	3	dev/l2src_sandbox/l2_frontend_coords.lm2:188
+double prefix @@: with a type (not in the table)	c.L2HeadExpression	3	dev/l2src_sandbox/l2_frontend_types.lm2:969
+double prefix @@: with a type (not in the table)	c.L2PathFact	3	dev/l2src_sandbox/l2_frontend_values.lm2:816
+double prefix @@: with a type (not in the table)	c.LmxMergePair	3	dev/l2src_sandbox/lmx_merge_owned.lm2:1079
+double prefix @@: with a type (not in the table)	slot	3	dev/l2src_sandbox/tests/known_gap_prefix_load_live_chain.lm2:30
+double prefix @@: with a type (not in the table)	p8	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:18
+double prefix @@: with a type (not in the table)	p9	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:19
+double prefix @@: with a type (not in the table)	p10	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:20
+double prefix @@: with a type (not in the table)	p11	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:21
+double prefix @@: with a type (not in the table)	p12	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:22
+double prefix @@: with a type (not in the table)	p13	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:23
+double prefix @@: with a type (not in the table)	p14	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:24
+double prefix @@: with a type (not in the table)	p15	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:25
+double prefix @@: with a type (not in the table)	grown	3	dev/l2src_sandbox/tests/unit_sizeof_type_frame.lm2:24
+double prefix @@: with a type (not in the table)	owned	3	dev/l2src_sandbox/tests/unit_sizeof_type_frame.lm2:25
+double prefix @@: with a type (not in the table)	c.LmP0Field	2	dev/l2src_sandbox/l1_backend_state_helpers.lm2:102
+double prefix @@: with a type (not in the table)	c.LmxMsg	2	dev/l2src_sandbox/l2_driver.lm2:2787
+double prefix @@: with a type (not in the table)	c.L2ExpressionSite	2	dev/l2src_sandbox/l2_frontend_coords.lm2:468
+double prefix @@: with a type (not in the table)	c.VoidArray	2	dev/l2src_sandbox/lmx_implements.lm2:428
+double prefix @@: with a type (not in the table)	c.LmxThread	2	dev/l2src_sandbox/lmx_thread.lm2:566
+double prefix @@: with a type (not in the table)	c.LmP0Trailer	2	dev/l2src_sandbox/p0_parser.lm2:3121
+double prefix @@: with a type (not in the table)	keys	2	dev/l2src_sandbox/tests/library_sizeof_ptr_forms.lm2:19
+double prefix @@: with a type (not in the table)	c.LmxArray	2	dev/l2src_sandbox/tests/unit_address_array_descriptor.lm2:43
+double prefix @@: with a type (not in the table)	q	2	dev/l2src_sandbox/tests/unit_oc_null_literal_type.lm2:7
+double prefix @@: with a type (not in the table)	later	2	dev/l2src_sandbox/tests/unit_own_pointer_fields.lm2:14
+double prefix @@: with a type (not in the table)	pointer_address	2	dev/l2src_sandbox/tests/unit_own_pointer_fields.lm2:19
+double prefix @@: with a type (not in the table)	place	2	dev/l2src_sandbox/tests/unit_portable_reference_admission.lm2:19
+double prefix @@: with a type (not in the table)	owncell	2	dev/l2src_sandbox/tests/unit_portable_reference_formals.lm2:7
+double prefix @@: with a type (not in the table)	cell	2	dev/l2src_sandbox/tests/unit_portable_reference_places.lm2:8
+double prefix @@: with a type (not in the table)	target	2	dev/l2src_sandbox/tests/unit_rhs_void_double_refused.lm2:2
+double prefix @@: with a type (not in the table)	p	2	dev/l2src_sandbox/tests/unit_site_callsite_depth_refused.lm2:7
+double prefix @@: with a type (not in the table)	slots	2	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:155
+double prefix @@: with a type (not in the table)	c.WCHAR	2	tools/l2/lmxchild.lm2:56
+double prefix @@: with a type (not in the table)	c.void	2	tools/l2/lmxtool.lm2:365
+double prefix @@: with a type (not in the table)	c.LmxPost	1	dev/l2src_sandbox/l2_driver.lm2:2788
+double prefix @@: with a type (not in the table)	c.L2Declaration	1	dev/l2src_sandbox/l2_frontend_context.lm2:1092
+double prefix @@: with a type (not in the table)	c.L2ConstructionTemp	1	dev/l2src_sandbox/l2_frontend_coords.lm2:439
+double prefix @@: with a type (not in the table)	c.L2GraphField	1	dev/l2src_sandbox/l2_frontend_coords.lm2:622
+double prefix @@: with a type (not in the table)	c.LmP0Document	1	dev/l2src_sandbox/l2_frontend_types.lm2:1365
+double prefix @@: with a type (not in the table)	c.L2TypeContract	1	dev/l2src_sandbox/l2_frontend_values.lm2:482
+double prefix @@: with a type (not in the table)	c.L2OwnReuse	1	dev/l2src_sandbox/l2_frontend_views.lm2:243
+double prefix @@: with a type (not in the table)	c.LmxPool	1	dev/l2src_sandbox/lmx_arena.lm2:176
+double prefix @@: with a type (not in the table)	c.LmxArenaBlock	1	dev/l2src_sandbox/lmx_arena_blocks.lm2:61
+double prefix @@: with a type (not in the table)	c.LmxChunk	1	dev/l2src_sandbox/lmx_pool.lm2:681
+double prefix @@: with a type (not in the table)	p2	1	dev/l2src_sandbox/tests/unit_local_reference_contract_nested.lm2:7
+double prefix @@: with a type (not in the table)	shared	1	dev/l2src_sandbox/tests/unit_recv_hidden_opaque_depth_refused.lm2:10
+double prefix @@: with a type (not in the table)	cell2	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:26
+double prefix @@: with a type (not in the table)	cell3	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:27
+double prefix @@: with a type (not in the table)	pslots	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:283
+double prefix @@: with a type (not in the table)	aslots	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:284
+double prefix @@: with a type (not in the table)	excess	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:565
+double prefix @@: with a type (not in the table)	roots	1	dev/mixa_sandbox/mixa_manager/mixa_selection_walk.lm2:210
+double prefix @@: with a type (not in the table)	kept	1	dev/mixa_sandbox/mixa_manager/mixa_share_action.lm2:46
+double prefix @@: with a type (not in the table)	src	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:770
+double prefix @@: with a type (not in the table)	Other	1	selfbuild/tests/dyn/free_slot_rebind.lm2:35
+double prefix @@: with a type (not in the table)	double	1	selfbuild/tests/dyn/public_scalar_resolver.lm2:43
+double prefix @@: with a type (not in the table)	c.LmxIds	1	steps/witnesses/colon-refusal-20261111/records/probes/m8r-lmx_ids.lm2:190
+postfix in another context (not in the table)	c.LmxScalarABI@	17	dev/leaf_writer/opus/l1/tree1/src/l2src/lmx_graph.lm2:1517
+postfix type not on the concrete list	c.DevJson	281	tools/lmx_dev/native/data.lm2:51
+postfix type not on the concrete list	c.DevMember	133	tools/lmx_dev/native/data.lm2:85
+postfix type not on the concrete list	c.WCHAR	86	dev/script_ports/haiku/p01/app/check_coverage.lm2:587
+postfix type not on the concrete list	c.void	54	dev/script_ports/helper/p05/register_operator_depth_examples.lm2:885
+postfix type not on the concrete list	c.DevSection	19	tools/lmx_dev/native/spec.lm2:175
+postfix type not on the concrete list	c.LmxScalarLiteral	16	dev/leaf_writer/opus/l1/tree13/src/l2src/l2_graph_build.lm2:926
+postfix type not on the concrete list	c.DevEffective	9	tools/lmx_dev/native/runner.lm2:131
+postfix type not on the concrete list	c.DevMemory	6	tools/lmx_dev/native/data.lm2:5
+postfix type not on the concrete list	c.WIN32_FIND_DATAW	4	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:294
+postfix type not on the concrete list	c.DIR	3	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:587
+postfix type not on the concrete list	c.SECURITY_ATTRIBUTES	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:39
+postfix type not on the concrete list	c.STARTUPINFOW	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:40
+postfix type not on the concrete list	c.PROCESS_INFORMATION	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:41
+postfix type not on the concrete list	c.JOBOBJECT_BASIC_ACCOUNTING_INFORMATION	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:54
+postfix type not on the concrete list	c.LmxToolTimespec	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:527
+postfix type not on the concrete list	c.LmxToolDirent	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:588
+postfix type not on the concrete list	c.LmxToolStat	2	dev/structural_call/sonnet/s3/selfbuild/tools/lmxtool_methods.lm2:589
+postfix type not on the concrete list	c._Bool	2	selfbuild/tests/dyn/index_integer_value.lm2:334
+postfix type not on the concrete list	c.LmxFsStat	2	selfbuild/tools/os_filesystem.lm2:209
+postfix type not on the concrete list	c.BY_HANDLE_FILE_INFORMATION	1	selfbuild/tools/os_filesystem.lm2:82
+postfix type not on the concrete list	c.LmxFsDirent	1	selfbuild/tools/os_filesystem.lm2:229
+postfix type not on the concrete list	c.LmxPathStat	1	selfbuild/tools/os_paths.lm2:232
+postfix type not on the concrete list	c.DWORD	1	selfbuild/tools/os_windows_paths.lm2:187
+postfix type not on the concrete list	void	1	tools/lmx_dev/native/data.lm2:20
+postfix type not on the concrete list	c.DevRun	1	tools/lmx_dev/native/runner.lm2:740
+postfix type not on the concrete list	c.DevIndex	1	tools/lmx_dev/native/spec.lm2:590
+postfix with three @ (not in the table)	c.LmP0Node@@@	3090	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:291
+postfix with three @ (not in the table)	c.LmP0Text@@@	1514	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:290
+postfix with three @ (not in the table)	char@@@	458	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:483
+postfix with three @ (not in the table)	c.LmP0Document@@@	122	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:591
+postfix with three @ (not in the table)	c.L2GraphPlace@@@	90	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:3537
+postfix with three @ (not in the table)	c.L2UsePlanEdge@@@	74	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:15173
+postfix with three @ (not in the table)	int@@@	52	dev/pointer_forms/sonnet/src/l2src/l2_frontend_values.lm2:18
+postfix with three @ (not in the table)	c.Lmx@@@	44	dev/leaf_writer/haiku/l1_2_sites/src/l2src/lmx_walk_values.lm2:10314
+postfix with three @ (not in the table)	c.LmP0Frame@@@	26	dev/leaf_writer/opus/l1/gen13/src/l2src/l2_frontend_emit.lm2:14544
+postfix with three @ (not in the table)	c.LmP0Structure@@@	24	selfbuild/src/l2src/l2_frontend_context.lm2:667
+postfix with three @ (not in the table)	c.L2Declaration@@@	22	selfbuild/src/l2src/l2_frontend_context.lm2:1208
+postfix with three @ (not in the table)	size_t@@@	22	selfbuild/src/l2src/l2_frontend_core.lm2:353
+postfix with three @ (not in the table)	c.L2PathFact@@@	16	dev/pointer_forms/sonnet/src/l2src/l2_frontend_values.lm2:2155
+postfix with three @ (not in the table)	c.LmP0Field@@@	16	selfbuild/src/l2src/l2_frontend_context.lm2:687
+postfix with three @ (not in the table)	c.L2TypeContract@@@	12	selfbuild/src/l2src/l2_frontend_context.lm2:1206
+postfix with three @ (not in the table)	c.L2ApplicationSite@@@	8	selfbuild/src/l2src/l2_frontend_core.lm2:2102
+triple prefix @@@: (not in the table)	c.LmP0Node	132	dev/l2src_sandbox/l2_frontend_context.lm2:53
+triple prefix @@@: (not in the table)	c.LmP0Text	72	dev/l2src_sandbox/l2_frontend_alloc.lm2:108
+triple prefix @@@: (not in the table)	m_node_cell	29	dev/l2src_sandbox/l2_frontend_context.lm2:53
+triple prefix @@@: (not in the table)	own_decl_cell	21	dev/l2src_sandbox/l2_frontend_context.lm2:91
+triple prefix @@@: (not in the table)	own_name_cell	19	dev/l2src_sandbox/l2_frontend_context.lm2:383
+triple prefix @@@: (not in the table)	char	17	dev/l2src_sandbox/l2_driver.lm2:826
+triple prefix @@@: (not in the table)	own_host_cell	16	dev/l2src_sandbox/l2_frontend_context.lm2:92
+triple prefix @@@: (not in the table)	ns_at_cell	15	dev/l2src_sandbox/l2_frontend_context.lm2:54
+triple prefix @@@: (not in the table)	foreign_name_cell	15	dev/l2src_sandbox/l2_frontend_types.lm2:148
+triple prefix @@@: (not in the table)	m_body_cell	13	dev/l2src_sandbox/l2_frontend_context.lm2:316
+triple prefix @@@: (not in the table)	m_fn_cell	11	dev/l2src_sandbox/l2_frontend_values.lm2:9
+triple prefix @@@: (not in the table)	gargv_cell	10	dev/l2src_sandbox/l2_driver.lm2:826
+triple prefix @@@: (not in the table)	scope_at_cell	10	dev/l2src_sandbox/l2_frontend_context.lm2:407
+triple prefix @@@: (not in the table)	m_dn_cell	9	dev/l2src_sandbox/l2_frontend_context.lm2:135
+triple prefix @@@: (not in the table)	for_node_cell	8	dev/l2src_sandbox/l2_frontend_context.lm2:438
+triple prefix @@@: (not in the table)	int	7	dev/l2src_sandbox/l2_frontend_context.lm2:136
+triple prefix @@@: (not in the table)	void	6	dev/l2src_sandbox/l2_frontend_alloc.lm2:219
+triple prefix @@@: (not in the table)	c.LmP0Document	6	dev/l2src_sandbox/l2_frontend_context.lm2:11
+triple prefix @@@: (not in the table)	nsf_fname_cell	6	dev/l2src_sandbox/l2_frontend_coords.lm2:1090
+triple prefix @@@: (not in the table)	ns_name_cell	5	dev/l2src_sandbox/l2_frontend_coords.lm2:950
+triple prefix @@@: (not in the table)	pd_cell	5	dev/l2src_sandbox/l2_frontend_types.lm2:247
+triple prefix @@@: (not in the table)	part_doc_cell	4	dev/l2src_sandbox/l2_frontend_context.lm2:11
+triple prefix @@@: (not in the table)	m_name_cell	4	dev/l2src_sandbox/l2_frontend_context.lm2:226
+triple prefix @@@: (not in the table)	mrs_name_cell	4	dev/l2src_sandbox/l2_frontend_coords.lm2:1039
+triple prefix @@@: (not in the table)	bnd_mem_cell	3	dev/l2src_sandbox/l2_frontend_alloc.lm2:219
+triple prefix @@@: (not in the table)	m_dt_cell	3	dev/l2src_sandbox/l2_frontend_context.lm2:136
+triple prefix @@@: (not in the table)	c.LmP0Structure	3	dev/l2src_sandbox/l2_frontend_context.lm2:608
+triple prefix @@@: (not in the table)	for_stmt_cell	3	dev/l2src_sandbox/l2_frontend_context.lm2:1425
+triple prefix @@@: (not in the table)	mcap_name_cell	3	dev/l2src_sandbox/l2_frontend_context.lm2:1971
+triple prefix @@@: (not in the table)	rb_at_cell	3	dev/l2src_sandbox/l2_frontend_coords.lm2:88
+triple prefix @@@: (not in the table)	ebr_at_cell	3	dev/l2src_sandbox/l2_frontend_coords.lm2:775
+triple prefix @@@: (not in the table)	nsf_name_cell	3	dev/l2src_sandbox/l2_frontend_coords.lm2:1219
+triple prefix @@@: (not in the table)	m_ft_cell	3	dev/l2src_sandbox/l2_frontend_coords.lm2:1349
+triple prefix @@@: (not in the table)	c.int	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:26
+triple prefix @@@: (not in the table)	c.char	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:27
+triple prefix @@@: (not in the table)	c.short	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:28
+triple prefix @@@: (not in the table)	c.long	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:29
+triple prefix @@@: (not in the table)	c.float	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:30
+triple prefix @@@: (not in the table)	c.double	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:31
+triple prefix @@@: (not in the table)	c.unsigned	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:32
+triple prefix @@@: (not in the table)	c.signed	3	dev/l2src_sandbox/tests/unit_oc_types_above.lm2:33
+triple prefix @@@: (not in the table)	ppp	3	selfbuild/tests/dyn/free_graph_address.lm2:33
+triple prefix @@@: (not in the table)	cnt_cell	2	dev/l2src_sandbox/l2_frontend_alloc.lm2:108
+triple prefix @@@: (not in the table)	part_path_cell	2	dev/l2src_sandbox/l2_frontend_context.lm2:13
+triple prefix @@@: (not in the table)	nsf_source_cell	2	dev/l2src_sandbox/l2_frontend_coords.lm2:1218
+triple prefix @@@: (not in the table)	def_cell	2	dev/l2src_sandbox/l2_frontend_types.lm2:322
+triple prefix @@@: (not in the table)	snap_data_cell	2	dev/l2src_sandbox/l2_frontend_types.lm2:1354
+triple prefix @@@: (not in the table)	snap_doc_cell	2	dev/l2src_sandbox/l2_frontend_types.lm2:1356
+triple prefix @@@: (not in the table)	ns_def_node_cell	2	dev/l2src_sandbox/l2_frontend_views.lm2:89
+triple prefix @@@: (not in the table)	ns_def_body_cell	2	dev/l2src_sandbox/l2_frontend_views.lm2:97
+triple prefix @@@: (not in the table)	roots_cell	2	dev/l2src_sandbox/lmx_walk_values.lm2:4571
+triple prefix @@@: (not in the table)	c.Lmx	2	dev/l2src_sandbox/lmx_walk_values.lm2:4571
+triple prefix @@@: (not in the table)	p	2	dev/l2src_sandbox/tests/unit_address_array_depth_refused.lm2:5
+triple prefix @@@: (not in the table)	repeated	2	dev/test_migration/helper/batches/20/selfbuild/tests/graph/address_array_type_refs.lm3:8
+triple prefix @@@: (not in the table)	pargv_cell	1	dev/l2src_sandbox/l2_driver.lm2:3081
+triple prefix @@@: (not in the table)	ltx_cell	1	dev/l2src_sandbox/l2_frontend_alloc.lm2:262
+triple prefix @@@: (not in the table)	ml_nm_cell	1	dev/l2src_sandbox/l2_frontend_context.lm2:595
+triple prefix @@@: (not in the table)	bnd_body_cell	1	dev/l2src_sandbox/l2_frontend_context.lm2:608
+triple prefix @@@: (not in the table)	bnd_first_cell	1	dev/l2src_sandbox/l2_frontend_context.lm2:628
+triple prefix @@@: (not in the table)	c.LmP0Field	1	dev/l2src_sandbox/l2_frontend_context.lm2:628
+triple prefix @@@: (not in the table)	rb_model_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:89
+triple prefix @@@: (not in the table)	ab_at_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:118
+triple prefix @@@: (not in the table)	ab_contract_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:119
+triple prefix @@@: (not in the table)	c.L2TypeContract	1	dev/l2src_sandbox/l2_frontend_coords.lm2:119
+triple prefix @@@: (not in the table)	urm_at_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:148
+triple prefix @@@: (not in the table)	for_place_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:655
+triple prefix @@@: (not in the table)	c.L2GraphPlace	1	dev/l2src_sandbox/l2_frontend_coords.lm2:655
+triple prefix @@@: (not in the table)	ps_node_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:935
+triple prefix @@@: (not in the table)	ns_stmt_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:1067
+triple prefix @@@: (not in the table)	anc_nm_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:1515
+triple prefix @@@: (not in the table)	t7_at_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:1756
+triple prefix @@@: (not in the table)	mrs_type_cell	1	dev/l2src_sandbox/l2_frontend_coords.lm2:1801
+triple prefix @@@: (not in the table)	ml_cty_cell	1	dev/l2src_sandbox/l2_frontend_types.lm2:121
+triple prefix @@@: (not in the table)	sn_cell	1	dev/l2src_sandbox/l2_frontend_types.lm2:1071
+triple prefix @@@: (not in the table)	snap_path_cell	1	dev/l2src_sandbox/l2_frontend_types.lm2:1352
+triple prefix @@@: (not in the table)	mad_suppressed_trailer_cell	1	dev/l2src_sandbox/l2_frontend_views.lm2:66
+triple prefix @@@: (not in the table)	c.LmP0Frame	1	dev/l2src_sandbox/l2_frontend_views.lm2:66
+triple prefix @@@: (not in the table)	deep	1	dev/l2src_sandbox/tests/graph_shape_ns_source_pointer_depth3.lm2:3
+triple prefix @@@: (not in the table)	outer	1	dev/l2src_sandbox/tests/unit_array_typed_pointer_backing.lm2:25
+triple prefix @@@: (not in the table)	other	1	dev/pointer_forms/sonnet/controls/programs/D09_same_type.lm3:8
+type before the name (@: T name)	char kind	58	dev/l2src_sandbox/tests/unit_portable_reference_convert_table.lm2:4
+type before the name (@: T name)	char receiver	56	dev/l2src_sandbox/tests/unit_portable_reference_convert_table.lm2:4
+type before the name (@: T name)	char impl	56	dev/l2src_sandbox/tests/unit_portable_reference_convert_table.lm2:4
+type before the name (@: T name)	int p	41	dev/l2src_sandbox/tests/unit_address_array_int_refused.lm2:3
+type before the name (@: T name)	char c0	13	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:9
+type before the name (@: T name)	char c1	13	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:9
+type before the name (@: T name)	char q	11	dev/l2src_sandbox/tests/unit_ccall_value_expr.lm2:22
+type before the name (@: T name)	char p	10	dev/l2src_sandbox/tests/unit_address_array_char_refused.lm2:3
+type before the name (@: T name)	c.LmP0Text x	10	dev/l2src_sandbox/tests/unit_c_member_len.lm2:10
+type before the name (@: T name)	char d	10	dev/mixa_sandbox/mixa_manager/mixa_audio.lm2:29
+type before the name (@: T name)	c.LmP0Document document	8	dev/l2src_sandbox/printTree.lm2:17
+type before the name (@: T name)	c.LmOwnPtrStack stack	8	dev/l2src_sandbox/tests/repro_fnptr_value.lm2:29
+type before the name (@: T name)	char pointer	7	dev/l2src_sandbox/tests/unit_pointer_char_depth_refused.lm2:1
+type before the name (@: T name)	char a	7	dev/l2src_sandbox/tests/unit_s7_part_tbl_runtime_refused_part.lm2:5
+type before the name (@: T name)	unsigned scratch	6	dev/l2src_sandbox/tests/unit_ptr_local_scope.lm2:2
+type before the name (@: T name)	char buf	6	dev/mixa_sandbox/mixa_manager/mixa_app_path.lm2:45
+type before the name (@: T name)	int first	5	dev/l2src_sandbox/tests/unit_own_pointer_fields.lm2:1
+type before the name (@: T name)	char left	5	dev/l2src_sandbox/tests/unit_portable_reference_arrays.lm2:4
+type before the name (@: T name)	char right	5	dev/l2src_sandbox/tests/unit_portable_reference_arrays.lm2:5
+type before the name (@: T name)	int actual	5	dev/l2src_sandbox/tests/unit_portable_reference_formals.lm2:21
+type before the name (@: T name)	void h	5	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1038
+type before the name (@: T name)	char value	5	tests/parser/imported/01-old-worked/tests/fixtures/registry_view_parity_base.lm2:4
+type before the name (@: T name)	void buf	4	dev/l2src_sandbox/tests/entry_index.lm2:15
+type before the name (@: T name)	c.LmP0Document d	4	dev/l2src_sandbox/tests/unit_c_member_twohop.lm2:9
+type before the name (@: T name)	int pointer	4	dev/l2src_sandbox/tests/unit_pointer_int_from_char_refused.lm2:2
+type before the name (@: T name)	char dump	3	dev/l2src_sandbox/printTree.lm2:19
+type before the name (@: T name)	void q	3	dev/l2src_sandbox/tests/unit_admit_dynamic_actual_catch.lm2:43
+type before the name (@: T name)	int wrong	3	dev/l2src_sandbox/tests/unit_array_element_pointer_depth_refused.lm2:3
+type before the name (@: T name)	void c	3	dev/l2src_sandbox/tests/unit_fnptr_call_args_forms.lm2:6
+type before the name (@: T name)	char copy	3	dev/l2src_sandbox/tests/unit_lm_own_actual_span.lm2:14
+type before the name (@: T name)	int before	3	dev/l2src_sandbox/tests/unit_portable_reference_store_order.lm2:7
+type before the name (@: T name)	char b	3	dev/l2src_sandbox/tests/unit_s7_tbl_named_table.lm2:6
+type before the name (@: T name)	void old	3	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:118
+type before the name (@: T name)	char s	3	dev/mixa_sandbox/mixa_manager/mixa_draw.lm2:295
+type before the name (@: T name)	unsigned pcount	3	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:481
+type before the name (@: T name)	int q	3	l2src/tests/unit_addr_own_array_arith.lm2:10
+type before the name (@: T name)	char middle	3	tests/parser/imported/01-old-worked/tests/fixtures/registry_view_parity_base.lm2:42
+type before the name (@: T name)	c.LmP0Structure structure	2	dev/l2src_sandbox/parser_alloc_port.lm2:39
+type before the name (@: T name)	c.LmP0Frame frame	2	dev/l2src_sandbox/parser_alloc_port.lm2:48
+type before the name (@: T name)	c.LmP0Node nd	2	dev/l2src_sandbox/parser_alloc_port.lm2:63
+type before the name (@: T name)	c.LmP0Text result	2	dev/l2src_sandbox/parser_text_heap.lm2:6
+type before the name (@: T name)	char usage	2	dev/l2src_sandbox/tests/entry_immut.lm2:2
+type before the name (@: T name)	unsigned cell	2	dev/l2src_sandbox/tests/known_gap_prefix_load_live_chain.lm2:29
+type before the name (@: T name)	c.FILE f	2	dev/l2src_sandbox/tests/unit_addr_raw_c_door.lm2:8
+type before the name (@: T name)	c.LmP0Diagnostic diag	2	dev/l2src_sandbox/tests/unit_c_member_twohop.lm2:10
+type before the name (@: T name)	void a	2	dev/l2src_sandbox/tests/unit_fnptr_call_args_forms.lm2:4
+type before the name (@: T name)	void b	2	dev/l2src_sandbox/tests/unit_fnptr_call_args_forms.lm2:5
+type before the name (@: T name)	c.LmP0Text formal	2	dev/l2src_sandbox/tests/unit_formal_slot_disjoint.lm2:1
+type before the name (@: T name)	c.LmP0Text local	2	dev/l2src_sandbox/tests/unit_formal_slot_disjoint.lm2:2
+type before the name (@: T name)	void k	2	dev/l2src_sandbox/tests/unit_held_call_bare_name_occurrence.lm2:31
+type before the name (@: T name)	c.LmP0IndentStack stack	2	dev/l2src_sandbox/tests/unit_indent_stack_field_index.lm2:23
+type before the name (@: T name)	int cells	2	dev/l2src_sandbox/tests/unit_lm_own_actual_span.lm2:25
+type before the name (@: T name)	int r	2	dev/l2src_sandbox/tests/unit_local_reference_contract_nested.lm2:6
+type before the name (@: T name)	int ph	2	dev/l2src_sandbox/tests/unit_named_until_canonical_copy.lm2:15
+type before the name (@: T name)	int ps	2	dev/l2src_sandbox/tests/unit_named_until_canonical_copy.lm2:21
+type before the name (@: T name)	int pr	2	dev/l2src_sandbox/tests/unit_named_until_canonical_copy.lm2:26
+type before the name (@: T name)	int pn	2	dev/l2src_sandbox/tests/unit_ns_ref_field_general.lm2:24
+type before the name (@: T name)	int count_address	2	dev/l2src_sandbox/tests/unit_own_pointer_fields.lm2:18
+type before the name (@: T name)	void flat	2	dev/l2src_sandbox/tests/unit_portable_reference_descriptors.lm2:8
+type before the name (@: T name)	void frame	2	dev/l2src_sandbox/tests/unit_portable_reference_descriptors.lm2:9
+type before the name (@: T name)	int next	2	dev/l2src_sandbox/tests/unit_portable_reference_formals.lm2:10
+type before the name (@: T name)	unsigned old	2	dev/l2src_sandbox/tests/unit_ptr_grow.lm2:9
+type before the name (@: T name)	unsigned grown	2	dev/l2src_sandbox/tests/unit_ptr_grow.lm2:10
+type before the name (@: T name)	void scratch	2	dev/l2src_sandbox/tests/unit_ptr_local_scope.lm2:9
+type before the name (@: T name)	c.LmP0Text t	2	dev/l2src_sandbox/tests/unit_raw_root_c_control_compound.lm2:5
+type before the name (@: T name)	char note	2	dev/l2src_sandbox/tests/unit_s7_conv_extra_table.lm2:6
+type before the name (@: T name)	char note1	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note2	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note3	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note4	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note5	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note6	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note7	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note8	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note9	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note10	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note11	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note12	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note13	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note14	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note15	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note16	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note17	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note18	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note19	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note20	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note21	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note22	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note23	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note24	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note25	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note26	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char note27	2	dev/l2src_sandbox/tests/unit_s7_conv_wide_table.lm2:8
+type before the name (@: T name)	char c2	2	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c3	2	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c4	2	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	size_t cells	2	dev/l2src_sandbox/tests/unit_sizeof_element.lm2:9
+type before the name (@: T name)	ulong p	2	dev/l2src_sandbox/tests/unit_ulong_ptr_local.lm2:6
+type before the name (@: T name)	unsigned p	2	dev/l2src_sandbox/tests/unit_unsigned_ptr.lm2:4
+type before the name (@: T name)	void hfile	2	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:285
+type before the name (@: T name)	char data	2	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:316
+type before the name (@: T name)	char text	2	dev/mixa_sandbox/mixa_manager/mixa_app_win32.lm2:496
+type before the name (@: T name)	void hdc_win	2	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:303
+type before the name (@: T name)	void hwnd	2	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:454
+type before the name (@: T name)	void p	2	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1039
+type before the name (@: T name)	char p2	2	dev/mixa_sandbox/mixa_manager/mixa_console_window.lm2:188
+type before the name (@: T name)	char dst	2	dev/mixa_sandbox/mixa_manager/mixa_copy.lm2:204
+type before the name (@: T name)	char adup	2	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:198
+type before the name (@: T name)	char path	2	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:355
+type before the name (@: T name)	char cur	2	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:534
+type before the name (@: T name)	char ti	2	dev/mixa_sandbox/mixa_manager/mixa_share.lm2:153
+type before the name (@: T name)	unsigned ptrust	2	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:498
+type before the name (@: T name)	char phas	2	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:527
+type before the name (@: T name)	void hstr_class	2	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:870
+type before the name (@: T name)	char name	2	dev/mixa_sandbox/mixa_manager/mixa_shell.lm2:30
+type before the name (@: T name)	int ptr	1	dev/l2src_sandbox/tests/unit_at_flat_type_first_refused.lm2:2
+type before the name (@: T name)	size_t p	1	dev/l2src_sandbox/tests/unit_decl_one_value_prim_refused.lm2:7
+type before the name (@: T name)	size_t pxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	1	dev/l2src_sandbox/tests/unit_exprtext_deref_name.lm2:6
+type before the name (@: T name)	void got	1	dev/l2src_sandbox/tests/unit_exprtext_fnptr.lm2:14
+type before the name (@: T name)	c.LmP0Field head	1	dev/l2src_sandbox/tests/unit_exprtext_raw_path.lm2:17
+type before the name (@: T name)	c.LmP0Field cur	1	dev/l2src_sandbox/tests/unit_exprtext_raw_path.lm2:18
+type before the name (@: T name)	c.LmP0Field nxt	1	dev/l2src_sandbox/tests/unit_exprtext_raw_path.lm2:19
+type before the name (@: T name)	c.LmP0Field kept	1	dev/l2src_sandbox/tests/unit_exprtext_raw_path.lm2:20
+type before the name (@: T name)	void m	1	dev/l2src_sandbox/tests/unit_held_call_bare_name_occurrence.lm2:32
+type before the name (@: T name)	void rk	1	dev/l2src_sandbox/tests/unit_held_call_bare_name_occurrence.lm2:46
+type before the name (@: T name)	void rm	1	dev/l2src_sandbox/tests/unit_held_call_bare_name_occurrence.lm2:47
+type before the name (@: T name)	int prebound	1	dev/l2src_sandbox/tests/unit_indexed_expression_span.lm2:30
+type before the name (@: T name)	int pv	1	dev/l2src_sandbox/tests/unit_named_until_canonical_copy.lm2:16
+type before the name (@: T name)	char other	1	dev/l2src_sandbox/tests/unit_pointer_char_depth_refused.lm2:2
+type before the name (@: T name)	void erased	1	dev/l2src_sandbox/tests/unit_portable_reference_arrays.lm2:20
+type before the name (@: T name)	int target	1	dev/l2src_sandbox/tests/unit_portable_reference_convert.lm2:9
+type before the name (@: T name)	void held	1	dev/l2src_sandbox/tests/unit_portable_reference_places.lm2:9
+type before the name (@: T name)	void samecell	1	dev/l2src_sandbox/tests/unit_portable_reference_places.lm2:31
+type before the name (@: T name)	int selected	1	dev/l2src_sandbox/tests/unit_portable_reference_spans.lm2:23
+type before the name (@: T name)	void value	1	dev/l2src_sandbox/tests/unit_portable_reference_values.lm2:6
+type before the name (@: T name)	void place	1	dev/l2src_sandbox/tests/unit_portable_reference_values.lm2:7
+type before the name (@: T name)	int row	1	dev/l2src_sandbox/tests/unit_raw_pointer_index_chain.lm2:9
+type before the name (@: T name)	void shared	1	dev/l2src_sandbox/tests/unit_recv_hidden_opaque_typed.lm2:21
+type before the name (@: T name)	void wrong	1	dev/l2src_sandbox/tests/unit_reference_callable_result_refused.lm2:4
+type before the name (@: T name)	void observed	1	dev/l2src_sandbox/tests/unit_rhs_fnptr_checkpoint.lm2:7
+type before the name (@: T name)	void first	1	dev/l2src_sandbox/tests/unit_rhs_fnptr_result.lm2:5
+type before the name (@: T name)	void second	1	dev/l2src_sandbox/tests/unit_rhs_fnptr_result.lm2:6
+type before the name (@: T name)	void third	1	dev/l2src_sandbox/tests/unit_rhs_fnptr_result.lm2:8
+type before the name (@: T name)	void empty	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:7
+type before the name (@: T name)	void literal	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:10
+type before the name (@: T name)	int ip	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:22
+type before the name (@: T name)	size_t sp	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:23
+type before the name (@: T name)	void opaque	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:25
+type before the name (@: T name)	c.LmP0Text text	1	dev/l2src_sandbox/tests/unit_rhs_pointer_contract.lm2:35
+type before the name (@: T name)	char sizeof	1	dev/l2src_sandbox/tests/unit_rn_char_pointer_refused.lm2:6
+type before the name (@: T name)	char c5	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c6	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c7	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c8	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c9	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c10	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c11	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c12	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c13	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c14	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c15	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c16	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c17	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c18	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c19	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c20	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c21	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c22	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c23	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c24	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c25	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c26	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c27	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c28	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c29	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c30	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c31	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c32	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c33	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c34	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c35	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c36	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c37	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c38	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c39	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c40	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c41	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c42	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c43	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c44	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c45	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c46	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c47	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c48	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c49	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c50	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c51	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c52	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c53	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c54	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c55	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c56	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c57	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c58	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c59	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c60	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c61	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c62	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c63	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c64	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c65	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c66	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c67	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c68	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c69	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c70	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c71	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c72	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c73	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c74	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c75	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c76	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c77	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c78	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c79	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c80	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c81	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c82	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c83	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c84	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c85	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c86	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c87	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c88	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c89	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c90	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c91	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c92	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c93	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c94	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c95	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c96	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c97	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c98	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c99	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c100	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c101	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c102	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c103	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c104	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c105	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c106	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c107	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c108	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c109	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c110	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c111	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c112	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c113	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c114	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c115	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c116	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c117	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c118	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c119	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c120	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c121	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c122	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c123	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c124	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c125	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c126	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c127	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c128	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	char c129	1	dev/l2src_sandbox/tests/unit_s7_tbl_many_part.lm2:99
+type before the name (@: T name)	int i	1	dev/l2src_sandbox/tests/unit_site_for_initializer.lm2:8
+type before the name (@: T name)	c.LmP0Text doc	1	dev/l2src_sandbox/tests/unit_site_foreign_index.lm2:6
+type before the name (@: T name)	c.LmP0Text first	1	dev/l2src_sandbox/tests/unit_site_foreign_index.lm2:10
+type before the name (@: T name)	c.LmP0Text second	1	dev/l2src_sandbox/tests/unit_site_foreign_index.lm2:11
+type before the name (@: T name)	int direct	1	dev/l2src_sandbox/tests/unit_site_hidden_pointer.lm2:11
+type before the name (@: T name)	int forwarded	1	dev/l2src_sandbox/tests/unit_site_hidden_pointer.lm2:12
+type before the name (@: T name)	int original	1	dev/l2src_sandbox/tests/unit_site_initializer.lm2:11
+type before the name (@: T name)	int physical	1	dev/l2src_sandbox/tests/unit_site_layout_host_path.lm2:17
+type before the name (@: T name)	int address	1	dev/l2src_sandbox/tests/unit_site_layout_own_path.lm2:9
+type before the name (@: T name)	char address	1	dev/l2src_sandbox/tests/unit_site_name_projection.lm2:11
+type before the name (@: T name)	int second	1	dev/l2src_sandbox/tests/unit_site_part_repeat.lm2:12
+type before the name (@: T name)	int placeppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp	1	dev/l2src_sandbox/tests/unit_sizeof_long_name.lm2:8
+type before the name (@: T name)	char extract_text	1	dev/mixa_sandbox/mixa_manager/mixa_app_controller.lm2:330
+type before the name (@: T name)	char block	1	dev/mixa_sandbox/mixa_manager/mixa_backend_headless.lm2:241
+type before the name (@: T name)	void best_font	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:162
+type before the name (@: T name)	void cand	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:163
+type before the name (@: T name)	void hdc_mem	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:304
+type before the name (@: T name)	void hbmp	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:305
+type before the name (@: T name)	void ppv	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:307
+type before the name (@: T name)	void bits	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:308
+type before the name (@: T name)	void old_hdc	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:361
+type before the name (@: T name)	void old_bmp	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:362
+type before the name (@: T name)	void old_old	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:363
+type before the name (@: T name)	void hinst	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:453
+type before the name (@: T name)	void hdc_glyph	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:455
+type before the name (@: T name)	void font_text	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:456
+type before the name (@: T name)	void font_upper	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:457
+type before the name (@: T name)	void font_pointer	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:458
+type before the name (@: T name)	void font	1	dev/mixa_sandbox/mixa_manager/mixa_backend_win32.lm2:1179
+type before the name (@: T name)	unsigned fresh	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline.lm2:48
+type before the name (@: T name)	char marker	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:52
+type before the name (@: T name)	char wrapper_cmd	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:54
+type before the name (@: T name)	char echo_buf	1	dev/mixa_sandbox/mixa_manager/mixa_cmdline_dispatch.lm2:130
+type before the name (@: T name)	size_t ring	1	dev/mixa_sandbox/mixa_manager/mixa_console_window.lm2:175
+type before the name (@: T name)	char popped	1	dev/mixa_sandbox/mixa_manager/mixa_copy.lm2:292
+type before the name (@: T name)	void hfind	1	dev/mixa_sandbox/mixa_manager/mixa_dir_win32.lm2:234
+type before the name (@: T name)	char fresh_dir	1	dev/mixa_sandbox/mixa_manager/mixa_file_manager.lm2:297
+type before the name (@: T name)	char root_copy	1	dev/mixa_sandbox/mixa_manager/mixa_file_manager.lm2:327
+type before the name (@: T name)	char dest	1	dev/mixa_sandbox/mixa_manager/mixa_fm_copy.lm2:52
+type before the name (@: T name)	char fresh	1	dev/mixa_sandbox/mixa_manager/mixa_process_marker.lm2:66
+type before the name (@: T name)	char body	1	dev/mixa_sandbox/mixa_manager/mixa_process_marker.lm2:276
+type before the name (@: T name)	char full_utf8	1	dev/mixa_sandbox/mixa_manager/mixa_process_marker.lm2:282
+type before the name (@: T name)	char cmdbuf	1	dev/mixa_sandbox/mixa_manager/mixa_process_marker.lm2:283
+type before the name (@: T name)	char shell_cmd	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:108
+type before the name (@: T name)	void out_read	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:114
+type before the name (@: T name)	void out_write	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:115
+type before the name (@: T name)	void in_read	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:116
+type before the name (@: T name)	void in_write	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:117
+type before the name (@: T name)	void job	1	dev/mixa_sandbox/mixa_manager/mixa_process_win32.lm2:122
+type before the name (@: T name)	char dup	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:156
+type before the name (@: T name)	char pdup	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:285
+type before the name (@: T name)	char from	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:356
+type before the name (@: T name)	char anew	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:447
+type before the name (@: T name)	char top	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:512
+type before the name (@: T name)	char lower	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:513
+type before the name (@: T name)	char found	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:535
+type before the name (@: T name)	char cover	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:668
+type before the name (@: T name)	char cover_copy	1	dev/mixa_sandbox/mixa_manager/mixa_selection.lm2:669
+type before the name (@: T name)	char full	1	dev/mixa_sandbox/mixa_manager/mixa_selection_walk.lm2:90
+type before the name (@: T name)	char t	1	dev/mixa_sandbox/mixa_manager/mixa_share.lm2:152
+type before the name (@: T name)	int fc	1	dev/mixa_sandbox/mixa_manager/mixa_share.lm2:370
+type before the name (@: T name)	void g_mixa_storage_item_last_package	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:353
+type before the name (@: T name)	void statics	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:869
+type before the name (@: T name)	void hpath	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:873
+type before the name (@: T name)	void file_op	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:874
+type before the name (@: T name)	void file	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:988
+type before the name (@: T name)	void item	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:989
+type before the name (@: T name)	void iterable	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:991
+type before the name (@: T name)	void saved_package	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:992
+type before the name (@: T name)	void request_obj	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1208
+type before the name (@: T name)	void package	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1209
+type before the name (@: T name)	void props	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1210
+type before the name (@: T name)	void htext	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1211
+type before the name (@: T name)	void htitle	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1212
+type before the name (@: T name)	void interop	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1431
+type before the name (@: T name)	void mgr	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1432
+type before the name (@: T name)	void async_info	1	dev/mixa_sandbox/mixa_manager/mixa_share_win32.lm2:1622
+type before the name (@: T name)	char c	1	l2src/tests/unit_slots6.lm2:4
+type before the name (@: T name)	char e	1	l2src/tests/unit_slots6.lm2:6
+type before the name (@: T name)	char f	1	l2src/tests/unit_slots6.lm2:7
+type before the name (@: T name)	void reusable	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:16
+type before the name (@: T name)	void registryA	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:20
+type before the name (@: T name)	void registryB	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:21
+type before the name (@: T name)	char dumpB	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:22
+type before the name (@: T name)	char kindName	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:23

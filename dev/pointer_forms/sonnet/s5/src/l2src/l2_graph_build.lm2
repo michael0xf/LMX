@@ -1197,21 +1197,18 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
     return: reference
 end: lm_graph_literal_type
 
-# 1 when source is a computed TYPE: adjacent pieces, prefix levels, then one base word or nothing after `@`, with at
-# least one count or size that is not a literal (lm_p0_type_level, the one reading). rejected[0] is 1 without memory.
-fn: lm_graph_computed_chain (@c.LmP0Structure: source; @int: rejected) int
+# 1 when source is a written TYPE the build does not compose: adjacent pieces, prefix levels, then one base word or
+# nothing after `@` -- a computed count or size, or a program name as the base (lm_p0_type_level, the one reading).
+fn: lm_graph_pieces_chain (@c.LmP0Structure: source) int
     @c.LmP0Field: field lm_graph_next_active(lm_graph_p0_first(source))
     @c.LmP0Field: each field
     @c.LmP0Field: next 0
     @c.LmP0Node: operand 0
     @c.LmP0Node: item 0
-    @size_t: held 0
     size_t: depth 0U
     size_t: n 0U
     int: array_chain 0
     int: kind 0
-    int: number 0
-    int: computed 0
     while: each != 0
         next := lm_graph_next_active(lm_graph_p0_next(each))
         if: next != 0 && lm_graph_type_adjacent(lm_graph_p0_value(each), lm_graph_p0_value(next)) = 0
@@ -1223,23 +1220,10 @@ fn: lm_graph_computed_chain (@c.LmP0Structure: source; @int: rejected) int
         if: c.lm_p0_type_level(field, @ array_chain, @ kind, @ depth, @ operand, @ next) = 0
             break
         ---
-        if: operand != 0
-            held := 0
-            if: kind = c.LM_P0_TYPE_RANK && lm_graph_literal_sizes(operand, @ held, rejected) != 0U
-                c.free((cast: (@) held))
-            else:
-                if: lm_graph_literal_operand(operand, @ number) = 0
-                    computed := 1
-                ---
-            ---
-            if: rejected[0] != 0
-                return: 0
-            ---
-        ---
         n := n + 1U
         field := next
     ---
-    if: n = 0U || computed = 0
+    if: n = 0U
         return: 0
     ---
     if: field = 0
@@ -1247,7 +1231,7 @@ fn: lm_graph_computed_chain (@c.LmP0Structure: source; @int: rejected) int
     ---
     item := lm_graph_p0_value(field)
     return: (cast: (int) (lm_graph_next_active(lm_graph_p0_next(field)) = 0 && item\kind = c.LM_P0_NODE_ATOM))
-end: lm_graph_computed_chain
+end: lm_graph_pieces_chain
 
 # A written square group of a TYPE: the Structure its fields build, as a record of the description of square brackets
 # (an empty one included).
@@ -1273,9 +1257,10 @@ fn: lm_graph_build_square (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Node@: nd; @@: o
     return: 0
 end: lm_graph_build_square
 
-# A computed TYPE: the record of its written pieces, each as the source wrote it -- a word (`@`, `[]`, the base), a
-# round group as an ordinary Structure, a square group as its record. The execution that reaches it composes the
-# TypeRef; the record never changes.
+# A TYPE the build does not compose: the record of its written pieces, each as the source wrote it -- a word (`@`, the
+# base), a round group as an ordinary Structure, a square group as its record. Publish composes the TypeRef of a
+# program-name base with a ready or no value; the execution that reaches it composes the rest. The record never
+# changes.
 fn: lm_graph_computed_type (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: source; @@: out) int
     c.Lmx@: description c.lmx_types_computed_type(g\arena)
     size_t: n lm_graph_count_active(source)
@@ -1304,8 +1289,8 @@ fn: lm_graph_computed_type (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: sou
 end: lm_graph_computed_type
 
 # The TypeRef of a written TYPE: composed at build when every count and size is a literal and the base a word of the
-# language; the record of its pieces for a computed one; 0 for another written head -- a model base waits for the
-# consumer, a VALUE keeps its reading. rejected[0] is the status of a failed construction.
+# language; the record of its pieces for a computed count or a program-name base; 0 for a head that is no TYPE -- a
+# VALUE keeps its reading. rejected[0] is the status of a failed construction.
 fn: lm_graph_build_type_reference (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: source; int@: rejected) c.Lmx@
     rejected[0] := 0
     if: source = 0
@@ -1330,7 +1315,7 @@ fn: lm_graph_build_type_reference (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structur
             return: c.lmx_types_reference(g\arena, c.LMX_TYPE_CHAR)
         ---
     ---
-    if: lm_graph_computed_chain(source, rejected) = 0
+    if: lm_graph_pieces_chain(source) = 0
         return: 0
     ---
     @: computed void 0
@@ -1456,11 +1441,9 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
             ---
         ---
     ---
-    # A declaration with a computed head: the application of the computed TYPE record to the written name and values.
+    # A declaration with a head the build does not compose: the application of the record of its pieces to the written
+    # name and values -- the carrier publish replaces for a program-name base with a ready or no value.
     if: c.lmx_graph_record_class(g, (cast: (@) reference)) = c.LMX_TYPE_CTOR_COMPUTED
-        if: name = 0
-            return: 2
-        ---
         return: lm_graph_declared_application(g, parent, scope, (cast: (@) reference), lm_graph_p0_body(frame), out)
     ---
     # A base of char engages the construction of an array only for a written square literal: without one the Frame is

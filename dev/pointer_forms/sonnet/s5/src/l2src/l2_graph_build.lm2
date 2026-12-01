@@ -1037,8 +1037,8 @@ fn: lm_graph_literal_operand (@c.LmP0Node: region; @int: out) int
     return: lm_graph_int_literal(lm_graph_p0_atom(item), out)
 end: lm_graph_literal_operand
 
-# A fully literal TYPE -- every count and size a number literal -- whose base is a catalog row or c.X, any (a chain
-# ending in `@`) or a one-member group of such is composed at build from the one P0 reading (lm_p0_type_level), the
+# A fully literal TYPE -- every count and size a number literal -- whose base is a catalog row or c.X, or any (a chain
+# ending in `@`), is composed at build from the one P0 reading (lm_p0_type_level), the
 # innermost level first. 0 when source is no such TYPE: the caller goes on (a computed TYPE and a model base wait for
 # their own step; a VALUE keeps its reading). rejected[0] is 1 without memory.
 fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejected) @(c.Lmx)
@@ -1047,7 +1047,6 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
     @c.LmP0Field: next 0
     @c.LmP0Node: operand 0
     @c.LmP0Node: item 0
-    @c.LmP0Structure: group 0
     size_t: count lm_graph_count_active(source)
     size_t: n 0U
     size_t: i 0U
@@ -1112,24 +1111,6 @@ fn: lm_graph_literal_type (@c.LmxGraph: g; @c.LmP0Structure: source; @int: rejec
         ---
         if: fits != 0 && item\kind = c.LM_P0_NODE_ATOM
             reference := c.lmx_graph_row_description(g, lm_graph_p0_name_word(lm_graph_p0_atom(item)))
-        ---
-        if: fits != 0 && item\kind = c.LM_P0_NODE_STRUCTURE && (item\flags & c.LM_P0_NODE_SQUARE) = 0U
-            # a grouped base is the requirement the group writes: today a group of one member
-            group := lm_graph_p0_structure(item)
-            if: lm_graph_count_active(group) = 1U
-                item := lm_graph_p0_value(lm_graph_next_active(lm_graph_p0_first(group)))
-                if: item\kind = c.LM_P0_NODE_ATOM
-                    reference := c.lmx_graph_row_description(g, lm_graph_p0_name_word(lm_graph_p0_atom(item)))
-                ---
-            else:
-                reference := lm_graph_literal_type(g, group, rejected)
-            ---
-            if: reference != 0
-                reference := c.lmx_types_group_description(g\arena, @ reference, 1U)
-                if: reference = 0
-                    rejected[0] := 1
-                ---
-            ---
         ---
         if: reference = 0
             fits := 0

@@ -308,16 +308,6 @@ fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: 
         ---
         c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_model_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
     ---
-    if: kind = c.LMX_TYPE_CTOR_GROUP
-        # today the builder writes groups of one member
-        if: count != 1U || fields\size != 2U
-            return: 2
-        ---
-        if: lm_graph_emit_node(g, f, slots[1], map, next, @ target) != 0 || target = 0U
-            return: 2
-        ---
-        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_group_description(arena, (cast: (@@: Lmx) (@ l2_gv%zu)), 1U))\n", id, target)
-    ---
     if: kind = c.LMX_TYPE_CTOR_NONE
         row := c.lmx_types_row_of(description)
         held := (cast: (@c.Lmx) slots[0])

@@ -1301,7 +1301,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("define: LMX_TYPE_CTOR_POINTER 2\ndefine: LMX_TYPE_CTOR_UNINIT 3\n", f) < 0
         return: 1
-    if: c.fputs("define: LMX_TYPE_CTOR_MODEL 4\ndefine: LMX_TYPE_CTOR_GROUP 5\n", f) < 0
+    if: c.fputs("define: LMX_TYPE_CTOR_MODEL 4\n", f) < 0
         return: 1
     if: c.fputs("define: LMX_TYPE_CTOR_COMPUTED 6\ndefine: LMX_TYPE_CTOR_DECLARATION 7\n\n", f) < 0
         return: 1
@@ -1327,11 +1327,11 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("# pointer's depth, an array's rank or a group's member count, the extents, the canonical\n", f) < 0
         return: 1
-    if: c.fputs("# element (a model row: the model), a group's members; for a model row the arena that\n", f) < 0
+    if: c.fputs("# element (a model row: the model); for a model row the arena that\n", f) < 0
         return: 1
     if: c.fputs("# holds its model and the code number it was made at.\n", f) < 0
         return: 1
-    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    int: ctor\n    size_t: depth\n    size_t: rank\n    @: size_t axes\n    @: Lmx element\n    @@: Lmx members\n    @: LmxArena holder\n    int: since\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRefRow retired_refs\n    size_t: open_axis\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
+    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    int: ctor\n    size_t: depth\n    size_t: rank\n    @: size_t axes\n    @: Lmx element\n    @: LmxArena holder\n    int: since\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRefRow retired_refs\n    size_t: open_axis\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
         return: 1
     if: c.fputs("    size_t: free_head\n    @: size_t by_key\n    @: size_t by_model\n", f) < 0
         return: 1
@@ -1365,7 +1365,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("    fn: lmx_types_row_description (@: LmxArena arena; size_t: row) @: Lmx\n    fn: lmx_types_uninit_description (@: LmxArena arena; @: Lmx row_description) @: Lmx\n    fn: lmx_types_row_of (@: Lmx description) size_t\n    fn: lmx_types_c_description (@: LmxArena arena; const: @: char name) @: Lmx\n", f) < 0
         return: 1
-    if: c.fputs("    fn: lmx_types_pointer_of (@: LmxArena arena; @: Lmx element; size_t: depth) @: Lmx\n    fn: lmx_types_array_of (@: LmxArena arena; @: Lmx element; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_model_description (@: LmxArena arena; @: Lmx model) @: Lmx\n    fn: lmx_types_group_description (@: LmxArena arena; @@: Lmx members; size_t: count) @: Lmx\n", f) < 0
+    if: c.fputs("    fn: lmx_types_pointer_of (@: LmxArena arena; @: Lmx element; size_t: depth) @: Lmx\n    fn: lmx_types_array_of (@: LmxArena arena; @: Lmx element; const: @(size_t axes); size_t: rank) @: Lmx\n    fn: lmx_types_model_description (@: LmxArena arena; @: Lmx model) @: Lmx\n", f) < 0
         return: 1
     if: c.fputs("    fn: lmx_types_level (@: LmxArena arena; @: Lmx description; @: int ctor; @: size_t count; @@: size_t axes; @@: Lmx element) int\n    fn: lmx_types_is_description (@: LmxArena arena; @: void value) int\n    fn: lmx_types_deref (@: LmxArena arena; @: Lmx description) @: Lmx\n", f) < 0
         return: 1
@@ -2364,7 +2364,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
     char@@: ids_names c.calloc(6U, sizeof(char@))
-    char@@: types_names c.calloc(35U, sizeof(char@))
+    char@@: types_names c.calloc(34U, sizeof(char@))
     char@@: gc_graph_names c.calloc(5U, sizeof(char@))
     char@@: implements_names c.calloc(78U, sizeof(char@))
     char@@: copy_names c.calloc(32U, sizeof(char@))
@@ -3491,14 +3491,13 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     types_names[24] := "lmx_types_pointer_of"
     types_names[25] := "lmx_types_array_of"
     types_names[26] := "lmx_types_model_description"
-    types_names[27] := "lmx_types_group_description"
-    types_names[28] := "lmx_types_level"
-    types_names[29] := "lmx_types_is_description"
-    types_names[30] := "lmx_types_deref"
-    types_names[31] := "lmx_types_payload_kind"
-    types_names[32] := "lmx_types_absent_of"
-    types_names[33] := "lmx_types_computed_type"
-    types_names[34] := "lmx_types_declaration"
+    types_names[27] := "lmx_types_level"
+    types_names[28] := "lmx_types_is_description"
+    types_names[29] := "lmx_types_deref"
+    types_names[30] := "lmx_types_payload_kind"
+    types_names[31] := "lmx_types_absent_of"
+    types_names[32] := "lmx_types_computed_type"
+    types_names[33] := "lmx_types_declaration"
     gc_graph_names[0] := "lmx_gc_note"
     gc_graph_names[1] := "lmx_gc_cells"
     gc_graph_names[2] := "lmx_gc_mark_value"
@@ -3548,7 +3547,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1
     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 35, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 34, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
         return: 1

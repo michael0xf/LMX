@@ -5531,6 +5531,8 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
     @: formal void 0
     @: cell void 0
     @: form void raw
+    c.Lmx@: held 0
+    size_t: held_size 0U
     if: out = 0
         return: 4
     kind := c.lmx_graph_kind(g, raw)
@@ -5559,7 +5561,17 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
         ---
         formal := lmx_graph_formal_raw(g, data, index)
         if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0
-            return: 4
+            # L1.3 (Fable 21, OPUS-HELPER-L1-3-SITES-20261130-03): after the first write the
+            # absent frame place is established in place, and the frame variable is an ordinary
+            # value of its row for every reader -- as an argument too. The refusal stays for
+            # the leaf that is still absent: a value formal admits no declaration (R158).
+            if: c.lmx_graph_leaf_read(g, raw, @ held, @ held_size) != 0 || c.lmx_graph_leaf_absent(held) != 0
+                return: 4
+            status := c.lmx_graph_leaf_walk_value(g, raw, out)
+            if: status != 0
+                return: status
+            return: lmx_graph_admit_value(g, code, data, index, out, out)
+        ---
         formal_kind := lmx_graph_own_kind(g, formal)
         if: formal_kind = 5 || formal_kind = 6 || formal_kind = 8 || formal_kind = 9 || lmx_graph_deferred_kind(g, formal) = 5 || lmx_graph_deferred_kind(g, formal) = 6
             cell := c.lmx_graph_ref_int(g, raw)

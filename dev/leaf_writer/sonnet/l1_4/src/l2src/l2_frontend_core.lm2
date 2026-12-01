@@ -12227,14 +12227,14 @@ end: lm_compiler_emit_sig
 # The out-storage of a status body's normal value, the parameter `l2_out_result`, a pointer to the result's type --
 # after other parameters with its `; `, as the first one without it; a sub has none. 0, or 1.
 fn: lm_compiler_emit_out_result (int: mi; int: first) int
-    c.FILE@@: out_cell (cast: (c.FILE@@) (@ c.l2_out))
-    const: (char@: text 0)
+    @@c.FILE: out_cell (cast: (@@c.FILE) (@ c.l2_out))
+    const: (@char: text 0)
     size_t: skip 0U
     int: ret_ty c.lm_compiler_sig_ret(mi)
     c.L2FrontendScratchChar1024: declaration_own_storage
-    char@: declaration_own (cast: (char@) declaration_own_storage\buffer)
+    @char: declaration_own (cast: (@char) declaration_own_storage\buffer)
     c.L2Tx: declaration_tx
-    c.L2Tx@: declaration c.lm_compiler_tx_local(@ declaration_tx, declaration_own, 1024U)
+    @c.L2Tx: declaration c.lm_compiler_tx_local(@ declaration_tx, declaration_own, 1024U)
     if: first != 0
         skip := 2U
     if: ret_ty = 1
@@ -12325,7 +12325,7 @@ fn: lm_compiler_emit_machine_sig (int: mi) int
     c.LmP0Text@@@: m_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_m_name))
     int@: sig_first_cell (cast: (int@) (@ c.l2_sig_first))
     int@@: m_arity_cell (cast: (int@@) (@ c.l2_m_arity))
-    int@@: m_throws_cell (cast: (int@@) (@ c.l2_m_throws))
+    @@int: m_throws_cell (cast: (@@int) (@ c.l2_m_throws))
     int: j 0
     int: ret_ty c.lm_compiler_sig_ret(mi)
     int: raising (cast: (int) (m_throws_cell[0] != 0 && m_throws_cell[0][mi] != 0))
@@ -12402,7 +12402,7 @@ fn: lm_compiler_emit_machine_method (int: i) int
     if: lm_compiler_emit_machine_sig(i) != 0 || c.fputs("\n", out_cell[0]) < 0
         return: (cast: (int) (1))
     # A raising machine function has no payload: the cell the status writers fill is the body's own.
-    int@@: m_throws_cell (cast: (int@@) (@ c.l2_m_throws))
+    @@int: m_throws_cell (cast: (@@int) (@ c.l2_m_throws))
     if: m_throws_cell[0] != 0 && m_throws_cell[0][i] != 0 && c.fputs("    @: void l2_machine_throw 0\n    @@: void l2_out_throw @ l2_machine_throw\n", out_cell[0]) < 0
         return: (cast: (int) (1))
     unit_ref_cell[0] := "l2_machine_has_no_unit"

@@ -442,12 +442,16 @@ fn: lmx_graph_int_value (c.LmxGraph@: g; @: address; int@: out) int
     return: 0
 end: lmx_graph_int_value
 
-# An initialized int-reference primitive. Its referent is the actual int cell (lmx_graph_target_kind 1), a leaf without a
-# value included. This operation stores an address; it never reads that cell's bytes.
+# `@x` of an int (DESIGN-LEAF-WRITER 11.4): a new pointer leaf `@int` holding the address of the int value at cell
+# (lmx_graph_target_kind 1), a leaf without a value included; the bytes there are never read. 0 for another value, or
+# without memory.
 fn: lmx_graph_ref_int (c.LmxGraph@: g; @: cell) @
     if: g = 0 || lmx_graph_target_kind(g, cell) != 1
         return: 0
-    return: lmx_graph_reference_holding(g, 5, cell)
+    c.Lmx@: row c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
+    if: row = 0
+        return: 0
+    return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), row, 1U), cell)
 end: lmx_graph_ref_int
 
 # An Lmx of count slots under parent (0: a root of the arena), its slots empty (§3.1). 0 without memory.
@@ -921,7 +925,7 @@ fn: lmx_graph_slot_name (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index) char@
     value := lmx_graph_binding_leaf(g, value)
     if: value = 0
         return: 0
-    if: lmx_graph_kind(g, value) = 3 || lmx_graph_kind(g, value) = 8 || lmx_graph_kind(g, value) = 9
+    if: lmx_graph_kind(g, value) = 3
         cell := c.lmx_arena_pointer_void_read(value)
         return: lmx_graph_name_of(g, cell)
     declared := lmx_graph_declaration_place_name(g, value)
@@ -1748,7 +1752,7 @@ fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: sourc
         want := element
         if: c.lmx_types_level(arena, element, @ ctor, 0, 0, 0) = 0
             return: 4
-        if: ctor = c.LMX_TYPE_CTOR_MODEL || ctor = c.LMX_TYPE_CTOR_GROUP
+        if: ctor = c.LMX_TYPE_CTOR_MODEL
             return: 2
         if: ctor = c.LMX_TYPE_CTOR_ARRAY
             if: c.lmx_types_record_reference(arena, target) != element
@@ -1756,13 +1760,24 @@ fn: lmx_graph_pointer_admit_in (c.LmxArena@: arena; c.Lmx@: place; c.Lmx@: sourc
             return: 0
         ---
     ---
-    # a primitive requirement or a pointer of one depth less: the target is a leaf of that field set
-    if: want = 0 || c.lmx_l3_type(arena, target) != 10 || lmx_graph_leaf_record(target, @ held, @ size) != 0
+    # a primitive requirement or a pointer of one depth less: the target is a leaf of that field set, or a value cell
+    # of its row that is no leaf -- a code atom, an Array's element
+    if: want = 0
         return: 4
-    under := c.lmx_types_absent_of(held)
-    if: under != 0
-        held := under
-    if: lmx_graph_leaf_canonical(held) != lmx_graph_leaf_canonical(want)
+    if: c.lmx_l3_type(arena, target) = 10
+        if: lmx_graph_leaf_record(target, @ held, @ size) != 0
+            return: 4
+        under := c.lmx_types_absent_of(held)
+        if: under != 0
+            held := under
+        ---
+    else:
+        size_t: row lmx_graph_code_row(c.lmx_type_base(c.lmx_range_type_of(arena, target)))
+        if: row >= c.lmx_primitive_profile_count
+            return: 4
+        held := c.lmx_types_row_description(arena, row)
+    ---
+    if: held = 0 || lmx_graph_leaf_canonical(held) != lmx_graph_leaf_canonical(want)
         return: 4
     return: 0
 end: lmx_graph_pointer_admit_in
@@ -1839,7 +1854,7 @@ fn: lmx_graph_pointer_new (c.LmxGraph@: g; c.Lmx@: description; @: target; @@: o
 end: lmx_graph_pointer_new
 
 # The walker's transport type of a pointer value: an int reference for the int row's pointer, a Structure reference for
-# a model's or a group's; otherwise by what stands at target -- a Structure or, for any other value, an int reference;
+# a model's; otherwise by what stands at target -- a Structure or, for any other value, an int reference;
 # the null address a Structure reference.
 fn: lmx_graph_pointer_transport (c.LmxGraph@: g; c.Lmx@: description; @: target) int
     int: ctor 0
@@ -1850,7 +1865,7 @@ fn: lmx_graph_pointer_transport (c.LmxGraph@: g; c.Lmx@: description; @: target)
         declared := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), lmx_graph_code_row(c.LMX_TYPE_INT))
         if: declared != 0 && lmx_graph_leaf_canonical(element) = lmx_graph_leaf_canonical(declared)
             return: c.LMX_TYPE_GRAPH_INT_REF
-        if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && (ctor = c.LMX_TYPE_CTOR_MODEL || ctor = c.LMX_TYPE_CTOR_GROUP)
+        if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && ctor = c.LMX_TYPE_CTOR_MODEL
             return: c.LMX_TYPE_GRAPH_LMX_REF
         ---
     ---
@@ -1858,6 +1873,49 @@ fn: lmx_graph_pointer_transport (c.LmxGraph@: g; c.Lmx@: description; @: target)
         return: c.LMX_TYPE_GRAPH_INT_REF
     return: c.LMX_TYPE_GRAPH_LMX_REF
 end: lmx_graph_pointer_transport
+
+# A new pointer leaf of the pointer description description holding target, without admission: the address-of operator,
+# whose address is right by construction. 0 without memory or for another description.
+fn: lmx_graph_pointer_holding (c.LmxGraph@: g; c.Lmx@: description; @: target) @
+    @: out void 0
+    if: description = 0 || lmx_graph_pointer_new(g, description, 0, @ out) != 0 || lmx_graph_pointer_set(g, out, target) != 0
+        return: 0
+    return: out
+end: lmx_graph_pointer_holding
+
+# What reference the record at value itself is (DESIGN-LEAF-WRITER 11): 5 a pointer leaf to a primitive, to an Array or
+# to a pointer, 6 one to a Structure of a model or to anything (`@:`); 8 and 9 the same without a value; 0 for any
+# other value.
+fn: lmx_graph_pointer_class (c.LmxGraph@: g; @: value) int
+    c.Lmx@: held 0
+    c.Lmx@: under 0
+    c.Lmx@: element 0
+    size_t: size 0U
+    size_t: depth 0U
+    int: ctor 0
+    int: absent 0
+    int: form 6
+    if: g = 0 || lmx_graph_kind(g, value) != 10 || lmx_graph_leaf_record(value, @ held, @ size) != 0
+        return: 0
+    if: lmx_graph_leaf_kind(held) != 2
+        under := c.lmx_types_absent_of(held)
+        if: under = 0 || lmx_graph_leaf_kind(under) != 2
+            return: 0
+        held := under
+        absent := 3
+    ---
+    if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), held, @ ctor, @ depth, 0, @ element) != 0 && element != 0
+        if: depth > 1U || (c.lmx_types_level((cast: (c.LmxArena@) g\arena), element, @ ctor, 0, 0, 0) != 0 && ctor != c.LMX_TYPE_CTOR_MODEL)
+            form := 5
+        ---
+    ---
+    return: form + absent
+end: lmx_graph_pointer_class
+
+# The reference of a declared value -- lmx_graph_pointer_class of the leaf its binding leads to.
+fn: lmx_graph_reference_kind (c.LmxGraph@: g; @: value) int
+    return: lmx_graph_pointer_class(g, lmx_graph_binding_leaf(g, value))
+end: lmx_graph_reference_kind
 
 # The restorer (part 4; Fable 10 and 17.1): the description the TypeRef right before value names -- for a record of
 # absence, its description of absence -- and the size of the value from that description's field 1; the value stays at
@@ -3033,11 +3091,8 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
             if: c.lmx_range_classify(g\arena, current) != c.LMX_KIND_PRIMITIVE
                 return: 0
             leaf[0] := current
-            if: kind = 2 || kind = 5 || kind = 6
+            if: kind = 2
                 default_presence[0] := 1
-            if: kind = 8 || kind = 9
-                default_presence[0] := 0
-                current := c.lmx_arena_pointer_void_read(current)
             # A leaf has a value unless it is a record of absence; its name stands at its value address.
             if: kind = 10
                 c.Lmx@: description 0
@@ -3269,124 +3324,47 @@ fn: lmx_graph_read_int (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index; int@: out) i
     return: 0
 end: lmx_graph_read_int
 
-# Follow an int-reference place. The reference and its target are both classified by their arena addresses.
+# Follow an int pointer place: its target read as an int. 2 for another place, a pointer without a value or a target
+# that holds no int.
 fn: lmx_graph_deref_int (c.LmxGraph@: g; c.Lmx@: lmx; size_t: index; int@: out) int
     @: pointer void lmx_graph_get_in(g, lmx, index)
-    pointer := lmx_graph_reference_cell(g, pointer)
-    if: out = 0 || lmx_graph_kind(g, pointer) != 5
+    c.Lmx@: held 0
+    @: target void 0
+    if: out = 0 || lmx_graph_reference_kind(g, pointer) != 5
         return: 2
-    if: lmx_graph_int_value(g, c.lmx_arena_pointer_void_read(pointer), out) != 0
+    if: lmx_graph_pointer_read(g, lmx_graph_binding_leaf(g, pointer), @ held, @ target) != 0 || lmx_graph_int_value(g, target, out) != 0
         return: 2
     return: 0
 end: lmx_graph_deref_int
 
-# A reference declaration's stable typed cell, through its service indirection.
-# No payload is read, so this also selects a place without an initial address.
-fn: lmx_graph_reference_cell (c.LmxGraph@: g; @: value) @
-    int: kind lmx_graph_kind(g, value)
-    value := lmx_graph_binding_leaf(g, value)
-    kind := lmx_graph_kind(g, value)
-    int: expected 0
-    if: kind = 5 || kind = 6
-        return: value
-    if: kind != 8 && kind != 9
-        return: (cast: (@) 0)
-    expected := kind - 3
-    value := c.lmx_arena_pointer_void_read(value)
-    if: lmx_graph_kind(g, value) != expected
-        return: (cast: (@) 0)
-return: value
-
-# Allocate a real uninit:T declaration, or wrap an existing copied T cell.
-# The typed cell and the wrapper keep their addresses after every write.
-fn: lmx_graph_uninit_reference (c.LmxGraph@: g; int: kind; @: cell) @
-    @: wrapper void 0
-    int: type 0
-    int: uninit 0
-    if: g = 0 || (kind != 5 && kind != 6)
-        return: (cast: (@) 0)
-    type := c.LMX_TYPE_GRAPH_INT_REF
-    uninit := c.LMX_TYPE_UNINIT_GRAPH_INT_REF
-    if: kind = 6
-        type := c.LMX_TYPE_GRAPH_LMX_REF
-        uninit := c.LMX_TYPE_UNINIT_GRAPH_LMX_REF
-    if: cell = 0
-        cell := c.lmx_arena_pointer_cells_profiled(g\arena, type, 0, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, 1U)
-    if: lmx_graph_kind(g, cell) != kind
-        return: (cast: (@) 0)
-    wrapper := c.lmx_arena_pointer_cells_profiled(g\arena, uninit, 0, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, 1U)
-    if: wrapper = 0 || c.lmx_arena_pointer_void_write(wrapper, cell) != 0
-        return: (cast: (@) 0)
-return: wrapper
-
-# The address a reference takes from value, without admission (the extraction lmx_graph_reference_payload admits):
-# a reference place without a value is read through its reference cell; an int with a value (lmx_graph_int_value) is
-# its number as an address -- zero the null address (the author 2026-11-23: an address may be the value of a reference);
-# any other value, the address it stands for (lmx_graph_address_of), else none.
+# The address a reference takes from value, without admission: a pointer gives the address it holds, none without a
+# value; an int with a value (lmx_graph_int_value) is its number as an address -- zero the null address (the author
+# 2026-11-23: an address may be the value of a reference) --; any other value, the address it stands for
+# (lmx_graph_address_of), else none.
 fn: lmx_graph_reference_target (c.LmxGraph@: g; @: value) @
     @: target void 0
     int: number 0
-    int: given lmx_graph_kind(g, value)
-    if: given = 8 || given = 9
-        value := lmx_graph_reference_cell(g, value)
-        given := lmx_graph_kind(g, value)
-    if: lmx_graph_int_value(g, value, @ number) = 0
+    if: lmx_graph_pointer_class(g, value) = 0 && lmx_graph_int_value(g, value, @ number) = 0
         return: (cast: (@) (cast: (size_t) number))
     lmx_graph_address_of(g, value, @ target)
     return: target
 end: lmx_graph_reference_target
 
-# A reference cell of kind -- 5 an int reference, 6 a reference to a Structure or a callable -- holding address: the
-# cell lmx_graph_ref_int, lmx_graph_ref_lmx and the null reference make after their own tests. No admission of the
-# address. 0 without memory.
-fn: lmx_graph_reference_holding (c.LmxGraph@: g; int: kind; @: address) @
-    @: pointer void 0
-    int: type c.LMX_TYPE_GRAPH_INT_REF
-    if: g = 0
-        return: 0
-    if: kind = 6
-        type := c.LMX_TYPE_GRAPH_LMX_REF
-    pointer := c.lmx_arena_pointer_cells_profiled(g\arena, type, 0, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, 1U)
-    if: pointer = 0 || c.lmx_arena_pointer_void_write(pointer, address) != 0
-        return: 0
-    return: pointer
-end: lmx_graph_reference_holding
-
-# Admit a reference value without reading its referent's bytes or allocating.
-fn: lmx_graph_reference_payload (c.LmxGraph@: g; int: kind; @: value; @@: out) int
-    @: target void 0
-    int: number 0
-    int: given lmx_graph_kind(g, value)
-    int: status 0
-    if: given = 8 || given = 9
-        value := lmx_graph_reference_cell(g, value)
-        given := lmx_graph_kind(g, value)
-    if: out = 0
-        return: 4
-    # The number zero is the null address (`@: ptr 0`): the pointer is nulled (lmx_check_nulled).
-    if: lmx_graph_int_value(g, value, @ number) = 0 && number = 0
-        status := c.lmx_check_nulled(kind)
-        if: status != 0
-            return: status
-        out[0] := 0
-        return: 0
-    # The referent -- the address the value stands for (lmx_graph_reference_target) -- and its type checked by the
-    # module of checks (lmx_check_reference).
-    target := lmx_graph_reference_target(g, value)
-    status := c.lmx_check_reference(kind, lmx_graph_target_kind(g, target))
-    if: status != 0
-        return: status
-    out[0] := target
-    return: 0
-
-# Publish into the existing physical reference cell; a declaration slot and
-# its service pointer are never rebound by a reference assignment.
+# A write of the reference value into the pointer place at cell (DESIGN-LEAF-WRITER 11.3): admission by the place's
+# requirement of the address and of the description it comes with; the record and its TypeRef stay. 0; 4 for a place
+# without a value or without a pointer, and for a refused address; 2 a model requirement
+# (lmx_graph_pointer_admit_in).
 fn: lmx_graph_assign_reference (c.LmxGraph@: g; @: cell; @: value) int
-    @: target void 0
-    cell := lmx_graph_reference_cell(g, cell)
-    if: cell = 0 || lmx_graph_reference_payload(g, lmx_graph_kind(g, cell), value, @ target) != 0
+    c.Lmx@: held 0
+    c.Lmx@: source 0
+    @: former void 0
+    if: lmx_graph_pointer_read(g, value, @ source, @ former) != 0
+        source := 0
+    @: place void lmx_graph_binding_leaf(g, cell)
+    if: lmx_graph_pointer_read(g, place, @ held, @ former) != 0
         return: 4
-return: c.lmx_arena_pointer_void_write(cell, target)
+    return: lmx_graph_pointer_store(g, place, source, lmx_graph_reference_target(g, value))
+end: lmx_graph_assign_reference
 
 # A traversal-local set/queue. It contains addresses only, starts empty and is freed by its caller.
 fn: lmx_graph_scan_add (c.Lmx@@@: items; size_t@: count; size_t@: cap; c.Lmx@: value) int
@@ -3985,28 +3963,6 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
     if: kind = 1
         c.fprintf(f, "%d", c.lmx_int_value_known(value))
         return: 0
-    if: kind = 8 || kind = 9
-        text := lmx_graph_name_of(g, c.lmx_arena_pointer_void_read(value))
-        if: text = 0
-            return: 1
-        if: kind = 8
-            c.fprintf(f, "(@ %s int)", text)
-        if: kind = 9
-            c.fprintf(f, "(@ %s)", text)
-        return: 0
-    if: kind = 5 || kind = 6
-        name := lmx_graph_name_of(g, value)
-        text := lmx_graph_name_of(g, lmx_graph_target(g, value))
-        if: kind = 5
-            text := lmx_graph_name_of(g, c.lmx_arena_pointer_void_read(value))
-        if: name = 0 || text = 0
-            return: 1
-        if: kind = 5
-            c.fprintf(f, "(@ %s int @%s)", name, text)
-        else:
-            c.fprintf(f, "(@ %s %s)", name, text)
-        ---
-        return: 0
     # A leaf (the general leaf writer) in a token position: the list form of its record, `(T name text)`, as every
     # record prints there; a value without a name, its text alone.
     if: kind = 10
@@ -4113,15 +4069,6 @@ fn: lmx_graph_dump_formal (c.LmxGraph@: g; c.Lmx@: args; size_t: index; c.FILE@:
     c.Lmx@: declaration 0
     char@: head 0
     int: kind lmx_graph_kind(g, formal)
-    if: kind = 8
-        c.fprintf(f, "@: %s int", lmx_graph_slot_name(g, args, index))
-        return: 0
-    if: kind = 9
-        c.fprintf(f, "@: %s", lmx_graph_slot_name(g, args, index))
-        return: 0
-    if: kind = 6 && c.lmx_arena_pointer_void_read(formal) = 0
-        c.fprintf(f, "@: %s 0", lmx_graph_slot_name(g, args, index))
-        return: 0
     if: kind = 10
         return: lmx_graph_dump_leaf(g, formal, f)
     if: kind = 0 && lmx_graph_typed_place(g, formal) != 0
@@ -4251,7 +4198,7 @@ fn: lmx_graph_dump_block (c.LmxGraph@: g; c.Lmx@: inner; @@: path) int
     while: k < m
         field := lmx_graph_get_in(g, inner, k)
         kind := lmx_graph_kind(g, field)
-        if: kind = 5 || kind = 6 || kind = 8 || kind = 9 || (kind = 10 && lmx_graph_name_of(g, field) != 0)
+        if: kind = 10 && lmx_graph_name_of(g, field) != 0
             return: 1
         if: kind = 0 && lmx_graph_typed_place(g, field) != 0
             return: 1
@@ -4364,7 +4311,7 @@ fn: lmx_graph_dump_application (c.LmxGraph@: g; c.Lmx@: value; c.FILE@: f; @@: p
 end: lmx_graph_dump_application
 
 # The fields of lmx, one per line at depth: an int place as `int: name value`, a place without a value as `int: name`,
-# a reference place as `@: name ...`, a word as itself, a declaration Frame of fn or sub in its written form, another
+# a pointer as its leaf, a word as itself, a declaration Frame of fn or sub in its written form, another
 # Frame as `head: arguments` -- or as its block `head:` ... `end: head` (lmx_graph_dump_block) --, an unnamed Lmx whose
 # first field is a word (an operator form such as `:=`) as `word: fields`, an expression-head application
 # with its explicit argument parentheses, and an anonymous sequential body between --- delimiters
@@ -4375,7 +4322,6 @@ fn: lmx_graph_dump_at (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: depth; @@: 
     size_t: i 0U
     @: value void 0
     char@: name 0
-    char@: head 0
     @@: link void 0
     int: kind 0
     int: status 0
@@ -4411,57 +4357,6 @@ fn: lmx_graph_dump_at (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: depth; @@: 
             i := i + 1U
             continue
         ---
-        if: kind = 8 || kind = 9
-            name := lmx_graph_name_of(g, c.lmx_arena_pointer_void_read(value))
-            if: name = 0
-                return: 1
-            if: kind = 8
-                c.fprintf(f, "@: %s int\n", name)
-            if: kind = 9
-                c.fprintf(f, "@: %s\n", name)
-            i := i + 1U
-            continue
-        if: kind = 5
-            name := lmx_graph_name_of(g, value)
-            # A null reference to data -- the address itself is zero -- prints its name, its type and the zero, as a
-            # null reference to a Structure does below. A referent that has no name is another case: it refuses.
-            if: name != 0 && c.lmx_arena_pointer_void_read(value) = 0
-                c.fprintf(f, "@: %s int 0\n", name)
-                i := i + 1U
-                continue
-            ---
-            head := lmx_graph_name_of(g, c.lmx_arena_pointer_void_read(value))
-            if: name = 0 || head = 0
-                return: 1
-            c.fprintf(f, "@: %s int @%s\n", name, head)
-            i := i + 1U
-            continue
-        # A reference to a Structure or a callable: `@: name target`, the target by its own name (the book :441). A
-        # reference to an unnamed Structure (the part args or code of a merge copy) has no name to print: it prints as
-        # the block of that Structure under the reference's name, the text a prepared Structure has (`args:` ...).
-        if: kind = 6
-            name := lmx_graph_name_of(g, value)
-            if: name != 0 && c.lmx_arena_pointer_void_read(value) = 0
-                c.fprintf(f, "@: %s 0\n", name)
-                i := i + 1U
-                continue
-            head := lmx_graph_name_of(g, lmx_graph_target(g, value))
-            if: name = 0
-                return: 1
-            if: head = 0
-                if: lmx_graph_kind(g, lmx_graph_target(g, value)) != 4 || depth > 64 || lmx_graph_dump_on_path(path, lmx_graph_target(g, value)) != 0
-                    return: 1
-                c.fprintf(f, "%s:\n", name)
-                if: lmx_graph_dump_child(g, (cast: (c.Lmx@) lmx_graph_target(g, value)), f, depth + 1, path) != 0
-                    return: 1
-                lmx_graph_dump_indent(f, depth)
-                c.fprintf(f, "end: %s\n", name)
-                i := i + 1U
-                continue
-            ---
-            c.fprintf(f, "@: %s %s\n", name, head)
-            i := i + 1U
-            continue
         # A leaf: the line form of its row (`double: d 1.5`, `u8: x`).
         if: kind = 10
             if: lmx_graph_dump_leaf(g, value, f) != 0
@@ -4620,37 +4515,39 @@ fn: lmx_graph_word_of (c.LmxGraph@: g; char@: canon) @
     return: cell
 end: lmx_graph_word_of
 
-# A reference to an Lmx -- a Structure or a callable (the book :441, :454, :1237): a pointer primitive of the
-# LMX_TYPE_GRAPH_LMX_REF pool holding the target's address. A new named place for a Structure that already has a name is
-# such a reference; the reference has its own address and name, the target keeps its own. 0 for a target that is no Lmx
-# or without memory.
+# A reference to an Lmx -- a Structure or a callable (the book :441, :454, :1237): a new universal pointer leaf `@`
+# holding the target's address. A new named place for a Structure that already has a name is such a reference; the
+# reference has its own address and name, the target keeps its own. 0 for a target that is no Lmx or without memory.
 fn: lmx_graph_ref_lmx (c.LmxGraph@: g; c.Lmx@: target) @
     if: g = 0 || lmx_graph_kind(g, (cast: (@) target)) != 4
         return: 0
-    return: lmx_graph_reference_holding(g, 6, (cast: (@) target))
+    return: lmx_graph_pointer_holding(g, c.lmx_types_pointer_of((cast: (c.LmxArena@) g\arena), 0, 1U), (cast: (@) target))
 end: lmx_graph_ref_lmx
 
 # What a value stands for where a Structure is consumed -- a call head, a path step, a merge operand, a whole argument
-# structure, the base of an index: the target of a reference to an Lmx; any other value is itself. The address of the
-# reference stays the value of its place (`@name` is the address of the stored reference, the book :1237). An untyped
-# reference (the index of a Structure) stands for the Lmx its slot holds, directly or through the reference place of
-# that slot.
+# structure, the base of an index: the address a pointer to a Structure or a universal one holds (none without a
+# value); any other value is itself. The address of the pointer stays the value of its place (`@name` is the address of
+# the stored reference, the book :1237). An untyped reference (the index of a Structure) stands for the Lmx its slot
+# holds, directly or through the pointer of that slot.
 fn: lmx_graph_target (c.LmxGraph@: g; @: value) @
-    @: held void 0
-    int: kind lmx_graph_kind(g, value)
-    if: kind = 8 || kind = 9
-        value := lmx_graph_reference_cell(g, value)
-        kind := lmx_graph_kind(g, value)
-    if: kind = 6
-        return: c.lmx_arena_pointer_void_read(value)
-    if: kind = 7
-        held := c.lmx_arena_pointer_void_read(value)
-        if: lmx_graph_kind(g, held) = 8 || lmx_graph_kind(g, held) = 9
-            held := lmx_graph_reference_cell(g, held)
-        if: lmx_graph_kind(g, held) = 6
-            held := c.lmx_arena_pointer_void_read(held)
-        if: lmx_graph_kind(g, held) = 4
-            return: held
+    c.Lmx@: held 0
+    @: target void 0
+    @: element void 0
+    int: form lmx_graph_pointer_class(g, value)
+    if: form = 6 || form = 9
+        if: lmx_graph_pointer_read(g, value, @ held, @ target) = 4
+            return: value
+        return: target
+    ---
+    if: lmx_graph_kind(g, value) = 7
+        element := c.lmx_arena_pointer_void_read(value)
+        form := lmx_graph_pointer_class(g, element)
+        if: form = 6 || form = 9
+            lmx_graph_pointer_read(g, element, @ held, @ target)
+            element := target
+        ---
+        if: lmx_graph_kind(g, element) = 4
+            return: element
         ---
     return: value
 end: lmx_graph_target
@@ -4691,17 +4588,21 @@ fn: lmx_graph_file_code (c.LmxGraph@: g; c.Lmx@: file) c.Lmx@
         code := (cast: (c.Lmx@) inner)
     return: code
 
-# The address a value stands for (§2.1): a Structure is the address of its own header; a reference -- to an int cell, to
-# an Lmx, an untyped one -- stands for the address it holds; any other value -- an int, a word -- is no address. 0 and
+# The address a value stands for (§2.1): a Structure is the address of its own header; a pointer leaf and an untyped
+# reference stand for the address they hold (a pointer without a value for none); any other value -- an int, a word -- is no address. 0 and
 # the address in out; 5 for a value that is no address.
 fn: lmx_graph_address_of (c.LmxGraph@: g; @: value; @@: out) int
     c.LmxPool@: pool 0
     int: kind lmx_graph_kind(g, value)
     if: g = 0 || out = 0
         return: 5
-    if: kind = 8 || kind = 9
-        value := lmx_graph_reference_cell(g, value)
-        kind := lmx_graph_kind(g, value)
+    if: kind = 10 && lmx_graph_pointer_class(g, value) != 0
+        c.Lmx@: held 0
+        out[0] := 0
+        if: lmx_graph_pointer_read(g, value, @ held, out) = 4
+            return: 5
+        return: 0
+    ---
     if: c.lmx_graph_node_in((cast: (c.LmxArena@) g\arena), value) != 0
         out[0] := value
         return: 0
@@ -4904,21 +4805,21 @@ fn: lmx_graph_length (c.LmxGraph@: g; @: value; int@: out) int
     return: 0
 end: lmx_graph_length
 
-# The value a reference place of an int takes (`@: p int value`): its own int-reference cell; an untyped reference whose
-# address is an int cell (lmx_graph_target_kind 1) as a new int reference to that cell (the admission by the address,
-# §2.2). 0 for any other value, or without memory.
+# The value an `@int` place takes: a pointer to a primitive as a new `@int` pointer to its target; an untyped reference
+# whose address is an int value (lmx_graph_target_kind 1) as one too (the admission by the address, §2.2). 0 for any
+# other value, or without memory.
 fn: lmx_graph_int_ref_of (c.LmxGraph@: g; @: value) @
-    @: held void 0
-    int: kind lmx_graph_kind(g, value)
-    if: kind = 8
-        value := lmx_graph_reference_cell(g, value)
-        kind := lmx_graph_kind(g, value)
-    if: kind = 5
-        return: lmx_graph_ref_int(g, c.lmx_arena_pointer_void_read(value))
-    if: kind != 7
+    c.Lmx@: held 0
+    @: target void 0
+    int: form lmx_graph_pointer_class(g, value)
+    if: form = 5 || form = 8
+        if: lmx_graph_pointer_read(g, value, @ held, @ target) = 4
+            return: 0
+        return: lmx_graph_ref_int(g, target)
+    ---
+    if: lmx_graph_kind(g, value) != 7
         return: 0
-    held := c.lmx_arena_pointer_void_read(value)
-    return: lmx_graph_ref_int(g, held)
+    return: lmx_graph_ref_int(g, c.lmx_arena_pointer_void_read(value))
 end: lmx_graph_int_ref_of
 
 # The value a reference place of a Structure or a callable takes (`@: name value`, the book, receiver-args-only): a new

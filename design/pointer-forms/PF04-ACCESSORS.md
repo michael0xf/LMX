@@ -27,7 +27,10 @@ a Frame answers 0 (as `lm_compiler_frame_head` does).
 | `fn: lm_compiler_frame_type_word (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@` | the head of a Frame pointer read as a TYPE word | a TYPE read of `frame\head` where no node is at hand |
 | `fn: lm_compiler_frame_head_name (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@` | the written head of a Frame pointer, compared with names, never reinterpreted | the name read of `frame\head` where no node is at hand and it can reach a TYPE head |
 
-A TYPE use and a name use never share an accessor: the last step changes the inside of the TYPE ones only.
+A TYPE use and a name use never share an accessor: the last step changes the inside of the TYPE ones only. A
+predicate fed by both takes them apart: `lm_compiler_head_absent` gets the name text and the TYPE word as two
+parameters (a caller holding one plain text passes it twice). `lm_compiler_head_word` answers 0 for every prefix head,
+so it reads the written head. A TYPE test of a formal's callable word `fn` is `lm_compiler_decl_type_is`.
 
 A site that takes the TYPE itself takes it from the answering function the table names
 (`DIRECT-TYPE-READS.tsv`, column `nearest_answering_function`) when that gives the same value for every input; where it

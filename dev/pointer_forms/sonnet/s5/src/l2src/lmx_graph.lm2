@@ -2884,6 +2884,18 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
         @: first void (cast: (@) printing\through[at - 1U])
         if: first != 0
             return: lmx_graph_print_path(g, first, value, f, "\\", "\\(", ")")
+        if: lmx_graph_kind(g, target) = 4 && printing\holders[at - 1U] = 0
+            # the printed root, in no slot: selected by its own name from inside itself; an unnamed one written whole
+            # at the first pointer to it, as a Structure outside every slot, and by that pointer after
+            held := lmx_graph_name_of(g, target)
+            if: held != 0
+                return: (cast: (int) (c.fputs(held, f) < 0))
+            @: former void (cast: (@) printing\whole)
+            if: former != 0
+                return: lmx_graph_print_path(g, former, value, f, "\\", "\\(", ")")
+            printing\whole := value
+            return: lmx_graph_dump_token(g, target, f, 0)
+        ---
         if: lmx_graph_kind(g, target) = 4
             return: lmx_graph_print_path(g, target, value, f, "", "", "")
         return: lmx_graph_print_path(g, target, value, f, "@", "@(", ")")

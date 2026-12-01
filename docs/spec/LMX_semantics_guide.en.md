@@ -141,6 +141,14 @@ A square initializer is valid for both named and anonymous arrays. The anonymous
 <a id="sized-array-declarations"></a>
 ### Explicit axis sizes and an optional declaration name
 
+The element type may be omitted: `[](3)` is a complete void Array TYPE
+with three unspecified axes, while `[]([2 3])` fixes extents 2 and 3 without
+an element requirement. `[](3)int` adds int. The group is a rank or an extent
+vector even with no following base; it is never a base model. `[](3): volume`
+declares an uninitialized place, not allocated or zero-filled storage.
+Void does not mean the reference-Array requirement `[]@`.
+[Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type).
+
 These independent declarations produce the same ordered payload, with distinct written type requirements:
 
 ```lmx
@@ -221,8 +229,9 @@ per-instance shape entry, and the original initializer is not runtime metadata.
 At capacity=length no secondary Array descriptor exists; reserve needs only its
 optional capacity entry and never changes TYPE. Generic admission does not
 retag a value or discard its full original requirement. Size-changing operations
-respect written bounds, and a cached type pair cannot prove a mutable value's
-current size. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
+respect written bounds. Checks of current access geometry or bounds do not
+permit narrowing admission when the actual type does not establish the
+receiving size requirement. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
 [representation](ARRAY_STORAGE.en.md#side-metadata).
 
 These are documentation examples; production parser/translator/runtime acceptance is **NOT_RUN**.

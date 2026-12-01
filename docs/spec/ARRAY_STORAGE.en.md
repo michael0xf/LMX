@@ -31,6 +31,12 @@ requirements, without a new container kind. Structure is the ordinary `[]@`.
 Its elements may refer to other ordinary Structures through normal graph
 links, without dedicated storage, a recursive-container type, or dispatch.
 
+The element-type base may be omitted. In TYPE, `[]` is an Array of void,
+with no element-type requirement. It is not shorthand for `[]@`, whose elements
+are references: `[]: anyArray` accepts any Array, whereas `[]@: references`
+requires a reference Array. A received value keeps its actual TypeRef and
+element-storage contract.
+
 <a id="dynamic-postfix"></a>
 ### 1.1. Dynamic rank and pointer-depth spelling
 
@@ -55,6 +61,11 @@ ordinary requirement meaning.
 A group after a prefix is always such a count: `@(2)T` is `@@T`, `[](2)T` is `[][]T`,
 and `[]([2 3])Model` is `[2][3]Model`. A group is never a description of the base
 (the author's clarification of 2026-12-01).
+
+The explicit base is optional here too: `[](3)` is an Array of void with three
+axes. The group specifies rank, not an element type or a length. The declaration
+`[](3): volume` without an initializer remains typed absence; it does not create
+a reference Array or allocate elements.
 
 This shorthand changes no storage contract: written rank/axis constraints
 belong to the canonical type description, capacity has its independent optional
@@ -180,13 +191,14 @@ first unconstrained and the second of size 3. Pointer composition retains its
 order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int`
 is a length-two Array of int references.
 
-`[2]T` refines `[]T`; an unsized declaration alone does not prove length 2.
-Admission checks the actual current extent whenever that fact is value-dependent.
-A stable type-pair cache must not treat one successful check on one unsized
-Array as a permanent proof for all values of that type. This refinement does
-not give one-dimensional and multidimensional Arrays different primary
-descriptors or element-storage mechanisms. Type identity and compatibility
-are described [below](#array-profiles).
+`[2]T` refines `[]T`: the more general requirement accepts the more specific
+type, not the reverse. The required extent must follow from the actual type.
+A current length of 2 does not make an Array of type `[]T` satisfy `[2]T`;
+a runtime length check cannot narrow its type admission. Computing available
+dimensions from TYPE and length, and checking construction or mutation against
+the written constraints, remain separate operations. They do not change types
+or introduce different primary descriptors or element-storage mechanisms.
+Type identity and compatibility are described [below](#array-profiles).
 
 The receiving role and complete syntax distinguish a type extent from an index:
 
@@ -330,7 +342,7 @@ for any compatible element type. The equivalent spelling `[](1)T` has the same t
 | Actual value | Receiving requirement | Result |
 |---|---|---|
 | `[2][3]int: m [1 2 3 4 5 6]` | `[]int: a` | The formal receives the matrix itself. `length(a)` is 6, `a[3]` is 4, and `typeof(a)` returns the matrix TypeRef. |
-| The same matrix | `[6]int` | Admitted. The flat sequence has the required length of 6. |
+| The same matrix | `[6]int` | Admitted. Its actual type `[2][3]int` proves the flat element count 2×3=6. |
 | The same matrix | `[][3]int` | Admitted. The second axis has extent 3. |
 | `[]int: v [1 2 3 4 5 6]` | `[2][3]int` | Refused. The total does not establish two axes with those extents. |
 | `[3][2]int` | `[2][3]int` | Refused. Axis order and extents are part of the receiving requirement. |
@@ -503,6 +515,11 @@ and `.(expression)op` remain distinct
 by structural position and receiving role. No size tail on a declaration is
 introduced. The rank-three examples may receive a ready Array with complete
 extents `[2,2,2]`.
+
+In a typed initializer the receiver supplies the element requirement.
+Written numeric literals initialize those places directly: `[2][2]double: a [2 0; 0 4]` does not first construct an int Array and convert it. A ready
+source value instead retains its actual type and follows ordinary admission.
+[Literal and place types](TYPE_DECLARATION_FORMS.md#initializer-literals).
 
 ### 4.1. Anonymous Structures in typed initializers
 
@@ -705,10 +722,11 @@ inherit it. Shared immutable type Structures obey the common type-context
 lifetime rather than the lifetime of one Array. Copying does not multiply them
 once per value when canonical descriptions can be shared.
 
-Native code and caches may rely on the immutable complete type, but dimensions
-derived from length and other value-dependent checks must use the current value
-or a valid proof after mutations. No automatic compilation/invalidation mechanism
-is added. Native modules and record readers must use the TypeRef-width ABI,
+Native code and caches may rely on the immutable complete type. Access dimensions
+derived from length and operation-specific bounds checks must use the current
+value or a valid proof after mutations; they do not narrow type admission.
+No automatic compilation/invalidation mechanism is added. Native modules and
+record readers must use the TypeRef-width ABI,
 not old four-byte integer-tag layouts or old numeric-type receipts.
 
 <a id="depth"></a>

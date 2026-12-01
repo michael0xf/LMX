@@ -572,6 +572,12 @@ A Structure's initial field count and order follow construction and lexical orde
 <a id="double-type"></a>
 `double` — примитивный тип для числа с плавающей точкой; по контракту это число с точностью профиля. Место объявляется по общему правилу ([объявление места](#receiver-args-only)): `double: x 1.5` объявляет место с требованием `double` и значением `1.5`, `double: x` без значения — типизированное отсутствие. Тот же тип пишется в голове объявления формала и результата метода и входит в общие формы типов, например `[3]double: margin [1.5 2.5 3.5]`. Представление значения и машинная числовая семантика совпадают с типом `double` C99 целевой платформы ([L2 §17](L2_spec_ru.md#lowlevel-scope)). Вещественные литералы записываются по C99 ([грамматика](LMX_grammar.ru.md#numbers)): литерал, имеющий по C99 тип `double`, даёт значение `double`. Для преобразований между `double` и другими численными описаниями действуют общие правила этой главы: преобразователь выбирается явно, а округление и потеря точности требуют правила численного профиля.
 
+Это следует отличать от дескриптора написания числа в принимающей позиции.
+В `[2][2]double: a [2 0; 0 4]` представимые литералы непосредственно
+инициализируют места объявленного типа элемента double; готовый массив int
+для конверсии не создаётся. Готовые числовые значения сохраняют фактические типы.
+[Числовой литерал и принимающее место](TYPE_DECLARATION_FORMS.md#initializer-literals).
+
 Описания составляются обычным `merge` с общим правилом [порядка вхождений](#fields). Поля `width`, `range` или `spelling` не создают автоматически арифметические методы. Такие операции задаются вызываемыми выражениями. Пример `u32` сочетает неотрицательный целочисленный контракт, 32-битное представление и диапазон 0…4294967295; `FILE` описывает непрозрачную идентичность ресурса. Слово `FILE` само по себе не доказывает возможность чтения или закрытия: такие требования выражаются путями структуры `File`.
 
 Преобразователь — явно выбранное принимающее выражение. Его ключ поступает из явных описаний и их композиции; скрытого перебора пар нет. Проверка пригодности не исполняет преобразователь, а требующее преобразования действие выполняет выбранный вызов. Повторное объявление ключа в одной Structure читается по роли ([роли `data` и `code`](#data-code-roles)): в данных это ещё одно вхождение имени — прежнего оно не заменяет и в него не пишет, и ключ после него адресуется только с индексом вхождения ([имена и пути](#fields)); в коде повторное объявление ресивером записывает в уже объявленное место после проверки типа, не создавая второго поля. Композиция записывает одноимённый ключ позднего операнда в слот модели. Если таблица содержит несколько строк с одним ключом, выбор строки задаёт её собственная политика ([таблицы](#registries)).
@@ -598,6 +604,12 @@ The numeric contract chain is flag → nonnegative integer → integer → ratio
 
 <a id="double-type"></a>
 `double` is the primitive type of a floating-point number; by contract it is a profile-precision number. A place is declared under the common rule ([declaring a place](#receiver-args-only)): `double: x 1.5` declares a place with the requirement `double` and the value `1.5`, and `double: x` without a value is typed absence. The same type is written at the head of a formal and of a method result declaration and takes part in the common type forms, for example `[3]double: margin [1.5 2.5 3.5]`. The value representation and the machine numeric semantics are those of the C99 `double` of the target platform ([L2 §17](L2_spec_en.md#lowlevel-scope)). Floating literals are written as in C99 ([grammar](LMX_grammar.en.md#numbers)): a literal whose C99 type is `double` yields a `double` value. Conversions between `double` and other numeric descriptions follow the general rules of this chapter: the converter is selected explicitly, and rounding or precision loss requires a numeric-profile rule.
+
+This is distinct from the source descriptor of a number written in a receiving
+position. In `[2][2]double: a [2 0; 0 4]`, the representable literals initialize
+places of the declared double element type directly; no ready int Array is
+created and converted. Ready numeric values retain their actual types.
+[Numeric literal and receiving place](TYPE_DECLARATION_FORMS.md#initializer-literals).
 
 Descriptions are composed with ordinary `merge` under the common [occurrence-order rule](#fields). Fields such as `width`, `range` or `spelling` do not automatically create arithmetic methods. Such operations are callable expressions. For example, `u32` combines a nonnegative integer contract, 32-bit representation and range 0…4294967295; `FILE` describes opaque resource identity. A `FILE` word alone does not establish that reading or closing is valid: such requirements are expressed through paths of a `File` Structure.
 
@@ -5508,7 +5520,9 @@ typed absence. Заданные размеры не выделяют элеме�
 второго дескриптора Array нет; резерву нужна только необязательная запись
 capacity, и TYPE он не меняет. Общий допуск не меняет тип значения и не
 отбрасывает полное исходное требование. Изменение размера соблюдает записанные
-границы; кэш пары типов не доказывает текущий размер изменяемого значения.
+границы. Проверки геометрии доступа и границ по-прежнему используют текущую
+длину там, где это нужно, но не допускают источник, фактический тип которого
+не устанавливает требуемые принимающим местом размеры.
 См. [канонические типы](ARRAY_STORAGE.ru.md#array-profiles) и
 [представление](ARRAY_STORAGE.ru.md#side-metadata).
 
@@ -5536,6 +5550,31 @@ Array или объявления var здесь нет. Атомарный оп
 динамическое — интерпретатор по существующим договорам, без новой категории
 перехватываемых исключений. Для этого дополнения документации production
 P0/транслятор/runtime: **NOT_RUN**.
+
+<a id="array-void-element-type"></a>
+### Требования массива void и присваивание
+
+TYPE массива без следующего типа элемента — полное требование массива
+void. `[](3)` задаёт три незаданные оси; `[]([2 3])` — оси размеров 2 и 3.
+Ни одна форма не ограничивает тип элемента. Добавление int даёт `[](3)int`
+или `[]([2 3])int`. Группа после префикса задаёт ранг или массив размеров,
+а не модель-основу. Void не означает `[]@`: допущенный Array сохраняет
+свои фактические тип элемента и хранение. `[](3): volume` без инициализатора
+остаётся неинициализированным и не выделяет элементы.
+
+Допуск направлен от более конкретного фактического типа к совместимому
+более общему требованию. Текущая длина не делает фактический `[]int`
+подходящим для `[3]int`. В `destination := source` готовый Array назначения
+получает поэлементную запись и сохраняет идентичность, длину, форму и тип.
+Для независимых готовых объявлений `[]int: u [1 2 3]` и
+`[3]int: b [0 0 0]` запись `u := b` допускается, а `b := u` отвергается;
+первая запись не перепривязывает u к b и не уточняет тип u.
+Передача b совместимому формалу `[]int`, напротив, передаёт существующий
+объект с его фактической TypeRef `[3]int`. У объявленного ссылочного PLACE
+остаётся отдельный обычный договор присваивания ссылки.
+[Полные формы](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
+[Допуск Array](ARRAY_STORAGE.ru.md#array-admission) ·
+[Присваивание](ARRAY_EXPRESSIONS.ru.md#assignment).
 
 <a id="array-capacity"></a>
 ### Канонические типы Array и необязательные сведения capacity
@@ -5774,8 +5813,9 @@ per-instance shape entry, and the original initializer is not runtime metadata.
 At capacity=length no secondary Array descriptor exists; reserve needs only its
 optional capacity entry and never changes TYPE. Generic admission does not
 retag a value or discard its full original requirement. Size-changing operations
-respect written bounds, and a cached type pair cannot prove a mutable value's
-current size. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
+respect written bounds. Runtime geometry and bounds checks still use current
+length where required, but cannot admit a source whose actual type does not
+establish the receiving size constraints. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
 [representation](ARRAY_STORAGE.en.md#side-metadata).
 
 `[](sizes)T` obtains a nonempty one-dimensional Array of integer extents once.
@@ -5802,6 +5842,31 @@ Statically established violations are translator diagnostics; reached dynamic
 violations are interpreter diagnostics under the existing contracts, without a
 new catchable exception family. This documentation addition has production
 P0/translator/runtime status **NOT_RUN**.
+
+<a id="array-void-element-type"></a>
+### Void Array requirements and assignment
+
+An Array TYPE with no following element type is a complete void Array
+requirement. `[](3)` denotes three unspecified axes; `[]([2 3])` denotes
+axes of size 2 and 3. Neither constrains the element type. Adding int gives
+`[](3)int` or `[]([2 3])int`. The attached group supplies a rank or an extent
+vector, never a base model. Void does not stand for `[]@`: an admitted
+Array keeps its actual element type and storage. `[](3): volume` is still
+uninitialized and allocates no elements.
+
+Admission is directed from a more specific actual type to a compatible
+more general requirement. Current length does not make an actual `[]int`
+satisfy `[3]int`. In `destination := source`, a ready Array destination
+receives pointwise writes and retains its identity, length, shape and type.
+For independent ready declarations `[]int: u [1 2 3]` and
+`[3]int: b [0 0 0]`, `u := b` is admitted, while `b := u` is rejected;
+the first assignment does not rebind u to b or specialize u's type.
+Passing b to a compatible `[]int` formal instead passes the existing
+object with its actual `[3]int` TypeRef. A declared reference PLACE has
+its separate ordinary reference-assignment contract.
+[Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
+[Array admission](ARRAY_STORAGE.en.md#array-admission) ·
+[Assignment](ARRAY_EXPRESSIONS.en.md#assignment).
 
 <a id="array-capacity"></a>
 ### Canonical Array types and optional capacity information

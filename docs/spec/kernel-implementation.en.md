@@ -153,9 +153,11 @@ and source formatting must not insert blank lines inside a block intended to con
 Every graph value record begins with a TypeRef, the direct reference/address of
 its canonical immutable system type Structure. This applies to every primitive,
 reference, Structure, Array and callable requirement. It replaces the former
-integer counter/index; the pointer contains no packed flags. The payload has
-exactly the size/layout described by that type: the number or reference of a variable with a ready value, or flat
-Lmx(parent/length/storage). Logical size is `sizeof(TypeRef) + payload_size(type)`.
+integer counter/index; the pointer contains no packed flags. `value` may contain
+the value itself (for primitives), an LMX header with a pointer to `storage`, or
+a pointer directly, depending on the `type` field of the `{type value}` record
+and the specific way the arena is organized. The payload has exactly the size
+of the described representation. Logical size is `sizeof(TypeRef) + payload_size(type)`.
 `uninit:T` contains only the TypeRef to its absence description, with zero payload
 and no future T cell or inner record reserved. The layout is not a C union.
 
@@ -172,8 +174,8 @@ There are three kinds of a `{type value}` record and no others (the author's cla
    type tells how it is written in the text: `{typeDecimal value}` or `{typeHex value}`; it is not to be confused
    with a variable's type. A number lies as a value so that the interpreter does not convert text into a number
    at every execution.
-3. LMX Structures themselves, of every kind, custom ones and arrays included: here `value` is a pointer to that
-   Structure.
+3. LMX Structures themselves, of every kind, custom ones and arrays included; the contents of `value` depend
+   on the `type` field of the `{type value}` record and how the arena is organized, as described above.
 
 A pointer to a Structure points at the Structure itself, a pointer to a primitive points at its value. Pointers
 do not point at a slot.
@@ -200,15 +202,16 @@ TypeRef type = *(TypeRef const *)
 The width is that of the actual stored pointer, not a constant four or universally
 `sizeof(size_t)`. Align p for its payload and TypeRef. Padding precedes the prefix,
 between records; no padding separates TypeRef from payload. With eight-byte TypeRef,
-four-byte int and eight-byte double/reference, logical sizes are 12 for int, 16 for
-double/reference, and 32 for a 24-byte Lmx. The next record determines allocation
+four-byte int and eight-byte double/reference, logical sizes are 12 for int and 16 for
+double/reference. When a 24-byte Lmx header is stored directly in `value`, the record
+has 32 logical bytes. The next record determines allocation
 padding; uninit has only the eight-byte TypeRef in that example.
 
 | Address | Meaning |
 | --- | --- |
 | `byteAddress(p) - sizeof(TypeRef)` | Prefix cell storing a TypeRef |
 | The TypeRef loaded from that cell | Canonical system Structure describing the complete type |
-| p | Initialized payload bytes or primary Lmx |
+| p | Initialized payload bytes; the primary Lmx when its header is stored directly |
 | `descriptor.storage` | Dense elements/slots outside the primary record |
 
 No T-payload address exists for uninit. Native locals and dense numeric Array cells

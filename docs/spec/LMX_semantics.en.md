@@ -382,6 +382,12 @@ The numeric contract chain is flag → nonnegative integer → integer → ratio
 <a id="double-type"></a>
 `double` is the primitive type of a floating-point number; by contract it is a profile-precision number. A place is declared under the common rule ([declaring a place](#receiver-args-only)): `double: x 1.5` declares a place with the requirement `double` and the value `1.5`, and `double: x` without a value is typed absence. The same type is written at the head of a formal and of a method result declaration and takes part in the common type forms, for example `[3]double: margin [1.5 2.5 3.5]`. The value representation and the machine numeric semantics are those of the C99 `double` of the target platform ([L2 §17](L2_spec_en.md#lowlevel-scope)). Floating literals are written as in C99 ([grammar](LMX_grammar.en.md#numbers)): a literal whose C99 type is `double` yields a `double` value. Conversions between `double` and other numeric descriptions follow the general rules of this chapter: the converter is selected explicitly, and rounding or precision loss requires a numeric-profile rule.
 
+This is distinct from the source descriptor of a number written in a receiving
+position. In `[2][2]double: a [2 0; 0 4]`, the representable literals initialize
+places of the declared double element type directly; no ready int Array is
+created and converted. Ready numeric values retain their actual types.
+[Numeric literal and receiving place](TYPE_DECLARATION_FORMS.md#initializer-literals).
+
 Descriptions are composed with ordinary `merge` under the common [occurrence-order rule](#fields). Fields such as `width`, `range` or `spelling` do not automatically create arithmetic methods. Such operations are callable expressions. For example, `u32` combines a nonnegative integer contract, 32-bit representation and range 0…4294967295; `FILE` describes opaque resource identity. A `FILE` word alone does not establish that reading or closing is valid: such requirements are expressed through paths of a `File` Structure.
 
 A converter is an explicitly selected receiving expression. Its key comes from explicit descriptions and their composition; there is no hidden search over pairs. Suitability checking does not run the converter; an action requiring conversion performs the selected call. A repeated declaration of a key in one Structure is read by the role ([the roles `data` and `code`](#data-code-roles)): in data it is one more occurrence of the name -- it neither replaces the former one nor writes into it, and after it the key is addressed only with the index of an occurrence ([names and paths](#fields)); in code a repeated declaration by a receiver writes into the already declared place after the type check and creates no second field. Composition writes a later operand's same-name key into the model's slot. If a table has several rows with one key, the table operation's own policy selects the row ([tables](#registries)).
@@ -2995,8 +3001,9 @@ per-instance shape entry, and the original initializer is not runtime metadata.
 At capacity=length no secondary Array descriptor exists; reserve needs only its
 optional capacity entry and never changes TYPE. Generic admission does not
 retag a value or discard its full original requirement. Size-changing operations
-respect written bounds, and a cached type pair cannot prove a mutable value's
-current size. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
+respect written bounds. Runtime geometry and bounds checks still use current
+length where required, but cannot admit a source whose actual type does not
+establish the receiving size constraints. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
 [representation](ARRAY_STORAGE.en.md#side-metadata).
 
 `[](sizes)T` obtains a nonempty one-dimensional Array of integer extents once.
@@ -3023,6 +3030,31 @@ Statically established violations are translator diagnostics; reached dynamic
 violations are interpreter diagnostics under the existing contracts, without a
 new catchable exception family. This documentation addition has production
 P0/translator/runtime status **NOT_RUN**.
+
+<a id="array-void-element-type"></a>
+### Void Array requirements and assignment
+
+An Array TYPE with no following element type is a complete void Array
+requirement. `[](3)` denotes three unspecified axes; `[]([2 3])` denotes
+axes of size 2 and 3. Neither constrains the element type. Adding int gives
+`[](3)int` or `[]([2 3])int`. The attached group supplies a rank or an extent
+vector, never a base model. Void does not stand for `[]@`: an admitted
+Array keeps its actual element type and storage. `[](3): volume` is still
+uninitialized and allocates no elements.
+
+Admission is directed from a more specific actual type to a compatible
+more general requirement. Current length does not make an actual `[]int`
+satisfy `[3]int`. In `destination := source`, a ready Array destination
+receives pointwise writes and retains its identity, length, shape and type.
+For independent ready declarations `[]int: u [1 2 3]` and
+`[3]int: b [0 0 0]`, `u := b` is admitted, while `b := u` is rejected;
+the first assignment does not rebind u to b or specialize u's type.
+Passing b to a compatible `[]int` formal instead passes the existing
+object with its actual `[3]int` TypeRef. A declared reference PLACE has
+its separate ordinary reference-assignment contract.
+[Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
+[Array admission](ARRAY_STORAGE.en.md#array-admission) ·
+[Assignment](ARRAY_EXPRESSIONS.en.md#assignment).
 
 <a id="array-capacity"></a>
 ### Canonical Array types and optional capacity information

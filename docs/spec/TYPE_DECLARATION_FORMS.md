@@ -121,6 +121,28 @@ Model objects. Initializer expressions execute once in their ordinary order;
 ready source records are not executed as code. Admission of an existing Array
 does not retag its actual elements or invent a new storage layout.
 
+<a id="initializer-literals"></a>
+### Numeric literals in a typed initializer
+
+A written numeric literal is not a ready variable of a separately imposed
+int type. Its source descriptor records the spelling, such as typeDecimal
+or typeHex; the receiving place supplies its declared numeric type. In a
+typed Array initializer, the complete left requirement supplies that place's
+element requirement directly:
+
+```lmx
+[2][2]double: a [2 0; 0 4]
+```
+
+These representable literals initialize double elements. No intermediate
+int Array or implicit conversion of a ready int Array is required. A ready
+source value, in contrast, keeps its actual type and follows ordinary
+admission/conversion rules. This is the existing distinction between a
+number's source descriptor and the declared type of its receiving place,
+not a new promotion rule.
+[Value records](kernel-implementation.en.md#value-record) ·
+[Typed square initializers](LMX_grammar.en.md#array-rank-and-values).
+
 ## 2. Composed types retain their order
 
 The leftmost prefix is outermost. Pointer depth and Array rank are limited by
@@ -164,6 +186,28 @@ int: value 7
 The prefix address operation `@value` and the prefix type constructor `@int`
 therefore have different roles. Declaring a deeper reference without an initializer
 does not allocate the intermediate chain shown in this initialized example.
+
+<a id="omitted-array-element-type"></a>
+### Omitting the Array element type
+
+In TYPE, an Array prefix with no following element type is a complete **void
+Array** requirement: it does not constrain the element type. Written axes and
+sizes still apply. `[](3)` is `[][][]`, with three unspecified axes;
+`[]([2 3])` is `[2][3]`, with exact extents 2 and 3. Adding an explicit base
+gives `[](3)int` or `[]([2 3])int`. The group after `[]` supplies the rank or
+the extent vector in both cases; it never supplies a base model.
+
+```lmx
+[](3): anyVolume
+[](3)int: intVolume
+```
+
+Both declarations are uninitialized: neither allocates elements nor supplies
+axis sizes or zero values. A void Array requirement is not the reference-Array
+requirement `[]@`; it does not force reference storage on an admitted dense
+Array. A ready admitted value retains its actual element type and storage.
+This TYPE rule does not change compact `[](name)` declarations in NAME role
+or the empty Array value `[]` in VALUE role.
 
 ## 3. Universal references are still ordinary value declarations
 
@@ -308,8 +352,9 @@ axes after `[]` and the depth after `@`; an Array of integers after `[]` gives
 the exact axis sizes. The result is stored in the canonical type description.
 The group is never a description of the base.
 
-The general spelling is `[](axes)Model`: the axes are given by a number (axes
-without sizes) or by an array (axes with sizes). A more general type admits a
+The general spelling is `[](axes)` with an optional element base such as
+Model: the axes are given by a number (axes without sizes) or by an array
+(axes with sizes). Without that base the Array requirement is void. A more general type admits a
 less general one at assignment, and the types do not change; the reverse is
 not admitted.
 
@@ -377,9 +422,12 @@ call to a constructed type value. The common P0 and receiving-role machinery
 retain these boundaries; a separate parser or textual expansion into N source
 prefix nodes is not introduced. In a completed declaration Frame, `@(name)` and
 `[](name)` use the ordinary NAME contract. In TYPE the attached group is always
-a count and never a description of the base. In `@(N)T` and `[](N)T` a base T follows
-the attached count. In an Array prefix chain the last counted address prefix
-can instead end the TYPE with an implicit address base. `[](2)@(3)` is the
+a count and never a description of the base. When an explicit base T is
+written, it follows the attached count: `@(N)T` or `[](N)T`. An Array TYPE
+may end without an element type: `[](3)` is a complete void Array requirement
+with three unspecified axes, as described [above](#omitted-array-element-type).
+In an Array prefix chain the last counted address prefix can also end the
+TYPE with an implicit address base. `[](2)@(3)` is the
 same requirement as `[][]@@@`: two unspecified axes with depth-three
 address elements. `[]@` and `[5]@` have depth-one address elements and one
 axis, unspecified and fixed at five respectively. These are complete TYPEs
@@ -524,13 +572,14 @@ does not allocate its Array, pointee, or a chain of intermediate objects.
 Constructing `[]T` gives one open axis. Receiving `[]T` admits any more specific flat Array of compatible T elements, including a matrix. At `[]int: a`, a `[2][3]int` retains its TypeRef and `length(a)` is 6. A flat sized formal `[6]int` additionally requires length 6, which the matrix supplies. A flat `[]int` of length 6 cannot establish a `[2][3]int` shape. [Directed Array admission](ARRAY_STORAGE.en.md#array-admission).
 
 Explicit size constraints belong to the complete derived requirement. They
-refine its unsized counterpart: a conforming `[2]T` satisfies `[]T`, while an
-unsized `[]T` declaration alone does not prove that a particular value satisfies
-`[2]T`. Admission to a sized requirement checks the actual current extent when
-that fact is not already validly established. A stable type-pair cache cannot
-turn one successful value-dependent check into an everlasting proof for every
-value of the unsized source type. Actual length/capacity changes do not silently
-create a new declared type or replace the ordinary mutation/admission contracts.
+refine its unsized counterpart: a conforming `[2]T` satisfies `[]T`, while
+an actual `[]T` does not satisfy `[2]T` merely because its current length is
+two. Required sizes must follow from the actual type; an otherwise ambiguous
+admission is rejected. Runtime length, derived access geometry and bounds
+checks do not authorize narrowing the source type. Type-pair caching retains
+stable type relations; operations still check mutable state where required.
+Length/capacity changes do not create a new type, and resize must respect
+the existing fixed constraints.
 
 Reserve and admitted resize also retain the same **actual TypeRef**. Only the
 optional capacity association changes when needed; the type description and

@@ -222,8 +222,10 @@ counter, registry index or encoded tag. Arena intervals establish ownership;
 they do not determine type. Primitive, reference, Structure, Array and callable
 requirements all use this same type-description mechanism.
 
-A payload is exactly the storage required by its described type: for example a
-number, a reference or a Structure/Array's three-field Lmx. Elements and slots
+`value` may contain the value itself (for primitives), an LMX header with a pointer
+to `storage`, or a pointer directly, depending on the `type` field of the
+`{type value}` record and the specific way the arena is organized. The payload
+occupies exactly the storage of the described representation. Elements and slots
 remain in the separate backing named by Lmx.storage. The logical record size is
 `sizeof(TypeRef) + payload_size(type)`; it is neither a largest-value reservation
 nor a C union. `uninit:T` contains only its TypeRef to the absence description:
@@ -260,7 +262,8 @@ both the immediately preceding pointer and payload support ordinary typed aligne
 accesses. Padding goes before the prefix, between records, never between TypeRef
 and payload. On a target with eight-byte TypeRef, four-byte int and eight-byte
 reference/double/size_t, an int record has 12 logical bytes (typically a 16-byte
-step), a reference/double record has 16, and a 24-byte Lmx record has 32. An
+step), and a reference/double record has 16. When a 24-byte Lmx header is stored
+directly in `value`, the record has 32 logical bytes. An
 uninit record has only eight logical bytes. Actual allocation steps obey the next
 record's alignment; allocator padding is not payload or future initialized storage.
 
@@ -406,14 +409,16 @@ Array or capacity entry. VALUE/PLACE indexing and indexed callable receiver head
 retain their roles: `Struct[2]:= [a b]` is assignment, not a declaration colon.
 [Complete sized-axis and derivation contract](ARRAY_STORAGE.en.md#sized-postfix).
 
-Compatibility is directed admission between complete descriptions, with declared
-rank/size constraints and value-dependent checks where applicable. A flat formal
+Compatibility is directed admission between complete descriptions. Required
+rank/size constraints must follow from the actual type; checking the current
+length cannot admit an otherwise incompatible, more general Array type. A flat formal
 `[]T` admits compatible Arrays of any rank. A `[2][3]int` at `[]int: a` retains
 its TypeRef and `length(a)` is 6. Six elements in `[]int` alone do not prove the
 reverse requirement. [Array admission](ARRAY_STORAGE.en.md#array-admission).
 Ready-value admission does not copy or retag an Array to the receiving requirement.
 Pointer equality means the same canonical type, not every permitted admission.
-A proof concerning mutable length is not a permanent result of a type-pair check.
+Operations still check current length, access geometry and bounds where needed.
+Those checks do not authorize narrowing admission or change a canonical TypeRef.
 
 `sys\reserve` preserves length. It creates a capacity entry only when capacity
 exceeds length; returning to capacity=length removes that entry. Resize respects

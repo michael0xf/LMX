@@ -2228,12 +2228,46 @@ fn: lmx_graph_slot_leaf_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: c
     return: c.lmx_graph_slot_store(g, inner, at, cell)
 end: lmx_graph_slot_leaf_store
 
+# The path write into the Frame of a computed declaration (`int: y x + 1` of a Structure): the
+# record is replaced by a new leaf of the head's row -- the row description of the Frame head,
+# take_leaf, the store of the computed number (lmx_graph_leaf_store_int) or of the atom cell
+# (lmx_graph_leaf_store_atom, atom != 0) -- and lmx_graph_replace_leaf puts the leaf in the slot
+# (SPEC-L1-3 section 1: no kind 1 cell is made). The path write accepted and keeps accepting; the
+# slot write refuses instead (store_field). 0, or the store's or replace's answer.
+fn: lmx_graph_frame_path_leaf (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number; @: atom) int
+    c.Lmx@: head 0
+    c.Lmx@: head_description 0
+    @: frame void c.lmx_graph_get_in(g, owner, slot)
+    @: fresh void 0
+    int: status 0
+    if: c.lmx_graph_kind(g, frame) != 4
+        return: 4
+    head := c.lmx_graph_binding_leaf(g, frame)
+    if: head = 0
+        return: 4
+    head_description := c.lmx_graph_row_description(g, c.lmx_graph_name_of(g, head))
+    if: head_description = 0
+        return: 4
+    fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), head_description)
+    if: fresh = 0
+        return: 4
+    if: atom != 0
+        status := c.lmx_graph_leaf_store_atom(g, fresh, atom)
+    else:
+        status := c.lmx_graph_leaf_store_int(g, fresh, number)
+    ---
+    if: status != 0
+        return: status
+    return: lmx_graph_replace_leaf(g, owner, slot, fresh)
+end: lmx_graph_frame_path_leaf
+
 # An int path write, `S\x := n` (the interpreter's route and the emitted one): a leaf field keeps
 # its record -- the number goes into it by the leaf store (an absence leaf refuses 4, as any
-# graph absence write does); the Frame of a computed declaration refuses 1, as lmx_graph_assign_int
-# did; another fragment is replaced by a new int cell (lmx_graph_replace_leaf). place_type answers
-# the field's own kind, so the leaf and Frame routes stand before the kind test. 4 for an owner
-# that is no Structure; 1 for a field that is no int place.
+# graph absence write does); the Frame of a computed declaration is replaced by a new leaf of the
+# head's row (the path write accepted and keeps accepting; the slot write refuses instead); another
+# fragment is replaced by a new int cell (lmx_graph_replace_leaf). place_type answers the field's
+# own kind, so the leaf and Frame routes stand before the kind test. 4 for an owner that is no
+# Structure; 1 for a field that is no int place.
 fn: lmx_graph_store_path_int (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
     int: kind 0
     int: type 0
@@ -2247,7 +2281,7 @@ fn: lmx_graph_store_path_int (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: 
         if: field != 0 && c.lmx_graph_kind(g, field) = 10
             return: c.lmx_graph_leaf_store_int(g, field, number)
         if: field != 0 && c.lmx_graph_kind(g, field) = 4
-            return: 1
+            return: lmx_graph_frame_path_leaf(g, owner, slot, number, 0)
         ---
     ---
     type := lmx_graph_place_type(g, owner, slot, @ kind)
@@ -2257,9 +2291,10 @@ fn: lmx_graph_store_path_int (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: 
 end: lmx_graph_store_path_int
 
 # The unchecked int path write of native L2: a leaf field keeps its record -- the number goes into
-# it by the leaf store (an absence leaf refuses 4); the Frame of a computed declaration refuses 1,
-# as lmx_graph_assign_int did; otherwise a new int cell of the number replaces the fragment; no
-# owner or kind test. 0, or 1 for no leaf or no memory.
+# it by the leaf store (an absence leaf refuses 4); the Frame of a computed declaration is replaced
+# by a new leaf of the head's row (the path write accepted and keeps accepting); otherwise a new
+# int cell of the number replaces the fragment; no owner or kind test. 0, or 1 for no leaf or no
+# memory.
 fn: lmx_graph_path_int_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
     int: kind 0
     int: type 0
@@ -2272,7 +2307,7 @@ fn: lmx_graph_path_int_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: 
         if: field != 0 && c.lmx_graph_kind(g, field) = 10
             return: c.lmx_graph_leaf_store_int(g, field, number)
         if: field != 0 && c.lmx_graph_kind(g, field) = 4
-            return: 1
+            return: lmx_graph_frame_path_leaf(g, owner, slot, number, 0)
         ---
     ---
     type := lmx_graph_place_type(g, owner, slot, @ kind)
@@ -2594,12 +2629,14 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
                 return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
             ---
-            # The Frame of a computed declaration refuses the write, as lmx_graph_assign_int
-            # refused it; the store functions below answer the same for a computed right side.
+            # The slot write into the Frame of a computed declaration refuses, as
+            # lmx_graph_assign_int refused it; the path write accepted and replaces the
+            # Frame by a new leaf of the head's row. The store functions below answer the
+            # same for a computed right side.
             if: name != 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 4
                 return: 1
             if: name = 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 4
-                return: 1
+                return: lmx_graph_frame_path_leaf(g, owner, slot, 0, rhs)
         ---
         status := lmx_graph_eval_number(g, code, c.lmx_graph_get_in(g, statement, 2U), @ number)
         if: status != 0

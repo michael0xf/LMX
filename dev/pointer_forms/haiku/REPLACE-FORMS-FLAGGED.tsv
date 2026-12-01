@@ -27,8 +27,3 @@ capitalised word first (a name or a type?): type or role?	Ref	1	selfbuild/tests/
 capitalised word first (a name or a type?): type or role?	Src	1	selfbuild/tests/graph/slot_atom_copy.lm3:26
 capitalised word first (a name or a type?): type or role?	Mixed	1	selfbuild/tests/graph/uninit_reference_merge.lm3:10
 group after or before a prefix: word not on the list and not a size word	Foo	2	l2src/tests/unit_unknown_type.lm2:1
-group after or before a prefix: word not on the list and not a size word	getSizes()	1	selfbuild/tests/graph/array_axis_expression.lm3:6
-group after or before a prefix: word not on the list and not a size word	(initSizes)	1	selfbuild/tests/graph/array_axis_expression.lm3:10
-group after or before a prefix: word not on the list and not a size word	(getSizes())	1	selfbuild/tests/graph/array_axis_grouped_call.lm3:5
-group after or before a prefix: word not on the list and not a size word	getDepth()	1	selfbuild/tests/graph/pointer_type_expression.lm3:5
-postfix mark in another context (not in the table)	c.LmxScalarABI (postfix, 1 marks)	1	selfbuild/src/l2src/lmx_graph.lm2:1517

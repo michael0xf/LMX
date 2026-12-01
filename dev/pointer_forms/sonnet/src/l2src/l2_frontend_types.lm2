@@ -1532,16 +1532,44 @@ fn: lm_compiler_contract_element_ty (c.L2TypeContract@: element; int@: out_ty) i
     return: (cast: (int) (lm_compiler_contract_formal(element, out_ty)))
 end: lm_compiler_contract_element_ty
 
+# The machine type a cast or a type operand of the contract takes: out_ty, and its C spelling into dest when dest is
+# given. 0, or 1 for a contract no cast takes.
+fn: lm_compiler_contract_cast (@c.L2TypeContract: contract; @int: out_ty; @c.L2Tx: dest) int
+    @c.LmP0Text: word 0
+    @c.LmP0Text: saved 0
+    int: depth 0
+    int: qualified 0
+    int: ty 0
+    word := c.lm_compiler_contract_leaf(contract, @ depth, @ qualified)
+    if: word = 0
+        return: (cast: (int) (1))
+    if: lm_compiler_contract_formal(contract, @ ty) != 0
+        # A cast is an explicit machine type position. Preserve its existing
+        # foreign ABI spelling, including a type supplied by a predef header.
+        saved := (cast: (c.LmP0Text@) word)
+        if: saved = 0 || (c.lm_compiler_c_stmt_door(saved) = 0 && c.lm_compiler_ident(saved) = 0)
+            return: (cast: (int) (1))
+        ty := c.lm_compiler_foreign_intern(saved, depth, qualified)
+        if: ty < 100
+            return: (cast: (int) (1))
+        ---
+    \out_ty := ty
+    if: dest = 0
+        return: (cast: (int) (0))
+    if: c.lm_compiler_pointer_depth(ty) > 0
+        return: (cast: (int) (c.lm_compiler_pointer_decl_text(ty, 0, 0, dest)))
+    if: ty >= 100
+        return: c.lm_compiler_native_type_text(ty, dest)
+    if: c.lm_compiler_prim_code_name(ty) = 0
+        return: (cast: (int) (1))
+    return: (cast: (int) (c.lm_compiler_tx_set(dest, c.lm_compiler_prim_code_name(ty))))
+end: lm_compiler_contract_cast
+
 fn: lm_compiler_cast_resolve (const: (c.LmP0Node@: source_node); int@: out_ty; c.L2Tx@: dest) int
     c.LmP0Text@@@: foreign_name_cell (cast: (c.LmP0Text@@@) (@ c.l2_foreign_name))
     c.L2TypeContract@: contract
-    c.LmP0Text@: word
-    c.LmP0Text@: saved
     c.LmP0Field@: f
     c.LmP0Field@: g
-    int: depth
-    int: qualified
-    int: ty
     if: source_node = 0 || source_node\as = 0 || out_ty = 0
         return: (cast: (int) (1))
     contract := c.lm_compiler_contract_type(source_node)
@@ -1567,35 +1595,24 @@ fn: lm_compiler_cast_resolve (const: (c.LmP0Node@: source_node); int@: out_ty; c
         if: dest != 0 && (c.lm_compiler_tx_wrapn(dest, 0, f\value\as\atom\data, f\value\as\atom\length, " ") != 0 || c.lm_compiler_tx_catn(dest, g\value\as\atom\data, g\value\as\atom\length) != 0)
             return: (cast: (int) (1))
         return: (cast: (int) (0))
-    word := c.lm_compiler_contract_leaf(contract, @ depth, @ qualified)
-    if: word = 0
-        return: (cast: (int) (1))
-    if: lm_compiler_contract_formal(contract, @ ty) != 0
-        # A cast is an explicit machine type position. Preserve its existing
-        # foreign ABI spelling, including a type supplied by a predef header.
-        saved := (cast: (c.LmP0Text@) word)
-        if: saved = 0 || (c.lm_compiler_c_stmt_door(saved) = 0 && c.lm_compiler_ident(saved) = 0)
-            return: (cast: (int) (1))
-        ty := c.lm_compiler_foreign_intern(saved, depth, qualified)
-        if: ty < 100
-            return: (cast: (int) (1))
-        ---
-    \out_ty := ty
-    if: dest = 0
-        return: (cast: (int) (0))
-    if: c.lm_compiler_pointer_depth(ty) > 0
-        return: (cast: (int) (c.lm_compiler_pointer_decl_text(ty, 0, 0, dest)))
-    if: ty >= 100
-        return: c.lm_compiler_native_type_text(ty, dest)
-    if: c.lm_compiler_prim_code_name(ty) = 0
-        return: (cast: (int) (1))
-    return: (cast: (int) (c.lm_compiler_tx_set(dest, c.lm_compiler_prim_code_name(ty))))
+    return: lm_compiler_contract_cast(contract, out_ty, dest)
 end: lm_compiler_cast_resolve
 
 fn: lm_compiler_cast_type (const: (c.LmP0Node@: source_node); c.L2Tx@: dest) int
     int: ty
     return: (cast: (int) (lm_compiler_cast_resolve(source_node, @ ty, dest)))
 end: lm_compiler_cast_type
+
+# The field after the count active fields from first, or 0.
+fn: lm_compiler_fields_end (@c.LmP0Field: first; int: count) c.LmP0Field@
+    @c.LmP0Field: at first
+    int: k 0
+    while: at != 0 && k < count
+        at := c.lm_compiler_next_active((cast: (@c.LmP0Field) at\next))
+        k := k + 1
+    ---
+    return: at
+end: lm_compiler_fields_end
 
 fn: lm_compiler_value_type_operand (c.L2ValueSpan@: value; int@: type; c.L2Tx@: text) int
     c.L2ValueSpan@: values
@@ -1608,6 +1625,26 @@ fn: lm_compiler_value_type_operand (c.L2ValueSpan@: value; int@: type; c.L2Tx@: 
         return: (cast: (int) (2))
     if: value\values != 0 && value\value_n = 1 && (value\grammar = 3 || value\node\kind = c.LM_P0_NODE_STRUCTURE)
         return: (cast: (int) (lm_compiler_value_type_operand((cast: (c.L2ValueSpan@) (value\values)), type, text)))
+    # A prefix TYPE of several pieces (`sizeof(@char)`, `sizeof(@(2)int)`) is read by the one consumer; its base must
+    # name a type, else the operand is a value as before.
+    if: value\first != 0 && value\count > 1
+        @c.L2TypeContract: composed 0
+        @c.LmP0Field: after 0
+        @c.LmP0Field: piece (cast: (@c.LmP0Field) value\first)
+        int: pieces (cast: (int) value\count)
+        if: c.lm_compiler_type_read(piece, @ composed, @ after) = 1 && lm_compiler_fields_end(piece, pieces) = c.lm_compiler_next_active(after)
+            int: base_depth 0
+            int: base_const 0
+            @c.LmP0Text: base c.lm_compiler_contract_leaf(composed, @ base_depth, @ base_const)
+            if: base != 0 && (c.lm_compiler_text_eq(base, "void") != 0 || lm_compiler_prim_type_word(base) != 0 || c.lm_compiler_c_stmt_door(base) != 0)
+                int: operand_ty 0
+                if: lm_compiler_contract_cast(composed, @ operand_ty, text) != 0
+                    return: (cast: (int) (1))
+                \type := operand_ty
+                return: (cast: (int) (0))
+            ---
+        ---
+    ---
     if: value\count != 1
         return: (cast: (int) (2))
     if: value\node\kind = c.LM_P0_NODE_ATOM

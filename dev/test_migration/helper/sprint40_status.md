@@ -887,3 +887,17 @@ L1.3 MERGE-ОТКАЗ В ЛИСТ-МЕСТО ЗАКРЫТ: a1c6c3cee (I, sonnet'
 вычислялся (tap бежал) → 4. eval_assignment, scalar branch: merge в kind-10 место (голое имя
 или поле пути) — отказ 2 сразу после развёртки rhs, до read_received_value; в emitted — то же
 (sonnet 5ba094d5d). Проверки: dedent 0, l2_check ok.
+
+L1.3 ЗАПИСИ РАМКОВОГО МЕСТА ПРИМЕНЕНЫ: 4ca224317 + 6997706bb. (K) work_snapshot's leaf
+branch: бит 1 — только при наличии значения в копии; absent-копия оставляет строку
+незагруженной, required-проверка видит (bind_place_required_uninit/inline → 5). (Fable 21,
+sonnet 021668e09) absent-копия объявления без значения — leaf_take_absent_frame (пул строки,
+TypeRef отсутствия; take_leaf давал байт без хранилища) — хранилище значения с создания;
+absent-ветви трёх frame leaf store — establish_in/_atom_in по row\cell: TypeRef становится
+строкой, значение пишется, адрес никогда не двигается (ни свежего листа, ни замены слота);
+frame_leaf_value восстанавливает Value строки и бит после. lmx_value_leaf_owned_copy не тронут
+(графовые копии отсутствия остаются байтовыми; frame-мест из owned-копий больше нет).
+Открытая форма: Frame-формал (вычисляемый дефолт) хранит запись объявления в row\cell до
+первой записи и берёт свежий present-лист — адрес двигается один раз; унификация с establish
+требует перенос deferred-маркера с ячейки на бит строки (вопрос sonnet/opus).
+Проверки: dedent 0, l2_check ok (scratch с ядром 021668e09).

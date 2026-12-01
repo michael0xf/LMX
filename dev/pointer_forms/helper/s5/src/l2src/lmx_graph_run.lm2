@@ -5409,7 +5409,9 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         formal_description := c.lmx_types_absent_of(formal_description)
         if: actual_description = 0 || formal_description = 0
             return: 5
-        if: c.lmx_graph_leaf_canonical(actual_description) != c.lmx_graph_leaf_canonical(formal_description)
+        # s5 (item 10): the pair is judged by type (ARRAY_STORAGE 2.2) -- a void
+        # requirement admits any element, which a canonical equality refused.
+        if: c.lmx_types_admits(g\arena, formal_description, actual_description) = 0
             return: 5
         if: out != actual
             c.memcpy((cast: (@) out), (cast: (const: @) actual), c.sizeof(c.LmxWalkValue))
@@ -5497,11 +5499,20 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         return: lmx_graph_result_receive_as(g, c.LMX_TYPE_INT, abi, out)
     # Graph admission consumes the selected Structure itself. Its native LMX
     # pointer storage is not a Graph reference cell and must not be substituted.
-    if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_graph_kind(g, (cast: (@) out\ref)) = 4
-        cell := out\ref
+    # s5 (item 10): a POINTER value (source_type = a pointer description, payload kind 2)
+    # materializes as a pointer leaf of its description holding its target
+    # (lmx_graph_pointer_new); the old reference-cell materialize is gone.
+    if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_types_payload_kind((cast: (c.Lmx@) out\source_type)) = 2
+        status := c.lmx_graph_pointer_new(g, (cast: (c.Lmx@) out\source_type), out\ref, @ cell)
+        if: status != 0
+            return: status
     else:
-        if: c.lmx_walk_value_materialize(g\arena, out, @ cell) != c.LMX_WALK_OK
-            return: 4
+        if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_graph_kind(g, (cast: (@) out\ref)) = 4
+            cell := out\ref
+        else:
+            if: c.lmx_walk_value_materialize(g\arena, out, @ cell) != c.LMX_WALK_OK
+                return: 4
+            ---
         ---
     ---
     status := lmx_graph_admit_field(g, code, data, index, cell, @ received)

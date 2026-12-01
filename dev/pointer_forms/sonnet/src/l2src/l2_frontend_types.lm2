@@ -1649,6 +1649,9 @@ fn: lm_compiler_value_type_operand (c.L2ValueSpan@: value; int@: type; c.L2Tx@: 
         return: (cast: (int) (2))
     if: value\node\kind = c.LM_P0_NODE_ATOM
         word := value\node\as\atom
+        # A run of `@` alone is the reference to void: the consumer's contract, as the cast reads it.
+        if: c.lm_compiler_at_run(word) != 0
+            return: (cast: (int) (lm_compiler_cast_resolve((cast: (const: c.LmP0Node@) (value\node)), type, text)))
         if: lm_compiler_prim_type_word(word) != 0
             return: (cast: (int) (lm_compiler_cast_resolve((cast: (const: c.LmP0Node@) (value\node)), type, text)))
         if: c.lm_compiler_c_stmt_door(word) != 0

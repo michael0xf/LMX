@@ -329,6 +329,7 @@ sub: lmx_types_free (c.LmxTypes@: ctx)
     c.free((cast: (@) ctx\by_key))
     c.free((cast: (@) ctx\by_model))
     c.free((cast: (@) ctx\by_code))
+    c.free((cast: (@) ctx\convert))
     c.free((cast: (@) ctx))
 end: lmx_types_free
 
@@ -868,6 +869,86 @@ fn: lmx_types_ready () c.LmxTypes@
             return: 0
         ---
     return: ctx
+
+# ---- The conversion pairs (SPEC-L1-4 section 6) ---------------------------------------------------------------------
+
+# The canonical row of a description of the family: the row of the canonical description of its field set; the number of
+# rows for another description. Under the gate.
+fn: lmx_types_canonical_row (c.LmxTypes@: ctx; c.Lmx@: description) size_t
+    c.Lmx@: canonical lmx_types_element_of(ctx, description)
+    if: canonical = 0 || ctx\type_arena = 0 || c.lmx_range_classify((cast: (c.LmxArena@) ctx\type_arena), (cast: (@) canonical)) != c.LMX_KIND_STRUCT
+        return: c.lmx_primitive_profile_count
+    return: lmx_types_field_row(ctx, canonical)
+end: lmx_types_canonical_row
+
+# The pairs of the projected table by their two canonical rows, from * rows + to, each 1 + its pair number, 0 none;
+# made once. 0, or 1 without memory. Under the gate.
+fn: lmx_types_convert_table (c.LmxTypes@: ctx) int
+    size_t: count c.lmx_primitive_profile_count
+    c.Lmx@@: rows ctx\row_descriptions
+    size_t@: matrix 0
+    size_t: pairs 0U
+    size_t: pair 0U
+    size_t: source 0U
+    size_t: target 0U
+    size_t: from 0U
+    size_t: to 0U
+    if: ctx\convert != 0
+        return: 0
+    matrix := (cast: (size_t@) c.calloc(count * count, c.sizeof(c.size_t)))
+    if: matrix = 0
+        return: 1
+    pairs := c.lmx_primitive_convert_count()
+    while: pair < pairs
+        from := c.lmx_primitive_convert_from(pair)
+        to := c.lmx_primitive_convert_to(pair)
+        if: from < count && to < count && rows[from] != 0 && rows[to] != 0
+            source := lmx_types_canonical_row(ctx, rows[from])
+            target := lmx_types_canonical_row(ctx, rows[to])
+            if: source < count && target < count && matrix[source * count + target] = 0U
+                matrix[source * count + target] := pair + 1U
+            ---
+        ---
+        pair := pair + 1U
+    ---
+    ctx\convert := matrix
+    return: 0
+end: lmx_types_convert_table
+
+# The conversion of a value of the row of from_desc into the row of to_desc, by the canonical descriptions: 0 and the
+# pair's adapter, `int (const void* source, void* destination)`, in entry; 1 for no pair, a forbidden pair, a pair
+# without a body, a description of no row, or without memory. No search over the pairs: the table is by key.
+fn: lmx_types_convert_find (c.Lmx@: from_desc; c.Lmx@: to_desc; @@: entry) int
+    c.LmxTypes@: ctx 0
+    size_t: count c.lmx_primitive_profile_count
+    size_t: source 0U
+    size_t: target 0U
+    size_t: found 0U
+    @: body void 0
+    int: status 1
+    if: from_desc = 0 || to_desc = 0 || entry = 0
+        return: 1
+    entry[0] := 0
+    lmx_types_enter()
+    ctx := lmx_types_ready()
+    if: ctx != 0 && lmx_types_convert_table(ctx) = 0
+        source := lmx_types_canonical_row(ctx, from_desc)
+        target := lmx_types_canonical_row(ctx, to_desc)
+        if: source < count && target < count
+            size_t@: matrix (cast: (size_t@) ctx\convert)
+            found := matrix[source * count + target]
+        ---
+        if: found != 0U && c.lmx_primitive_convert_forbidden(found - 1U) = 0
+            body := c.lmx_primitive_convert_entry(found - 1U)
+            if: body != 0
+                entry[0] := body
+                status := 0
+            ---
+        ---
+    ---
+    lmx_types_leave()
+    return: status
+end: lmx_types_convert_find
 
 fn: lmx_types_reference (c.LmxArena@: arena; int: type) c.Lmx@
     c.LmxTypes@: ctx 0

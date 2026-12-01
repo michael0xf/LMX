@@ -7334,18 +7334,35 @@ fn: lmx_graph_literal_cells (c.LmxGraph@: g; c.Lmx@: region; size_t@: shape; siz
 end: lmx_graph_literal_cells
 
 fn: lmx_graph_array_place (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: declaration; @@: out) int
+    # s5 (item 3): the type_form-3 carrier -- 0 the computed TYPE record of the written
+    # pieces, 1 the word (), 2 the actuals [name, values...]. The Array type composes from
+    # the pieces; a written initializer builds the literal; without one the uninit Array
+    # of the composed type. A computed count answers 1 -- its carrier composes at
+    # execution (item 11).
     c.Lmx@: reference 0
-    c.Lmx@: recipe (cast: (c.Lmx@) c.lmx_graph_get_in(g, declaration, 1U))
-    int: status lmx_graph_normalize_array_type(g, code, recipe, 1, @ reference)
+    @: pieces void 0
+    @: literal void 0
+    int: status 0
+    if: c.lmx_graph_record_class(g, declaration) = c.LMX_TYPE_CTOR_COMPUTED
+        pieces := declaration
+    else:
+        pieces := c.lmx_graph_get_in(g, declaration, 0U)
+    ---
+    status := c.lmx_graph_pieces_compose(g, pieces, 0U, 0, @ reference)
     if: status != 0
         return: status
-    ---
-    if: c.lmx_graph_count(declaration) = 3U
-        status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, c.lmx_graph_get_in(g, declaration, 2U), out)
-        if: status < 0 || status = 2
-            return: 4
+    if: reference = 0
+        return: 4
+    if: c.lmx_graph_record_class(g, declaration) != c.LMX_TYPE_CTOR_COMPUTED && c.lmx_graph_count(declaration) = 3U
+        @: actuals void c.lmx_graph_get_in(g, declaration, 2U)
+        if: c.lmx_graph_count(actuals) = 2U
+            literal := c.lmx_graph_get_in(g, actuals, 1U)
+            status := lmx_graph_array_literal(g, (cast: (c.Lmx@) declaration\parent), reference, literal, out)
+            if: status < 0 || status = 2
+                return: 4
+            ---
+            return: status
         ---
-        return: status
     ---
     out[0] := c.lmx_types_uninit_composed(g\arena, reference)
     return: (cast: (int) (out[0] = 0))

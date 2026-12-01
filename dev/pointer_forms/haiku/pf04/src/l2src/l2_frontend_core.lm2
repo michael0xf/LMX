@@ -3756,7 +3756,7 @@ fn: lm_compiler_ref_bind_site (const: (c.LmP0Node@: stmt); int: mi; c.LmP0Text@@
     if: a = 0
         return: (cast: (int) (0))
     if: mi = e_cell[0] && c.lm_compiler_unit_item(stmt) != 0
-        if: c.lm_compiler_head_absent((cast: (const: c.LmP0Text@) (stmt\as\frame\head)), stmt) = 0 || c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (stmt\as\frame))) = 0 || c.lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (stmt\as\frame)), stmt) = 0
+        if: c.lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt))), stmt) = 0 || c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (stmt\as\frame))) = 0 || c.lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (stmt\as\frame)), stmt) = 0
             return: (cast: (int) (0))
         k := c.lm_compiler_ref_tail_kind(mi, a, out_word, out_meth)
         if: k = 0
@@ -4553,7 +4553,7 @@ fn: lm_compiler_collect_asgn_body (const: (c.LmP0Structure@: body); int: mi; con
         # A merge declares an ordinary Structure slot. Its schema is recorded
         # separately, keyed by this exact declaration row, never by spelling.
         if: c.lm_compiler_merge_declaration(body, stmt, mi) != 0
-            if: c.lm_compiler_own_add(mi, (cast: (const: c.LmP0Text@) (stmt\as\frame\head)), c.lm_compiler_graph_own(), path, stmt) < 0
+            if: c.lm_compiler_own_add(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(stmt))), c.lm_compiler_graph_own(), path, stmt) < 0
                 return: (cast: (int) (1))
             field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
             continue
@@ -8678,7 +8678,7 @@ fn: lm_compiler_ns_bind_item (const: (c.LmP0Node@: source_node); int: me) int
     if: (source_node\as\frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U
         return: (cast: (int) (0))
     a := c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (source_node\as\frame)))
-    if: a = 0 || c.lm_compiler_ns_site_known((cast: (const: c.LmP0Text@) (source_node\as\frame\head)), me) != 0
+    if: a = 0 || c.lm_compiler_ns_site_known((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(source_node))), me) != 0
         return: (cast: (int) (0))
     return: (cast: (int) ((cast: (int) (lm_compiler_ns_bind_target(a, me) != -1))))
 end: lm_compiler_ns_bind_item
@@ -8692,7 +8692,7 @@ fn: lm_compiler_ns_nested_def (const: (c.LmP0Node@: source_node); int: me) int
     # the item is a statement of the body's procedure, refused there as a write of no known place.
     if: (source_node\as\frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U
         return: (cast: (int) (0))
-    if: c.lm_compiler_ns_site_known((cast: (const: c.LmP0Text@) (source_node\as\frame\head)), me) != 0 || c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (source_node\as\frame))) = 0 || c.lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (source_node\as\frame)), source_node, 0 - 1, me) = 3 || c.lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (source_node\as\frame)), source_node, 0 - 1, me) = 4
+    if: c.lm_compiler_ns_site_known((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(source_node))), me) != 0 || c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (source_node\as\frame))) = 0 || c.lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (source_node\as\frame)), source_node, 0 - 1, me) = 3 || c.lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (source_node\as\frame)), source_node, 0 - 1, me) = 4
         return: (cast: (int) (0))
     return: (cast: (int) ((cast: (int) (lm_compiler_ns_bind_item(source_node, me) = 0))))
 end: lm_compiler_ns_nested_def
@@ -9220,7 +9220,7 @@ fn: lm_compiler_take_ns_body (const: (c.LmP0Text@: name); int: parent; const: (c
                 return: (cast: (int) (c.lm_compiler_error(path, at, "out of memory")))
             if: lm_compiler_nsf_push(10, (cast: (size_t) (rref + 1)), rty, me, fld) < 0
                 return: (cast: (int) (c.lm_compiler_error(path, at, "out of memory")))
-            if: c.lm_compiler_bind_admit((cast: (const: c.LmP0Text@) ((cast: (c.LmP0Text@) fld\as\frame\head))), (cast: (const: c.LmP0Node@) (c.lm_compiler_bind_at(fld, (cast: (const: c.LmP0Text@) ((cast: (c.LmP0Text@) fld\as\frame\head)))))), path) != 0
+            if: c.lm_compiler_bind_admit((cast: (const: c.LmP0Text@) ((cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(fld))))), (cast: (const: c.LmP0Node@) (c.lm_compiler_bind_at(fld, (cast: (const: c.LmP0Text@) ((cast: (c.LmP0Text@) (c.lm_compiler_decl_type_word(fld)))))))), path) != 0
                 return: (cast: (int) (1))
             nsf_fname_cell[0][nsf_n_cell[0] - 1] := (cast: (c.LmP0Text@) fld\as\frame\head)
             nsf_name_cell[0][nsf_n_cell[0] - 1] := ns_name_cell[0][rref]
@@ -9260,7 +9260,7 @@ fn: lm_compiler_take_ns_body (const: (c.LmP0Text@: name); int: parent; const: (c
         if: lm_compiler_ns_nested_def(fld, me) != 0
             if: c.lm_compiler_fn_close((cast: (const: c.LmP0Frame@) (fld\as\frame)), (cast: (const: c.LmP0Text@) (fld\as\frame\head)), 0) != 0
                 return: (cast: (int) (c.lm_compiler_error(path, at, "end target does not match close target")))
-            if: lm_compiler_ns_child(fld, me, (cast: (const: c.LmP0Text@) fld\as\frame\head), (cast: (const: c.LmP0Structure@) fld\as\frame\body), path) < 0
+            if: lm_compiler_ns_child(fld, me, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(fld))), (cast: (const: c.LmP0Structure@) fld\as\frame\body), path) < 0
                 return: 1
             count := count + 1
             f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (f\next)))
@@ -9992,15 +9992,15 @@ fn: lm_compiler_take_eternal (const: (c.LmP0Node@: item); const: (char@: path)) 
     # K03 S5: `independent` written bare is its application with no argument, as `independent()`: no construction.
     if: c.lm_compiler_text_eq(c.lm_compiler_app_head(cur), "independent") != 0 && c.lm_compiler_count_active(c.lm_compiler_app_actuals(cur)) = 0
         return: (cast: (int) (c.lm_compiler_error(path, item, "independent takes one qualified construction")))
-    if: c.lm_compiler_frame_head(cur, "independent") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0
+    if: c.lm_compiler_decl_type_is(cur, "independent") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0
         return: (cast: (int) (c.lm_compiler_error(path, item, "unsupported body")))
     if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (cur\as\frame\body))) != 1
         return: (cast: (int) (c.lm_compiler_error(path, item, "independent takes one qualified construction")))
     cur := lm_compiler_port249_0_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_next_active((cast: (c.LmP0Field@) (cur\as\frame\body\first_field))))))
-    if: c.lm_compiler_frame_head(cur, "const") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0 || c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (cur\as\frame\body))) != 1
+    if: c.lm_compiler_decl_type_is(cur, "const") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0 || c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (cur\as\frame\body))) != 1
         return: (cast: (int) (c.lm_compiler_error(path, item, "independent branch requires const")))
     cur := lm_compiler_port249_0_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_const_operand(cur))))
-    if: c.lm_compiler_frame_head(cur, "immutable") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0 || c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (cur\as\frame\body))) != 1
+    if: c.lm_compiler_decl_type_is(cur, "immutable") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0 || c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (cur\as\frame\body))) != 1
         return: (cast: (int) (c.lm_compiler_error(path, item, "independent branch requires immutable")))
     cur := lm_compiler_port249_0_LmP0Field_value((cast: (const: c.LmP0Field@) (c.lm_compiler_const_operand(cur))))
     if: c.lm_compiler_frame_head(cur, "()") = 0 || cur\as = 0 || cur\as\frame = 0 || cur\as\frame\body = 0
@@ -16182,7 +16182,7 @@ fn: lm_compiler_t7_take_sig (const: (c.LmP0Node@: sig); const: (char@: path); in
     int@: t7h_n_cell (cast: (int@) (@ c.l2_t7h_n))
     int@@: t7h_ty_cell (cast: (int@@) (@ c.l2_t7h_ty))
     c.LmP0Field@: args
-    c.LmP0Field@: retf
+    c.LmP0Text@: rtext
     c.LmP0Field@: p
     c.LmP0Text@: nm
     int: ty 0
@@ -16190,11 +16190,11 @@ fn: lm_compiler_t7_take_sig (const: (c.LmP0Node@: sig); const: (char@: path); in
     int: saved
     if: out_ret = 0 || sig = 0 || c.lm_compiler_mad_sig(sig) = 0
         return: (cast: (int) (0 - 1))
-    args := c.lm_compiler_next_active((cast: (c.LmP0Field@) (sig\as\frame\body\first_field)))
-    retf := c.lm_compiler_sig_result_field(sig)
-    if: args = 0 || retf = 0 || retf\value = 0 || retf\value\as = 0
+    args := c.lm_compiler_sig_args_field(sig)
+    rtext := (cast: (c.LmP0Text@) (c.lm_compiler_sig_result_text(sig)))
+    if: args = 0 || rtext = 0
         return: (cast: (int) (0 - 1))
-    if: c.lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) (retf\value\as\atom)), 0, 0, @ ty) != 0
+    if: c.lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) rtext), 0, 0, @ ty) != 0
         return: (cast: (int) (0 - 1))
     \out_ret := ty
     saved := last_cf_req_cell[0]

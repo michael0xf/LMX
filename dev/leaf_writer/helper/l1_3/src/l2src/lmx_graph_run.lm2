@@ -5408,6 +5408,9 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
     int: contract lmx_graph_data_contract(g, data, index)
     int: status 0
     int: kind 0
+    int: formal_kind 0
+    @: formal void 0
+    @: cell void 0
     @: form void raw
     if: out = 0
         return: 4
@@ -5422,6 +5425,22 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
             return: status
         kind := 4
     if: kind = 10 && c.lmx_graph_declaration_place_name(g, raw) != 0
+        # L1.3 (step 21.9 (a); the book #declaration-arguments): a named leaf in an argument
+        # position is the declaration form, not a value -- as the named int cell was before
+        # L1.3; the form is told by its name in the argument list, not by the row. A value
+        # (primitive) formal admits no declaration (R158); a reference formal takes the whole
+        # form as its referent, the leaf itself (a pointer to a primitive points at its value,
+        # Fable 20.4).
+        formal := lmx_graph_formal_raw(g, data, index)
+        if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0
+            return: 4
+        formal_kind := lmx_graph_own_kind(g, formal)
+        if: formal_kind = 5 || formal_kind = 6 || formal_kind = 8 || formal_kind = 9 || lmx_graph_deferred_kind(g, formal) = 5 || lmx_graph_deferred_kind(g, formal) = 6
+            cell := c.lmx_graph_ref_int(g, raw)
+            if: cell = 0
+                return: 4
+            return: c.lmx_walk_value_cell(g\arena, cell, out)
+        ---
         status := c.lmx_graph_leaf_walk_value(g, raw, out)
         if: status != 0
             return: status

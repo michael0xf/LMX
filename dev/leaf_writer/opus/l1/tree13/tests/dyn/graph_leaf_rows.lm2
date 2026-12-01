@@ -384,10 +384,12 @@ fn: glr_places () int
     c.Lmx@: door_type c.lmx_graph_row_description(g, c.lmx_graph_intern("c.uint8_t", 9U))
     c.Lmx@: u8_type c.lmx_graph_row_description(g, c.lmx_graph_intern("u8", 2U))
     @: door void glr_record(g, "c.uint8_t", "7")
-    if: door_type = 0 || u8_type = 0 || door_type = u8_type || door = 0 || c.lmx_graph_leaf_canonical(door_type) != c.lmx_graph_leaf_canonical(u8_type)
-        return: 72
     c.LmxWalkValue: given
-    if: c.lmx_graph_leaf_word(g, door) != c.lmx_graph_intern("c.uint8_t", 9U) || c.lmx_graph_leaf_walk_value(g, byte, @ given) != 0 || c.lmx_graph_leaf_store(g, door, @ given) != 0 || glr_holds(g, door, "5") = 0
+    # One field set: the c.X leaf's value is copied into a u8 leaf, and a u8 value into the c.X leaf.
+    if: door_type = 0 || u8_type = 0 || door_type = u8_type || door = 0 || c.lmx_graph_leaf_walk_value(g, door, @ given) != 0 || c.lmx_graph_leaf_store(g, byte, @ given) != 0 || glr_holds(g, byte, "7") = 0
+        return: 72
+    @: five_byte void glr_record(g, "u8", "5")
+    if: c.lmx_graph_leaf_word(g, door) != c.lmx_graph_intern("c.uint8_t", 9U) || five_byte = 0 || c.lmx_graph_leaf_walk_value(g, five_byte, @ given) != 0 || c.lmx_graph_leaf_store(g, door, @ given) != 0 || glr_holds(g, door, "5") = 0
         return: 73
     # `c.FILE: f` is the leaf of absence of its head, as `FILE: f` is.
     @: stream void glr_record(g, "c.FILE", 0)

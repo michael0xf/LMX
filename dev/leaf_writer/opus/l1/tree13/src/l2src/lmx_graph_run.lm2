@@ -352,6 +352,8 @@ fn: lmx_graph_work_snapshot (c.LmxGraph@: g; c.LmxGraphWork@: row; @: raw) int
             ---
         ---
         row\cell := leaf_copy
+        # The row's Value names the row's own record -- the copy -- not the declaration's leaf.
+        value\ref := leaf_copy
         row\loaded := row\loaded | 1
         return: 0
     if: lmx_graph_deferred_kind(g, raw) != 0
@@ -516,6 +518,13 @@ fn: lmx_graph_work_load (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
         if: value = 0
             return: 4
         row\cell := value
+        # The row's Value names the row's own record; a leaf the store made or wrote
+        # comes by the restorer.
+        if: c.lmx_graph_kind(g, value) = 10
+            if: c.lmx_graph_leaf_walk_value(g, value, current) != 0
+                return: 4
+            ---
+        ---
         row\loaded := row\loaded | 1
     ---
     if: (row\loaded & 1) = 0
@@ -2062,6 +2071,16 @@ fn: lmx_graph_place_store_scalar (c.LmxGraph@: g; c.Lmx@: code; size_t: token; @
     row := lmx_graph_work_target(frame\rows + token)
     if: row = 0
         return: 3
+    # L1.3: the record of a leaf row is the frame variable -- the complete Value goes by the
+    # frame leaf store (an absent variable takes its new leaf; the row's Value comes by the
+    # restorer inside).
+    if: c.lmx_graph_kind(g, row\cell) = 10
+        status := lmx_graph_frame_leaf_store(g, row, value)
+        if: status != 0
+            return: status
+        row\loaded := row\loaded | 1
+        return: 0
+    ---
     if: lmx_graph_work_scalar_contract(g, row) != 0
         return: 4
     cell := row\cell
@@ -9408,11 +9427,15 @@ fn: lmx_graph_frame_leaf_store_int (c.LmxGraph@: g; c.LmxGraphWork@: row; int: n
         status := c.lmx_graph_leaf_store_int(g, fresh, number)
         if: status = 0
             row\cell := fresh
+            status := lmx_graph_frame_leaf_value(g, row)
         return: status
     if: c.lmx_graph_leaf_read(g, row\cell, @ held, @ held_size) != 0
         return: 4
     if: c.lmx_graph_leaf_absent(held) = 0
-        return: c.lmx_graph_leaf_store_int(g, row\cell, number)
+        status := c.lmx_graph_leaf_store_int(g, row\cell, number)
+        if: status = 0
+            status := lmx_graph_frame_leaf_value(g, row)
+        return: status
     held_fields := @ held\array
     held_slots := (cast: (@@) held_fields\data)
     fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) held_slots[6]))
@@ -9421,7 +9444,16 @@ fn: lmx_graph_frame_leaf_store_int (c.LmxGraph@: g; c.LmxGraphWork@: row; int: n
     status := c.lmx_graph_leaf_store_int(g, fresh, number)
     if: status = 0
         row\cell := fresh
+        status := lmx_graph_frame_leaf_value(g, row)
     return: status
+
+# The row's Value names the row's own record (L1.2 part 6, rule 1): after a frame leaf store
+# wrote or moved it, the walk value comes by the restorer.
+fn: lmx_graph_frame_leaf_value (c.LmxGraph@: g; c.LmxGraphWork@: row) int
+    c.LmxWalkValue@: current (cast: (c.LmxWalkValue@) (@ row\value))
+    if: c.lmx_graph_leaf_walk_value(g, row\cell, current) != 0
+        return: 4
+    return: 0
 
 # The same write of a number atom of the code into a frame variable.
 fn: lmx_graph_frame_leaf_store_atom (c.LmxGraph@: g; c.LmxGraphWork@: row; @: cell_atom) int
@@ -9450,11 +9482,15 @@ fn: lmx_graph_frame_leaf_store_atom (c.LmxGraph@: g; c.LmxGraphWork@: row; @: ce
         status := c.lmx_graph_leaf_store_atom(g, fresh, cell_atom)
         if: status = 0
             row\cell := fresh
+            status := lmx_graph_frame_leaf_value(g, row)
         return: status
     if: c.lmx_graph_leaf_read(g, row\cell, @ held, @ held_size) != 0
         return: 4
     if: c.lmx_graph_leaf_absent(held) = 0
-        return: c.lmx_graph_leaf_store_atom(g, row\cell, cell_atom)
+        status := c.lmx_graph_leaf_store_atom(g, row\cell, cell_atom)
+        if: status = 0
+            status := lmx_graph_frame_leaf_value(g, row)
+        return: status
     held_fields := @ held\array
     held_slots := (cast: (@@) held_fields\data)
     fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) held_slots[6]))
@@ -9463,6 +9499,7 @@ fn: lmx_graph_frame_leaf_store_atom (c.LmxGraph@: g; c.LmxGraphWork@: row; @: ce
     status := c.lmx_graph_leaf_store_atom(g, fresh, cell_atom)
     if: status = 0
         row\cell := fresh
+        status := lmx_graph_frame_leaf_value(g, row)
     return: status
 
 # The same write of a complete Value into a frame variable. 0, 4, or convert.
@@ -9492,11 +9529,15 @@ fn: lmx_graph_frame_leaf_store (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWalkV
         status := c.lmx_graph_leaf_store(g, fresh, value)
         if: status = 0
             row\cell := fresh
+            status := lmx_graph_frame_leaf_value(g, row)
         return: status
     if: c.lmx_graph_leaf_read(g, row\cell, @ held, @ held_size) != 0
         return: 4
     if: c.lmx_graph_leaf_absent(held) = 0
-        return: c.lmx_graph_leaf_store(g, row\cell, value)
+        status := c.lmx_graph_leaf_store(g, row\cell, value)
+        if: status = 0
+            status := lmx_graph_frame_leaf_value(g, row)
+        return: status
     held_fields := @ held\array
     held_slots := (cast: (@@) held_fields\data)
     fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), (cast: (c.Lmx@) held_slots[6]))
@@ -9505,6 +9546,7 @@ fn: lmx_graph_frame_leaf_store (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWalkV
     status := c.lmx_graph_leaf_store(g, fresh, value)
     if: status = 0
         row\cell := fresh
+        status := lmx_graph_frame_leaf_value(g, row)
     return: status
 
 fn: lmx_graph_merge_literal_put (c.LmxGraph@: g; c.Lmx@: literal; c.Lmx@: made; size_t: index; @: value) int

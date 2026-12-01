@@ -84,8 +84,8 @@ Rules, applied to the L2/LMX text only: .lm2 and .lm3 sources, tests, tools, and
   specification examples through their registrars, the listings of docs/spec/patterns through their sources.
   - Derived files are not fitted.
   - The files on which a statistic, a PDF or an XLS depends are listed apart, and the author decides on them.
-- The `c.array` blocks of the kernel sources are an inventory line of their own (Fable 3; L2 section 19: L2 introduces no
-  entity `c.array`). Their fate is decided after the inventory.
+- The `c.array` blocks of the kernel sources are an inventory line of their own (Fable 3; L2 section 19: L2 introduces
+  no entity `c.array`). Their fate is decided after the inventory.
 - Not converted: HISTORY lines. dev/docs_pointer_wording/haiku/CATALOG.md, a former catalogue that holds 5,515 of the
   9,733 rows of inventory A, is HISTORY.
 

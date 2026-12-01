@@ -83,7 +83,7 @@ The Model forms are open; the programs may be wrong.
 Patterns seen:
 - every pointer form of L2 section 18 is accepted in a module;
 - sized Array heads `[N]T` are read as a name glued to an index;
-- array locals are outside what a machine function body supports today. Whether the machine subset is meant to hold them
-  is a question for the norm.
+- array locals are outside what a machine function body supports today. By Fable's review (95f59495f) there is no
+  separate machine subset (L2_spec_ru.md:1148-1152), so these refusals are phase A findings.
 
 The kernel sources use `c.array:` blocks and the postfix `T@:`; the inventory (part B) lists them.

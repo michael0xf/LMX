@@ -7409,10 +7409,11 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
             ---
             if: word = state\w_typeof
                 # s5 (item 8): the TypeRef of the operand's received value
-                # (lmx_graph_typeof); 0 is the absence of a type. A word operand resolves to
-                # its binding WITHOUT reading the value -- an absent variable keeps its
-                # type; the sys\typeof path to a leaf keeps its reading; a written zero is
-                # the null address, which no region holds.
+                # (lmx_graph_typeof). A word operand resolves to its binding WITHOUT
+                # reading the value -- an absent variable keeps its type; the sys\typeof
+                # path to a leaf keeps its reading. A literal 0 is an int record: its
+                # TypeRef answers by the general rule (sonnet, 1 Dec; the null-address
+                # case was the removed region-code route).
                 c.Lmx@: type_ref 0
                 @: operand void c.lmx_graph_get_in(g, raw, 0U)
                 if: c.lmx_graph_count(raw) = 1U
@@ -7422,10 +7423,6 @@ fn: lmx_graph_eval_value (c.LmxGraph@: g; c.Lmx@: scope; @: raw; @@: out) int
                             type_ref := c.lmx_graph_typeof(g, operand)
                         ---
                     else:
-                        if: c.lmx_graph_kind(g, operand) = 1 && c.lmx_graph_name_of(g, operand) = 0 && c.lmx_int_value_known(operand) = 0
-                            out[0] := (cast: (@) 0)
-                            return: 0
-                        ---
                         if: lmx_graph_read_received_value(g, scope, operand, 2, @ operand) = 0
                             type_ref := c.lmx_graph_typeof(g, operand)
                         ---

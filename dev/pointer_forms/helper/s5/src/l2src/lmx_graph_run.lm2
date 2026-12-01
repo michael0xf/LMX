@@ -581,8 +581,21 @@ fn: lmx_graph_work_load (c.LmxGraph@: g; c.LmxGraphWork@@: place) int
     if: row\expected_kind != 0 && kind != row\expected_kind
         return: 4
     # L1.2 part 6, rule 1: a leaf cell keeps its payload in the record; the selected Value owns
-    # the context, so the load only keeps the snapshot's identity with the record.
+    # the context, so the load only keeps the snapshot's identity with the record. s5: the
+    # identity is by the leaf's payload kind -- a scalar leaf holds its value (ref = the
+    # cell), a pointer leaf holds an address (ref = the address the leaf stores,
+    # lmx_graph_pointer_read; sonnet, pf07d: L02_target).
     if: c.lmx_graph_kind(g, (cast: (@) row\cell)) = 10
+        if: c.lmx_graph_pointer_class(g, row\cell) != 0
+            c.Lmx@: held_description 0
+            @: held_target void 0
+            if: c.lmx_graph_pointer_read(g, row\cell, @ held_description, @ held_target) = 0
+                if: current\ref != held_target
+                    return: 4
+                return: 0
+            ---
+            return: 0
+        ---
         if: current\ref != (cast: (@) row\cell)
             return: 4
         return: 0
@@ -7434,7 +7447,7 @@ fn: lmx_graph_piece_counts_run (c.LmxGraph@: g; c.Lmx@: code; @: record; @@: out
             if: c.lmx_graph_count(piece) = 1U
                 only := c.lmx_graph_get_in(g, piece, 0U)
                 if: c.lmx_graph_kind(g, only) != 1
-                    status := lmx_graph_eval(g, code, only, 1U, c.lmx_graph_count(only), @ number)
+                    status := lmx_graph_eval(g, code, piece, 0U, 1U, @ number)
                     if: status != 0
                         return: status
                     count_atom := c.lmx_graph_int(g, number)
@@ -7453,7 +7466,7 @@ fn: lmx_graph_piece_counts_run (c.LmxGraph@: g; c.Lmx@: code; @: record; @@: out
             if: c.lmx_graph_kind(g, piece) = 4 && c.lmx_graph_record_class(g, piece) = 0 && c.lmx_graph_count(piece) = 1U
                 only := c.lmx_graph_get_in(g, piece, 0U)
                 if: c.lmx_graph_kind(g, only) != 1
-                    status := lmx_graph_eval(g, code, only, 1U, c.lmx_graph_count(only), @ number)
+                    status := lmx_graph_eval(g, code, piece, 0U, 1U, @ number)
                     if: status != 0
                         return: status
                     count_atom := c.lmx_graph_int(g, number)
@@ -11147,7 +11160,19 @@ fn: lmx_graph_own_kind (c.LmxGraph@: g; @: value) int
             if: pk = 1
                 return: 1
             if: pk = 2
-                return: 5
+                # s5: the element decides, by pointer_class's own form-5 condition -- a
+                # depth over 1, or an element of no composition that is no model, gives 5;
+                # a model element and the universal give 6. The later reads answer the
+                # same through pointer_class of the leaf.
+                int: ctor 0
+                size_t: pdepth 0U
+                c.Lmx@: element 0
+                if: c.lmx_types_level(g\arena, dmodel, @ ctor, @ pdepth, 0, @ element) != 0 && element != 0
+                    if: pdepth > 1U || (c.lmx_types_level(g\arena, element, @ ctor, 0, 0, 0) != 0 && ctor != c.LMX_TYPE_CTOR_MODEL)
+                        return: 5
+                    return: 6
+                    ---
+                return: 6
             if: pk = 3
                 return: 6
             return: 10

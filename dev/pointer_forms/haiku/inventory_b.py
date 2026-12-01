@@ -36,6 +36,9 @@ CONCRETE_PRIMS = {
 R_DOOR = re.compile(r'^c\.(?:[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*|FILE)$')
 CAP_BARE = re.compile(r'^[A-Z]\w*$')
 FN_HEAD = re.compile(r'^\s*(?:fn|sub):\s*[A-Za-z_][\w.]*\s*\(')
+# Section 9: any fn:/sub: head line, and the ones with a formal group on the same line (a definition).
+HEAD_ANY = re.compile(r'^(\s*)(fn|sub):')
+DEF_HEAD = re.compile(r'^(\s*)(fn|sub):\s*[A-Za-z_][\w.]*\s*\(')
 ARGS_HEAD = re.compile(r'args:\s*$')
 CAST_HEAD = re.compile(r'cast:\s*$')
 SIZEOF_HEAD = re.compile(r'sizeof\s*\(\s*$')
@@ -385,11 +388,26 @@ def run():
     rows = []
     files = []
     raw_carray = []
+    defs = {}
     for label, rel in scope_files():
         files.append((label, rel))
         raw_lines = read_lines(rel)
         masked = [mask_line(l) for l in raw_lines]
         ctxmap = context_map(masked)
+        if label != LW_LABEL:
+            dc = collections.Counter()
+            for mline in masked:
+                hm = HEAD_ANY.match(mline)
+                if not hm:
+                    continue
+                kind = hm.group(2)
+                if DEF_HEAD.match(mline):
+                    dc[kind] += 1
+                    if not hm.group(1):
+                        dc[kind + '0'] += 1
+                else:
+                    dc[kind + '-noparen'] += 1
+            defs[rel] = {'label': label, 'c': dc}
         ext = rel[rel.rfind('.'):]
         for lineno_raw, raw in enumerate(raw_lines, 1):
             mm = R_RAW_CARRAY.search(raw)
@@ -405,7 +423,7 @@ def run():
             for shape, lineno, pos in found:
                 counts[shape] += 1
                 rows.append((rel, ext, label, lineno, shape, raw_lines[lineno - 1].strip()))
-    return {'files': files, 'counts': counts, 'rows': rows, 'raw_carray': raw_carray}
+    return {'files': files, 'counts': counts, 'rows': rows, 'raw_carray': raw_carray, 'defs': defs}
 
 
 def include_tsv(shape):
@@ -777,6 +795,34 @@ def write_md(res, path):
     L.append('- Limits: the classification is textual. The parenthesised group after `sub:` may hold body declarations, which are'
              ' then counted as formals. Declarations split over several lines are matched line by line.')
     L.append('')
+    defs = res['defs']
+    L.append('## 9. fn: and sub: definitions, kept apart (Fable review 7712636f3, point 3)')
+    L.append('')
+    L.append('A definition is a line whose head is `fn:` or `sub:`, followed by a name and a formal group on the same line,'
+             ' after string literals and comments are masked. Scope: the kernel sources (`selfbuild/src/l2src`) and the tests'
+             ' (`selfbuild/tests`, `tests`); the copies under `dev/leaf_writer` are not counted. `fn col 0` and `sub col 0`'
+             ' count the definitions that start at column 0; `no formal group` counts the heads without a formal group on the'
+             ' same line. The L1 files (.lm1) are listed apart.')
+    L.append('')
+    for title, exts in (('### L2 files (.lm2, .lm3, .lmx)', ('.lm2', '.lm3', '.lmx')), ('### L1 files (.lm1)', ('.lm1',))):
+        rows9 = []
+        tot = collections.Counter()
+        nfiles = 0
+        for lab, rel in sorted(res['files'], key=lambda x: x[1]):
+            if lab == LW_LABEL or not rel.endswith(exts):
+                continue
+            nfiles += 1
+            c = defs.get(rel, {}).get('c', collections.Counter())
+            tot.update(c)
+            if c['fn'] or c['sub'] or c['fn-noparen'] or c['sub-noparen']:
+                rows9.append([rel, c['fn'], c['sub'], c['fn0'], c['sub0'], c['fn-noparen'] + c['sub-noparen']])
+        L.append(title)
+        L.append('')
+        L.append(md_table(['file', 'fn', 'sub', 'fn col 0', 'sub col 0', 'no formal group'], rows9) if rows9 else 'none')
+        L.append('')
+        L.append('Total: fn %d, sub %d (col 0: fn %d, sub %d; no formal group %d); files in scope %d, with a head %d.' % (
+            tot['fn'], tot['sub'], tot['fn0'], tot['sub0'], tot['fn-noparen'] + tot['sub-noparen'], nfiles, len(rows9)))
+        L.append('')
     text = '\n'.join(L) + '\n'
     with open(path, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(text)

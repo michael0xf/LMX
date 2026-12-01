@@ -4315,12 +4315,26 @@ return: 5
 
 # The type of the region of the arena that holds the address a value stands for (§2.1; the book, get-type; the
 # receiver typeof of both executors; lmx_graph_address_of). 0 and the type in out, LMX_TYPE_NONE for an address no
-# region of this arena holds (a null reference); 5 for a value that is no address.
+# region of this arena holds (a null reference); 5 for a value that is no address. The region of a leaf holds typed
+# records: the type of a leaf's value is the kernel code of its row, as the region of the row's cell answered -- FOREIGN
+# for a row without a code of its own --, with a value or without (lmx_types_row_of reads either description).
 fn: lmx_graph_address_type (c.LmxGraph@: g; @: value; int@: out) int
     @: address void 0
+    c.Lmx@: description 0
+    size_t: size 0U
+    int: code 0
     if: out = 0 || lmx_graph_address_of(g, value, @ address) != 0
         return: 5
-    out[0] := c.lmx_range_type_of(g\arena, address)
+    code := c.lmx_range_type_of(g\arena, address)
+    if: code = c.LMX_TYPE_LEAF
+        if: lmx_graph_leaf_read(g, address, @ description, @ size) != 0
+            return: 5
+        code := c.lmx_primitive_profile_scalar_type(c.lmx_types_row_of(description))
+        if: code = c.LMX_TYPE_NONE
+            code := c.LMX_TYPE_FOREIGN
+        ---
+    ---
+    out[0] := code
     return: 0
 end: lmx_graph_address_type
 

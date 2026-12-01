@@ -749,7 +749,7 @@ fn: lm_graph_build_pointer (c.LmxGraph@: g; c.Lmx@: description; c.LmP0Text@: na
     if: description = 0
         return: 1
     c.memset((cast: (@) (@ literal)), 0, c.sizeof(c.LmxScalarLiteral))
-    if: item != 0
+    if: item != 0 && lm_graph_nil_item(item) = 0
         if: item\kind != c.LM_P0_NODE_ATOM
             return: 0
         written := lm_graph_p0_atom(item)
@@ -937,6 +937,52 @@ end: lm_graph_return_reference
 
 # A declaration of a catalog row or of c.X of a table spelling (the general leaf writer, SPEC-L1-2 part 5, SPEC-L1-3
 # parts 2 and 3): `T: name` builds a record of absence,
+# 1 when text is the word nil: a declaration value that writes no value, the typed absence (the book, nil-comparison).
+fn: lm_graph_nil_text (c.LmP0Text@: text) int
+    return: (cast: (int) (text != 0 && lm_graph_p0_length(text) = 3U && c.memcmp((cast: (const: @) lm_graph_p0_data(text)), "nil", 3U) = 0))
+end: lm_graph_nil_text
+
+# 1 when item is the word nil.
+fn: lm_graph_nil_item (c.LmP0Node@: item) int
+    if: item = 0 || item\kind != c.LM_P0_NODE_ATOM
+        return: 0
+    return: lm_graph_nil_text(lm_graph_p0_atom(item))
+end: lm_graph_nil_item
+
+# `nil: T` written as a value (the book, nil-comparison): a record without a value of the description of T, when T is a
+# row or a TYPE the build composes; out stays 0 for another content -- a computed TYPE or a program name: the
+# application stays, composed when it runs. 0, 1 without memory, or the refusal of a TYPE.
+fn: lm_graph_build_absence (c.LmxGraph@: g; c.Lmx@: scope; c.LmP0Structure@: source; @@: out) int
+    c.LmP0Field@: field lm_graph_next_active(lm_graph_p0_first(source))
+    c.LmP0Node@: item 0
+    c.Lmx@: reference 0
+    int: rejected 0
+    out[0] := 0
+    if: field = 0
+        return: 0
+    item := lm_graph_p0_value(field)
+    if: item\kind = c.LM_P0_NODE_ATOM && lm_graph_next_active(lm_graph_p0_next(field)) = 0
+        char@: row lm_graph_p0_name_word(lm_graph_p0_atom(item))
+        if: row = 0
+            return: 1
+        reference := c.lmx_graph_row_description(g, row)
+    ---
+    if: reference = 0
+        reference := lm_graph_build_type_reference(g, scope, source, @ rejected)
+        if: rejected != 0
+            return: rejected
+    ---
+    if: reference = 0 || c.lmx_types_is_description(g\arena, (cast: (@) reference)) = 0
+        return: 0
+    if: c.lmx_types_payload_kind(reference) = 3
+        out[0] := c.lmx_types_uninit_composed(g\arena, reference)
+        return: (cast: (int) (out[0] = 0))
+    int: status c.lmx_graph_leaf_write(g, reference, 0, out)
+    if: status != 0 || out[0] = 0
+        return: 1
+    return: 0
+end: lm_graph_build_absence
+
 # `T: name literal` a record of row T whose value the writer receives from the literal (a signed number is one atom);
 # the record is named at its value address, as a place is. 0 and the value in out, 0 in out for any other content --
 # it stays the Structure of its head --; 2 for a literal outside the row's range: construction refuses it; 1 without
@@ -973,14 +1019,16 @@ fn: lm_graph_build_leaf (c.LmxGraph@: g; c.LmP0Frame@: fr; char@: head; @@: out)
         if: f2 = 0 || f2\value\kind != c.LM_P0_NODE_ATOM
             return: 0
         written := lm_graph_p0_atom(lm_graph_p0_value(f2))
-        status := c.lmx_graph_literal_read(lm_graph_p0_data(written), lm_graph_p0_length(written), @ literal)
-        if: status = 1
-            return: 2
-        if: status = 2
-            return: 0
-        if: status != 0
-            return: 1
-        given := @ literal
+        if: lm_graph_nil_text(written) = 0
+            status := c.lmx_graph_literal_read(lm_graph_p0_data(written), lm_graph_p0_length(written), @ literal)
+            if: status = 1
+                return: 2
+            if: status = 2
+                return: 0
+            if: status != 0
+                return: 1
+            given := @ literal
+    ---
     status := c.lmx_graph_leaf_write(g, description, given, out)
     c.free((cast: (@) literal\text))
     if: status = 1
@@ -1447,6 +1495,16 @@ fn: lm_graph_build_typed_composition (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: sc
     if: c.lmx_graph_record_class(g, (cast: (@) reference)) = c.LMX_TYPE_CTOR_COMPUTED
         return: lm_graph_declared_application(g, parent, scope, (cast: (@) reference), lm_graph_p0_body(frame), out)
     ---
+    # `T: name nil` is the declaration without a value, the typed absence
+    if: name != 0 && lm_graph_nil_item(item) != 0
+        if: c.lmx_types_payload_kind(reference) != 2
+            if: lm_graph_next_active(lm_graph_p0_next(field)) != 0
+                return: 2
+            out[0] := c.lmx_types_uninit_composed(g\arena, reference)
+            if: out[0] = 0 || c.lmx_graph_name_address(g, out[0], lm_graph_p0_name_word(name)) != 0
+                return: 1
+            return: 0
+        item := 0
     # A base of char engages the construction of an array only for a written square literal: without one the Frame is
     # left to the later branches, as it was before the base was known. With one, every number among the elements is
     # received by the char row here, at its place (lm_graph_char_literals); what the row does not take is refused.
@@ -1624,6 +1682,16 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
         head := lm_graph_p0_name_word(text)
         if: head = 0
             return: 1
+        # `nil: T` writes the typed absence of T (the book, nil-comparison)
+        if: head = state\w_nil
+            status := lm_graph_build_absence(g, scope, lm_graph_p0_body(frame), @ value)
+            if: status != 0
+                return: status
+            if: value != 0
+                out[0] := value
+                return: 0
+            ---
+        ---
         # A primitive declaration constructs its place before the remaining
         # Frame is classified as a named block or an application. End has
         # already been checked; a real postcondition keeps its loop lowering.

@@ -291,6 +291,10 @@ fn: lmx_graph_state () c.LmxGraphState@
     state\w_node := lmx_graph_intern_in(state, "node", 4U)
     if: state\w_node = 0
         return: 0
+    # The word nil: the typed absence of a value (the book, nil-comparison).
+    state\w_nil := lmx_graph_intern_in(state, "nil", 3U)
+    if: state\w_nil = 0
+        return: 0
     if: state\w_until = 0 || state\w_finally = 0 || state\w_merge = 0 || state\w_include = 0 || state\w_predef = 0
         return: 0
     if: state\w_args = 0 || state\w_code = 0 || state\w_name = 0 || state\w_fm = 0
@@ -1884,6 +1888,23 @@ fn: lmx_graph_pointer_holding (c.LmxGraph@: g; c.Lmx@: description; @: target) @
     return: out
 end: lmx_graph_pointer_holding
 
+# 1 when value is a record of absence, a place without a value: a leaf of a description of absence (a pointer without
+# a value included), a record of a composed or model requirement without a value, a cell of an int without a value; 0
+# for any value, a null pointer and a ready empty Array included, and for none. nil compares by it and reads no value
+# (the book, nil-comparison).
+fn: lmx_graph_is_nil (c.LmxGraph@: g; @: value) int
+    c.Lmx@: held 0
+    size_t: size 0U
+    if: g = 0 || value = 0
+        return: 0
+    int: kind lmx_graph_kind(g, value)
+    if: kind = 10
+        return: (cast: (int) (lmx_graph_leaf_record(value, @ held, @ size) = 0 && c.lmx_types_absent_of(held) != 0))
+    if: kind = 3 || kind = 8 || kind = 9
+        return: 1
+    return: (cast: (int) (c.lmx_range_type_of((cast: (c.LmxArena@) g\arena), value) = c.LMX_TYPE_UNINIT_COMPOSED))
+end: lmx_graph_is_nil
+
 # What reference the record at value itself is (DESIGN-LEAF-WRITER 11): 5 a pointer leaf to a primitive, to an Array or
 # to a pointer, 6 one to a Structure of a model or to anything (`@:`); 8 and 9 the same without a value; 0 for any
 # other value.
@@ -2853,6 +2874,18 @@ fn: lmx_graph_print_element (c.LmxGraph@: g; @: target; @: from; c.FILE@: f; int
     return: 0
 end: lmx_graph_print_element
 
+# A record of absence outside a declaration, `nil: T` of the description T -- in a token position `(nil: T)` (the
+# book, nil-comparison). 0, or 1.
+fn: lmx_graph_dump_nil (c.LmxGraph@: g; c.Lmx@: type_ref; c.FILE@: f; int: token) int
+    if: token != 0 && c.fputc('(', f) = c.EOF
+        return: 1
+    if: c.fputs("nil: ", f) < 0 || lmx_graph_dump_type_head(g, type_ref, f) != 0
+        return: 1
+    if: token != 0 && c.fputc(')', f) = c.EOF
+        return: 1
+    return: 0
+end: lmx_graph_dump_nil
+
 # The pointer leaf value of the pointer description pointer (DESIGN-LEAF-WRITER 11.5): `@int: p 0`, without a value
 # `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target in a slot of the
 # printed graph is written by its path (lmx_graph_print_path) -- a Structure bare, a primitive with `@` --; a Structure
@@ -2864,7 +2897,7 @@ fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
     char@: held 0
     @: target void 0
     if: name = 0 && present = 0
-        return: 1
+        return: lmx_graph_dump_nil(g, pointer, f, (cast: (int) (head_mark[0] = 0)))
     if: name != 0
         if: lmx_graph_dump_type_head(g, pointer, f) != 0 || c.fprintf(f, "%s %s", head_mark, name) < 0
             return: 1
@@ -2949,7 +2982,9 @@ fn: lmx_graph_dump_leaf_as (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
     name := lmx_graph_name_of(g, value)
     if: lmx_graph_leaf_absent(description) != 0
         if: name = 0
-            return: 1
+            if: under = 0
+                return: 1
+            return: lmx_graph_dump_nil(g, under, f, (cast: (int) (head_mark[0] = 0)))
         return: (cast: (int) (c.fprintf(f, "%s%s %s", word, head_mark, name) < 0))
     abi := c.lmx_primitive_profile_scalar(row)
     text := (cast: (char@) c.calloc(128U, 1U))
@@ -4124,6 +4159,10 @@ fn: lmx_graph_publish_typed (c.LmxGraph@: g; c.Lmx@: holder; size_t: index; c.Lm
     if: c.lmx_types_level(arena, reference, @ ctor, 0, 0, 0) = 0
         return: 3
     size_t: values lmx_graph_count(actuals)
+    c.LmxGraphState@: state lmx_graph_state()
+    # `T: name nil` is the declaration without a value
+    if: values = 2U && lmx_graph_word_text(g, lmx_graph_get_in(g, actuals, 1U)) = state\w_nil
+        values := 1U
     @: made void 0
     if: ctor = c.LMX_TYPE_CTOR_POINTER && values = 1U
         if: lmx_graph_leaf_write(g, reference, 0, @ made) != 0
@@ -4532,6 +4571,9 @@ fn: lmx_graph_dump_token (c.LmxGraph@: g; @: value; c.FILE@: f; @@: path) int
     if: kind = 0
         c.Lmx@: type_ref c.lmx_types_record_reference(g\arena, value)
         if: type_ref != 0
+            # a record of absence without a name is `(nil: T)`
+            if: lmx_graph_name_of(g, value) = 0 && lmx_graph_is_nil(g, value) != 0
+                return: lmx_graph_dump_nil(g, type_ref, f, 1)
             c.fputc('(', f)
             lmx_graph_dump_type_head(g, type_ref, f)
             c.fputc(':', f)

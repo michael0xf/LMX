@@ -458,6 +458,12 @@ value	role: design section 3: "@: name value" is kept
 InA	per-file decision (Opus (c)) in l2src/tests/unit_walk_d105_nested.lm2
 InB	per-file decision (Opus (c)) in l2src/tests/unit_walk_d105_nested.lm2
 Callables	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
+NoData	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
+Occurs	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
+Other2	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
+Other3	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
+OverVar	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
+Places	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_signature.lm2
 S1	per-file decision (Opus (c)) in selfbuild/tests/dyn/code_write_words.lm2
 LinkCode	per-file decision (Opus (c)) in selfbuild/tests/dyn/held_structure_places.lm2
 Node	per-file decision (Opus (c)) in selfbuild/tests/dyn/held_structure_places.lm2
@@ -471,6 +477,8 @@ I	per-file decision (Opus (c)) in selfbuild/tests/dyn/map_chain.lm2
 Near	per-file decision (Opus (c)) in selfbuild/tests/dyn/map_chain.lm2
 First	per-file decision (Opus (c)) in selfbuild/tests/dyn/place_map.lm2
 Near	per-file decision (Opus (c)) in selfbuild/tests/dyn/place_map.lm2
+OverVar	per-file decision (Opus (c)) in selfbuild/tests/dyn/place_struct_root_input.lm2
+HiddenBox	per-file decision (Opus (c)) in selfbuild/tests/dyn/place_write_form.lm2
 Branch	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 Empty	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 HeldTwo	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2

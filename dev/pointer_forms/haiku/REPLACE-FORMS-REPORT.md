@@ -2,7 +2,7 @@
 
 Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus decisions 0-4). Rules and decisions: REPLACE-FORMS-README.md.
 Run on a dry copy only (build2/haiku-pf-dry/, ignored by git). The tracked tree is not changed.
-Source: main (commit 3938a516504e28ed79a288c44991f097940ea837). Script: replace_forms.py.
+Source: main (commit e349df0982e23611119e6c63cfa3c7c38d348c70). Script: replace_forms.py.
 
 ## 1. Scope
 
@@ -23,7 +23,7 @@ In scope: 2531 tracked .lm2 and .lm3 files. Excluded (count):
 | R2b | two-argument cast: the type moves to the norm form, void is dropped: `(cast: (@T) x)`, `(cast: (@) x)`, `(cast: (@@T) x)` | 874 | 1103 |
 | R3 | postfix mark on a type inside sizeof moves to the front: `sizeof(@T)` | 263 | 264 |
 | R4 | postfix mark on a function result type (paren depth 0 of a fn: or sub: head) moves to the front: `@T` | 698 | 698 |
-| R5 | a type after the name, followed by a value, moves in front of the name: `@T: name v` (T on the list) | 1541 | 1541 |
+| R5 | a type after the name, followed by a value, moves in front of the name: `@T: name v` (T on the list) | 1556 | 1556 |
 | R6 | a type after the name at statement end moves in front of the name: `@T: name` (T on the list) | 98 | 98 |
 | R7 | a formal with a type after the name, inside a group: `(@T: p)` (T on the list) | 473 | 967 |
 | R8 | a result type at paren depth 0 of a head moves to the norm form: `@T`; void gives `@` | 139 | 139 |
@@ -40,14 +40,12 @@ In scope: 2531 tracked .lm2 and .lm3 files. Excluded (count):
 | R12dv | void before the name, double prefix: `@@: name v` | 2 | 2 |
 | R13 | a digit count after a single mark (a depth count in a group after the mark) becomes N marks: `@@T` for N = 2 | 0 | 0 |
 
-Lines changed (any rule): 35166 in 516 files. Lines flagged: 56. Head lines (fn:/sub:) changed: 5963 of 5965 with a form.
+Lines changed (any rule): 35181 in 518 files. Lines flagged: 1. Head lines (fn:/sub:) changed: 5963 of 5964 with a form.
 
 ## 3. Flags: not changed, for a person (grouped by reason)
 
 | reason | occurrences | distinct words | most frequent words (count) |
 |---|---:|---:|---|
-| capitalised word first (a name or a type?): type or role? | 51 | 26 | Hw (15), Hv (6), Hb (3), Banana (2), Hq (2), Hf (2), Hi (2), Hd (1) |
-| capitalised word after the name, not on the list: type or role? | 4 | 1 | Missing (4) |
 | group after or before a prefix: word not on the list and not a size word | 2 | 1 | Foo (2) |
 
 Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines file (build2, not versioned).
@@ -57,9 +55,9 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 | kept as | occurrences | most frequent words (count) |
 |---|---:|---|
 | untyped reference @: name or @@: name | 2949 | @: cell (195), @: value (189), @: char (134), @: raw (118), @@: out (114), @: p (80), @@: refs (73), @: source (60) |
-| value expression after the name (call, path or index) | 862 | node (494), c.lmx_graph_get_in (40), c.calloc (38), c.lmx_graph_int (24), c.lmx_graph_value_in (17), main (16), fd_cell (13), data (10) |
-| lowercase word after the name: value (inventory-B rule) | 127 | raw (9), r (6), rn_shadow (6), bad (4), replacement (4), a (4), handle (3), p (3) |
-| role word after the name (value, Model, Resource) | 34 | Model (33), value (1) |
+| value expression after the name (call, path or index) | 870 | node (494), c.lmx_graph_get_in (40), c.calloc (38), c.lmx_graph_int (24), c.lmx_graph_value_in (17), main (17), merge (14), fd_cell (13) |
+| lowercase word after the name: value (inventory-B rule) | 155 | raw (9), g (8), r (6), rn_shadow (6), bad (5), b (4), replacement (4), a (4) |
+| role word after the name (value, Model, Resource) | 38 | Model (33), Missing (4), value (1) |
 | lowercase name in a group after a mark: a compact Frame or a count name (Opus (c), 1 Dec) | 7 | withZero (3), value (2), grid (1), rn_shadow (1) |
 | a reference named by a type-like word, a value or nothing after it: the universal form (Opus (d), 1 Dec) | 7 | R (5), S (1), Alias (1) |
 | rank or depth digits in a count group (an array count, or a depth count left unchanged) | 6 | 2 (3), 3 (3) |
@@ -73,8 +71,8 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 | folder | files | files changed | changed lines | flagged lines | held lines |
 |---|---:|---:|---:|---:|---:|
-| l2src/tests | 1213 | 145 | 268 | 3 | 0 |
-| selfbuild/tests | 1084 | 225 | 2600 | 53 | 0 |
+| l2src/tests | 1213 | 145 | 268 | 1 | 0 |
+| selfbuild/tests | 1084 | 227 | 2615 | 0 | 0 |
 | selfbuild/src | 75 | 71 | 28937 | 0 | 20 |
 | tests/l2 | 74 | 0 | 0 | 0 | 0 |
 | selfbuild/tools | 37 | 37 | 1590 | 0 | 0 |
@@ -200,12 +198,12 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 ## 8. Idempotence
 
-- Run 1 (apply to the snapshot of main): 35166 lines changed in 516 files.
+- Run 1 (apply to the snapshot of main): 35181 lines changed in 518 files.
 - Run 2 (apply again to the run-1 output): 0 lines changed in 0 files. PASS: a second run changes nothing.
 
 ## 9. Lists
 
-- Concrete type words: 547 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
+- Concrete type words: 555 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
 - Role words kept: Model, Resource, value.
 - Size words kept in groups: N, sizes.
 
@@ -215,32 +213,5 @@ Each word is flagged, not changed. A type is added to the list only from the ker
 
 | word | flagged occurrences | reasons |
 |---|---:|---|
-| Hw | 15 | capitalised word first (a name or a type?): type or role? |
-| Hv | 6 | capitalised word first (a name or a type?): type or role? |
-| Missing | 4 | capitalised word after the name, not on the list: type or role? |
-| Hb | 3 | capitalised word first (a name or a type?): type or role? |
-| Banana | 2 | capitalised word first (a name or a type?): type or role? |
-| Hq | 2 | capitalised word first (a name or a type?): type or role? |
-| Hf | 2 | capitalised word first (a name or a type?): type or role? |
-| Hi | 2 | capitalised word first (a name or a type?): type or role? |
 | Foo | 2 | group after or before a prefix: word not on the list and not a size word |
-| Hd | 1 | capitalised word first (a name or a type?): type or role? |
-| Ww | 1 | capitalised word first (a name or a type?): type or role? |
-| Hc | 1 | capitalised word first (a name or a type?): type or role? |
-| Ho | 1 | capitalised word first (a name or a type?): type or role? |
-| Hs | 1 | capitalised word first (a name or a type?): type or role? |
-| Hh | 1 | capitalised word first (a name or a type?): type or role? |
-| Hu | 1 | capitalised word first (a name or a type?): type or role? |
-| Hb2 | 1 | capitalised word first (a name or a type?): type or role? |
-| Hn | 1 | capitalised word first (a name or a type?): type or role? |
-| Hp | 1 | capitalised word first (a name or a type?): type or role? |
-| Hx | 1 | capitalised word first (a name or a type?): type or role? |
-| R1 | 1 | capitalised word first (a name or a type?): type or role? |
-| R2 | 1 | capitalised word first (a name or a type?): type or role? |
-| R3 | 1 | capitalised word first (a name or a type?): type or role? |
-| Number | 1 | capitalised word first (a name or a type?): type or role? |
-| Literal | 1 | capitalised word first (a name or a type?): type or role? |
-| Ref | 1 | capitalised word first (a name or a type?): type or role? |
-| Src | 1 | capitalised word first (a name or a type?): type or role? |
-| Mixed | 1 | capitalised word first (a name or a type?): type or role? |
 

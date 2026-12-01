@@ -200,7 +200,7 @@ case("E5_order", "[]([2 3])int: a", "order", [],
 
 # Generality at assignment (the author, 1 December 2026: a more general type admits a less general one, types do not
 # change, the reverse is not admitted; ARRAY_STORAGE #array-admission). Opus's control group.
-GEN = "TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission"
+GEN = "TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)"
 MATRIX = "[2][3]int: m [[1 2 3] [4 5 6]]"
 THREE = "[3]Model: m [Model Model Model]"
 
@@ -224,10 +224,11 @@ admits("G3", MODEL, [THREE, "[]Model: a", "a := m", "data\\seen := length(a) + 3
        "[]Model admits [3]Model")
 refused("G4", MODEL, ["[]Model: u [Model Model]", THREE.replace(" m ", " b "), "b := u"], "b := u",
         "two elements are not [3]Model")
-case("G5_admits", "b := u", "admits", MODEL,
-     ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b "), "b := u", "data\\seen := length(b) + 39"],
-     "exit 0", "int: seen 42", "PENDING-AUTHOR (Opus, 1 December: against «наоборот не принимает»); " + GEN,
-     "a one-axis value of current length 3 meets [3] (ARRAY_STORAGE.en.md:338-343)")
+refused("G5", MODEL, ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b "), "b := u"], "b := u",
+        "the type decides, never the current length 3 (the author, 1 December)")
+INTS = ["[]int: u [1 2 3]", "[3]int: b [0 0 0]"]
+admits("G10", [], INTS + ["u := b", "data\\seen := length(u) + 39"], "u := b", "[]int admits [3]int")
+refused("G11", [], INTS + ["b := u"], "b := u", "[3]int refuses []int of current length 3")
 admits("G6", [], [MATRIX, "[]int: a", "a := m", "data\\seen := length(a) + 36"], "[]int: a",
        "one open axis admits a flat matrix")
 refused("G7", [], ["[3][2]int: m [[1 2] [3 4] [5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := m"], "b := m",

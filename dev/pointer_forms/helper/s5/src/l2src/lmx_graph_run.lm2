@@ -6044,6 +6044,13 @@ end: lmx_graph_block
 # candidate = the written value). The candidate evaluates, the destination is the place's
 # leaf, and lmx_graph_pointer_store admits the value by the leaf's requirement (the head's
 # TypeRef) and writes the address. A reach without a value keeps the leaf as it is.
+# The reach of a declaration RECORD (class DECLARATION; s5 item 5, the general route of
+# INTERFACE item 8): the parts come by lmx_graph_declaration_parts (leaf = the record,
+# model = the head's TypeRef, candidate = the written value). The candidate evaluates in
+# the running activation and the value stores into the place's leaf by its description --
+# the ordinary admission of the head's TypeRef, whatever it is (an int number by the row's
+# store, a pointer value by its address, a model by the structural entry). A reach without
+# a value keeps the leaf as it is. 0, or the status of an evaluation or store.
 fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: raw; int: mode) int
     c.Lmx@: leaf 0
     c.Lmx@: model 0
@@ -6052,7 +6059,7 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
     size_t: token 0U
     int: presence 0
     int: known 0
-    int: required_kind 0
+    int: kind 0
     int: status 0
     char@: name c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known)
     if: name = 0
@@ -6061,27 +6068,27 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
         # No written value: the builder's leaf stands; nothing runs.
         return: 0
     if: mode = 0
-        status := lmx_graph_place_site(g, code, holder, index, @ token, @ required_kind)
+        status := lmx_graph_place_name(g, code, name, @ token, @ kind)
         if: status != 0
             return: status
         c.lmx_graph_place_declared(g, code, token, raw)
-    ---
+        c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+        if: active = 0 || active\code != code || active\frame = 0 || token < active\width
+            return: 4
+        c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
+        c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
+        if: drow = 0
+            return: 3
+        leaf := drow\cell
     if: mode = 2
         leaf := c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, holder, index))
     ---
-    status := lmx_graph_eval_value(g, code, candidate, @ value)
+    if: leaf = 0
+        return: 3
+    status := lmx_graph_read_received_value(g, code, candidate, 0, @ value)
     if: status != 0
         return: status
-    if: value = 0 || c.lmx_graph_kind(g, value) != 10
-        # The value of a pointer declaration is a pointer leaf (a name resolves to one;
-        # the written 0 publishes a null leaf on the graph side).
-        return: 4
-    c.Lmx@: description 0
-    @: target void 0
-    status := c.lmx_graph_pointer_read(g, value, @ description, @ target)
-    if: status != 0 && status != 1
-        return: 4
-    return: c.lmx_graph_pointer_store(g, leaf, value, target)
+    return: c.lmx_graph_leaf_store(g, leaf, (cast: (c.LmxWalkValue@) @ value))
 end: lmx_graph_block_declaration_record
 
 fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: index; @: declared; int: mode) int
@@ -11113,6 +11120,48 @@ fn: lmx_graph_own_kind (c.LmxGraph@: g; @: value) int
         return: c.lmx_graph_kind(g, c.lmx_arena_pointer_void_read(value))
     if: kind != 4
         return: kind
+    # s5: a declaration record or computed TYPE carrier declares a place of its head's
+    # kind -- the name by declaration_parts, the kind by the head's TypeRef (a primitive
+    # row answers 1, an address 5, a model 6) or by the pieces' base (a pointer 5/6, an
+    # Array 10). The old paths answered 0 for both, and the free-input pre-pass died on
+    # the carrier (D03_accept, work_capture_context 3).
+    int: rclass c.lmx_graph_record_class(g, value)
+    if: rclass = c.LMX_TYPE_CTOR_DECLARATION || c.lmx_graph_type_form(g, value) = 3
+        c.Lmx@: dleaf 0
+        c.Lmx@: dmodel 0
+        c.Lmx@: dcand 0
+        int: dpres 0
+        int: dknown 0
+        char@: dname c.lmx_graph_declaration_parts(g, value, @ dleaf, @ dmodel, @ dcand, @ dpres, @ dknown)
+        if: rclass = c.LMX_TYPE_CTOR_DECLARATION && dmodel != 0
+            int: pk c.lmx_types_payload_kind(dmodel)
+            if: pk = 1
+                return: 1
+            if: pk = 2
+                return: 5
+            if: pk = 3
+                return: 6
+            return: 10
+        ---
+        if: c.lmx_graph_type_form(g, value) = 3 && c.lmx_graph_count(value) != 0U
+            @: pieces void c.lmx_graph_get_in(g, value, 0U)
+            size_t: pn c.lmx_graph_count(pieces)
+            if: pn != 0U
+                @: first void c.lmx_graph_get_in(g, pieces, 0U)
+                char@: fw c.lmx_graph_word_text(g, first)
+                if: fw != 0 && fw[0] = 64
+                    if: pn = 1U
+                        return: 6
+                    ---
+                    char@: bw c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, pieces, pn - 1U))
+                    if: bw != 0 && bw = state\w_int
+                        return: 5
+                    return: 6
+                ---
+                return: 10
+            ---
+        ---
+    ---
     # Zero means an unsupported declaration, not a different physical type.
     # In particular @:p int has kind5 without a candidate; construction of its
     # real uninit:T storage remains open and must never masquerade as kind6.

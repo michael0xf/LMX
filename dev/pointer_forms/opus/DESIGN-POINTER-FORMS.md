@@ -101,6 +101,15 @@ not a list of places.
   run; the set has none for most of them. That includes `@Model:` with a requirement written the way the norm says. If
   a program written by the document does not build, that is a finding; the program is not changed until it passes.
 - Criterion: the table of section 1 has no refusal left, except those the norm itself defines.
+- The module translator's readers switch in stages (Opus, agreed by Fable, 1 Dec). The end state is every reader taking
+  contracts from the one consumer. Keeping the internal `@: name T` form (variant B) is not an end state: the withdrawn
+  shape would stay in the code, and phase C could not tell a written old form from the internal one.
+  - At every stage a type position is read by one mechanism: the consumer for a switched reader, the lowering for one
+    not yet switched. No position is read by both.
+  - Sonnet's design lists the stages with the readers of each. The last stage removes the prefix branches of the
+    lowering, together with `lm_p0_lower_types_slot` and its test of the head `fn`.
+  - Every stage before the last is recorded as a transition, not as acceptance. The acceptance table counts the module
+    translator only after the last stage.
 
 ## 3. Phase B: the mass replacement (helper and haiku, a script)
 

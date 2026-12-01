@@ -1747,11 +1747,15 @@ fn: lmx_graph_leaf_value_row (c.LmxWalkValue@: value) size_t
 end: lmx_graph_leaf_value_row
 
 # The description a value is a value of (part 3; Fable 19), seen by arena: its SOURCE when that is a registered
-# description; the description of the row whose profile text its SOURCE is, or -- a NUMBER without a SOURCE -- of the
-# row of its type code (lmx_graph_leaf_value_row); 0 for any other value, or without memory.  The one resolution, for
-# the leaf store and for an admission that compares canonical descriptions before it stores.
+# description; the description of c.X when its SOURCE is the interned spelling c.X of a C door name of the table, as the
+# binding of a C door scalar gives it (lmx_graph_scalar_binding; Fable 16, 20); the description of the row whose profile
+# text its SOURCE is, or -- a NUMBER without a SOURCE -- of the row of its type code (lmx_graph_leaf_value_row); 0 for
+# any other value, or without memory.  The one resolution, for the leaf store and for an admission that compares
+# canonical descriptions before it stores.
 fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) c.Lmx@
     c.Lmx@: source 0
+    char@: word 0
+    size_t: size 0U
     size_t: row 0U
     if: arena = 0 || value = 0
         return: 0
@@ -1760,9 +1764,15 @@ fn: lmx_graph_value_description_in (c.LmxArena@: arena; c.LmxWalkValue@: value) 
     if: c.lmx_types_row_of(source) < c.lmx_primitive_profile_count
         return: source
     row := lmx_graph_leaf_value_row(value)
-    if: row >= c.lmx_primitive_profile_count
+    if: row < c.lmx_primitive_profile_count
+        return: c.lmx_types_row_description(arena, row)
+    # A C door word: only a text the interner proves to be its own is read.
+    if: lmx_graph_intern_exact_size((cast: (@) source), @ size) = 0 || size <= 2U
         return: 0
-    return: c.lmx_types_row_description(arena, row)
+    word := (cast: (char@) source)
+    if: word[0] != 99 || word[1] != 46
+        return: 0
+    return: c.lmx_types_c_description(arena, word)
 end: lmx_graph_value_description_in
 
 # A write of a value into an existing leaf (part 3; design 5.6): the record and its TypeRef stay. A record of absence

@@ -397,6 +397,16 @@ fn: glr_places () int
     size_t: size 1U
     if: stream = 0 || c.lmx_graph_kind(g, stream) != 10 || c.lmx_graph_leaf_read(g, stream, @ found, @ size) != 0 || size != 0U || c.lmx_graph_leaf_absent(found) = 0 || c.lmx_graph_leaf_word(g, stream) != c.lmx_graph_intern("c.FILE", 6U)
         return: 74
+    # A C door scalar names its head as SOURCE: a table name resolves to its own description, and the value is copied
+    # into a leaf of its field set.
+    c.LmxWalkValue: named
+    c.LmxWalkValue@: named_value @ named
+    c.Lmx@: int_door c.lmx_graph_row_description(g, c.lmx_graph_intern("c.int", 5U))
+    if: int_door = 0 || c.lmx_graph_leaf_walk_value(g, five, named_value) != 0
+        return: 75
+    named_value\source_type := (cast: (@) c.lmx_graph_intern("c.int", 5U))
+    if: c.lmx_graph_value_description_in(@ arena, named_value) != int_door || c.lmx_graph_leaf_store(g, five, named_value) != 0 || glr_holds(g, five, "9") = 0
+        return: 75
     if: c.lmx_graph_close(g) != 0 || c.lmx_arena_release(@ arena) != 0
         return: 74
     return: 0

@@ -1749,7 +1749,10 @@ fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) 
             c.LmxWalkValue: leaf_value
             if: c.lmx_graph_leaf_walk_value(g, (cast: (@) row\cell), @ leaf_value) != 0
                 return: 4
-            if: leaf_value\present = 0 || leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
+            # L1.3: the read rule -- a read of an absent value refuses 5 at the read.
+            if: leaf_value\present = 0
+                return: 5
+            if: leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
                 return: 4
             \out := leaf_value\number
             return: 0
@@ -1764,7 +1767,10 @@ fn: lmx_graph_named_int (c.LmxGraph@: g; c.Lmx@: scope; char@: name; int@: out) 
         c.LmxWalkValue: leaf_value
         if: c.lmx_graph_leaf_walk_value(g, value, @ leaf_value) != 0
             return: 4
-        if: leaf_value\present = 0 || leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
+        # L1.3: the read rule -- a read of an absent value refuses 5 at the read.
+        if: leaf_value\present = 0
+            return: 5
+        if: leaf_value\kind != c.LMX_WALK_VALUE_NUMBER
             return: 4
         \out := leaf_value\number
         return: 0
@@ -1809,8 +1815,14 @@ fn: lmx_graph_operand_read (c.LmxGraph@: g; c.Lmx@: scope; char@: name; @@: out)
     if: kind = 5 || kind = 6 || kind = 8 || kind = 9
         value := lmx_graph_reference_value(g, value)
     # L1.2 part 6, rule 1: a leaf record passes as the value's cell; its readers take the value
-    # by the transitional adapter.
+    # by the transitional adapter. L1.3: the read rule -- a read of an absent value refuses 5
+    # at the read; it never passes an absent value onward.
     if: kind = 10
+        c.LmxWalkValue: leaf_value
+        if: c.lmx_graph_leaf_walk_value(g, value, @ leaf_value) != 0
+            return: 4
+        if: leaf_value\present = 0
+            return: 5
         out[0] := value
         return: 0
     if: value = 0
@@ -2692,10 +2704,12 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
                 if: active != 0 && active\code = code && active\frame != 0 && token >= active\width
                     c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
                     c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
-                    if: drow = 0
-                        return: 3
-                    return: lmx_graph_frame_leaf_store_atom(g, drow, rhs)
-                return: 4
+                    # L1.3: no frame row -- the atom branch falls through to the ordinary
+                    # route (the computed tail stores by place_store_int).
+                    if: drow != 0
+                        return: lmx_graph_frame_leaf_store_atom(g, drow, rhs)
+                    ---
+                ---
             if: name != 0 && c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
                 return: c.lmx_graph_leaf_store_atom(g, c.lmx_graph_get_in(g, owner, slot), rhs)
             ---
@@ -5434,7 +5448,7 @@ fn: lmx_graph_admit_primitive (c.LmxGraph@: g; c.Lmx@: data; size_t: index) int
     # refused at selection, as today, until the conversion table (L1.4, step 21.8 (a)).
     return: (cast: (int) (lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0))
 
-fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; size_t: index; @: raw; c.LmxWalkValue@: out) int
+fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@: data; size_t: index; @: raw; c.LmxWalkValue@: out; int: positional) int
     int: contract lmx_graph_data_contract(g, data, index)
     int: status 0
     int: kind 0
@@ -5455,12 +5469,19 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
             return: status
         kind := 4
     if: kind = 10 && c.lmx_graph_declaration_place_name(g, raw) != 0
-        # L1.3 (step 21.9 (a); the book #declaration-arguments): a named leaf in an argument
-        # position is the declaration form, not a value -- as the named int cell was before
+        # L1.3 (step 21.9 (a); the book #declaration-arguments): a named leaf in a POSITIONAL
+        # argument is the declaration form, not a value -- as the named int cell was before
         # L1.3; the form is told by its name in the argument list, not by the row. A value
         # (primitive) formal admits no declaration (R158); a reference formal takes the whole
         # form as its referent, the leaf itself (a pointer to a primitive points at its value,
-        # Fable 20.4).
+        # Fable 20.4). An element of an opened group bound by its name is no form: its leaf's
+        # value goes to the formal of that name.
+        if: positional = 0
+            status := c.lmx_graph_leaf_walk_value(g, raw, out)
+            if: status != 0
+                return: status
+            return: lmx_graph_admit_value(g, code, data, index, out, out)
+        ---
         formal := lmx_graph_formal_raw(g, data, index)
         if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0
             return: 4
@@ -5493,7 +5514,7 @@ end: lmx_graph_read_formal_value
 
 # The same read for the i-th formal of the data part of the callable code.
 fn: lmx_graph_read_actual_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; size_t: index; @: raw; c.LmxWalkValue@: out) int
-    return: lmx_graph_read_formal_value(g, scope, code, c.lmx_graph_method_data(g, code), index, raw, out)
+    return: lmx_graph_read_formal_value(g, scope, code, c.lmx_graph_method_data(g, code), index, raw, out, 1)
 end: lmx_graph_read_actual_value
 # Sequential statements over the current activation. Bodies stay in the graph on every call.
 # A control body is consumed in the same activation. Flow is the canonical word address, never an opcode or
@@ -8232,7 +8253,7 @@ fn: lmx_graph_pair_structural (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lm
                         status := lmx_graph_admit_value(g, code, data, bindings[i], values + i, values + i)
                     ---
                 else:
-                    status := lmx_graph_read_formal_value(g, scope, code, data, bindings[i], raw, values + i)
+                    status := lmx_graph_read_formal_value(g, scope, code, data, bindings[i], raw, values + i, 1)
         ---
         i := i + 1U
     if: status = 0
@@ -8315,7 +8336,8 @@ fn: lmx_graph_pair_structural_opened (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: cod
                 return: answer
             ---
         if: status = 0 && (kind = 4 || kind = 2)
-            status := lmx_graph_read_formal_value(g, scope, code, data, slot, cell, values + i)
+            # The opened reading binds an element by its name: no positional form.
+            status := lmx_graph_read_formal_value(g, scope, code, data, slot, cell, values + i, 0)
         if: status = 0
             bindings[i] := slot
         i := i + 1U

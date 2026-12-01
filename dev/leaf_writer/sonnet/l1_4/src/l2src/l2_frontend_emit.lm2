@@ -1196,36 +1196,36 @@ end: lm_compiler_emit_profile_full
 
 # The converter module's receiver of name among the program parts: 0 none, 1 a function that declares no throws, 2 one
 # that declares them -- it is on the status channel (SPEC-L1-4 section 5).
-fn: lm_compiler_profile_part_defines (const: (c.LmP0Text@: name)) int
-    c.LmP0Document@@@: part_doc_cell (cast: (c.LmP0Document@@@) (@ c.l2_part_doc))
-    int@: part_loaded_cell (cast: (int@) (@ c.l2_part_loaded))
-    const: (c.LmP0Node@: root)
-    const: (c.LmP0Node@: item)
-    c.LmP0Field@: field 0
-    c.LmP0Field@: first 0
+fn: lm_compiler_profile_part_defines (const: (@c.LmP0Text: name)) int
+    @@@c.LmP0Document: part_doc_cell (cast: (@@@c.LmP0Document) (@ c.l2_part_doc))
+    @int: part_loaded_cell (cast: (@int) (@ c.l2_part_loaded))
+    const: (@c.LmP0Node: root)
+    const: (@c.LmP0Node: item)
+    @c.LmP0Field: field 0
+    @c.LmP0Field: first 0
     int: k 0
     while: k < part_loaded_cell[0]
-        root := c.lm_p0_document_root((cast: (const: c.LmP0Document@) part_doc_cell[0][k]))
+        root := c.lm_p0_document_root((cast: (@c.LmP0Document) part_doc_cell[0][k]))
         field := 0
         if: root != 0 && root\kind = c.LM_P0_NODE_STRUCTURE && root\as != 0 && root\as\structure != 0
-            field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (root\as\structure\first_field)))
+            field := c.lm_compiler_next_active((cast: (@c.LmP0Field) (root\as\structure\first_field)))
         ---
         while: field != 0
             item := field\value
             if: c.lm_compiler_decl_type_is(item, "fn") != 0
                 first := c.lm_compiler_decl_name_field(item)
-                if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (first\value\as\atom)), name) != 0
-                    const: (c.LmP0Node@: body c.lm_compiler_fn_body_source(item))
+                if: first != 0 && first\value != 0 && first\value\kind = c.LM_P0_NODE_ATOM && c.lm_compiler_text_same((cast: (@c.LmP0Text) (first\value\as\atom)), name) != 0
+                    const: (@c.LmP0Node: body c.lm_compiler_fn_body_source(item))
                     if: body != 0 && body\kind = c.LM_P0_NODE_STRUCTURE && body\as != 0 && body\as\structure != 0
-                        c.LmP0Field@: head c.lm_compiler_next_active((cast: (c.LmP0Field@) (body\as\structure\first_field)))
-                        if: head != 0 && c.lm_compiler_frame_head((cast: (const: c.LmP0Node@) (head\value)), "throws") != 0
+                        @c.LmP0Field: head c.lm_compiler_next_active((cast: (@c.LmP0Field) (body\as\structure\first_field)))
+                        if: head != 0 && c.lm_compiler_frame_head((cast: (@c.LmP0Node) (head\value)), "throws") != 0
                             return: 2
                         ---
                     ---
                     return: 1
                 ---
             ---
-            field := c.lm_compiler_next_active((cast: (c.LmP0Field@) (field\next)))
+            field := c.lm_compiler_next_active((cast: (@c.LmP0Field) (field\next)))
         ---
         k := k + 1
     return: 0
@@ -1237,16 +1237,16 @@ end: lm_compiler_profile_part_defines
 # the pair is allowed, its receiver is a function of a part and both rows carry a scalar C type; else no entry. The
 # adapter reads the source cell, calls the converter and writes the destination cell: an ABI operation of the profile, it
 # holds no conversion rule. With header the prototypes, else the data. 0, or 1.
-fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: header) int
-    int@@: tb_nrow_cell (cast: (int@@) (@ c.l2_tb_nrow))
-    int@@: tb_ncol_cell (cast: (int@@) (@ c.l2_tb_ncol))
-    int@@: tb_cell0_cell (cast: (int@@) (@ c.l2_tb_cell0))
-    char@@@: tbx_name_cell (cast: (char@@@) (@ c.l2_tbx_name))
-    c.LmP0Node@@@: tbx_arg_cell (cast: (c.LmP0Node@@@) (@ c.l2_tbx_arg))
-    c.LmP0Text@: from_name 0
-    c.LmP0Text@: to_name 0
-    c.LmP0Text@: receiver 0
-    c.LmP0Text@: refused 0
+fn: lm_compiler_emit_profile_convert (@c.FILE: out; int: rows; @int: ids; int: header) int
+    @@int: tb_nrow_cell (cast: (@@int) (@ c.l2_tb_nrow))
+    @@int: tb_ncol_cell (cast: (@@int) (@ c.l2_tb_ncol))
+    @@int: tb_cell0_cell (cast: (@@int) (@ c.l2_tb_cell0))
+    @@@char: tbx_name_cell (cast: (@@@char) (@ c.l2_tbx_name))
+    @@@c.LmP0Node: tbx_arg_cell (cast: (@@@c.LmP0Node) (@ c.l2_tbx_arg))
+    @c.LmP0Text: from_name 0
+    @c.LmP0Text: to_name 0
+    @c.LmP0Text: receiver 0
+    @c.LmP0Text: refused 0
     int: convert_table c.lm_compiler_table_find("primitive.convert")
     int: from_col 0
     int: to_col 0
@@ -1261,7 +1261,7 @@ fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: h
     int: entries 0
     int: status 0
     int: defined 0
-    int@: pairs 0
+    @int: pairs 0
     if: convert_table < 0
         return: 0
     if: header != 0
@@ -1276,7 +1276,7 @@ fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: h
         return: 1
     count := tb_nrow_cell[0][convert_table]
     # [from row, to row, forbidden, entry] of each projected pair
-    pairs := (cast: (int@) c.lm_compiler_xmalloc((cast: (size_t) (count + 1)) * 4U * c.sizeof(c.int)))
+    pairs := (cast: (@int) c.lm_compiler_xmalloc((cast: (size_t) (count + 1)) * 4U * c.sizeof(c.int)))
     if: pairs = 0
         return: 1
     while: pair < count && status = 0
@@ -1284,9 +1284,9 @@ fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: h
         pair := pair + 1
         if: tbx_name_cell[0][slot + from_col] = 0 || tbx_name_cell[0][slot + to_col] = 0 || tbx_name_cell[0][slot + forbidden_col] = 0
             continue
-        from_name := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + from_col]\as\atom))
-        to_name := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + to_col]\as\atom))
-        refused := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + forbidden_col]\as\atom))
+        from_name := (cast: (@c.LmP0Text) (tbx_arg_cell[0][slot + from_col]\as\atom))
+        to_name := (cast: (@c.LmP0Text) (tbx_arg_cell[0][slot + to_col]\as\atom))
+        refused := (cast: (@c.LmP0Text) (tbx_arg_cell[0][slot + forbidden_col]\as\atom))
         source := c.lm_compiler_prim_row(from_name, 0)
         target := c.lm_compiler_prim_row(to_name, 0)
         if: source < 0 || target < 0 || source >= rows || target >= rows
@@ -1296,7 +1296,7 @@ fn: lm_compiler_emit_profile_convert (c.FILE@: out; int: rows; int@: ids; int: h
         pairs[n * 4 + 2] := c.lm_compiler_payload_eq(refused, "1")
         pairs[n * 4 + 3] := 0
         if: pairs[n * 4 + 2] = 0 && tbx_name_cell[0][slot + receiver_col] != 0 && ids[source] >= 0 && ids[target] >= 0
-            receiver := (cast: (c.LmP0Text@) (tbx_arg_cell[0][slot + receiver_col]\as\atom))
+            receiver := (cast: (@c.LmP0Text) (tbx_arg_cell[0][slot + receiver_col]\as\atom))
             defined := 0
             if: c.lm_compiler_payload_eq(receiver, "None") = 0
                 defined := lm_compiler_profile_part_defines(receiver)
@@ -1335,7 +1335,7 @@ end: lm_compiler_emit_profile_convert
 
 # One generated reading of the projected pairs: column 0 the source row, 1 the destination row, 2 the forbidden flag,
 # 3 the adapter. A pair past the count answers 0 (the row count for the rows, which names no row). 0, or 1.
-fn: lm_compiler_emit_profile_convert_column (c.FILE@: out; int@: pairs; int: n; int: column; const: (char@: name); const: (char@: type_word)) int
+fn: lm_compiler_emit_profile_convert_column (@c.FILE: out; @int: pairs; int: n; int: column; const: (@char: name); const: (@char: type_word)) int
     int: i 0
     if: c.fprintf(out, "\nfn: %s (size_t: pair) %s\n", name, type_word) < 0
         return: 1

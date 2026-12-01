@@ -13750,12 +13750,12 @@ end: lm_compiler_emit_machine_call_value
 # A call of a raising machine function (SPEC-L1-4 section 5): its result through a pointer to a temporary, its status
 # propagated as an ordinary method's (lm_compiler_emit_propagate). port_call holds the call up to its n arguments. 0,
 # or 1.
-fn: lm_compiler_emit_machine_status_call (int: idx; int: mi; const: (char@: ind); c.L2Tx@: port_call; int: n; c.L2Tx@: dest) int
-    int@: tn_cell (cast: (int@) (@ c.l2_tn))
-    int@@: m_ret_cell (cast: (int@@) (@ c.l2_m_ret))
-    c.FILE@@: out_cell (cast: (c.FILE@@) (@ c.l2_out))
+fn: lm_compiler_emit_machine_status_call (int: idx; int: mi; const: (@char: ind); @c.L2Tx: port_call; int: n; @c.L2Tx: dest) int
+    @int: tn_cell (cast: (@int) (@ c.l2_tn))
+    @@int: m_ret_cell (cast: (@@int) (@ c.l2_m_ret))
+    @@c.FILE: out_cell (cast: (@@c.FILE) (@ c.l2_out))
     c.L2FrontendScratchChar32: nm_storage
-    char@: nm (cast: (char@) nm_storage\buffer)
+    @char: nm (cast: (@char) nm_storage\buffer)
     int: t tn_cell[0]
     int: r -1
     tn_cell[0] := t + 1
@@ -13872,7 +13872,7 @@ fn: lm_compiler_emit_machine_call_arguments (const: (c.LmP0Node@: source_node); 
             return: (cast: (int) (1))
         t := t + 1
     ---
-    int@@: m_throws_cell (cast: (int@@) (@ c.l2_m_throws))
+    @@int: m_throws_cell (cast: (@@int) (@ c.l2_m_throws))
     if: m_throws_cell[0] != 0 && m_throws_cell[0][idx] != 0
         return: (cast: (int) (lm_compiler_emit_machine_status_call(idx, mi, ind, port_call, n, dest)))
     if: c.lm_compiler_tx_cat(port_call, ")") != 0

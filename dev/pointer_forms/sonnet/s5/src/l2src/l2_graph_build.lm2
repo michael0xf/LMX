@@ -162,9 +162,9 @@ fn: lm_graph_build_detach (c.LmxGraph@: g; c.Lmx@: record) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: written 0
     @: raw void 0
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     char@: head 0
     char@: place 0
     size_t: i 0U

@@ -3475,7 +3475,7 @@ end: lmx_graph_type_form
 # Borrowed receiving parts: the caller retains raw, including every qualifier/Array receiver.
 # Only that chain is read, never model/default contents or mutable payloads. A two-field reference
 # remains ambiguous here; its operand is still available through leaf. C-door syntax alone is no type proof.
-fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@: candidate; int@: default_presence; int@: receiver_known) char@
+fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; c.Lmx@@: leaf; c.Lmx@@: model; c.Lmx@@: candidate; int@: default_presence; int@: receiver_known) char@
     @: current void raw
     @: checkpoint void raw
     @: child void 0
@@ -3499,7 +3499,7 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
         if: kind != 4
             if: c.lmx_range_classify(g\arena, current) != c.LMX_KIND_PRIMITIVE
                 return: 0
-            leaf[0] := current
+            leaf[0] := (cast: (c.Lmx@) current)
             if: kind = 2
                 default_presence[0] := 1
             # A leaf has a value unless it is a record of absence; its name stands at its value address.
@@ -3521,19 +3521,19 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
             c.Lmx@: head_type 0
             if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), described, 0, 0, 0, @ head_type) = 0
                 return: 0
-            leaf[0] := current
-            model[0] := (cast: (@) head_type)
+            leaf[0] := (cast: (c.Lmx@) current)
+            model[0] := (cast: (c.Lmx@) head_type)
             if: lmx_graph_count((cast: (c.Lmx@) current)) > 1U
-                candidate[0] := lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U)
+                candidate[0] := (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U))
             default_presence[0] := (cast: (int) (candidate[0] != 0))
             return: lmx_graph_word_text(g, lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U))
         ---
         if: lmx_graph_type_form(g, current) = 3
             c.Lmx@: written (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 2U))
-            leaf[0] := current
-            model[0] := lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U)
+            leaf[0] := (cast: (c.Lmx@) current)
+            model[0] := (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U))
             if: lmx_graph_count(written) > 1U
-                candidate[0] := lmx_graph_get_in(g, written, 1U)
+                candidate[0] := (cast: (c.Lmx@) lmx_graph_get_in(g, written, 1U))
             ---
             default_presence[0] := (cast: (int) (candidate[0] != 0))
             return: lmx_graph_word_text(g, lmx_graph_get_in(g, written, 0U))
@@ -3554,18 +3554,18 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
         if: name != 0
             if: (family = 1 && n > 2U) || (family = 2 && n > 3U)
                 return: 0
-            leaf[0] := current
+            leaf[0] := (cast: (c.Lmx@) current)
             if: family = 1
                 default_presence[0] := (cast: (int) (n = 2U))
             if: family = 1 && n = 2U
-                candidate[0] := lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U)
+                candidate[0] := (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U))
             if: family = 2
                 default_presence[0] := (cast: (int) (n = 3U))
             if: family = 2 && n = 2U
                 default_presence[0] := 0 - 1
             if: family = 2 && n = 3U
-                model[0] := lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U)
-                candidate[0] := lmx_graph_get_in(g, (cast: (c.Lmx@) current), 2U)
+                model[0] := (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U))
+                candidate[0] := (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 2U))
             return: name
         if: n != 1U
             return: 0
@@ -3589,9 +3589,9 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
 # Signature presence retains the receiving contract of a direct @ operand.
 # This interpretation does not turn the same two-field DATA operand into a model or a value.
 fn: lmx_graph_declaration_view (c.LmxGraph@: g; @: raw; int@: default_presence) char@
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     char@: name 0
     @: operand void 0
     int: known 0
@@ -3608,9 +3608,9 @@ fn: lmx_graph_declaration_view (c.LmxGraph@: g; @: raw; int@: default_presence) 
 
 # DATA/CODE names require a proved declaring contract, unlike provisional C types in a signature.
 fn: lmx_graph_declaration_place_name (c.LmxGraph@: g; @: raw) char@
-    @: leaf void 0
-    @: model void 0
-    @: candidate void 0
+    c.Lmx@: leaf 0
+    c.Lmx@: model 0
+    c.Lmx@: candidate 0
     char@: name 0
     int: presence 0 - 1
     int: known 0

@@ -76,7 +76,6 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
     @: field void 0
     char@: text 0
     char@: source_word 0
-    char@: pointer_type 0
     c.LmxGraphEmitScratch: name_storage
     char@: local (cast: (char@) name_storage\failure)
     char@: spelled (cast: (char@) name_storage\returned)
@@ -222,35 +221,12 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
                 c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_graph_lmx(l2_g, 0, %zuU))\n", id, n)
             ---
         ---
-    if: kind = 5
-        pointer_type := "LMX_TYPE_GRAPH_INT_REF"
-    if: kind = 6
-        pointer_type := "LMX_TYPE_GRAPH_LMX_REF"
-    if: kind = 8
-        pointer_type := "LMX_TYPE_UNINIT_GRAPH_INT_REF"
-    if: kind = 9
-        pointer_type := "LMX_TYPE_UNINIT_GRAPH_LMX_REF"
-    if: pointer_type != 0
-        c.fprintf(f, "        l2_gv%zu: lmx_arena_pointer_cells_profiled(arena, %s, 0, sizeof(@: void), lmx_arena_pointer_void_read, lmx_arena_pointer_void_write, 1U)\n", id, pointer_type)
-    else:
-        if: kind != 1 && kind != 2 && kind != 4 && scalar = 0
-            return: 1
+    if: kind != 1 && kind != 2 && kind != 4 && scalar = 0
+        return: 1
     ---
     c.fprintf(f, "        if: l2_gv%zu = 0\n            return: 1\n", id)
     c.snprintf(local, 64U, "l2_gv%zu", id)
     status := lm_graph_emit_name_row(g, f, value, local)
-    if: pointer_type != 0 && status = 0
-        # This copies a physical edge, including zero bits. It does not
-        # consume a language value or infer an initialized state.
-        status := lm_graph_emit_node(g, f, c.lmx_arena_pointer_void_read(value), map, next, @ target)
-        if: status = 0
-            if: target = 0U
-                c.fprintf(f, "        if: lmx_arena_pointer_void_write(l2_gv%zu, 0) != 0\n            return: 1\n", id)
-            else:
-                c.fprintf(f, "        if: lmx_arena_pointer_void_write(l2_gv%zu, l2_gv%zu) != 0\n            return: 1\n", id, target)
-            ---
-        ---
-    ---
     if: kind = 4 && status = 0
         while: j < n && status = 0
             # An empty edge stays empty: the Lmx was made with its count of empty slots, and the image makes it so again
@@ -751,7 +727,7 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
                 return: 3
             c.fputs(", 2U)", f)
             c.fprintf(f, ", @ l2_v%d) != 0\n            %s\n", value, leave_failure)
-            c.fprintf(f, "        if: lmx_graph_reference_cell(l2_g, l2_v%d) != 0\n            l2_v%d: lmx_graph_reference_value(l2_g, l2_v%d)\n        if: l2_v%d = 0\n            %s\n", value, value, value, value, leave_failure)
+            c.fprintf(f, "        if: lmx_graph_reference_kind(l2_g, l2_v%d) != 0\n            l2_v%d: lmx_graph_reference_value(l2_g, l2_v%d)\n        if: l2_v%d = 0\n            %s\n", value, value, value, value, leave_failure)
             temp[0] := value
             return: 0
         word := c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, expression, 0U))
@@ -800,7 +776,7 @@ fn: lm_graph_emit_operand (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: scope; c.Lmx@: ho
     ---
     c.fprintf(f, "        if: l2_v%d = 0\n            %s\n", value, leave_failure)
     if: kind != 2
-        c.fprintf(f, "        if: lmx_graph_reference_cell(l2_g, l2_v%d) != 0\n            l2_v%d: lmx_graph_reference_value(l2_g, l2_v%d)\n        if: l2_v%d = 0\n            %s\n", value, value, value, value, leave_failure)
+        c.fprintf(f, "        if: lmx_graph_reference_kind(l2_g, l2_v%d) != 0\n            l2_v%d: lmx_graph_reference_value(l2_g, l2_v%d)\n        if: l2_v%d = 0\n            %s\n", value, value, value, value, leave_failure)
     temp[0] := value
     return: 0
 end: lm_graph_emit_operand
@@ -1447,11 +1423,12 @@ fn: lm_graph_emit_model_kind (c.LmxGraph@: g; c.Lmx@: code; char@: name; int: mo
     if: slot >= c.lmx_graph_count(model)
         return: 0
     value := c.lmx_graph_get_in(g, model, slot)
-    kind := c.lmx_graph_kind(g, value)
-    if: kind = 8 || kind = 9
+    kind := c.lmx_graph_reference_kind(g, value)
+    if: kind >= 8
         return: kind - 3
-    if: kind = 5 || kind = 6
+    if: kind != 0
         return: kind
+    kind := c.lmx_graph_kind(g, value)
     if: kind = 10 && c.lmx_graph_target_kind(g, value) = 1
         return: 1
     if: kind = 4 && c.lmx_graph_name_of(g, value) = state\w_int
@@ -1607,7 +1584,7 @@ sub: lm_graph_context_scan (c.LmxGraph@: g; @: context_part; char@: name; @: dec
     while: i < n
         # A declaration the builder made a leaf or a cell of is a named value in its block.
         known := c.lmx_graph_kind(g, c.lmx_graph_get_in(g, lmx, i))
-        if: (known = 5 || known = 6 || known = 8 || known = 9 || known = 10) && c.lmx_graph_slot_name(g, lmx, i) = name
+        if: known = 10 && c.lmx_graph_slot_name(g, lmx, i) = name
             count[0] := count[0] + 1
         lm_graph_context_scan(g, c.lmx_graph_get_in(g, lmx, i), name, decl, target, count, found, flags)
         i := i + 1U
@@ -1794,8 +1771,13 @@ fn: lm_graph_path_context (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement) int
     if: base = 0 || lm_graph_context_step(g, base, c.lmx_graph_get_in(g, path, 2U), @ holder, @ slot) != 0
         return: -1
     @: field void c.lmx_graph_get_in(g, (cast: (c.Lmx@) holder), slot)
+    kind := c.lmx_graph_reference_kind(g, field)
+    if: kind >= 8
+        return: kind - 3
+    if: kind != 0
+        return: kind
     kind := c.lmx_graph_own_kind(g, field)
-    if: kind = 1 || kind = 5 || kind = 6
+    if: kind = 1
         return: kind
     # A leaf field: an int leaf takes the int route, a leaf of another row the value path into the leaf.
     if: kind = 10 && c.lmx_graph_kind(g, c.lmx_graph_binding_leaf(g, field)) = 10
@@ -2129,11 +2111,8 @@ fn: lm_graph_emit_declaration (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@:
     c.LmxGraphEmitScratch: leave_storage
     char@: leave_failure (cast: (char@) leave_storage\failure)
     @: raw void c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, holder, index))
-    char@: name 0
     int: kind c.lmx_graph_kind(g, raw)
     int: number 0
-    int: contract 0
-    int: result 0
     int: status 0
     lm_graph_emit_leave_text(leave_failure, temps[1], 1)
     if: c.lmx_graph_type_form(g, raw) = 3
@@ -2171,40 +2150,6 @@ fn: lm_graph_emit_declaration (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@:
         c.fprintf(f, ", %d) != 0\n            %s\n", mode, leave_failure)
         return: 0
     ---
-    if: kind = 5 || kind = 6 || kind = 8 || kind = 9
-        name := c.lmx_graph_slot_name(g, holder, index)
-        if: name != 0
-            contract := kind
-            if: kind = 8 || kind = 9
-                contract := kind - 3
-            number := temps[0]
-            temps[0] := temps[0] + 1
-            if: mode = 0
-                status := lm_graph_emit_site(g, f, code, holder, index, number, temps)
-            else:
-                c.fprintf(f, "        int: l2_k%d 0\n        if: lmx_graph_known_place(l2_g, lmx_call_code, ", number)
-                lm_graph_emit_quoted_word(f, name)
-                c.fprintf(f, ", %d, @ l2_k%d) != 0\n            %s\n", mode, number, leave_failure)
-            if: status != 0
-                return: status
-            c.fprintf(f, "        if: l2_k%d != %d\n            %s\n", number, contract, leave_failure)
-            if: mode = 0
-                c.fprintf(f, "        if: l2_supplied%d != 0\n            goto: l2_site_done%d\n", number, number)
-            if: kind = 5 || kind = 6
-                status := lm_graph_emit_operand(g, f, code, holder, index, temps, 0, 0, 0U, @ result)
-                if: status != 0
-                    return: status
-                if: mode = 0
-                    c.fprintf(f, "        if: lmx_graph_place_store_reference(l2_g, lmx_call_code, l2_s%d, l2_v%d) != 0\n            %s\n", number, result, leave_failure)
-                else:
-                    c.fputs("        if: lmx_graph_store_reference(l2_g, lmx_call_code, ", f)
-                    lm_graph_emit_quoted_word(f, name)
-                    c.fprintf(f, ", %d, l2_v%d) != 0\n            %s\n", mode, result, leave_failure)
-            ---
-            if: mode = 0
-                c.fprintf(f, "        l2_site_done%d:\n", number)
-        ---
-        return: status
     return: 0
 
 fn: lm_graph_emit_block (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: body; size_t: from; size_t: to; int: mode; int: exit_label; int: again_label; int: step_label; int@: temps) int
@@ -2279,7 +2224,7 @@ fn: lm_graph_emit_block (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: body;
         # 5a, B5, B10): a leaf declaration writes into the activation's place what stands in its slot when the line runs --
         # read from the graph then, not the value the translation saw; in an inline body of the root the root's place is
         # written.
-        if: type_form = 3 || kind = 5 || kind = 6 || kind = 8 || kind = 9 || kind = 10 || (kind = 0 && c.lmx_types_record_reference(g\arena, raw) != 0)
+        if: type_form = 3 || kind = 10 || (kind = 0 && c.lmx_types_record_reference(g\arena, raw) != 0)
             status := lm_graph_emit_declaration(g, f, code, body, i, 0, 0U, mode, temps)
             if: status != 0
                 return: status

@@ -4612,7 +4612,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     char@@: frontend_value_names c.calloc(188U, sizeof(char@))
     char@@: frontend_view_names c.calloc(83U, sizeof(char@))
     char@@: frontend_context_names c.calloc(113U, sizeof(char@))
-    char@@: frontend_type_names c.calloc(55U, sizeof(char@))
+    char@@: frontend_type_names c.calloc(57U, sizeof(char@))
     char@@: frontend_coord_names c.calloc(113U, sizeof(char@))
     char@@: frontend_resolve_names c.calloc(125U, sizeof(char@))
     char@@: frontend_intern_names c.calloc(19U, sizeof(char@))
@@ -5464,6 +5464,8 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
     frontend_type_names[52] := "lm_compiler_result_read"
     frontend_type_names[53] := "lm_compiler_contract_equal"
     frontend_type_names[54] := "lm_compiler_result_same"
+    frontend_type_names[55] := "lm_compiler_contract_cast"
+    frontend_type_names[56] := "lm_compiler_fields_end"
     frontend_coord_names[0] := "lm_compiler_ns_rank"
     frontend_coord_names[1] := "lm_compiler_ns_top_count"
     frontend_coord_names[2] := "lm_compiler_ns_field_in_parent"
@@ -7268,7 +7270,7 @@ fn: bld_p0_l2_selected (c.FILE@: rec; char@: repo; char@: stage; char@: base; ch
         ---
     ---
     if: bld_p0_part_selected(only, "l2_frontend_types") != 0
-        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_types", frontend_type_names, 55, 1) != 0
+        if: bld_machine_module(rec, previous_fe, src, base, out, res, "l2_frontend_types", frontend_type_names, 57, 1) != 0
             return: 1
         ---
     ---

@@ -1,0 +1,4 @@
+fn: ctl_size_value (int: x) int
+    size_t: n 0U
+    n := sizeof(x)
+    return: 42

@@ -8164,62 +8164,6 @@ fn: lm_p0_lower_types_bare (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
     slot\value := made
     return: 1
 
-# The first bounded argument of `cast` is TYPE. In that group an attached `@T` is the same type as `@: T`.
-# Other groups still contain the prefix address operation and its value operand.
-fn: lm_p0_lower_cast_pointer (c.LmP0Document@: document; c.LmP0Structure@: body) int
-    c.LmP0Structure@: type_group
-    c.LmP0Field@: field
-    c.LmP0Field@: base_field
-    c.LmP0Node@: group_node
-    c.LmP0Node@: prefix
-    c.LmP0Node@: base
-    c.LmP0Node@: made
-    c.LmP0Text@: spelling
-    size_t: i 0U
-    size_t: span_length 0U
-    unsigned: separator 0U
-    field := body\first_field
-    field := lm_p0_lower_types_first_live(field)
-    if: field = 0
-        return: 1
-    group_node := field\value
-    if: group_node\kind != c.LM_P0_NODE_STRUCTURE || (group_node\flags & c.LM_P0_NODE_SQUARE) != 0U
-        return: 1
-    type_group := group_node\as\structure
-    if: type_group = 0 || type_group\field_count != 2U || type_group\trailer != 0
-        return: 1
-    field := type_group\first_field
-    base_field := field\next
-    if: lm_p0_lower_types_field_live(field) = 0 || lm_p0_lower_types_field_live(base_field) = 0
-        return: 1
-    prefix := field\value
-    base := base_field\value
-    if: prefix\kind != c.LM_P0_NODE_ATOM || base\kind != c.LM_P0_NODE_ATOM || (prefix\flags & (c.LM_P0_NODE_POSTFIX | c.LM_P0_NODE_SEPARATOR_AFTER)) != 0U
-        return: 1
-    if: prefix\span\offset + prefix\span\length != base\span\offset || lm_p0_lower_types_part(base) != 1
-        return: 1
-    spelling := prefix\as\atom
-    if: spelling\length = 0U
-        return: 1
-    while: i < spelling\length
-        if: spelling\data[i] != '@'
-            return: 1
-        i := i + 1U
-    ---
-    span_length := (base\span\offset - prefix\span\offset) + base\span\length
-    made := lm_p0_lower_types_reference(document, (cast: (char@) spelling\data), spelling\length, base, prefix, span_length)
-    if: made = 0
-        return: 0
-    separator := base\flags & (c.LM_P0_NODE_SEPARATOR_AFTER | c.LM_P0_NODE_SEMICOLON_AFTER)
-    made\flags := made\flags | separator
-    base\flags := base\flags - separator
-    field\value := made
-    field\next := 0
-    type_group\last_field := field
-    type_group\field_count := 1U
-    return: 1
-end: lm_p0_lower_cast_pointer
-
 # A static pointer declaration `@..T: name tail` and its historical spelling `T@..:` use the same internal Frame `@..: name T tail`.
 # The base is an atom for a word or exact name, or the fields P0 reads for a path or group. This pass consumes only declaration heads.
 fn: lm_p0_lower_types_frame (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
@@ -8456,11 +8400,6 @@ fn: lm_p0_lower_types_node (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
         ---
     if: lm_p0_lower_types_bare(document, p0_node) = 0
         return: 0
-    if: lm_p0_node_head_is(p0_node, "cast") != 0
-        body := frame\body
-        if: body != 0 && lm_p0_lower_cast_pointer(document, body) = 0
-            return: 0
-        ---
     return: lm_p0_lower_types_frame(document, p0_node)
 
 # The pass over a parsed document: 0 done, 1 refused or failed with a diagnostic of the document. The tree is open to allocation for the length of the pass and frozen again after it.

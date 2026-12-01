@@ -1,0 +1,4 @@
+fn: ctl_count (@: x) int
+    @@int: q 0
+    q := (cast: (@(2)int) x)
+    return: 42

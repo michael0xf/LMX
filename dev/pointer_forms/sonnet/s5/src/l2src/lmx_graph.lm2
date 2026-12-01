@@ -2485,6 +2485,37 @@ fn: lmx_graph_dump_typed (c.LmxGraph@: g; @: value; c.FILE@: f) int
     return: status
 end: lmx_graph_dump_typed
 
+# The pointer leaf value of the pointer description pointer (DESIGN-LEAF-WRITER 11.5): `@int: p 0`, without a value
+# `@int: p`; the head is the type's spelling (lmx_graph_dump_type_head), head_mark after it. A target is written by its
+# name -- a Structure bare, a primitive with `@` --; a target the name table does not name waits for the path print of
+# Fable 23.3: 1.
+fn: lmx_graph_dump_pointer (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@: head_mark); c.Lmx@: pointer; int: present) int
+    char@: name lmx_graph_name_of(g, value)
+    char@: held 0
+    @: target void 0
+    if: name = 0 && present = 0
+        return: 1
+    if: name != 0
+        if: lmx_graph_dump_type_head(g, pointer, f) != 0 || c.fprintf(f, "%s %s", head_mark, name) < 0
+            return: 1
+        ---
+        if: present != 0 && c.fputc(' ', f) = c.EOF
+            return: 1
+        ---
+    if: present = 0
+        return: 0
+    @@: cell void (cast: (@@) value)
+    target := cell[0]
+    if: target = 0
+        return: (cast: (int) (c.fputc('0', f) = c.EOF))
+    held := lmx_graph_name_of(g, target)
+    if: held = 0
+        return: 1
+    if: lmx_graph_kind(g, target) = 4
+        return: (cast: (int) (c.fputs(held, f) < 0))
+    return: (cast: (int) (c.fprintf(f, "@%s", held) < 0))
+end: lmx_graph_dump_pointer
+
 # A leaf (SPEC-L1-2 part 6), by one rule for every row.  head_mark stands after the head: ":" for the line form of a
 # field and of a formal, `T: name text`; "" for the list form of a record in a token position, `T name text` (its
 # parentheses are the caller's).  text is the value in the row's canonical spelling (the row's LmxScalarText); a record
@@ -2501,6 +2532,11 @@ fn: lmx_graph_dump_leaf_as (c.LmxGraph@: g; @: value; c.FILE@: f; const: (char@:
     int: status 1
     if: lmx_graph_leaf_read(g, value, @ description, @ size) != 0
         return: 1
+    if: lmx_graph_leaf_kind(description) = 2
+        return: lmx_graph_dump_pointer(g, value, f, head_mark, description, 1)
+    c.Lmx@: under c.lmx_types_absent_of(description)
+    if: under != 0 && lmx_graph_leaf_kind(under) = 2
+        return: lmx_graph_dump_pointer(g, value, f, head_mark, under, 0)
     row := c.lmx_types_row_of(description)
     word := lmx_graph_description_head(description)
     if: word = 0

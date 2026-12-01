@@ -1,0 +1,19 @@
+include: "l1src/p0.lm1.h"
+id:
+    int: x
+    return: int
+    run:
+        return: x
+---
+external:
+    main:
+        return: int
+        run:
+            if: id\run(259) != 259
+                return: 1
+            if: id\run(cast: (uchar) 259) != 3
+                return: 2
+            if: id\run(cast: (uchar 259)) != 3
+                return: 3
+            return: 0
+end: external

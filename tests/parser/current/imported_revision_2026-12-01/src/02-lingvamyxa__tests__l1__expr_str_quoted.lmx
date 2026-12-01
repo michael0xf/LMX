@@ -1,0 +1,19 @@
+take:
+    const: @(char s)
+    return: const: @(char)
+    run:
+        return: s
+---
+external:
+    main:
+        return: int
+        run:
+            const: @(char q) "hello"
+            if: q[0] != 104 || q[1] != 101 || q[4] != 111 || q[5] != 0
+                return: 1
+            if: take\run("ok")[0] != 111 || take\run("ok")[1] != 107
+                return: 2
+            if: (cast: (int) 'A') != 65
+                return: 3
+            return: 0
+end: external

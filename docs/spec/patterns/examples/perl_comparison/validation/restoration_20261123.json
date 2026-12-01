@@ -9,7 +9,7 @@
       "old23_nonwhitespace": 172,
       "result_nonwhitespace": 45,
       "changed": true,
-      "reason": "Чистая поэлементная арифметика существующего Expression даёт новый плотный int[]; сравниваются значения и порядок. Для callback с эффектами применялся бы map.",
+      "reason": "Чистая поэлементная арифметика существующего Expression даёт новый плотный []int; сравниваются значения и порядок. Для callback с эффектами применялся бы map.",
       "source_sha256": "f8001812b9604f23e2302b9087e535f0bcbf60e3faa39864b3568e110c0d0110",
       "core_functions": [],
       "old23_without_complex_throws": 121,

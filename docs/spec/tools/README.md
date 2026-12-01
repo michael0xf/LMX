@@ -20,17 +20,15 @@ and receipts.
 - `python3 -B docs/spec/examples/data_frames/register.py --docs-only --check`
 - `python3 -B docs/spec/examples/dynamic_binding/register.py --check`
 
-## Preserved historical utility port
+## Structural L2 utility draft
 
-`register_expression_slices_examples.lm2` is a historical L2 port of the Python
-registrar. Its header identifies that provenance; its `fn`-based declarations
-belong to the earlier bootstrap syntax. The adjacent
-`register_expression_slices_examples.exe` is also retained as a historical
-utility artifact. Neither is a current-language example or evidence that the
-current LMX grammar/runtime accepts that source.
+`register_expression_slices_examples.lm2` is a source-only draft of the Python
+registrar. Each helper is a DATA Structure with a `run` child; calls of these
+helpers name that child explicitly. Types use the current prefix spelling.
+CODE locals remain in `run`, independently of its parent DATA.
 
-Use `register_expression_slices_examples.py` for current registration. The
-archival source and binary are preserved unchanged; the current example
-catalogue names the Python command. A future port must be reviewed against the
-current grammar before either historical artifact is advertised as executable
-current LMX.
+The source still needs the host-support helpers for files, paths, strings and
+Windows text conversion; their implementations are not bundled with this port.
+Compilation and runtime parity are **NOT_RUN**. The executable from the earlier
+source edition was removed, because it cannot validate these edited bytes.
+Use `register_expression_slices_examples.py` for current registration.

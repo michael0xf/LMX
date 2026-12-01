@@ -1,0 +1,30 @@
+setOne:
+    @int: slot
+    return: int
+    run:
+        \slot := 1
+        return: 0
+---
+setTwo:
+    @@int: slot
+    return: int
+    run:
+        \\slot := 2
+        return: 0
+---
+external:
+    main:
+        return: int
+        run:
+            int: value 0
+            @int: p 0
+            @@int: pp 0
+            if: setOne\run(@ value) != 0 || value != 1
+                return: 1
+            p := @ value
+            if: setTwo\run(@ p) != 0 || value != 2
+                return: 2
+            pp := @ p
+            \\pp := 3
+            return: value != 3
+end: external

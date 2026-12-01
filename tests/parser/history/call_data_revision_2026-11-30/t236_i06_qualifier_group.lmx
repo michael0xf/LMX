@@ -1,3 +1,0 @@
-fn: f () int
-    const: (@: q int 5)
-    return: 0

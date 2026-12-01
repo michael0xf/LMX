@@ -31,5 +31,7 @@ Example:
         Event\events := 0
         int: result Work\use(mode)
         return: (result; Event\events)
-        catch: ResourceFailure (int: phase)
-            return: (-phase; Event\events)
+        catch:
+            int: phase
+            ResourceFailure:
+                return: (-phase; Event\events)

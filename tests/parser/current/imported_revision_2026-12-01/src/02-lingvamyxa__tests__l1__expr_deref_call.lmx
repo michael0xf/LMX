@@ -1,0 +1,20 @@
+int: hits 0
+@int: gp 0
+getp:
+    return: @int
+    run:
+        hits := hits + 1
+        return: gp
+---
+external:
+    main:
+        return: int
+        run:
+            int: value 4
+            gp := @ value
+            if: \getp\run() != 4
+                return: 1
+            if: hits != 1
+                return: 2
+            return: 0
+end: external

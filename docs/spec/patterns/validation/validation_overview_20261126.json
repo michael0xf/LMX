@@ -6,7 +6,7 @@
   "source_packet": {
     "receipt": "validation/current_revision_checks_20261126.json",
     "status": "PASS",
-    "sha256": "a2fe4d98b19c8ac323925cc3b1e7179403102d826933583909e1c5fb867f09bb",
+    "sha256": "392f3a67adf1e5fce80a86579409b18b2f5533f728e6b9a3b31ea80ba23234e5",
     "scope": "Current changed/new documentation and sources, exact registered mirrors, limited source checks and preserved publications; no production language execution.",
     "registered_sources": 54,
     "registered_locations": 108,
@@ -141,10 +141,10 @@
       "use": "Prior recorded execution only; not re-executed or promoted to current runtime PASS."
     }
   ],
-  "dynamic_type_postfix": {
+  "dynamic_type_prefix": {
     "forms": [
-      "T[](N)",
-      "T@(N)"
+      "[](N)T",
+      "@(N)T"
     ],
     "scope": "DOC_SPEC_ADDITION_ONLY",
     "production_acceptance": "NOT_RUN"

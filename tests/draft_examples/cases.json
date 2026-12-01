@@ -1,6 +1,6 @@
 {
   "schema": "lmx-draft-examples-cases-v1",
-  "revision": "2026-11-29",
+  "revision": "2026-12-01",
   "status": "DRAFT_PENDING_PRODUCTION",
   "execution": {
     "production_p0": "NOT_RUN",
@@ -177,8 +177,8 @@
       "id": "runtime_ask",
       "canonical": "docs/runtime_server/examples/02_user_ask.lmx",
       "mirror": "src/runtime_server/02_user_ask.lmx",
-      "sha256": "39b4f8b94396f91aa92fd86486bfbd661a7be95928c7b8bbc77fd7ab29b0434b",
-      "bytes": 1011,
+      "sha256": "8b3a32c2b207891c644bb205460e37a49266c22992a7dacff04eab9d91d1520a",
+      "bytes": 1019,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -200,17 +200,17 @@
             {
               "name": "service",
               "type": "@LmxServerService",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "model",
               "type": "@LmxServerModelPort",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "sink",
               "type": "@LmxServerEventSinkAPI",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "question",
@@ -246,8 +246,8 @@
       "id": "runtime_messages",
       "canonical": "docs/runtime_server/examples/03_local_messages.lmx",
       "mirror": "src/runtime_server/03_local_messages.lmx",
-      "sha256": "289d8a8042f6357cb8786771d0f6477ccd75eb6ccfb2fefa6abc6de8368c32ce",
-      "bytes": 1572,
+      "sha256": "8661b7c8231a2fbfc16a3ad892878096e2b8e0f88ac39186bbce518f9a6e8a7e",
+      "bytes": 1646,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -356,8 +356,8 @@
       "id": "map_messages",
       "canonical": "docs/com.mtk.map/examples/message_case.lmx",
       "mirror": "src/com.mtk.map/examples/message_case.lmx",
-      "sha256": "f140f941c1d9c0ae9eb367964a53747a63a2f74ae2e85bb5e0b674a1430f81a6",
-      "bytes": 1406,
+      "sha256": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
+      "bytes": 1566,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -394,7 +394,7 @@
             {
               "name": "receipt",
               "type": "@",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "snapshotText",
@@ -408,10 +408,7 @@
             }
           ],
           "declared_arity": 6,
-          "required_inputs": [
-            "owner",
-            "request"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -436,7 +433,7 @@
             {
               "name": "receipt",
               "type": "@",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "snapshotText",
@@ -450,10 +447,7 @@
             }
           ],
           "declared_arity": 6,
-          "required_inputs": [
-            "owner",
-            "request"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -478,7 +472,7 @@
             {
               "name": "receipt",
               "type": "@",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "snapshotText",
@@ -492,10 +486,7 @@
             }
           ],
           "declared_arity": 6,
-          "required_inputs": [
-            "owner",
-            "request"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -520,7 +511,7 @@
             {
               "name": "receipt",
               "type": "@",
-              "initializer": null
+              "initializer": "0"
             },
             {
               "name": "snapshotText",
@@ -534,10 +525,7 @@
             }
           ],
           "declared_arity": 6,
-          "required_inputs": [
-            "owner",
-            "request"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -676,8 +664,8 @@
       "id": "p0_integration",
       "canonical": "docs/com.mtk.map/p0/example.lmx",
       "mirror": "src/com.mtk.map/p0/example.lmx",
-      "sha256": "0514a2965a54e49e221017425e10224708d2be4e46cbf9fc331f603e2b919b9a",
-      "bytes": 7787,
+      "sha256": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+      "bytes": 7924,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -983,8 +971,8 @@
       "id": "c_sqrt_wrapper",
       "canonical": "docs/core_catalog/core/wrapper_examples.lm3",
       "mirror": "src/core_catalog/wrapper_examples.lm3",
-      "sha256": "1c268c0633a13100958dc6150faf403834cb39adcd396a87524624b0a1c3113f",
-      "bytes": 859,
+      "sha256": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
+      "bytes": 873,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",

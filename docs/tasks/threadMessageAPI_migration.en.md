@@ -1,6 +1,6 @@
 # Migrate `send` and `receive` to common mail
 
-> **Historical notes · 27 November 2026.** The `sendMessage`/`receiveMessage`, named `fn` and `implements` spellings in this revision are historical. `send`, `receive` and `post` use the common Message layer and ordinary admission. [Current references](README.md#standalone-status)
+> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied migration requirements, reconciled through 2026-11-21. Companion documents are the [`post` contract and T01–T26 matrix](threadMessageAPI.en.md) and [main L3 semantics](../spec/LMX_semantics.en.md#thread-message-api). This specifies required implementation behavior and evidence; it does not claim that migration has already happened.
 
@@ -22,7 +22,7 @@ Where an old operation already delegates to a suitable primitive, keep it. Extra
 
 ## 4. What the common foundation must not duplicate
 
-An addressed call uses ordinary selection, arguments, `implements`, conversions, tests, results, and `throws`/`catch`. It executes the selected Structure over its actual parent; no transport-specific DATA substitution is allowed. Named `fn` contracts compare ordered types/result, while structural templates require their written tree. Declaration-receiver arguments, field streams, grouping, and CODE W/E retain their normal contracts. `import`, `copy`, and `merge` always consume CODE arguments in every placement; anonymous Structures and bare references are values rather than implicit calls. `ms: int: time`, `timeout: ms: int: time 500`, and incoming `(ms: int: time)` use the shared parser and namespace. All source receivers stay as written, and terminal primitives are included in the full source graph through their direct `{type value}` representation; a computed RHS is not eagerly evaluated or substituted. Direct receipt of a data Message does not itself execute its contents.
+An addressed call uses ordinary selection, arguments, `implements`, conversions, tests, results, and `throws`/`catch`. It executes the selected Structure over its actual parent; no transport-specific DATA substitution is allowed. Named `::` contracts compare ordered types/result, while structural templates require their written tree. Declaration-receiver arguments, field streams, grouping, and CODE W/E retain their normal contracts. `import`, `copy`, and `merge` always consume CODE arguments in every placement; anonymous Structures and bare references are values rather than implicit calls. `ms: int: time`, `timeout: ms: int: time 500`, and incoming `(ms: int: time)` use the shared parser and namespace. All source receivers stay as written, and terminal primitives are included in the full source graph through their direct `{type value}` representation; a computed RHS is not eagerly evaluated or substituted. Direct receipt of a data Message does not itself execute its contents.
 
 ## 5. How the old operations are covered
 

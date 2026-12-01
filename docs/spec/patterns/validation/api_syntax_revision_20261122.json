@@ -1,8 +1,8 @@
 {
-  "report": "Current API naming and postfix type syntax audit",
+  "report": "Historical API naming review; source literals use current prefix TYPE syntax",
   "revision": "user-api-table-2026-11-22",
   "recorded_at_utc": "2026-11-23T00:05:03+00:00",
-  "status": "SOURCE_AUDIT_COMPLETED_WITH_EXPLICIT_RUNTIME_AND_TRACEABILITY_LIMITS",
+  "status": "HISTORICAL_REVIEW_NOT_CURRENT_SOURCE_VALIDATION",
   "runtime_executed": false,
   "full_parser_validation": false,
   "rename_count": 15,
@@ -32,7 +32,7 @@
   "range_contracts": {
     "replaceRange": "mutates target range and returns target",
     "splice": "mutates target range and returns removed elements",
-    "replace": "text Pattern replacement returns new char[]; source is not mutated"
+    "replace": "text Pattern replacement returns new []char; source is not mutated"
   },
   "normative_sources": [
     "LMX_Array_Reference_Types_Core.ru.md",
@@ -119,12 +119,12 @@
         447,
         449
       ],
-      "correction": "SelectionSignature@: selected Compatible\\choose / Reordered\\choose; intended typed requirements retained."
+      "correction": "@SelectionSignature: selected Compatible\\choose / Reordered\\choose; intended typed requirements retained."
     },
     {
       "file": "1/patterns/LMX_Fn_Receivers/src/structures.lmx",
       "line": 148,
-      "correction": "RxSlotPatch@: change is a typed requirement, not an initialized universal reference."
+      "correction": "@RxSlotPatch: change is a typed requirement, not an initialized universal reference."
     },
     {
       "file": "1/patterns/LMX_Fn_Receivers/examples/fn_and_assignment.lmx",
@@ -193,8 +193,8 @@
       "case-sensitive"
     ],
     "candidate_patterns": {
-      "old_prefix_array_type": "(?<![\\w@\\]\\)])\\[\\][ \\t]*:[ \\t]*(?:char|int|double|float|@)(?!\\w)",
-      "old_three_argument_typed_reference": "(?<![\\w@\\]])@:[ \\t]+\\w+[ \\t]+[A-Za-z_]\\w*(?:\\\\[A-Za-z_]\\w*)*[ \\t]+[A-Za-z_]\\w*(?:\\\\[A-Za-z_]\\w*)*(?:\\[[^\\]]*\\])?[ \\t]*(?=$|[;)]|#)",
+      "old_prefix_array_type": "(?<![\\@w\\]\\)])\\[\\][ \\t]*:[ \\t]*(?:char|int|double|float|@)(?!\\w)",
+      "old_three_argument_typed_reference": "(?<![\\@w\\]])@:[ \\t]+\\w+[ \\t]+[A-Za-z_]\\w*(?:\\\\[A-Za-z_]\\w*)*[ \\t]+[A-Za-z_]\\w*(?:\\\\[A-Za-z_]\\w*)*(?:\\[[^\\]]*\\])?[ \\t]*(?=$|[;)]|#)",
       "retired_public_name": "\\b(?:deleteat|flatmap|groupby|oneof|noneof|backref|lookahead|negative_lookahead|lookbehind|negative_lookbehind|fullmatch|eachmatch|greedy|reluctant)\\b"
     },
     "procedure": [
@@ -208,5 +208,8 @@
     "The searches and manual contextual review are not a complete parser, P0 proof, type checker or execution test.",
     "No native/JVM performance or dynamic failure-metadata integration has been validated here.",
     "Counts refer to canonical source material and preserved variants at this revision; generated artifact checks are separate."
-  ]
+  ],
+  "source_edit_notice": "Type/signature literals normalized to current syntax on 2026-12-01. Original counters and hashes describe the dated review, not the edited sources.",
+  "current_edited_source_runtime": "NOT_RUN",
+  "original_status": "SOURCE_AUDIT_COMPLETED_WITH_EXPLICIT_RUNTIME_AND_TRACEABILITY_LIMITS"
 }

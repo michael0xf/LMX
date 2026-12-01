@@ -1,7 +1,7 @@
 table:
     source
     name: `registry.view.parity.lookup`
-    columns: (class: class) (@: char value)
+    columns: (class: class) (@char: value)
     rows:
              default      baseDefault
              baseExact    baseExactValue
@@ -13,7 +13,7 @@ end: `registry.view.parity.lookup`
 table:
     source
     name: `registry.view.parity.multi`
-    columns: (class: class) (@: char left) (@: char right)
+    columns: (class: class) (@char: left) (@char: right)
     rows:
              baseMulti    baseLeft          None
              sharedMulti  baseSharedLeft    baseSharedRight
@@ -22,7 +22,7 @@ end: `registry.view.parity.multi`
 table:
     source
     name: `registry.view.parity.dotted`
-    columns: (class: class) (@: char value)
+    columns: (class: class) (@char: value)
     rows:
              dottedKey  baseDottedValue
 end: `registry.view.parity.dotted`
@@ -39,7 +39,7 @@ end: `registry.view.parity.keyonly`
 table:
     source
     name: `registry.view.parity.allnone`
-    columns: (class: class) (@: char left) (@: char middle) (@: char right)
+    columns: (class: class) (@char: left) (@char: middle) (@char: right)
     rows:
              baseAllNone  None  None  None
 end: `registry.view.parity.allnone`
@@ -47,7 +47,7 @@ end: `registry.view.parity.allnone`
 table:
     source
     name: `registry.view.parity.duplicateColumns`
-    columns: (class: class) (@: char value) (@: char value)
+    columns: (class: class) (@char: value) (@char: value)
     rows:
              baseDuplicateColumns  baseFirst  baseSecond
 end: `registry.view.parity.duplicateColumns`
@@ -55,7 +55,7 @@ end: `registry.view.parity.duplicateColumns`
 table:
     source
     name: registryViewParityWideA
-    columns: (class: class) (@: char left) (@: char middle) (@: char right)
+    columns: (class: class) (@char: left) (@char: middle) (@char: right)
     rows:
              wideAFirst    aLeft       None       aRight
              sharedWide    aShared     aMiddle    None
@@ -65,7 +65,7 @@ end: registryViewParityWideA
 table:
     source
     name: registryViewParityWideB
-    columns: (class: class) (@: char left) (@: char middle) (@: char right)
+    columns: (class: class) (@char: left) (@char: middle) (@char: right)
     rows:
              wideBFirst    bLeft       bMiddle    bRight
              sharedWide    bShared     None       bRight
@@ -75,7 +75,7 @@ end: registryViewParityWideB
 table:
     source
     name: registryViewParityJoinBase
-    columns: (class: class) (@: char value)
+    columns: (class: class) (@char: value)
     rows:
              baseJoin  baseJoinValue
 end: registryViewParityJoinBase

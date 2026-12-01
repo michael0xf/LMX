@@ -1,2 +1,0 @@
-fn: f (@: p int) @
-    return: sizeof(@) + (cast: (size_t) (cast: (const: @) p))

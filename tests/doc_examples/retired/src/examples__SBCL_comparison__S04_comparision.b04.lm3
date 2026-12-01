@@ -1,7 +1,0 @@
-Example:
-    int[]: first
-    int[]: second
-    return: @
-    run:
-        throws: copy(zipWith\throws)
-        return: (zipWith first second `*`)

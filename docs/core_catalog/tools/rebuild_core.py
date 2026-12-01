@@ -18,6 +18,8 @@ TOOLS_DIR = str(Path(__file__).resolve().parents[2] / 'tools')
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 from normalize_lmx_closers import normalize_text
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from selfbuild_signatures import read_signatures, write_signatures
 
 LIB = Path('docs/spec/patterns/LMX_Fn_Receivers')
 
@@ -120,7 +122,7 @@ def project_records(path):
             if list_field is None:
                 raise ValueError('Unowned list field in '+str(path))
             current[list_field].append(json.loads(line.strip()))
-        elif match := re.fullmatch(r'        (\[\]char|char\[\]|int): (\w+) (.*)', line):
+        elif match := re.fullmatch(r'        (\[\]char|int): (\w+) (.*)', line):
             kind, key, value = match.groups()
             current[key] = json.loads(value) if kind != 'int' else int(value)
             list_field=None
@@ -202,17 +204,10 @@ def system_rows(project):
 
 
 def runtime_rows(project):
-    rows=[]
-    for p in sorted((project/'selfbuild').rglob('*.lm2')):
-        if '/tests/' in str(p):
-            continue
-        for i, line in enumerate(p.read_text(errors='replace').splitlines(),1):
-            if m := re.match(r'^\s*(fn|sub|fm):\s+(`[^`]+`|\S+)(.*)$',line):
-                kind,name,tail=m.groups()
-                rows.append(dict(name=name.strip('`'), source=str(p.relative_to(project)),sourceLine=i,
-                                 historicalKind=kind, signature=tail.strip(),
-                                 status='HISTORICAL_SELFBUILD_SOURCE_ONLY; NOT_CURRENT_L3_API', executed=False))
-    return rows
+    # This explicit catalogue is maintained as current L2 signature DATA.
+    # Provenance may refer to a source snapshot absent from a docs-only archive.
+    # Do not infer callable roles by matching headers in arbitrary source text.
+    return read_signatures(project / 'docs/core_catalog/core/selfbuild_index.lmx')
 
 
 def language_form_rows(project):
@@ -322,20 +317,13 @@ def main():
     systems=system_rows(project);emit_records(out/'system_receivers.lmx','SystemReceivers',systems)
     forms=language_form_rows(project);emit_records(out/'language_forms.lmx','LanguageFormRoles',forms)
     profiles=profile_role_rows(project);emit_records(out/'profile_roles.lmx','PlannedProfileRoles',profiles)
-    # A documentation-only archive carries the historical index, but not the
-    # selfbuild sources. Preserve that snapshot instead of replacing it with an
-    # empty index merely because the source tree was outside the archive.
-    if (project/'selfbuild').is_dir():
-        runtime=runtime_rows(project)
-        emit_records(out/'selfbuild_index.lmx','HistoricalSelfbuildFunctions',runtime)
-    else:
-        historical_index=out/'selfbuild_index.lmx'
-        if not historical_index.is_file():
-            raise FileNotFoundError('Neither selfbuild sources nor a historical selfbuild_index.lmx are available')
-        runtime=project_records(historical_index)
+    # The catalogue supplies declarations only, not executable implementations.
+    # Preserve its curated membership and current :: DATA even without selfbuild/.
+    runtime=runtime_rows(project)
+    write_signatures(out/'selfbuild_index.lmx',runtime)
     stats={'canonical_names':len(original),'semantic_variants':len(records),'noncallable_symbols':len(values),
            'internal_kernel_interfaces':len(bridges),'system_and_language_receiver_entries':len(systems),
-           'historical_selfbuild_declarations':len(runtime),
+           'selfbuild_signature_declarations':len(runtime),
            'language_form_families':len(forms),'planned_profile_role_groups':len(profiles),
            'packages':{k:len(v) for k,v in sorted(packages.items())},
            'computed_type_input_declarations':sum(len(row['computedTypeInputs']) for row in records),
@@ -359,7 +347,7 @@ def main():
        '- [system_receivers.lmx](system_receivers.lmx): системные и базовые языковые receiver-контракты, сохраняющие текущие роли.',
        '- [language_forms.lmx](language_forms.lmx): полная матрица классов ресиверов/операндов из OPERATION_FORMS; управляющие формы и объявления не превращены в обычные VALUE-callables.',
        '- [profile_roles.lmx](profile_roles.lmx): математические, тензорные, криптографические и отладочные контракты спецификации вне каталога 215 имён; семантическая роль отделена от будущего точного имени и ABI.',
-       '- [selfbuild_index.lmx](selfbuild_index.lmx): все найденные `fn/sub/fm`-объявления в исходниках и инструментах старого selfbuild, без тестовых файлов. Это индекс исторической реализации, не дополнительный публичный L3 API.', '',
+       '- [selfbuild_index.lmx](selfbuild_index.lmx): структурные L2-сигнатуры `::` внутренних операций selfbuild с исходными путями и номерами строк. Тела не объявляются; prefix-типы актуальны, C ABI и исполнение требуют отдельной проверки. Это не дополнительный публичный L3 API.', '',
        '## Карта операций', '', '| Путь | Семейство | Сигнатура | Исходное тело |', '|---|---|---|---|'])
     for row in records:
         # core/ -> core_catalog/ -> docs/; project-root source is ../../.. .

@@ -106,12 +106,20 @@ P0MixEditAtCursor:
                 parserOwner\Changed\changed(documentId := change\documentId; revision := change\revision)
             answer:
                 parserOwner\Result\accept
-            catch: MapFailure (@: cause)
-                parserOwner\Failure\accept(cause := cause)
-            catch: P0MixFailure (@: cause)
-                parserOwner\Failure\accept(cause := cause)
-            catch: P0MixPortFailure (@: cause)
-                parserOwner\Failure\accept(cause := cause)
+            catch:
+                @: cause
+                MapFailure:
+                    parserOwner\Failure\accept(cause := cause)
+            ---
+            catch:
+                @: cause
+                P0MixFailure:
+                    parserOwner\Failure\accept(cause := cause)
+            ---
+            catch:
+                @: cause
+                P0MixPortFailure:
+                    parserOwner\Failure\accept(cause := cause)
         ---
         return: change\revision
 

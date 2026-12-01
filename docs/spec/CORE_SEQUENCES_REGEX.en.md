@@ -252,7 +252,7 @@ The attached group determines the rank or extents whether or not a base
 follows. Void does not mean `[]@`; an admitted value retains its actual
 element type and storage. [Omitted element type](TYPE_DECLARATION_FORMS.md#omitted-array-element-type).
 
-A typed declaration puts its complete requirement in the head, as in `[]int: values …` or `@Model: p Other`. The former tails `[]: int values …` and `@: p Model Other` have no typed-declaration reading. In a completed declaration Frame, `@(name)` and `[](name)` have the ordinary meanings `@: name` and `[]: name`. The receiver consumes the written NAME and applies its ordinary name diagnostics. In TYPE a group attached to a prefix is always a count and never a description of the base. `@(2)T` is `@@T`, `[](2)T` is `[][]T`, and an array of sizes gives the axes: `[]([2 3])Model` is `[2][3]Model`. An Array of `Model` is written `[]Model`. The receiving role and the written boundary determine the reading before evaluation.
+A typed declaration puts its complete requirement in the head, as in `[]int: values …` or `@Model: p Other`. The complete typed requirement precedes the colon; the declaration tail supplies only the NAME and optional initializer. In a completed declaration Frame, `@(name)` and `[](name)` have the ordinary meanings `@: name` and `[]: name`. The receiver consumes the written NAME and applies its ordinary name diagnostics. In TYPE a group attached to a prefix is always a count and never a description of the base. `@(2)T` is `@@T`, `[](2)T` is `[][]T`, and an array of sizes gives the axes: `[]([2 3])Model` is `[2][3]Model`. An Array of `Model` is written `[]Model`. The receiving role and the written boundary determine the reading before evaluation.
 
 ```lmx
 int: value 7

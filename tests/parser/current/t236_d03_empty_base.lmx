@@ -1,2 +1,2 @@
 @: storage
-int: z (cast: (@: void) storage)
+int: z (cast: (@) storage)

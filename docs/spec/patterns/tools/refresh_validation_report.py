@@ -218,7 +218,7 @@ def main(argv=None):
                                'pd01_production_integration', 'julia', 'haskell', 'sbcl',
                                'perl', 'native_excel')},
         'previous_receipts': historical,
-        'dynamic_type_postfix': revision.get('dynamic_type_postfix', {'production_acceptance': 'NOT_RUN'}),
+        'dynamic_type_prefix': revision.get('dynamic_type_prefix', {'production_acceptance': 'NOT_RUN'}),
         'execution_note': 'This summary generator invokes no compiler, interpreter, language harness or publication exporter. Historical executions retain only their recorded scope.',
     }
     recount, core = values['recount'], values['core']
@@ -259,10 +259,10 @@ def main(argv=None):
          'Исторические записи не переписаны для получения общего PASS; PASS текущей ревизии не отменяет результат обхода всего дерева.'
          if documentation else
          'Отдельная оценка исторического дерева текущим отчётом не предоставлена; она не выводится из PASS публикаций.'),
-        (f"Формы {', '.join('`' + form + '`' for form in revision['dynamic_type_postfix'].get('forms', []))} "
-         f"имеют область **{revision['dynamic_type_postfix'].get('scope', 'DOC_SPEC_ADDITION_ONLY')}** и production acceptance "
-         f"**{revision['dynamic_type_postfix'].get('production_acceptance', 'NOT_RUN')}**. Описание синтаксиса не выдаётся за выполненную проверку его production-парсером."
-         if revision.get('dynamic_type_postfix') else ''),
+        (f"Формы {', '.join('`' + form + '`' for form in revision['dynamic_type_prefix'].get('forms', []))} "
+         f"имеют область **{revision['dynamic_type_prefix'].get('scope', 'DOC_SPEC_ADDITION_ONLY')}** и production acceptance "
+         f"**{revision['dynamic_type_prefix'].get('production_acceptance', 'NOT_RUN')}**. Описание синтаксиса не выдаётся за выполненную проверку его production-парсером."
+         if revision.get('dynamic_type_prefix') else ''),
         '## Комплектность и измерения',
         f"Модель содержит **{model['lmx_style_clients']}** клиентских договоров и **{model['lmx_style_listings']}** измерений двух LMX-форм. В {len(model['suite_summaries'])} языковых наборах examples находятся **{counts['lmx_examples']}** сценариев и **{counts['lmx_style_listings']}** стилевых листингов; **{counts['complete_pairs']}** сценария образуют полные пары. Отдельно учтены **{counts['implementation_comparisons']}** сравнений общих реализаций. Это разные области подсчёта; они не складываются в число различных программ.",
         f"Публикация состоит из **{len(model['documents'])}** основных документов и **{len(model['mirrors'])}** зеркала: всего **{expected_files} PDF** и **{expected_files} XLSX**. В этой ревизии пересозданы {visual.get('updated_pdf_files', '?')} PDF и {visual.get('updated_xlsx_files', '?')} XLSX. Неизменённые файлы сохраняют исходную дату генерации в текущих receipts; их история не переписана.",

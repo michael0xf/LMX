@@ -1,5 +1,5 @@
-# Текущие P0-входы после отмены исполняемого fn/sub
+# Structural DATA/CODE P0 inputs
 
-51 современная оболочка DATA/CODE сопоставлена 51 историческому входу; один старый fn-header-specific negative имеет статус RETIRED_REMOVED_CONTRACT. Дополнительный raw_fn_name_is_data.lmx проверяет обычное графовое имя fn: его нельзя запрещать из-за удаления встроенного ресивера.
+The map contains 51 structural replacements and one removed receiver-specific negative. `raw_receiver_name_is_data.lmx` checks an ordinary graph field name.
 
-Все новые деревья, lowering, diagnostics и runtime — NOT_RUN. Эти файлы не входят в current/expectations.json до проверки настоящим P0. Отрицательный runtime или устаревшее ограничение не превращены в выдуманный код ошибки P0. В pending.json отдельно сохранены прежние ожидания и точные границы замены; история и исходные goldens не перегенерировались.
+Inputs and outputs from the former executable-declaration receiver are no longer shipped as alternate language forms. `pending.json` keeps original hashes, explicit current paths and the removed-rule reason. No historical tree, diagnostic or PASS is transferred to changed source. Parser, build and runtime remain **NOT_RUN**.

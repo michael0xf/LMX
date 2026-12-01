@@ -54,5 +54,6 @@ Example:
         Trace\events := 0
         int: value Use\run()
         return: (value; Trace\events)
-        catch: ResourceFailure()
-            return: (0; Trace\events)
+        catch:
+            ResourceFailure:
+                return: (0; Trace\events)

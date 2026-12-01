@@ -44,7 +44,19 @@ def outline(data: bytes):
     lines = data.decode("utf-8").splitlines()
     stack = []
     nodes = {}
+    handler_level = None
     for index, line in enumerate(lines):
+        stripped = line.strip()
+        level = len(line) - len(line.lstrip(' '))
+        if handler_level is not None:
+            if not stripped or level > handler_level:
+                continue
+            handler_level = None
+        if stripped == 'catch:':
+            # Handler subtrees are not public entry mappings. Repeated catch
+            # fields are legal; this narrow outline scanner does not identify them.
+            handler_level = level
+            continue
         if "\t" in line[:len(line) - len(line.lstrip())]:
             raise ValueError("unsupported tab indentation in structural mapping")
         match = BARE.fullmatch(line)

@@ -1,1 +1,1 @@
-size_t: n sizeof(char@) + sizeof(@@)
+size_t: n sizeof(@char) + sizeof(@@)

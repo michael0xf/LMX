@@ -2,7 +2,7 @@ FxRecordConstructor :: (@: value; return: @)
 
 FxRecordAdapterState:
     @: record 0
-    @FxRecordConstructor: constructor
+    @FxRecordConstructor: constructor 0
 
 FxRecordAdapter:
     @: typeToken
@@ -22,13 +22,15 @@ FxRecordAdapter:
         state\record := FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body "return: (p0 node\\\state\\record)\n"
+        []char: body
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\\state\\constructor((p0 node\\\state\\record))\n"
+            body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        else:
+            body := "return: (p0 node\\state\\record)\n"
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)

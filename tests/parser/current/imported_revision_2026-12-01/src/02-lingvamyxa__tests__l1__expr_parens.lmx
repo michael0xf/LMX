@@ -1,0 +1,19 @@
+add:
+    int: a
+    int: b
+    return: int
+    run:
+        return: a + b
+---
+external:
+    main:
+        return: int
+        run:
+            if: (1 + 2) * 3 != 9
+                return: 1
+            if: 1 + 2 * 3 != 7
+                return: 2
+            if: add\run((1 + 2) * 3, 1 + 2 * 3) != 16
+                return: 3
+            return: 0
+end: external

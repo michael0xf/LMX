@@ -1,0 +1,8 @@
+# S8.1 witness, library C (translated with `--library --construct lib_c_new`): its `lib_c_next` takes an input that
+# the owner's model of it does not describe, so the owner's written call `c1\lib_c_next\run()` cannot be formed for it.
+int: count 50
+int: by
+return: int
+lib_c_next:
+    node\count := node\count + by
+    return: node\count

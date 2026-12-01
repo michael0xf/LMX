@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_LOCATION_LINE_CHECK_PASS",
+  "revision": "2026-12-01",
+  "scope": "Existing Java-to-LMX mapping locations still select their named declarations/aliases; bounded textual check, not an LMX resolver or execution",
+  "locations_checked": 1624,
+  "relocations_from_cutter_changes": 1212,
+  "final_local_name_fix": "MapKeyFind\\find: node renamed to trieNode in three occurrences; declaration coordinates unchanged",
+  "input_sha256": {
+    "examples/message_case.lmx": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
+    "examples/storage_cases.lmx": "b32cc03941d59a6f1f125d9769b4db4a0b31f04ee78f2fe9857ce615fcc65a38",
+    "examples/tag_cases.lmx": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
+    "p0/adapter.lmx": "1f388acdeca6d9a740b1d48054e719b240afd491ae0cace89115d0b19d602d26",
+    "p0/cases.lmx": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
+    "p0/example.lmx": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+    "p0/incremental.lmx": "5ccf4a36cfb7627bbc930cda8b09dfd2e431d4e4af0343547c275cee19948141",
+    "p0/models.lmx": "147d8861d229b27ff042a3a63276e1fdf808656fe0c027fc5260f3fdfa31e0ff",
+    "p0/subscriber.lmx": "4f406a21094c30cccfc6be6034ea16af10e8c4b178269573855912efa876fcc6",
+    "src/anchors.lmx": "492fb0ab752bd9401c38101c543251d6a098ede0d257b09da5b3985666a42541",
+    "src/api.lmx": "8f4263c52766ad730cdf78da0238c9d90a122ef3a3ccb4af8b4e9b7180aa1997",
+    "src/bunch_metadata.lmx": "855ee920146e0d60decae5fc446a0805fe887826435ad514056d6b09f7538635",
+    "src/bytes.lmx": "04ced9d0636af64a48851aa28f3cb699d42af91b0bff2c3f4b2c35340f8e849f",
+    "src/collections.lmx": "137c8e6959fa01dd570d536e357b9de5071611dee5897faeeee5de21fca6511d",
+    "src/concurrency.lmx": "7d025ff39d82760d3bdab7a25e5d6574179f3673d7ab7d34759654125f7a1066",
+    "src/contracts.lmx": "9732d27d7328d546465e5a07fc565f234d2361b1092357f1e7366df853a8e03b",
+    "src/cursor.lmx": "0977f9e9bda47cce855aac0a03120f0a8ea61df708af6b3d4c59df031da7bf43",
+    "src/dictionary.lmx": "805567ccc05f248944a0439cfbeb534f6526030551423418569f6894e7164d92",
+    "src/factory.lmx": "9b1bfe59af1b317d01aaa2e0b5de3ff3274290c05e00aa07c410a8a7a9829d31",
+    "src/io.lmx": "2e3f3e221b36e7ac0f855efe9914aa4372759da0bdeaa64c9d1b80fc4b13c7e0",
+    "src/persistence_marks.lmx": "2b391ed37e552673190c029cb2de85a29ef06ea97a5dca8edf338cf4bbceee04",
+    "src/scope.lmx": "81037fb62823f5364382477defdc5cfe339940cf063de0d31635c76c2cee6774",
+    "src/storage.lmx": "ea6582544dd7d35009c3be63dd7f7df8564c57da3294678d8a4cbc198f0cba4b",
+    "src/tags.lmx": "213c3175ad990286caffc793f56bcdbec62fb7e8b6c842568b2f9e828cf92dfa",
+    "src/transfer.lmx": "7e34cd0c6b174acd83e0c3676503afbe37839965f4ad82d3781bc7caff491bc8",
+    "src/values.lmx": "76970b40f029d0b6a309887c7e4a2433068e273949b58be0621d88fa98c015b3"
+  },
+  "mapping_sha256": {
+    "coverage_storage.json": "da472edb5487f7c8f36f3e1143478cdef2bb28ca8fd2c73230c851041f9b6d53",
+    "coverage_tags.json": "9fe87964eaa11daef3f7799ca3ceb0f28d4744854d0ee20c499be974edfef21e"
+  },
+  "production_p0": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN"
+}

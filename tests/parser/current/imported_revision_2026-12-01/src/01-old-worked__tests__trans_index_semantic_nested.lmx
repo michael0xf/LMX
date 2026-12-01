@@ -1,0 +1,29 @@
+L2:
+    pick:
+        int: value
+        return: int
+        run:
+            return: value
+    ---
+    offset:
+        int: value
+        int: delta
+        return: int
+        run:
+            return: value + delta
+    ---
+    external:
+        main:
+            return: int
+            run:
+                [5]int: values [0 10 20 30 40]
+                [3]int: indices [0 1 2]
+                int: base 1
+                int: result 0
+                result := values[indices[offset\run(base, 1)] + pick\run(1)]
+                if: result != 30
+                    return: 1
+                values[indices[pick\run(2)] + 2] := 99
+                return: values[4] != 99
+    end: external
+end: L2

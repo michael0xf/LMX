@@ -12,7 +12,7 @@ l: f(py.abs(1))
 m: a py.abs(-7) b
 n: (py.abs(1); py.abs(2))
 o: py.abs(1) # a comment
-py.FILE@: p
+@py.FILE: p
 q: py.\f(1)
 r: py..
 s: py..(1)

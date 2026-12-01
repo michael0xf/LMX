@@ -1,0 +1,1926 @@
+{
+  "schema": "lmx-prefix-fixtures-pending-v1",
+  "revision": "2026-12-01",
+  "authority": [
+    "docs/spec/TYPE_DECLARATION_FORMS.md",
+    "docs/spec/LMX_grammar.en.md"
+  ],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "cases": [
+    {
+      "original_case_index": 200,
+      "source": "tests/parser/current/composed_head_array_toplevel_value_return_is_item.lmx",
+      "incoming_source_sha256": "5810bd3779c3e9f3c7fc06d085738ba5cf1aad9773b315003ed647f06d9648ff",
+      "historical_expectation_sha256": "3b7fc447d6b151682d4a6ba941206db08e100dec34395004ab76f36820166e69",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0f7119b1dcc70bd1b3ede0f69f583b0360497521ceee18f39b08a2ee47d63e0d"
+    },
+    {
+      "original_case_index": 202,
+      "source": "tests/parser/current/t233_a01_array_init.lmx",
+      "incoming_source_sha256": "a6d022fb9cdbc81b4f5823882cab401d8f1bafc4cddf4ac7ed3b1e05b9504982",
+      "historical_expectation_sha256": "6651d80f586bd405546f2ba1104202d4a117b546716a776c3cd661cc90b5dcef",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "af7f698baa3f91d6b42fa9b2cda2f75cf4a76c90dcb0ded22121eec69a6b1ece"
+    },
+    {
+      "original_case_index": 203,
+      "source": "tests/parser/current/t233_a02_array_empty_init.lmx",
+      "incoming_source_sha256": "c53a960bd2fccb4b141bd544f8a144616b77c49833c3bcfe90f4de1a09224bf4",
+      "historical_expectation_sha256": "3b3524afc8ac19444c5e768573af89d10998d1ff9d962b02dff15b1963feff76",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "bd207602b172c7d4a205ad454292082be13557b84141fdd8289fc9407f1fcdd0"
+    },
+    {
+      "original_case_index": 204,
+      "source": "tests/parser/current/t233_a03_array_uninit.lmx",
+      "incoming_source_sha256": "889db85259febc06802abe237ec61b8aced92c2ce42c3f63030c9fd7617cf5f6",
+      "historical_expectation_sha256": "c47547013aab3e0b77c25f35262efbee21e7fd728cba7fbabdcb4253e7269638",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "7437cb66bb4637238cf4abc15dea3a4fa35a5f0e8d816f841fcf7afae73f4713"
+    },
+    {
+      "original_case_index": 205,
+      "source": "tests/parser/current/t233_a04_array_anonymous.lmx",
+      "incoming_source_sha256": "b500e5dea0ba78fde74f786b51152e0026a4f3006217e62e1f5eadeb120324bf",
+      "historical_expectation_sha256": "cd35865da044340d6c2db7fa8ec27c83eaa95ca2892dc3b91554693f3c70bb11",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "68d9ee2cf1e80c3ec50926045c5f317982bf01e81a4e46708684c12b6983654c"
+    },
+    {
+      "original_case_index": 207,
+      "source": "tests/parser/current/t233_a06_ref_typed_value.lmx",
+      "incoming_source_sha256": "17cb79cb43cb599fe367b49984c4f5f39bd9c3cfe3ee3ac4f84c71ec1026b8e9",
+      "historical_expectation_sha256": "540c804e7fddd023eb9b598885da14eca47a19bab21c1f541ede82d680b02648",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f"
+    },
+    {
+      "original_case_index": 208,
+      "source": "tests/parser/current/t233_a07_ref_typed_null.lmx",
+      "incoming_source_sha256": "7d73f0ef6e64363c3f80c0ae0299aa22e2d2a1b8aaf08f00e97e503ed3b44e5b",
+      "historical_expectation_sha256": "b7bb3bfa5fb39b8ecc9565a552fdeab3d039159e7de148a49d1d8f9e608c781c",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ba83d560455c9bbec0714840b1bdf85dd6ced102fe2e17c846fe766323bf3a47"
+    },
+    {
+      "original_case_index": 209,
+      "source": "tests/parser/current/t233_a08_ref_typed_uninit.lmx",
+      "incoming_source_sha256": "951b201c047c63e03784caac964d8903611f74716ea3d9417582f47613b1e336",
+      "historical_expectation_sha256": "4f01bf0d3c46ac4a1fbc6b29957d2b16b0c54faead2dc2e1154412312fc5bc21",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e"
+    },
+    {
+      "original_case_index": 214,
+      "source": "tests/parser/current/t233_a13_depth3.lmx",
+      "incoming_source_sha256": "e0a28e423629b467b35dd907fc69ed42546e17a499299a6de1d89f030e429eaf",
+      "historical_expectation_sha256": "cf81df95147c7043494f131e3542f68e065b6ae6b7616d0e35b830ae9caa598a",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "de954ba625b8ed2feffac4ccc855532397d930525d2e66dd55641e5057216700"
+    },
+    {
+      "original_case_index": 215,
+      "source": "tests/parser/current/t233_a14_ptr_array.lmx",
+      "incoming_source_sha256": "432efa7ca57de5bbdcc61d25f18f7ba4bc4783bc3439f6fce66dab37dc46e971",
+      "historical_expectation_sha256": "5228c93b5d43b7fade3969ff802ce93b8d3be4359da08273fca9af09aead9fd9",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "e9e31669fc824bf1bfd9e3367f157f0a1ee96ff7ef2b2cb8d2554f8d32d3fc55"
+    },
+    {
+      "original_case_index": 216,
+      "source": "tests/parser/current/t233_a15_array_ptr.lmx",
+      "incoming_source_sha256": "deb3e1ee9a016239d0813bf9e81ae0e6cb51ce960d03e005c383a5f00566bba7",
+      "historical_expectation_sha256": "939c5c5a66842bf54a76b5d3607d9318d49712dd1eaaa566a991fb587ed37213",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "5911e8d1f0df56cefb2f5a2814bf9d62a6cfa3d21684ae0f4c5bf41425629109"
+    },
+    {
+      "original_case_index": 217,
+      "source": "tests/parser/current/t233_a16_array_array.lmx",
+      "incoming_source_sha256": "7b91ed3b1a468f41568442d010bf72ca2623122284094e1694058bb602b64dc6",
+      "historical_expectation_sha256": "7bd1650b945de4cc01c5c788362f90b6ed51192868c59296d767433ecac49ee7",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "d6747ee17bc98c1d89bda7fd6bfcfe00f5b19a4d99493db6846c2f2ad3201f35"
+    },
+    {
+      "original_case_index": 220,
+      "source": "tests/parser/current/t233_a19_array_destination.lmx",
+      "incoming_source_sha256": "4f2f1b6dd85f72078741bdb8dd489bdd89ae864833c310294baf06767561d244",
+      "historical_expectation_sha256": "7ac06240efd3aa3f7ae57bb9c368ce1df8cf7a831fb3dd5ee8e6dc65db146f4a",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "7785f11d5cb88d7468c41b6c4309b82c561c5787f7c0f6ebd05e288afc198eef"
+    },
+    {
+      "original_case_index": 221,
+      "source": "tests/parser/current/t233_a20_lmx_ptr.lmx",
+      "incoming_source_sha256": "cc7630decff0653fcd4a32507b19d1bba4334b1185bd75ccb026bec8d0799049",
+      "historical_expectation_sha256": "520099599c6621e23d29a33ab4d73f6a9ebfd8d40ece51dfe0b439213dddaba5",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ade93e89529f7c78f258152bafa95f00c30697f2a74083a8fa6cbd30a7e2fdc7"
+    },
+    {
+      "original_case_index": 222,
+      "source": "tests/parser/current/t233_a21_char_array.lmx",
+      "incoming_source_sha256": "e391da8da9e24a60cbd0680811444b2cb5553c725c7a6599b0d796f040deda25",
+      "historical_expectation_sha256": "fa30ea91a990f65275158e2b6dcb4b0ad46d24961efcdc3550bafd82c9a2f5a0",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "b0ab9b1717e0bdfd37d40870e7e096ada1ff7fbad9d2ff64e82a11a1bdfad284"
+    },
+    {
+      "original_case_index": 225,
+      "source": "tests/parser/current/t233_a24_exact_name_suffix.lmx",
+      "incoming_source_sha256": "c8ae30eedc2400f781f7a02588bc7287cfc12ab2489f83a69075f5e21dbfe257",
+      "historical_expectation_sha256": "1db7df4108a1f8309286c9124dec333f8823b982abcc297deb23fbb843e6d7a5",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0ce234754cfc14341be88bc0b7e320beec3ba9e1e4d62ac14683aed337d2f626"
+    },
+    {
+      "original_case_index": 226,
+      "source": "tests/parser/current/t233_a25_path_suffix.lmx",
+      "incoming_source_sha256": "ee0ce544bcc5593ba65b24b64ee6ea240d991bf931874d2606b5251d0a37ca02",
+      "historical_expectation_sha256": "fffcba572f22030c7ea26387882e48cfe7f156a27a3cddeae1286804e5a1704c",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "1656828c41cff97098da3cf0160bd8bc85c2269fc51a1716d623d5643f1d2335"
+    },
+    {
+      "original_case_index": 232,
+      "source": "tests/parser/current/t233_a31_char_ptr_ptr.lmx",
+      "incoming_source_sha256": "6a11cf8023d2073ab9a5b2dd0d60474c7e5dd5c4d30d79a751a200540c6eb105",
+      "historical_expectation_sha256": "7def8dd38e08cf7e75a984ec33ac6f162d44d4ce1c0f73f746f5b067607b7d69",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "13ff2e5ab26e7d4de39b58d4f60f53e0643a3abadb6376e822d123c97e90c278"
+    },
+    {
+      "original_case_index": 233,
+      "source": "tests/parser/current/t233_a32_size_array_init.lmx",
+      "incoming_source_sha256": "16299a2584d6dbdb6e317415059b43b436ca353a7273554426dfa8567b6e037b",
+      "historical_expectation_sha256": "7bc91930dbeb4186595d6d40aff9fe51e24393dc941bba8dfdc9c9c44c8ed8a2",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "26618c76795d8f540a84abdf4f3e6e59583cfee2e87652973af4fa34b51006a2"
+    },
+    {
+      "original_case_index": 234,
+      "source": "tests/parser/current/t233_b01_group_depth2.lmx",
+      "incoming_source_sha256": "649e5b3a3beb2acd5dc28a7a0aa8a672a91903c01e24e62d236dc97e0948434d",
+      "historical_expectation_sha256": "63121b6e1abc18ed0b23cc2da193e2ecfb05e25c67f5b15a9950e04e19f31fa5",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "81bdd57ecb818b90e58f525fcb9fb783465900c0dad4d1bd83c6ae9dd827af63"
+    },
+    {
+      "original_case_index": 235,
+      "source": "tests/parser/current/t233_b02_group_array.lmx",
+      "incoming_source_sha256": "e561203342222bf8dcadde61cffd15a9ffe949f9306e258ba5d798158567bbf2",
+      "historical_expectation_sha256": "e9eaef886acf94b8089003589e493022a22c2b1c6c02534a2ba133b7022e4f1f",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0e8748ce4333e8803c383926a1d263df2d9b04aed031f18d8c0aef713f0392bb"
+    },
+    {
+      "original_case_index": 236,
+      "source": "tests/parser/current/t233_b03_group_ref_value.lmx",
+      "incoming_source_sha256": "1c43de0f1e3f98c0152bd1f66b4e8632d3935b7d3986c012e39b4ec6eef1fcb9",
+      "historical_expectation_sha256": "a9cde903be1755b974de747978184e21f1b0239e5f18971164a7302349cbc4bd",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f"
+    },
+    {
+      "original_case_index": 237,
+      "source": "tests/parser/current/t233_b04_group_ref_uninit.lmx",
+      "incoming_source_sha256": "04c2b89b681218ff81237d3a12441bfa22fe988beb2484372d2d129e7d9fd844",
+      "historical_expectation_sha256": "0fa1bed08d6747fa9f4f24640b57855d631c9196c1cfba3ee2696ef0e062e3c4",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e"
+    },
+    {
+      "original_case_index": 238,
+      "source": "tests/parser/current/t233_b05_group_array_ref.lmx",
+      "incoming_source_sha256": "583855f6c194db6ad64016531dfd2ec64b9c111e063b59ae5c81774b1185f0cc",
+      "historical_expectation_sha256": "866d30ffd1cae2d38dda116ef89047d59a7f5162c05c388cefaad72a29c3cdb6",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "335e4822ae854526b1fbdc2784109b88ca562cdba063b022efa907889e3c1fdf"
+    },
+    {
+      "original_case_index": 239,
+      "source": "tests/parser/current/t233_b06_group_empty_suffix_space.lmx",
+      "incoming_source_sha256": "3d774dcfc0ff1f2dbd9ebbf7a8d70279d4fb502aac3ea9d53c30d2496130ce39",
+      "historical_expectation_sha256": "627a70263056fa57a0b3018aaf26da5d69da83f29b0d506f298f0ab160c5e0be",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 240,
+      "source": "tests/parser/current/t233_b07_group_path.lmx",
+      "incoming_source_sha256": "d2d11eca1ac46456f888427890f6a7c94ec7b64936db20acf9827d5bed38c52c",
+      "historical_expectation_sha256": "7df7c467c8fe7ebeb43be05958fbe3a600c1bc9890adefc0877e42649d762a8e",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f8d7396af1718f8ffb9a2fd4e1ca94f60413343751fbbdb4657f7c085f7bf2a7"
+    },
+    {
+      "original_case_index": 241,
+      "source": "tests/parser/current/t233_b08_group_two_atoms.lmx",
+      "incoming_source_sha256": "f5e115cb3e172f08515ca6131f8f555f8c0924e8bbf27a512f5c06aef1b5640c",
+      "historical_expectation_sha256": "163781d08155651cceec504547f4136168764d9805b4e4a7c6accb7f3d8e65fa",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 242,
+      "source": "tests/parser/current/t233_b09_empty_group_suffix.lmx",
+      "incoming_source_sha256": "dacdf7b26a5b33b3c55a26e1a9ca45c3580be940795877ccb94b6015298423a9",
+      "historical_expectation_sha256": "4d16557b9a10add0050804a5bc8ef56558d4266987edf75aaf3ce59230f10916",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 243,
+      "source": "tests/parser/current/t233_b11_vertical_body.lmx",
+      "incoming_source_sha256": "1cac179192f2bf1aa251fda488a59f0844bd5fbcdc53f998ef4f402380f1505b",
+      "historical_expectation_sha256": "0329a9366f87ee3992745b6aadd3187603886d35d21aae85c7ae8bb00de9c75c",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "7e3bf9c4fd994f5285ff0f1ca258ba273e010c152cd482b2aefb7c99158990bd"
+    },
+    {
+      "original_case_index": 244,
+      "source": "tests/parser/current/t233_b12_value_position_depth2.lmx",
+      "incoming_source_sha256": "cc33b9a4c65b7ec9fde9525e2302952162a2174654d0cf242b637813067452e6",
+      "historical_expectation_sha256": "9624ebe4e6a760ec872f10f32346d0fc1930eaa812c96a046bda194f8da64d79",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "5b55d81d4f21412b9763e1ff50d23715ca0ccc2dd0faca1d8bc7d845a4b9ed51"
+    },
+    {
+      "original_case_index": 245,
+      "source": "tests/parser/current/t233_b13_value_position_array.lmx",
+      "incoming_source_sha256": "d88be7539bcdc95080a51541c0e1fe29bf23a235cbe546e65ee97757d6d51c0d",
+      "historical_expectation_sha256": "764ce5e748912847983b9dbd70d249766de390ab58fb45eac37f1404c78caba5",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ffc16987d607636a82b3eb863f6060734dc2e0aa234e9ef83fdf3227d37c2654"
+    },
+    {
+      "original_case_index": 246,
+      "source": "tests/parser/current/t233_b14_space_before_colon.lmx",
+      "incoming_source_sha256": "3b40c05ea416f74a6e416e2cd910d5b2890647b890db3806fd0d46bc6ef30736",
+      "historical_expectation_sha256": "38be03928ab3c7242d04e5cd7c36971e35cbedfc72e3f32b442c904109a4c610",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "b8c134167b9d21715972bcfd4a6e1a350f3a5290575b4459c0d221a314a94754"
+    },
+    {
+      "original_case_index": 249,
+      "source": "tests/parser/current/t233_b17_group_multiline_base.lmx",
+      "incoming_source_sha256": "2f6431a5918bb00a09d9599e9c08ad997f581cb5253800b0770a62758f31114f",
+      "historical_expectation_sha256": "4d6d7cf6dc9a89a94bfb45619d36ef3932f11c35514ad4b1f5ad4e5aeec1661d",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e"
+    },
+    {
+      "original_case_index": 251,
+      "source": "tests/parser/current/t233_b19_multiline_head_body_error_inline.lmx",
+      "incoming_source_sha256": "32107da7cc9024de287d46ae6483df441136ade2ea91fd26ded617e4f2928ea1",
+      "historical_expectation_sha256": "4498bdd15587842cd863fb3048afa6de7199bc3b1a5386834def0e856f5b1039",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0d160a55d36cd3de06c20694dda8d0906ddab1502946ccc7b8fb6c2c53c2e069"
+    },
+    {
+      "original_case_index": 252,
+      "source": "tests/parser/current/t233_b20_multiline_head_body_error_vertical.lmx",
+      "incoming_source_sha256": "21126bbda4343c4ebd11773803f08e12a79c7942817602b8db5bcc4a061e2a38",
+      "historical_expectation_sha256": "b54ef78947c2c06f6ae5a1af50538e722c3b44dd42ce3f04f292f0f15745bf88",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "1f1e1a7929eaa229e3ffc5c0bc536ea9a411bab1feaa93678562d4aaab5257b8"
+    },
+    {
+      "original_case_index": 262,
+      "source": "tests/parser/current/t233_d10_after_name_and_before_item.lmx",
+      "incoming_source_sha256": "aeec00083e1ce69f162d5c4c60354e1f7b9e9e9ba2471f5ce5ddb246849ac189",
+      "historical_expectation_sha256": "2c1c35b182e46c1c2143b3335bf5167c315f85050059a414fcd032af16b4de07",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f45d336caf1f6f53d46140184e88386a9e05b72b477e27f87c54ba5c47fe4c90"
+    },
+    {
+      "original_case_index": 268,
+      "source": "tests/parser/current/t233_d16_empty_square_then_postfix.lmx",
+      "incoming_source_sha256": "cf11f59fd46f09682577193847a3cc49479aab5ce280f340d8dcb4a8fce5e3c3",
+      "historical_expectation_sha256": "b80eee96c9cd645f04bcc8ee735789be908ef4df860f71e0c81a287872ca6e7e",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 270,
+      "source": "tests/parser/current/t233_e01_suffix_empty.lmx",
+      "incoming_source_sha256": "da354a185c654f24cba2438f130316df8840d491e6f19b07c40bb1f5d79bd156",
+      "historical_expectation_sha256": "048ee4c7fe4c41a19a2596b93aaff8ce77f46d99786c76fcc4990538d4282dd4",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "1da17d6f1b854908dcbbbac415aebb84a8347315df301a92e364f43056174d4c"
+    },
+    {
+      "original_case_index": 276,
+      "source": "tests/parser/current/t233_e07_ptr_array_value.lmx",
+      "incoming_source_sha256": "c8b3fbaa21cfb354e1ff28d6e71886811353727232b08ab8bfcc7f1d4d15d95e",
+      "historical_expectation_sha256": "6b1c0d98b010b81144de5531938668798f96912d1693b01bc82b3ddf98e76f2c",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "95a97077b89d39de37981e3e1a4cc4c4c5e75db5d3e658678da9cee04f35f154"
+    },
+    {
+      "original_case_index": 277,
+      "source": "tests/parser/current/t233_e08_array_array_value.lmx",
+      "incoming_source_sha256": "5637c2b18da8968974bae8fd963f4b94aead11c42113eed3ca0b246e86bf4949",
+      "historical_expectation_sha256": "dec531f6d761b5e8f6caa00e9de2d6a7435becaa2233b30564cf49d291baf1f1",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0b97414a8bd5d911b6a78e5e05ee8a9838a904a04f0978aca240f49f01085d17"
+    },
+    {
+      "original_case_index": 279,
+      "source": "tests/parser/current/t233_e10_variable_suffix.lmx",
+      "incoming_source_sha256": "1150592f803266fae43d1aff7cd6e6133f8b01b098259aaf32afed6e972a5431",
+      "historical_expectation_sha256": "2c190ec903eb534b334bb1d608c4f3a1d14a1ce051c1337ba3bd53fb2bad67e1",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "c7c12d6f168d51f22269a6e3a01fa521dfa5b7901b7523ce4ad3cee617e6d469"
+    },
+    {
+      "original_case_index": 282,
+      "source": "tests/parser/current/t233_f01_postfix_name.lmx",
+      "incoming_source_sha256": "991350ddda40c1f854499d7a24c55a5bb31302eca0a4cad1a85e00f4d535c477",
+      "historical_expectation_sha256": "481eb60677cbeb42f32457371c533e5987d238f554ce7094d7a2f31375ef492f",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 283,
+      "source": "tests/parser/current/t233_f02_postfix_series.lmx",
+      "incoming_source_sha256": "673a14c1b3b5efb2b179bf60b04f10e342bf7c8a09ab8d2030696ff31c5eefb1",
+      "historical_expectation_sha256": "953b034c2af6b9ec88bd560288a0651cf54e15bca98196d0ec54db45d81e027f",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 285,
+      "source": "tests/parser/current/t233_f04_two_actuals_semicolon.lmx",
+      "incoming_source_sha256": "b1b3d77800adcdd9731dec4826e3b0486af445b014a2f234d0402961c8c27ccb",
+      "historical_expectation_sha256": "33ce63f56afa5062ddffc24727974a6770e42b9bd76b924eef4690749a5af9e6",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "e9226ee71c2d9ba680a5b9dfed25a45b0863d3c111b9e89e600dc12e1a39ec54"
+    },
+    {
+      "original_case_index": 286,
+      "source": "tests/parser/current/t233_f05_postfix_space_operand.lmx",
+      "incoming_source_sha256": "03960802cc6b6de5bf4869df821cb0a75267c39c3953580791c47bbd28f57471",
+      "historical_expectation_sha256": "566758382fc437934e755d2f5ac9ec563a75928dfcd60d4e3269248ed3b10ad0",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 289,
+      "source": "tests/parser/current/t233_f08_array_then_postfix.lmx",
+      "incoming_source_sha256": "e72b1e8070340d570e4f068cc09bbb9bb56d2063af9ebeb161e15bce57d746ea",
+      "historical_expectation_sha256": "2fd9cd0fd4c1804e9d12d7aae84f4ff4b9bb4401fd209609abb1c2cd50409111",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 291,
+      "source": "tests/parser/current/t233_f10_typed_head_with_address.lmx",
+      "incoming_source_sha256": "53c35ceab8d3eebf4a119a9864f7f69a1daaa921b77813b0894e335fcde80ca9",
+      "historical_expectation_sha256": "5cd6a68ba113ab872fc4bcb125061731c1ab18ec0d3d261a665897c0d6f5867d",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "a4db77df4cfd2a0100de14807d588b7703f637513b0e5f9a142ce8e42f4acb55"
+    },
+    {
+      "original_case_index": 292,
+      "source": "tests/parser/current/t233_f11_after_group.lmx",
+      "incoming_source_sha256": "bcd9f630a03a7d1f0faf9b69fc2f9cade8957d07227fc38c0ac14c379575d9e3",
+      "historical_expectation_sha256": "31dd5b1e5aa12c59f3c68b92bf084ea38a68ba22bf22c9376245739cf9093af8",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f49148d2b3ffc3d4cfef3d425b549ad92001a6743f2d97281f20ab47206df14f"
+    },
+    {
+      "original_case_index": 293,
+      "source": "tests/parser/current/t233_f12_after_call.lmx",
+      "incoming_source_sha256": "3390e4c70b7fe723f6e8dc8cf08aaa170416c952f952114db2e58b4dd0d27788",
+      "historical_expectation_sha256": "e2342107c9733b8839e8dd22e0f6960702f34eca0d69d1ec94325ee043259e2d",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "RETIRED_RULE",
+      "counterpart": "tests/parser/current/prefix_type_pointer_lowering.lmx",
+      "reason": "The former postfix of a call expression is a removed lexical/address rule. Prefix VALUE/TYPE behavior has a concrete source counterpart; its old tree is not reused."
+    },
+    {
+      "original_case_index": 298,
+      "source": "tests/parser/current/t233_f17_after_bracket_suffix.lmx",
+      "incoming_source_sha256": "913b6c91e3165c399c6401bcc2d65d8e37f379fb5d377dea00cd418142e69690",
+      "historical_expectation_sha256": "243264c325cb6994835e2e52a99743b53697f95d07c0f91bfd5cb1216b7f1228",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 299,
+      "source": "tests/parser/current/t233_g01_old_three_argument.lmx",
+      "incoming_source_sha256": "19845f71a681f526fbf6bf9ca66c5ada2a2fb2a42bde5a2b8866898c6f3f825e",
+      "historical_expectation_sha256": "132c97ddb4612913ebb97859382fa6a85fa607a6660ea5181427103bec344044",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "fa753709d1bbe0222d096a3562f5459f818ae36a7e94282c3a4e47717bdd54bf"
+    },
+    {
+      "original_case_index": 304,
+      "source": "tests/parser/current/t233_g06_square_then_postfix.lmx",
+      "incoming_source_sha256": "e8de121347d330bdbde66d048c0761df9aba28444672ff3d67662fa24470defd",
+      "historical_expectation_sha256": "8814c389606c97c0b51c3d29061ec1c53d97985147a0b16a4df1c34eef0ef89a",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 305,
+      "source": "tests/parser/current/t233_g07_square_two_then_postfix.lmx",
+      "incoming_source_sha256": "98222f655785247feaee7c7599ac045535584d38480ebd106e929dda6b7f3b88",
+      "historical_expectation_sha256": "0bd56f6227bfc727241d55f33df70fb7bdde033b6d9e6b2b95d722517d27eae0",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 306,
+      "source": "tests/parser/current/t233_g08_group_postfix_double_colon.lmx",
+      "incoming_source_sha256": "2e8d1f607058cd3a7797b9b767611aad321a74fe608b6d16cccf542c75540d40",
+      "historical_expectation_sha256": "45bff61ca96580284206833914b420c605a8c3e2843430fc37283089ebb60008",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 307,
+      "source": "tests/parser/current/t236_a01_place_plain.lmx",
+      "incoming_source_sha256": "2119edf24b9657ea46531b01004e6e08b2e0bc14f9b2c344f153e2cf8dda5f0c",
+      "historical_expectation_sha256": "d68efe8fe95dd6b405e584000eef712f36281d6998a17ada25dd4f692914da33",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "cd9e876bdf4edd09d57b37f13df330e2fc665494c50f497303cf6c01b5347108"
+    },
+    {
+      "original_case_index": 308,
+      "source": "tests/parser/current/t236_a02_place_value.lmx",
+      "incoming_source_sha256": "c62a6d5b458dc4665e2f25b68487e792086b3ff6c1e2b612b410c90e76702dd5",
+      "historical_expectation_sha256": "93980c50d7c5b31045921f8b565bac3b5293218654216c596b484d39c38aa63f",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "dab169b10eed5a313657317d156deb4b5e029b320c346e597fcff8942a6ac22d"
+    },
+    {
+      "original_case_index": 309,
+      "source": "tests/parser/current/t236_a03_depth2.lmx",
+      "incoming_source_sha256": "f19542af376bd0c9dc732c6b4d7f843a062c690ae996cc4fc173511a4986236d",
+      "historical_expectation_sha256": "cc2643f29e48426fd8338c3410f974ecd7e42713833792e152bd605109e7d09a",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "3afeda173f148be1355ffea11e7251e28c375f7d6e5b391c9b16b0ed231a987f"
+    },
+    {
+      "original_case_index": 310,
+      "source": "tests/parser/current/t236_a04_depth3.lmx",
+      "incoming_source_sha256": "632bed6ac8596f2832f4f320fa29f48bae525cf50817e1be87a2569fc91823b5",
+      "historical_expectation_sha256": "e6c8d08c6c9f56329f4e2fc5de18372b3f37d32b511a962b2a4856e709468954",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "60e9d66c7e7349ea79a3b383d5582451831f8b756ae8966a0cc19210a88c18a8"
+    },
+    {
+      "original_case_index": 311,
+      "source": "tests/parser/current/t236_a05_c_type.lmx",
+      "incoming_source_sha256": "056c36b4a04cea878c90f4fdce3245d8037271d35976bb06fe2be0ec65bf2a49",
+      "historical_expectation_sha256": "8944c2970eeec6293c8534f4fc7076bca65109d832e0e239338741f413a3b54d",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "5976c028816dc65a0c2ad58071c57b80650f46d1827ce766f958b3f290d01c93"
+    },
+    {
+      "original_case_index": 312,
+      "source": "tests/parser/current/t236_a06_named_type.lmx",
+      "incoming_source_sha256": "17cb79cb43cb599fe367b49984c4f5f39bd9c3cfe3ee3ac4f84c71ec1026b8e9",
+      "historical_expectation_sha256": "2c59d2fe7047851289632dc51b8de470edfc387a66f4dd3ed37f3ae5c83daae8",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f"
+    },
+    {
+      "original_case_index": 313,
+      "source": "tests/parser/current/t236_a08_call_value.lmx",
+      "incoming_source_sha256": "9279dea9ee962b1dfb90c1e86ab686b4fd9a8e2df01c1cf61148cc9fafebf049",
+      "historical_expectation_sha256": "15ce32916fb701f0055d9dda3bda663c3a9b466e9cee1b0c9811ba573cb6c516",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "3dff765226bf3726d73c88ddf8ab4c36e7fe346a6060c77eef81e96d055cf272"
+    },
+    {
+      "original_case_index": 314,
+      "source": "tests/parser/current/t236_a10_const_group.lmx",
+      "incoming_source_sha256": "80b61795cafb3874cb2b40e3115b1807b4af18a5e9f64a2d059f969635ddb7ec",
+      "historical_expectation_sha256": "a9052b83195f0d6b7d0b8fec4d2ab2e57c2a8cb47092c3f973fb79f073be3237",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "6a9629cf4ae35f96aa86b5b3b44701e9ca4de76362e2f08e52ab59cdc3bc6838"
+    },
+    {
+      "original_case_index": 315,
+      "source": "tests/parser/current/t236_a11_in_blocks.lmx",
+      "incoming_source_sha256": "a90062f0cb8fc1d4f0d6631032d4beb152625fde33d8a8d57211558e67d4a5c1",
+      "historical_expectation_sha256": "4d25499ae7cbc8d7c8e9566ad361f42946394272e6a472b2496dc6cf05a090e9",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "6c926d642b9bceaa8d16391913f079fa1999ad9f047489f6cd1fcbdf8794b4e9"
+    },
+    {
+      "original_case_index": 316,
+      "source": "tests/parser/current/t236_a12_two_in_a_row.lmx",
+      "incoming_source_sha256": "663c799ca3f100ef5c8f71ca0f389ed5a3009e8b975e52b7bf8c6c87da60a7d5",
+      "historical_expectation_sha256": "070181155a61c3d7d7824a12a2e04e8bb709f93d56df6b60e051b84ce1a48837",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f050899065b7e24503c641be6e63d945f70cec0e1c11e60802978e111ebe4825"
+    },
+    {
+      "original_case_index": 317,
+      "source": "tests/parser/current/t236_a13_semicolons.lmx",
+      "incoming_source_sha256": "a7e57db91e0ad84996a79480b623646512ef8433d251ab96a06f400e2d555158",
+      "historical_expectation_sha256": "8990ac8220c65003bf489da38826421357205cebb7294aba8293a30ad4f47e68",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "60c9cff9268c681a0c3b6acbc2bc001be059a0a57b79c648e9815b65a26edbf1"
+    },
+    {
+      "original_case_index": 318,
+      "source": "tests/parser/current/t236_c01_cast.lmx",
+      "incoming_source_sha256": "0a1d5590fea10c57c737d7337ca7b3d74636984ea007714475019c8f5c50f5dc",
+      "historical_expectation_sha256": "11f8a752fd735fd26588e672aa947c22f63871dcdc991876f27f13496db65f26",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "52edb3ee3c5d5b2d4535490f3258abb5b16c6c15632a8f44e3478b4e4186cb93"
+    },
+    {
+      "original_case_index": 319,
+      "source": "tests/parser/current/t236_c02_cast_depth2.lmx",
+      "incoming_source_sha256": "af88e23a018c7a042f6b9fb5236b288f27faeb33fcb7570683fcf2865d294107",
+      "historical_expectation_sha256": "d9a5646784bc882442144f74257fbe08058a8a8094fa7a85ed65c89deb1e0079",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "b058219e70813c8d4c60d4d8cffe79dd828cd86d91cb5a72e4689b55d16ca124"
+    },
+    {
+      "original_case_index": 320,
+      "source": "tests/parser/current/t236_c03_cast_const.lmx",
+      "incoming_source_sha256": "5b2f4ba4a5711c3b585f5ce7d769c80f8d55a76382529f14ca269cc12d4f21c3",
+      "historical_expectation_sha256": "94671b5248fc79998ed9b97d0b1fe590496e64730e8af33ad49b9faab676b09c",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "61efbae6ee5c209c04a296c0765aa86a0dd6d56b154e6eb2b590e941ed3767ff"
+    },
+    {
+      "original_case_index": 322,
+      "source": "tests/parser/current/t236_c05_sizeof.lmx",
+      "incoming_source_sha256": "808d4b03069cd313153caf51432670c741cc8602e08181f8e1cd07a1e56b271e",
+      "historical_expectation_sha256": "b152adc557da1b1b8b4b494d997fa3535c10d186974e354e4244d950f86d78fc",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "d9f8c6d7e66ae55af764a2c26dea1fb0f4b490ae3f6667b82513917021c08b4c"
+    },
+    {
+      "original_case_index": 323,
+      "source": "tests/parser/current/t236_c06_sizeof_depth2.lmx",
+      "incoming_source_sha256": "4cc0cc4edbef96a99679d955ed5ba98554fc05bd2a2d611d465f9b96d7bd717d",
+      "historical_expectation_sha256": "42b2aa91c48dcc63f361f2f8263080fd8a91ebbaa256f387b46173569e7e5871",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "2c3452ee24b0d1d514c1a760866873a7a80387c19294fb7667749f0e0d4e3022"
+    },
+    {
+      "original_case_index": 324,
+      "source": "tests/parser/current/t236_c07_cast_in_cast.lmx",
+      "incoming_source_sha256": "6d53f1cca2f3f1edab93924286f732e8113bfccdd0ec205fa65cb539f2344252",
+      "historical_expectation_sha256": "9350197119705ba37ac7aab04f0e84417959d81b4fc4dd738069b224ffe58b88",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "640a62af3d36c7230454725e0945191cf0be5db09e6524fd5b4d8c5192212ef6"
+    },
+    {
+      "original_case_index": 325,
+      "source": "tests/parser/current/t236_c08_cast_of_call.lmx",
+      "incoming_source_sha256": "b272a858eceed1e9112cb175e043f42ae804131d3824b581bd76d54173aa580a",
+      "historical_expectation_sha256": "7a07c8eb87a5ef4f66936fb398340684d32b0efa812b71cfcf6b0fe009b998b6",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0fd1ef970f7d2b0a69e6e5109eb2718c4fed4d5dfdd74bf5e28ee267f24b79b5"
+    },
+    {
+      "original_case_index": 326,
+      "source": "tests/parser/current/t236_c09_cast_c_type.lmx",
+      "incoming_source_sha256": "d114f891960152242d2816b7279bae59e693fb8d3ef850fb80d60c3ac8a390e2",
+      "historical_expectation_sha256": "579b74faa4f6652f0e1ea7f72a6df46934bbfeb2b893eb0b59f03949897f4eb2",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "34a905f7e48ca5d53e0cded8333ece1d00e8d30ab9d24925f0dd1f754afa478c"
+    },
+    {
+      "original_case_index": 327,
+      "source": "tests/parser/current/t236_c10_sizeof_c_type.lmx",
+      "incoming_source_sha256": "f4e806f23bbd5edbb5d66a4e4dd442fdd9500e2d27837e2f103f3b9e105d0919",
+      "historical_expectation_sha256": "a7e7c9022871534bb5765a3e1c1ffaf798f9f0183515aa2c49614fc5884ee2c7",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "5041a94b8b4271e1fbb938b47a2b07a2cf1e500fde981ce75fcc6535e3b505bd"
+    },
+    {
+      "original_case_index": 328,
+      "source": "tests/parser/current/t236_c11_cast_const_c_type.lmx",
+      "incoming_source_sha256": "8375fd90dcb6e51169aa90ae37a36a659a4207551e52d1e3a9394f29d7c0e52d",
+      "historical_expectation_sha256": "3eead76fb7ae6043d33322f69f201286534b16f081b5aaae1b057cbe47ae4d9a",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "58e23eee8dc184385b11bb8eeead6ca56cfae7e4dfab992d1cebebaf5e9258d4"
+    },
+    {
+      "original_case_index": 329,
+      "source": "tests/parser/current/t236_d02_mixed.lmx",
+      "incoming_source_sha256": "9b21da492eaabda281d82e7d1d0945e696963f59359bb55d5c499ee06f641822",
+      "historical_expectation_sha256": "6eeefcc01d132fe9a60a4c3c8e887d00b06513a26317beee33dd359a59d1371e",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "fdc9f7126e23bc3cf998caec22a14e4181cfcce4221401d42adba9a7468ba907"
+    },
+    {
+      "original_case_index": 330,
+      "source": "tests/parser/current/t236_d03_empty_base.lmx",
+      "incoming_source_sha256": "2103e2b276fd730453fcfc1aa67d3bfb5442e8d3d71cb296ca2522173e894272",
+      "historical_expectation_sha256": "7f872aa9b1fc8f0c817d2a570952a6529b42e8230854177cf67f1ec6138a07e1",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "49326d85e5da9799f7514f7053523ace710f44a2d15211efbf0f0a472e8ce9a9"
+    },
+    {
+      "original_case_index": 333,
+      "source": "tests/parser/current/t236_d06_inactive_array.lmx",
+      "incoming_source_sha256": "0d1c5e2a53e502ced5bb884018212fc1fb4c5b583f7f9eeeb3d240f36e69e92f",
+      "historical_expectation_sha256": "247b4ff4ca070160e1f7fba4dd34b9e0ba4ded50d4dc3419adf82a34de555dcd",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "20b312729a2804cd44b86ef1bf3341e9da5bd1a830d3c24ba335ed4915d4fa15"
+    },
+    {
+      "original_case_index": 334,
+      "source": "tests/parser/current/t236_d07_mix_mark.lmx",
+      "incoming_source_sha256": "51b38502921f276bc032ca9b37b0bbdeac8cc1a17eb551b2ffa8e852e761ddaa",
+      "historical_expectation_sha256": "1ba94b6e146fd398deebde12be2f3b115294a1aaf73fbe1fd8ed19bf7e2a7682",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "150854fc225ee5f7f8b6c132b64efc1a6091970f0ded0b692adc90038e60be15"
+    },
+    {
+      "original_case_index": 335,
+      "source": "tests/parser/current/t236_d08_assign_head.lmx",
+      "incoming_source_sha256": "292e3eae81c76f39c55171202efa2ad19693343ac0abe6be67e28178f45106a9",
+      "historical_expectation_sha256": "b2a90640e6892dd8531772bb2b09d8966ea9e8b9c924adfb529ac60a4879e7c4",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f310e83b880e564d48fd0c5c7dac7cbbb4f48efdd58470f1667c188be97cad30"
+    },
+    {
+      "original_case_index": 336,
+      "source": "tests/parser/current/t236_d09_compact_head.lmx",
+      "incoming_source_sha256": "c9e455c16f1e8549ec118c25881af94b93251a60564b833527b2f41c6042fa95",
+      "historical_expectation_sha256": "9fcd07bddfcd098de3badaa5e3b09c510a6cdfaa8da9d1af768ff97baa65fa4d",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "625480e75927ca8902e0dd029638e2cc53d6ac1359a4dcbce4fce4d1740f09a2"
+    },
+    {
+      "original_case_index": 337,
+      "source": "tests/parser/current/t236_e01_array_head.lmx",
+      "incoming_source_sha256": "aafc7fb3133524717c674628be074063e3bb9430d4a959bd68189525c6d13211",
+      "historical_expectation_sha256": "0af3bd4dbf333ba764d8ab257d966634479dbec8d751206e22b9b11fa8ff3640",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "Removed-language restriction: typed arrays are now supported through complete prefix TYPEs; this former lowering refusal is not a current negative."
+    },
+    {
+      "original_case_index": 338,
+      "source": "tests/parser/current/t236_e02_ref_array_head.lmx",
+      "incoming_source_sha256": "7fd786639282ff421df6f3d75b9a6fdacc0d668070ec1221ad9c2cecd3f83651",
+      "historical_expectation_sha256": "e505ebe574bcac2e6d3b321ceedee7e5ee6a088c191d32d239513ecf6eab3015",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "Removed-language restriction: typed arrays are now supported through complete prefix TYPEs; this former lowering refusal is not a current negative."
+    },
+    {
+      "original_case_index": 339,
+      "source": "tests/parser/current/t236_e03_array_of_refs_run.lmx",
+      "incoming_source_sha256": "672ecfe12f028c0c4c07ca89a3aa44dd0fe2d7c78c63f3b6808b92aa2fc321de",
+      "historical_expectation_sha256": "47cb5e034adfff4456b8be8ee6e14ef9cf9ec77ca0f4e365bc66e112324101ed",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "Removed-language restriction: typed arrays are now supported through complete prefix TYPEs; this former lowering refusal is not a current negative."
+    },
+    {
+      "original_case_index": 340,
+      "source": "tests/parser/current/t236_e05_no_name.lmx",
+      "incoming_source_sha256": "d2102f380e12102fa4adce8cc1dfe7b53e0970dbecaa1925bfc69093f8a9c656",
+      "historical_expectation_sha256": "8683c4dd42b6325617ad46e9913c432fad2b71acb2e759e45e8d4ee5357dd7e2",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "Removed-language restriction: typed arrays are now supported through complete prefix TYPEs; this former lowering refusal is not a current negative."
+    },
+    {
+      "original_case_index": 341,
+      "source": "tests/parser/current/t236_f01_path_base.lmx",
+      "incoming_source_sha256": "19409ed6818f7b69807ec315655d782b37a3009119fd50bd23fdbbc5ee3407e2",
+      "historical_expectation_sha256": "bdee4cf99aebbd4123765a12691cb1165998b1698001a7a3c7d90b42c3f6cabd",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ff79332e340b26cc6a5c382b28e8013abd93d979735442a782a195a976788e6d"
+    },
+    {
+      "original_case_index": 342,
+      "source": "tests/parser/current/t236_f02_group_base.lmx",
+      "incoming_source_sha256": "4ff45bb58adcc2fa268686932932971668b724c11cf1aa6e50a17856df4ef5a7",
+      "historical_expectation_sha256": "8fff069014db5465f31c180f8951253df1e1a6dec3c0d545e97d1dfad173b351",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb"
+    },
+    {
+      "original_case_index": 343,
+      "source": "tests/parser/current/t236_f03_postfix_after_path.lmx",
+      "incoming_source_sha256": "a0642bf30f9f3cf735dd945c0ab140f09ffdd564c7186350007edb4292a4ca0a",
+      "historical_expectation_sha256": "f51eaf013bb3b151b459546e707003d6855f9e0b90dc8aa85a58012d89f247e9",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 344,
+      "source": "tests/parser/current/t236_f04_postfix_after_group.lmx",
+      "incoming_source_sha256": "11a7533f385ae5a24b1677ac9b6acf8bec6c3fcaf22a73936bc64e6fb4688d4e",
+      "historical_expectation_sha256": "45502cbcae5a3668c88515f1398dbf68a6c13ca48104d9c517b045301ef12dcc",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 345,
+      "source": "tests/parser/current/t236_p01_c_name_postfix.lmx",
+      "incoming_source_sha256": "f50f867e6c90185b3ef5b1c1ccd55bfd370d9dd8177d7b1e5089a228d6d4072a",
+      "historical_expectation_sha256": "c5d4939b11d14b05c3b4a03bfad1a1ad565e71859414bc6eeb91aa16a917cd62",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 346,
+      "source": "tests/parser/current/t236_p02_c_name_postfix_run.lmx",
+      "incoming_source_sha256": "9d20bdf58526b5d8613b2cf025eaef5d79468665795b6aff832bc3d6773d0d68",
+      "historical_expectation_sha256": "b3aa08a42760516d992b3f33d510e6177980adac9dd62661d6b5f9ed9e92358a",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 347,
+      "source": "tests/parser/current/t236_p03_c_name_in_call.lmx",
+      "incoming_source_sha256": "f299a4dddc91026a6b96d225f5416f3be0f79b6e99d65a710236caa66fd1a886",
+      "historical_expectation_sha256": "feaa77cb271e63de2b6c1004a6c2ecca1be06fca4428475bab5ddc596163fabb",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 348,
+      "source": "tests/parser/current/t236_p04_c_name_in_cast.lmx",
+      "incoming_source_sha256": "03bc2c9c2f7166822fc2da7a2d9c2f549630cad129b0912b7f090c492404ca75",
+      "historical_expectation_sha256": "bb6f8d4b32fac98985af3f6505c32de69ad8216711a0664dc6e7d2e90e164241",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ede164edccabcf3a7098696fb228d44f34a585962598dcd78e8069e01c3e9ba2"
+    },
+    {
+      "original_case_index": 349,
+      "source": "tests/parser/current/t236_p05_exact_head_postfix.lmx",
+      "incoming_source_sha256": "16f5ac5c481a3594714b8b0742f571dc161f0f763c6812e1ef3be38ce49eb11e",
+      "historical_expectation_sha256": "a1ff31bb4aa80ea16679f917a35667fd531bfd59cb48ed69923ac61f0e7bd9fd",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 350,
+      "source": "tests/parser/current/t236_p06_exact_head_postfix_run.lmx",
+      "incoming_source_sha256": "3555deb0a785d4e70f0eaba02a9edac0aff44e686b74fc73ad2a7a3be91dc5e1",
+      "historical_expectation_sha256": "6ecf0e00ae7ad26b76385769fb0be54d5e7cce6bf19ff7ee1fb06ad48df4fccf",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 351,
+      "source": "tests/parser/current/t236_p07_exact_name_postfix.lmx",
+      "incoming_source_sha256": "045e9a970ae25ff35385ba974d2215bfcec31f0de0c55ecd87c13e63cb55a3ed",
+      "historical_expectation_sha256": "89931401e165174de97b9fb7a197ed93a80c768847d2753fbe87d0ae2e751c3a",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 352,
+      "source": "tests/parser/current/t236_p08_exact_name_in_call.lmx",
+      "incoming_source_sha256": "ce106d12eed3bdf0f58f22982652be7bb8fd87400cb3b37f3d5f06b3e1675490",
+      "historical_expectation_sha256": "8e1f53b1b9f32361f6c9f52655341e1a305bbc6cba10fde9232c734a870704ed",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ddfd148aa0a15777d4481fe91526605688f67e77734739ad9c5fc81f4a949e77"
+    },
+    {
+      "original_case_index": 353,
+      "source": "tests/parser/current/t236_p09_exact_name_in_cast.lmx",
+      "incoming_source_sha256": "c2ed06c13efa2db550f6387b9d074888a992898517a981bd8885d1f124a52cd1",
+      "historical_expectation_sha256": "c54f170b81e367a3dc4b0cb904d511d2b0d48f24fd62fc65a0a2179fc0190d7b",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0913d2d230628d0ea8baa63e72589d401280aeefa7efe4fb5594711846d65125"
+    },
+    {
+      "original_case_index": 358,
+      "source": "tests/parser/current/t236_q05_c_name_prefix_at.lmx",
+      "incoming_source_sha256": "86f09ab5a911612dc32e3a779fcb2f154220a9bd30276a0d9d702e9b1a0d413d",
+      "historical_expectation_sha256": "eaafba7a0e5e686080a6c930d29cc97aabde91b533f2ff58486b21eb612a038b",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "fe7e95ca4a51e31461fe774f46e4af5507ee3a61df5f8025d3885214c53a99c6"
+    },
+    {
+      "original_case_index": 361,
+      "source": "tests/parser/current/t236_q08_c_head_whole.lmx",
+      "incoming_source_sha256": "76de85df883c7d58ac15129b90bc3521b8cf038deb768045ea173da0a91f6a6f",
+      "historical_expectation_sha256": "0f5acea4b827f077e920afa1913839f4053bc0347a26d07b8775697c1cddb906",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "4417412c4b2d3452079240c0d4e85be1f6e1376d04f9a9b8956b3a1122a549dc"
+    },
+    {
+      "original_case_index": 363,
+      "source": "tests/parser/current/t236_g01_path_base_value.lmx",
+      "incoming_source_sha256": "b1681f17087841d7ccbfc57289f6eaa17819c6b34801c3f23621a52f05247b91",
+      "historical_expectation_sha256": "34364e2c202ff03d1d72f0058700b9e31de74533b2782d21e306af1f83e63b9b",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "4711d393809f423fc52690badba38d3288f86ebc42bfb074d5ebec0fe45361a8"
+    },
+    {
+      "original_case_index": 364,
+      "source": "tests/parser/current/t236_g02_path_base_depth2.lmx",
+      "incoming_source_sha256": "ca491fdc6ec612f33bcc25e08b084781ef4abeafbbc9a5dd90ce6c8b5455111e",
+      "historical_expectation_sha256": "682b1b5ed7face43c9b1d05585a57f23aaf0a0cd46de8870b77c6c17d401ab10",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "274a8e3d675ebf55193d39d5abcae087c474986a4c4593236a04d9415a6797e9"
+    },
+    {
+      "original_case_index": 365,
+      "source": "tests/parser/current/t236_g03_path_base_long.lmx",
+      "incoming_source_sha256": "7cb1d58b828e1ddea7a27430447929357769174da9166451fd7bdb8e7c3d2843",
+      "historical_expectation_sha256": "83ca05de0f24caf67780213a028e00fa1f9a03c3e8772db62c67ede451ff7be4",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "9e65586d6ee7162d1da1f5dcfb86a577d05f805157ddc97969534a8c67f0efb9"
+    },
+    {
+      "original_case_index": 366,
+      "source": "tests/parser/current/t236_g04_group_base_value.lmx",
+      "incoming_source_sha256": "4ff45bb58adcc2fa268686932932971668b724c11cf1aa6e50a17856df4ef5a7",
+      "historical_expectation_sha256": "ad23341baf33356559f1db744f42e414883974c0d7961793c5b682a7cfd73fa8",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb"
+    },
+    {
+      "original_case_index": 367,
+      "source": "tests/parser/current/t236_g05_path_base_comma.lmx",
+      "incoming_source_sha256": "3e11906b767a3cf3e3590dfd52ff88f76571e4a81d1a68be5066ae8e2c7aa265",
+      "historical_expectation_sha256": "faed5e93259ba11bea017958c0c6f7a780409d6361912eb6cd7d022d40b712d7",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "83e393d6809b3f3834c414c9f82d344ec0bdba58d6e80bac571c07eea537aefa"
+    },
+    {
+      "original_case_index": 368,
+      "source": "tests/parser/current/t236_g07_path_base_const_group.lmx",
+      "incoming_source_sha256": "c816336fa93ae7279af33755960cd8207de389b90e9739b51f922de288e1503c",
+      "historical_expectation_sha256": "a9f1db020f000aa510c547ce67cb3c9719425e302ca026b2feba2cd82fbb3e32",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "d3192b82766d6d72e0e5b4c2f844c1f49e5388dd3a101aa7a09cd9f732585cb2"
+    },
+    {
+      "original_case_index": 371,
+      "source": "tests/parser/current/t236_h01_cast_path_operand.lmx",
+      "incoming_source_sha256": "f40981be1aaaebbe3d6ebaa89bf1eb955b968ee809c63c25ce37dead8eeec8c1",
+      "historical_expectation_sha256": "273fbb9542bb65bc0b95476c41f75a65ebd1fd8cfbc603164f558dc2944e61cc",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "2b35f31119a37b1e2342717e56d102172f43c011eca8a934d9d1b9b9bd43a215"
+    },
+    {
+      "original_case_index": 372,
+      "source": "tests/parser/current/t236_h03_sizeof_path.lmx",
+      "incoming_source_sha256": "934b886bb2d83f2cdafc247ef3dbe9a0afa16b900827dd848ce62bca03379d16",
+      "historical_expectation_sha256": "47deeafabb46e3ce3c10d5e285aa2728bc6c4c780a64695c8951f0265d74b518",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "444e0de35eda773b1e7fb4d871435f3284c183f20701552f936fc908ddb9f255"
+    },
+    {
+      "original_case_index": 373,
+      "source": "tests/parser/current/t236_h04_cast_path_depth2.lmx",
+      "incoming_source_sha256": "30dbe33e65f3616d054574d0a0a8f91f3c4671f958df371197096f6fa1eb1d48",
+      "historical_expectation_sha256": "57bbf1860e44435b16f81294fee627de6fa62887f4552dfa1189ad8bc6b5c07f",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "0325219ff5079f5fd0856cae25fee70fba9f07035f4299ad2c29d8e418c38466"
+    },
+    {
+      "original_case_index": 374,
+      "source": "tests/parser/current/t236_h05_deref_target.lmx",
+      "incoming_source_sha256": "6e140c5e7e97a40eba4a0765d593846c012c2be310c802958a9d5df7fa08dd59",
+      "historical_expectation_sha256": "336226634c4c5fa64a6fd81498764f127faba440953ba5bebf68472643f075d6",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 375,
+      "source": "tests/parser/current/t236_h06_exact_name_path.lmx",
+      "incoming_source_sha256": "6896d94e6af148692ead4a13352b8022538012ff2a07eed3f57f835410eef967",
+      "historical_expectation_sha256": "87801521e5e1e408291a6c302d222e69cc1d2ac8cbe928cb1988810c67ff2ab9",
+      "modes": {
+        "lower_types": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "d8b8cdfaf60ccc6f966c895ce31a9316c0d1cd9c9123d95a0a899ef484dadab7"
+    },
+    {
+      "original_case_index": 379,
+      "source": "tests/parser/current/t237_a01_flags_separator.lmx",
+      "incoming_source_sha256": "a015fb7d38ff36f06c1a5b4d160805d6889150d54153e441de4b584cbed58256",
+      "historical_expectation_sha256": "ce251c497b4fb7123ec1def647c71cfcee17d6c320043c8782fbeb8e0ad593ba",
+      "modes": {
+        "flags": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc"
+    },
+    {
+      "original_case_index": 380,
+      "source": "tests/parser/current/t237_a02_nodes_positions.lmx",
+      "incoming_source_sha256": "a015fb7d38ff36f06c1a5b4d160805d6889150d54153e441de4b584cbed58256",
+      "historical_expectation_sha256": "6aca26395e911687fba103c61cca89ad4d347898ee019d0de0f4f0837096994e",
+      "modes": {
+        "nodes": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc"
+    },
+    {
+      "original_case_index": 383,
+      "source": "tests/parser/current/t237_a08_flags_postfix.lmx",
+      "incoming_source_sha256": "2987199fa863a8fde3f285a346f2242363c57f39a3841ff5e572958f8eccb35d",
+      "historical_expectation_sha256": "fdd935d82bd44c7b2c3fbc773c39278713895009bce0ed50865fd98fe2122b72",
+      "modes": {
+        "flags": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "status": "RETIRED_RULE",
+      "reason": "This case targets the removed postfix/base-group rule. Its old input/output is retired; current prefix composition and grouping cases cover the supported contracts separately."
+    },
+    {
+      "original_case_index": 385,
+      "source": "tests/parser/current/t237_a13_flags_inactive.lmx",
+      "incoming_source_sha256": "630a5af9e9bf69cfa9cb8980dac48c28bb515e430ab60d221d9c4fc794008fb6",
+      "historical_expectation_sha256": "64679a4a91474fcf27bfef511292697ae05f7480c12f9155186d7e3d303496d3",
+      "modes": {
+        "flags": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "a9908886ade8b67724861a6741635ac284c1a20821f43ad1a113d15d1dfd4ee9"
+    },
+    {
+      "original_case_index": 387,
+      "source": "tests/parser/current/t237_a10_flags_lowered_place.lmx",
+      "incoming_source_sha256": "88677e478b54e1f1d99c09d4c6bb776bd07093c77ffe96dc739109d80504c615",
+      "historical_expectation_sha256": "a1cc197319a3a7c0f56069410caba71f943c4defbe58b8ad4c33c4c8eeb2f524",
+      "modes": {
+        "lower_types": true,
+        "flags": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc"
+    },
+    {
+      "original_case_index": 388,
+      "source": "tests/parser/current/t237_a11_flags_lowered_sizeof_bare.lmx",
+      "incoming_source_sha256": "f81118bc06efd58b0468613417d7739b5b879e096e1bc59dbe23a39061f02e84",
+      "historical_expectation_sha256": "b9bb1188b6dc3cec28bc22b8cc6954a938f47eb8b4a24891ef5f21d31ec427d0",
+      "modes": {
+        "lower_types": true,
+        "flags": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "1e973a60f78d18cb32d973a029121977c9a306fba29e8e7bdd7e86b535abace2"
+    },
+    {
+      "original_case_index": 389,
+      "source": "tests/parser/current/prefix_type_counter_heads.lmx",
+      "incoming_source_sha256": "1ac1c42574f71e1de3ee12f2642be7a44c5a2954f21400bfaeeba821b1016edd",
+      "historical_expectation_sha256": "16e728a2f9c886c2e7dbd36c10b0a3496c2244b54f2572b6d3e7444192aaa5b9",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "f21b4f4b51fdbcad324cdac80b5a3e0e65090cc03f688ca984aab9fa998f5c85"
+    },
+    {
+      "original_case_index": 390,
+      "source": "tests/parser/current/prefix_type_counter_value_boundary.lmx",
+      "incoming_source_sha256": "4b1ddf079ec7727f0886e5855cf0a56728a9eace64c2b8dcf61e702e3957db04",
+      "historical_expectation_sha256": "7cae1c672b28b09b29374797a875acd1551f9fc0623802855cace379b7abfc04",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "9407081b6b857069efe12b5186e7d8472d6c69330bccb06f4b3b0f1989fb9675"
+    },
+    {
+      "original_case_index": 418,
+      "source": "tests/parser/current/prefix_type_mixed_counts.lmx",
+      "incoming_source_sha256": "cf2ed105e0b38c9b007d2eb86ea3c8b31f5188fa473d3b67f3048a8edcec2d1a",
+      "historical_expectation_sha256": "d7e1b3b5d911683caadd06696db1cf69f35a1107aa72e6ca21399d40a81c8061",
+      "modes": {
+        "flags": true
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "754331b1e61f76dd7c6f3784e647398ff2f35a64a06f1cb5b1dd275c131939ae"
+    },
+    {
+      "original_case_index": 580,
+      "source": "tests/parser/current/foreign_c_forms.lmx",
+      "incoming_source_sha256": "c3ebbc3aae1fca5d6b2587769c904a7295a0eaa591f00ff03cb1c580a230ec6d",
+      "historical_expectation_sha256": "6b802def5d1abdd939b8d27a40ce54a6315f88b60462b9bc05cce01d1dfc00b1",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ed7c35a6bfa653cd56c8c39f60d283eabaecc29d759bde97c3f498b5f86a3305"
+    },
+    {
+      "original_case_index": 598,
+      "source": "tests/parser/current/foreign_py_forms.lmx",
+      "incoming_source_sha256": "ec53216c90be4605221b894c12d848f71952acbd79c078ea6747af21cd68710c",
+      "historical_expectation_sha256": "87908ba4aa2a84e6b6b15c70436bbbe9ed7bb2332facc576621ac59f42cdd5b7",
+      "modes": {},
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+    },
+    {
+      "original_case_index": 599,
+      "source": "tests/parser/current/foreign_py_forms.lmx",
+      "incoming_source_sha256": "ec53216c90be4605221b894c12d848f71952acbd79c078ea6747af21cd68710c",
+      "historical_expectation_sha256": "82338eae16b7ab53212983892b82e9483546747e9f496eb1c04da473760d142e",
+      "modes": {
+        "parts": "lines"
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+    },
+    {
+      "original_case_index": 600,
+      "source": "tests/parser/current/foreign_py_forms.lmx",
+      "incoming_source_sha256": "ec53216c90be4605221b894c12d848f71952acbd79c078ea6747af21cd68710c",
+      "historical_expectation_sha256": "05a2803bd5e6b138315724c6542f24caaeb8d5f0a58cca57265182a28d1ad949",
+      "modes": {
+        "parts": "each:offsets:4,5,6,75,76,77,79,80,152,155,183,185,210,213,247,249,262,263,264,275,276,277"
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+    },
+    {
+      "original_case_index": 601,
+      "source": "tests/parser/current/foreign_py_forms.lmx",
+      "incoming_source_sha256": "ec53216c90be4605221b894c12d848f71952acbd79c078ea6747af21cd68710c",
+      "historical_expectation_sha256": "eea2534a162f4ddc56ff5f83060ed4c910c8821ac3a2b9b2c712e598a5bc193b",
+      "modes": {
+        "parts": "bytes"
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+    },
+    {
+      "original_case_index": 602,
+      "source": "tests/parser/current/foreign_c_forms.lmx",
+      "incoming_source_sha256": "c3ebbc3aae1fca5d6b2587769c904a7295a0eaa591f00ff03cb1c580a230ec6d",
+      "historical_expectation_sha256": "0785132081f2c1c3a30b489a18927acb1742968700863eab0e2635833b2f0f81",
+      "modes": {
+        "parts": "bytes"
+      },
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
+      "source_sha256": "ed7c35a6bfa653cd56c8c39f60d283eabaecc29d759bde97c3f498b5f86a3305"
+    },
+    {
+      "source": "tests/parser/current/catch_then_bare_return_is_item.lmx",
+      "source_sha256": "a82379265afd22e58d35e9ea90c1784e80b4ebd756f33943d518d4cd8e5b5fa6",
+      "status": "CURRENT_PENDING",
+      "source_role": "P0_GRAPH_INPUT",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "historical_expectation_sha256": "d477d902ccc9fef4a58146bc53e619d2c6781f92e2fc3ee76037474ada366e9a",
+      "intent": "Catch DATA is the actual parent of each named handler CODE; preserve ordinary return and structural boundaries."
+    },
+    {
+      "source": "tests/parser/current/prefix_revision_2026-12-01/named_signature_reference.lmx",
+      "source_sha256": "454bae1656039a3ab6d496944d0a596298b90ad496ce7cf65219619da23b1a56",
+      "source_role": "DATA_FRAGMENT",
+      "status": "CURRENT_PENDING",
+      "ordinary_call": "Checks\\demo()",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "intent": "A signature-typed reference admits the selected callable and passes named actuals by name; its declared formal order does not replace Backend DATA order.",
+      "expected_property": "With the written named actuals the selected encode CODE computes 7 * 10 + 2."
+    },
+    {
+      "source": "tests/parser/current/t233_f07_glued_both_sides.lmx",
+      "incoming_source_sha256": "b710f22212986920f15a544146a9b9964b35fc914d1dd0518e37ae6da4b815fc",
+      "status": "RETIRED_RULE",
+      "counterpart": "tests/parser/current/prefix_type_pointer_lowering.lmx",
+      "reason": "The glued postfix-address flag is removed. Current prefix TYPE and VALUE addressing are checked by the concrete prefix fixture.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "source": "tests/parser/current/t233_a22_empty_suffix_space.lmx",
+      "incoming_source_sha256": "58a7df82d47d9cec35673441141b859e2affe02c4a25c99ac106f4f79f14e1bf",
+      "source_sha256": "60c9da140c0c3337bcd3f5606ff221c9753f61d786e5edae1f367d8d5e09fb25",
+      "historical_expectation_sha256": "e2888429b8792a40822e81494ea3d32385acc8fd1b846a16292c56b9dea6d3f0",
+      "modes": {},
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "intent": "A declaration uses a complete prefix TYPE; preserve the literal space inside its empty square region."
+    },
+    {
+      "source": "tests/parser/current/t233_a23_empty_suffix_comment.lmx",
+      "incoming_source_sha256": "f369e586eb92620a17764af2dc3181a7579e0401ece1ecdfb224228a6e359fa8",
+      "source_sha256": "ff049500de6e84eb91407e0db374b3171c3fd74e4011b172b2f4e1ac0328ed24",
+      "historical_expectation_sha256": "72a3dcbe392c3d9b8a692f3da7ea68d30ba0749b50acaac2a83cd622c63615b1",
+      "modes": {},
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "intent": "A declaration uses a complete prefix TYPE; preserve the literal inline comment and newline inside its empty square region."
+    },
+    {
+      "source": "tests/parser/current/t233_e03_suffix_space.lmx",
+      "incoming_source_sha256": "e6e32f96ba2e295fe746913425e67a7ce436ef0d07fd7d009e5fd63e8fc24cf6",
+      "source_sha256": "3743e17a6d2b141883ad0eafe3a9d96981d45142adc7470b7503275f7e9a733d",
+      "historical_expectation_sha256": "0f5d84b0d520c98b13194d35ade0c133388434b34ed5b625feeb678261ce67ee",
+      "modes": {},
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "intent": "A complete prefix TYPE expression retains the literal space inside its empty square region; P0 preserves it without constructing a TYPE."
+    },
+    {
+      "source": "tests/parser/current/t233_e04_suffix_comment.lmx",
+      "incoming_source_sha256": "60c708e8479067eee95b34a0ab4a404978d780cfa65b7a0f3571c9825538096f",
+      "source_sha256": "ccacf42983bd72a1714dcec0a07caf8380ab7d95760858b95a1093b95b4b75a5",
+      "historical_expectation_sha256": "d966472a927eecc480419b25245f44b394faeaca43582f2b3cee6555d96b29b0",
+      "modes": {},
+      "source_role": "P0_GRAPH_INPUT",
+      "status": "CURRENT_PENDING",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "intent": "A complete prefix TYPE expression retains its inline comment and newline; P0 preserves the boundary and the following base name without constructing a TYPE."
+    }
+  ]
+}

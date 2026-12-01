@@ -50,6 +50,7 @@ MapTransferStart:
                     source\exportTag(tagId := sourceTagId; requestId := pending\id)
                 answer:
                     owner\loaded
+        ---
         return: pending\id
 
 MapTransferAccept:
@@ -93,6 +94,7 @@ MapTransferAccept:
             post:
                 ask:
                     pending\listener\complete(text := sys\toLmx(receipt))
+        ---
         return: receipt
 
 MapTransferCancel:

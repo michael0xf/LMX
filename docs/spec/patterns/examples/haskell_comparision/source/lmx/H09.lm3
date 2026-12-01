@@ -4,8 +4,10 @@ Cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 Numbers:

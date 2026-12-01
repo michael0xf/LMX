@@ -939,11 +939,11 @@
     {
       "name": "FxWrap",
       "source": "../../LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
-      "characters_with_whitespace": 1192,
-      "characters_without_whitespace": 898,
+      "sha256": "c07a967deacfad0844b45d87070a0bfc0b00f226294fff71e99370725932de2f",
+      "characters_with_whitespace": 1205,
+      "characters_without_whitespace": 901,
       "nonblank_lines": 27,
-      "utf8_bytes": 1192
+      "utf8_bytes": 1205
     },
     {
       "name": "FxZip",
@@ -966,16 +966,16 @@
   ],
   "unique_definitions": 85,
   "unique_lmx_total": {
-    "characters_with_whitespace": 45071,
-    "characters_without_whitespace": 29005,
+    "characters_with_whitespace": 45084,
+    "characters_without_whitespace": 29008,
     "nonblank_lines": 1515,
-    "utf8_bytes": 45124
+    "utf8_bytes": 45137
   },
   "shared_not_in_primary": {
-    "characters_with_whitespace": 22651,
-    "characters_without_whitespace": 15110,
+    "characters_with_whitespace": 22664,
+    "characters_without_whitespace": 15113,
     "nonblank_lines": 814,
-    "utf8_bytes": 22704
+    "utf8_bytes": 22717
   },
   "runtime_implementation_measured": false,
   "note_ru": "Тела алгоритмов и общие тела сохранены полностью; FxKernel и sys являются существующими интеграционными границами, не выдуманной реализацией нулевого размера."

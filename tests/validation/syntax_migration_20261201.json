@@ -1,0 +1,16 @@
+{
+  "schema": "lmx-current-migration-static-check-v2",
+  "status": "STATIC_MAPPING_PASS",
+  "l2_original_sources": 67,
+  "l2_current_sources": 62,
+  "l2_removed_rule_cases": 5,
+  "parser_exact_unchanged_records": 531,
+  "pending_mapping_records": 267,
+  "pending_source_files": 209,
+  "dynamic_mirror_sources": 10,
+  "dynamic_l2_endpoints": 4,
+  "issues": [],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN"
+}

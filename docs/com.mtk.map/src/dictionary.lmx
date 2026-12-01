@@ -61,6 +61,7 @@ MapDictionarySetIndex:
                 if: item\deleted = 0 && item\valueKind = 0 && item\value != MapNil
                     MapVector\push(dictionary\values; item)
                 i += 1
+        ---
         return: dictionary
 
 MapDictionaryRefresh:

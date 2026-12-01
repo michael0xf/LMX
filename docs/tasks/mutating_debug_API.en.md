@@ -1,6 +1,6 @@
 # Mutating debug API for an AI chat
 
-> **Historical notes · 27 November 2026.** The `fn: name data` spelling and earlier physical type-code examples are historical. The application operations use the current TypeRef and ordinary call-admission contracts. [Current references](README.md#standalone-status)
+> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied application-interface requirements, reconciled through 2026-11-21. These define required behavior, not a claim of completed implementation and not a new LMX level. General language contracts belong to [L3](../spec/LMX_semantics.en.md), [L2](../spec/L2_spec_en.md), and the [grammar](../spec/LMX_grammar.en.md).
 
@@ -169,7 +169,7 @@ This matrix states acceptance requirements. A documentation edit or successful b
 <a id="source-conflicts"></a>
 ## 22. Unresolved conflicts
 
-If an application form conflicts with the current general LMX contract, resolve it through that common contract; do not add an adapter workaround. If a genuine contradiction remains, identify both current rules and a minimal distinguishing example. Historical examples do not restore executable `fn`/`sub`, dirty publication, source-graph rewriting, or an operand registry.
+If an application form conflicts with the current general LMX contract, resolve it through that common contract; do not add an adapter workaround. If a genuine contradiction remains, identify both current rules and a minimal distinguishing example. Historical examples do not restore executable `::`/`sub`, dirty publication, source-graph rewriting, or an operand registry.
 
 <a id="non-goals"></a>
 ## 23. Non-goals

@@ -411,7 +411,7 @@ class Sync:
         for i, line in enumerate(lines):
             if re.fullmatch(r'    entry\d+:\s*', line):
                 row += 1
-            match = re.fullmatch(r'(        )(\[\]char|char\[\]|int): (\w+) (.*?)(\r?\n)?', line)
+            match = re.fullmatch(r'(        )(\[\]char|int): (\w+) (.*?)(\r?\n)?', line)
             if not match or row not in changes or match[3] not in changes[row]:
                 continue
             key = match[3]
@@ -436,9 +436,10 @@ class Sync:
         inventory = None
         for path in sorted(core.glob('*.lmx')):
             if path.name == 'selfbuild_index.lmx':
-                # Intentionally never re-infer this from an absent selfbuild/.
+                # Keep current :: DATA; absent selfbuild/ is not an empty catalogue.
                 self.read(path)
-                self.counts['historical_selfbuild_files_preserved'] += 1
+                module.runtime_rows(self.project)
+                self.counts['selfbuild_signature_files_preserved'] += 1
                 continue
             if '    entry0001:' not in self.read(path):
                 continue

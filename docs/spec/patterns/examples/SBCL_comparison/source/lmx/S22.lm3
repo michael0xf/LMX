@@ -46,5 +46,7 @@ Example:
         Event\events := 0
         int: result \bracket(partial(Acquire\open; (mode)); partial(Release\close; (mode)); partial(Action\use; (mode)))
         return: (result; Event\events)
-        catch: FxCallFailure (@: outcome)
-            return: (-Event\failure; Event\events)
+        catch:
+            @: outcome
+            FxCallFailure:
+                return: (-Event\failure; Event\events)

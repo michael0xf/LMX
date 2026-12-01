@@ -1573,7 +1573,7 @@ its own: it takes the type of the place, and a literal the place cannot hold is 
 form `receiver: literal` the place is the receiver itself and the form is the check, so such a literal is given the
 type that holds it -- `int`, else `size_t` -- by the same form: `int: 4294967296U` reads as
 `int: size_t: 4294967296U`. The outer receiver receives a number of another type, and that is the run-time `convert`
-that `catch: convert ()` accepts -- as with a value of another type from a variable. The rewriting is done by the
+that `convert` in `catch` accepts -- as with a value of another type from a variable. The rewriting is done by the
 walk of the forms that say what they are by their shape (`lm_compiler_place_write_walk`), before anything is read for
 its meaning; the decision "does the literal fit" is moved from `lm_compiler_check_literal_kind` into
 `lm_compiler_literal_kind_fits`, one for both.

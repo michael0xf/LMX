@@ -203,6 +203,7 @@ MapSnapshotValidate:
             if: row\valueKind = 2 && MapTable\getInt(ids; row\targetId) = MapNil
                 if: externalItems = MapNil || MapTable\getInt(externalItems; row\targetId) = MapNil
                     throw: MapFailure("snapshot external Item reference")
+            ---
             i += 1
         # Cross-reference categories are checked before any destination write.
         i := 0
@@ -212,15 +213,18 @@ MapSnapshotValidate:
                 @: kind MapTable\getInt(kinds; row\scopeId)
                 if: \kind != 2
                     throw: MapFailure("item scope is not a scope")
+            ---
             if: row\kind != 1
                 @: owner MapTable\getInt(ids; row\ownerId)
                 @: category MapTable\getInt(kinds; row\ownerId)
                 if: \category != 1 || owner\kind != 1
                     throw: MapFailure("attribute owner is not a tag")
+            ---
             if: row\valueKind = 2
                 @: category MapTable\getInt(kinds; row\targetId)
                 if: category != MapNil && \category != 1
                     throw: MapFailure("Item reference targets non-Item")
+            ---
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
@@ -229,20 +233,24 @@ MapSnapshotValidate:
                 @: category MapTable\getInt(kinds; row\scopeId)
                 if: \category != 2
                     throw: MapFailure("anchor scope category")
+            ---
             if: row\childId != 0
                 @: category MapTable\getInt(kinds; row\childId)
                 if: \category != 2
                     throw: MapFailure("anchor child category")
+            ---
             if: row\spanId != 0
                 @: category MapTable\getInt(kinds; row\spanId)
                 @: span MapTable\getInt(ids; row\spanId)
                 if: \category != 1 || span\kind != 1
                     throw: MapFailure("anchor span category")
+            ---
             if: row\partnerId != 0
                 @: category MapTable\getInt(kinds; row\partnerId)
                 @: partner MapTable\getInt(ids; row\partnerId)
                 if: \category != 3 || partner\partnerId != row\id || partner\spanId != row\spanId || partner\scopeId != row\scopeId
                     throw: MapFailure("anchor pairing consistency")
+            ---
             i += 1
         return: 1
 
@@ -401,6 +409,7 @@ MapLegacyReaderEnd:
                 MapVector\remove(reader\opened; i)
                 MapLegacyRename\rename(tag)
                 return: tag
+        ---
         throw: MapFailure("unmatched legacy closing name")
 
 MapLegacyReaderText:

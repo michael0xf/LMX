@@ -155,24 +155,32 @@ FxReentryBracketCases:
         FxReentryBracketReset\run()
         FxReentryDeferredAround\around(acquire := FxReentryBracketAcquire\good; action := FxReentryBracketAction\good; probe := FxReentryBracketJournal)
         return: 0
-        catch: FxTypeToken ()
-            return: 1
+        catch:
+            FxTypeToken:
+                return: 1
+    ---
     acquireFailure:
         throws: copy(FxThrows\traversal)
         FxReentryBracketReset\run()
         FxAround\around(FxReentryBracketAcquire\fail; FxReentryBracketRelease\good; FxReentryBracketAction\good)
         return: 0
-        catch: FxCallFailure (@: outcome)
-            FxReentryBracketJournal\failure := outcome
-            return: 1
+        catch:
+            @: outcome
+            FxCallFailure:
+                FxReentryBracketJournal\failure := outcome
+                return: 1
+    ---
     actionFailure:
         throws: copy(FxThrows\traversal)
         FxReentryBracketReset\run()
         FxAround\around(FxReentryBracketAcquire\good; FxReentryBracketRelease\good; FxReentryBracketAction\fail)
         return: 0
-        catch: FxCallFailure (@: outcome)
-            FxReentryBracketJournal\failure := outcome
-            return: 1
+        catch:
+            @: outcome
+            FxCallFailure:
+                FxReentryBracketJournal\failure := outcome
+                return: 1
+    ---
     success:
         throws: copy(FxThrows\traversal)
         FxReentryBracketReset\run()
@@ -183,9 +191,12 @@ FxReentryBracketCases:
         FxReentryBracketReset\run()
         FxAround\around(FxReentryBracketAcquire\good; FxReentryBracketRelease\fail; FxReentryBracketAction\good)
         return: 0
-        catch: FxCallFailure (@: outcome)
-            FxReentryBracketJournal\failure := outcome
-            return: 1
+        catch:
+            @: outcome
+            FxCallFailure:
+                FxReentryBracketJournal\failure := outcome
+                return: 1
+    ---
     nestedAcquire:
         throws: copy(FxThrows\traversal)
         FxReentryBracketReset\run()

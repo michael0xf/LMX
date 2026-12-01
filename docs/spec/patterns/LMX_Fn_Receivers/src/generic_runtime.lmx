@@ -97,7 +97,7 @@ FxWrap:
             exitText := "return\n"
         []char: text FxConcat\concat(
             FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
-            "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
+            "catch:\n    @: outcome\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
         )
         @: engineInfo FxKernel\signature(subject := engine)
         @: escapingEngine FxFailureFilter\without(engineInfo\throws; "FxCallFailure")

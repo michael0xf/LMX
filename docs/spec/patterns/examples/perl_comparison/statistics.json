@@ -7,9 +7,9 @@
   "totals": {
     "client": {
       "LMX": {
-        "characters": 8792,
-        "nonwhitespace": 6281,
-        "nonblank_lines": 312
+        "characters": 8819,
+        "nonwhitespace": 6280,
+        "nonblank_lines": 314
       },
       "Perl": {
         "characters": 5202,
@@ -31,18 +31,18 @@
     }
   },
   "style_totals": {
-    "procedural": 10967,
-    "functional": 6281,
+    "procedural": 10965,
+    "functional": 6280,
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 48540,
-    "nonwhitespace": 31916,
+    "characters": 48553,
+    "nonwhitespace": 31919,
     "nonblank_lines": 1670
   },
   "unique_lmx_implementation": {
-    "characters": 77264,
-    "nonwhitespace": 50749,
+    "characters": 77277,
+    "nonwhitespace": 50752,
     "nonblank_lines": 2553
   },
   "rows": [
@@ -591,9 +591,9 @@
       "id": "P24",
       "title": "Освобождение ресурса при успехе и исключении",
       "language": "LMX",
-      "characters": 1117,
-      "nonwhitespace": 678,
-      "nonblank_lines": 45
+      "characters": 1144,
+      "nonwhitespace": 677,
+      "nonblank_lines": 47
     },
     {
       "scope": "client",
@@ -1449,11 +1449,11 @@
       "style": "procedural",
       "contract_id": "P23",
       "source_file": "source/lmx/procedural/P23.lm3",
-      "characters": 373,
-      "characters_with_whitespace": 640,
-      "nonblank_lines": 24,
-      "utf8_bytes": 640,
-      "sha256": "80f1c5094b95521c3142f159dbae401c7b5cebd582b9d62cb920289189a85b0f"
+      "characters": 372,
+      "characters_with_whitespace": 655,
+      "nonblank_lines": 25,
+      "utf8_bytes": 655,
+      "sha256": "79eebb762bb25792f210f89ee3b69e634128c298c265ac88754dd07eceb0c6af"
     },
     {
       "id": "P23",
@@ -1487,11 +1487,11 @@
       "style": "procedural",
       "contract_id": "P24",
       "source_file": "source/lmx/procedural/P24.lm3",
-      "characters": 800,
-      "characters_with_whitespace": 1304,
-      "nonblank_lines": 53,
-      "utf8_bytes": 1304,
-      "sha256": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e"
+      "characters": 799,
+      "characters_with_whitespace": 1319,
+      "nonblank_lines": 54,
+      "utf8_bytes": 1319,
+      "sha256": "8ef92608c1d5bbe8aafebe52e9da8236b7de892a80fa62465eb52e7df6334e5e"
     },
     {
       "id": "P24",
@@ -1500,11 +1500,11 @@
       "style": "functional",
       "contract_id": "P24",
       "source_file": "source/lmx/P24.lm3",
-      "characters": 678,
-      "characters_with_whitespace": 1117,
-      "nonblank_lines": 45,
-      "utf8_bytes": 1117,
-      "sha256": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f"
+      "characters": 677,
+      "characters_with_whitespace": 1144,
+      "nonblank_lines": 47,
+      "utf8_bytes": 1144,
+      "sha256": "c746d5e24c0cd9d7ce27aff02f6162b3f43c90d1e8220889acd51310b9066438"
     },
     {
       "id": "P24",

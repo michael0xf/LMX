@@ -1032,9 +1032,9 @@
     {
       "name": "FxWrap",
       "source": "../../LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
-      "characters": 1192,
-      "nonwhitespace": 898,
+      "sha256": "c07a967deacfad0844b45d87070a0bfc0b00f226294fff71e99370725932de2f",
+      "characters": 1205,
+      "nonwhitespace": 901,
       "nonblank_lines": 27
     },
     {
@@ -1672,13 +1672,13 @@
   ],
   "unique_definitions": 171,
   "unique_lmx_total": {
-    "characters": 77264,
-    "nonwhitespace": 50749,
+    "characters": 77277,
+    "nonwhitespace": 50752,
     "nonblank_lines": 2553
   },
   "shared_not_in_primary": {
-    "characters": 48540,
-    "nonwhitespace": 31916,
+    "characters": 48553,
+    "nonwhitespace": 31919,
     "nonblank_lines": 1670
   },
   "unpaired_functions": [

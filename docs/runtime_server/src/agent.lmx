@@ -38,8 +38,10 @@ LmxServerAgentJob:
                 ModelDelivery\undelivered()
             unanswered:
                 ModelDelivery\unanswered()
-            catch: LmxServerPortFailure (@: cause)
-                PortFailure\model(cause := cause)
+            catch:
+                @: cause
+                LmxServerPortFailure:
+                    PortFailure\model(cause := cause)
     ---
     OnModel:
         @LmxServerModelAnswer: answer
@@ -67,8 +69,10 @@ LmxServerAgentJob:
                     CommandDelivery\undelivered()
                 unanswered:
                     CommandDelivery\unanswered()
-                catch: LmxServerPortFailure (@: cause)
-                    PortFailure\command(cause := cause)
+                catch:
+                    @: cause
+                    LmxServerPortFailure:
+                        PortFailure\command(cause := cause)
     ---
     OnReceipt:
         @LmxServerReceipt: receipt

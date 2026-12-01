@@ -1,0 +1,23 @@
+L2:
+    include: "<stdlib.h>"
+    lm_test_letters:
+        return: @char
+        run:
+            return: "ABC"
+    ---
+    external:
+        main:
+            return: int
+            run:
+                @char: name "PATH"
+                if: lm_test_letters\run()[0] != 'A'
+                    return: 1
+                if: lm_test_letters\run()[2] != 'C'
+                    return: 2
+                if: c.getenv(name) = 0
+                    return: 0
+                if: c.getenv(name)[0] = '0'
+                    return: 3
+                return: 0
+    end: external
+end: L2

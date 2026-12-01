@@ -7,10 +7,10 @@
     "sha256": "f1d4cc5c7068de5f7d05d5a2cd74a40efc75746100a06f48bb5b0d0c145ff27e"
   },
   "final_depth_notation": ".(expression)op; .( starts an operator/function modifier before decimal/layout consumption",
-  "dynamic_type_postfix": {
+  "dynamic_type_prefix": {
     "forms": [
-      "T[](N)",
-      "T@(N)"
+      "[](N)T",
+      "@(N)T"
     ],
     "scope": "DOC_SPEC_ADDITION_ONLY",
     "production_acceptance": "NOT_RUN"

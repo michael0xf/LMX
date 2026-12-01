@@ -62,8 +62,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 501 | 779 | 32 |
-| LMX — функциональный | 793 | 1159 | 45 |
+| LMX — процедурный | 500 | 806 | 34 |
+| LMX — функциональный | 792 | 1186 | 47 |
 | Common Lisp / SBCL | 532 | 881 | 19 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -104,11 +104,13 @@ Example:
         Event\events := 0
         int: result Work\use(mode)
         return: (result; Event\events)
-        catch: ResourceFailure (int: phase)
-            return: (-phase; Event\events)
+        catch:
+            int: phase
+            ResourceFailure:
+                return: (-phase; Event\events)
 ```
 
-[Полный исходник](source/lmx/procedural/S22.lm3). 501 непробельных символов; 32 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S22.lm3). 500 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -161,11 +163,13 @@ Example:
         Event\events := 0
         int: result \bracket(partial(Acquire\open; (mode)); partial(Release\close; (mode)); partial(Action\use; (mode)))
         return: (result; Event\events)
-        catch: FxCallFailure (@: outcome)
-            return: (-Event\failure; Event\events)
+        catch:
+            @: outcome
+            FxCallFailure:
+                return: (-Event\failure; Event\events)
 ```
 
-[Полный исходник](source/lmx/S22.lm3). 793 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S22.lm3). 792 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

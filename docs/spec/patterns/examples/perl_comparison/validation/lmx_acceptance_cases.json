@@ -4,8 +4,8 @@
   "cases": [
     {
       "id": "S01",
-      "input": "empty dense int[]",
-      "expected": "fresh int[] with length zero; comparator is not called",
+      "input": "empty dense []int",
+      "expected": "fresh []int with length zero; comparator is not called",
       "lmx_operation_phase": "after_root_startup"
     },
     {
@@ -22,8 +22,8 @@
     },
     {
       "id": "S04",
-      "input": "char[] and an ordering comparator over char",
-      "expected": "fresh char[] preserving the complete character profile",
+      "input": "[]char and an ordering comparator over char",
+      "expected": "fresh []char preserving the complete character profile",
       "lmx_operation_phase": "after_root_startup"
     },
     {
@@ -104,7 +104,7 @@
     {
       "id": "P17_DIRECT_MATCH_TEXT",
       "input": "collect eachMatch over empty/nonempty ASCII text, then map matchedValue.",
-      "expected": "Stop terminates only the producer; direct Match and char[] results are retained as complete records with valid arena lifetime.",
+      "expected": "Stop terminates only the producer; direct Match and []char results are retained as complete records with valid arena lifetime.",
       "runtime_status": "NOT_RUN",
       "lmx_operation_phase": "after_root_startup"
     },

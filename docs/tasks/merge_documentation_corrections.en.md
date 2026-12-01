@@ -1,6 +1,6 @@
 # Composition and graph-copying requirements
 
-> **Historical notes · 27 November 2026.** References to `fn` signature comparison describe the earlier spelling. The named signature is now `Name :: DATA`. Whole and expanded argument forms are selected before effects. [Current references](README.md#standalone-status)
+> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 **Status:** applied documentation requirement, reconciled with the 2026-11-21
 [field-stream requirements](LMX_Fable_TZ_Import_Copy_Merge_Field_Streams_2026-11-21.md).

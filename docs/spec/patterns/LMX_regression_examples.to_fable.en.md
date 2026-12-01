@@ -519,8 +519,10 @@ cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 stream:
@@ -1644,8 +1646,9 @@ FailureCheck:
     check:
         candidate()
         return: 0
-        catch: NoSample ()
-            return: 1
+        catch:
+            NoSample:
+                return: 1
 ```
 `FailureCheck\check(candidate := UnavailableSensor\read)` returns **1**. Replacing the candidate by `UnavailableSensor\zero` returns **0**: a normal return is not the expected failure. A different declared failure is not silently treated as success; test it through the normal failure/exit contract.
 
@@ -1767,8 +1770,10 @@ LoopTools:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 ```
 **Entry:** `EvenSamples\demo()` → **6**, on repeated runs as well. Three body executions receive 0, 1, 2 before doubling; final stored `position=3`, `requests=4`, including the exhaustion call. Passing the declaration must not eagerly execute `next`. **Basis:** [P1] §1; declaration-argument directive §3.
@@ -1989,8 +1994,10 @@ Summing:
         int: result 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
-        catch: NoAction ()
-            result := -1
+        catch:
+            NoAction:
+                result := -1
+        ---
         return: result
 ```
 **Entry:** `Summing\demo()` → **15**, from 6 + 9. In a separate negative fixture remove only `Summing\on_number`; the same entry then returns **−1** through the lexical `NoAction` fallback, without substituting `on_pair`. **Basis:** [P1] §9.

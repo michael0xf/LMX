@@ -1,23 +1,6 @@
-# Проверки новой политики dynamic — ожидают production runtime
+# Dynamic binding source mirrors
 
-Ревизия: **2026-11-29**. Парсер, транслятор и runtime: **NOT_RUN**.
-
-**Уточнение 30 ноября:** исходные четыре state-правки со старой исполняемой
-оболочкой сохранены побайтно в
-[history/call_data_revision_2026-11-30](../history/call_data_revision_2026-11-30/README.md).
-Их современные DATA/CODE counterpart и полный разбор всех 67 старых L2
-источников находятся в [current/migration.json](../current/migration.json).
-Сохранение общего DATA и отдельных CODE-локалов проверяется
-[отдельным набором](../current/data_frames/README.md). Статусы новой
-production проверки по-прежнему NOT_RUN.
-
-В [expectations.pending.json](expectations.pending.json) зафиксированы
-18 наблюдений по десяти точным копиям примеров документации, семь проверок
-позиции объявления/сигнатуры и четыре исправленных L2 fixture. Это ожидаемое
-поведение, а не результат исполнения и не новый формат существующего runner.
-Исходники находятся в [текущем корпусе P0](../../parser/current/dynamic_binding/);
-один и тот же LMX текст предназначен для разбора и последующей семантической
-проверки. Второй парсер или эмулятор связывания не вводится.
+Current canonical fixtures and pending observations remain selected by expectations.pending.json. Earlier source identities are recorded in ../history/binding_revision_2026-11-29/manifest.json; obsolete source bodies have been removed and replaced by structural current counterparts.
 
 ## Что проверяется
 

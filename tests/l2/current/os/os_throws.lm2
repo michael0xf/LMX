@@ -36,8 +36,10 @@ OsCase:
         int: got 0
         ---
             got := Check\run(0 - 5)
-            catch: Bad (int: value)
-                got := value + 2
+            catch:
+                int: value
+                Bad:
+                    got := value + 2
         ---
         return: got
 end: OsCase

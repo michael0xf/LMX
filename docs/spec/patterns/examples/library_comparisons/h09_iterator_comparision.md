@@ -21,8 +21,10 @@ Cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 ```
 
@@ -105,9 +107,9 @@ whileJust next body = iterateUntilStop (convert <$> next) body
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| Primary complete Cycles helper | 73 | 9 | 159 |
+| Primary complete Cycles helper | 75 | 11 | 193 |
 | Optional adapter entry | 343 | 16 | 541 |
-| Optional adapter and all reachable LMX roots | 13388 | 728 | 20530 |
+| Optional adapter and all reachable LMX roots | 13391 | 728 | 20543 |
 | Complete Haskell comparison module | 644 | 19 | 830 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

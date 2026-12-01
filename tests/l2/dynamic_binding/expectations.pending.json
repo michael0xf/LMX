@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-29",
+  "revision": "2026-12-01",
   "kind": "pending_semantic_expectations_not_runner_configuration",
   "production_parser": "NOT_RUN",
   "production_translator": "NOT_RUN",
@@ -9,7 +9,7 @@
   "negative_runtime_observations": 2,
   "parser_inputs": "tests/parser/current/dynamic_binding/pending.json",
   "source_of_rules": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
-  "execution_rule": "The ten mirrored sources are DATA fragments, not complete launch programs. An already running ordinary R0 or reached handler obtains the described data and dependencies through the normal mechanisms and makes the exact ordinary LMX calls listed here. Metadata entrypoint does not authorize skipping root startup, inventing Main/host entry, or introducing a loader/parser/binder model. Use the existing production pipeline. The four revised legacy L2 fixtures require full current-norm structural migration before claiming modern execution; their explicit State change alone does not perform it.",
+  "execution_rule": "The ten mirrored sources are DATA fragments, not complete launch programs. An already running ordinary R0 or reached handler obtains the described data and dependencies through the normal mechanisms and makes the exact ordinary LMX calls listed here. Metadata entrypoint does not authorize skipping root startup, inventing Main/host entry, or introducing a loader/parser/binder model. Use the existing production pipeline. The four revised L2 fixtures select the current structural DATA/CODE sources and their explicit ordinary CODE calls after normal R0/setup. Removed source identities are retained only under retired_origin. Production observation remains NOT_RUN.",
   "runtime_modes_required": [
     "interpreter",
     "native",
@@ -506,8 +506,8 @@
   ],
   "revised_l2_fixtures": [
     {
-      "source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
-      "invocation": "existing suite/smoke entry protocol",
+      "source": "tests/l2/current/os/os_walk_values.lm2",
+      "invocation": "OsCase\\run()",
       "expected_by_branch": {
         "win": 7,
         "default": 8
@@ -518,16 +518,26 @@
       ],
       "invariant": "Own last remains local; both results are also written through explicit State actual. The caller observes the same result by State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
-      "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
-      "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED",
-      "original_source_path": "tests/l2/os/os_walk_values.lm2",
-      "current_counterpart": "tests/l2/current/os/os_walk_values.lm2"
+      "sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os/os_walk_values.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os/os_walk_values.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
+        "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      }
     },
     {
-      "source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
-      "invocation": "existing negative-control entry protocol",
+      "source": "tests/l2/current/os/os_walk_values_const.lm2",
+      "invocation": "OsCase\\run()",
       "expected_by_branch": {
         "win": 82,
         "default": 8
@@ -538,16 +548,26 @@
       ],
       "invariant": "Intentional constant result survives the state rewrite: win second call=47 fails the nonconstant-result check; it is not repaired into a positive test.",
       "production_runtime": "NOT_RUN",
-      "sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
-      "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
-      "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED",
-      "original_source_path": "tests/l2/os/os_walk_values_const.lm2",
-      "current_counterpart": "tests/l2/current/os/os_walk_values_const.lm2"
+      "sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os/os_walk_values_const.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os/os_walk_values_const.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
+        "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      }
     },
     {
-      "source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
-      "invocation": "existing twins row",
+      "source": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "invocation": "OsTwin\\run()",
       "expected_by_branch": {
         "win": 7,
         "default": 8
@@ -558,16 +578,26 @@
       ],
       "invariant": "Selected os method writes the explicitly passed State; the root reads State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
-      "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
-      "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED",
-      "original_source_path": "tests/l2/os_twins/root_path_read_os.lm2",
-      "current_counterpart": "tests/l2/current/os_twins/root_path_read_os.lm2"
+      "sha256": "e43f8bf99d61961081ea807be55c7a2071e8f7ba2991d921e21eddbb6faaa483",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os_twins/root_path_read_os.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
+        "original_sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      }
     },
     {
-      "source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
-      "invocation": "existing twins row",
+      "source": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "invocation": "OsTwin\\run()",
       "expected_by_branch": {
         "all": 7
       },
@@ -577,12 +607,22 @@
       ],
       "invariant": "Unit twin has the same explicit state contract; there is no automatic callee-local publication.",
       "production_runtime": "NOT_RUN",
-      "sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
-      "source_format": "LEGACY_FN_DATA_NOT_MIGRATED",
-      "change_scope": "Explicit state transport only within the old fn/formal/result/colon-write/sendMessage fixture shape",
-      "current_language_norm_compliance": "NOT_ESTABLISHED",
-      "original_source_path": "tests/l2/os_twins/root_path_read_unit.lm2",
-      "current_counterpart": "tests/l2/current/os_twins/root_path_read_unit.lm2"
+      "sha256": "c0c2f58c0c17f95567e371abb87fe3a1d038296c4013acedbd9206b56404c51e",
+      "source_format": "STRUCTURAL_DATA_CODE",
+      "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
+      "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "source_role": "DATA_FRAGMENT",
+      "execution_rule": "Ordinary call OsTwin\\run() only after normal R0/setup has admitted this DATA; no host entrypoint inferred from name.",
+      "production_parser": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "retired_origin": {
+        "status": "REMOVED_OBSOLETE_SYNTAX",
+        "original_path": "tests/l2/os_twins/root_path_read_unit.lm2",
+        "removed_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
+        "original_sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
+        "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
+      }
     }
   ],
   "old_expectations_status": "Preserved TSV expected result 7 remains a win-target expectation for the os twins/smoke rows, not a universal branch result. Pending branch-specific expectations above expose default=8. The constant control win=82 must remain a controlled failure of the original positive witness.",
@@ -600,6 +640,6 @@
   "followup_2026_11_30": {
     "current_migration": "tests/l2/current/migration.json",
     "data_frame_cohort": "tests/l2/current/data_frames/expectations.pending.json",
-    "note": "The four revised_l2_fixtures below are now explicitly historical records with unchanged source hashes. Modern replacements and their NOT_RUN expectations live in current; old receipts are not applied to them."
+    "note": "The four revised_l2_fixtures now select existing current structural sources with current SHA-256 values. Removed source paths and original hashes are isolated in retired_origin; old receipts are not applied to the current inputs."
   }
 }

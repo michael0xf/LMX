@@ -28,7 +28,7 @@ merge задаёт limit в модельном слоте отдельного �
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 373 | 640 | 24 |
+| LMX процедурный | 372 | 655 | 25 |
 | LMX функциональный | 247 | 445 | 19 |
 | Perl | <span style="color:#176233"><u>242</u></span> | 346 | 16 |
 
@@ -62,11 +62,12 @@ Example:
         while: 1
             int: value source\Next\next()
             FxSeqPush\append(out; (value record))
-        catch: Stop()
-            return: out
+        catch:
+            Stop:
+                return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P23.lm3). 373 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P23.lm3). 372 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

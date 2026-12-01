@@ -12,5 +12,6 @@ FailureCheck:
     check:
         candidate()
         return: 0
-        catch: NoSample ()
-            return: 1
+        catch:
+            NoSample:
+                return: 1

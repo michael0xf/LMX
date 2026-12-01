@@ -26,8 +26,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 800 | 1304 | 53 |
-| LMX функциональный | 678 | 1117 | 45 |
+| LMX процедурный | 799 | 1319 | 54 |
+| LMX функциональный | 677 | 1144 | 47 |
 | Perl | <span style="color:#176233"><u>365</u></span> | 521 | 18 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -91,11 +91,12 @@ Example:
         Trace\events := 0
         int: value Use\run()
         return: (value; Trace\events)
-        catch: ResourceFailure()
-            return: (0; Trace\events)
+        catch:
+            ResourceFailure:
+                return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/procedural/P24.lm3). 800 непробельных символов; 53 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P24.lm3). 799 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -145,11 +146,13 @@ Example:
         Trace\events := 0
         int: value \bracket(Trace\Acquire\open; Trace\Release\close; Trace\Action\use)
         return: (value; Trace\events)
-        catch: FxCallFailure (@: failure)
-            return: (0; Trace\events)
+        catch:
+            @: failure
+            FxCallFailure:
+                return: (0; Trace\events)
 ```
 
-[Полный исходник](source/lmx/P24.lm3). 678 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P24.lm3). 677 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

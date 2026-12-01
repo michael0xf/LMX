@@ -24,5 +24,6 @@ SqrtExampleClient:
     return: double
     run:
         return: mathExample\sqrt(9.0)
-        catch: NumericDomain ()
-            return: -1.0
+        catch:
+            NumericDomain:
+                return: -1.0

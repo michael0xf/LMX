@@ -1,6 +1,6 @@
 # LMX / Haskell
 
-Редакция 30 ноября 2026 года. Полные размеры листингов.
+Редакция 1 декабря 2026 года. Полные размеры листингов.
 
 ## LMX / Haskell
 
@@ -16,7 +16,7 @@
 | H06 | Order of two composed computations | 223 | 167 | <span style="color:#176233"><u>67</u></span> | Полная пара |
 | H07 | Prepared value versus raw source occurrence | 354 | 354 | 582 | Аналогия |
 | H08 | Owned formal copy versus caller place | 134 | 134 | 285 | Аналогия |
-| H09 | Finite iterator with a live declaration and body | 285 | 285 | 569 | Аналогия |
+| H09 | Finite iterator with a live declaration and body | 287 | 287 | 569 | Аналогия |
 | R01 | Merge an existing record and add a field | 184 | 183 | 293 | Аналогия |
 | R02 | Copy a field stream into group assignment | 93 | 93 | 192 | Аналогия |
 | R03 | Imported parent identity versus copied parent identity | 226 | 226 | 568 | Аналогия |
@@ -28,11 +28,11 @@
 | A01 | Shared structural slots and replacement field identity | 126 | 126 | 486 | Аналогия |
 | V02 | Whole ASCII ticket-code predicate | 226 | 160 | <span style="color:#176233"><u>146</u></span> | Полная пара |
 | V03 | Inject a read dependency and check interaction counts | 327 | <span style="color:#176233"><u>317</u></span> | 459 | Полная пара |
-| V04 | Distinguish a named failure from a numeric result | <span style="color:#176233"><u>160</u></span> | <span style="color:#176233"><u>160</u></span> | 257 | Полная пара |
+| V04 | Distinguish a named failure from a numeric result | <span style="color:#176233"><u>159</u></span> | <span style="color:#176233"><u>159</u></span> | 257 | Полная пара |
 | V05 | Command/read integration check and fault modes | <span style="color:#176233"><u>596</u></span> | <span style="color:#176233"><u>596</u></span> | 885 | Полная пара |
 | M01 | Serial state updates at one Message owner | <span style="color:#176233"><u>93</u></span> | <span style="color:#176233"><u>93</u></span> | 425 | Полная пара |
 | M05 | Void Message procedure without a fabricated reply | 49 | 49 | 289 | Аналогия |
-| Итого | — | 2576 | <span style="color:#176233"><u>2128</u></span> | 2794 | — |
+| Итого | — | 2575 | <span style="color:#176233"><u>2127</u></span> | 2794 | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -49,10 +49,10 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
 | H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| H03 | partial | 15678 | <span style="color:#176233"><u>699</u></span> |
-| H06 | compose | 13825 | <span style="color:#176233"><u>389</u></span> |
-| H07 | lazy, once | 14048 | <span style="color:#176233"><u>1309</u></span> |
-| H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
+| H03 | partial | 15681 | <span style="color:#176233"><u>699</u></span> |
+| H06 | compose | 13828 | <span style="color:#176233"><u>389</u></span> |
+| H07 | lazy, once | 14051 | <span style="color:#176233"><u>1309</u></span> |
+| H09 | Cycles\iterate | <span style="color:#176233"><u>75</u></span> | 644 |
 | V02 | between | <span style="color:#176233"><u>251</u></span> | 315 |
 | R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |
 

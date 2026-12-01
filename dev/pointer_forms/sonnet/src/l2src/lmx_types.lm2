@@ -20,6 +20,14 @@
 # three indexes are the module's heap storage, as the address -> name rows of LmxGraph and the tables of LmxIds are;
 # they move into the graph together with those tables (plan #one-graph-plan, the end state).
 #
+# A TypeRef is the address of a canonical immutable system description (TYPE_DECLARATION_FORMS section 8). It is a base
+# -- a row, c.X or absence description, any (0, only under a pointer), a Structure model, or a written group -- or one
+# constructor over an element, any complete description: a pointer of a depth, or an Array of ordered axes. Equal
+# requirements are interned by constructor, count, extents and canonical element, each in its own sealed arena
+# (LmxTypeRefRow); the int codes above are not types and this part never uses them. A model's description is chosen by
+# the model's address: its row is counted by the model's arena (type_rows_count), keeps the model alive as a code row
+# does, and leaves with it, with every row composed over it.
+#
 # A machine module (L2 section 20): each function has a direct C-compatible entry. Its header, lmx_types.h.lm1 -- the
 # constructors, the records LmxTypeRow and LmxTypes and the prototypes of the twelve exports -- and its state unit are
 # written by L3 code of the recipe (decl_types, decl_types_state, tools/build.lm2), so modules translated before it
@@ -816,6 +824,7 @@ fn: lmx_types_bootstrap_references (c.LmxTypes@: ctx) int
         c.lmx_pool_seal(pool)
         pool := pool\next
     ---
+    ctx\open_axis := (cast: (size_t) -1)
     ctx\int_type_ref := int_type
     ctx\int_array_type_ref := array_type
     ctx\char_type_ref := char_type
@@ -953,82 +962,137 @@ fn: lmx_types_row_of (c.Lmx@: description) size_t
     lmx_types_leave()
     return: found
 
-# One immutable requirement, keyed by base, address depth and ordered axes.
-# An axis equal to SIZE_MAX is unspecified.
-fn: lmx_types_composed_row (c.LmxTypes@: ctx; int: base; size_t: depth; const: (size_t@: axes); size_t: rank; c.Lmx@: element) c.LmxTypeRefRow@
-    c.LmxTypeRefRow@: row ctx\type_refs
-    size_t: width rank * c.sizeof(c.size_t)
-    while: row != 0
-        if: row\base = base && row\depth = depth && row\rank = rank && (rank = 0U || c.memcmp((cast: (const: @) row\axes), (cast: (const: @) axes), width) = 0)
-            return: row
-        ---
+# ---- The recursive TypeRef (FABLE-OPUS-POINTER-FORMS-20261201-01; DESIGN-TYPE-CONSUMER section 3) --------------------
+
+# The canonical description of an element: a row, c.X or absence description of the family stands for the canonical
+# description of its field set (its field 3), so that @u8 and @uint8 are one requirement; any other is canonical itself.
+# Under the gate.
+fn: lmx_types_element_of (@c.LmxTypes: ctx; @c.Lmx: description) @(c.Lmx)
+    if: description = 0 || ctx\type_arena = 0
+        return: description
+    ---
+    if: c.lmx_range_classify((cast: (@c.LmxArena) ctx\type_arena), (cast: (@) description)) != c.LMX_KIND_STRUCT
+        return: description
+    ---
+    if: lmx_types_field_row(ctx, description) = c.lmx_primitive_profile_count
+        return: description
+    ---
+    return: lmx_types_canonical_of(description)
+end: lmx_types_element_of
+
+# The row of a composed, model or group description, or 0. Under the gate.
+fn: lmx_types_ref_of (@c.LmxTypes: ctx; @c.Lmx: description) @(c.LmxTypeRefRow)
+    @c.LmxTypeRefRow: row ctx\type_refs
+    while: row != 0 && row\description != description
         row := row\next
     ---
-    row := (cast: (c.LmxTypeRefRow@) c.calloc(1U, c.sizeof(c.LmxTypeRefRow) + width))
-    if: row = 0
-        return: 0
-    ---
-    c.LmxArena@: owned (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
-    if: owned = 0 || c.lmx_arena_open(owned) != 0
-        c.free((cast: (@) owned))
-        c.free((cast: (@) row))
-        return: 0
-    ---
-    c.Lmx@: description lmx_types_composed_description(owned, depth, axes, rank, element)
-    if: description = 0
-        c.lmx_arena_release(owned)
-        c.free((cast: (@) owned))
-        c.free((cast: (@) row))
-        return: 0
-    ---
-    c.LmxPool@: pool (cast: (c.LmxPool@) owned\arrays)
-    while: pool != 0
-        c.lmx_pool_seal(pool)
-        pool := pool\next
-    ---
-    row\axes := (cast: (size_t@) (row + 1U))
-    if: rank != 0U
-        c.memcpy((cast: (@) row\axes), (cast: (const: @) axes), width)
-    ---
-    row\arena := owned
-    row\description := description
-    row\rank := rank
-    row\depth := depth
-    row\base := base
-    row\next := ctx\type_refs
-    ctx\type_refs := row
     return: row
-end: lmx_types_composed_row
+end: lmx_types_ref_of
 
-fn: lmx_types_composed_description (c.LmxArena@: arena; size_t: depth; const: (size_t@: axes); size_t: rank; c.Lmx@: element) c.Lmx@
-    char@: label "@"
-    size_t: width 1U
-    size_t: count 2U
-    if: rank != 0U
-        label := "Array"
-        width := 5U
-        count := 3U + rank
-    else:
-        if: element != 0
-            count := 3U
-        ---
+# The flat base of an element: LMX_TYPE_NONE for any, LMX_TYPE_INT or LMX_TYPE_CHAR for the canonical int or char
+# description, -1 for any other. Under the gate.
+fn: lmx_types_flat_base (@c.LmxTypes: ctx; @c.Lmx: element) int
+    @c.Lmx: under 0
+    if: element = 0
+        return: c.LMX_TYPE_NONE
     ---
-    c.Lmx@: description (cast: (c.Lmx@) c.lmx_arena_take(arena, c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, 0 - c.LMX_TYPE_STRUCT))
-    c.Lmx@: name (cast: (c.Lmx@) c.lmx_arena_take(arena, c.sizeof(c.Lmx), c.LMX_KIND_ARRAY, 0 - c.LMX_TYPE_ARRAY_OF_CHAR))
-    @: bytes void c.lmx_arena_take_n(arena, c.sizeof(c.char), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_CHAR, width)
-    size_t@: number (cast: (size_t@) c.lmx_arena_take(arena, c.sizeof(c.size_t), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_SIZE_T))
-    if: description = 0 || name = 0 || bytes = 0 || number = 0 || c.lmx_arena_refs_open_owned(arena, description, count) != 0
+    under := lmx_types_element_of(ctx, element)
+    if: under = lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\int_type_ref))
+        return: c.LMX_TYPE_INT
+    ---
+    if: under = lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\char_type_ref))
+        return: c.LMX_TYPE_CHAR
+    ---
+    return: 0 - 1
+end: lmx_types_flat_base
+
+# Make a description and everything under it visible to arena: a family description through the family's arena, a
+# composed, model or group one through its own, then its element or members. A model row's model lies in the consumer
+# already. 0, or 1 when an import fails. Under the gate.
+fn: lmx_types_ref_visible (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: description) int
+    @c.LmxTypeRefRow: row 0
+    @@c.Lmx: members 0
+    size_t: i 0U
+    if: description = 0
         return: 0
     ---
-    c.memcpy(bytes, (cast: (const: @) label), width)
-    c.VoidArray@: text @ name\array
-    text\size := width
-    text\data := bytes
-    name\parent := description
-    c.VoidArray@: fields @ description\array
-    @@: slots void (cast: (@@) fields\data)
+    row := lmx_types_ref_of(ctx, description)
+    if: row = 0
+        if: c.lmx_range_classify(arena, (cast: (@) description)) != c.LMX_KIND_STRUCT && c.lmx_range_import(arena, (cast: (@c.LmxArena) ctx\type_arena)) != 0
+            return: 1
+        ---
+        return: 0
+    ---
+    if: c.lmx_range_classify(arena, (cast: (@) description)) != c.LMX_KIND_STRUCT && c.lmx_range_import(arena, (cast: (@c.LmxArena) row\arena)) != 0
+        return: 1
+    ---
+    if: row\ctor = c.LMX_TYPE_CTOR_MODEL
+        return: 0
+    ---
+    if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\element)) != 0
+        return: 1
+    ---
+    members := (cast: (@@c.Lmx) row\members)
+    while: members != 0 && i < row\rank
+        if: lmx_types_ref_visible(ctx, arena, members[i]) != 0
+            return: 1
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: lmx_types_ref_visible
+
+# The description of one row: ["@", depth, element?], ["Array", element, rank, extent...] (an unspecified extent is an
+# empty slot), ["model", model] or ["group", member...]. 0 without memory.
+fn: lmx_types_ref_description (@c.LmxArena: arena; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element; @@c.Lmx: members) @(c.Lmx)
+    @char: label "@"
+    size_t: count 2U
+    size_t: i 0U
+    @c.Lmx: description 0
+    @c.Lmx: name 0
+    @@: slots 0
+    @size_t: number 0
+    if: ctor = c.LMX_TYPE_CTOR_ARRAY
+        label := "Array"
+        count := 3U + rank
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_POINTER && element != 0
+        count := 3U
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_MODEL
+        label := "model"
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_GROUP
+        label := "group"
+        count := 1U + rank
+    ---
+    description := (cast: (@c.Lmx) c.lmx_arena_take(arena, c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, 0 - c.LMX_TYPE_STRUCT))
+    if: description = 0 || c.lmx_arena_refs_open_owned(arena, description, count) != 0
+        return: 0
+    ---
+    name := lmx_types_text(arena, description, label, c.strlen(label))
+    if: name = 0
+        return: 0
+    ---
+    @c.VoidArray: fields @ description\array
+    slots := (cast: (@@) fields\data)
     slots[0] := (cast: (@) name)
-    if: rank = 0U
+    if: ctor = c.LMX_TYPE_CTOR_MODEL
+        slots[1] := (cast: (@) element)
+        return: description
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_GROUP
+        while: i < rank
+            slots[1U + i] := (cast: (@) members[i])
+            i := i + 1U
+        ---
+        return: description
+    ---
+    number := (cast: (@size_t) c.lmx_arena_take(arena, c.sizeof(c.size_t), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_SIZE_T))
+    if: number = 0
+        return: 0
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_POINTER
         number[0] := depth
         slots[1] := (cast: (@) number)
         if: element != 0
@@ -1039,10 +1103,9 @@ fn: lmx_types_composed_description (c.LmxArena@: arena; size_t: depth; const: (s
     number[0] := rank
     slots[1] := (cast: (@) element)
     slots[2] := (cast: (@) number)
-    size_t: i 0U
     while: i < rank
         if: axes[i] != (cast: (size_t) -1)
-            number := (cast: (size_t@) c.lmx_arena_take(arena, c.sizeof(c.size_t), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_SIZE_T))
+            number := (cast: (@size_t) c.lmx_arena_take(arena, c.sizeof(c.size_t), c.LMX_KIND_PRIMITIVE, 0 - c.LMX_TYPE_SIZE_T))
             if: number = 0
                 return: 0
             ---
@@ -1052,8 +1115,483 @@ fn: lmx_types_composed_description (c.LmxArena@: arena; size_t: depth; const: (s
         i := i + 1U
     ---
     return: description
-end: lmx_types_composed_description
+end: lmx_types_ref_description
 
+# One immutable requirement, keyed by its constructor, its count -- a pointer's depth, an Array's rank, a group's
+# member count --, an Array's ordered extents (SIZE_MAX: unspecified), its canonical element (a model row: the model;
+# 0: any) and a group's canonical members; its description in a sealed arena of its own. Under the gate. 0 without memory.
+fn: lmx_types_ref_intern (@c.LmxTypes: ctx; int: ctor; size_t: depth; const: (@size_t: axes); size_t: rank; @c.Lmx: element; @@c.Lmx: members) @(c.LmxTypeRefRow)
+    @c.LmxTypeRefRow: row ctx\type_refs
+    size_t: axes_width 0U
+    size_t: members_width 0U
+    @c.LmxArena: owned 0
+    @c.Lmx: description 0
+    @c.LmxPool: pool 0
+    if: ctor = c.LMX_TYPE_CTOR_ARRAY
+        axes_width := rank * c.sizeof(c.size_t)
+    ---
+    if: ctor = c.LMX_TYPE_CTOR_GROUP
+        members_width := rank * sizeof(@)
+    ---
+    while: row != 0
+        if: row\ctor = ctor && row\depth = depth && row\rank = rank && (cast: (@) row\element) = (cast: (@) element)
+            if: (axes_width = 0U || c.memcmp((cast: (const: @) row\axes), (cast: (const: @) axes), axes_width) = 0) && (members_width = 0U || c.memcmp((cast: (const: @) row\members), (cast: (const: @) members), members_width) = 0)
+                return: row
+            ---
+        ---
+        row := row\next
+    ---
+    row := (cast: (@c.LmxTypeRefRow) c.calloc(1U, c.sizeof(c.LmxTypeRefRow) + axes_width + members_width))
+    if: row = 0
+        return: 0
+    ---
+    owned := (cast: (@c.LmxArena) c.calloc(1U, c.sizeof(c.LmxArena)))
+    if: owned = 0 || c.lmx_arena_open(owned) != 0
+        c.free((cast: (@) owned))
+        c.free((cast: (@) row))
+        return: 0
+    ---
+    description := lmx_types_ref_description(owned, ctor, depth, axes, rank, element, members)
+    if: description = 0
+        c.lmx_arena_release(owned)
+        c.free((cast: (@) owned))
+        c.free((cast: (@) row))
+        return: 0
+    ---
+    pool := (cast: (@c.LmxPool) owned\arrays)
+    while: pool != 0
+        c.lmx_pool_seal(pool)
+        pool := pool\next
+    ---
+    row\axes := (cast: (@size_t) (row + 1U))
+    if: axes_width != 0U
+        c.memcpy((cast: (@) row\axes), (cast: (const: @) axes), axes_width)
+    ---
+    row\members := 0
+    if: members_width != 0U
+        row\members := (cast: (@@c.Lmx) ((cast: (@char) (row + 1U)) + axes_width))
+        c.memcpy((cast: (@) row\members), (cast: (const: @) members), members_width)
+    ---
+    row\arena := owned
+    row\description := description
+    row\ctor := ctor
+    row\depth := depth
+    row\rank := rank
+    row\element := element
+    row\holder := 0
+    row\since := 0
+    row\next := ctx\type_refs
+    ctx\type_refs := row
+    return: row
+end: lmx_types_ref_intern
+
+# Pointer(depth, element) over the canonical element, any (0) included. Consecutive pointers are one level: a pointer
+# over a pointer adds the depths. Depth 0 is the element itself. Made visible to arena. Under the gate. 0 without memory,
+# for a depth past the range, or for depth 0 over any.
+fn: lmx_types_pointer_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; size_t: depth) @(c.Lmx)
+    @c.Lmx: under lmx_types_element_of(ctx, element)
+    @c.LmxTypeRefRow: row lmx_types_ref_of(ctx, under)
+    size_t: total depth
+    if: depth = 0U
+        if: lmx_types_ref_visible(ctx, arena, under) != 0
+            return: 0
+        ---
+        return: under
+    ---
+    if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_POINTER
+        if: row\depth > ((cast: (size_t) -1) - depth)
+            return: 0
+        ---
+        total := depth + row\depth
+        under := (cast: (@c.Lmx) row\element)
+    ---
+    row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_POINTER, total, 0, 0U, under, 0)
+    if: row = 0
+        return: 0
+    ---
+    if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) != 0
+        return: 0
+    ---
+    return: (cast: (@c.Lmx) row\description)
+end: lmx_types_pointer_in
+
+# Array(axes, element), the outer axes first: consecutive Array levels are one level with all the axes, and an Array of
+# one unspecified axis over the canonical int or char is the fixed []int or []char. Made visible to arena. Under the
+# gate. 0 without memory, without an element or an axis, or for a rank past the range.
+fn: lmx_types_array_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) @(c.Lmx)
+    @c.Lmx: under lmx_types_element_of(ctx, element)
+    @c.LmxTypeRefRow: row 0
+    @size_t: inner_axes 0
+    size_t: inner_rank 0U
+    size_t: total 0U
+    size_t: i 0U
+    @size_t: all 0
+    @c.Lmx: result 0
+    int: base 0
+    if: under = 0 || rank = 0U || axes = 0
+        return: 0
+    ---
+    if: under = (cast: (@c.Lmx) ctx\int_array_type_ref) || under = (cast: (@c.Lmx) ctx\char_array_type_ref)
+        inner_axes := @ ctx\open_axis
+        inner_rank := 1U
+        if: under = (cast: (@c.Lmx) ctx\int_array_type_ref)
+            under := lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\int_type_ref))
+        else:
+            under := lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\char_type_ref))
+        ---
+    else:
+        row := lmx_types_ref_of(ctx, under)
+        if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_ARRAY
+            inner_axes := row\axes
+            inner_rank := row\rank
+            under := (cast: (@c.Lmx) row\element)
+        ---
+    ---
+    if: rank > ((cast: (size_t) -1) - c.sizeof(c.LmxTypeRefRow)) / c.sizeof(c.size_t) - inner_rank
+        return: 0
+    ---
+    total := rank + inner_rank
+    all := (cast: (@size_t) c.calloc(total, c.sizeof(c.size_t)))
+    if: all = 0
+        return: 0
+    ---
+    while: i < rank
+        all[i] := axes[i]
+        i := i + 1U
+    ---
+    i := 0U
+    while: i < inner_rank
+        all[rank + i] := inner_axes[i]
+        i := i + 1U
+    ---
+    if: total = 1U && all[0] = (cast: (size_t) -1)
+        base := lmx_types_flat_base(ctx, under)
+        if: base = c.LMX_TYPE_INT
+            result := (cast: (@c.Lmx) ctx\int_array_type_ref)
+        ---
+        if: base = c.LMX_TYPE_CHAR
+            result := (cast: (@c.Lmx) ctx\char_array_type_ref)
+        ---
+    ---
+    if: result = 0
+        row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_ARRAY, 0U, all, total, under, 0)
+        if: row != 0
+            result := (cast: (@c.Lmx) row\description)
+        ---
+    ---
+    c.free((cast: (@) all))
+    if: result = 0 || lmx_types_ref_visible(ctx, arena, result) != 0
+        return: 0
+    ---
+    return: result
+end: lmx_types_array_in
+
+fn: lmx_types_pointer_of (@c.LmxArena: arena; @c.Lmx: element; size_t: depth) @(c.Lmx)
+    @c.Lmx: result 0
+    @c.LmxTypes: ctx 0
+    if: arena = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_ready()
+    if: ctx != 0
+        result := lmx_types_pointer_in(ctx, arena, element, depth)
+    ---
+    lmx_types_leave()
+    return: result
+end: lmx_types_pointer_of
+
+fn: lmx_types_array_of (@c.LmxArena: arena; @c.Lmx: element; const: (@size_t: axes); size_t: rank) @(c.Lmx)
+    @c.Lmx: result 0
+    @c.LmxTypes: ctx 0
+    if: arena = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_ready()
+    if: ctx != 0
+        result := lmx_types_array_in(ctx, arena, element, axes, rank)
+    ---
+    lmx_types_leave()
+    return: result
+end: lmx_types_array_of
+
+# The description of the requirement of the Structure model of arena, chosen by the model's address (section 3). Its row
+# is counted by the arena that holds the model and numbered from the code counter, so that a rollback finds it. 0 when
+# model is no Structure of arena, when the numbers are exhausted, or without memory.
+fn: lmx_types_model_description (@c.LmxArena: arena; @c.Lmx: model) @(c.Lmx)
+    @c.LmxArena: holder 0
+    @c.LmxTypes: ctx 0
+    @c.LmxTypeRefRow: row 0
+    @c.Lmx: result 0
+    if: arena = 0 || model = 0
+        return: 0
+    ---
+    if: c.lmx_range_classify(arena, (cast: (@) model)) != c.LMX_KIND_STRUCT
+        return: 0
+    ---
+    holder := c.lmx_range_home(arena, (cast: (@) model))
+    if: holder = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_ready()
+    if: ctx != 0 && ctx\next_code != c.INT_MAX
+        row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_MODEL, 0U, 0, 0U, model, 0)
+    ---
+    if: row != 0 && row\holder = 0
+        row\holder := holder
+        row\since := ctx\next_code
+        ctx\next_code := ctx\next_code + 1
+        holder\type_rows_count := holder\type_rows_count + 1U
+    ---
+    if: row != 0
+        if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) = 0
+            result := (cast: (@c.Lmx) row\description)
+        ---
+    ---
+    lmx_types_leave()
+    return: result
+end: lmx_types_model_description
+
+# The requirement a written group writes: a Structure whose members have the requirements of members, in order (section
+# 3). 0 for no member, for a member that is no description, or without memory.
+fn: lmx_types_group_description (@c.LmxArena: arena; @@c.Lmx: members; size_t: count) @(c.Lmx)
+    @c.LmxTypes: ctx 0
+    @c.LmxTypeRefRow: row 0
+    @@c.Lmx: canonical 0
+    @c.Lmx: result 0
+    size_t: i 0U
+    int: bad 0
+    if: arena = 0 || members = 0 || count = 0U || count > ((cast: (size_t) -1) - c.sizeof(c.LmxTypeRefRow)) / sizeof(@)
+        return: 0
+    ---
+    canonical := (cast: (@@c.Lmx) c.calloc(count, sizeof(@)))
+    if: canonical = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_ready()
+    while: ctx != 0 && bad = 0 && i < count
+        canonical[i] := lmx_types_element_of(ctx, members[i])
+        if: canonical[i] = 0
+            bad := 1
+        ---
+        i := i + 1U
+    ---
+    if: ctx != 0 && bad = 0
+        row := lmx_types_ref_intern(ctx, c.LMX_TYPE_CTOR_GROUP, 0U, 0, count, 0, canonical)
+    ---
+    if: row != 0
+        if: lmx_types_ref_visible(ctx, arena, (cast: (@c.Lmx) row\description)) = 0
+            result := (cast: (@c.Lmx) row\description)
+        ---
+    ---
+    lmx_types_leave()
+    c.free((cast: (@) canonical))
+    return: result
+end: lmx_types_group_description
+
+# One level of a type description visible to arena: its constructor (NONE for a row, c.X or absence description;
+# POINTER, ARRAY, MODEL or GROUP), its count (depth, rank or members), an Array's extents, and its element -- 0 any, a
+# model's model, 0 for a group, whose members are the fields after its name; made visible to arena. Every output may be
+# 0. Under the gate. 1, or 0 when description is no type description of arena or its element cannot be seen.
+fn: lmx_types_level_in (@c.LmxTypes: ctx; @c.LmxArena: arena; @c.Lmx: description; @int: ctor; @size_t: count; @@size_t: axes; @@c.Lmx: element) int
+    @c.LmxTypeRefRow: row 0
+    @c.Lmx: under 0
+    @size_t: extents 0
+    int: kind c.LMX_TYPE_CTOR_NONE
+    size_t: number 0U
+    if: description = 0 || c.lmx_range_type_of(arena, (cast: (@) description)) != (0 - c.LMX_TYPE_STRUCT)
+        return: 0
+    ---
+    if: description = (cast: (@c.Lmx) ctx\int_array_type_ref) || description = (cast: (@c.Lmx) ctx\char_array_type_ref)
+        kind := c.LMX_TYPE_CTOR_ARRAY
+        number := 1U
+        extents := @ ctx\open_axis
+        if: description = (cast: (@c.Lmx) ctx\int_array_type_ref)
+            under := lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\int_type_ref))
+        else:
+            under := lmx_types_element_of(ctx, (cast: (@c.Lmx) ctx\char_type_ref))
+        ---
+    else:
+        row := lmx_types_ref_of(ctx, description)
+        if: row != 0
+            kind := row\ctor
+            number := row\rank
+            if: kind = c.LMX_TYPE_CTOR_POINTER
+                number := row\depth
+            ---
+            if: kind = c.LMX_TYPE_CTOR_MODEL
+                number := 0U
+            ---
+            extents := row\axes
+            under := (cast: (@c.Lmx) row\element)
+        else:
+            if: ctx\type_arena = 0 || c.lmx_range_classify((cast: (@c.LmxArena) ctx\type_arena), (cast: (@) description)) != c.LMX_KIND_STRUCT
+                return: 0
+            ---
+            if: lmx_types_field_row(ctx, description) = c.lmx_primitive_profile_count
+                return: 0
+            ---
+        ---
+    ---
+    if: element != 0
+        if: kind != c.LMX_TYPE_CTOR_MODEL && lmx_types_ref_visible(ctx, arena, under) != 0
+            return: 0
+        ---
+        element[0] := under
+    ---
+    if: ctor != 0
+        ctor[0] := kind
+    ---
+    if: count != 0
+        count[0] := number
+    ---
+    if: axes != 0
+        axes[0] := extents
+    ---
+    return: 1
+end: lmx_types_level_in
+
+fn: lmx_types_level (@c.LmxArena: arena; @c.Lmx: description; @int: ctor; @size_t: count; @@size_t: axes; @@c.Lmx: element) int
+    @c.LmxTypes: ctx 0
+    int: found 0
+    if: arena = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_state()
+    if: ctx != 0
+        found := lmx_types_level_in(ctx, arena, description, ctor, count, axes, element)
+    ---
+    lmx_types_leave()
+    return: found
+end: lmx_types_level
+
+# 1 when value is a type description of arena -- a row, c.X or absence description, a composed, model or group one.
+fn: lmx_types_is_description (@c.LmxArena: arena; @: value) int
+    return: lmx_types_level(arena, (cast: (@c.Lmx) value), 0, 0, 0, 0)
+end: lmx_types_is_description
+
+# The type of one dereference (section 3): a pointer of a depth above 1 loses one level, a pointer of depth 1 gives its
+# element. 0 for a description that is no pointer, for a universal pointer of depth 1, or without memory.
+fn: lmx_types_deref (@c.LmxArena: arena; @c.Lmx: description) @(c.Lmx)
+    @c.LmxTypes: ctx 0
+    @c.LmxTypeRefRow: row 0
+    @c.Lmx: result 0
+    @c.Lmx: under 0
+    if: arena = 0 || description = 0
+        return: 0
+    ---
+    lmx_types_enter()
+    ctx := lmx_types_state()
+    if: ctx != 0
+        row := lmx_types_ref_of(ctx, description)
+    ---
+    if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_POINTER
+        under := (cast: (@c.Lmx) row\element)
+        if: row\depth > 1U
+            result := lmx_types_pointer_in(ctx, arena, under, row\depth - 1U)
+        else:
+            if: under != 0 && lmx_types_ref_visible(ctx, arena, under) = 0
+                result := under
+            ---
+        ---
+    ---
+    lmx_types_leave()
+    return: result
+end: lmx_types_deref
+
+# 1 when row is a type over a row retired in the current pass: one of retired_refs before earlier.
+fn: lmx_types_ref_over (@c.LmxTypes: ctx; @c.LmxTypeRefRow: row; @c.LmxTypeRefRow: earlier) int
+    @c.LmxTypeRefRow: gone ctx\retired_refs
+    @@c.Lmx: members (cast: (@@c.Lmx) row\members)
+    size_t: i 0U
+    while: gone != 0 && gone != earlier
+        if: (cast: (@) row\element) = (cast: (@) gone\description)
+            return: 1
+        ---
+        i := 0U
+        while: members != 0 && i < row\rank
+            if: (cast: (@) members[i]) = (cast: (@) gone\description)
+                return: 1
+            ---
+            i := i + 1U
+        ---
+        gone := gone\next
+    ---
+    return: 0
+end: lmx_types_ref_over
+
+# Retire from the table the model rows of arena -- every one (all != 0), those made from the code mark mark on (mark !=
+# 0), else those whose model lies in [lo, hi) -- and then every row over a retired one. A retired description keeps its
+# arena: a consumer may have imported its ranges, and no later row takes its address. Under the gate.
+sub: lmx_types_ref_retire (@c.LmxTypes: ctx; @c.LmxArena: arena; @: lo; @: hi; int: all; int: mark)
+    @c.LmxTypeRefRow: earlier ctx\retired_refs
+    @c.LmxTypeRefRow: row 0
+    @c.LmxTypeRefRow: before 0
+    @c.LmxTypeRefRow: next 0
+    size_t: at 0U
+    int: take 0
+    int: changed 1
+    while: changed != 0
+        changed := 0
+        before := 0
+        row := ctx\type_refs
+        while: row != 0
+            next := row\next
+            take := 0
+            if: row\ctor = c.LMX_TYPE_CTOR_MODEL
+                at := (cast: (size_t) row\element)
+                if: row\holder = arena && (all != 0 || (mark != 0 && row\since >= mark) || (mark = 0 && at >= (cast: (size_t) lo) && at < (cast: (size_t) hi)))
+                    take := 1
+                ---
+            else:
+                take := lmx_types_ref_over(ctx, row, earlier)
+            ---
+            if: take != 0
+                if: before = 0
+                    ctx\type_refs := next
+                else:
+                    before\next := next
+                ---
+                if: row\ctor = c.LMX_TYPE_CTOR_MODEL
+                    arena\type_rows_count := arena\type_rows_count - 1U
+                ---
+                row\next := ctx\retired_refs
+                ctx\retired_refs := row
+                changed := 1
+            else:
+                before := row
+            ---
+            row := next
+        ---
+    ---
+end: lmx_types_ref_retire
+
+# The model rows of arena after the cursor after (0: the first), a cursor being (size_t -1) - since; the model in
+# model[0]. 0 after the last. Under the gate.
+fn: lmx_types_ref_model_next (@c.LmxTypes: ctx; @c.LmxArena: arena; size_t: after; @@: model) size_t
+    @c.LmxTypeRefRow: row ctx\type_refs
+    int: passed (cast: (int) (after = 0U))
+    while: row != 0
+        if: row\ctor = c.LMX_TYPE_CTOR_MODEL && row\holder = arena
+            if: passed != 0
+                model[0] := (cast: (@) row\element)
+                return: (cast: (size_t) -1) - (cast: (size_t) row\since)
+            ---
+            if: (cast: (size_t) -1) - (cast: (size_t) row\since) = after
+                passed := 1
+            ---
+        ---
+        row := row\next
+    ---
+    return: 0U
+end: lmx_types_ref_model_next
+
+# One immutable requirement over int, char or any (depth 0, rank 0: the base itself): the flat form of the readers that
+# name a base code. An axis equal to SIZE_MAX is unspecified.
 fn: lmx_types_composed_reference (c.LmxArena@: arena; size_t: depth; const: (size_t@: axes); size_t: rank) c.Lmx@
     int: base c.LMX_TYPE_NONE
     if: depth = 0U
@@ -1063,52 +1601,35 @@ fn: lmx_types_composed_reference (c.LmxArena@: arena; size_t: depth; const: (siz
 end: lmx_types_composed_reference
 
 fn: lmx_types_composed_base (c.LmxArena@: arena; int: base; size_t: depth; const: (size_t@: axes); size_t: rank) c.Lmx@
+    @c.Lmx: element 0
     if: arena = 0 || (base != c.LMX_TYPE_NONE && base != c.LMX_TYPE_INT && base != c.LMX_TYPE_CHAR) || (base = c.LMX_TYPE_NONE && depth = 0U) || (rank != 0U && axes = 0) || rank > (((cast: (size_t) -1) - c.sizeof(c.LmxTypeRefRow)) / c.sizeof(c.size_t))
         return: 0
     ---
-    if: depth = 0U && rank = 0U
-        if: base = c.LMX_TYPE_CHAR
-            return: lmx_types_reference(arena, c.LMX_TYPE_CHAR)
-        ---
-        return: lmx_types_reference(arena, c.LMX_TYPE_INT)
-    ---
-    if: depth = 0U && rank = 1U && axes[0] = (cast: (size_t) -1)
-        if: base = c.LMX_TYPE_CHAR
-            return: lmx_types_reference(arena, c.LMX_TYPE_ARRAY_OF_CHAR)
-        ---
-        return: lmx_types_reference(arena, c.LMX_TYPE_ARRAY_OF_INT)
-    ---
-    c.Lmx@: element 0
-    if: rank != 0U
-        element := lmx_types_composed_base(arena, base, depth, 0, 0U)
+    if: base != c.LMX_TYPE_NONE
+        element := lmx_types_reference(arena, base)
         if: element = 0
             return: 0
         ---
-    else:
-        if: base = c.LMX_TYPE_INT || base = c.LMX_TYPE_CHAR
-            element := lmx_types_reference(arena, base)
-            if: element = 0
-                return: 0
-            ---
+    ---
+    if: depth != 0U
+        element := lmx_types_pointer_of(arena, element, depth)
+        if: element = 0
+            return: 0
         ---
     ---
-    c.Lmx@: result 0
-    lmx_types_enter()
-    c.LmxTypes@: ctx lmx_types_state()
-    if: ctx != 0
-        c.LmxTypeRefRow@: row lmx_types_composed_row(ctx, base, depth, axes, rank, element)
-        if: row != 0 && (c.lmx_range_classify(arena, (cast: (@) row\description)) = c.LMX_KIND_STRUCT || c.lmx_range_import(arena, row\arena) = 0)
-            result := row\description
-        ---
+    if: rank != 0U
+        element := lmx_types_array_of(arena, element, axes, rank)
     ---
-    lmx_types_leave()
-    return: result
+    return: element
 end: lmx_types_composed_base
 
 fn: lmx_types_reference_parts (c.LmxArena@: arena; @: value; size_t@@: axes; size_t@: rank; size_t@: depth) int
     return: lmx_types_reference_details(arena, value, axes, rank, depth, 0)
 end: lmx_types_reference_parts
 
+# The flat parts of a description: a base int, char or any under a pointer of a depth, under an Array of a rank. A
+# deeper or other shape -- a model, a group, an Array over an Array's pointer -- has no flat parts (0): its readers walk
+# lmx_types_level.
 fn: lmx_types_reference_details (c.LmxArena@: arena; @: value; size_t@@: axes; size_t@: rank; size_t@: depth; int@: base) int
     if: arena = 0 || c.lmx_range_type_of(arena, value) != (0 - c.LMX_TYPE_STRUCT)
         return: 0
@@ -1142,24 +1663,49 @@ fn: lmx_types_reference_details (c.LmxArena@: arena; @: value; size_t@@: axes; s
                 depth[0] := 0U
             ---
         ---
-        c.LmxTypeRefRow@: row ctx\type_refs
-        while: found = 0 && row != 0
-            if: value = (cast: (@) row\description)
+        @c.LmxTypeRefRow: row 0
+        @c.LmxTypeRefRow: inner 0
+        size_t: levels 0U
+        if: found = 0
+            row := lmx_types_ref_of(ctx, (cast: (@c.Lmx) value))
+        ---
+        if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_POINTER
+            family := lmx_types_flat_base(ctx, (cast: (@c.Lmx) row\element))
+            if: family >= 0
                 found := 1
-                if: base != 0
-                    base[0] := row\base
-                ---
-                if: axes != 0
-                    axes[0] := row\axes
-                ---
-                if: rank != 0
+                levels := row\depth
+            ---
+        ---
+        if: row != 0 && row\ctor = c.LMX_TYPE_CTOR_ARRAY
+            inner := lmx_types_ref_of(ctx, (cast: (@c.Lmx) row\element))
+            family := 0 - 1
+            if: inner != 0 && inner\ctor = c.LMX_TYPE_CTOR_POINTER
+                family := lmx_types_flat_base(ctx, (cast: (@c.Lmx) inner\element))
+                levels := inner\depth
+            ---
+            if: inner = 0 && row\element != 0
+                family := lmx_types_flat_base(ctx, (cast: (@c.Lmx) row\element))
+            ---
+            if: family >= 0
+                found := 1
+            ---
+        ---
+        if: found != 0 && row != 0
+            if: base != 0
+                base[0] := family
+            ---
+            if: axes != 0
+                axes[0] := row\axes
+            ---
+            if: rank != 0
+                rank[0] := 0U
+                if: row\ctor = c.LMX_TYPE_CTOR_ARRAY
                     rank[0] := row\rank
                 ---
-                if: depth != 0
-                    depth[0] := row\depth
-                ---
             ---
-            row := row\next
+            if: depth != 0
+                depth[0] := levels
+            ---
         ---
     ---
     lmx_types_leave()
@@ -1167,17 +1713,17 @@ fn: lmx_types_reference_details (c.LmxArena@: arena; @: value; size_t@@: axes; s
 end: lmx_types_reference_details
 
 fn: lmx_types_uninit_array (c.LmxArena@: arena; c.Lmx@: type_ref) @
-    size_t: rank 0U
-    if: lmx_types_reference_parts(arena, (cast: (@) type_ref), 0, @ rank, 0) = 0 || rank = 0U
+    int: ctor 0
+    if: lmx_types_level(arena, type_ref, @ ctor, 0, 0, 0) = 0 || ctor != c.LMX_TYPE_CTOR_ARRAY
         return: 0
     ---
     return: lmx_types_uninit_composed(arena, type_ref)
 end: lmx_types_uninit_array
 
+# A declared place of a composed, model or group requirement without a value: a record of its TypeRef.
 fn: lmx_types_uninit_composed (c.LmxArena@: arena; c.Lmx@: type_ref) @
-    size_t: rank 0U
-    size_t: depth 0U
-    if: lmx_types_reference_parts(arena, (cast: (@) type_ref), 0, @ rank, @ depth) = 0 || (rank = 0U && depth = 0U)
+    int: ctor 0
+    if: lmx_types_level(arena, type_ref, @ ctor, 0, 0, 0) = 0 || ctor = c.LMX_TYPE_CTOR_NONE
         return: 0
     ---
     @@: record void (cast: (@@) c.lmx_arena_pointer_cells_profiled(arena, c.LMX_TYPE_UNINIT_COMPOSED, 0, sizeof(@), c.lmx_arena_pointer_void_read, c.lmx_arena_pointer_void_write, 1U))
@@ -1336,6 +1882,7 @@ fn: lmx_types_rollback (c.LmxArena@: arena; int: mark) int
         # The types over those models first, while their model rows still answer; then the model rows.
         lmx_types_take_back(ctx, arena, mark, 0)
         lmx_types_take_back(ctx, arena, mark, 1)
+        lmx_types_ref_retire(ctx, arena, 0, 0, 0, mark)
     ---
     lmx_types_leave()
     return: status
@@ -1376,6 +1923,9 @@ fn: lmx_types_forget (c.LmxArena@: arena; @: lo; @: hi; int: all) int
         ---
         e := next
     ---
+    if: ctx != 0
+        lmx_types_ref_retire(ctx, arena, lo, hi, all, 0)
+    ---
     lmx_types_leave()
     return: 0
 
@@ -1397,6 +1947,16 @@ fn: lmx_types_attach (c.LmxArena@: arena; c.LmxArena@: other) int
         row\arena := arena
         tail := e
         e := row\next_in_arena
+    ---
+    @c.LmxTypeRefRow: held 0
+    if: ctx != 0
+        held := ctx\type_refs
+    ---
+    while: held != 0
+        if: held\holder = other
+            held\holder := arena
+        ---
+        held := held\next
     ---
     if: tail != 0U
         row := lmx_types_row(ctx, tail)
@@ -1420,15 +1980,24 @@ fn: lmx_types_arena_next (c.LmxArena@: arena; size_t: after; @@: model) size_t
     model[0] := 0
     lmx_types_enter()
     ctx := lmx_types_state()
+    # A cursor above the row capacity is one of the model descriptions (lmx_types_ref_model_next).
+    size_t: described 0U
     if: ctx != 0 && after = 0U
         e := arena\type_rows
-    if: ctx != 0 && after != 0U
+    ---
+    if: ctx != 0 && after != 0U && after <= ctx\cap
         row := lmx_types_row(ctx, after)
         e := row\next_in_arena
     ---
     if: e != 0U
         row := lmx_types_row(ctx, e)
         model[0] := (cast: (@) row\model)
+    ---
+    if: ctx != 0 && e = 0U
+        if: after > ctx\cap
+            described := after
+        ---
+        e := lmx_types_ref_model_next(ctx, arena, described, model)
     ---
     lmx_types_leave()
     return: e

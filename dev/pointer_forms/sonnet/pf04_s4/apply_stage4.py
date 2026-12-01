@@ -125,11 +125,32 @@ edit("src/l2src/l2_frontend_resolve.lm2", [(
     depth := c.lm_compiler_address_depth((cast: (const: c.LmP0Text@) (frame\\head)))
 """)])
 
+# declaration_initial_word reads the declaration's source Frame as `[name, requirement]` (count 2) or `[inner Frame]`; a written
+# prefix TYPE keeps its base in the head, so for a one-level reference the base word is the contract's leaf word.
+edit("src/l2src/l2_frontend_types.lm2", [(
+    """    outer := c.lm_compiler_application(declaration\\source)
+    if: outer = 0
+        return: (cast: (c.LmP0Text@) (0))
+""", """    outer := c.lm_compiler_application(declaration\\source)
+    if: outer = 0
+        return: (cast: (c.LmP0Text@) (0))
+    # pf04 stage 4: a written prefix TYPE (`@Model: p`) holds its base in the head; the initial referent of a one-level
+    # reference to the word the contract names is that word, as `@: p Model` gave.
+    @c.L2TypeContract: written 0
+    if: c.lm_compiler_decl_prefix_contract(declaration\\source, @ written) != 0
+        word := c.lm_compiler_contract_leaf(declaration\\contract, @ depth, @ qualified)
+        if: depth = 1 && word != 0 && written\\kind = 2
+            return: (cast: (c.LmP0Text@) (word))
+        ---
+        return: (cast: (c.LmP0Text@) (0))
+    ---
+""")])
+
 for rel in ("tools/build.lm2", "s5/tools/build.lm2"):
     edit(rel, [
-        ("    char@@: frontend_names c.calloc(288U, sizeof(char@))\n", "    char@@: frontend_names c.calloc(289U, sizeof(char@))\n"),
-        ('    frontend_names[287] := "lm_compiler_active_field_after"\n',
-         '    frontend_names[287] := "lm_compiler_active_field_after"\n    frontend_names[288] := "lm_compiler_decl_prefix_contract"\n'),
+        ("    char@@: frontend_names c.calloc(288U, sizeof(char@))" + chr(10), "    char@@: frontend_names c.calloc(289U, sizeof(char@))" + chr(10)),
+        ('    frontend_names[287] := "lm_compiler_active_field_after"' + chr(10),
+         '    frontend_names[287] := "lm_compiler_active_field_after"' + chr(10) + '    frontend_names[288] := "lm_compiler_decl_prefix_contract"' + chr(10)),
         ('"l2_frontend_helpers", frontend_names, 288, 1)', '"l2_frontend_helpers", frontend_names, 289, 1)'),
     ])
 print("ok")

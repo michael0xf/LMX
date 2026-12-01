@@ -49,8 +49,11 @@ VOID_NAME = re.compile(r'(?<![\w.@])(@+):(\s*)(?:void|c\.void)(\s+)([A-Za-z_]\w*
 C_TYPE_POS = (re.compile(r'(?<![\w.])c\.(\w+)@+'), re.compile(r'\(cast:\s*\(\s*(?:const:\s*)?c\.(\w+)(?![\w.(])'),
               re.compile(r'@+:\s*[A-Za-z_]\w*\s+c\.(\w+)(?![\w.(\[\\:])'),
               re.compile(r'^(?:fn|sub):.*\)\s*(?:const:\s*)?c\.(\w+)(?![\w.(])'),
-              # the first word of a group after a mark is the type (R10, R11): a C door type in that place
-              re.compile(r'(?<![\w.])(?:@+|\[\d*\])\(\s*c\.(\w+)(?=[\s)])'))
+              # Opus (b), 1 Dec: a group after a mark only ever counts; the old form holding only the type, or the type
+              # and a name, converts to the base, so the C door type in it joins the list
+              re.compile(r'(?<![\w.])@+\(\s*c\.(\w+)(?:\s+\w+)?\s*\)'),
+              # a group before a mark holding only the type converts to the base (R10): (c.X)@: p
+              re.compile(r'\(\s*c\.(\w+)\s*\)(?=@+\s*:)'))
 CALL_C = re.compile(r'(?<![\w.])(c\.\w+)\(')
 
 
@@ -59,7 +62,7 @@ def is_name_word(w):
     return re.fullmatch(r'[A-Za-z_]\w*', w) is not None
 GROUP_AFTER = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r'|\d+)\)')
 GROUP_BEFORE = re.compile(r'\((' + TY + r')\)' + PFX + r'(?=\s*:)')
-GROUP_NAMED = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r')\s+(\w+)\)(?!\w)')
+GROUP_NAMED = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r')\s+(\w+)((?:\s+[^()]+)?)\)(?!\w)')
 GROUP_OTHER = re.compile(r'(?<![\w.])' + PFX + r'\(([^()]+)\)')
 ARITH = re.compile(r'[\d\s+\-*/]+')
 CAST_CTX = re.compile(r'\(cast:\s*\((?:const:\s*)?$')
@@ -103,7 +106,7 @@ RULE_TABLE = [
     ('R9d', 'R9 for the double prefix: void after the name dropped: `@@: name v`', 'the same rule as R9 (Opus to confirm)'),
     ('R12d', 'type before the name, double prefix: `@@T: name v` (T on the list)', 'Opus (b)'),
     ('R12dv', 'void before the name, double prefix: `@@: name v`', 'Opus (b)'),
-    ('R13', 'depth count after a single mark: `@(N)T` with N a digit becomes N marks: `@@T` for N = 2 (Opus, 1 Dec)', 'Opus, 1 Dec (depth is a count of marks)'),
+    ('R13', 'a digit count after a single mark (a depth count in a group after the mark) becomes N marks: `@@T` for N = 2', 'Opus, 1 Dec (depth is a count of marks)'),
 ]
 
 R_POST_TRIPLE = 'postfix mark, three marks on a type (not in the table)'
@@ -123,8 +126,10 @@ K_ROLE = 'role word after the name (value, Model, Resource)'
 K_CALL = 'value expression after the name (call, path or index)'
 K_LOWER = 'lowercase word after the name: value (inventory-B rule)'
 K_UNTYPED = 'untyped reference @: name or @@: name'
-K_RANK = 'rank or depth digits in a group: [](2)T, @(3)T'
+K_RANK = 'rank or depth digits in a count group (an array count, or a depth count left unchanged)'
 K_SIZE = 'size word in a group: [](N)T, [](sizes)T'
+K_GROUP_NAME = 'lowercase name in a group after a mark: a compact Frame or a count name (Opus (c), 1 Dec)'
+K_UNIVERSAL = 'a reference named by a type-like word, a value or nothing after it: the universal form (Opus (d), 1 Dec)'
 H_CARRAY = 'c.array line (decided after the inventory)'
 R_GROUP_LEFT = 'line left unchanged: a group after a prefix that is not a count would remain'
 CAPITAL_REASONS = (R_POST_NOTLIST, R_CAPWORD, R_CAPNAME, R_CNOT, R_CAST2, R_RESULT_NOTLIST, R_DOUBLE, R_TBN,
@@ -186,7 +191,13 @@ def group_is_count(body):
     """A group after a prefix is kept only as a count: a number or arithmetic, a size word, or one path token
     (an address such as A\\x). Opus (e): converted output never keeps any other group after a prefix."""
     c = body.strip()
-    return bool(c.isdigit() or ARITH.fullmatch(c) or c in SIZE_WORDS or re.fullmatch(r'[\w.]+(?:\\[\w\[\].]+)+', c))
+    if c.isdigit() or ARITH.fullmatch(c) or c in SIZE_WORDS or re.fullmatch(r'[\w.]+(?:\\[\w\[\].]+)+', c):
+        return True
+    # a lowercase name first, not a call: the compact Frame or a count name (Opus (c), 1 Dec)
+    if re.match(r'[a-z_]\w*(?![\w.(])', c):
+        return True
+    # a nested count group, such as the inner group of an array of a count name
+    return re.fullmatch(r'(?:@+|\[\d*\])\(\s*[a-z_]\w*\s*\)', c) is not None
 
 
 def group_problem(text):
@@ -227,6 +238,9 @@ def one_pass(seg, depth0, is_head):
         if cont in SIZE_WORDS:
             keeps.append((K_SIZE, cont))
             return m.group(0)
+        if re.fullmatch(r'[a-z_]\w*', cont):
+            keeps.append((K_GROUP_NAME, cont))
+            return m.group(0)
         flags.append((R_GROUP_NOTLIST, cont))
         return m.group(0)
 
@@ -238,14 +252,18 @@ def one_pass(seg, depth0, is_head):
         if cont in CONCRETE or cont in ROLE_TYPES:
             fired.append('R10')
             return pfx + cont
+        if re.fullmatch(r'[a-z_]\w*', cont):
+            keeps.append((K_GROUP_NAME, cont))
+            return m.group(0)
         flags.append((R_GROUP_NOTLIST, cont))
         return m.group(0)
 
     def group_named_cb(m):
-        pfx, typ, name = m.group(1), m.group(2), m.group(3)
+        # a type and a name, and a value after the name when there is one (the value is kept as it is)
+        pfx, typ, name, rest = m.group(1), m.group(2), m.group(3), m.group(4)
         if typ in CONCRETE or typ in ROLE_TYPES:
             fired.append('R11')
-            return pfx + typ + ': ' + name
+            return pfx + typ + ': ' + name + rest
         flags.append((R_GROUP_NOTLIST, typ))
         return m.group(0)
 
@@ -348,6 +366,10 @@ def one_pass(seg, depth0, is_head):
             fired.append('R12v')
             return marks + ':' + ws2 + w2
         if name in CONCRETE or name in VOIDS:
+            if w2 in CONCRETE or nx_w2 in VALUE_NEXT:
+                # Opus (d), 1 Dec: a reference named by a type-like word, with a value or nothing after it
+                keeps.append((K_UNIVERSAL, name))
+                return m.group(0)
             flags.append((R_TBN, name + ' ' + w2))
             return m.group(0)
         if name[:1].isupper() and name not in ROLE:
@@ -522,7 +544,7 @@ def load_cap_decisions():
     first in a line (CAPNAME-DECISIONS.tsv), with their evidence. A decided word is a type in its file only.
     Decisions other than 'type' (value, out of scope) are not applied."""
     CAP_DECISIONS.clear()
-    for name in ('CAPWORD-DECISIONS.tsv', 'CAPNAME-DECISIONS.tsv'):
+    for name in ('CAPWORD-DECISIONS.tsv', 'CAPNAME-DECISIONS.tsv', 'TYPEPOS-DECISIONS.tsv'):
         with open(os.path.join(REPO, 'dev', 'pointer_forms', 'haiku', name), encoding='utf-8') as fh:
             for row in csv.DictReader(fh, delimiter='\t'):
                 if row['decision'] == 'type':
@@ -878,7 +900,8 @@ def write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, rows
         fh.write('\n'.join(lines) + '\n')
 
 
-SELFTEST_CONCRETE = {'int': 't', 'char': 't', 'size_t': 't', 'c.LmP0Node': 't', 'c.LmxArena': 't', 'c.Lmx': 't'}
+SELFTEST_CONCRETE = {'int': 't', 'char': 't', 'size_t': 't', 'c.LmP0Node': 't', 'c.LmxArena': 't', 'c.Lmx': 't',
+                     'Alias': 't', 'S': 't', 'R': 't'}
 SELFTEST_CASES = [
     ('    char@@: names 0', '    @@char: names 0', {'R1'}, []),
     ('    int@: cursor', '    @int: cursor', {'R1'}, []),
@@ -908,6 +931,11 @@ SELFTEST_CASES = [
     ('    c.LmP0Node@@@: x', '    @@@c.LmP0Node: x', {'R1'}, []),
     ('    @(2)int: p', '    @@int: p', {'R13'}, []),
     ('    @(2)zz: p', '    @(2)zz: p', set(), [R_DEPTH_NOTLIST]),
+    ('    @(char label 0)', '    @char: label 0', {'R11'}, []),
+    ('    k [](grid) int', '    k [](grid) int', set(), []),
+    ('    @@(phase_cell char (x))', '    @@(phase_cell char (x))', set(), []),
+    ('    @: Alias S', '    @: Alias S', set(), []),
+    ('    @: R merge(A; B)', '    @: R merge(A; B)', set(), []),
     ('    # int@: p is a comment', '    # int@: p is a comment', set(), []),
     ('    s := "int@: p in a string"', '    s := "int@: p in a string"', set(), []),
     ('fn: f (int: a) int@', 'fn: f (int: a) @int', {'R4'}, []),
@@ -921,7 +949,7 @@ SELFTEST_CASES = [
     ('    @: void b 0', '    @: b 0', {'R12v'}, []),
     ('    @: char kind', '    @char: kind', {'R12'}, []),
     ('    @: char kind 0', '    @char: kind 0', {'R12'}, []),
-    ('    @: char c.foo(1)', '    @: char c.foo(1)', set(), [R_TBN]),
+    ('    @: char c.foo(1)', '    @: char c.foo(1)', set(), []),
     ('    @: Model p', '    @: Model p', set(), []),
     ('    @@: int q 1', '    @@int: q 1', {'R12d'}, []),
     ('    @@: void q', '    @@: q', {'R12dv'}, []),
@@ -936,7 +964,7 @@ SELFTEST_CASES = [
     ('    @@: void p Point 0', '    @@: p Point 0', {'R12dv'}, []),
     ('    @@: Long shared', '    @@: Long shared', set(), [R_CAPNAME]),
     ('    const: @@(phase_cell char (cast: (const: @@(char)) (@ c.phase)))',
-     '    const: @@(phase_cell char (cast: (const: @@(char)) (@ c.phase)))', set(), [R_GROUP_NOTLIST, R_GROUP_LEFT]),
+     '    const: @@(phase_cell char (cast: (const: @@char) (@ c.phase)))', {'R10'}, []),
     ('    []int: a', '    []int: a', set(), []),
     ('    @: p', '    @: p', set(), []),
     ('    (Model)@@: p', '    @@Model: p', {'R10'}, []),
@@ -946,13 +974,13 @@ SELFTEST_CASES = [
     ('    [](2)int: x', '    [](2)int: x', set(), []),
     ('    [](N)int: x', '    [](N)int: x', set(), []),
     ('    [](sizes)int: x', '    [](sizes)int: x', set(), []),
-    ('    h @(name): x', '    h @(name): x', set(), [R_GROUP_NOTLIST]),
+    ('    h @(name): x', '    h @(name): x', set(), []),
     ('    (Zed)@@: p', '    (Zed)@@: p', set(), [R_GROUP_NOTLIST]),
     ('    h (const: @(char source); size_t: length)', '    h (const: @char: source; size_t: length)', {'R11'}, []),
     ('    h (const: @(p int))', '    h (const: @(p int))', set(), [R_GROUP_NOTLIST]),
     ('    h @(A\\x)', '    h @(A\\x)', set(), []),
     ('    [](1 + 1)int: x', '    [](1 + 1)int: x', set(), []),
-    ('    h (const: @(char label 0))', '    h (const: @(char label 0))', set(), [R_GROUP_NOTLIST]),
+    ('    h (const: @(char label 0))', '    h (const: @char: label 0)', {'R11'}, []),
 ]
 
 

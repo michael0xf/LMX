@@ -576,7 +576,7 @@ end: lmx_pool_take_array_record
 # graph (DESIGN-TYPE-CONSUMER section 5). A pool of such records of the TypeRef and of pool_profile (0: no profile),
 # one record taken. 0 without arena, for a TypeRef that is no immutable Structure, a profile that is no Structure of
 # the arena, a sealed pool of the profile, or without memory.
-fn: lmx_pool_take_struct_record (c.LmxArena@: arena; c.Lmx@: pool_profile; c.Lmx@: type_ref) c.Lmx@
+fn: lmx_pool_take_struct_record (@c.LmxArena: arena; @c.Lmx: pool_profile; @c.Lmx: type_ref) c.Lmx@
     c.LmxPool@: pool 0
     c.LmxChunk@: head 0
     size_t: stride c.sizeof(c.Lmx) + sizeof(@)

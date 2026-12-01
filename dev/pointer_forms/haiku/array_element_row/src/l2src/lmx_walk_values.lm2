@@ -831,6 +831,7 @@ fn: lmx_walk_values_arg_place_scalar (c.LmxArena@: arena; c.LmxWalkValue@: owned
     out\storage := cell
     out\type := c.LMX_TYPE_FOREIGN
     out\descriptor := 0
+    out\element := 0
     out\context := item
     return: c.LMX_WALK_OK
 
@@ -2822,6 +2823,7 @@ fn: lmx_walk_values_arg_place (c.LmxArena@: arena; c.LmxWalkValue@: owned; @@: i
     out\storage := inputs[k]
     out\type := ty
     out\descriptor := 0
+    out\element := 0
     out\context := item
     return: c.LMX_WALK_OK
 end: lmx_walk_values_arg_place
@@ -3048,6 +3050,7 @@ fn: lmx_walk_cell_place (c.LmxArena@: arena; @: cell; @: storage; c.LmxWalkPlace
         if: kind = c.LMX_KIND_ARRAY
             out\type := c.LMX_TYPE_DESC
         out\descriptor := 1
+        out\element := 0
         return: c.LMX_WALK_OK
     ---
     out\storage := cell
@@ -3168,6 +3171,25 @@ end: lmx_walk_place_pointer_access
 
 # Read the already selected physical place for native L2. A valid place and its exact representation are preconditions.
 # Only a real allocation/copy failure or missing physical lowering is returned; no checked load is re-entered.
+# The scalar ABI of a cell (ARRAY-ELEMENT-ROW): a dense Array element takes its row's ABI from its element description; any other
+# cell keeps its pool's ABI until the "no type by pool" follow-up. 0 when a dense element has no scalar row.
+fn: lmx_walk_cell_abi (c.LmxPool@: pool; c.Lmx@: element) c.LmxScalarABI@
+    if: element != 0
+        return: (cast: (c.LmxScalarABI@) c.lmx_primitive_profile_scalar(c.lmx_types_row_of(element)))
+    if: pool = 0
+        return: 0
+    return: pool\scalar_abi
+end: lmx_walk_cell_abi
+
+# The copy of one scalar cell into a place with the ABI of lmx_walk_cell_abi; 1 when there is no ABI to copy with.
+fn: lmx_walk_place_abi_copy (c.LmxPool@: pool; c.Lmx@: element; @: address; @: source) int
+    c.LmxScalarABI@: abi 0
+    abi := lmx_walk_cell_abi(pool, element)
+    if: abi = 0
+        return: 1
+    return: (cast: (int) abi\copy(address, source))
+end: lmx_walk_place_abi_copy
+
 fn: lmx_walk_place_read (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkValue@: out) int
     c.LmxWalkValue: current
     c.LmxWalkValue@: item @ current
@@ -3184,8 +3206,10 @@ fn: lmx_walk_place_read (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.LmxWalkVa
         pool := c.lmx_range_cell_pool(arena, place\address)
         if: context = 0
             context := c.lmx_value_cell_context(arena, place\address)
+        if: place\element != 0 && lmx_walk_cell_abi(pool, place\element) = 0
+            return: c.LMX_WALK_INVALID
         if: pool != 0
-            return: lmx_walk_value_foreign_take(arena, (cast: (@) place\address), (cast: (int) place\type), (cast: (const: c.LmxScalarABI@) pool\scalar_abi), (cast: (c.Lmx@) pool\profile), context, pool, out)
+            return: lmx_walk_value_foreign_take(arena, (cast: (@) place\address), (cast: (int) place\type), (cast: (const: c.LmxScalarABI@) lmx_walk_cell_abi(pool, place\element)), (cast: (c.Lmx@) pool\profile), context, pool, out)
         if: context = 0 || context\scalar_abi = 0
             return: c.LMX_WALK_UNSUPPORTED
         return: lmx_walk_value_foreign_take(arena, (cast: (@) place\address), (cast: (int) place\type), (cast: (const: c.LmxScalarABI@) context\scalar_abi), (cast: (c.Lmx@) context\physical_profile), context, 0, out)
@@ -3363,6 +3387,7 @@ fn: lmx_walk_value_deref_place (c.LmxArena@: arena; c.LmxWalkValue@: holder; int
     out\storage := holder\ref
     out\type := ty
     out\descriptor := 0
+    out\element := 0
     out\context := c.lmx_value_address_context(arena, holder\ref, holder)
     return: c.LMX_WALK_OK
 end: lmx_walk_value_deref_place
@@ -3637,7 +3662,9 @@ fn: lmx_walk_value_prepare_scalar_place (c.LmxArena@: arena; c.LmxWalkPlace@: pl
         return: c.LMX_WALK_INVALID
     if: barrier != 0 && c.lmx_range_write_exact_blocked(arena, place\address, 0, 0, 0U) != 0
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
-    status := lmx_walk_value_receive_scalar(value, place\type, (cast: (const: c.LmxScalarABI@) pool\scalar_abi), received_p)
+    if: place\element != 0 && lmx_walk_cell_abi(pool, place\element) = 0
+        return: c.LMX_WALK_INVALID
+    status := lmx_walk_value_receive_scalar(value, place\type, (cast: (const: c.LmxScalarABI@) lmx_walk_cell_abi(pool, place\element)), received_p)
     if: status != c.LMX_WALK_OK
         return: status
     if: context\source_type != 0
@@ -3677,7 +3704,7 @@ fn: lmx_walk_value_store_place (c.LmxArena@: arena; c.LmxWalkPlace@: place; c.Lm
         scalar_context := c.lmx_value_cell_context(arena, place\address)
         if: scalar_context = 0
             return: c.LMX_WALK_INVALID
-        if: scalar_pool\scalar_abi\copy(place\address, received_p\ref) != 0
+        if: lmx_walk_place_abi_copy(scalar_pool, place\element, place\address, received_p\ref) != 0
             return: c.LMX_WALK_INVALID
         if: scalar_context != 0
             c.memcpy((cast: (@) scalar_context), (cast: (@) received_p), c.sizeof(c.LmxWalkValue))
@@ -3807,18 +3834,19 @@ fn: lmx_walk_index_address (@: base; ullong: magnitude; int: negative; size_t: s
 end: lmx_walk_index_address
 
 # Array element selection (ARRAY-ELEMENT-ROW). A typed Array's step is the size of its element description: the element of the
-# TypeRef of the Array record (lmx_types_array_element) and its size (lmx_types_size). An Array without a TypeRef is physical,
-# and its step is still the pool's (the "no type by pool" follow-up). The backing describes the element representation; no
-# access is admitted here.
+# TypeRef of the Array record (lmx_types_record_reference: the prefix is the authority; lmx_types_array_element) and its size
+# (lmx_types_size). An Array without a TypeRef is physical: its step is the pool's (the "no type by pool" follow-up). A dense
+# element place carries its element description; any other place carries 0. The backing describes the element representation;
+# no access is admitted here.
 fn: lmx_value_array_at (c.LmxArena@: arena; c.LmxArray@: array; ullong: magnitude; int: negative; c.LmxWalkPlace@: out) int
     c.VoidArray@: fields @ array\array
-    c.LmxPool@: owner 0
+    c.Lmx@: array_type 0
     c.Lmx@: element 0
     int: size_value -1
     size_t: stride 0U
-    owner := c.lmx_range_cell_pool(arena, (cast: (@) array))
-    if: owner != 0 && owner\type_ref != 0
-        element := c.lmx_types_array_element((cast: (c.Lmx@) owner\type_ref))
+    array_type := c.lmx_types_record_reference(arena, (cast: (@) array))
+    if: array_type != 0
+        element := c.lmx_types_array_element(array_type)
     if: element != 0
         size_value := c.lmx_types_size(element)
         if: size_value <= 0
@@ -3831,6 +3859,7 @@ fn: lmx_value_array_at (c.LmxArena@: arena; c.LmxArray@: array; ullong: magnitud
     out\address := lmx_walk_index_address((cast: (@) fields\data), magnitude, negative, stride)
     out\storage := out\address
     out\type := c.lmx_type_element((cast: (int) c.lmx_domain_type(arena, (cast: (@) array))))
+    out\element := element
     out\descriptor := 0
     out\context := c.lmx_pointer_cell_context(arena, out\address)
     return: c.LMX_WALK_OK
@@ -3887,6 +3916,7 @@ fn: lmx_walk_value_index_at (c.LmxArena@: arena; c.LmxWalkValue@: holder; ullong
     out\storage := out\address
     out\type := ty
     out\descriptor := 0
+    out\element := 0
     out\context := c.lmx_value_address_context(arena, out\address, holder)
     return: c.LMX_WALK_OK
 end: lmx_walk_value_index_at
@@ -3926,6 +3956,7 @@ fn: lmx_walk_value_index_place (c.LmxArena@: arena; c.LmxWalkValue@: holder; ull
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_INTERPRETER
     target := lmx_walk_index_address((cast: (@) holder\ref), magnitude, negative, stride)
     out\address := target
+    out\element := 0
     out\storage := target
     out\context := c.lmx_value_address_context(arena, target, 0)
     return: c.LMX_WALK_OK
@@ -5910,6 +5941,7 @@ fn: lmx_walk_place_mode_in (c.LmxWalkFrame@: f; @: operand; int: write; int: clo
             out\storage := 0
             out\type := c.lmx_domain_type((cast: (c.LmxArena@) f\arena), witness)
             out\descriptor := 0
+            out\element := 0
             out\context := 0
             return: c.LMX_WALK_OK
         ---

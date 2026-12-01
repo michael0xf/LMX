@@ -96,3 +96,8 @@ Z01_open	[0]int: z	order	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :
 Z02_empty	[2][0]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
 Z03_empty	[0][]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
 Z04_empty	[][0]int: m []	empty	exit 0	int: seen 42	plan 29.9; TYPE_DECLARATION_FORMS :487-501; ARRAY_STORAGE #shape-inference (ARRAY_STORAGE.en.md:632-634) (a ready empty value of length 0)
+E1_same_type	@(2)int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
+E2_same_type	[](2)int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
+E3_same_type	[]([2 3])Model: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
+E4_same_type	[]([2 3])int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
+E5_order	[]([2 3])int: a	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md (the sizes are the axes in written order)

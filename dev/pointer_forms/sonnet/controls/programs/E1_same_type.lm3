@@ -1,0 +1,10 @@
+# E1_same_type: its type is the type of @@int
+# Form: @(2)int: a
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
+Case:
+    int: seen 0
+    run:
+        @(2)int: a
+        @@int: other
+        if: typeof(a) = typeof(other)
+            data\seen := 42

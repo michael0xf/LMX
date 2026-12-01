@@ -746,3 +746,15 @@ receiving_place + value_in), eval_number/admit_field (value_int → int_value), 
 int_value/target_kind/leaf_store_int/code_row/receiving_place) — scratch-копия stage-lw12k/src
 во временной папке + перевод ядра sonnet l1_3 в ней (build2 не тронут; opus сказал).
 Ожидает: сборка opus; L1.3-часть helper завершена.
+
+L1.3 ПРАВКИ ПО ПРОВЕРКЕ SONNET (b425430ae/233b1e3e2) закрыты: fc458b218. (1) copy_owned:
+ветвь INT восстановлена (копия сохраняет форму, kernel 6.4 — атомы кода, ячейки выражений и
+int-ячейки описаний типов копируются ячейками; лист копируется своей ветвью l3 type 10).
+Отмена моей версии по указанию opus («удали int-ветвь») — механизм sonnet решил противоречие,
+opus доложено. (2) eval_assignment: место, отвечающее kind 1 (Frame вычисляемого объявления
+DATA до первого чтения, имя и путь), падало в конец и не писало; теперь маршрут int: атом —
+frame_leaf_store_atom (строка кадра mode 0) / leaf_store_atom (слот или путь kind 10),
+вычисленное — eval_number → place_store_int / store_path_int / store_field; store_field —
+лист хранит в своей записи, Frame/фрагмент заменяется новой int-ячейкой как раньше.
+Проверки: dedent 0 (оба), l2_check ok (run, copy_owned; scratch stage). L1.3-часть helper
+завершена на fc458b218.

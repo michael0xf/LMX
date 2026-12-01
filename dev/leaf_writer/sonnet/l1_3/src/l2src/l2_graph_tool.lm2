@@ -1784,12 +1784,21 @@ fn: lm_graph_atom_right (c.LmxGraph@: g; c.Lmx@: statement) int
 fn: lm_graph_emit_assignment_value (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: statement; int: mode; int@: temps; char@@: decl_names; size_t@: decl_slots; size_t: decl_n; int: kind; int: receiving_kind; int: owner; int: raw) int
     c.LmxGraphEmitScratch: leave_storage
     char@: leave_failure (cast: (char@) leave_storage\failure)
+    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     char@: name c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, statement, 1U))
+    @: right void 0
     int: value 0
     int: contract 0
     int: status 0
     lm_graph_emit_leave_text(leave_failure, temps[1], 1)
     if: kind = 10
+        # A leaf receives no Structure: a merge on the right side is refused before its operands have effects, as the
+        # int route refuses it.
+        right := lm_graph_assigned_right(g, statement)
+        if: c.lmx_graph_kind(g, right) = 4 && c.lmx_graph_name_of(g, right) = state\w_merge
+            c.fprintf(f, "        if: 1\n            %s\n", leave_failure)
+            return: 0
+        ---
         # The value path of the interpreter into a leaf (Fable 19.1): the right side read as a value, then the leaf
         # writer, which copies a value of the leaf's field set and converts no other.
         status := lm_graph_emit_received_operand(g, f, code, statement, 2U, 0, -1, temps, decl_names, decl_slots, decl_n, @ value)

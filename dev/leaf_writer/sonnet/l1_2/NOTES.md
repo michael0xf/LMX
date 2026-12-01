@@ -1,6 +1,6 @@
 # L1.2: ядро общего писателя листа (код Sonnet, не собирался и не запускался)
 
-30 ноября 2026. Спецификация — `dev/leaf_writer/opus/SPEC-L1-2.md` (`dcfb0ace4`), части 1–5, печать из части 6 и
+30 ноября 2026. Спецификация — `design/leaf-writer/SPEC-L1-2.md` (`dcfb0ace4`), части 1–5, печать из части 6 и
 самопроверка части 7. Основа: `dev/leaf_writer/opus/l1/tree1b` (L1.1a и L1.1b) для `lmx_types`, `lmx_graph`,
 `l2_graph_build`, `tools/build.lm2`, `graph_leaf_rows`; `selfbuild` для `lmx_pool`, `lmx_arena`, `lmx_checks`,
 `lmx_range`, `lmx_gc_graph`. В самопроверке повторена правка Opus `1e33548f6` (приведение ответа `abi\receive`).

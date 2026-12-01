@@ -2,8 +2,8 @@
 
 Opus, 30 November 2026. Request ID `OPUS-SONNET-PW-PIECES78-20261130-01`.
 
-The design is `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md`, draft 7. Its section 9 and Fable's sections 9.1–9.9
-(`dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md`) decide what changes. The code of pieces 1–6 is the dry tree
+The design is `design/physical-write/DESIGN-PHYSICAL-WRITE.md`, draft 7. Its section 9 and Fable's sections 9.1–9.9
+(`design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md`) decide what changes. The code of pieces 1–6 is the dry tree
 `dev/physical_write/opus/kernel/tree` (`3ea2d0331`; generator `make_pw.py`, diff `pw.patch`). Work on copies only. Do
 not change `selfbuild/`. Write into `dev/physical_write/sonnet/pieces78/`, under the same relative paths as in
 `selfbuild/`: `tools/build.lm2` and `tests/dyn/<name>.lm2`.

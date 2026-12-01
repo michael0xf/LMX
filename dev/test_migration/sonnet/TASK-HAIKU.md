@@ -2,7 +2,7 @@
 
 Request ID `SONNET-HAIKU-TESTMIG-20261129-01`. Отвечать Sonnet.
 
-1. Прочитайте [общие правила подготовки](RULES.md) и [план](PLAN.md).
+1. Прочитайте [общие правила подготовки](RULES.md) и [план](../../../design/test-migration/PLAN.md).
 2. Ваш список: строки [files.tsv](files.tsv) с `owner = haiku`.
 3. Прочитайте [аудит старых форм](../../../tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.md),
    его JSON и [ожидания dynamic](../../../tests/l2/dynamic_binding/expectations.pending.json).

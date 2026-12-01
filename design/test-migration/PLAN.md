@@ -2,9 +2,9 @@
 
 Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-MIGRATION-20261129-01`,
 `-02` и `LMX-STRUCTURAL-CALL-MIGRATION-TEMPLATE-20261129-01`.
-[Порядок в плане v3](../../../next_core_tasks_v3.md#test-current-semantics-20261129),
-[шаблон переноса](../../../next_core_tasks_v3.md#structural-call-migration-template-20261129),
-[пункт чеклиста](../../../next_core_tasks_v3_checklist.md#test-current-semantics-acceptance-20261129).
+[Порядок в плане v3](../../next_core_tasks_v3.md#test-current-semantics-20261129),
+[шаблон переноса](../../next_core_tasks_v3.md#structural-call-migration-template-20261129),
+[пункт чеклиста](../../next_core_tasks_v3_checklist.md#test-current-semantics-acceptance-20261129).
 
 ## Опись
 
@@ -30,7 +30,7 @@ Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-M
 - Счётчики не видят запись через `:` в уже объявленное место, старый хвост
   `@: name Type candidate` и неявное динамическое связывание. Их находит только
   разбор файла.
-- [Аудит Codex](../../../tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.md) по `tests/l2`
+- [Аудит Codex](../../tests/LEGACY_CALL_DATA_AUDIT_2026-11-29.md) по `tests/l2`
   совпадает с описью: 65 файлов с `fn:`, 2 с `sub:`, 55 с `sendMessage`.
 
 ## Разделение путей
@@ -41,7 +41,7 @@ Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-M
 | Haiku | `tests/l2/`, `tests/parser/`, `tests/doc_examples/src/` (только проверка), `tools/lmx_dev/tests/`; классификация `l2src/tests/` и `dev/l2src_sandbox/tests/` |
 | Sonnet | остальное в `selfbuild/tests/` и `tests/`; все списки регистраций и таблицы ожиданий; приёмка обеих частей; итоговая сверка |
 
-Задания: [Helper](TASK-HELPER.md), [Haiku](TASK-HAIKU.md).
+Задания: [Helper](../../dev/test_migration/sonnet/TASK-HELPER.md), [Haiku](../../dev/test_migration/sonnet/TASK-HAIKU.md).
 
 Из моих 58 кандидатов 54 имеют одноимённый вариант в `tests/l2`: пары в
 [pairs.tsv](pairs.tsv). Обе копии каждой пары переводит Haiku одним итоговым

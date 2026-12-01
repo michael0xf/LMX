@@ -1,6 +1,6 @@
 # The physical-write counter pwn01: the outcome of every row by the rule
 
-Opus, 30 November 2026. The design is `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md`, draft 6, with Fable's
+Opus, 30 November 2026. The design is `design/physical-write/DESIGN-PHYSICAL-WRITE.md`, draft 6, with Fable's
 decisions in section 9 of his review. The counter tree is `dev/physical_write/opus/counter/tree` (`make_pw_counter.py`).
 The run is `build2/opus-s2/pwn01`: four parts of the graph set and the kernel self-tests. The raw lists are
 `counter-lists-pwn01.tsv` (71 sources) and `graph-rows-by-tag.tsv` (55 graph rows). Haiku gathered the facts of the 55

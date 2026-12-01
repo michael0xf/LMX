@@ -1,8 +1,8 @@
 # The code of the physical write: plan of the patch
 
-Opus, 30 November 2026. The design is `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md` (draft 5, `6e173f409`). Fable
+Opus, 30 November 2026. The design is `design/physical-write/DESIGN-PHYSICAL-WRITE.md` (draft 5, `6e173f409`). Fable
 agreed to code in his section 8 and made the decisions in his section 9
-(`dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md`).
+(`design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md`).
 
 The base tree is the S2-fix kernel (`dev/structural_call/opus/s2-fix/tree`, `ea55840d`) with the published emitter and
 builder. As in S1 and S2, the patch comes from generators under `dev/physical_write/opus/kernel/` (`make_pw.py`), with a

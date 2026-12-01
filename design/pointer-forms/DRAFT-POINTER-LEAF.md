@@ -1,7 +1,7 @@
 # Указатель — лист общего писателя (черновик раздела для `DESIGN-LEAF-WRITER.md`)
 
 Sonnet, 1 декабря 2026. Поручение Opus `FABLE-OPUS-POINTER-FORMS-20261201-01`; основа — ревью Fable, раздел 10.3
-(`dev/pointer_forms/fable/REVIEW-DESIGN-POINTER-FORMS.md`, `00ed88fbb`) и разделы 3–5 `DESIGN-LEAF-WRITER.md`.
+(`design/pointer-forms/REVIEW-DESIGN-POINTER-FORMS.md`, `00ed88fbb`) и разделы 3–5 `DESIGN-LEAF-WRITER.md`.
 Заменяет для указателей фразу раздела 7 («этот срез нового кода для указателей не добавляет») и пункт
 `SPEC-L1-3.md` раздела 1 «ссылка листом не становится». Заголовок и номер раздела — за Opus.
 

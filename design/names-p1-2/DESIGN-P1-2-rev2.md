@@ -2,7 +2,7 @@
 
 From: opus (lead of plan v3 since 2026-11-29). Revision of coder's `DESIGN-P1-2.md` (copy in git:
 `steps/handoff/coder-20261129/designs/`) after Fable's review `OPUS-FABLE-P1-2-DESIGN-20261129-01`
-(`dev/names_p1_2/fable/REVIEW-P1-2.md`). Every point of the review is taken. No code before Fable agrees
+(`design/names-p1-2/REVIEW-P1-2.md`). Every point of the review is taken. No code before Fable agrees
 to this revision. The plan's item is §1, «буквальные идентификаторы и ключи из строк», item 2.
 
 ## 1. Decisions

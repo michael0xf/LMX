@@ -133,7 +133,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI04_comparision.md | 9 |
 | docs/spec/patterns/examples/julia_comparison/J20_comparision.md | 9 |
 | docs/spec/patterns/examples/perl_comparison/P07_comparision.md | 9 |
-| dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md | 8 |
+| design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md | 8 |
 | dev/script_ports/haiku/p10/tools/gen_sha.py | 8 |
 | docs/spec/examples/array_expressions/README.md | 8 |
 | docs/spec/patterns/03_domain_and_persistence/096_money_value_equality_implementation_comparision.md | 8 |
@@ -149,7 +149,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/docs_pointer_wording/haiku/build_catalog.py | 7 |
 | dev/leaf_writer/opus/counter6/make_lw_counter6.py | 7 |
 | dev/script_ports/helper/p05/receipt_loop_final.txt | 7 |
-| dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md | 7 |
+| design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md | 7 |
 | dev/test_migration/sonnet/RULES.md | 7 |
 | docs/spec/GENERIC_EQUALITY.md | 7 |
 | docs/spec/TYPE_DECLARATION_FORMS.md | 7 |
@@ -188,7 +188,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/patterns/examples/perl_comparison/P15_comparision.md | 6 |
 | docs/spec/patterns/examples/perl_comparison/P24_comparision.md | 6 |
 | docs/spec/patterns/examples/perl_comparison/library_comparisons/PI04_comparision.md | 6 |
-| dev/leaf_writer/opus/SPEC-L1-2.md | 5 |
+| design/leaf-writer/SPEC-L1-2.md | 5 |
 | dev/mixa_sandbox/build/helper_probe/mirror/mixa_file_win32_l2_port.txt | 5 |
 | dev/mixa_sandbox/build/helper_probe/mixa_manager/mixa_file_win32_l2_port.txt | 5 |
 | dev/mixa_sandbox/mixa_manager/mixa_file_win32_l2_port.txt | 5 |
@@ -246,7 +246,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/patterns/examples/perl_comparison/P11_comparision.md | 4 |
 | docs/tasks/30-Nov-2026-5/docs/spec/examples/array_storage/README.md | 4 |
 | dev/l2src_sandbox/README.txt | 3 |
-| dev/leaf_writer/opus/SPEC-L1-1b.md | 3 |
+| design/leaf-writer/SPEC-L1-1b.md | 3 |
 | dev/leaf_writer/sonnet/l1_2/NOTES.md | 3 |
 | dev/leaf_writer/sonnet/l1_3/NOTES.md | 3 |
 | dev/mixa_sandbox/build/helper_probe/mirror/mixa_selection_l2_port.txt | 3 |
@@ -255,7 +255,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/mixa_sandbox/build/helper_probe/mixa_manager/mixa_share_win32_l2_port.txt | 3 |
 | dev/mixa_sandbox/mixa_manager/mixa_selection_l2_port.txt | 3 |
 | dev/mixa_sandbox/mixa_manager/mixa_share_win32_l2_port.txt | 3 |
-| dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md | 3 |
+| design/physical-write/DESIGN-PHYSICAL-WRITE.md | 3 |
 | dev/physical_write/opus/TASK-SONNET-CONTROLS.md | 3 |
 | dev/structural_call/sonnet/s1-builder/NOTE.md | 3 |
 | dev/test_migration/haiku/part2/cards-part2.tsv | 3 |
@@ -324,7 +324,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/mixa_sandbox/mixa_manager/mixa_audio_scan_l2_port.txt | 2 |
 | dev/mixa_sandbox/mixa_manager/mixa_console_window.txt | 2 |
 | dev/mixa_sandbox/tools/gen_headers_p1.py | 2 |
-| dev/path_step/fable/REVIEW-DESIGN-PATH-STEP.md | 2 |
+| design/path-step/REVIEW-DESIGN-PATH-STEP.md | 2 |
 | dev/path_step/opus/counter5/classify_at.py | 2 |
 | dev/physical_write/opus/counter/lists/OUTCOMES-pwn01.md | 2 |
 | dev/script_ports/haiku/p02/app/assemble_static.py | 2 |
@@ -429,7 +429,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/docs_short/fable/SEMANTICS.md | 1 |
 | dev/docs_short/helper/SEARCH-20261130-01.md | 1 |
 | dev/docs_short/helper/SEARCH-20261130-02.md | 1 |
-| dev/dynamic_object/fable/DESIGN-DYNAMIC-OBJECT.md | 1 |
+| design/dynamic-object/DESIGN-DYNAMIC-OBJECT.md | 1 |
 | dev/graph_interp/BODY_NODES.md | 1 |
 | dev/l2src_sandbox/LMX_ETERNAL_STORE.txt | 1 |
 | dev/leaf_writer/haiku/l1_2_sites/NOTES.md | 1 |
@@ -537,7 +537,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/names_p1_2/fable/NORM-INVENTORY.md | 1 |
 | dev/names_p1_2/fable/norm_findings_verified.json | 1 |
 | dev/names_p1_2/opus/p12_rows.py | 1 |
-| dev/path_step/opus/DESIGN-PATH-STEP.md | 1 |
+| design/path-step/DESIGN-PATH-STEP.md | 1 |
 | dev/physical_write/opus/TASK-HAIKU-COUNTER-ROWS.md | 1 |
 | dev/physical_write/opus/TASK-SONNET-PIECES-7-8.md | 1 |
 | dev/script_ports/haiku/p02/app/os_filetime_win.txt | 1 |
@@ -554,7 +554,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/structural_call/haiku/build_const_guards.py | 1 |
 | dev/structural_call/haiku/call-history-report.md | 1 |
 | dev/structural_call/haiku/const-write-guards.md | 1 |
-| dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md | 1 |
+| design/structural-call/DESIGN-STRUCTURAL-CALL.md | 1 |
 | dev/structural_call/sonnet/receipt/trace_launch.py | 1 |
 | dev/structural_call/sonnet/receipt/trace_receipt.py | 1 |
 | dev/test_migration/haiku/bak-28-cards-part3.tsv | 1 |
@@ -616,7 +616,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/test_migration/helper/receipt_batch19_tail.txt | 1 |
 | dev/test_migration/helper/update_cards_41.py | 1 |
 | dev/test_migration/helper/update_cards_sprint40.py | 1 |
-| dev/test_migration/sonnet/PLAN.md | 1 |
+| design/test-migration/PLAN.md | 1 |
 | dev/test_migration/sonnet/REPEATED-DECLARATION-20261130.md | 1 |
 | docs/core_catalog/types/build_abi_types.py | 1 |
 | docs/short/README.md | 1 |
@@ -746,7 +746,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/LMX_semantics_guide.ru.md | 44 |
 | docs/spec/patterns/examples/julia_comparison/examples.json | 44 |
 | docs/spec/patterns/LMX_Fn_Receivers/CORE_ADDITIONS_20261123.json | 43 |
-| dev/names_p1_2/fable/REVIEW-P1-2.md | 39 |
+| design/names-p1-2/REVIEW-P1-2.md | 39 |
 | docs/spec/examples/array_storage/README.md | 38 |
 | docs/tasks/30-Nov-2026-5/docs/spec/examples/array_storage/README.md | 38 |
 | docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_FUNCTIONAL_ADDITIONS.json | 33 |
@@ -761,7 +761,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/tasks/30-Nov-2026-5/docs/spec/L2_spec_en.md | 27 |
 | docs/spec/patterns/examples/signatures/expected_signatures.json | 22 |
 | dev/docs_pointer_wording/haiku/CATALOG.md | 21 |
-| dev/names_p1_2/opus/DESIGN-P1-2-rev2.md | 21 |
+| design/names-p1-2/DESIGN-P1-2-rev2.md | 21 |
 | docs/spec/examples/array_expressions/README.md | 21 |
 | docs/core_catalog/tools/build_c_catalog.py | 20 |
 | docs/spec/patterns/validation/common_operation_dependencies.json | 20 |
@@ -793,7 +793,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/TERNARY_AND_SLICES.en.md | 8 |
 | docs/spec/TERNARY_AND_SLICES.ru.md | 8 |
 | docs/spec/patterns/examples/GUIDE_SUPPLEMENTARY.md | 8 |
-| dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md | 7 |
+| design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md | 7 |
 | docs/core_catalog/tools/build_adapter_drafts.py | 7 |
 | docs/core_catalog/types/README.ru.md | 7 |
 | docs/spec/GENERIC_OPERATIONS.md | 7 |
@@ -819,7 +819,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/tasks/30-Nov-2026-5/docs/spec/L1_spec_en.md | 6 |
 | docs/tasks/to_fable_operands_arguments_priorities.md | 6 |
 | dev/docs_short/helper/SEARCH-20261130-02.md | 5 |
-| dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md | 5 |
+| design/physical-write/DESIGN-PHYSICAL-WRITE.md | 5 |
 | dev/script_ports/haiku/p10/p10_matrix.py | 5 |
 | dev/test_migration/haiku/part6/attempts/g7/_att_call_heads.dump.txt | 5 |
 | docs/core_catalog/types/build_abi_types.py | 5 |
@@ -976,7 +976,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/p0mix_a4/opus/a4_graph2_late.py | 2 |
 | dev/p0mix_a4/opus/a4_refused_base.py | 2 |
 | dev/p0mix_a4/opus/a4_witness2.py | 2 |
-| dev/path_step/fable/REVIEW-DESIGN-PATH-STEP.md | 2 |
+| design/path-step/REVIEW-DESIGN-PATH-STEP.md | 2 |
 | dev/path_step/opus/counter5/count_pw5.py | 2 |
 | dev/physical_write/opus/TASK-SONNET-CONTROLS.md | 2 |
 | dev/physical_write/opus/counter3/count_pw3.py | 2 |
@@ -986,7 +986,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/script_ports/sonnet/matrix_p05.py | 2 |
 | dev/script_ports/sonnet/matrix_p09.py | 2 |
 | dev/structural_call/fable/helper2/d1_rows.txt | 2 |
-| dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md | 2 |
+| design/structural-call/DESIGN-STRUCTURAL-CALL.md | 2 |
 | dev/structural_call/sonnet/regression/trace_private.py | 2 |
 | dev/structural_call/sonnet/s1base/trace_candidate.py | 2 |
 | dev/test_migration/haiku/open-questions.md | 2 |
@@ -1081,8 +1081,8 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/docs_short/fable/SEMANTICS.md | 1 |
 | dev/docs_short/helper/SEARCH-20261130-03.md | 1 |
 | dev/l2src_sandbox/LMX_ARRAY_OWNED.txt | 1 |
-| dev/leaf_writer/fable/REVIEW-DESIGN-LEAF-WRITER.md | 1 |
-| dev/leaf_writer/opus/DESIGN-LEAF-WRITER.md | 1 |
+| design/leaf-writer/REVIEW-DESIGN-LEAF-WRITER.md | 1 |
+| design/leaf-writer/DESIGN-LEAF-WRITER.md | 1 |
 | dev/leaf_writer/sonnet/l1_1b/NOTES.md | 1 |
 | dev/mixa_sandbox/MIXA_REPORT_20260919.md | 1 |
 | dev/mixa_sandbox/build/helper_probe/apply_templates.py | 1 |
@@ -1109,7 +1109,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/mixa_sandbox/mixa_manager/vendor/lmx_msg_host_ingress_v0/LMX_MSG_HOST_INGRESS_V0.txt | 1 |
 | dev/p0mix_a4/opus/a4_mix1.py | 1 |
 | dev/p0mix_a4/opus/a4_mix2.py | 1 |
-| dev/path_step/opus/DESIGN-PATH-STEP.md | 1 |
+| design/path-step/DESIGN-PATH-STEP.md | 1 |
 | dev/physical_write/sonnet/controls-pwk01/run_pwk01.py | 1 |
 | dev/physical_write/sonnet/controls-pwk02/run_pwk02.py | 1 |
 | dev/script_ports/haiku/p02/sonnet_matrix_p02.py | 1 |
@@ -1119,7 +1119,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | dev/script_ports/haiku/p10/p10_gen_cases.py | 1 |
 | dev/script_ports/haiku/p10/p10_testexe.py | 1 |
 | dev/script_ports/sonnet/matrix_p02.py | 1 |
-| dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md | 1 |
+| design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md | 1 |
 | dev/structural_call/fable/helper/RESULT.md | 1 |
 | dev/structural_call/opus/s1-kernel/make_s1_kernel.py | 1 |
 | dev/structural_call/opus/s2-kernel/make_s2.py | 1 |
@@ -1359,10 +1359,10 @@ total 636
 | docs/spec/patterns/LMX_Fn_Receivers/tests/uploaded_spec_acceptance.json | 3 |
 | docs/spec/patterns/LMX_examples_and_analogies.ru.md | 3 |
 | dev/docs_pointer_wording/fable/TASK-HAIKU-1.md | 2 |
-| dev/leaf_writer/fable/REVIEW-DESIGN-LEAF-WRITER.md | 2 |
-| dev/names_p1_2/opus/DESIGN-P1-2-rev2.md | 2 |
-| dev/structural_call/fable/REVIEW-CALLABLE-FORM.md | 2 |
-| dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md | 2 |
+| design/leaf-writer/REVIEW-DESIGN-LEAF-WRITER.md | 2 |
+| design/names-p1-2/DESIGN-P1-2-rev2.md | 2 |
+| design/structural-call/REVIEW-CALLABLE-FORM.md | 2 |
+| design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md | 2 |
 | dev/test_migration/haiku/make_batch01.py | 2 |
 | dev/test_migration/haiku/part2/bak-26/build_rule41.py | 2 |
 | dev/test_migration/haiku/part2/scan_contracts.py | 2 |
@@ -1400,11 +1400,11 @@ total 636
 | dev/docs_pointer_wording/haiku/build_catalog.py | 1 |
 | dev/docs_short/fable/SEMANTICS.md | 1 |
 | dev/docs_short/helper/SEARCH-20261130-03.md | 1 |
-| dev/names_p1_2/fable/REVIEW-P1-2.md | 1 |
+| design/names-p1-2/REVIEW-P1-2.md | 1 |
 | dev/structural_call/fable/TASK-HELPER.md | 1 |
 | dev/structural_call/fable/helper/RESULT.md | 1 |
 | dev/structural_call/haiku/call-history-report.md | 1 |
-| dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md | 1 |
+| design/structural-call/DESIGN-STRUCTURAL-CALL.md | 1 |
 | dev/structural_call/sonnet/S1-BASE.md | 1 |
 | dev/test_migration/haiku/audit_classify.py | 1 |
 | dev/test_migration/haiku/bak-28-cards.tsv | 1 |

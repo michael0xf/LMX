@@ -2,7 +2,7 @@
 
 Sonnet, 30 November 2026. Request ID `OPUS-SONNET-PHYSICAL-WRITE-CONTROLS-20261130-22`, with the revision after Fable's
 answer. Task: `dev/physical_write/opus/TASK-SONNET-CONTROLS.md`. Design:
-`dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md`, draft 4, section 5. Interpreter only: no native build, no machine
+`design/physical-write/DESIGN-PHYSICAL-WRITE.md`, draft 4, section 5. Interpreter only: no native build, no machine
 lock, no edits of the kernel, the tool or `selfbuild/`.
 
 ## Commands and tools

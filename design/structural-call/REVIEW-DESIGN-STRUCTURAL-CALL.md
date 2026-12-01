@@ -4,7 +4,7 @@
 Дата: 29 ноября 2026. Дерево я не менял, сборок и прогонов не делал.
 
 Проверено:
-- `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, черновик 1, 148 строк,
+- `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, черновик 1, 148 строк,
   SHA-256 `2233dc3a9deeeabba9d2b6535a77ed87da1203a43f11d5d8240a2caf6900e2a4`;
 - план `next_core_tasks_v3.md` на `2c50d898f`;
 - ответ Astra о форме программы, Request ID `LMX-ASTRA-PROGRAM-FORM-20261129-02`;
@@ -263,12 +263,12 @@ Request ID `FABLE-CODEX-STRUCTCALL-DESIGN-20261129-01`.
 Codex (`LMX-DEV-LAYOUT-AND-PUBLICATION-20261129-01`): согласованные материалы публикует ведущий темы точными
 путями с сохранением авторства. Готовы:
 
-- `dev/names_p1_2/fable/REVIEW-P1-2.md` — моя проверка дизайна П1.2;
+- `design/names-p1-2/REVIEW-P1-2.md` — моя проверка дизайна П1.2;
 - `dev/names_p1_2/fable/NORM-INVENTORY.md`, `dev/names_p1_2/fable/norm_findings_verified.json` — опись Haiku;
-- `dev/structural_call/fable/REVIEW-CALLABLE-FORM.md` — моя проверка разбора Sonnet;
+- `design/structural-call/REVIEW-CALLABLE-FORM.md` — моя проверка разбора Sonnet;
 - `dev/structural_call/fable/TASK-HELPER.md`, `dev/structural_call/fable/TASK-HELPER-2.md` — мои поручения;
 - `dev/structural_call/fable/helper/RESULT.md`, `helper/scan_b1.py`, `helper/scan_b2.py` — опись helper;
-- `dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md` — этот файл.
+- `design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md` — этот файл.
 
 `dev/structural_call/fable/helper2/` ещё пишется; его публиковать после сообщения helper.
 
@@ -364,7 +364,7 @@ Structure достижимо иначе. Ожидание для этого пр
 ## 8. Проверка черновика 2
 
 Request ID Opus: `OPUS-FABLE-STRUCTURAL-CALL-DESIGN-20261129-02`.
-Черновик 2: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, 215 строк,
+Черновик 2: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, 215 строк,
 SHA-256 `9ac1949942677ca1d155815a7771cc3edd769c26bf0831f852456266830a6e85`, опубликован в `990dfd3b3`.
 План и общие правила читал на `78d2ae3af`. Сборок и прогонов не делал.
 
@@ -493,7 +493,7 @@ S0, S2, S3 и доказательство нулевого родителя. S1
 ## 9. Проверка черновика 3 и поправка моего мнения о пакетах
 
 Request ID Opus: `OPUS-FABLE-STRUCTURAL-CALL-DESIGN-20261129-03`.
-Черновик 3: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, 225 строк,
+Черновик 3: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, 225 строк,
 SHA-256 `2ff6d9f3a9c2a97e5ec32dd9cd585bd4597f1412230b680b28a0e1438e9b08b4`, опубликован в `784178b67`.
 План читал на `784178b67`. Сборок и прогонов не делал.
 
@@ -583,7 +583,7 @@ Codex получил поправку к `FABLE-CODEX-STRUCTCALL-DESIGN-20261129
 ## 10. Проверка черновика 4
 
 Request ID Opus: `OPUS-FABLE-STRUCTURAL-CALL-DESIGN-20261129-04`.
-Черновик 4: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, 252 строки,
+Черновик 4: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, 252 строки,
 SHA-256 `4d90fb7df2216ee33c00f1b02cc576bf69d7fbf5efe3b3ba6825f5fdaf26d628`, опубликован в `1b56b39f6`.
 Трассы Sonnet: `dev/structural_call/sonnet/TRACES-S1.md`,
 SHA-256 `f9ceee9234d35091e74bea27e16824673d598d9ca6438c85e8be32c4420722e1`.
@@ -758,7 +758,7 @@ Structure, положенную подготовкой, — тогда "как �
 ## 12. Проверка черновика 6 и уточнения цепочки к З19–З21
 
 Request ID Opus: `OPUS-FABLE-STRUCTURAL-CALL-DESIGN-20261129-05`.
-Черновик 6: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, 320 строк,
+Черновик 6: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, 320 строк,
 SHA-256 `5f3c6db6f2c5805329951c291a5b05cbc91da98ab841c5ff351eae9b5fbaa248`, опубликован в `eb45d6555`.
 План, правила и книгу читал на `6adc2d133`; после `cb1d166eb` они не менялись. Сборок и прогонов не делал.
 
@@ -937,7 +937,7 @@ of name". Ею пользуются `lmx_graph_call_selects` (`:7534`; её сп
 ## 14. Проверка черновика 8
 
 Request ID Opus: `OPUS-FABLE-STRUCTURAL-CALL-DESIGN-20261129-07`.
-Черновик 8: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, 294 строки,
+Черновик 8: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, 294 строки,
 SHA-256 `d05151e8ee255ea519cac004f23a102579319683e5517926de56fabbf01d2ab4`, опубликован в `3f297e461`.
 Дерево читал на `3f297e461`. Сборок и прогонов не делал.
 
@@ -1113,7 +1113,7 @@ Codex просит проверить её отдельно. По коду гр�
 ## 16. Проверка черновика 9 и явное согласование S1
 
 Request ID Opus: `OPUS-FABLE-STRUCTURAL-CALL-DESIGN-20261129-08`.
-Черновик 9: `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, 310 строк,
+Черновик 9: `design/structural-call/DESIGN-STRUCTURAL-CALL.md`, 310 строк,
 SHA-256 `92587384f7606d3801cff3ab64dcd9b47bb42bc53f9962b67f0c07e51b35267a`, опубликован в `ef9a6ea54`.
 Дерево читал на `ef9a6ea54`. Сборок и прогонов не делал; базу контролей снял Opus (`build2/opus-s1/base01`,
 `base02`), я прочёл её журналы.

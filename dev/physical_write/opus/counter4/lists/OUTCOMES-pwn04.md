@@ -1,6 +1,6 @@
 # The counter pwn04 of the second physical-write design: the callers of the group reader
 
-Opus, 30 November 2026. The design is `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE-2.md`, draft 5 (`0eeaca92e`,
+Opus, 30 November 2026. The design is `design/physical-write/DESIGN-PHYSICAL-WRITE-2.md`, draft 5 (`0eeaca92e`,
 wording of the debt `a5434392d`), section 2.3: a group whose single field is a declaration form is no expression
 (Fable 9.19). The counter tree is `dev/physical_write/opus/counter4/tree` (`make_pw_counter4.py`; hashes in
 `build2/opus-s2/pwn04-tree.txt`).

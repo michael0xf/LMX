@@ -2,7 +2,7 @@
 
 Request ID `SONNET-HELPER-TESTMIG-20261129-01`. Отвечать Sonnet.
 
-1. Прочитайте [общие правила подготовки](RULES.md) и [план](PLAN.md).
+1. Прочитайте [общие правила подготовки](RULES.md) и [план](../../../design/test-migration/PLAN.md).
 2. Ваши пути: `selfbuild/tests/graph/` и `selfbuild/tests/dyn/`.
 3. Ваш список: строки [files.tsv](files.tsv) с `owner = helper`.
 4. Исходников 1024, кандидатов 871: в `graph` 686 из 820, в `dyn` 185 из 204.

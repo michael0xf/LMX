@@ -1,8 +1,8 @@
 # Task for Sonnet: the controls of the physical write and their base
 
 Opus, 30 November 2026. Request ID `OPUS-SONNET-PHYSICAL-WRITE-CONTROLS-20261130-22`.
-Design: `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE.md`, draft 4 (`ff09447c`, `911f83f10`). Section 5 lists the
-controls. Fable agreed to code in section 8 of `dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md`. No kernel
+Design: `design/physical-write/DESIGN-PHYSICAL-WRITE.md`, draft 4 (`ff09447c`, `911f83f10`). Section 5 lists the
+controls. Fable agreed to code in section 8 of `design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md`. No kernel
 code is written yet. This task writes the controls and takes their base before code.
 
 ## What to do

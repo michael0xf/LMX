@@ -29,7 +29,7 @@ beside it would be a defect: one parser everywhere.
 - P0: `lm_p0_append_prefix_group`, `lm_p0_type_base_follows` (9989b84b7, 93c219aba).
 - The type table: `lmx_types_composed_row` (c4908699e).
 - Prefix operands as expressions: a37c99a03.
-- Sonnet's design (dev/pointer_forms/sonnet/DESIGN-TYPE-CONSUMER.md) names, for each of these, what it lacks.
+- Sonnet's design (design/pointer-forms/DESIGN-TYPE-CONSUMER.md) names, for each of these, what it lacks.
 - haiku is checking whether the build2 cleanup of 29 Nov removed unpublished parts of the coder's work. If an
   implementation of a refused form is found, phase A reuses it.
 

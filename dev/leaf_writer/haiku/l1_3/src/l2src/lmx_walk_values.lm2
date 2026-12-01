@@ -509,18 +509,17 @@ fn: lmx_walk_leaf_take (c.LmxArena@: arena; @: storage; const: (c.LmxScalarABI@:
     return: c.LMX_WALK_OK
 end: lmx_walk_leaf_take
 
-# Opus (#binding-omitted-actual): the first write of a frame variable whose record is an absence record establishes it. The
-# row description is field 6 of the absence description (lmx_types_absent_description); a new leaf of that row takes the
-# value by the common entry -- the atom entry for a number atom, else lmx_walk_leaf_store (the core's
-# lmx_graph_leaf_store_in). On success the frame slot points to the new leaf as a present leaf (kind 4). The declaration's
-# leaf in the graph is never written. 4 of the core is LMX_WALK_INVALID.
+# Opus (#binding-omitted-actual), Sonnet's entries (SPEC-L1-3 section 4; Fable 21): the first write of a frame variable whose
+# record is an absence record establishes it in place. The record is the frame place the work value names (taken at frame
+# open by lmx_graph_leaf_take_absent_frame: the row's pool, TypeRef = absence), so its address stays and a reference taken
+# before the first write sees the value. The write goes by the core's entries: the atom entry for a number atom, else
+# lmx_graph_leaf_establish_in (the TypeRef becomes the row description, then the common store). The frame slot is not
+# replaced and the declaration's leaf in the graph is never written. 4 of the core is LMX_WALK_INVALID.
 fn: lmx_walk_leaf_establish (c.LmxWalkFrame@: f; c.LmxWalkWork@: row; @: atom; size_t: negative; c.LmxWalkValue@: value) int
     c.LmxArena@: arena 0
     c.Lmx@: absence 0
     c.Lmx@: row_desc 0
-    @: new_leaf void 0
-    @@: row_slot void 0
-    @: absent_cell void 0
+    @: place void 0
     c.LmxWalkValue@: adopted 0
     const: (c.LmxScalarABI@: row_abi 0)
     int: status c.LMX_WALK_OK
@@ -528,40 +527,35 @@ fn: lmx_walk_leaf_establish (c.LmxWalkFrame@: f; c.LmxWalkWork@: row; @: atom; s
         return: c.LMX_WALK_INVALID
     ---
     arena := (cast: (c.LmxArena@) f\arena)
-    row_slot := row\slot
-    absent_cell := row_slot[0]
-    absence := lmx_walk_leaf_description(absent_cell)
+    adopted := (cast: (c.LmxWalkValue@) (@ row\value))
+    place := adopted\ref
+    if: place = 0
+        return: c.LMX_WALK_INVALID
+    ---
+    absence := lmx_walk_leaf_description(place)
     if: absence = 0 || c.lmx_graph_leaf_absent(absence) = 0
         return: c.LMX_WALK_INVALID
     ---
-    row_desc := (cast: (c.Lmx@) c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), absence, 6U))
-    if: row_desc = 0
-        return: c.LMX_WALK_INVALID
-    ---
-    new_leaf := c.lmx_arena_take_leaf(arena, row_desc)
-    if: new_leaf = 0
-        return: c.LMX_WALK_NOMEM
-    ---
     if: atom != 0
-        status := (cast: (int) c.lmx_graph_leaf_store_atom_in(arena, new_leaf, atom, (cast: (int) negative)))
-        if: status = 4
-            return: c.LMX_WALK_INVALID
-        ---
+        status := (cast: (int) c.lmx_graph_leaf_establish_atom_in(arena, place, atom, (cast: (int) negative)))
     else:
-        status := lmx_walk_leaf_store(arena, new_leaf, value)
+        status := (cast: (int) c.lmx_graph_leaf_establish_in(arena, place, value))
+    ---
+    if: status = 4
+        return: c.LMX_WALK_INVALID
     ---
     if: status != c.LMX_WALK_OK
         return: status
     ---
+    row_desc := lmx_walk_leaf_description(place)
     row_abi := c.lmx_primitive_profile_scalar(c.lmx_types_row_of(row_desc))
     if: row_abi = 0
         return: c.LMX_WALK_UNSUPPORTED
     ---
-    adopted := (cast: (c.LmxWalkValue@) (@ row\value))
     adopted\present := 1
     adopted\kind := c.LMX_WALK_VALUE_FOREIGN
     adopted\type := c.LMX_TYPE_FOREIGN
-    adopted\ref := new_leaf
+    adopted\ref := place
     adopted\scalar_abi := row_abi
     adopted\source_type := (cast: (@) row_desc)
     row\kind := 4
@@ -4565,8 +4559,9 @@ fn: lmx_walk_work_make (c.LmxWalkFrame@: f; c.Lmx@: operand; c.Lmx@: holder; siz
         f\nwork := f\nwork + 1U
         return: c.LMX_WALK_OK
     # L1.3 (point 5, Fable 18, Opus #binding-omitted-actual): a leaf is a frame leaf. A present leaf opens as a copy of the
-    # declaration's leaf, the source record that no local write touches (kind 4). An absent leaf opens as the copy of its
-    # absence record (kind 5): the first write of a frame name establishes it (lmx_walk_leaf_establish); an explicit path
+    # declaration's leaf, the source record that no local write touches (kind 4). An absent leaf opens with a frame place of
+    # its absence (kind 5, lmx_graph_leaf_take_absent_frame): the first write of a frame name establishes it in place
+    # (lmx_walk_leaf_establish); an explicit path
     # into an absence record is refused here, as before. Other slots take the value of their cell.
     if: slot[0] != 0 && lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), slot[0]) != 0
         if: frame_name = 0 && lmx_walk_leaf_witness_present((cast: (c.LmxArena@) f\arena), slot[0]) = 0
@@ -4579,6 +4574,15 @@ fn: lmx_walk_work_make (c.LmxWalkFrame@: f; c.Lmx@: operand; c.Lmx@: holder; siz
         if: lmx_walk_leaf_witness_present((cast: (c.LmxArena@) f\arena), slot[0]) != 0
             e\kind := 4
         else:
+            # Sonnet's entry (SPEC-L1-3 section 4; Fable 21): the frame place of an absent declaration has its value storage
+            # from its creation -- a record of the row's pool whose TypeRef is the absence description -- so a reference taken
+            # before the first write addresses the record that the first write establishes in place (lmx_walk_leaf_establish).
+            c.Lmx@: frame_absence 0
+            frame_absence := lmx_walk_leaf_description(slot[0])
+            work_value\ref := c.lmx_graph_leaf_take_absent_frame((cast: (c.LmxArena@) f\arena), frame_absence)
+            if: work_value\ref = 0
+                return: c.LMX_WALK_NOMEM
+            ---
             e\kind := 5
         ---
     else:

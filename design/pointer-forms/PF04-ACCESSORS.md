@@ -20,6 +20,8 @@ a Frame answers 0 (as `lm_compiler_frame_head` does).
 | `fn: lm_compiler_decl_name_field (const: (c.LmP0Node@: source_node)) @c.LmP0Field` | the field of the declared name | `frame\body\first_field` (next active) read as the name |
 | `fn: lm_compiler_const_operand (const: (c.LmP0Node@: source_node)) @c.LmP0Field` | the operand field of a `const`, `immutable` or `independent` group | `frame\body\first_field` of such a group |
 | `fn: lm_compiler_sig_result_field (const: (c.LmP0Node@: sig)) @c.LmP0Field` | the result field of a signature, the field after the args | `args\next` read as the result in `lm_compiler_t7_take_sig` |
+| `fn: lm_compiler_sig_args_field (const: (c.LmP0Node@: sig)) @c.LmP0Field` | the args field of a signature, its first active field | the args read in `lm_compiler_t7_take_sig` |
+| `fn: lm_compiler_sig_result_text (const: (c.LmP0Node@: sig)) const: c.LmP0Text@` | the result atom text when the result field, its value and the value's data are present, else 0 | the result presence test and the atom passed to `lm_compiler_ret_type_word` |
 
 A site that takes the TYPE itself takes it from the answering function the table names
 (`DIRECT-TYPE-READS.tsv`, column `nearest_answering_function`) when that gives the same value for every input; where it
@@ -27,6 +29,12 @@ would not, add no new meaning: report the site.
 
 Not in this step: operator reads of `@x` and receiver words that are no TYPE (`if`, `else`); they are no TYPE
 position.
+
+A `const`, `immutable` or `independent` head test is `lm_compiler_decl_type_is`. A function that takes a text or a
+head as its parameter reads no Frame: its caller's read is switched. The predicates and readers that answer
+(`lm_compiler_address_depth`, `lm_compiler_head_word`, `lm_compiler_prim_type_word`, `lm_compiler_ref_tail_atom`,
+`lm_compiler_check_sizeof`) are accessor bodies. A read of these rules that the table lacks is switched the same
+way.
 
 ## Rules for the change
 

@@ -106,7 +106,7 @@ G1_keeps	[][]int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent
 G2_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
 G3_admits	[]Model: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
 G4_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G5_admits	b := u	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+G5_admits	b := u	admits	exit 0	int: seen 42	PENDING-AUTHOR (Opus, 1 December: against «наоборот не принимает»); TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
 G6_admits	[]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
 G7_refused	b := m	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
 G8_admits	p := @s	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission

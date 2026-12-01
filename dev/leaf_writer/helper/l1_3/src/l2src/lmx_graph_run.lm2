@@ -5440,9 +5440,10 @@ end: lmx_graph_return_value
 
 # The place of item index of a tail: a new place declared as the field index of the selected block is, with the
 # value of that item (the book #structure-result; step 21.7 K3, part 2). The Value is received as the field's own
-# declared scalar type, as a formal of data receives a supplied value (lmx_graph_admit_value), and its cell is made as
-# the cell of such a supplied formal (lmx_graph_work_snapshot_value): materialized from the Value, named at its cell
-# by the name of the field. The description block itself is no literal here (lmx_graph_merge_literal_open refuses a
+# declared scalar type, as a formal of data receives a supplied value (lmx_graph_admit_value). L1.3: the place of a
+# scalar item is a leaf of the row its value names (a named place is a leaf; a named kind 1 cell is no longer made,
+# SPEC-L1-3 section 1), named at the leaf by the name of the field; a value outside the profile rows keeps the
+# materialized form. The description block itself is no literal here (lmx_graph_merge_literal_open refuses a
 # name the scope already resolves, and lmx_graph_merge_literal_put would allocate an uninit int for a field written
 # without a value). 0; 4 for a value the place does not admit or without memory.
 fn: lmx_graph_tail_place (c.LmxGraph@: g; c.Lmx@: described; size_t: index; c.LmxWalkValue@: value; @@: place_out) int
@@ -5450,7 +5451,9 @@ fn: lmx_graph_tail_place (c.LmxGraph@: g; c.Lmx@: described; size_t: index; c.Lm
     c.LmxPool@: pool 0
     @: place void 0
     char@: name 0
+    c.Lmx@: description 0
     c.LmxWalkValue: storage
+    size_t: row 0U
     int: branch 0
     int: status 0
     place_out[0] := 0
@@ -5476,6 +5479,21 @@ fn: lmx_graph_tail_place (c.LmxGraph@: g; c.Lmx@: described; size_t: index; c.Lm
     storage\type := c.lmx_type_base(value\type)
     if: storage\kind = c.LMX_WALK_VALUE_REFERENCE && storage\type = c.LMX_TYPE_LMX
         storage\type := c.LMX_TYPE_GRAPH_LMX_REF
+    ---
+    row := c.lmx_graph_leaf_value_row(@ storage)
+    if: row < c.lmx_primitive_profile_count
+        description := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), row)
+        if: description = 0
+            return: 4
+        place := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), description)
+        if: place = 0
+            return: 4
+        if: c.lmx_graph_leaf_store(g, place, @ storage) != 0
+            return: 4
+        if: c.lmx_graph_name_address(g, place, name) != 0
+            return: 4
+        place_out[0] := place
+        return: 0
     ---
     if: c.lmx_walk_value_materialize(g\arena, @ storage, @ place) != c.LMX_WALK_OK
         return: 4
@@ -12398,19 +12416,24 @@ fn: lmx_graph_form_actual (c.LmxGraph@: g; @: raw) int
         return: 0
     return: (cast: (int) (c.lmx_graph_declaration_place_name(g, raw) != 0))
 
-# The record of a literal form (`int: item 5`, which the graph holds as the int cell named item), built as the form with a call
-# for its initializer is written (`int: item f()`): an Lmx named by the receiver int, the word of the name and a new cell of the
-# value (a literal of the code is not shared). The form is supplied as one value at a position (#declaration-arguments, the table,
-# row 2); nothing of it runs. 0, 4 for a cell that is no int or without memory.
+# The record of a literal form (`int: item 5`, which a pre-L1.3 graph holds as the int cell named item), built as the
+# form with a call for its initializer is written (`int: item f()`): an Lmx named by the receiver int, the word of the
+# name and the copy of the value. L1.3: the copy is a new leaf of the int row (a named place is a leaf; a named kind 1
+# cell is no longer made, SPEC-L1-3 section 1) -- a literal of the code is not shared with the place. The form is
+# supplied as one value at a position (#declaration-arguments, the table, row 2); nothing of it runs. 0, 4 for a cell
+# that is no int or without memory.
 fn: lmx_graph_form_record (c.LmxGraph@: g; @: cell; @@: out) int
     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
     c.Lmx@: made c.lmx_graph_lmx(g, 0, 2U)
+    c.Lmx@: description 0
     @: copy void 0
     int: number 0
-    # L1.3: the cell of a literal form is a leaf; its number reads by the target kind.
-    if: made = 0 || c.lmx_graph_int_value(g, cell, @ number) != 0
+    if: made = 0 || c.lmx_graph_value_int(g, cell, @ number) != 0
         return: 4
-    copy := c.lmx_graph_int(g, number)
+    description := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), c.lmx_graph_code_row(c.LMX_TYPE_INT))
+    if: description = 0
+        return: 4
+    copy := c.lmx_value_leaf_owned_copy((cast: (c.LmxArena@) g\arena), description, cell)
     if: copy = 0 || c.lmx_graph_name_address(g, (cast: (@) made), state\w_int) != 0 || c.lmx_graph_put_in(g, made, 0U, c.lmx_graph_word_of(g, c.lmx_graph_name_of(g, cell))) != 0 || c.lmx_graph_put_in(g, made, 1U, copy) != 0
         return: 4
     out[0] := (cast: (@) made)

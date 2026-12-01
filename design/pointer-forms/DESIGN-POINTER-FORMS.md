@@ -152,6 +152,10 @@ Rules, applied to the L2/LMX text only: .lm2 and .lm3 sources, tests, tools, and
   - Phase B converts the OLD typed intent of `@: name T` in existing sources. Newly written text with that shape is
     the universal form, and the parser does not refuse it.
 - The inventory script runs again and finds no withdrawn form outside HISTORY.
+- Kernel results written `) @(c.Lmx)` (about 30 lines in lmx_types, helpers, values, graph_build and p0_parser): a
+  workaround from before phase A, which the author's rule makes a depth count. They are converted to `@T` in the same
+  commit as the pf04 step that switches the result readers to the consumer, so the self-build does not break between
+  the two. No new `@(T)` result or cast is written.
 - Translator gap noted at the same time: the module translator still reads the old `catch: name ()`, not the
   structural `catch` of the syntax cleanup (DATA directly, then a named Structure with the handler's CODE). It goes
   in the plan as an item of its own: one language, no route closed.

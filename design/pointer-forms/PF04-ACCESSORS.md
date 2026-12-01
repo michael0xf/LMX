@@ -22,7 +22,6 @@ a Frame answers 0 (as `lm_compiler_frame_head` does).
 | `fn: lm_compiler_sig_result_field (const: (c.LmP0Node@: sig)) @c.LmP0Field` | the result field of a signature, the field after the args | `args\next` read as the result in `lm_compiler_t7_take_sig` |
 | `fn: lm_compiler_sig_args_field (const: (c.LmP0Node@: sig)) @c.LmP0Field` | the args field of a signature, its first active field | the args read in `lm_compiler_t7_take_sig` |
 | `fn: lm_compiler_sig_result_text (const: (c.LmP0Node@: sig)) const: c.LmP0Text@` | the result atom text when the result field, its value and the value's data are present, else 0 | the result presence test and the atom passed to `lm_compiler_ret_type_word` |
-
 | `fn: lm_compiler_decl_head_name (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@` | the written head, 0 for no Frame; compared with names, never reinterpreted | a `frame\head` read as a name where it can reach a TYPE head (Opus, 1 December) |
 | `fn: lm_compiler_app_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@` | the head `lm_compiler_app_head` answers, read as a TYPE or qualifier word | the TYPE and qualifier uses of `lm_compiler_app_head` |
 | `fn: lm_compiler_frame_type_word (const: (c.LmP0Frame@: frame)) const: c.LmP0Text@` | the head of a Frame pointer read as a TYPE word | a TYPE read of `frame\head` where no node is at hand |

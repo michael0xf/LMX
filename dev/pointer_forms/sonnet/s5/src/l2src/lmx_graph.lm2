@@ -3474,6 +3474,22 @@ fn: lmx_graph_declaration_parts (c.LmxGraph@: g; @: raw; @@: leaf; @@: model; @@
             ---
             return: lmx_graph_name_of(g, current)
         head := lmx_graph_name_of(g, current)
+        # a declaration record (DESIGN-TYPE-CONSUMER section 5): [name, value] under the description over its head's
+        # TypeRef
+        if: lmx_graph_record_class(g, current) = c.LMX_TYPE_CTOR_DECLARATION
+            if: lmx_graph_count((cast: (c.Lmx@) current)) = 0U
+                return: 0
+            c.Lmx@: described c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), current)
+            c.Lmx@: head_type 0
+            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), described, 0, 0, 0, @ head_type) = 0
+                return: 0
+            leaf[0] := current
+            model[0] := (cast: (@) head_type)
+            if: lmx_graph_count((cast: (c.Lmx@) current)) > 1U
+                candidate[0] := lmx_graph_get_in(g, (cast: (c.Lmx@) current), 1U)
+            default_presence[0] := (cast: (int) (candidate[0] != 0))
+            return: lmx_graph_word_text(g, lmx_graph_get_in(g, (cast: (c.Lmx@) current), 0U))
+        ---
         if: lmx_graph_type_form(g, current) = 3
             c.Lmx@: written (cast: (c.Lmx@) lmx_graph_get_in(g, (cast: (c.Lmx@) current), 2U))
             leaf[0] := current
@@ -4932,6 +4948,26 @@ fn: lmx_graph_dump_at (c.LmxGraph@: g; c.Lmx@: lmx; c.FILE@: f; int: depth; @@: 
             continue
         kind := lmx_graph_kind(g, value)
         lmx_graph_dump_indent(f, depth)
+        # a declaration record prints its head's canonical spelling, then its written name and value
+        if: lmx_graph_record_class(g, value) = c.LMX_TYPE_CTOR_DECLARATION
+            c.Lmx@: described c.lmx_types_record_reference((cast: (c.LmxArena@) g\arena), value)
+            c.Lmx@: head_type 0
+            if: c.lmx_types_level((cast: (c.LmxArena@) g\arena), described, 0, 0, 0, @ head_type) = 0 || lmx_graph_dump_type_head(g, head_type, f) != 0
+                return: 1
+            ---
+            @@: entered void lmx_graph_dump_enter(path, value)
+            if: entered = 0
+                return: 1
+            c.fputs(":", f)
+            status := lmx_graph_dump_fields(g, (cast: (c.Lmx@) value), 0U, f, entered)
+            c.free((cast: (@) entered))
+            if: status != 0
+                return: 1
+            ---
+            c.fputc(10, f)
+            i := i + 1U
+            continue
+        ---
         if: lmx_graph_type_form(g, value) = 3
             @@: opened void lmx_graph_dump_enter(path, value)
             if: opened = 0

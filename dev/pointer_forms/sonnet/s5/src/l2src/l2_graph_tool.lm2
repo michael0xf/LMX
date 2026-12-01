@@ -2120,10 +2120,10 @@ fn: lm_graph_emit_declaration (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@:
         ---
         return: 0
     ---
-    # A leaf declaration of any row runs by the kernel's one reach, as in the interpreter (lmx_graph_block_declaration;
-    # Fable 18): the activation's variable takes the written value at every reach, a declaration without a value keeps
+    # A leaf declaration of any row, and a declaration record (a computed value of a literal head), run by the kernel's
+    # one reach, as in the interpreter (lmx_graph_block_declaration; Fable 18): the activation's variable takes the written value at every reach, a declaration without a value keeps
     # it; an inline body of the root writes the root's place.
-    if: kind = 10
+    if: kind = 10 || c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
         c.fputs("        if: lmx_graph_block_declaration(l2_g, lmx_call_code, ", f)
         status := lm_graph_emit_address(g, f, code, holder)
         if: status != 0
@@ -2215,7 +2215,7 @@ fn: lm_graph_emit_block (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: body;
         # 5a, B5, B10): a leaf declaration writes into the activation's place what stands in its slot when the line runs --
         # read from the graph then, not the value the translation saw; in an inline body of the root the root's place is
         # written.
-        if: type_form = 3 || kind = 10 || (kind = 0 && c.lmx_types_record_reference(g\arena, raw) != 0)
+        if: type_form = 3 || kind = 10 || (kind = 0 && c.lmx_types_record_reference(g\arena, raw) != 0) || c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
             status := lm_graph_emit_declaration(g, f, code, body, i, 0, 0U, mode, temps)
             if: status != 0
                 return: status

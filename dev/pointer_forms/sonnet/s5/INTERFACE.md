@@ -84,8 +84,10 @@ transport type by `lmx_graph_pointer_transport`).
    `lmx_arena_take_struct_role` refuses its pool role, and the pool's stride carries the TypeRef); a pointer leaf copies by relocating its target
    (payload kind 2), never by bytes.
 
-5. The tool does not yet emit the run of a declaration record (`@int: p @i`): its old `@:` statement branch is to be
-   replaced together with your reading of those records (item 3).
+5. A declaration record (`@int: p @i`): the graph reads its parts (leaf = the record, model = the head's TypeRef,
+   candidate = element 1) and prints it canonically; the tool emits `lmx_graph_block_declaration` for it, as for a leaf
+   declaration -- your block_declaration (and block_body) take that record: evaluate the value, admit it by the head's
+   TypeRef and write the place. The tool's old `@:` statement branch leaves at the switch, when nothing builds it.
 
 6. Print (`lmx_graph_dump`) writes a pointer's target by its path from the nearest visible base, through the print's
    own index target -> (holder, index) (Fable 23.3). Known deviation: the name table is keyed by the content's address,

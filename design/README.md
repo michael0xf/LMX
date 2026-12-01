@@ -12,7 +12,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | Path step | [path-step](path-step/) | the design, Fable's review |
 | General leaf writer (L1) | [leaf-writer](leaf-writer/) | the design (section 11: the pointer leaf), the plan of L1, SPEC-L1-1b, -2, -3, -4, Fable's review |
 | Dynamic object | [dynamic-object](dynamic-object/) | Fable's design |
-| Pointer and array forms (plan 29.9) | [pointer-forms](pointer-forms/) | the step design, the one TYPE consumer, the records of section 5, the nil item, the pointer-leaf draft, the accessors of pf04 step 1, Fable's review |
+| Pointer and array forms (plan 29.9) | [pointer-forms](pointer-forms/) | the step design, the one TYPE consumer, the records of section 5, the nil item, the pointer-leaf draft, the accessors of pf04 step 1, the dense Array of any row, Fable's review |
 | Test migration | [test-migration](test-migration/) | Sonnet's plan |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.

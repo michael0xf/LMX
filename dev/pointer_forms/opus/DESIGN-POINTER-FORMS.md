@@ -18,8 +18,8 @@ This step continues next_core_tasks_v3.md section 29.9, "Перенос объя
 (:1499-1539, the author's clarification of 26 Nov).
 - On 26 Nov it was the plan's first task (b734d0bda): prefixes in every TYPE position, then a mechanical migration of
   sources, examples and tests.
-- 84e8b80bf (29 Nov, [codex]) replaced that text with the structural-call task and moved the mass migration after it.
-  Nobody came back to it.
+- 9da0de1b3 ([astra], 27 Nov 13:24) removed that sentence. 84e8b80bf ([codex], 29 Nov 11:55) then replaced the
+  heading with the structural-call task (haiku's CODER-WORK-20261201.md, 078e5c313, fact 2). Nobody came back to it.
 - So the calls, the physical write and the leaf writer were written in the old forms.
 
 The record of this step goes into the plan at 29.9, not into a new section.

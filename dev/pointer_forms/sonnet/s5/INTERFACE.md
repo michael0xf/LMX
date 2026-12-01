@@ -87,6 +87,11 @@ transport type by `lmx_graph_pointer_transport`).
 5. The tool does not yet emit the run of a declaration record (`@int: p @i`): its old `@:` statement branch is to be
    replaced together with your reading of those records (item 3).
 
+6. Print (`lmx_graph_dump`) writes a pointer's target by its path from the nearest visible base, through the print's
+   own index target -> (holder, index) (Fable 23.3). Known deviation: the name table is keyed by the content's address,
+   not by the slot's (the author, 30 November: «address это адрес самого слота в storage»); re-keying it across
+   builder, interpreter and copy is a step of its own in the plan after phase A (Opus, 1 December).
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

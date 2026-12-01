@@ -139,6 +139,27 @@ lists the int-code consumers.
 How a TYPE lies, wherever it is written: with every count and size a number literal, its TypeRef composed at build;
 with a computed one, its written pieces as the Structures the source wrote (below).
 
+**A square group** (Fable review 11). A piece written in square brackets is a Structure record whose TypeRef is the one
+description of the kind "written in square brackets", name `[]`, canonical (field 3) the reference-array requirement
+`[]@`: it is a Structure, only written so. An empty `[]` is an empty record of it. A round group gets no mark, since
+every unmarked written Structure prints round. The one description is for a square group at any place; no second mark is
+added later. How the other square groups lie today:
+
+| written | lies today as | prints |
+|---|---|---|
+| a square group among other fields or arguments | an ordinary Structure (`lm_graph_build_sequence`) | round: its form is lost until it takes this mark |
+| an initializer after a typed head | built into the Array it initializes | by the Array |
+| an index `a[i]` | an operation record with the word `[]` | `a[i]` |
+| a square piece of a computed TYPE | `$type` / `$array-type` records (this step replaces them) | |
+| the sizes literal of `[]([2 3])T` | nothing: composed into the TypeRef at build | the canonical `[2][3]T` |
+
+**Admission** (the author 1 December; `ARRAY_STORAGE` `#array-admission`): a more general requirement admits a more
+specific type, no type changes, the reverse is not admitted. `lmx_types_admits(want, have)` decides it for two types: a
+universal pointer admits pointers of its depth (at depth 1, any); a pointer, its depth with an admitted element; one
+open axis, any axes of an admitted element; one fixed axis, axes of that known product; more axes, the same rank with
+each open or equal. A one-axis value met by its current length (`ARRAY_STORAGE.en.md:338-343`) is a question put to the
+author.
+
 **The head with an expression** (`[](sizes)int: a`, `@(getDepth())int: p`) is the general question of a Frame whose head
 holds an expression, not one of declarations. The documents say that a composed head keeps its complete written
 structure (kernel rules §3.5) and is not forced into a canonical word cell (book :4821); they do not fix where its pieces

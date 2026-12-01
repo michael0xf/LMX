@@ -2771,6 +2771,25 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
             rhs := c.lmx_graph_get_in(g, rhs, 0U)
             rhs_kind := c.lmx_graph_kind(g, rhs)
         ---
+        # A leaf receives no Structure: a merge is refused before its operands have effects,
+        # as the kind 0/10 route refuses it (a1c6c3cee). The int-canonical leaf of a frame row
+        # answers kind 1 here (87e162404), and the slot leaves of this branch take the leaf
+        # stores -- both refuse the merge before eval_number reads its operands (expr_n01).
+        if: rhs_kind = 4 && c.lmx_graph_name_of(g, rhs) = state\w_merge
+            if: name != 0 && mode = 0
+                c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+                if: active != 0 && active\code = code && active\frame != 0 && token >= active\width
+                    c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
+                    c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
+                    if: drow != 0 && c.lmx_graph_kind(g, drow\cell) = 10
+                        return: 2
+                    ---
+                ---
+            ---
+            if: c.lmx_graph_kind(g, c.lmx_graph_get_in(g, owner, slot)) = 10
+                return: 2
+            ---
+        ---
         if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
             if: name != 0 && mode = 0
                 c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)

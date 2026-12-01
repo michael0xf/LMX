@@ -26,7 +26,7 @@ C++ представляет обновление симуляции в движ
 
 ```lmx
 SimulationState:
-    int: step
+    int: step 0
     int: lag 0
     int: ticks 0
     int: position 0
@@ -228,8 +228,8 @@ A finite delta stream feeds a fixed-step accumulator. Each whole step performs a
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 912 | 53 |
-| LMX — функциональный | 1090 | 61 |
+| LMX — процедурный | 913 | 53 |
+| LMX — функциональный | 1091 | 61 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

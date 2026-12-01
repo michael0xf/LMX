@@ -1,9 +1,9 @@
 EditState:
-    @: left
-    @: right
-    @: same
-    @: previous
-    @: current
+    @: left 0
+    @: right 0
+    @: same 0
+    @: previous 0
+    @: current 0
     int: i 0
 
 EditPrepare:

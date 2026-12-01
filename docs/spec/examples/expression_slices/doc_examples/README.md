@@ -14,6 +14,6 @@ CRLF/CR → LF и одним завершающим LF, остальные си�
 NOT_RUN, а не называет ранее испытанный Graph. Совпадение текстов и host-model
 PASS не являются результатом P0, трансляции или запуска этих LMX-программ.
 
-Повторная регистрация: `spec/tools/register_expression_slices_examples.exe`
+Повторная регистрация: `python spec/tools/register_expression_slices_examples.py`
 из docs; проверка без записи — та же команда с `--check`.
 Машиночитаемые ожидания и SHA-256: [отчёт](../../../validation/expression_slices_examples_20261127.json).

@@ -1,6 +1,6 @@
 # Асинхронность, исполнители и Message
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 30 ноября 2026 года. Полные размеры листингов.
 
 ## Асинхронность, исполнители и Message
 
@@ -17,9 +17,9 @@
 | 064 | Future / Promise | 288 | <span style="color:#176233"><u>256</u></span> | 292 | Сценарий |
 | 071 | Half-Sync / Half-Async | <span style="color:#176233"><u>174</u></span> | 205 | 259 | Сценарий |
 | 088 | Structured Concurrency | <span style="color:#176233"><u>316</u></span> | 517 | 602 | Сценарий |
-| 089 | Supervision Tree | 204 | <span style="color:#176233"><u>181</u></span> | 269 | Сценарий |
+| 089 | Supervision Tree | 205 | <span style="color:#176233"><u>181</u></span> | 269 | Сценарий |
 | 090 | MapReduce | <span style="color:#176233"><u>216</u></span> | 290 | 267 | Сценарий |
-| 109 | Request-Response / Ask | 898 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
+| 109 | Request-Response / Ask | 900 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
 | 110 | Become / Selective Stash | 1072 | <span style="color:#176233"><u>936</u></span> | 1120 | Сценарий |
 | 111 | Phased Message Lifecycle | 1482 | <span style="color:#176233"><u>1233</u></span> | 1858 | Сценарий |
 | 112 | External Blocking Adapter | <span style="color:#176233"><u>837</u></span> | 1031 | 1109 | Сценарий |

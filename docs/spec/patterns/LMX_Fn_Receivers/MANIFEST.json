@@ -1,6 +1,6 @@
 {
-  "revision": "retained-data-frame-2026-11-30",
-  "previous_revision": "explicit-dynamic-declarations-2026-11-29",
+  "revision": "initialized-graph-storage-2026-11-30-v6",
+  "previous_revision": "retained-data-frame-2026-11-30",
   "base_archive": "27-Nov-2026-doc.tar.gz",
   "base_archive_sha256": "7b3c31171b98ad1878b821cb1d0d23ff293187ab71f861e760b1d71cf4e5f94c",
   "historical_provenance": {
@@ -130,7 +130,7 @@
     "signatureData"
   ],
   "source_parts": 52,
-  "source_lines": 11443,
+  "source_lines": 11462,
   "prepared_assertions": 222,
   "named_signature_form": "Name :: Signature through the ordinary Expression operand protocol; no separate Frame",
   "type_constructor": "->: ordered TYPE inputs followed by the result TYPE",
@@ -209,7 +209,7 @@
     {
       "path": "CORE_STANDARD_LISP_ADDITIONS.json",
       "bytes": 18724,
-      "sha256": "b0af73bb9167f24f48542064110dacd0b20de7a57a426c05a492626df6b13c8b"
+      "sha256": "d6ccde4046df219c820f7b522db3ca0385f832e899f3004beaddb8618a0a5671"
     },
     {
       "path": "CORE_STANDARD_NUMERIC_ADDITIONS.json",
@@ -268,8 +268,8 @@
     },
     {
       "path": "LMX_Receivers.lmx",
-      "bytes": 384041,
-      "sha256": "d63ded95886a73a21cc36a0472be2131f54616d939b841706ac73af04c8fe480"
+      "bytes": 385216,
+      "sha256": "301dd98d46770bdab8d4bd99fa5a50f5585c34e47364a95c1daef122da580a4e"
     },
     {
       "path": "PUBLICATION_CONTRACT.md",
@@ -358,13 +358,13 @@
     },
     {
       "path": "src/adapter_frames.lmx",
-      "bytes": 10165,
-      "sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f"
+      "bytes": 10377,
+      "sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0"
     },
     {
       "path": "src/array_expression_ops.lmx",
-      "bytes": 16218,
-      "sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40"
+      "bytes": 16220,
+      "sha256": "a4cd976921f97de5090a1c32a5b969201cd87c6f6062516e6b4374511e641968"
     },
     {
       "path": "src/collections.lmx",
@@ -383,13 +383,13 @@
     },
     {
       "path": "src/coreComparisonGroups.lmx",
-      "bytes": 15718,
-      "sha256": "bd47caa11ee96d7e0b2edd85fa20669e81f3aeb51a0dfeda0f4d7e8bd7372c7a"
+      "bytes": 15818,
+      "sha256": "6f1b70c2158ac56c32897a2f7d44ca430e1f274770e789f7f3039dce306377e9"
     },
     {
       "path": "src/coreGenericOperations.lmx",
-      "bytes": 5592,
-      "sha256": "6fc9368171e9443a4f8f0b835b7af50c2e19706815dd3fe85ae85446c52702aa"
+      "bytes": 5594,
+      "sha256": "21adf7a395fb7cd46bf841f732918fb1f37c6e44f764b9827b95d86710a66c25"
     },
     {
       "path": "src/corePerlExamples.lmx",
@@ -403,8 +403,8 @@
     },
     {
       "path": "src/coreStandardLisp.lmx",
-      "bytes": 11018,
-      "sha256": "1c6a3dfd0746ba36c86fda0aed8afd80ba25ca3099e3266386ff88f1fd92dca3"
+      "bytes": 11022,
+      "sha256": "0a7fb49e4de15d3e6f50b387cbde3bd7598de2e8fee193e794550b756d50fb72"
     },
     {
       "path": "src/coreStandardNumeric.lmx",
@@ -443,18 +443,18 @@
     },
     {
       "path": "src/generic_functions.lmx",
-      "bytes": 17332,
-      "sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81"
+      "bytes": 17602,
+      "sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945"
     },
     {
       "path": "src/generic_runtime.lmx",
-      "bytes": 6727,
-      "sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200"
+      "bytes": 6789,
+      "sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264"
     },
     {
       "path": "src/generic_wrappers.lmx",
-      "bytes": 10011,
-      "sha256": "6c9d8d7587160447381df0bf2548f6293c463324039a77851239539606014a76"
+      "bytes": 10058,
+      "sha256": "de03be56b286477a6582e18b130f8023529159eb63d93e439b64384621e074a3"
     },
     {
       "path": "src/kernel_contracts.lmx",
@@ -508,8 +508,8 @@
     },
     {
       "path": "src/regex/combinators.lmx",
-      "bytes": 12760,
-      "sha256": "8e1a0edebc8b5fe4698c928054184181a0041959ed9c453eebcc96c623400527"
+      "bytes": 12906,
+      "sha256": "af6c8e915c81a8603f3f51a42dfda888ddd9dfb81ee438e387f70efaef257356"
     },
     {
       "path": "src/regex/operands.lmx",
@@ -523,8 +523,8 @@
     },
     {
       "path": "src/regex/primitives.lmx",
-      "bytes": 11785,
-      "sha256": "ebcbc1ebac196a35a2fe0db98e775c5a9e1fa5bb97dbfce76c519206195a19ee"
+      "bytes": 11832,
+      "sha256": "5e12e2888ea713896a180b558a1cadc1096f56ee057f05d06a89b78138255628"
     },
     {
       "path": "src/regex/source.lmx",
@@ -533,13 +533,13 @@
     },
     {
       "path": "src/regex/support.lmx",
-      "bytes": 5757,
-      "sha256": "962d2e756528d381e9e8de608b90c2760df0a384dda192ea39368b10a9432976"
+      "bytes": 5834,
+      "sha256": "65922a451c9bd05a987e6ab5bd57fb0e07c9163ea0e155303b203a5e8fc45f53"
     },
     {
       "path": "src/regex/text.lmx",
-      "bytes": 4981,
-      "sha256": "785403172ae8f76a197bb1025a40428078410a72231be29b387307f746febc9a"
+      "bytes": 5173,
+      "sha256": "2bc36bf0004a80364c88665bc9d0484c00cebac623baeecad1f2200d67eac9c0"
     },
     {
       "path": "src/regex/values.lmx",
@@ -599,7 +599,7 @@
     {
       "path": "tests/STATIC_REPORT.json",
       "bytes": 1681,
-      "sha256": "2f59574eba9fb4f5d13a3825c57947f32a65536bccc86721ce0eed5ff94886cb"
+      "sha256": "3e94ff36c48cd83b6cc9f42f5d8acd18ccfed1f88e4f591ee228e34b41576cac"
     },
     {
       "path": "tests/adapter_acceptance.json",
@@ -1058,8 +1058,8 @@
     },
     {
       "path": "tools/assemble.py",
-      "bytes": 3580,
-      "sha256": "287b46260b0f2636004518f7d0a2c48daa0a3b409625674f58f120df6d499750"
+      "bytes": 3594,
+      "sha256": "5907c0574632dad15e67c9e06823ebb76a6324f72fa6a185be79ef155196dbd6"
     },
     {
       "path": "tools/audit_new_sources.py",
@@ -1131,5 +1131,6 @@
       "bytes": 3626,
       "sha256": "6588ca89e3d01644dd905afc93c8b1f00e9118d642aa9fceda2cee4ba093a8b8"
     }
-  ]
+  ],
+  "current_revision_evidence": "../validation/graph_storage_update_20261130.json"
 }

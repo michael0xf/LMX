@@ -23,8 +23,10 @@ FxCompositionEngine:
     return: @
     run:
         throws: copy(FxThrows\call)
-        @: middle FxFrameApply\apply(frame)
-        return: FxApply\apply(state\outer; FxOne\make(middle))
+        @: activeState state
+        @: activeFrame frame
+        @: middle FxFrameApply\apply(activeFrame)
+        return: FxApply\apply(activeState\outer; FxOne\make(middle))
 
 FxCompose:
     @: outer
@@ -86,7 +88,7 @@ func Pipe[A,B,C any](first func(A) B, second func(B) C) func(A) C {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 651 |
+| LMX | 699 |
 | Java | 308 |
 | Go | 178 |
 

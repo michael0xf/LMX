@@ -125,10 +125,7 @@ C99Typed_capi_4740df7b22b29d1d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_x
-        argumentsVector[1] := arg_func
+        @: argumentsVector (copy(()); arg_x; arg_func)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_micro_mlp_afan_neural_network\capi_4740df7b22b29d1d(request := request)
 
@@ -141,10 +138,7 @@ C99Typed_capi_2e329ad92dbc0d2c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_x
-        argumentsVector[1] := arg_func
+        @: argumentsVector (copy(()); arg_x; arg_func)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_micro_mlp_afan_neural_network\capi_2e329ad92dbc0d2c(request := request)
 
@@ -158,11 +152,7 @@ C99Typed_capi_e56fc63f281e8470:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_network
-        argumentsVector[1] := arg_expected_output
-        argumentsVector[2] := arg_learning_rate
+        @: argumentsVector (copy(()); arg_network; arg_expected_output; arg_learning_rate)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_micro_mlp_afan_neural_network\capi_e56fc63f281e8470(request := request)
 
@@ -177,12 +167,7 @@ C99Typed_capi_4c5c719b086d7fe8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_output
-        argumentsVector[1] := arg_expected_output
-        argumentsVector[2] := arg_length
-        argumentsVector[3] := arg_loss_function
+        @: argumentsVector (copy(()); arg_output; arg_expected_output; arg_length; arg_loss_function)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_micro_mlp_afan_neural_network\capi_4c5c719b086d7fe8(request := request)
 
@@ -196,11 +181,7 @@ C99Typed_capi_abaccd0c59cda47f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_output
-        argumentsVector[1] := arg_expected_output
-        argumentsVector[2] := arg_loss_function
+        @: argumentsVector (copy(()); arg_output; arg_expected_output; arg_loss_function)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_micro_mlp_afan_neural_network\capi_abaccd0c59cda47f(request := request)
 
@@ -215,12 +196,7 @@ C99Typed_capi_f72c89f5c15a80d2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_num_layers
-        argumentsVector[1] := arg_neurons_per_layer
-        argumentsVector[2] := arg_activation
-        argumentsVector[3] := arg_lossFunction
+        @: argumentsVector (copy(()); arg_num_layers; arg_neurons_per_layer; arg_activation; arg_lossFunction)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_micro_mlp_afan_neural_network\capi_f72c89f5c15a80d2(request := request)
 
@@ -233,10 +209,7 @@ C99Typed_capi_ed0faad8871e1ca0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_network
-        argumentsVector[1] := arg_input
+        @: argumentsVector (copy(()); arg_network; arg_input)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_micro_mlp_afan_neural_network\capi_ed0faad8871e1ca0(request := request)
 
@@ -248,9 +221,7 @@ C99Typed_capi_c8c0c1b569cb694b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_network
+        @: argumentsVector (copy(()); arg_network)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_micro_mlp_afan_neural_network\capi_c8c0c1b569cb694b(request := request)
 
@@ -264,11 +235,7 @@ C99Typed_capi_6a8dea120ad65df6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_network
-        argumentsVector[1] := arg_min
-        argumentsVector[2] := arg_max
+        @: argumentsVector (copy(()); arg_network; arg_min; arg_max)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_micro_mlp_afan_neural_network\capi_6a8dea120ad65df6(request := request)
 
@@ -280,9 +247,7 @@ C99Typed_capi_6dd628d2b2abb103:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_filename
+        @: argumentsVector (copy(()); arg_filename)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_micro_mlp_afan_neural_network\capi_6dd628d2b2abb103(request := request)
 
@@ -295,9 +260,6 @@ C99Typed_capi_f698e816fb4822c1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_network
-        argumentsVector[1] := arg_filename
+        @: argumentsVector (copy(()); arg_network; arg_filename)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_micro_mlp_afan_neural_network\capi_f698e816fb4822c1(request := request)

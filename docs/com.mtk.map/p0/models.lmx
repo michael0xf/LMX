@@ -99,12 +99,12 @@ P0MixParseResult:
 
 # Only values cross the notification/reply boundary; no live Cursor or session.
 P0MixReceipt:
-    int: documentId
-    int: revision
-    int: parsedRevision
-    int: validTree
-    int: stale
-    int: ready
+    int: documentId 0
+    int: revision 0
+    int: parsedRevision 0
+    int: validTree 0
+    int: stale 0
+    int: ready 0
 
 # The core freezes/compares its own state; caller code does not synthesize it.
 P0MixInitialStateAPI :: (@: context; return: @; throws: copy(P0MixThrows))

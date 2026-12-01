@@ -11,10 +11,11 @@ MatrixBackendCall:
     return: @BridgeData\CallResult
     run:
         throws: copy(MatrixBackendThrows)
-        @MatrixPreparedCall: prepared port\prepare(profile := profile; operands := operands; context := context)
+        @MatrixBackendPort: activePort port
+        @MatrixPreparedCall: prepared activePort\prepare(profile := profile; operands := operands; context := context)
         @MatrixNativeCallAPI: selected prepared\call
         @BridgeData\CallResult: result selected(request := prepared\request)
-        return: port\finish(prepared := prepared; result := result)
+        return: activePort\finish(prepared := prepared; result := result)
 
 # The following named facade has no native algorithm or success stub.
 # The caller supplies a managed request for the exact catalogue entry.

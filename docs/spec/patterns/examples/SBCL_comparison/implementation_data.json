@@ -1,6 +1,6 @@
 {
   "suite": "SBCL",
-  "edition": "2026-11-30",
+  "edition": "2026-11-27",
   "implementations": [
     {
       "id": "SI01",
@@ -142,7 +142,7 @@
         {
           "name": "FxRecordOperands",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+          "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
           "sha256": "bc9eea7b1ed13fbf19ba9dab65a8d66ba156fb32509a24c21eacc0144df7a51a"
         },
         {
@@ -368,7 +368,7 @@
         {
           "name": "FxPartial",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+          "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
           "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
         }
       ],

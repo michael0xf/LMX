@@ -85,9 +85,7 @@ C99Typed_capi_2585a83e8ccbd515:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dir
+        @: argumentsVector (copy(()); arg_dir)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_tinydir\capi_2585a83e8ccbd515(request := request)
 
@@ -100,10 +98,7 @@ C99Typed_capi_e12a950a0a52ddda:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_file
-        argumentsVector[1] := arg_path
+        @: argumentsVector (copy(()); arg_file; arg_path)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_tinydir\capi_e12a950a0a52ddda(request := request)
 
@@ -115,9 +110,7 @@ C99Typed_capi_9bd6fd5a2929cd21:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dir
+        @: argumentsVector (copy(()); arg_dir)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_tinydir\capi_9bd6fd5a2929cd21(request := request)
 
@@ -130,10 +123,7 @@ C99Typed_capi_a1cfc64ca51a6dae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_dir
-        argumentsVector[1] := arg_path
+        @: argumentsVector (copy(()); arg_dir; arg_path)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_tinydir\capi_a1cfc64ca51a6dae(request := request)
 
@@ -146,10 +136,7 @@ C99Typed_capi_01d45144eb37c616:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_dir
-        argumentsVector[1] := arg_path
+        @: argumentsVector (copy(()); arg_dir; arg_path)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_tinydir\capi_01d45144eb37c616(request := request)
 
@@ -162,10 +149,7 @@ C99Typed_capi_816347a61128c803:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_dir
-        argumentsVector[1] := arg_i
+        @: argumentsVector (copy(()); arg_dir; arg_i)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_tinydir\capi_816347a61128c803(request := request)
 
@@ -178,10 +162,7 @@ C99Typed_capi_9bd92f3e865d3c91:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_dir
-        argumentsVector[1] := arg_file
+        @: argumentsVector (copy(()); arg_dir; arg_file)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_tinydir\capi_9bd92f3e865d3c91(request := request)
 
@@ -195,10 +176,6 @@ C99Typed_capi_07a7326bf829b13b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_dir
-        argumentsVector[1] := arg_file
-        argumentsVector[2] := arg_i
+        @: argumentsVector (copy(()); arg_dir; arg_file; arg_i)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_systems_tinydir\capi_07a7326bf829b13b(request := request)

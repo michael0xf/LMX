@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 9319 | 13454 | 417 |
+| LMX | 9467 | 13642 | 421 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -27,6 +27,7 @@ RxTextViewMake:
     make:
         @: validated RxTextBuild\make(source := source; profile := profile)
         @: out (copy(TextView))
+        sys\resize(out\source; length(source))
         out\source := source
         out\profile := profile
         return: out
@@ -64,6 +65,7 @@ RxSameAs:
     return: @
     sameAs:
         @: payload (copy(RxNameConfig))
+        sys\resize(payload\name; length(name))
         payload\name := name
         return: RxPrimitiveMake\make(RxSameAsProbe\probe; payload)
 
@@ -86,6 +88,7 @@ RxPartsPrepare:
             i += 1
         @: config (copy(RxPartsConfig))
         config\originalParts := patterns
+        sys\resize(config\parts; length(parts))
         config\parts := parts
         return: config
 
@@ -147,6 +150,7 @@ RxCapture:
     capture:
         throws: copy(FxThrows\pattern)
         @: config (copy(RxCaptureConfig))
+        sys\resize(config\name; length(name))
         config\name := name
         config\pattern := RxNormalize\make(value := pattern)
         return: RxPatternFactory\make(RxCaptureOpen\open; config)

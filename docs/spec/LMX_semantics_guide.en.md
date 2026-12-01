@@ -652,6 +652,8 @@ The receiver opts into contextual binding: **a visible `dynamic` declaration per
 
 For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
+**An omitted argument can be supplied by binding.** A current lexical DATA place needs no dynamic modifier; a source in another caller namespace requires receiving `dynamic`. A caller variable declared without an initializer can acquire its value in the frame and provide it through binding or an explicit actual. Its source graph stays uninitialized and cannot receive a write to that absent payload. This restates the ordinary call rule; selection, admission, existing own values and `required` remain in force. [Full clarification](LMX_semantics.en.md#binding-omitted-actual) and [actual LMX examples/check](examples/dynamic_binding/008_frame_value_binding.lm3).
+
 <a id="binding-autofill"></a>
 **Own input/local.** Explicit actual → own ready value/initializer → caller filling only for a dynamic empty receiving declaration → ordinary uninitialized/unresolved state. A computed initializer is not absent because it has not run. Own places keep their own writes. An explicit actual and a default are not replaced by a same-named caller local. Input requiredness still participates in ordinary selection; hidden binding does not rescue a rejected call.
 
@@ -1064,17 +1066,17 @@ Blank lines close the three root declarations; none occurs within a continuing d
 
 ~~~lmx
 Product:
-    int: payload
+    int: payload 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            node\payload := 10
+            Product\payload := 10
             return: (copy(Product))
         large:
-            node\payload := 20
+            Product\payload := 20
             return: (copy(Product))
 
 add1:
@@ -1096,7 +1098,8 @@ If the call `Demo\run()` is written in the same source right after `Demo`, a bla
 after large reads 20. These are acceptance expectations, not reported runtime results. The group collects the
 copied field stream as one returned Structure under return's ordinary contract. The copy map preserves methods,
 their lexical data, and shared internal references. The original Product graph still holds the written receivers;
-explicit `node\payload` writes have their normal graph-write contract. The stream recipient does not become node.
+explicit `Product\payload` writes have their normal graph-write contract. The stream recipient does not become node.
+The prototype's `payload` is deliberately initialized persistent state, and finishes at 20 after the two factory calls. This is a write to an existing ready graph payload; it does not publish an originally uninitialized formal or a CODE-local frame value.
 
 <a id="dynamic-fallback"></a>
 ## Dynamic and lexical sources

@@ -1,5 +1,5 @@
 SimulationState:
-    int: step
+    int: step 0
     int: lag 0
     int: ticks 0
     int: position 0

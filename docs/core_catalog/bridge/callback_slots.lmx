@@ -15,8 +15,8 @@ BridgeCallbackCellMake:
         @: result (copy(BridgeAbi\Pointer))
         result\nativeType := nativeType
         result\target := cell
+        sys\resize(result\direction; length(direction))
         result\direction := direction
-        result\nullable := 0
         return: result
 
 # elements.array retains the caller's actual storage; it is not deep-copied.

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-29",
+  "revision": "2026-11-30",
   "production_execution": "NOT_RUN",
   "cases": [
     {
@@ -356,7 +356,7 @@
       "source": "matrix_bridge_models.lm3",
       "title": "Общие bridge-модели: reverse view, complex и sparse",
       "negative": false,
-      "note": "Обычные Structures из ../../../core_catalog/types/common_models.lmx описывают данные; сами конструкторы не выполняют native admission или pack. Tensor.strides имеет signed i64 element units. ComplexBuffer planar удаляет ведущую ось компонентов длины2; SparseMatrix CSR имеет zero-based indices и explicit nnz. Адаптер проверяет source-view bounds, actual type, owner, native widths, aliasing и duplicate policy. Нет hidden handles/TypeRef или нового парсера. Production runtime NOT_RUN.",
+      "note": "Конкретные объекты копируют существующие BridgeData-модели с готовыми payload. Скалярные и ссылочные поля этих хранимых моделей инициализированы прямо в объявлениях; отдельные Storage-дубли не нужны. Перед присваиванием Array другой длины явно вызывается sys\\resize, фиксированная shape[2] уже имеет нужную длину. Настоящие формалы и отрицательные проверки отсутствия сохраняют uninit. Построение описаний не означает native admission или вызов backend.",
       "entries": [
         {
           "call": "ReverseMatrixView\\make()",

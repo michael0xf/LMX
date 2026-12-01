@@ -1,8 +1,8 @@
 TopoState:
-    @: graph
-    int: n
-    @: degree
-    @: queue
+    @: graph 0
+    int: n 0
+    @: degree 0
+    @: queue 0
     int: head 0
     int: tail 0
 

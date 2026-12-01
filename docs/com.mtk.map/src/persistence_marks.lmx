@@ -2,15 +2,15 @@
 # Optional values use presence bits; MapNil's process address is never wire ABI.
 
 MapSavedScope:
-    int: id
-    int: begin
-    int: end
+    int: id 0
+    int: begin 0
+    int: end 0
     int: anchorId 0
 
 MapSavedAnchor:
-    int: id
-    int: position
-    int: role
+    int: id 0
+    int: position 0
+    int: role 0
     int: headPresent 0
     []char: head ""
     int: closePresent 0
@@ -19,11 +19,11 @@ MapSavedAnchor:
     @: payload MapNil
     int: scopeId 0
     int: childId 0
-    int: sourceOrdinal
-    int: explicitPairId
-    int: rawByteOffset
-    int: sourceTokenChar
-    int: coordinateKind
+    int: sourceOrdinal 0
+    int: explicitPairId 0
+    int: rawByteOffset 0
+    int: sourceTokenChar 0
+    int: coordinateKind 0
     int: partnerId 0
     int: spanId 0
 
@@ -73,9 +73,11 @@ MapSaveAnchors:
                 row\role := mark\role
                 row\headPresent := mark\headKey != MapNil
                 if: row\headPresent != 0
+                    sys\resize(row\head; length(mark\headKey\text))
                     row\head := mark\headKey\text
                 row\closePresent := mark\closeKey != MapNil
                 if: row\closePresent != 0
+                    sys\resize(row\close; length(mark\closeKey\text))
                     row\close := mark\closeKey\text
                 row\payloadPresent := mark\payload != MapNil
                 if: row\payloadPresent != 0

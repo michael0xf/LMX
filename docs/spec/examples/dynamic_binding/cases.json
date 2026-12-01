@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-29",
+  "revision": "2026-11-30",
   "parser_execution": "NOT_RUN",
   "production_execution": "NOT_RUN",
   "computed_type_contract": "dynamic:x is a complete declaration; a formal in actual DATA/parent, own local in CODE; no separate non-dynamic computed-type declaration",
@@ -135,8 +135,57 @@
       },
       "negative": true,
       "note": "Выбрано то же caller-place, но его объявление не dynamic. Прямая динамическая запись отказывает; не разрешается искать дальний источник, создавать копию или делать copy-back. Имя диагностического исключения здесь не выдумывается."
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_01",
+      "source": "008_frame_value_binding.lm3",
+      "title": "Неявный и явный actual используют значение кадра",
+      "entrypoint": "FrameValueCaller\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 77
+      },
+      "negative": false,
+      "note": "Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; required достигается внутри CODE читателя."
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_02",
+      "source": "008_frame_value_binding.lm3",
+      "title": "Лексический общий DATA не требует dynamic",
+      "entrypoint": "LexicalFrameValue\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 7
+      },
+      "negative": false,
+      "note": "read и run используют активный DATA LexicalFrameValue. После value:=7 read() читает готовое кадровое значение без actual и без dynamic; исходный граф по-прежнему uninit."
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_03",
+      "source": "008_frame_value_binding.lm3",
+      "title": "Проверка двух способов передачи на LMX",
+      "entrypoint": "BindingChecks\\check()",
+      "inputs": [],
+      "expected": {
+        "value": 1
+      },
+      "negative": false,
+      "note": "Тело check действительно вызывает оба примера и сравнивает 77 и 7, возвращая 0 при несовпадении и 1 после обеих проверок."
+    },
+    {
+      "id": "dynamic_binding__009_uninit_graph_write_rejected",
+      "source": "009_uninit_graph_write_rejected.lm3",
+      "title": "Изменение кадра не создаёт payload исходного графа",
+      "entrypoint": "UninitializedGraphTarget\\refused()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "ordinary refusal: write to an uninitialized clean-graph field has no value payload"
+      },
+      "negative": true,
+      "note": "Кадровое value:=7 допустимо; следующий явный графовый store отклоняется транслятором/интерпретатором. Это не отказ P0, не crash и не timeout. Форма оставлена отрицательным примером, без инициализации исходного value нулём."
     }
   ],
   "source_write_contract": "Unmarked source permits reads and own-place filling. Direct dynamic writing to the selected caller place requires source dynamic and the ordinary corresponding lexical write rules. Own copies and explicit paths/references keep ordinary rules; calls, namespace/frame and resolver are unchanged.",
-  "shared_data_followup": "2026-11-30: these autofill examples use distinct DATA owners. Reusing an already active DATA follows the common retained-frame rule; ordinary argument processing repeats and CODE locals remain separate."
+  "shared_data_followup": "2026-11-30: these autofill examples use distinct DATA owners. Reusing an already active DATA follows the common retained-frame rule; ordinary argument processing repeats and CODE locals remain separate.",
+  "omitted_actual_contract": "Allowed binding can supply an omitted argument from an available frame source; lexical DATA needs no dynamic, contextual caller lookup requires receiving dynamic. A source declaration without initializer remains uninit in the clean graph; frame assignment and argument binding do not publish it."
 }

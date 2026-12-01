@@ -1,7 +1,7 @@
 ﻿id,title,LMX_characters,Python_characters,Java_characters,C++_characters,C#_characters,TypeScript_characters,Go_characters,Rust_characters,source
 1,Iterator: LMX и семь других языков,285,363,524,375,389,413,391,424,01_iterator_comparison.md
 2,Strategy: LMX и семь других языков,206,204,428,304,360,345,318,305,02_strategy_comparison.md
-3,Factory: LMX и семь других языков,306,328,411,297,395,394,390,364,03_factory_method_node_prototype_comparison.md
+3,Factory: LMX и семь других языков,313,328,411,297,395,394,390,364,03_factory_method_node_prototype_comparison.md
 4,Adapter: LMX и семь других языков,163,160,203,165,209,217,179,165,04_adapter_comparison.md
 5,Observer: LMX и семь других языков,230,425,565,469,552,543,468,662,05_observer_comparison.md
 6,Decorator: LMX и семь других языков,138,140,197,153,203,213,176,151,06_decorator_comparison.md

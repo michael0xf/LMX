@@ -24,11 +24,27 @@ def blocks(text, indent):
     return {m[1]: text[m.start():matches[i+1].start() if i+1 < len(matches) else len(text)] for i, m in enumerate(matches)}
 
 
+def argument_vector_contract(text, names):
+    """Recognize the emitted explicit collector, not arbitrary LMX semantics."""
+    declarations = re.findall(r"^        @: ([A-Za-z_]\w*) (\(copy\(\(\)\)(?:; [A-Za-z_]\w*)*\))$", text, re.MULTILINE)
+    if len(declarations) != 1:
+        return False
+    vector, collector = declarations[0]
+    expected = "(copy(())" + "".join("; " + name for name in names) + ")"
+    return (vector not in set(names) | {"context", "request"}
+            and collector == expected
+            and "sys\\resize(" + vector not in text
+            and vector + "[" not in text
+            and "arguments := " + vector + "; expectedArity := " + str(len(names)) in text)
+
+
 def argument_vector_fixtures():
     """A grouping-only singleton must never stand in for one Array element.
 
     These are source-contract fixtures, not an LMX execution claim. The exact
-    construction is the existing FxOne/FxTwo common reference-vector pattern.
+    construction uses the common value collector, including zero/one actuals.
+    It never writes native scalars directly into Structure address slots or
+    mistakes the address of a CODE local for a typed arena record.
     """
     outcomes = []
     cases = (("empty", [], [], "argumentsVector"),
@@ -41,16 +57,21 @@ def argument_vector_fixtures():
                 "symbol": name, "status": "DRAFT", "prepared_binding_path": "Fixture\\prepared",
                 "parameters": [{"lmx_type": typ, "lmx_name": formal} for typ, formal in zip(types, names)]}
         text = typed_facades([plan])
-        expected = ["        " + vector + "[" + str(i) + "] := " + formal for i, formal in enumerate(names)]
-        writes = [line for line in text.splitlines() if vector + "[" in line]
-        valid = ("@: " + vector + " (copy(()))" in text
-                 and vector not in names
-                 and "sys\\resize(" + vector + "; " + str(len(types)) + ")" in text
-                 and writes == expected
-                 and "arguments := " + vector + "; expectedArity := " + str(len(types)) in text
-                 and "arguments := (" not in text
-                 and not any(" := @arg_" in line or "copy(arg_" in line for line in writes))
+        collector = "(copy(())" + "".join("; " + formal for formal in names) + ")"
+        valid = argument_vector_contract(text, names) and "@: " + vector + " " + collector in text
         outcomes.append({"case": name, "arity": len(types), "pass": valid})
+        if name == "scalar_singleton":
+            mutations = {
+                "reject_transparent_singleton": text.replace(collector, "(arg_0)"),
+                "reject_native_local_address": text.replace(collector, "(copy(()); @arg_0)"),
+                "reject_scalar_physical_store": text.replace(collector, "(copy(()))\n        sys\\resize(argumentsVector; 1)\n        argumentsVector[0] := arg_0"),
+            }
+            outcomes.extend({"case": label, "arity": 1, "pass": not argument_vector_contract(source, names)}
+                            for label, source in mutations.items())
+        if name == "mixed":
+            wrong_order = text.replace(collector, "(copy(()); arg_1; arg_0; arg_2)")
+            outcomes.append({"case": "reject_reordered_actuals", "arity": len(types),
+                             "pass": not argument_vector_contract(wrong_order, names)})
     return outcomes
 
 
@@ -128,14 +149,7 @@ def main():
                 names.append(p["lmx_name"])
             if len(names) != len(set(names)):
                 errors.append(eid + ": duplicate formal name")
-            declared_vectors = re.findall(r"^        @: ([A-Za-z_]\w*) \(copy\(\(\)\)\)$", facade, re.MULTILINE)
-            vector = declared_vectors[0] if len(declared_vectors) == 1 else "INVALID_VECTOR"
-            actual_writes = [line.strip() for line in facade.splitlines() if vector + "[" in line]
-            expected_writes = [vector + "[" + str(i) + "] := " + name for i, name in enumerate(names)]
-            if (len(declared_vectors) != 1 or vector in set(names) | {"context", "request"}
-                    or "sys\\resize(" + vector + "; " + str(len(names)) + ")" not in facade
-                    or actual_writes != expected_writes
-                    or "arguments := " + vector + "; expectedArity := " + str(len(names)) not in facade):
+            if not argument_vector_contract(facade, names):
                 errors.append(eid + ": arguments are not one fresh exact-arity reference vector")
             if ("return: " + plan["prepared_binding_path"] + "(request := request)") not in facade:
                 errors.append(eid + ": typed facade calls wrong prepared gate")

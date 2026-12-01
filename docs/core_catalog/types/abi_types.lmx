@@ -20,7 +20,7 @@ BridgeAbi:
         @: selectedBuild
 #
     Integer:
-        []char: decimal
+        []char: decimal "0"
 #
     Scalar:
         @BridgeAbi\Type: nativeType
@@ -39,14 +39,14 @@ BridgeAbi:
         @BridgeData\Resource: storage
 #
     Pointer:
-        @BridgeAbi\Type: nativeType
-        @: target
-        []char: direction
-        int: nullable
+        @BridgeAbi\Type: nativeType 0
+        @: target 0
+        []char: direction "in"
+        int: nullable 0
 #
     NativeArray:
-        @BridgeAbi\Type: nativeType
-        @BridgeData\Tensor: elements
+        @BridgeAbi\Type: nativeType 0
+        @BridgeData\Tensor: elements 0
 #
     Signature:
         @BridgeAbi\Type: result
@@ -102,6 +102,7 @@ BridgeAbiIntegerMake:
         if: BridgeAbiIntegerText\valid(text) = 0
             throw: BridgeAbiError(1; "Expected canonical decimal integer")
         @: value (copy(BridgeAbi\Integer))
+        sys\resize(value\decimal; length(text))
         value\decimal := text
         return: value
 

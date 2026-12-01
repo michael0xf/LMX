@@ -88,8 +88,11 @@ RxTextBuild:
         sys\resize(offsets; used + 1)
         @: out (copy(RxPreparedText))
         out\profile := profile
+        sys\resize(out\source; length(source))
         out\source := source
+        sys\resize(out\units; length(units))
         out\units := units
+        sys\resize(out\byteOffsets; length(offsets))
         out\byteOffsets := offsets
         return: out
 
@@ -102,6 +105,7 @@ RxTextViewMake:
     make:
         @: validated RxTextBuild\make(source := source; profile := profile)
         @: out (copy(TextView))
+        sys\resize(out\source; length(source))
         out\source := source
         out\profile := profile
         return: out

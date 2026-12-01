@@ -13,16 +13,21 @@ SqlCatalogDrain:
     return: i64
     drain:
         throws: copy(SqlCatalogThrows)
+        @SqlCatalogFactsPort: activeFacts facts
+        @SqlCatalogSqlPort: activeSql sql
+        @LmxCatalogueCursor: activeCursor cursor
+        @BridgeData\Resource: activeSession session
+        i64: limit maximumFacts
         i64: count 0
         while: 1
-            @LmxCatalogueNext: next facts\nextFact(cursor := cursor)
+            @LmxCatalogueNext: next activeFacts\nextFact(cursor := activeCursor)
             if: next\hasValue = 0
                 return: count
             if: next\hasValue != 1
                 throw: SqlCatalogFailure("invalid fact stream marker")
-            if: count >= maximumFacts
+            if: count >= limit
                 throw: SqlCatalogFailure("fact budget exhausted; snapshot not published")
-            sql\append(session := session; fact := next\value)
+            activeSql\append(session := activeSession; fact := next\value)
             count += 1
 
 SqlCatalogCapture:
@@ -39,38 +44,49 @@ SqlCatalogCapture:
     return: @SqlCatalogReceipt
     capture:
         throws: copy(SqlCatalogThrows)
-        if: maximumFacts < 0
+        # Provider calls may re-enter DATA. This activation keeps the selected
+        # providers, inputs and cleanup identities in its own CODE frame.
+        @SqlCatalogFactsPort: activeFacts facts
+        @SqlCatalogSqlPort: activeSql sql
+        @: selectedGraph graph
+        []char: selectedFile file
+        []char: selectedTable table
+        []char: selectedSnapshot snapshot
+        i64: factLimit maximumFacts
+        size_t: graphLimit maximumGraphBytes
+        if: factLimit < 0
             throw: SqlCatalogFailure("negative fact budget")
-        @LmxCatalogueCursor: cursor facts\openFacts(scope := scope; observation := graph)
+        @LmxCatalogueCursor: cursor activeFacts\openFacts(scope := scope; observation := selectedGraph)
         finally:
-            facts\closeFacts(cursor := cursor)
-        @SqlCatalogBasis: basis facts\basis(cursor := cursor)
-        if: basis\root != graph || basis\graphComplete != 1 || basis\factsComplete != 1
+            activeFacts\closeFacts(cursor := cursor)
+        @SqlCatalogBasis: basis activeFacts\basis(cursor := cursor)
+        if: basis\root != selectedGraph || basis\graphComplete != 1 || basis\factsComplete != 1
             throw: SqlCatalogFailure("incomplete or different graph observation")
-        if: facts\verify(cursor := cursor; basis := basis) != 1
+        if: activeFacts\verify(cursor := cursor; basis := basis) != 1
             throw: SqlCatalogFailure("graph observation is not stable")
-        []char: graphLmx sys\toLmx(graph)
-        if: length(graphLmx) > maximumGraphBytes
+        []char: graphLmx sys\toLmx(selectedGraph)
+        if: length(graphLmx) > graphLimit
             throw: SqlCatalogFailure("graph byte budget exhausted; no truncation")
-        @BridgeData\Resource: session sql\open(file := file; table := table)
+        @BridgeData\Resource: session activeSql\open(file := selectedFile; table := selectedTable)
         finally:
-            sql\close(session := session)
+            activeSql\close(session := session)
         int: committed 0
         finally:
             if: committed = 0
-                sql\rollback(session := session)
+                activeSql\rollback(session := session)
         ---
-        sql\begin(session := session; snapshot := snapshot; basis := basis; graphLmx := graphLmx)
-        i64: count SqlCatalogDrain\drain(facts := facts; sql := sql; cursor := cursor; session := session; maximumFacts := maximumFacts)
-        if: facts\verify(cursor := cursor; basis := basis) != 1
+        activeSql\begin(session := session; snapshot := selectedSnapshot; basis := basis; graphLmx := graphLmx)
+        i64: count SqlCatalogDrain\drain(facts := activeFacts; sql := activeSql; cursor := cursor; session := session; maximumFacts := factLimit)
+        if: activeFacts\verify(cursor := cursor; basis := basis) != 1
             throw: SqlCatalogFailure("graph changed while cataloguing")
         @: result (copy(SqlCatalogReceipt))
-        result\snapshot := snapshot
-        result\table := table
-        result\state := "snapshot-stored"
+        sys\resize(result\snapshot; length(selectedSnapshot))
+        result\snapshot := selectedSnapshot
+        sys\resize(result\table; length(selectedTable))
+        result\table := selectedTable
         result\facts := count
         result\graphBytes := length(graphLmx)
-        sql\commit(session := session)
+        activeSql\commit(session := session)
         committed := 1
         return: result
 

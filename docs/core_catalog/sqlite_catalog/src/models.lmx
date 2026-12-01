@@ -41,11 +41,11 @@ SqlCatalogBasis:
     int: factsComplete
 
 SqlCatalogReceipt:
-    []char: snapshot
-    []char: table
-    []char: state
-    i64: facts
-    size_t: graphBytes
+    []char: snapshot ""
+    []char: table ""
+    []char: state "snapshot-stored"
+    i64: facts 0
+    size_t: graphBytes 0
 
 SqlCatalogBasisAPI :: (@LmxCatalogueCursor: cursor; return: @SqlCatalogBasis; throws: copy(SqlCatalogThrows))
 SqlCatalogVerifyAPI :: (@LmxCatalogueCursor: cursor; @SqlCatalogBasis: basis; return: int; throws: copy(SqlCatalogThrows))
@@ -56,11 +56,11 @@ SqlCatalogFactProjectAPI :: (@LmxCatalogueFact: source; return: @LmxCatalogueFac
 # compatibility with runtime_server's older fact.fields payload. basis/verify
 # adapt owner observation metadata, without another graph/parser/resolver.
 SqlCatalogFactsPort:
-    @LmxCatalogueOpenFactsAPI: openFacts
-    @LmxCatalogueNextFactAPI: nextFact
-    @LmxCatalogueCloseFactsAPI: closeFacts
-    @SqlCatalogBasisAPI: basis
-    @SqlCatalogVerifyAPI: verify
+    @LmxCatalogueOpenFactsAPI: openFacts 0
+    @LmxCatalogueNextFactAPI: nextFact 0
+    @LmxCatalogueCloseFactsAPI: closeFacts 0
+    @SqlCatalogBasisAPI: basis 0
+    @SqlCatalogVerifyAPI: verify 0
 
 SqlCatalogOpenAPI :: ([]char: file; []char: table; return: @BridgeData\Resource; throws: copy(SqlCatalogThrows))
 SqlCatalogBeginAPI :: (@BridgeData\Resource: session; []char: snapshot; @SqlCatalogBasis: basis; []char: graphLmx; throws: copy(SqlCatalogThrows))
@@ -69,12 +69,12 @@ SqlCatalogCommitAPI :: (@BridgeData\Resource: session; throws: copy(SqlCatalogTh
 SqlCatalogCleanupAPI :: (@BridgeData\Resource: session)
 
 SqlCatalogSqlPort:
-    @SqlCatalogOpenAPI: open
-    @SqlCatalogBeginAPI: begin
-    @SqlCatalogFactAPI: append
-    @SqlCatalogCommitAPI: commit
-    @SqlCatalogCleanupAPI: rollback
-    @SqlCatalogCleanupAPI: close
+    @SqlCatalogOpenAPI: open 0
+    @SqlCatalogBeginAPI: begin 0
+    @SqlCatalogFactAPI: append 0
+    @SqlCatalogCommitAPI: commit 0
+    @SqlCatalogCleanupAPI: rollback 0
+    @SqlCatalogCleanupAPI: close 0
 
 # C-only frames use native/sqlite_catalog.h, not graph arena records. open
 # checks the exact operation descriptor, owners, spans and option markers.
@@ -138,22 +138,25 @@ SqlCatalogFactsBind:
         return: result
 
 SqlCatalogProjectFacts:
-    @LmxCatalogueNextFactAPI: source
-    @SqlCatalogFactProjectAPI: project
+    # Owned state in the copied service, initialized before a bind writes it.
+    # These null slots are not usable providers; bind supplies both providers.
+    @LmxCatalogueNextFactAPI: source 0
+    @SqlCatalogFactProjectAPI: project 0
     Next:
         @LmxCatalogueCursor: cursor
         required: cursor
         return: @LmxCatalogueNext
         run:
             throws: copy(LmxServerPortThrows)
+            @SqlCatalogFactProjectAPI: selectedProject project
             @LmxCatalogueNext: next source(cursor := cursor)
             if: next\hasValue = 0
                 return: next
             if: next\hasValue != 1
                 throw: LmxServerPortFailure("invalid source fact marker")
-            @LmxCatalogueFact: value project(source := next\value)
-            @: result (copy(LmxCatalogueNext))
-            result\hasValue := 1
+            @LmxCatalogueFact: value selectedProject(source := next\value)
+            # This branch has a value; the exhausted branch above stays absent.
+            @: result (int: hasValue 1; @LmxCatalogueFact: value 0)
             result\value := value
             return: result
 

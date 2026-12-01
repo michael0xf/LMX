@@ -1,6 +1,9 @@
 # Ordinary LMX models. These are DATA, not new runtime categories.
 # An uninitialized payload is not @0, a void result, or successful execution.
 # Providers must fill the fields promised by their declared result contracts.
+# Fields written by the builders below have an explicit initializer. These
+# allocation defaults do not stand for an observed outcome: the builders fill
+# every promised field before returning the result.
 
 LmxServerStage:
     int: ready
@@ -15,8 +18,8 @@ LmxServerStage:
 # No-result, suspension, failure and turn-ended outcomes retain their distinct
 # actual payloads under the provider contract and are never replaced by @0.
 LmxServerReceipt:
-    int: ok
-    @: payload
+    int: ok 0
+    @: payload 0
 
 LmxServerModelAnswer:
     int: complete
@@ -24,24 +27,24 @@ LmxServerModelAnswer:
     @: details
 
 LmxServerDecision:
-    int: finished
-    @: observation
+    int: finished 0
+    @: observation 0
 
 LmxServerEvent:
-    []char: kind
-    @: payload
+    []char: kind ""
+    @: payload 0
 
 LmxServerSourceDiagnostic:
-    int: sourceKind
-    @: source
+    int: sourceKind 0
+    @: source 0
 
 # kind="question": payload is the original question record.
 # kind="observation": payload is the actual runtime Receipt.
 # previous is an explicit finite history link, not a queue or scheduler.
 LmxServerExchange:
-    []char: kind
-    @: payload
-    @: previous
+    []char: kind ""
+    @: payload 0
+    @: previous 0
 
 LmxServerReceiptMake:
     int: ok
@@ -73,6 +76,7 @@ LmxServerExchangeMake:
     return: @LmxServerExchange
     make:
         @: result (copy(LmxServerExchange))
+        sys\resize(result\kind; length(kind))
         result\kind := kind
         result\payload := payload
         result\previous := previous

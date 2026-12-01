@@ -1093,9 +1093,7 @@ C99Typed_capi_964cfbb9c1c94a4c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_a
+        @: argumentsVector (copy(()); arg_a)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_964cfbb9c1c94a4c(request := request)
 
@@ -1109,11 +1107,7 @@ C99Typed_capi_cd69c1cba3d2e1c3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_x
-        argumentsVector[1] := arg_y
-        argumentsVector[2] := arg_z
+        @: argumentsVector (copy(()); arg_x; arg_y; arg_z)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_cd69c1cba3d2e1c3(request := request)
 
@@ -1127,11 +1121,7 @@ C99Typed_capi_30389ad9f77b4304:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_ppsId
-        argumentsVector[2] := arg_isIdr
+        @: argumentsVector (copy(()); arg_pStorage; arg_ppsId; arg_isIdr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_30389ad9f77b4304(request := request)
 
@@ -1143,7 +1133,6 @@ C99Typed_capi_5951aef988d939ad:
     invoke:
         throws: BridgeLowerError
         @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_media_h264bsd\capi_5951aef988d939ad(request := request)
 
@@ -1155,9 +1144,7 @@ C99Typed_capi_c493a317820c48d2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dpb
+        @: argumentsVector (copy(()); arg_dpb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_c493a317820c48d2(request := request)
 
@@ -1172,12 +1159,7 @@ C99Typed_capi_579f9a88f15a1e05:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_strm
-        argumentsVector[1] := arg_nuNext
-        argumentsVector[2] := arg_storage
-        argumentsVector[3] := arg_accessUnitBoundaryFlag
+        @: argumentsVector (copy(()); arg_strm; arg_nuNext; arg_storage; arg_accessUnitBoundaryFlag)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_579f9a88f15a1e05(request := request)
 
@@ -1193,13 +1175,7 @@ C99Typed_capi_0db8ed298694531d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSeqParamSet
-        argumentsVector[2] := arg_nalUnitType
-        argumentsVector[3] := arg_picOrderPresentFlag
-        argumentsVector[4] := arg_deltaPicOrderCnt
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSeqParamSet; arg_nalUnitType; arg_picOrderPresentFlag; arg_deltaPicOrderCnt)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_0db8ed298694531d(request := request)
 
@@ -1214,12 +1190,7 @@ C99Typed_capi_1174148e5fbc6891:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSeqParamSet
-        argumentsVector[2] := arg_nalUnitType
-        argumentsVector[3] := arg_deltaPicOrderCntBottom
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSeqParamSet; arg_nalUnitType; arg_deltaPicOrderCntBottom)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_1174148e5fbc6891(request := request)
 
@@ -1233,11 +1204,7 @@ C99Typed_capi_81591d8beefe24c3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_maxFrameNum
-        argumentsVector[2] := arg_frameNum
+        @: argumentsVector (copy(()); arg_pStrmData; arg_maxFrameNum; arg_frameNum)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_81591d8beefe24c3(request := request)
 
@@ -1252,12 +1219,7 @@ C99Typed_capi_854002bebf34e96e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_dpb
-        argumentsVector[1] := arg_frameNum
-        argumentsVector[2] := arg_isRefPic
-        argumentsVector[3] := arg_gapsAllowed
+        @: argumentsVector (copy(()); arg_dpb; arg_frameNum; arg_isRefPic; arg_gapsAllowed)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_854002bebf34e96e(request := request)
 
@@ -1272,12 +1234,7 @@ C99Typed_capi_6db9ea50442da3cf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_maxFrameNum
-        argumentsVector[2] := arg_nalUnitType
-        argumentsVector[3] := arg_idrPicId
+        @: argumentsVector (copy(()); arg_pStrmData; arg_maxFrameNum; arg_nalUnitType; arg_idrPicId)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_6db9ea50442da3cf(request := request)
 
@@ -1292,12 +1249,7 @@ C99Typed_capi_e9dd66b725dd4ab7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSeqParamSet
-        argumentsVector[2] := arg_nalUnitType
-        argumentsVector[3] := arg_picOrderCntLsb
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSeqParamSet; arg_nalUnitType; arg_picOrderCntLsb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_e9dd66b725dd4ab7(request := request)
 
@@ -1310,10 +1262,7 @@ C99Typed_capi_cf139f0a061b16fd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_ppsId
+        @: argumentsVector (copy(()); arg_pStrmData; arg_ppsId)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_cf139f0a061b16fd(request := request)
 
@@ -1329,13 +1278,7 @@ C99Typed_capi_fefd7a42662d0e33:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_noOutputOfPriorPicsFlag
-        argumentsVector[1] := arg_pStrmData
-        argumentsVector[2] := arg_pSeqParamSet
-        argumentsVector[3] := arg_pPicParamSet
-        argumentsVector[4] := arg_nalUnitType
+        @: argumentsVector (copy(()); arg_noOutputOfPriorPicsFlag; arg_pStrmData; arg_pSeqParamSet; arg_pPicParamSet; arg_nalUnitType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_fefd7a42662d0e33(request := request)
 
@@ -1351,13 +1294,7 @@ C99Typed_capi_7b562c93a5e8138e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSeqParamSet
-        argumentsVector[2] := arg_pPicParamSet
-        argumentsVector[3] := arg_nalUnitType
-        argumentsVector[4] := arg_redundantPicCnt
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSeqParamSet; arg_pPicParamSet; arg_nalUnitType; arg_redundantPicCnt)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_7b562c93a5e8138e(request := request)
 
@@ -1369,9 +1306,7 @@ C99Typed_capi_90e7a9011b0c9f94:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_90e7a9011b0c9f94(request := request)
 
@@ -1384,10 +1319,7 @@ C99Typed_capi_6088d056e53aaeea:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pMbLayer
-        argumentsVector[1] := arg_size
+        @: argumentsVector (copy(()); arg_pMbLayer; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_6088d056e53aaeea(request := request)
 
@@ -1400,10 +1332,7 @@ C99Typed_capi_6bc174804c2ab2a4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pSps1
-        argumentsVector[1] := arg_pSps2
+        @: argumentsVector (copy(()); arg_pSps1; arg_pSps2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_6bc174804c2ab2a4(request := request)
 
@@ -1416,10 +1345,7 @@ C99Typed_capi_c7d4a661db36e98d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_sliceGroupChangeCycle
+        @: argumentsVector (copy(()); arg_pStorage; arg_sliceGroupChangeCycle)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_c7d4a661db36e98d(request := request)
 
@@ -1433,11 +1359,7 @@ C99Typed_capi_01075c0dd3ed3069:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_currImage
-        argumentsVector[2] := arg_sliceType
+        @: argumentsVector (copy(()); arg_pStorage; arg_currImage; arg_sliceType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_01075c0dd3ed3069(request := request)
 
@@ -1452,12 +1374,7 @@ C99Typed_capi_98a5337727438e35:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_width
-        argumentsVector[1] := arg_height
-        argumentsVector[2] := arg_data
-        argumentsVector[3] := arg_pOutput
+        @: argumentsVector (copy(()); arg_width; arg_height; arg_data; arg_pOutput)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_98a5337727438e35(request := request)
 
@@ -1472,12 +1389,7 @@ C99Typed_capi_264231cb63c00539:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_width
-        argumentsVector[1] := arg_height
-        argumentsVector[2] := arg_data
-        argumentsVector[3] := arg_pOutput
+        @: argumentsVector (copy(()); arg_width; arg_height; arg_data; arg_pOutput)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_264231cb63c00539(request := request)
 
@@ -1492,12 +1404,7 @@ C99Typed_capi_29584b41e7b9e2a0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_width
-        argumentsVector[1] := arg_height
-        argumentsVector[2] := arg_data
-        argumentsVector[3] := arg_pOutput
+        @: argumentsVector (copy(()); arg_width; arg_height; arg_data; arg_pOutput)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_29584b41e7b9e2a0(request := request)
 
@@ -1510,10 +1417,7 @@ C99Typed_capi_d95083c99fbd0633:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_value
-        argumentsVector[1] := arg_length
+        @: argumentsVector (copy(()); arg_value; arg_length)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_d95083c99fbd0633(request := request)
 
@@ -1530,14 +1434,7 @@ C99Typed_capi_439d7a02394763d4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_croppingFlag
-        argumentsVector[2] := arg_left
-        argumentsVector[3] := arg_width
-        argumentsVector[4] := arg_top
-        argumentsVector[5] := arg_height
+        @: argumentsVector (copy(()); arg_pStorage; arg_croppingFlag; arg_left; arg_width; arg_top; arg_height)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_439d7a02394763d4(request := request)
 
@@ -1553,13 +1450,7 @@ C99Typed_capi_c1b625c2f0adf553:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_byteStrm
-        argumentsVector[2] := arg_len
-        argumentsVector[3] := arg_picId
-        argumentsVector[4] := arg_readBytes
+        @: argumentsVector (copy(()); arg_pStorage; arg_byteStrm; arg_len; arg_picId; arg_readBytes)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_c1b625c2f0adf553(request := request)
 
@@ -1573,11 +1464,7 @@ C99Typed_capi_178837f759e78f26:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_value
-        argumentsVector[2] := arg_isIntra
+        @: argumentsVector (copy(()); arg_pStrmData; arg_value; arg_isIntra)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_178837f759e78f26(request := request)
 
@@ -1590,10 +1477,7 @@ C99Typed_capi_a0d615548b14b32e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_value
+        @: argumentsVector (copy(()); arg_pStrmData; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_a0d615548b14b32e(request := request)
 
@@ -1607,11 +1491,7 @@ C99Typed_capi_79617c18407b9545:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_value
-        argumentsVector[2] := arg_greaterThanOne
+        @: argumentsVector (copy(()); arg_pStrmData; arg_value; arg_greaterThanOne)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_79617c18407b9545(request := request)
 
@@ -1624,10 +1504,7 @@ C99Typed_capi_a886825cfffaf152:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_value
+        @: argumentsVector (copy(()); arg_pStrmData; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_a886825cfffaf152(request := request)
 
@@ -1646,16 +1523,7 @@ C99Typed_capi_f127c7289ff61b3f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_pMbLayer
-        argumentsVector[2] := arg_currImage
-        argumentsVector[3] := arg_dpb
-        argumentsVector[4] := arg_qpY
-        argumentsVector[5] := arg_mbNum
-        argumentsVector[6] := arg_constrainedIntraPredFlag
-        argumentsVector[7] := arg_data
+        @: argumentsVector (copy(()); arg_pMb; arg_pMbLayer; arg_currImage; arg_dpb; arg_qpY; arg_mbNum; arg_constrainedIntraPredFlag; arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_h264bsd\capi_f127c7289ff61b3f(request := request)
 
@@ -1671,13 +1539,7 @@ C99Typed_capi_1d8d36d391e6dd1d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pMbLayer
-        argumentsVector[2] := arg_pMb
-        argumentsVector[3] := arg_sliceType
-        argumentsVector[4] := arg_numRefIdxActive
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pMbLayer; arg_pMb; arg_sliceType; arg_numRefIdxActive)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_1d8d36d391e6dd1d(request := request)
 
@@ -1690,10 +1552,7 @@ C99Typed_capi_6f60c16618fc31a5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pNalUnit
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pNalUnit)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_6f60c16618fc31a5(request := request)
 
@@ -1708,12 +1567,7 @@ C99Typed_capi_f39c65f309ebcf44:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_poc
-        argumentsVector[1] := arg_sps
-        argumentsVector[2] := arg_sliceHeader
-        argumentsVector[3] := arg_pNalUnit
+        @: argumentsVector (copy(()); arg_poc; arg_sps; arg_sliceHeader; arg_pNalUnit)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_f39c65f309ebcf44(request := request)
 
@@ -1726,10 +1580,7 @@ C99Typed_capi_be94eaeff1db64dd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pPicParamSet
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pPicParamSet)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_be94eaeff1db64dd(request := request)
 
@@ -1744,12 +1595,7 @@ C99Typed_capi_020e9d6074e0b5d6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_coeffLevel
-        argumentsVector[2] := arg_nc
-        argumentsVector[3] := arg_maxNumCoeff
+        @: argumentsVector (copy(()); arg_pStrmData; arg_coeffLevel; arg_nc; arg_maxNumCoeff)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_020e9d6074e0b5d6(request := request)
 
@@ -1764,12 +1610,7 @@ C99Typed_capi_797ef26fa893361f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSeqParamSet
-        argumentsVector[2] := arg_pSeiMessage
-        argumentsVector[3] := arg_numSliceGroups
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSeqParamSet; arg_pSeiMessage; arg_numSliceGroups)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_797ef26fa893361f(request := request)
 
@@ -1782,10 +1623,7 @@ C99Typed_capi_e90b532a937a7790:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSeqParamSet
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSeqParamSet)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_e90b532a937a7790(request := request)
 
@@ -1800,12 +1638,7 @@ C99Typed_capi_9ba2b212d6e708d9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pStorage
-        argumentsVector[2] := arg_currImage
-        argumentsVector[3] := arg_pSliceHeader
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pStorage; arg_currImage; arg_pSliceHeader)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_9ba2b212d6e708d9(request := request)
 
@@ -1821,13 +1654,7 @@ C99Typed_capi_b543ee9a4291dc61:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_map
-        argumentsVector[1] := arg_pps
-        argumentsVector[2] := arg_sliceGroupChangeCycle
-        argumentsVector[3] := arg_picWidth
-        argumentsVector[4] := arg_picHeight
+        @: argumentsVector (copy(()); arg_map; arg_pps; arg_sliceGroupChangeCycle; arg_picWidth; arg_picHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_b543ee9a4291dc61(request := request)
 
@@ -1843,13 +1670,7 @@ C99Typed_capi_c50b0b5fcf92f1b4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pSliceHeader
-        argumentsVector[2] := arg_pSeqParamSet
-        argumentsVector[3] := arg_pPicParamSet
-        argumentsVector[4] := arg_pNalUnit
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pSliceHeader; arg_pSeqParamSet; arg_pPicParamSet; arg_pNalUnit)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_c50b0b5fcf92f1b4(request := request)
 
@@ -1862,10 +1683,7 @@ C99Typed_capi_1617ef3ec9108f8f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_pVuiParameters
+        @: argumentsVector (copy(()); arg_pStrmData; arg_pVuiParameters)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_1617ef3ec9108f8f(request := request)
 
@@ -1877,9 +1695,7 @@ C99Typed_capi_56edf3d82b3b6999:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dpb
+        @: argumentsVector (copy(()); arg_dpb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_56edf3d82b3b6999(request := request)
 
@@ -1894,12 +1710,7 @@ C99Typed_capi_425f413b59555bf9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pByteStream
-        argumentsVector[1] := arg_len
-        argumentsVector[2] := arg_pStrmData
-        argumentsVector[3] := arg_readBytes
+        @: argumentsVector (copy(()); arg_pByteStream; arg_len; arg_pStrmData; arg_readBytes)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_425f413b59555bf9(request := request)
 
@@ -1919,17 +1730,7 @@ C99Typed_capi_7a04e6c7054e3e58:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_fill
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_blockWidth
-        argumentsVector[7] := arg_blockHeight
-        argumentsVector[8] := arg_fillScanLength
+        @: argumentsVector (copy(()); arg_ref; arg_fill; arg_x0; arg_y0; arg_width; arg_height; arg_blockWidth; arg_blockHeight; arg_fillScanLength)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_7a04e6c7054e3e58(request := request)
 
@@ -1945,13 +1746,7 @@ C99Typed_capi_69a14b56f2011420:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_fill
-        argumentsVector[2] := arg_left
-        argumentsVector[3] := arg_center
-        argumentsVector[4] := arg_right
+        @: argumentsVector (copy(()); arg_ref; arg_fill; arg_left; arg_center; arg_right)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_h264bsd\capi_69a14b56f2011420(request := request)
 
@@ -1964,10 +1759,7 @@ C99Typed_capi_dc57902dcaabb57f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_image
-        argumentsVector[1] := arg_mb
+        @: argumentsVector (copy(()); arg_image; arg_mb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_dc57902dcaabb57f(request := request)
 
@@ -1980,10 +1772,7 @@ C99Typed_capi_8868a3288054e45a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_numBits
+        @: argumentsVector (copy(()); arg_pStrmData; arg_numBits)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_8868a3288054e45a(request := request)
 
@@ -1995,9 +1784,7 @@ C99Typed_capi_3f1b68bc2b3b62eb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_3f1b68bc2b3b62eb(request := request)
 
@@ -2009,9 +1796,7 @@ C99Typed_capi_acc63da2101fb572:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dpb
+        @: argumentsVector (copy(()); arg_dpb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_acc63da2101fb572(request := request)
 
@@ -2023,9 +1808,7 @@ C99Typed_capi_c7c21b60f0282daa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_c7c21b60f0282daa(request := request)
 
@@ -2037,9 +1820,7 @@ C99Typed_capi_6c972a1f804afe88:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dpb
+        @: argumentsVector (copy(()); arg_dpb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_6c972a1f804afe88(request := request)
 
@@ -2052,10 +1833,7 @@ C99Typed_capi_d9def4e63af4b46b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStrmData
-        argumentsVector[1] := arg_numBits
+        @: argumentsVector (copy(()); arg_pStrmData; arg_numBits)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_d9def4e63af4b46b(request := request)
 
@@ -2068,10 +1846,7 @@ C99Typed_capi_fdbe85514e459fad:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_neighbour
+        @: argumentsVector (copy(()); arg_pMb; arg_neighbour)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_fdbe85514e459fad(request := request)
 
@@ -2086,12 +1861,7 @@ C99Typed_capi_687c36def289e346:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_image
-        argumentsVector[1] := arg_above
-        argumentsVector[2] := arg_left
-        argumentsVector[3] := arg_mbNum
+        @: argumentsVector (copy(()); arg_image; arg_above; arg_left; arg_mbNum)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_687c36def289e346(request := request)
 
@@ -2104,10 +1874,7 @@ C99Typed_capi_dfcb44ba833de815:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_dpb
-        argumentsVector[1] := arg_index
+        @: argumentsVector (copy(()); arg_dpb; arg_index)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_dfcb44ba833de815(request := request)
 
@@ -2120,10 +1887,7 @@ C99Typed_capi_e999410b22010c2b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_noOutputReordering
+        @: argumentsVector (copy(()); arg_pStorage; arg_noOutputReordering)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_e999410b22010c2b(request := request)
 
@@ -2140,14 +1904,7 @@ C99Typed_capi_ad7b814ea506c5d5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_dpb
-        argumentsVector[1] := arg_picSizeInMbs
-        argumentsVector[2] := arg_dpbSize
-        argumentsVector[3] := arg_numRefFrames
-        argumentsVector[4] := arg_maxFrameNum
-        argumentsVector[5] := arg_noReordering
+        @: argumentsVector (copy(()); arg_dpb; arg_picSizeInMbs; arg_dpbSize; arg_numRefFrames; arg_maxFrameNum; arg_noReordering)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_ad7b814ea506c5d5(request := request)
 
@@ -2161,11 +1918,7 @@ C99Typed_capi_22238c7504f53c6d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pMbStorage
-        argumentsVector[1] := arg_picWidth
-        argumentsVector[2] := arg_picSizeInMbs
+        @: argumentsVector (copy(()); arg_pMbStorage; arg_picWidth; arg_picSizeInMbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_22238c7504f53c6d(request := request)
 
@@ -2177,9 +1930,7 @@ C99Typed_capi_72a3187b4728ae36:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_dpb
+        @: argumentsVector (copy(()); arg_dpb)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_72a3187b4728ae36(request := request)
 
@@ -2191,9 +1942,7 @@ C99Typed_capi_43ea02b036cd194e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_43ea02b036cd194e(request := request)
 
@@ -2210,14 +1959,7 @@ C99Typed_capi_28e37bd1f0987b97:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_pMbLayer
-        argumentsVector[2] := arg_dpb
-        argumentsVector[3] := arg_mbNum
-        argumentsVector[4] := arg_image
-        argumentsVector[5] := arg_data
+        @: argumentsVector (copy(()); arg_pMb; arg_pMbLayer; arg_dpb; arg_mbNum; arg_image; arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_28e37bd1f0987b97(request := request)
 
@@ -2237,17 +1979,7 @@ C99Typed_capi_292820b9aef5ab22:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_pRef
-        argumentsVector[1] := arg_predPartChroma
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_xFrac
-        argumentsVector[7] := arg_chromaPartWidth
-        argumentsVector[8] := arg_chromaPartHeight
+        @: argumentsVector (copy(()); arg_pRef; arg_predPartChroma; arg_x0; arg_y0; arg_width; arg_height; arg_xFrac; arg_chromaPartWidth; arg_chromaPartHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_292820b9aef5ab22(request := request)
 
@@ -2268,18 +2000,7 @@ C99Typed_capi_8a07b90eb85010f2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 10)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_predPartChroma
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_xFrac
-        argumentsVector[7] := arg_yFrac
-        argumentsVector[8] := arg_chromaPartWidth
-        argumentsVector[9] := arg_chromaPartHeight
+        @: argumentsVector (copy(()); arg_ref; arg_predPartChroma; arg_x0; arg_y0; arg_width; arg_height; arg_xFrac; arg_yFrac; arg_chromaPartWidth; arg_chromaPartHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
         return: C99Calls_media_h264bsd\capi_8a07b90eb85010f2(request := request)
 
@@ -2299,17 +2020,7 @@ C99Typed_capi_abc96977cdd27008:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_pRef
-        argumentsVector[1] := arg_predPartChroma
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_yFrac
-        argumentsVector[7] := arg_chromaPartWidth
-        argumentsVector[8] := arg_chromaPartHeight
+        @: argumentsVector (copy(()); arg_pRef; arg_predPartChroma; arg_x0; arg_y0; arg_width; arg_height; arg_yFrac; arg_chromaPartWidth; arg_chromaPartHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_abc96977cdd27008(request := request)
 
@@ -2328,16 +2039,7 @@ C99Typed_capi_329ffed4f5c73b8b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_h264bsd\capi_329ffed4f5c73b8b(request := request)
 
@@ -2357,17 +2059,7 @@ C99Typed_capi_df782ee064db3416:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
-        argumentsVector[8] := arg_horOffset
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight; arg_horOffset)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_df782ee064db3416(request := request)
 
@@ -2387,17 +2079,7 @@ C99Typed_capi_c8d1cabd6db659b9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
-        argumentsVector[8] := arg_horVerOffset
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight; arg_horVerOffset)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_c8d1cabd6db659b9(request := request)
 
@@ -2416,16 +2098,7 @@ C99Typed_capi_20e234fad4438fd9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_h264bsd\capi_20e234fad4438fd9(request := request)
 
@@ -2445,17 +2118,7 @@ C99Typed_capi_cfa505135aa089d3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
-        argumentsVector[8] := arg_horOffset
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight; arg_horOffset)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_cfa505135aa089d3(request := request)
 
@@ -2475,17 +2138,7 @@ C99Typed_capi_17d2cec8eb918880:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
-        argumentsVector[8] := arg_verOffset
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight; arg_verOffset)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_17d2cec8eb918880(request := request)
 
@@ -2504,16 +2157,7 @@ C99Typed_capi_b712f13b26b16e2b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_h264bsd\capi_b712f13b26b16e2b(request := request)
 
@@ -2533,17 +2177,7 @@ C99Typed_capi_ef7fc9fd00a72f6b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_ref
-        argumentsVector[1] := arg_mb
-        argumentsVector[2] := arg_x0
-        argumentsVector[3] := arg_y0
-        argumentsVector[4] := arg_width
-        argumentsVector[5] := arg_height
-        argumentsVector[6] := arg_partWidth
-        argumentsVector[7] := arg_partHeight
-        argumentsVector[8] := arg_verOffset
+        @: argumentsVector (copy(()); arg_ref; arg_mb; arg_x0; arg_y0; arg_width; arg_height; arg_partWidth; arg_partHeight; arg_verOffset)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_ef7fc9fd00a72f6b(request := request)
 
@@ -2560,14 +2194,7 @@ C99Typed_capi_446275260a8f3a01:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_residual
-        argumentsVector[3] := arg_above
-        argumentsVector[4] := arg_left
-        argumentsVector[5] := arg_constrainedIntraPred
+        @: argumentsVector (copy(()); arg_pMb; arg_data; arg_residual; arg_above; arg_left; arg_constrainedIntraPred)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_446275260a8f3a01(request := request)
 
@@ -2584,14 +2211,7 @@ C99Typed_capi_3ba0fd1fdcdb8fbf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_mbLayer
-        argumentsVector[3] := arg_above
-        argumentsVector[4] := arg_left
-        argumentsVector[5] := arg_constrainedIntraPred
+        @: argumentsVector (copy(()); arg_pMb; arg_data; arg_mbLayer; arg_above; arg_left; arg_constrainedIntraPred)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_3ba0fd1fdcdb8fbf(request := request)
 
@@ -2609,15 +2229,7 @@ C99Typed_capi_4b894d0350c67b9c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_residual
-        argumentsVector[3] := arg_above
-        argumentsVector[4] := arg_left
-        argumentsVector[5] := arg_predMode
-        argumentsVector[6] := arg_constrainedIntraPred
+        @: argumentsVector (copy(()); arg_pMb; arg_data; arg_residual; arg_above; arg_left; arg_predMode; arg_constrainedIntraPred)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_media_h264bsd\capi_4b894d0350c67b9c(request := request)
 
@@ -2634,14 +2246,7 @@ C99Typed_capi_d905bc8433842a0e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_mbLayer
-        argumentsVector[2] := arg_image
-        argumentsVector[3] := arg_mbNum
-        argumentsVector[4] := arg_constrainedIntraPred
-        argumentsVector[5] := arg_data
+        @: argumentsVector (copy(()); arg_pMb; arg_mbLayer; arg_image; arg_mbNum; arg_constrainedIntraPred; arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_d905bc8433842a0e(request := request)
 
@@ -2653,9 +2258,7 @@ C99Typed_capi_9d64f73680fc2cfa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
+        @: argumentsVector (copy(()); arg_arg1)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_9d64f73680fc2cfa(request := request)
 
@@ -2667,9 +2270,7 @@ C99Typed_capi_244dbf9ddb9f073f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_244dbf9ddb9f073f(request := request)
 
@@ -2682,10 +2283,7 @@ C99Typed_capi_4ca6aeee957e07bd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pMb
-        argumentsVector[1] := arg_pNeighbour
+        @: argumentsVector (copy(()); arg_pMb; arg_pNeighbour)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_4ca6aeee957e07bd(request := request)
 
@@ -2697,9 +2295,7 @@ C99Typed_capi_4f267c23a1fa8cd7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_4f267c23a1fa8cd7(request := request)
 
@@ -2718,16 +2314,7 @@ C99Typed_capi_d0a5348bd356ca82:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_dpb
-        argumentsVector[1] := arg_mark
-        argumentsVector[2] := arg_image
-        argumentsVector[3] := arg_frameNum
-        argumentsVector[4] := arg_picOrderCnt
-        argumentsVector[5] := arg_isIdr
-        argumentsVector[6] := arg_picId
-        argumentsVector[7] := arg_numErrMbs
+        @: argumentsVector (copy(()); arg_dpb; arg_mark; arg_image; arg_frameNum; arg_picOrderCnt; arg_isIdr; arg_picId; arg_numErrMbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_h264bsd\capi_d0a5348bd356ca82(request := request)
 
@@ -2740,10 +2327,7 @@ C99Typed_capi_4def623b1bb73491:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_firstMbInSlice
+        @: argumentsVector (copy(()); arg_pStorage; arg_firstMbInSlice)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_4def623b1bb73491(request := request)
 
@@ -2755,9 +2339,7 @@ C99Typed_capi_18db15f107ca08ac:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_18db15f107ca08ac(request := request)
 
@@ -2769,9 +2351,7 @@ C99Typed_capi_a460881b55ccd7a0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_mbType
+        @: argumentsVector (copy(()); arg_mbType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_a460881b55ccd7a0(request := request)
 
@@ -2783,9 +2363,7 @@ C99Typed_capi_2e010c3bc7e85ca7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_strmData
+        @: argumentsVector (copy(()); arg_strmData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_2e010c3bc7e85ca7(request := request)
 
@@ -2797,9 +2375,7 @@ C99Typed_capi_7077fa7d821a036d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_blockIndex
+        @: argumentsVector (copy(()); arg_blockIndex)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_7077fa7d821a036d(request := request)
 
@@ -2811,9 +2387,7 @@ C99Typed_capi_441e5a3b61c0859f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_blockIndex
+        @: argumentsVector (copy(()); arg_blockIndex)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_441e5a3b61c0859f(request := request)
 
@@ -2825,9 +2399,7 @@ C99Typed_capi_da7708e07403da08:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_blockIndex
+        @: argumentsVector (copy(()); arg_blockIndex)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_da7708e07403da08(request := request)
 
@@ -2839,9 +2411,7 @@ C99Typed_capi_7d5e1c50547e4214:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_blockIndex
+        @: argumentsVector (copy(()); arg_blockIndex)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_7d5e1c50547e4214(request := request)
 
@@ -2855,11 +2425,7 @@ C99Typed_capi_5126d8296006af97:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pSliceGroupMap
-        argumentsVector[1] := arg_picSizeInMbs
-        argumentsVector[2] := arg_currMbAddr
+        @: argumentsVector (copy(()); arg_pSliceGroupMap; arg_picSizeInMbs; arg_currMbAddr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_5126d8296006af97(request := request)
 
@@ -2874,12 +2440,7 @@ C99Typed_capi_c063a63c80af8cae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_picId
-        argumentsVector[2] := arg_isIdrPic
-        argumentsVector[3] := arg_numErrMbs
+        @: argumentsVector (copy(()); arg_pStorage; arg_picId; arg_isIdrPic; arg_numErrMbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_c063a63c80af8cae(request := request)
 
@@ -2894,12 +2455,7 @@ C99Typed_capi_bf0a65bd2bc1c67e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_picId
-        argumentsVector[2] := arg_isIdrPic
-        argumentsVector[3] := arg_numErrMbs
+        @: argumentsVector (copy(()); arg_pStorage; arg_picId; arg_isIdrPic; arg_numErrMbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_bf0a65bd2bc1c67e(request := request)
 
@@ -2914,12 +2470,7 @@ C99Typed_capi_f7978bacba2f298c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_picId
-        argumentsVector[2] := arg_isIdrPic
-        argumentsVector[3] := arg_numErrMbs
+        @: argumentsVector (copy(()); arg_pStorage; arg_picId; arg_isIdrPic; arg_numErrMbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_f7978bacba2f298c(request := request)
 
@@ -2934,12 +2485,7 @@ C99Typed_capi_15de9c4d105ffd52:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_picId
-        argumentsVector[2] := arg_isIdrPic
-        argumentsVector[3] := arg_numErrMbs
+        @: argumentsVector (copy(()); arg_pStorage; arg_picId; arg_isIdrPic; arg_numErrMbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_15de9c4d105ffd52(request := request)
 
@@ -2951,9 +2497,7 @@ C99Typed_capi_8c122af9a1d95035:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_mbType
+        @: argumentsVector (copy(()); arg_mbType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_8c122af9a1d95035(request := request)
 
@@ -2965,9 +2509,7 @@ C99Typed_capi_4d9d9dcc53e87aab:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_subMbType
+        @: argumentsVector (copy(()); arg_subMbType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_4d9d9dcc53e87aab(request := request)
 
@@ -2979,9 +2521,7 @@ C99Typed_capi_286216f5492e4d39:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_286216f5492e4d39(request := request)
 
@@ -2993,9 +2533,7 @@ C99Typed_capi_6d5be7998ad2af01:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_6d5be7998ad2af01(request := request)
 
@@ -3007,9 +2545,7 @@ C99Typed_capi_dc0ed52d2cdfae7c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_mbType
+        @: argumentsVector (copy(()); arg_mbType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_dc0ed52d2cdfae7c(request := request)
 
@@ -3029,17 +2565,7 @@ C99Typed_capi_e25035e4e205a74f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_mv
-        argumentsVector[2] := arg_refPic
-        argumentsVector[3] := arg_xA
-        argumentsVector[4] := arg_yA
-        argumentsVector[5] := arg_partX
-        argumentsVector[6] := arg_partY
-        argumentsVector[7] := arg_partWidth
-        argumentsVector[8] := arg_partHeight
+        @: argumentsVector (copy(()); arg_data; arg_mv; arg_refPic; arg_xA; arg_yA; arg_partX; arg_partY; arg_partWidth; arg_partHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_h264bsd\capi_e25035e4e205a74f(request := request)
 
@@ -3054,12 +2580,7 @@ C99Typed_capi_7601d609de7ec625:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_qp
-        argumentsVector[2] := arg_skip
-        argumentsVector[3] := arg_coeffMap
+        @: argumentsVector (copy(()); arg_data; arg_qp; arg_skip; arg_coeffMap)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_7601d609de7ec625(request := request)
 
@@ -3072,10 +2593,7 @@ C99Typed_capi_3d41c472e7d9f2f5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_qp
+        @: argumentsVector (copy(()); arg_data; arg_qp)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_3d41c472e7d9f2f5(request := request)
 
@@ -3088,10 +2606,7 @@ C99Typed_capi_c41a555846e8967f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_qp
+        @: argumentsVector (copy(()); arg_data; arg_qp)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_c41a555846e8967f(request := request)
 
@@ -3103,9 +2618,7 @@ C99Typed_capi_615725e872c3fa2a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_615725e872c3fa2a(request := request)
 
@@ -3117,9 +2630,7 @@ C99Typed_capi_caa7d5da9a81d948:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_strmData
+        @: argumentsVector (copy(()); arg_strmData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_caa7d5da9a81d948(request := request)
 
@@ -3134,12 +2645,7 @@ C99Typed_capi_72f3c6d65475bb8e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_dpb
-        argumentsVector[1] := arg_order
-        argumentsVector[2] := arg_currFrameNum
-        argumentsVector[3] := arg_numRefIdxActive
+        @: argumentsVector (copy(()); arg_dpb; arg_order; arg_currFrameNum; arg_numRefIdxActive)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_72f3c6d65475bb8e(request := request)
 
@@ -3156,14 +2662,7 @@ C99Typed_capi_c1d16e32da79d3d5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_dpb
-        argumentsVector[1] := arg_picSizeInMbs
-        argumentsVector[2] := arg_dpbSize
-        argumentsVector[3] := arg_numRefFrames
-        argumentsVector[4] := arg_maxFrameNum
-        argumentsVector[5] := arg_noReordering
+        @: argumentsVector (copy(()); arg_dpb; arg_picSizeInMbs; arg_dpbSize; arg_numRefFrames; arg_maxFrameNum; arg_noReordering)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_h264bsd\capi_c1d16e32da79d3d5(request := request)
 
@@ -3175,9 +2674,7 @@ C99Typed_capi_6045a21513f85652:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_6045a21513f85652(request := request)
 
@@ -3191,11 +2688,7 @@ C99Typed_capi_183b82f896aae20d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_sarWidth
-        argumentsVector[2] := arg_sarHeight
+        @: argumentsVector (copy(()); arg_pStorage; arg_sarWidth; arg_sarHeight)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_h264bsd\capi_183b82f896aae20d(request := request)
 
@@ -3208,10 +2701,7 @@ C99Typed_capi_01bb584f85f220df:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_image
-        argumentsVector[1] := arg_mbNum
+        @: argumentsVector (copy(()); arg_image; arg_mbNum)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_01bb584f85f220df(request := request)
 
@@ -3223,9 +2713,7 @@ C99Typed_capi_8e743eec98933d86:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStrmData
+        @: argumentsVector (copy(()); arg_pStrmData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_8e743eec98933d86(request := request)
 
@@ -3237,9 +2725,7 @@ C99Typed_capi_f9ff8ff378b7025d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_f9ff8ff378b7025d(request := request)
 
@@ -3252,10 +2738,7 @@ C99Typed_capi_4c539e78770fd624:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_pPicParamSet
+        @: argumentsVector (copy(()); arg_pStorage; arg_pPicParamSet)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_4c539e78770fd624(request := request)
 
@@ -3268,10 +2751,7 @@ C99Typed_capi_09fdf163378b50fa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pStorage
-        argumentsVector[1] := arg_pSeqParamSet
+        @: argumentsVector (copy(()); arg_pStorage; arg_pSeqParamSet)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_09fdf163378b50fa(request := request)
 
@@ -3283,9 +2763,7 @@ C99Typed_capi_e48290d94100ed56:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_subMbType
+        @: argumentsVector (copy(()); arg_subMbType)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_e48290d94100ed56(request := request)
 
@@ -3297,9 +2775,7 @@ C99Typed_capi_88a711d626c8030a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_88a711d626c8030a(request := request)
 
@@ -3311,9 +2787,7 @@ C99Typed_capi_2dfffe7cd461e528:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pStorage
+        @: argumentsVector (copy(()); arg_pStorage)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_h264bsd\capi_2dfffe7cd461e528(request := request)
 
@@ -3326,10 +2800,7 @@ C99Typed_capi_d31a2e527fceba26:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_image
-        argumentsVector[1] := arg_data
+        @: argumentsVector (copy(()); arg_image; arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_h264bsd\capi_d31a2e527fceba26(request := request)
 
@@ -3344,11 +2815,6 @@ C99Typed_capi_15865c2a605ca3ba:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_image
-        argumentsVector[1] := arg_mbNum
-        argumentsVector[2] := arg_data
-        argumentsVector[3] := arg_residual
+        @: argumentsVector (copy(()); arg_image; arg_mbNum; arg_data; arg_residual)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_h264bsd\capi_15865c2a605ca3ba(request := request)

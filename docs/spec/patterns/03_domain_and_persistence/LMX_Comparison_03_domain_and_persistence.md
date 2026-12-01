@@ -1,6 +1,6 @@
 # Доменная модель и хранение данных
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 30 ноября 2026 года. Полные размеры листингов.
 
 ## Доменная модель и хранение данных
 
@@ -9,7 +9,7 @@
 | ID | Сценарий | LMX | Python | C# | Слой |
 | --- | --- | --- | --- | --- | --- |
 | 016 | Repository | 255 | <span style="color:#176233"><u>189</u></span> | 227 | Клиент |
-| 094 | FindById — implementation | 331 | <span style="color:#176233"><u>68</u></span> | 266 | Реализация |
+| 094 | FindById — implementation | 413 | <span style="color:#176233"><u>68</u></span> | 266 | Реализация |
 | 017 | Unit of Work | <span style="color:#176233"><u>226</u></span> | 233 | 339 | Сценарий |
 | 018 | Data Mapper | <span style="color:#176233"><u>244</u></span> | 260 | 302 | Сценарий |
 | 019 | Active Record | <span style="color:#176233"><u>159</u></span> | 229 | 300 | Сценарий |
@@ -25,9 +25,9 @@
 | 029 | Lazy Load | <span style="color:#176233"><u>133</u></span> | 176 | 155 | Сценарий |
 | 030 | Query Object | <span style="color:#176233"><u>178</u></span> | 254 | 294 | Сценарий |
 | 031 | Specification | 216 | <span style="color:#176233"><u>140</u></span> | 274 | Клиент |
-| 095 | Specification combinator — implementation | 1529 | <span style="color:#176233"><u>83</u></span> | 176 | Реализация |
+| 095 | Specification combinator — implementation | 1583 | <span style="color:#176233"><u>83</u></span> | 176 | Реализация |
 | 032 | Value Object | 401 | 213 | <span style="color:#176233"><u>203</u></span> | Клиент |
-| 096 | Money value equality — implementation | <span style="color:#176233"><u>224</u></span> | 268 | 335 | Реализация |
+| 096 | Money value equality — implementation | 318 | <span style="color:#176233"><u>268</u></span> | 335 | Реализация |
 | 033 | Optimistic Offline Lock | 114 | <span style="color:#176233"><u>100</u></span> | 242 | Сценарий |
 | 034 | Pessimistic Offline Lock | <span style="color:#176233"><u>200</u></span> | 295 | 438 | Сценарий |
 

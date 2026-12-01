@@ -31,9 +31,7 @@ C99Typed_capi_2d81a5a9e0f0d3cc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_status
+        @: argumentsVector (copy(()); arg_status)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_embeddings_static_embeddings\capi_2d81a5a9e0f0d3cc(request := request)
 
@@ -50,13 +48,6 @@ C99Typed_capi_1366d11eaa6d7b12:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_table
-        argumentsVector[1] := arg_ids
-        argumentsVector[2] := arg_token_count
-        argumentsVector[3] := arg_normalize
-        argumentsVector[4] := arg_output
-        argumentsVector[5] := arg_output_count
+        @: argumentsVector (copy(()); arg_table; arg_ids; arg_token_count; arg_normalize; arg_output; arg_output_count)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_embeddings_static_embeddings\capi_1366d11eaa6d7b12(request := request)

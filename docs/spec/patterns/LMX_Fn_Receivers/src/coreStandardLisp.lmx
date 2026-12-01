@@ -130,8 +130,8 @@ FxRemoveProperty:
         return: 1
 
 FxPropertyMatch:
-    @: key
-    @: value
+    @: key 0
+    @: value 0
     int: index 0
 
 FxGetProperties:

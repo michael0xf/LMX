@@ -31,9 +31,7 @@ C99Typed_capi_9ce7ca0b18ad1db1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_jsmn\capi_9ce7ca0b18ad1db1(request := request)
 
@@ -49,12 +47,6 @@ C99Typed_capi_b68087f984a35ebb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_js
-        argumentsVector[2] := arg_len
-        argumentsVector[3] := arg_tokens
-        argumentsVector[4] := arg_num_tokens
+        @: argumentsVector (copy(()); arg_parser; arg_js; arg_len; arg_tokens; arg_num_tokens)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_systems_jsmn\capi_b68087f984a35ebb(request := request)

@@ -56,7 +56,7 @@ insert:
 end: insert
 ```
 
-This illustrates the application request, parsed through ordinary Frames. The inserted Structure has input `x`, result `int`, and executable child `apply`; it can be called as `PlusOne\apply(1)`. A named `fn: name data` would describe a signature only. The source's last ordinary block closes at EOF. Blank physical lines may appear only where full block closure is intended.
+This illustrates the application request, parsed through ordinary Frames. The inserted Structure has input `x`, result `int`, and executable child `apply`; it can be called as `PlusOne\apply(1)`. A named `Name :: DATA` describes a signature only. The source's last ordinary block closes at EOF. Blank physical lines may appear only where full block closure is intended.
 
 <a id="copy"></a>
 ## 9. Copy a prepared Structure
@@ -70,11 +70,11 @@ Structure uses common variable-array resizing: sys\resize changes length/storage
 the descriptor address. L2 storage addresses are not repaired after relocation;
 an L3 element reference holds the descriptor and index. An element assignment does not append a field.
 
-An explicit graph assignment replaces the selected fragment. In particular, a code-only `uninit:T`
-leaf has zero payload and no reserved T cell; supplying an initialized value installs its new fragment.
-The API does not promise a stable raw payload address across replacement. This is separate from
-the stable Structure descriptor and Array-element descriptor/index contracts above. Assignments to
-ordinary execution locals do not publish into the source graph.
+An initialized graph field accepts value writes under its declared type. An uninitialized primitive leaf,
+wherever declared, contains only TypeRef and no reserved T cell; assigning a value through its graph path
+is rejected. Add an initializer such as `int: x 0` when the field needs persistent graph storage.
+Retargeting a physical Structure reference slot follows its separate Array contract. Assignments to
+ordinary execution locals, explicit argument passing and binding do not publish into the source graph.
 [Author clarification](LMX_Author_Clarification_Uninit_Graph_Assignment_2026-11-21.md).
 
 The complete source graph includes those primitive leaves and every receiver as written. The same ordinary

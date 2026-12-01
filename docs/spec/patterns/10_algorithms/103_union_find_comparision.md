@@ -39,11 +39,11 @@ C++ vector(n,value) и Java Arrays.fill задают исходные значе
 
 ```lmx
 DsuState:
-    int: n
-    @: pairs
-    @: parent
-    @: size
-    @: labels
+    int: n 0
+    @: pairs 0
+    @: parent 0
+    @: size 0
+    @: labels 0
 
 UnionFind:
     int: n
@@ -239,8 +239,8 @@ final class UnionFindExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1680 | 91 |
-| LMX — функциональный | 1630 | 82 |
+| LMX — процедурный | 1685 | 91 |
+| LMX — функциональный | 1635 | 82 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 

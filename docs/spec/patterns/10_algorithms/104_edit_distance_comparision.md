@@ -37,11 +37,11 @@ Python min и JavaScript Math.min не скрывают DP: все три кан
 
 ```lmx
 EditState:
-    @: left
-    @: right
-    @: same
-    @: previous
-    @: current
+    @: left 0
+    @: right 0
+    @: same 0
+    @: previous 0
+    @: current 0
     int: i 0
 
 EditPrepare:
@@ -215,8 +215,8 @@ module.exports = {editDistance};
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1148 | 62 |
-| LMX — функциональный | 1473 | 70 |
+| LMX — процедурный | 1153 | 62 |
+| LMX — функциональный | 1478 | 70 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 

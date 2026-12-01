@@ -22,11 +22,18 @@
 # creates an arbitrary address or executes the target during construction.
 
 BridgeSignatureAdapters:
+    # Direct ready fields: copy preserves written receiver records, so a
+    # nested copy expression is not used as physical graph-field storage.
     Callback:
-        copy(BridgeAbi\Callback)
-        @: targetSignature
-        @: sourceContract
-        []char: sourceId
+        @: target 0
+        @: context 0
+        @: owner 0
+        []char: delivery "ordinary_direct"
+        []char: lifetime ""
+        @BridgeAbi\Signature: signature 0
+        @: targetSignature 0
+        @: sourceContract 0
+        []char: sourceId ""
 #
     CallbackFrame:
         @BridgeAbi\Signature: nativeSignature
@@ -59,11 +66,12 @@ BridgeSignatureCallbackBuild:
         result\target := target
         result\context := context
         result\owner := owner
-        result\delivery := "ordinary_direct"
+        sys\resize(result\lifetime; length(lifetime))
         result\lifetime := lifetime
         result\signature := nativeSignature
         result\targetSignature := targetSignature
         result\sourceContract := sourceContract
+        sys\resize(result\sourceId; length(sourceId))
         result\sourceId := sourceId
         return: result
 
@@ -108,6 +116,7 @@ BridgeSignatureFrameCallbackBuild:
     make:
         throws: BridgeLowerError
         @: result BridgeSignatureCallbackBuild\make(target := target; targetSignature := BridgeSignatureAdapters\FrameTarget; nativeSignature := nativeSignature; sourceContract := sourceContract; sourceId := sourceId; context := context; owner := owner; lifetime := lifetime)
+        sys\resize(result\delivery; length("ordinary_call_frame"))
         result\delivery := "ordinary_call_frame"
         return: result
 

@@ -787,9 +787,7 @@ C99Typed_capi_5e236de9a4cbdf48:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_5e236de9a4cbdf48(request := request)
 
@@ -801,9 +799,7 @@ C99Typed_capi_47aa5b7890ac2eb4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_code
+        @: argumentsVector (copy(()); arg_code)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_47aa5b7890ac2eb4(request := request)
 
@@ -815,7 +811,6 @@ C99Typed_capi_580f9c57f65d092f:
     invoke:
         throws: BridgeLowerError
         @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_expat\capi_580f9c57f65d092f(request := request)
 
@@ -827,7 +822,6 @@ C99Typed_capi_0206c199f66d1c0f:
     invoke:
         throws: BridgeLowerError
         @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_expat\capi_0206c199f66d1c0f(request := request)
 
@@ -841,11 +835,7 @@ C99Typed_capi_c0746902cd2ae0dd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_context
-        argumentsVector[2] := arg_encoding
+        @: argumentsVector (copy(()); arg_parser; arg_context; arg_encoding)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_c0746902cd2ae0dd(request := request)
 
@@ -858,10 +848,7 @@ C99Typed_capi_87474315b2bf15c3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_model
+        @: argumentsVector (copy(()); arg_parser; arg_model)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_87474315b2bf15c3(request := request)
 
@@ -873,9 +860,7 @@ C99Typed_capi_373d980f444c88ae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_373d980f444c88ae(request := request)
 
@@ -888,10 +873,7 @@ C99Typed_capi_bb3ecd4e78be4eec:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_len
+        @: argumentsVector (copy(()); arg_parser; arg_len)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_bb3ecd4e78be4eec(request := request)
 
@@ -904,10 +886,7 @@ C99Typed_capi_98c2d91e795620fc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_len
+        @: argumentsVector (copy(()); arg_parser; arg_len)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_98c2d91e795620fc(request := request)
 
@@ -919,9 +898,7 @@ C99Typed_capi_3c8b73831a16ce0a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_3c8b73831a16ce0a(request := request)
 
@@ -933,9 +910,7 @@ C99Typed_capi_fa19884b4c447a37:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_fa19884b4c447a37(request := request)
 
@@ -947,9 +922,7 @@ C99Typed_capi_2e5126f02e2cb4ea:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_2e5126f02e2cb4ea(request := request)
 
@@ -961,9 +934,7 @@ C99Typed_capi_dd08d162f8255bfd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_dd08d162f8255bfd(request := request)
 
@@ -975,9 +946,7 @@ C99Typed_capi_8f61b7318e3fdeca:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_8f61b7318e3fdeca(request := request)
 
@@ -989,9 +958,7 @@ C99Typed_capi_c03f745c58a8484e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_c03f745c58a8484e(request := request)
 
@@ -1003,9 +970,7 @@ C99Typed_capi_1ad544854b5b006b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_1ad544854b5b006b(request := request)
 
@@ -1017,9 +982,7 @@ C99Typed_capi_34b7ef32abb4b031:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_34b7ef32abb4b031(request := request)
 
@@ -1031,9 +994,7 @@ C99Typed_capi_73a8f7b613882994:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_73a8f7b613882994(request := request)
 
@@ -1045,7 +1006,6 @@ C99Typed_capi_11b025eec4a97283:
     invoke:
         throws: BridgeLowerError
         @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_xlsxio_expat\capi_11b025eec4a97283(request := request)
 
@@ -1057,9 +1017,7 @@ C99Typed_capi_85a480f05b1d394b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_85a480f05b1d394b(request := request)
 
@@ -1073,11 +1031,7 @@ C99Typed_capi_bac70aff323f748c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_offset
-        argumentsVector[2] := arg_size
+        @: argumentsVector (copy(()); arg_parser; arg_offset; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_bac70aff323f748c(request := request)
 
@@ -1091,11 +1045,7 @@ C99Typed_capi_dd8288bf54fed455:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_offset
-        argumentsVector[2] := arg_size
+        @: argumentsVector (copy(()); arg_parser; arg_offset; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_dd8288bf54fed455(request := request)
 
@@ -1108,10 +1058,7 @@ C99Typed_capi_e4b7490eea144f01:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_status
+        @: argumentsVector (copy(()); arg_parser; arg_status)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_e4b7490eea144f01(request := request)
 
@@ -1125,11 +1072,7 @@ C99Typed_capi_714bed509313ae45:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_property
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_parser; arg_property; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_714bed509313ae45(request := request)
 
@@ -1143,11 +1086,7 @@ C99Typed_capi_10a19c4c3251c35f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_property
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_parser; arg_property; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_10a19c4c3251c35f(request := request)
 
@@ -1161,11 +1100,7 @@ C99Typed_capi_165a7bd9809470a1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_property
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_parser; arg_property; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_165a7bd9809470a1(request := request)
 
@@ -1177,9 +1112,7 @@ C99Typed_capi_7ecae66ef4559ba7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_7ecae66ef4559ba7(request := request)
 
@@ -1192,10 +1125,7 @@ C99Typed_capi_7704fc04908fea29:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_ptr
+        @: argumentsVector (copy(()); arg_parser; arg_ptr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_7704fc04908fea29(request := request)
 
@@ -1208,10 +1138,7 @@ C99Typed_capi_d7a9b4b51bc49ae8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_size
+        @: argumentsVector (copy(()); arg_parser; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_d7a9b4b51bc49ae8(request := request)
 
@@ -1225,11 +1152,7 @@ C99Typed_capi_7bd378b9cde779d8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_ptr
-        argumentsVector[2] := arg_size
+        @: argumentsVector (copy(()); arg_parser; arg_ptr; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_7bd378b9cde779d8(request := request)
 
@@ -1244,12 +1167,7 @@ C99Typed_capi_05824a9ffe42e3ee:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_s
-        argumentsVector[2] := arg_len
-        argumentsVector[3] := arg_isFinal
+        @: argumentsVector (copy(()); arg_parser; arg_s; arg_len; arg_isFinal)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_xlsxio_expat\capi_05824a9ffe42e3ee(request := request)
 
@@ -1264,12 +1182,7 @@ C99Typed_capi_5e8706ef1c7c4a01:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_s
-        argumentsVector[2] := arg_len
-        argumentsVector[3] := arg_isFinal
+        @: argumentsVector (copy(()); arg_parser; arg_s; arg_len; arg_isFinal)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_xlsxio_expat\capi_5e8706ef1c7c4a01(request := request)
 
@@ -1283,11 +1196,7 @@ C99Typed_capi_0b4f821583baddb2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_len
-        argumentsVector[2] := arg_isFinal
+        @: argumentsVector (copy(()); arg_parser; arg_len; arg_isFinal)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_0b4f821583baddb2(request := request)
 
@@ -1301,11 +1210,7 @@ C99Typed_capi_49d7a904d935c5d9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_len
-        argumentsVector[2] := arg_isFinal
+        @: argumentsVector (copy(()); arg_parser; arg_len; arg_isFinal)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_49d7a904d935c5d9(request := request)
 
@@ -1317,9 +1222,7 @@ C99Typed_capi_4ee9f74c4d42665e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_encoding
+        @: argumentsVector (copy(()); arg_encoding)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_4ee9f74c4d42665e(request := request)
 
@@ -1332,10 +1235,7 @@ C99Typed_capi_86661bd30cfac284:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_encoding
-        argumentsVector[1] := arg_namespaceSeparator
+        @: argumentsVector (copy(()); arg_encoding; arg_namespaceSeparator)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_86661bd30cfac284(request := request)
 
@@ -1349,11 +1249,7 @@ C99Typed_capi_62bc54b9f78c93c4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_encoding
-        argumentsVector[1] := arg_memsuite
-        argumentsVector[2] := arg_namespaceSeparator
+        @: argumentsVector (copy(()); arg_encoding; arg_memsuite; arg_namespaceSeparator)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_62bc54b9f78c93c4(request := request)
 
@@ -1365,9 +1261,7 @@ C99Typed_capi_f0c0f3421de2450d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_f0c0f3421de2450d(request := request)
 
@@ -1380,10 +1274,7 @@ C99Typed_capi_4d8855cb3ef63ed4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_encoding
+        @: argumentsVector (copy(()); arg_parser; arg_encoding)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_4d8855cb3ef63ed4(request := request)
 
@@ -1395,9 +1286,7 @@ C99Typed_capi_fb0a37ff6a66a134:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_fb0a37ff6a66a134(request := request)
 
@@ -1410,10 +1299,7 @@ C99Typed_capi_a767b61602670e98:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_activationThresholdBytes
+        @: argumentsVector (copy(()); arg_parser; arg_activationThresholdBytes)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_a767b61602670e98(request := request)
 
@@ -1426,10 +1312,7 @@ C99Typed_capi_2592bf059f378030:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_maximumAmplificationFactor
+        @: argumentsVector (copy(()); arg_parser; arg_maximumAmplificationFactor)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_2592bf059f378030(request := request)
 
@@ -1442,10 +1325,7 @@ C99Typed_capi_e8787e17092ed803:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_attdecl
+        @: argumentsVector (copy(()); arg_parser; arg_attdecl)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_e8787e17092ed803(request := request)
 
@@ -1458,10 +1338,7 @@ C99Typed_capi_aaffce21d516dc3e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_base
+        @: argumentsVector (copy(()); arg_parser; arg_base)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_aaffce21d516dc3e(request := request)
 
@@ -1474,10 +1351,7 @@ C99Typed_capi_48901735b112caa2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_activationThresholdBytes
+        @: argumentsVector (copy(()); arg_parser; arg_activationThresholdBytes)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_48901735b112caa2(request := request)
 
@@ -1490,10 +1364,7 @@ C99Typed_capi_40989275a185221d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_maximumAmplificationFactor
+        @: argumentsVector (copy(()); arg_parser; arg_maximumAmplificationFactor)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_40989275a185221d(request := request)
 
@@ -1507,11 +1378,7 @@ C99Typed_capi_728d60d2550eb950:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
-        argumentsVector[2] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_start; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_728d60d2550eb950(request := request)
 
@@ -1524,10 +1391,7 @@ C99Typed_capi_c6799fae3f8c5fa1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_c6799fae3f8c5fa1(request := request)
 
@@ -1540,10 +1404,7 @@ C99Typed_capi_be0afb9d2301c46f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_be0afb9d2301c46f(request := request)
 
@@ -1556,10 +1417,7 @@ C99Typed_capi_dd25818782d71bf5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_dd25818782d71bf5(request := request)
 
@@ -1572,10 +1430,7 @@ C99Typed_capi_1336f1937a8971c3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_1336f1937a8971c3(request := request)
 
@@ -1589,11 +1444,7 @@ C99Typed_capi_7ebb3ba4a5a246bc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
-        argumentsVector[2] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_start; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_7ebb3ba4a5a246bc(request := request)
 
@@ -1606,10 +1457,7 @@ C99Typed_capi_3bfa2aea74fd02d2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_eldecl
+        @: argumentsVector (copy(()); arg_parser; arg_eldecl)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_3bfa2aea74fd02d2(request := request)
 
@@ -1623,11 +1471,7 @@ C99Typed_capi_2e2aa41854eb3787:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
-        argumentsVector[2] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_start; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_2e2aa41854eb3787(request := request)
 
@@ -1640,10 +1484,7 @@ C99Typed_capi_f6690b77df546973:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_encoding
+        @: argumentsVector (copy(()); arg_parser; arg_encoding)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_f6690b77df546973(request := request)
 
@@ -1656,10 +1497,7 @@ C99Typed_capi_dee98d1c89ec874d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_dee98d1c89ec874d(request := request)
 
@@ -1672,10 +1510,7 @@ C99Typed_capi_a6c38536e31815c5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_a6c38536e31815c5(request := request)
 
@@ -1688,10 +1523,7 @@ C99Typed_capi_0d0ec409060bdff5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_0d0ec409060bdff5(request := request)
 
@@ -1704,10 +1536,7 @@ C99Typed_capi_484ddf04e0aaf05d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_484ddf04e0aaf05d(request := request)
 
@@ -1720,10 +1549,7 @@ C99Typed_capi_965075ee6f9785fd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_965075ee6f9785fd(request := request)
 
@@ -1736,10 +1562,7 @@ C99Typed_capi_b25eff3919e44acf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_b25eff3919e44acf(request := request)
 
@@ -1752,10 +1575,7 @@ C99Typed_capi_1c22ae0285a72254:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_arg
+        @: argumentsVector (copy(()); arg_parser; arg_arg)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_1c22ae0285a72254(request := request)
 
@@ -1768,10 +1588,7 @@ C99Typed_capi_e3adcb4782dc1a7e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_hash_salt
+        @: argumentsVector (copy(()); arg_parser; arg_hash_salt)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_e3adcb4782dc1a7e(request := request)
 
@@ -1784,10 +1601,7 @@ C99Typed_capi_b6cc821d0286eb16:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_entropy
+        @: argumentsVector (copy(()); arg_parser; arg_entropy)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_b6cc821d0286eb16(request := request)
 
@@ -1801,11 +1615,7 @@ C99Typed_capi_b250b4e07ab4975a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
-        argumentsVector[2] := arg_end
+        @: argumentsVector (copy(()); arg_parser; arg_start; arg_end)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_b250b4e07ab4975a(request := request)
 
@@ -1818,10 +1628,7 @@ C99Typed_capi_efdc3dc869b1a84d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_efdc3dc869b1a84d(request := request)
 
@@ -1834,10 +1641,7 @@ C99Typed_capi_ce7de13d8d9cda3a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_ce7de13d8d9cda3a(request := request)
 
@@ -1850,10 +1654,7 @@ C99Typed_capi_62c9b326f1331e78:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_parsing
+        @: argumentsVector (copy(()); arg_parser; arg_parsing)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_62c9b326f1331e78(request := request)
 
@@ -1866,10 +1667,7 @@ C99Typed_capi_eabd178e02e3e11f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_eabd178e02e3e11f(request := request)
 
@@ -1883,11 +1681,7 @@ C99Typed_capi_f7993c84d3164ab8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_property
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_parser; arg_property; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_f7993c84d3164ab8(request := request)
 
@@ -1901,11 +1695,7 @@ C99Typed_capi_47372c1b3b48b66b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_property
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_parser; arg_property; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_47372c1b3b48b66b(request := request)
 
@@ -1919,11 +1709,7 @@ C99Typed_capi_b64ff9a5959b8413:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_property
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_parser; arg_property; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_b64ff9a5959b8413(request := request)
 
@@ -1936,10 +1722,7 @@ C99Typed_capi_8bf773e1af9d9c4d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_enabled
+        @: argumentsVector (copy(()); arg_parser; arg_enabled)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_8bf773e1af9d9c4d(request := request)
 
@@ -1952,10 +1735,7 @@ C99Typed_capi_1eeb86dc0a90d0ba:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_do_nst
+        @: argumentsVector (copy(()); arg_parser; arg_do_nst)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_1eeb86dc0a90d0ba(request := request)
 
@@ -1968,10 +1748,7 @@ C99Typed_capi_ffeabc04a4a77d5b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_ffeabc04a4a77d5b(request := request)
 
@@ -1984,10 +1761,7 @@ C99Typed_capi_08500afb4606471b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
+        @: argumentsVector (copy(()); arg_parser; arg_start)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_08500afb4606471b(request := request)
 
@@ -2000,10 +1774,7 @@ C99Typed_capi_854408799efbcc16:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
+        @: argumentsVector (copy(()); arg_parser; arg_start)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_854408799efbcc16(request := request)
 
@@ -2016,10 +1787,7 @@ C99Typed_capi_28d1d33903a48ba3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_28d1d33903a48ba3(request := request)
 
@@ -2032,10 +1800,7 @@ C99Typed_capi_a8d752857e97365f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_start
+        @: argumentsVector (copy(()); arg_parser; arg_start)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_a8d752857e97365f(request := request)
 
@@ -2049,11 +1814,7 @@ C99Typed_capi_ffa691af2a3a42cc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
-        argumentsVector[2] := arg_encodingHandlerData
+        @: argumentsVector (copy(()); arg_parser; arg_handler; arg_encodingHandlerData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_xlsxio_expat\capi_ffa691af2a3a42cc(request := request)
 
@@ -2066,10 +1827,7 @@ C99Typed_capi_5ea75af69220e706:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_handler
+        @: argumentsVector (copy(()); arg_parser; arg_handler)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_5ea75af69220e706(request := request)
 
@@ -2082,10 +1840,7 @@ C99Typed_capi_80fe0daacd35fea2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_userData
+        @: argumentsVector (copy(()); arg_parser; arg_userData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_80fe0daacd35fea2(request := request)
 
@@ -2098,10 +1853,7 @@ C99Typed_capi_ef0ebe7d44df20aa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_xmldecl
+        @: argumentsVector (copy(()); arg_parser; arg_xmldecl)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_ef0ebe7d44df20aa(request := request)
 
@@ -2114,10 +1866,7 @@ C99Typed_capi_0295af201fc02376:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_resumable
+        @: argumentsVector (copy(()); arg_parser; arg_resumable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_0295af201fc02376(request := request)
 
@@ -2130,10 +1879,7 @@ C99Typed_capi_b343026eaf45adf0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_parser
-        argumentsVector[1] := arg_useDTD
+        @: argumentsVector (copy(()); arg_parser; arg_useDTD)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_xlsxio_expat\capi_b343026eaf45adf0(request := request)
 
@@ -2145,8 +1891,6 @@ C99Typed_capi_e8720628062353ae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_parser
+        @: argumentsVector (copy(()); arg_parser)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_xlsxio_expat\capi_e8720628062353ae(request := request)

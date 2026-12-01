@@ -53,9 +53,10 @@ state copied out at exit, and the fallback's own copy must not be turned into an
 
 `S[n] := p` writes a reference slot under the common Structure/`Array<@>` contract; it does not require the replaced
 slot's former field requirement. Named `S\x := value` follows the target field's ordinary admission and write
-contract and replaces the selected graph fragment. A subsequent access to that structural place observes the
-new fragment; references to the previous fragment are not automatically retargeted. `uninit:T` has zero payload,
-so replacing it with `{T value}` cannot preserve a preexisting T-cell address. Frame-local writes remain local.
+contract: an initialized primitive keeps its type and receives the new value. An uninitialized primitive has
+only its TypeRef and zero payload, so this value write is rejected. Declare `int: x 0` when the field needs
+graph storage. Frame-local initialization leaves the source declaration unchanged; explicit arguments or
+permitted binding can supply that frame value to another call without publishing it into the source graph.
 [Author clarification](LMX_Author_Clarification_Uninit_Graph_Assignment_2026-11-21.md).
 
 ## 3. What publication still means

@@ -3435,7 +3435,7 @@
   "native_whole_archive_link": "NOT_RUN",
   "generated_bytes": {
     "catalog": 17003818,
-    "bindings": 36061048,
+    "bindings": 32286082,
     "reference": 422461,
     "c_shims": 5403,
     "adapter_plans": 91052296,
@@ -3461,11 +3461,9 @@
     "previous_report_before_signatures": "validation/runtime_catalog_audit_20261130.json"
   },
   "binding_source_revision": {
-    "mode": "source-proved-callback-storage-migration",
-    "report": "validation/callback_slot_migration_20261130.json",
-    "changed_parameters": 73,
-    "components": 17,
-    "other_ABI_facts": "PRESERVED",
+    "mode": "bindings-only",
+    "report": "validation/binding_sources_graph_v6_20261130.json",
+    "typed_plans": "PRESERVED_BYTE_FOR_BYTE",
     "runtime": "NOT_RUN"
   },
   "incremental_import": "validation/nnabla_catalog_20261130.json",

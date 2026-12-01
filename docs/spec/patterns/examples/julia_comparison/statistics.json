@@ -39,10 +39,10 @@
     "foreign": 2752
   },
   "shared_lmx": {
-    "characters_with_whitespace": 22326,
-    "characters_without_whitespace": 14851,
-    "nonblank_lines": 809,
-    "utf8_bytes": 22379
+    "characters_with_whitespace": 22651,
+    "characters_without_whitespace": 15110,
+    "nonblank_lines": 814,
+    "utf8_bytes": 22704
   },
   "rows": [
     {

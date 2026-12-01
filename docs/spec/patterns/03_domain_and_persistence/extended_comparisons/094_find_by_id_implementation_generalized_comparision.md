@@ -20,12 +20,16 @@ FxFindFirst:
     return: @
     findFirst:
         throws: copy(FxThrows\predicate)
-        FxSeqInfo\get(items)
-        int: count length(items)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
+        if: count = 0
+            return: FxNone\none()
+        @: heldAccepts accepts
         int: i 0
         while: i < count
-            @: value FxSeqRead\read(items; i)
-            @: accepted FxApply\apply(accepts; FxOne\make(value))
+            @: value FxSeqRead\read(heldItems; i)
+            @: accepted FxApply\apply(heldAccepts; FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -74,7 +78,7 @@ public static class FirstMatch {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 331 |
+| LMX | 413 |
 | Python | 153 |
 | C# | 336 |
 

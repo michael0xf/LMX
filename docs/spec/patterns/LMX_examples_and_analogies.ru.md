@@ -1371,7 +1371,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 ```lmx
 Ring:
     int: value 3
-    @: self
+    @: self 0
 
 CycleProbe:
     return: int

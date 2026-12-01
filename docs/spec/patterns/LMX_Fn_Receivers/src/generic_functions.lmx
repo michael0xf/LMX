@@ -67,7 +67,7 @@ FxCaptureFailures:
     names:
         @: out (copy(()))
         sys\resize(out; 1)
-        out[0] := "FxRecordArity"
+        out[0] := ("FxRecordArity" FxRecordOperands\record)
         return: out
 
 FxStageFailures:
@@ -75,11 +75,11 @@ FxStageFailures:
     names:
         @: out (copy(()))
         sys\resize(out; 5)
-        out[0] := "FxIndex"
-        out[1] := "FxArity"
-        out[2] := "FxRecordArity"
-        out[3] := "FxTypeToken"
-        out[4] := "FxKernelFailure"
+        out[0] := ("FxIndex" FxRecordOperands\record)
+        out[1] := ("FxArity" FxRecordOperands\record)
+        out[2] := ("FxRecordArity" FxRecordOperands\record)
+        out[3] := ("FxTypeToken" FxRecordOperands\record)
+        out[4] := ("FxKernelFailure" FxRecordOperands\record)
         return: out
 
 # Конкатенация LMX-строк. Вспомогательные процедуры тоже написаны на LMX.
@@ -142,7 +142,7 @@ FxLabels:
         sys\resize(out; count)
         int: i 0
         while: i < count
-            out[i] := FxConcat\concat("p"; FxDecimal\decimal(i))
+            out[i] := (FxConcat\concat("p"; FxDecimal\decimal(i)) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -198,7 +198,7 @@ FxRecordConstructor :: (@: value; return: @)
 
 FxRecordAdapterState:
     @: record 0
-    @FxRecordConstructor: constructor
+    @FxRecordConstructor: constructor 0
 
 FxRecordAdapter:
     @: typeToken
@@ -218,13 +218,15 @@ FxRecordAdapter:
         state\record := FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body "return: (p0 node\\state\\record)\n"
+        []char: body
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
             body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        else:
+            body := "return: (p0 node\\state\\record)\n"
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
@@ -358,8 +360,8 @@ FxFlip:
         if: n < 2
             throw: FxArity()
         @: positions FxIndices\make(0; n)
-        positions[0] := 1
-        positions[1] := 0
+        positions[0] := (1 FxRecordOperands\record)
+        positions[1] := (0 FxRecordOperands\record)
         return: FxPermute\permute(operation; positions)
 
 FxUncurryState:

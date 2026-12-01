@@ -26,12 +26,6 @@ C99Typed_capi_4b1df25f0240a045:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_fp
-        argumentsVector[1] := arg_rgbx
-        argumentsVector[2] := arg_width
-        argumentsVector[3] := arg_height
-        argumentsVector[4] := arg_fps
+        @: argumentsVector (copy(()); arg_fp; arg_rgbx; arg_width; arg_height; arg_fps)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_jo_mpeg\capi_4b1df25f0240a045(request := request)

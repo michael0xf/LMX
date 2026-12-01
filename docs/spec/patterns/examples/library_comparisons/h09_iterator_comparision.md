@@ -67,7 +67,7 @@ Complete canonical source files for the entry and its LMX dependencies:
 - [sequences.lmx](../../LMX_Fn_Receivers/src/sequences.lmx)
 - [sequences_core.lmx](../../LMX_Fn_Receivers/src/sequences_core.lmx)
 
-The reachable roots are: `FxThrows`, `FxSeqInfo`, `FxSeqRead`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxIndices`, `FxInputPolicy`, `FxSeqAllocate`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxFullPolicy`, `FxFrameAttempt`, `FxFrameApply`, `FxPreparedOperands`, `FxRecordOperands`, `FxPredicateEngine`, `FxPredicateState`, `FxSeqSize`, `FxSeqConcat`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxSignatures`, `FxOwnPolicy`, `FxBuild`, `FxEngineState`, `FxFailureFilter`, `FxAppend`, `FxFailures`, `FxStageFailures`, `FxWrap`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxIterateUntilStop`.
+The reachable roots are: `FxThrows`, `FxSeqInfo`, `FxSeqRead`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxPreparedOperands`, `FxRecordOperands`, `FxIndices`, `FxInputPolicy`, `FxSeqAllocate`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxFullPolicy`, `FxFrameAttempt`, `FxFrameApply`, `FxPredicateEngine`, `FxPredicateState`, `FxSeqSize`, `FxSeqConcat`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxSignatures`, `FxOwnPolicy`, `FxBuild`, `FxEngineState`, `FxFailureFilter`, `FxAppend`, `FxFailures`, `FxStageFailures`, `FxWrap`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxIterateUntilStop`.
 These shared definitions are kept once in the canonical source package rather than copied into every comparison. Their full bodies remain available by the links above and in [LMX_Receivers.lmx](../../LMX_Fn_Receivers/LMX_Receivers.lmx).
 
 The kernel-provider boundary is explicit in [KERNEL_REQUIREMENTS.md](../../LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The declaration/body bridge and ownership contract are detailed in [CORE_EXAMPLE_HELPERS.md](../../LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md). A linked integration requirement is not a claim that its native implementation has already run.
@@ -107,7 +107,7 @@ whileJust next body = iterateUntilStop (convert <$> next) body
 | --- | ---: | ---: | ---: |
 | Primary complete Cycles helper | 73 | 9 | 159 |
 | Optional adapter entry | 343 | 16 | 541 |
-| Optional adapter and all reachable LMX roots | 13166 | 725 | 20267 |
+| Optional adapter and all reachable LMX roots | 13388 | 728 | 20530 |
 | Complete Haskell comparison module | 644 | 19 | 830 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

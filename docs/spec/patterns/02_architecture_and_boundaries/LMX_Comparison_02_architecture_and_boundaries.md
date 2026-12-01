@@ -1,6 +1,6 @@
 # Архитектура и границы компонентов
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 30 ноября 2026 года. Полные размеры листингов.
 
 ## Архитектура и границы компонентов
 
@@ -15,7 +15,7 @@
 | 009 | Microservices | <span style="color:#176233"><u>186</u></span> | 241 | 211 | Сценарий |
 | 010 | Event-Driven Architecture | <span style="color:#176233"><u>215</u></span> | 263 | 241 | Сценарий |
 | 013 | Pipe and Filter | 302 | 374 | <span style="color:#176233"><u>246</u></span> | Клиент |
-| 093 | Pipe — implementation | 359 | 215 | <span style="color:#176233"><u>111</u></span> | Реализация |
+| 093 | Pipe — implementation | 389 | 215 | <span style="color:#176233"><u>111</u></span> | Реализация |
 | 014 | Blackboard | 354 | 351 | <span style="color:#176233"><u>325</u></span> | Сценарий |
 | 015 | Microkernel / Plug-in | 361 | 356 | <span style="color:#176233"><u>326</u></span> | Сценарий |
 | 046 | Anti-Corruption Layer (ACL) | 165 | 177 | <span style="color:#176233"><u>162</u></span> | Сценарий |

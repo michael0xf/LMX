@@ -3,6 +3,8 @@
 # Проверки и профили: README.ru.md и converters.lmx в этой директории.
 # []char остаётся точной LMX-строкой без завершающего NUL.
 # Все незаданные поля намеренно uninit:T, а не выдуманные нули.
+# У копируемых объектов поля для последующей записи уже инициализированы.
+# Это не defaults формальных параметров; нулевая ссылка не допускает ресурс.
 #
 BridgeData:
     ScalarCell:
@@ -10,24 +12,24 @@ BridgeData:
         int: writable
 #
     Buffer:
-        @: array
-        size_t: offset
-        size_t: count
-        int: writable
+        @: array 0
+        size_t: offset 0
+        size_t: count 0
+        int: writable 0
 #
     Tensor:
-        @: array
-        []size_t: shape
-        []i64: strides
-        size_t: offset
-        []char: layout
+        @: array 0
+        []size_t: shape []
+        []i64: strides []
+        size_t: offset 0
+        []char: layout ""
 #
     SparseMatrix:
-        []char: format
-        [2]size_t: shape
-        @: values
-        []size_t: indices
-        []size_t: pointers
+        []char: format ""
+        [2]size_t: shape [0 0]
+        @: values 0
+        []size_t: indices []
+        []size_t: pointers []
 #
     Hyperslab:
         []size_t: start
@@ -184,12 +186,12 @@ BridgeData:
         @: detail
 #
     CallRequest:
-        []@: arguments
-        @: context
+        []@: arguments ()
+        @: context 0
 #
     CallResult:
-        int: ok
-        @: value
+        int: ok 0
+        @: value 0
         @BridgeData\Error: error
 #
     Quantization:
@@ -212,10 +214,11 @@ BridgeData:
         @: imaginaryPart
 #
     ComplexBuffer:
-        @BridgeData\Tensor: components
-        []char: layout
-        []char: profile
+        @BridgeData\Tensor: components 0
+        []char: layout ""
+        []char: profile ""
 #
     Rational:
         @: numerator
         @: denominator
+

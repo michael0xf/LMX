@@ -7,7 +7,6 @@
 # has its own scan state. No mandatory literal "LMX"/"MIX" keyword is added.
 
 MapAnchorModel:
-    copy(MapItemModel)
     @: scope MapNil
     int: role 1
     @: headKey MapNil
@@ -25,7 +24,7 @@ MapAnchorModel:
     int: coordinateKind 0
 
 MapActiveMarkModel:
-    @: anchor
+    @: anchor 0
     @: previous MapNil
     @: next MapNil
     @: previousSame MapNil
@@ -33,18 +32,18 @@ MapActiveMarkModel:
     @: bucket MapNil
 
 MapMarkBucketModel:
-    @: key
+    @: key 0
     @: latest MapNil
 
 MapMarkScanModel:
-    @: document
+    @: document 0
     @: scope MapNil
     @: first MapNil
     @: latest MapNil
-    @: buckets
-    @: intervals
-    @: unmatchedCloses
-    @: unclosed
+    @: buckets 0
+    @: intervals 0
+    @: unmatchedCloses 0
+    @: unclosed 0
     int: revision 0
     int: scannedPositions 0
 
@@ -70,7 +69,7 @@ MapAnchorCreate:
         throws: copy(MapThrows)
         if: role != 1 && role != 2 && role != 3
             throw: MapFailure("mark role")
-        @: mark (copy(MapAnchorModel))
+        @: mark (merge(MapItemModel; MapAnchorModel))
         mark\id := MapTree\allocateId(document)
         mark\kind := 3
         mark\document := document

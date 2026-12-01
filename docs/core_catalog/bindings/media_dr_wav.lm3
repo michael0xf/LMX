@@ -861,11 +861,7 @@ C99Typed_capi_50ba181697b2e286:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_50ba181697b2e286(request := request)
 
@@ -879,11 +875,7 @@ C99Typed_capi_ab16f5d45c205097:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_ab16f5d45c205097(request := request)
 
@@ -897,11 +889,7 @@ C99Typed_capi_f88f3b8907790d75:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_f88f3b8907790d75(request := request)
 
@@ -913,9 +901,7 @@ C99Typed_capi_a879fc2356f232b2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_a879fc2356f232b2(request := request)
 
@@ -927,9 +913,7 @@ C99Typed_capi_019ad58396e9b129:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_019ad58396e9b129(request := request)
 
@@ -941,9 +925,7 @@ C99Typed_capi_d3ac8e0380cf3b81:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_d3ac8e0380cf3b81(request := request)
 
@@ -955,9 +937,7 @@ C99Typed_capi_282be5d5b487e620:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_282be5d5b487e620(request := request)
 
@@ -969,9 +949,7 @@ C99Typed_capi_2a94760335a88863:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_2a94760335a88863(request := request)
 
@@ -983,9 +961,7 @@ C99Typed_capi_b21078314434359a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_b21078314434359a(request := request)
 
@@ -997,9 +973,7 @@ C99Typed_capi_a30e011ce2be5874:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data
+        @: argumentsVector (copy(()); arg_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_a30e011ce2be5874(request := request)
 
@@ -1013,11 +987,7 @@ C99Typed_capi_5cb3d4533bf79bda:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_5cb3d4533bf79bda(request := request)
 
@@ -1031,11 +1001,7 @@ C99Typed_capi_57774f7e9170ec67:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_57774f7e9170ec67(request := request)
 
@@ -1049,11 +1015,7 @@ C99Typed_capi_489b6061adc0fe7f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_489b6061adc0fe7f(request := request)
 
@@ -1067,11 +1029,7 @@ C99Typed_capi_68c40252bc7395a7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_68c40252bc7395a7(request := request)
 
@@ -1085,11 +1043,7 @@ C99Typed_capi_d1769036ef2fabe2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_d1769036ef2fabe2(request := request)
 
@@ -1101,9 +1055,7 @@ C99Typed_capi_889c7ea4839bccac:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pFMT
+        @: argumentsVector (copy(()); arg_pFMT)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_889c7ea4839bccac(request := request)
 
@@ -1116,10 +1068,7 @@ C99Typed_capi_001fdb51ec9c13d9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_a
-        argumentsVector[1] := arg_b
+        @: argumentsVector (copy(()); arg_a; arg_b)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_dr_wav\capi_001fdb51ec9c13d9(request := request)
 
@@ -1132,10 +1081,7 @@ C99Typed_capi_4a4b1f85831acf7e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_p
-        argumentsVector[1] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_p; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_dr_wav\capi_4a4b1f85831acf7e(request := request)
 
@@ -1148,10 +1094,7 @@ C99Typed_capi_68d4c98938a7aa04:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_pCursor
+        @: argumentsVector (copy(()); arg_pWav; arg_pCursor)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_dr_wav\capi_68d4c98938a7aa04(request := request)
 
@@ -1164,10 +1107,7 @@ C99Typed_capi_f215a85078f5a346:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_pLength
+        @: argumentsVector (copy(()); arg_pWav; arg_pLength)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_dr_wav\capi_f215a85078f5a346(request := request)
 
@@ -1180,10 +1120,7 @@ C99Typed_capi_38e735d69d31ee59:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_a
-        argumentsVector[1] := arg_b
+        @: argumentsVector (copy(()); arg_a; arg_b)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_dr_wav\capi_38e735d69d31ee59(request := request)
 
@@ -1200,14 +1137,7 @@ C99Typed_capi_bf92eed806b5b001:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_onRead
-        argumentsVector[2] := arg_onSeek
-        argumentsVector[3] := arg_onTell
-        argumentsVector[4] := arg_pUserData
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_onRead; arg_onSeek; arg_onTell; arg_pUserData; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_bf92eed806b5b001(request := request)
 
@@ -1227,17 +1157,7 @@ C99Typed_capi_664a01799b441110:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_onRead
-        argumentsVector[2] := arg_onSeek
-        argumentsVector[3] := arg_onTell
-        argumentsVector[4] := arg_onChunk
-        argumentsVector[5] := arg_pReadSeekTellUserData
-        argumentsVector[6] := arg_pChunkUserData
-        argumentsVector[7] := arg_flags
-        argumentsVector[8] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_onRead; arg_onSeek; arg_onTell; arg_onChunk; arg_pReadSeekTellUserData; arg_pChunkUserData; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_media_dr_wav\capi_664a01799b441110(request := request)
 
@@ -1251,11 +1171,7 @@ C99Typed_capi_1d78958808f43284:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_1d78958808f43284(request := request)
 
@@ -1272,14 +1188,7 @@ C99Typed_capi_bdb4ba251bae1f39:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_onChunk
-        argumentsVector[3] := arg_pChunkUserData
-        argumentsVector[4] := arg_flags
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_onChunk; arg_pChunkUserData; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_bdb4ba251bae1f39(request := request)
 
@@ -1296,14 +1205,7 @@ C99Typed_capi_0dbcb2b914e434eb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_onChunk
-        argumentsVector[3] := arg_pChunkUserData
-        argumentsVector[4] := arg_flags
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_onChunk; arg_pChunkUserData; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_0dbcb2b914e434eb(request := request)
 
@@ -1317,11 +1219,7 @@ C99Typed_capi_ae6952e90e5b4c19:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_ae6952e90e5b4c19(request := request)
 
@@ -1336,12 +1234,7 @@ C99Typed_capi_2f4312725931e61f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_flags
-        argumentsVector[3] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_dr_wav\capi_2f4312725931e61f(request := request)
 
@@ -1356,12 +1249,7 @@ C99Typed_capi_bc9efb2203fd2538:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_flags
-        argumentsVector[3] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_dr_wav\capi_bc9efb2203fd2538(request := request)
 
@@ -1376,12 +1264,7 @@ C99Typed_capi_db60c6ab041f16ff:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pFormat
-        argumentsVector[3] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pFormat; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_dr_wav\capi_db60c6ab041f16ff(request := request)
 
@@ -1397,13 +1280,7 @@ C99Typed_capi_ac9ae8dcf2e64baf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pFormat
-        argumentsVector[3] := arg_totalSampleCount
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pFormat; arg_totalSampleCount; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_ac9ae8dcf2e64baf(request := request)
 
@@ -1419,13 +1296,7 @@ C99Typed_capi_12e57dc248a5d080:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pFormat
-        argumentsVector[3] := arg_totalPCMFrameCount
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pFormat; arg_totalPCMFrameCount; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_12e57dc248a5d080(request := request)
 
@@ -1441,13 +1312,7 @@ C99Typed_capi_1d82ea451ad3ce6c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pFormat
-        argumentsVector[3] := arg_totalPCMFrameCount
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pFormat; arg_totalPCMFrameCount; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_1d82ea451ad3ce6c(request := request)
 
@@ -1463,13 +1328,7 @@ C99Typed_capi_25c77a1b7346429d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pFormat
-        argumentsVector[3] := arg_totalSampleCount
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pFormat; arg_totalSampleCount; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_25c77a1b7346429d(request := request)
 
@@ -1484,12 +1343,7 @@ C99Typed_capi_0b03cdc1bd25015b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_pFormat
-        argumentsVector[3] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_filename; arg_pFormat; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_dr_wav\capi_0b03cdc1bd25015b(request := request)
 
@@ -1504,12 +1358,7 @@ C99Typed_capi_6ed06742887fccb8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_dataSize
-        argumentsVector[3] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_data; arg_dataSize; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_dr_wav\capi_6ed06742887fccb8(request := request)
 
@@ -1527,15 +1376,7 @@ C99Typed_capi_9bb5d557a237e455:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_dataSize
-        argumentsVector[3] := arg_onChunk
-        argumentsVector[4] := arg_pChunkUserData
-        argumentsVector[5] := arg_flags
-        argumentsVector[6] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_data; arg_dataSize; arg_onChunk; arg_pChunkUserData; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_media_dr_wav\capi_9bb5d557a237e455(request := request)
 
@@ -1551,13 +1392,7 @@ C99Typed_capi_f3e6635e89d45395:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_dataSize
-        argumentsVector[3] := arg_flags
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_data; arg_dataSize; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_f3e6635e89d45395(request := request)
 
@@ -1573,13 +1408,7 @@ C99Typed_capi_f98514bfe0f9373f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_ppData
-        argumentsVector[2] := arg_pDataSize
-        argumentsVector[3] := arg_pFormat
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_ppData; arg_pDataSize; arg_pFormat; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_f98514bfe0f9373f(request := request)
 
@@ -1596,14 +1425,7 @@ C99Typed_capi_73d71d2acb2d9525:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_ppData
-        argumentsVector[2] := arg_pDataSize
-        argumentsVector[3] := arg_pFormat
-        argumentsVector[4] := arg_totalSampleCount
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_ppData; arg_pDataSize; arg_pFormat; arg_totalSampleCount; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_73d71d2acb2d9525(request := request)
 
@@ -1620,14 +1442,7 @@ C99Typed_capi_7ab3db6729362b0e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_ppData
-        argumentsVector[2] := arg_pDataSize
-        argumentsVector[3] := arg_pFormat
-        argumentsVector[4] := arg_totalPCMFrameCount
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_ppData; arg_pDataSize; arg_pFormat; arg_totalPCMFrameCount; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_7ab3db6729362b0e(request := request)
 
@@ -1645,15 +1460,7 @@ C99Typed_capi_a4d5473131f1a8f2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_onRead
-        argumentsVector[2] := arg_onSeek
-        argumentsVector[3] := arg_onTell
-        argumentsVector[4] := arg_pUserData
-        argumentsVector[5] := arg_flags
-        argumentsVector[6] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_onRead; arg_onSeek; arg_onTell; arg_pUserData; arg_flags; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_media_dr_wav\capi_a4d5473131f1a8f2(request := request)
 
@@ -1670,14 +1477,7 @@ C99Typed_capi_1f882198d69d8dd6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_pFormat
-        argumentsVector[2] := arg_onWrite
-        argumentsVector[3] := arg_onSeek
-        argumentsVector[4] := arg_pUserData
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_pFormat; arg_onWrite; arg_onSeek; arg_pUserData; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_1f882198d69d8dd6(request := request)
 
@@ -1694,14 +1494,7 @@ C99Typed_capi_4a9606290c578405:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_pFormat
-        argumentsVector[2] := arg_totalSampleCount
-        argumentsVector[3] := arg_onWrite
-        argumentsVector[4] := arg_pUserData
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_pFormat; arg_totalSampleCount; arg_onWrite; arg_pUserData; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_4a9606290c578405(request := request)
 
@@ -1718,14 +1511,7 @@ C99Typed_capi_5d348bbd54e12a2c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_pFormat
-        argumentsVector[2] := arg_totalPCMFrameCount
-        argumentsVector[3] := arg_onWrite
-        argumentsVector[4] := arg_pUserData
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_pWav; arg_pFormat; arg_totalPCMFrameCount; arg_onWrite; arg_pUserData; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_5d348bbd54e12a2c(request := request)
 
@@ -1744,16 +1530,7 @@ C99Typed_capi_645be2f8bc53cf30:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_pFormat
-        argumentsVector[2] := arg_onWrite
-        argumentsVector[3] := arg_onSeek
-        argumentsVector[4] := arg_pUserData
-        argumentsVector[5] := arg_pAllocationCallbacks
-        argumentsVector[6] := arg_pMetadata
-        argumentsVector[7] := arg_metadataCount
+        @: argumentsVector (copy(()); arg_pWav; arg_pFormat; arg_onWrite; arg_onSeek; arg_pUserData; arg_pAllocationCallbacks; arg_pMetadata; arg_metadataCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_dr_wav\capi_645be2f8bc53cf30(request := request)
 
@@ -1767,11 +1544,7 @@ C99Typed_capi_d109876f7a7ed32f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_d109876f7a7ed32f(request := request)
 
@@ -1785,11 +1558,7 @@ C99Typed_capi_76893a747d24d299:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_76893a747d24d299(request := request)
 
@@ -1803,11 +1572,7 @@ C99Typed_capi_aa01665184b3d8e7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_aa01665184b3d8e7(request := request)
 
@@ -1826,16 +1591,7 @@ C99Typed_capi_f5fcd4760cf15ddf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_onRead
-        argumentsVector[1] := arg_onSeek
-        argumentsVector[2] := arg_onTell
-        argumentsVector[3] := arg_pUserData
-        argumentsVector[4] := arg_channelsOut
-        argumentsVector[5] := arg_sampleRateOut
-        argumentsVector[6] := arg_totalFrameCountOut
-        argumentsVector[7] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_onRead; arg_onSeek; arg_onTell; arg_pUserData; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_dr_wav\capi_f5fcd4760cf15ddf(request := request)
 
@@ -1854,16 +1610,7 @@ C99Typed_capi_77ff4621b798a080:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_onRead
-        argumentsVector[1] := arg_onSeek
-        argumentsVector[2] := arg_onTell
-        argumentsVector[3] := arg_pUserData
-        argumentsVector[4] := arg_channelsOut
-        argumentsVector[5] := arg_sampleRateOut
-        argumentsVector[6] := arg_totalFrameCountOut
-        argumentsVector[7] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_onRead; arg_onSeek; arg_onTell; arg_pUserData; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_dr_wav\capi_77ff4621b798a080(request := request)
 
@@ -1882,16 +1629,7 @@ C99Typed_capi_167eb6d7fe93afa5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_onRead
-        argumentsVector[1] := arg_onSeek
-        argumentsVector[2] := arg_onTell
-        argumentsVector[3] := arg_pUserData
-        argumentsVector[4] := arg_channelsOut
-        argumentsVector[5] := arg_sampleRateOut
-        argumentsVector[6] := arg_totalFrameCountOut
-        argumentsVector[7] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_onRead; arg_onSeek; arg_onTell; arg_pUserData; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_media_dr_wav\capi_167eb6d7fe93afa5(request := request)
 
@@ -1907,13 +1645,7 @@ C99Typed_capi_f35251402823d34b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_channelsOut
-        argumentsVector[2] := arg_sampleRateOut
-        argumentsVector[3] := arg_totalFrameCountOut
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_filename; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_f35251402823d34b(request := request)
 
@@ -1929,13 +1661,7 @@ C99Typed_capi_ca17a62c788ce4c2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_channelsOut
-        argumentsVector[2] := arg_sampleRateOut
-        argumentsVector[3] := arg_totalFrameCountOut
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_filename; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_ca17a62c788ce4c2(request := request)
 
@@ -1951,13 +1677,7 @@ C99Typed_capi_74821280f041fba7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_channelsOut
-        argumentsVector[2] := arg_sampleRateOut
-        argumentsVector[3] := arg_totalFrameCountOut
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_filename; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_74821280f041fba7(request := request)
 
@@ -1973,13 +1693,7 @@ C99Typed_capi_c1af2b5ae0c356ca:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_channelsOut
-        argumentsVector[2] := arg_sampleRateOut
-        argumentsVector[3] := arg_totalFrameCountOut
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_filename; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_c1af2b5ae0c356ca(request := request)
 
@@ -1995,13 +1709,7 @@ C99Typed_capi_6052c3db8740cc7b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_channelsOut
-        argumentsVector[2] := arg_sampleRateOut
-        argumentsVector[3] := arg_totalFrameCountOut
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_filename; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_6052c3db8740cc7b(request := request)
 
@@ -2017,13 +1725,7 @@ C99Typed_capi_eed503c64fe737a3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_channelsOut
-        argumentsVector[2] := arg_sampleRateOut
-        argumentsVector[3] := arg_totalFrameCountOut
-        argumentsVector[4] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_filename; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_dr_wav\capi_eed503c64fe737a3(request := request)
 
@@ -2040,14 +1742,7 @@ C99Typed_capi_0c84cea94cae767c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_dataSize
-        argumentsVector[2] := arg_channelsOut
-        argumentsVector[3] := arg_sampleRateOut
-        argumentsVector[4] := arg_totalFrameCountOut
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_data; arg_dataSize; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_0c84cea94cae767c(request := request)
 
@@ -2064,14 +1759,7 @@ C99Typed_capi_117d7d0a27773e19:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_dataSize
-        argumentsVector[2] := arg_channelsOut
-        argumentsVector[3] := arg_sampleRateOut
-        argumentsVector[4] := arg_totalFrameCountOut
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_data; arg_dataSize; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_117d7d0a27773e19(request := request)
 
@@ -2088,14 +1776,7 @@ C99Typed_capi_913fb1d9b85f4ca0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_dataSize
-        argumentsVector[2] := arg_channelsOut
-        argumentsVector[3] := arg_sampleRateOut
-        argumentsVector[4] := arg_totalFrameCountOut
-        argumentsVector[5] := arg_pAllocationCallbacks
+        @: argumentsVector (copy(()); arg_data; arg_dataSize; arg_channelsOut; arg_sampleRateOut; arg_totalFrameCountOut; arg_pAllocationCallbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_media_dr_wav\capi_913fb1d9b85f4ca0(request := request)
 
@@ -2109,11 +1790,7 @@ C99Typed_capi_3a67d69966095e3f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_3a67d69966095e3f(request := request)
 
@@ -2127,11 +1804,7 @@ C99Typed_capi_ddb265b12d242270:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_ddb265b12d242270(request := request)
 
@@ -2145,11 +1818,7 @@ C99Typed_capi_22fbebefbef5e9eb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_22fbebefbef5e9eb(request := request)
 
@@ -2163,11 +1832,7 @@ C99Typed_capi_12f5ed0e72f48cf0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_12f5ed0e72f48cf0(request := request)
 
@@ -2181,11 +1846,7 @@ C99Typed_capi_90046c70917c294d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_90046c70917c294d(request := request)
 
@@ -2199,11 +1860,7 @@ C99Typed_capi_85c25c75e85248bb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_85c25c75e85248bb(request := request)
 
@@ -2217,11 +1874,7 @@ C99Typed_capi_320367d21209cd34:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_320367d21209cd34(request := request)
 
@@ -2235,11 +1888,7 @@ C99Typed_capi_eea3e89123a29b8f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_eea3e89123a29b8f(request := request)
 
@@ -2253,11 +1902,7 @@ C99Typed_capi_6fd5eea3255302be:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_6fd5eea3255302be(request := request)
 
@@ -2271,11 +1916,7 @@ C99Typed_capi_9752ad971985c899:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_9752ad971985c899(request := request)
 
@@ -2289,11 +1930,7 @@ C99Typed_capi_db39b5f2ce2827fb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_db39b5f2ce2827fb(request := request)
 
@@ -2307,11 +1944,7 @@ C99Typed_capi_6fe3860e12a2027f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_6fe3860e12a2027f(request := request)
 
@@ -2325,11 +1958,7 @@ C99Typed_capi_9fc407beecafe0c6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_bytesToRead
-        argumentsVector[2] := arg_pBufferOut
+        @: argumentsVector (copy(()); arg_pWav; arg_bytesToRead; arg_pBufferOut)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_9fc407beecafe0c6(request := request)
 
@@ -2343,11 +1972,7 @@ C99Typed_capi_ce6ed1c6f5da1a71:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_ce6ed1c6f5da1a71(request := request)
 
@@ -2361,11 +1986,7 @@ C99Typed_capi_ff26cbd7a1b69c77:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_ff26cbd7a1b69c77(request := request)
 
@@ -2379,11 +2000,7 @@ C99Typed_capi_d58252c9ef3ae40e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_d58252c9ef3ae40e(request := request)
 
@@ -2397,11 +2014,7 @@ C99Typed_capi_9ad4e033e44ef42a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_9ad4e033e44ef42a(request := request)
 
@@ -2415,11 +2028,7 @@ C99Typed_capi_bd1512e94bf85461:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_bd1512e94bf85461(request := request)
 
@@ -2433,11 +2042,7 @@ C99Typed_capi_5455c8aeab8280ee:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_5455c8aeab8280ee(request := request)
 
@@ -2451,11 +2056,7 @@ C99Typed_capi_10f3c5c600bbb7b1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_10f3c5c600bbb7b1(request := request)
 
@@ -2468,10 +2069,7 @@ C99Typed_capi_820ca0f0465b43c5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_targetFrameIndex
+        @: argumentsVector (copy(()); arg_pWav; arg_targetFrameIndex)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_media_dr_wav\capi_820ca0f0465b43c5(request := request)
 
@@ -2483,9 +2081,7 @@ C99Typed_capi_4871cdaee08a9380:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pWav
+        @: argumentsVector (copy(()); arg_pWav)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_4871cdaee08a9380(request := request)
 
@@ -2500,12 +2096,7 @@ C99Typed_capi_e05e581e04562fc8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_pFormat
-        argumentsVector[1] := arg_totalFrameCount
-        argumentsVector[2] := arg_pMetadata
-        argumentsVector[3] := arg_metadataCount
+        @: argumentsVector (copy(()); arg_pFormat; arg_totalFrameCount; arg_pMetadata; arg_metadataCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_dr_wav\capi_e05e581e04562fc8(request := request)
 
@@ -2519,11 +2110,7 @@ C99Typed_capi_f698380d4dca2a05:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_f698380d4dca2a05(request := request)
 
@@ -2537,11 +2124,7 @@ C99Typed_capi_409274b761970e24:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_409274b761970e24(request := request)
 
@@ -2555,11 +2138,7 @@ C99Typed_capi_678a7efe1fc214b3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pOut
-        argumentsVector[1] := arg_pIn
-        argumentsVector[2] := arg_sampleCount
+        @: argumentsVector (copy(()); arg_pOut; arg_pIn; arg_sampleCount)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_678a7efe1fc214b3(request := request)
 
@@ -2571,9 +2150,7 @@ C99Typed_capi_ca3865903a08d756:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pWav
+        @: argumentsVector (copy(()); arg_pWav)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_dr_wav\capi_ca3865903a08d756(request := request)
 
@@ -2587,11 +2164,7 @@ C99Typed_capi_4fc665aa28ce59d9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pMajor
-        argumentsVector[1] := arg_pMinor
-        argumentsVector[2] := arg_pRevision
+        @: argumentsVector (copy(()); arg_pMajor; arg_pMinor; arg_pRevision)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_4fc665aa28ce59d9(request := request)
 
@@ -2603,7 +2176,6 @@ C99Typed_capi_79e3a0ca719132df:
     invoke:
         throws: BridgeLowerError
         @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 0)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
         return: C99Calls_media_dr_wav\capi_79e3a0ca719132df(request := request)
 
@@ -2617,11 +2189,7 @@ C99Typed_capi_0e5eff81e939f0e6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToWrite
-        argumentsVector[2] := arg_pData
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToWrite; arg_pData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_0e5eff81e939f0e6(request := request)
 
@@ -2635,11 +2203,7 @@ C99Typed_capi_938b48c63c9d3c39:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToWrite
-        argumentsVector[2] := arg_pData
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToWrite; arg_pData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_938b48c63c9d3c39(request := request)
 
@@ -2653,11 +2217,7 @@ C99Typed_capi_1ca2b78155888432:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_framesToWrite
-        argumentsVector[2] := arg_pData
+        @: argumentsVector (copy(()); arg_pWav; arg_framesToWrite; arg_pData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_1ca2b78155888432(request := request)
 
@@ -2671,10 +2231,6 @@ C99Typed_capi_235f8ad2d7519af8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pWav
-        argumentsVector[1] := arg_bytesToWrite
-        argumentsVector[2] := arg_pData
+        @: argumentsVector (copy(()); arg_pWav; arg_bytesToWrite; arg_pData)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_media_dr_wav\capi_235f8ad2d7519af8(request := request)

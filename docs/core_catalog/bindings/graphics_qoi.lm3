@@ -52,12 +52,7 @@ C99Typed_capi_3d56ff4bdb00c6eb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_size
-        argumentsVector[2] := arg_desc
-        argumentsVector[3] := arg_channels
+        @: argumentsVector (copy(()); arg_data; arg_size; arg_desc; arg_channels)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_graphics_qoi\capi_3d56ff4bdb00c6eb(request := request)
 
@@ -71,11 +66,7 @@ C99Typed_capi_de18374fa8b80584:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_desc
-        argumentsVector[2] := arg_out_len
+        @: argumentsVector (copy(()); arg_data; arg_desc; arg_out_len)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_graphics_qoi\capi_de18374fa8b80584(request := request)
 
@@ -89,11 +80,7 @@ C99Typed_capi_0f9e4e5c78e5c435:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_desc
-        argumentsVector[2] := arg_channels
+        @: argumentsVector (copy(()); arg_filename; arg_desc; arg_channels)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_graphics_qoi\capi_0f9e4e5c78e5c435(request := request)
 
@@ -107,10 +94,6 @@ C99Typed_capi_fcd773a6b86139d2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_desc
+        @: argumentsVector (copy(()); arg_filename; arg_data; arg_desc)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_graphics_qoi\capi_fcd773a6b86139d2(request := request)

@@ -39,10 +39,10 @@ TopoCount, TopoEnqueue и TopoRemove записаны один раз. Проц�
 
 ```lmx
 TopoState:
-    @: graph
-    int: n
-    @: degree
-    @: queue
+    @: graph 0
+    int: n 0
+    @: degree 0
+    @: queue 0
     int: head 0
     int: tail 0
 
@@ -235,8 +235,8 @@ final class TopologicalExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1528 | 88 |
-| LMX — функциональный | 1768 | 89 |
+| LMX — процедурный | 1532 | 88 |
+| LMX — функциональный | 1772 | 89 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 

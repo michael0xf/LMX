@@ -1,6 +1,6 @@
 Buffers:
-    @: current
-    @: next
+    @: current 0
+    @: next 0
 
 BufferMake:
     []int: cells

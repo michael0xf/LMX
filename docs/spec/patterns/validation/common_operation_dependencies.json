@@ -8,9 +8,9 @@
       ],
       "source": "02_architecture_and_boundaries/examples/lmx/093_pipe_implementation.lm3",
       "primary": {
-        "characters": 359,
-        "sha256": "ad0ac0a874de09135b91b129eb398364d577bdeaa9cc01f0b7979a0ed51e3fb3",
-        "nonblank_lines": 18
+        "characters": 389,
+        "sha256": "bfec087883199d091bd633a7c63d6b198d05419997693ceaab727caa49464a31",
+        "nonblank_lines": 19
       },
       "shared_definitions": [
         "FxAppend",
@@ -185,10 +185,10 @@
         },
         {
           "name": "FxIndices",
-          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := start + i\n            i += 1\n        return: out\n",
+          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := ((start + i) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 173,
-          "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318",
+          "characters": 200,
+          "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692",
           "nonblank_lines": 15
         },
         {
@@ -201,10 +201,10 @@
         },
         {
           "name": "FxLabels",
-          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := FxConcat\\concat(\"p\"; FxDecimal\\decimal(i))\n            i += 1\n        return: out\n",
+          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := (FxConcat\\concat(\"p\"; FxDecimal\\decimal(i)) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 207,
-          "sha256": "e52a5f72cf729a05799d0d64e4237a5b2da10392c1c9a612a4e3394d05dd262a",
+          "characters": 232,
+          "sha256": "691ab8f8536d2fa0d565a5dfe5ee9d92e5c4bf04f5700373c92460eb6d12d3ec",
           "nonblank_lines": 14
         },
         {
@@ -225,11 +225,11 @@
         },
         {
           "name": "FxPipe",
-          "code": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        FxSeqInfo\\get(stages)\n        @: current value\n        int: i 0\n        while: i < length(stages)\n            @: stage \\FxSeqRead\\read(stages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "code": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
           "source": "src/coreGenericOperations.lmx",
-          "characters": 359,
-          "sha256": "ad0ac0a874de09135b91b129eb398364d577bdeaa9cc01f0b7979a0ed51e3fb3",
-          "nonblank_lines": 18
+          "characters": 389,
+          "sha256": "bfec087883199d091bd633a7c63d6b198d05419997693ceaab727caa49464a31",
+          "nonblank_lines": 19
         },
         {
           "name": "FxPipeBuild",
@@ -241,11 +241,11 @@
         },
         {
           "name": "FxPipeEngine",
-          "code": "FxPipeEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        @: slot FxKernel\\frameSlot(frame; 0; 1)\n        return: FxPipe\\pipe(slot\\value; state\\stages)\n",
+          "code": "FxPipeEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: copy(FxThrows\\call) FxArity ReceiverIndex\n        @: heldState state\n        @: heldFrame frame\n        @: slot FxKernel\\frameSlot(heldFrame; 0; 1)\n        return: FxPipe\\pipe(slot\\value; heldState\\stages)\n",
           "source": "src/coreGenericOperations.lmx",
-          "characters": 163,
-          "sha256": "6ab3a5b1a9a4fc784d125ee743256a7e82174fd720eac6bb6b8e1e8266d5c811",
-          "nonblank_lines": 8
+          "characters": 203,
+          "sha256": "652dd0acb0a8ee24aeeb7bd12fe7ff5bbf265ef064f1abe6afacb674823efb1b",
+          "nonblank_lines": 10
         },
         {
           "name": "FxPipeState",
@@ -377,11 +377,11 @@
         },
         {
           "name": "FxSequenceDifference",
-          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: firstStart < 0 || secondStart < 0 || count < 0\n            throw: ReceiverIndex()\n        if: firstStart > length(first) || secondStart > length(second)\n            throw: ReceiverIndex()\n        if: count > length(first) - firstStart || count > length(second) - secondStart\n            throw: ReceiverIndex()\n        int: i 0\n        while: i < count\n            if: FxValueSame\\test(\n                FxSeqRead\\read(first; firstStart + i);\n                FxSeqRead\\read(second; secondStart + i);\n                same\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
+          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        int: heldFirstStart firstStart\n        int: heldCount count\n        int: heldSecondStart secondStart\n        FxSeqInfo\\get(heldFirst)\n        FxSeqInfo\\get(heldSecond)\n        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0\n            throw: ReceiverIndex()\n        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)\n            throw: ReceiverIndex()\n        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart\n            throw: ReceiverIndex()\n        if: heldCount = 0\n            return: -1\n        @: heldSame same\n        int: i 0\n        while: i < heldCount\n            if: FxValueSame\\test(\n                FxSeqRead\\read(heldFirst; heldFirstStart + i);\n                FxSeqRead\\read(heldSecond; heldSecondStart + i);\n                heldSame\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266",
-          "nonblank_lines": 29
+          "characters": 789,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
+          "nonblank_lines": 37
         },
         {
           "name": "FxSignatures",
@@ -401,18 +401,18 @@
         },
         {
           "name": "FxSourcePolicy",
-          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := 0\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := 1\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
+          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := (0 FxRecordOperands\\record)\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := (1 FxRecordOperands\\record)\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 964,
-          "sha256": "96cb3554b8b9eabbf367b80d7d52b2733bdd682b41c86557613524cc30a20910",
+          "characters": 1014,
+          "sha256": "b9052c85cdef064e2278e96fba160c858beff5097b7012a034fddbe48b181dde",
           "nonblank_lines": 46
         },
         {
           "name": "FxStageFailures",
-          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := \"FxIndex\"\n        out[1] := \"FxArity\"\n        out[2] := \"FxRecordArity\"\n        out[3] := \"FxTypeToken\"\n        out[4] := \"FxKernelFailure\"\n        return: out\n",
+          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := (\"FxIndex\" FxRecordOperands\\record)\n        out[1] := (\"FxArity\" FxRecordOperands\\record)\n        out[2] := (\"FxRecordArity\" FxRecordOperands\\record)\n        out[3] := (\"FxTypeToken\" FxRecordOperands\\record)\n        out[4] := (\"FxKernelFailure\" FxRecordOperands\\record)\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 175,
-          "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843",
+          "characters": 300,
+          "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee",
           "nonblank_lines": 11
         },
         {
@@ -449,11 +449,11 @@
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: text \"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"\n        if: info\\hasResult != 0\n            text := FxConcat\\concat(text; \"return: \\\\fx_answer\\n\")\n        else:\n            text := FxConcat\\concat(text; \"return\\n\")\n        text := FxConcat\\concat(text; \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\")\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
+          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: exitText\n        if: info\\hasResult != 0\n            exitText := \"return: \\\\fx_answer\\n\"\n        else:\n            exitText := \"return\\n\"\n        []char: text FxConcat\\concat(\n            FxConcat\\concat(\"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"; exitText);\n            \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\"\n        )\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 903,
-          "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54",
-          "nonblank_lines": 24
+          "characters": 898,
+          "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
+          "nonblank_lines": 27
         }
       ],
       "domain_profile": "",
@@ -466,9 +466,9 @@
       ],
       "source": "03_domain_and_persistence/examples/lmx/094_find_by_id_implementation.lm3",
       "primary": {
-        "characters": 331,
-        "sha256": "135d9ad2dc3294829135d47950d0e77f8bba2ac0ae476c96dcce7d63c0514f39",
-        "nonblank_lines": 17
+        "characters": 413,
+        "sha256": "5d14a4fc9dc20aac281ecd283f0857adfd0ffb74f3abf0d312b2a573f166b7fb",
+        "nonblank_lines": 21
       },
       "shared_definitions": [
         "FxAppend",
@@ -610,11 +610,11 @@
         },
         {
           "name": "FxFindFirst",
-          "code": "FxFindFirst:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @\n    findFirst:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(items)\n        int: count length(items)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(items; i)\n            @: accepted FxApply\\apply(accepts; FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
+          "code": "FxFindFirst:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @\n    findFirst:\n        throws: copy(FxThrows\\predicate)\n        @: heldItems items\n        FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        if: count = 0\n            return: FxNone\\none()\n        @: heldAccepts accepts\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(heldItems; i)\n            @: accepted FxApply\\apply(heldAccepts; FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
           "source": "src/coreComparisonGroups.lmx",
-          "characters": 331,
-          "sha256": "135d9ad2dc3294829135d47950d0e77f8bba2ac0ae476c96dcce7d63c0514f39",
-          "nonblank_lines": 17
+          "characters": 413,
+          "sha256": "5d14a4fc9dc20aac281ecd283f0857adfd0ffb74f3abf0d312b2a573f166b7fb",
+          "nonblank_lines": 21
         },
         {
           "name": "FxFormat",
@@ -650,10 +650,10 @@
         },
         {
           "name": "FxIndices",
-          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := start + i\n            i += 1\n        return: out\n",
+          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := ((start + i) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 173,
-          "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318",
+          "characters": 200,
+          "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692",
           "nonblank_lines": 15
         },
         {
@@ -666,10 +666,10 @@
         },
         {
           "name": "FxLabels",
-          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := FxConcat\\concat(\"p\"; FxDecimal\\decimal(i))\n            i += 1\n        return: out\n",
+          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := (FxConcat\\concat(\"p\"; FxDecimal\\decimal(i)) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 207,
-          "sha256": "e52a5f72cf729a05799d0d64e4237a5b2da10392c1c9a612a4e3394d05dd262a",
+          "characters": 232,
+          "sha256": "691ab8f8536d2fa0d565a5dfe5ee9d92e5c4bf04f5700373c92460eb6d12d3ec",
           "nonblank_lines": 14
         },
         {
@@ -818,11 +818,11 @@
         },
         {
           "name": "FxSequenceDifference",
-          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: firstStart < 0 || secondStart < 0 || count < 0\n            throw: ReceiverIndex()\n        if: firstStart > length(first) || secondStart > length(second)\n            throw: ReceiverIndex()\n        if: count > length(first) - firstStart || count > length(second) - secondStart\n            throw: ReceiverIndex()\n        int: i 0\n        while: i < count\n            if: FxValueSame\\test(\n                FxSeqRead\\read(first; firstStart + i);\n                FxSeqRead\\read(second; secondStart + i);\n                same\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
+          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        int: heldFirstStart firstStart\n        int: heldCount count\n        int: heldSecondStart secondStart\n        FxSeqInfo\\get(heldFirst)\n        FxSeqInfo\\get(heldSecond)\n        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0\n            throw: ReceiverIndex()\n        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)\n            throw: ReceiverIndex()\n        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart\n            throw: ReceiverIndex()\n        if: heldCount = 0\n            return: -1\n        @: heldSame same\n        int: i 0\n        while: i < heldCount\n            if: FxValueSame\\test(\n                FxSeqRead\\read(heldFirst; heldFirstStart + i);\n                FxSeqRead\\read(heldSecond; heldSecondStart + i);\n                heldSame\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266",
-          "nonblank_lines": 29
+          "characters": 789,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
+          "nonblank_lines": 37
         },
         {
           "name": "FxSignatures",
@@ -850,18 +850,18 @@
         },
         {
           "name": "FxSourcePolicy",
-          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := 0\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := 1\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
+          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := (0 FxRecordOperands\\record)\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := (1 FxRecordOperands\\record)\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 964,
-          "sha256": "96cb3554b8b9eabbf367b80d7d52b2733bdd682b41c86557613524cc30a20910",
+          "characters": 1014,
+          "sha256": "b9052c85cdef064e2278e96fba160c858beff5097b7012a034fddbe48b181dde",
           "nonblank_lines": 46
         },
         {
           "name": "FxStageFailures",
-          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := \"FxIndex\"\n        out[1] := \"FxArity\"\n        out[2] := \"FxRecordArity\"\n        out[3] := \"FxTypeToken\"\n        out[4] := \"FxKernelFailure\"\n        return: out\n",
+          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := (\"FxIndex\" FxRecordOperands\\record)\n        out[1] := (\"FxArity\" FxRecordOperands\\record)\n        out[2] := (\"FxRecordArity\" FxRecordOperands\\record)\n        out[3] := (\"FxTypeToken\" FxRecordOperands\\record)\n        out[4] := (\"FxKernelFailure\" FxRecordOperands\\record)\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 175,
-          "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843",
+          "characters": 300,
+          "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee",
           "nonblank_lines": 11
         },
         {
@@ -898,11 +898,11 @@
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: text \"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"\n        if: info\\hasResult != 0\n            text := FxConcat\\concat(text; \"return: \\\\fx_answer\\n\")\n        else:\n            text := FxConcat\\concat(text; \"return\\n\")\n        text := FxConcat\\concat(text; \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\")\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
+          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: exitText\n        if: info\\hasResult != 0\n            exitText := \"return: \\\\fx_answer\\n\"\n        else:\n            exitText := \"return\\n\"\n        []char: text FxConcat\\concat(\n            FxConcat\\concat(\"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"; exitText);\n            \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\"\n        )\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 903,
-          "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54",
-          "nonblank_lines": 24
+          "characters": 898,
+          "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
+          "nonblank_lines": 27
         }
       ],
       "domain_profile": "",
@@ -918,9 +918,9 @@
       ],
       "source": "03_domain_and_persistence/examples/lmx/095_specification_combinator_implementation.lm3",
       "primary": {
-        "characters": 1529,
-        "sha256": "f42a9cd7baf5638862d5aa661f64954b68fcfcaaeb1da778b3591bfd9f958684",
-        "nonblank_lines": 63
+        "characters": 1583,
+        "sha256": "62ea8a8960ab3e7b310c601ef4cd62c2918e189445a8a07fa13a9a12df3208cd",
+        "nonblank_lines": 65
       },
       "shared_definitions": [
         "FxAppend",
@@ -986,11 +986,11 @@
         },
         {
           "name": "FxAllOfEngine",
-          "code": "FxAllOfEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        int: i 0\n        while: i < length(state\\predicates)\n            @: predicate \\state\\predicates[i]\n            @: flag FxApplyPlaces\\apply(predicate; frame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n",
+          "code": "FxAllOfEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        @: activeState state\n        @: activeFrame frame\n        int: i 0\n        while: i < length(activeState\\predicates)\n            @: predicate \\activeState\\predicates[i]\n            @: flag FxApplyPlaces\\apply(predicate; activeFrame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n",
           "source": "src/coreComparisonGroups.lmx",
-          "characters": 335,
-          "sha256": "35e7dd4b908b0c3649c1392172294a040a2f2c28827b033e8df10e4070ddea30",
-          "nonblank_lines": 14
+          "characters": 389,
+          "sha256": "43d5fb376975ee4cdcfc23a5222eb69198865f2e5a51c4ba46e947d468953786",
+          "nonblank_lines": 16
         },
         {
           "name": "FxAllOfState",
@@ -1154,10 +1154,10 @@
         },
         {
           "name": "FxIndices",
-          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := start + i\n            i += 1\n        return: out\n",
+          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := ((start + i) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 173,
-          "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318",
+          "characters": 200,
+          "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692",
           "nonblank_lines": 15
         },
         {
@@ -1170,18 +1170,18 @@
         },
         {
           "name": "FxInvokeEntries",
-          "code": "FxInvokeEntries:\n    @: operation\n    @: entries\n    @: failures\n    return: @\n    attempt:\n        throws: copy(FxThrows\\kernel)\n        @: prepared FxKernel\\prepare(operation; entries)\n        finally:\n            FxKernel\\releaseCall(prepared)\n        return: FxKernel\\enter(prepared; failures)\n",
+          "code": "FxInvokeEntries:\n    @: operation\n    @: entries\n    @: failures\n    return: @\n    attempt:\n        throws: copy(FxThrows\\kernel)\n        @: callFailures failures\n        @: prepared FxKernel\\prepare(operation; entries)\n        finally:\n            FxKernel\\releaseCall(prepared)\n        return: FxKernel\\enter(prepared; callFailures)\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 213,
-          "sha256": "27f4d2343149c40af3e0a4e906386a07a1fb8c86aff2347071bdb28082bb1bdf",
-          "nonblank_lines": 11
+          "characters": 239,
+          "sha256": "68499263da6e962c9f56a91c8b21bc27ccf9a59ee40ca07286efa082358952ba",
+          "nonblank_lines": 12
         },
         {
           "name": "FxLabels",
-          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := FxConcat\\concat(\"p\"; FxDecimal\\decimal(i))\n            i += 1\n        return: out\n",
+          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := (FxConcat\\concat(\"p\"; FxDecimal\\decimal(i)) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 207,
-          "sha256": "e52a5f72cf729a05799d0d64e4237a5b2da10392c1c9a612a4e3394d05dd262a",
+          "characters": 232,
+          "sha256": "691ab8f8536d2fa0d565a5dfe5ee9d92e5c4bf04f5700373c92460eb6d12d3ec",
           "nonblank_lines": 14
         },
         {
@@ -1322,11 +1322,11 @@
         },
         {
           "name": "FxSequenceDifference",
-          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: firstStart < 0 || secondStart < 0 || count < 0\n            throw: ReceiverIndex()\n        if: firstStart > length(first) || secondStart > length(second)\n            throw: ReceiverIndex()\n        if: count > length(first) - firstStart || count > length(second) - secondStart\n            throw: ReceiverIndex()\n        int: i 0\n        while: i < count\n            if: FxValueSame\\test(\n                FxSeqRead\\read(first; firstStart + i);\n                FxSeqRead\\read(second; secondStart + i);\n                same\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
+          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        int: heldFirstStart firstStart\n        int: heldCount count\n        int: heldSecondStart secondStart\n        FxSeqInfo\\get(heldFirst)\n        FxSeqInfo\\get(heldSecond)\n        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0\n            throw: ReceiverIndex()\n        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)\n            throw: ReceiverIndex()\n        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart\n            throw: ReceiverIndex()\n        if: heldCount = 0\n            return: -1\n        @: heldSame same\n        int: i 0\n        while: i < heldCount\n            if: FxValueSame\\test(\n                FxSeqRead\\read(heldFirst; heldFirstStart + i);\n                FxSeqRead\\read(heldSecond; heldSecondStart + i);\n                heldSame\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266",
-          "nonblank_lines": 29
+          "characters": 789,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
+          "nonblank_lines": 37
         },
         {
           "name": "FxSignatures",
@@ -1346,18 +1346,18 @@
         },
         {
           "name": "FxSourcePolicy",
-          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := 0\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := 1\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
+          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := (0 FxRecordOperands\\record)\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := (1 FxRecordOperands\\record)\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 964,
-          "sha256": "96cb3554b8b9eabbf367b80d7d52b2733bdd682b41c86557613524cc30a20910",
+          "characters": 1014,
+          "sha256": "b9052c85cdef064e2278e96fba160c858beff5097b7012a034fddbe48b181dde",
           "nonblank_lines": 46
         },
         {
           "name": "FxStageFailures",
-          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := \"FxIndex\"\n        out[1] := \"FxArity\"\n        out[2] := \"FxRecordArity\"\n        out[3] := \"FxTypeToken\"\n        out[4] := \"FxKernelFailure\"\n        return: out\n",
+          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := (\"FxIndex\" FxRecordOperands\\record)\n        out[1] := (\"FxArity\" FxRecordOperands\\record)\n        out[2] := (\"FxRecordArity\" FxRecordOperands\\record)\n        out[3] := (\"FxTypeToken\" FxRecordOperands\\record)\n        out[4] := (\"FxKernelFailure\" FxRecordOperands\\record)\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 175,
-          "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843",
+          "characters": 300,
+          "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee",
           "nonblank_lines": 11
         },
         {
@@ -1370,10 +1370,10 @@
         },
         {
           "name": "FxTransportEntry",
-          "code": "FxTransportEntry:\n    int: position 0\n    int: kind 0\n    @: value\n    @: frame\n    int: sourcePosition 0\n",
+          "code": "FxTransportEntry:\n    int: position 0\n    int: kind 0\n    @: value 0\n    @: frame 0\n    int: sourcePosition 0\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 72,
-          "sha256": "ca98b51e10ab434c79d035067f91d990d83b1203a3ceaefb84cea18a3dd314ae",
+          "characters": 74,
+          "sha256": "7457803696cb3394f33aad9264a3ce55a24e650ab8149705cb52a86ff65c926f",
           "nonblank_lines": 6
         },
         {
@@ -1410,11 +1410,11 @@
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: text \"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"\n        if: info\\hasResult != 0\n            text := FxConcat\\concat(text; \"return: \\\\fx_answer\\n\")\n        else:\n            text := FxConcat\\concat(text; \"return\\n\")\n        text := FxConcat\\concat(text; \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\")\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
+          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: exitText\n        if: info\\hasResult != 0\n            exitText := \"return: \\\\fx_answer\\n\"\n        else:\n            exitText := \"return\\n\"\n        []char: text FxConcat\\concat(\n            FxConcat\\concat(\"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"; exitText);\n            \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\"\n        )\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 903,
-          "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54",
-          "nonblank_lines": 24
+          "characters": 898,
+          "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
+          "nonblank_lines": 27
         }
       ],
       "domain_profile": "",
@@ -1427,9 +1427,9 @@
       ],
       "source": "03_domain_and_persistence/examples/lmx/096_money_value_equality_implementation.lm3",
       "primary": {
-        "characters": 224,
-        "sha256": "603847833c8241ff692c2c50b76dcc23dc1a6760afd96a236a80ee0381397cbb",
-        "nonblank_lines": 12
+        "characters": 318,
+        "sha256": "d0802e5bf955cb20f519cf599d9d0bfd307ce3e6fd8a55b2c3038224a93f17a8",
+        "nonblank_lines": 16
       },
       "shared_definitions": [
         "FxAppend",
@@ -1553,11 +1553,11 @@
         },
         {
           "name": "FxEquals",
-          "code": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    required: first second\n    return: int\n    equals:\n        throws: copy(FxThrows\\predicate)\n        @: a FxProjectValue\\get(first; projection)\n        @: b FxProjectValue\\get(second; projection)\n        return: FxValueSame\\test(a; b; same)\n",
+          "code": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    required: first second\n    return: int\n    equals:\n        throws: copy(FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        @: heldProjection projection\n        @: heldSame same\n        @: a FxProjectValue\\get(heldFirst; heldProjection)\n        @: b FxProjectValue\\get(heldSecond; heldProjection)\n        return: FxValueSame\\test(a; b; heldSame)\n",
           "source": "src/coreGenericOperations.lmx",
-          "characters": 224,
-          "sha256": "603847833c8241ff692c2c50b76dcc23dc1a6760afd96a236a80ee0381397cbb",
-          "nonblank_lines": 12
+          "characters": 318,
+          "sha256": "d0802e5bf955cb20f519cf599d9d0bfd307ce3e6fd8a55b2c3038224a93f17a8",
+          "nonblank_lines": 16
         },
         {
           "name": "FxFailureFilter",
@@ -1609,10 +1609,10 @@
         },
         {
           "name": "FxIndices",
-          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := start + i\n            i += 1\n        return: out\n",
+          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := ((start + i) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 173,
-          "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318",
+          "characters": 200,
+          "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692",
           "nonblank_lines": 15
         },
         {
@@ -1625,10 +1625,10 @@
         },
         {
           "name": "FxLabels",
-          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := FxConcat\\concat(\"p\"; FxDecimal\\decimal(i))\n            i += 1\n        return: out\n",
+          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := (FxConcat\\concat(\"p\"; FxDecimal\\decimal(i)) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 207,
-          "sha256": "e52a5f72cf729a05799d0d64e4237a5b2da10392c1c9a612a4e3394d05dd262a",
+          "characters": 232,
+          "sha256": "691ab8f8536d2fa0d565a5dfe5ee9d92e5c4bf04f5700373c92460eb6d12d3ec",
           "nonblank_lines": 14
         },
         {
@@ -1769,11 +1769,11 @@
         },
         {
           "name": "FxSequenceDifference",
-          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: firstStart < 0 || secondStart < 0 || count < 0\n            throw: ReceiverIndex()\n        if: firstStart > length(first) || secondStart > length(second)\n            throw: ReceiverIndex()\n        if: count > length(first) - firstStart || count > length(second) - secondStart\n            throw: ReceiverIndex()\n        int: i 0\n        while: i < count\n            if: FxValueSame\\test(\n                FxSeqRead\\read(first; firstStart + i);\n                FxSeqRead\\read(second; secondStart + i);\n                same\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
+          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        int: heldFirstStart firstStart\n        int: heldCount count\n        int: heldSecondStart secondStart\n        FxSeqInfo\\get(heldFirst)\n        FxSeqInfo\\get(heldSecond)\n        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0\n            throw: ReceiverIndex()\n        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)\n            throw: ReceiverIndex()\n        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart\n            throw: ReceiverIndex()\n        if: heldCount = 0\n            return: -1\n        @: heldSame same\n        int: i 0\n        while: i < heldCount\n            if: FxValueSame\\test(\n                FxSeqRead\\read(heldFirst; heldFirstStart + i);\n                FxSeqRead\\read(heldSecond; heldSecondStart + i);\n                heldSame\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266",
-          "nonblank_lines": 29
+          "characters": 789,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
+          "nonblank_lines": 37
         },
         {
           "name": "FxSignatures",
@@ -1793,18 +1793,18 @@
         },
         {
           "name": "FxSourcePolicy",
-          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := 0\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := 1\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
+          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := (0 FxRecordOperands\\record)\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := (1 FxRecordOperands\\record)\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 964,
-          "sha256": "96cb3554b8b9eabbf367b80d7d52b2733bdd682b41c86557613524cc30a20910",
+          "characters": 1014,
+          "sha256": "b9052c85cdef064e2278e96fba160c858beff5097b7012a034fddbe48b181dde",
           "nonblank_lines": 46
         },
         {
           "name": "FxStageFailures",
-          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := \"FxIndex\"\n        out[1] := \"FxArity\"\n        out[2] := \"FxRecordArity\"\n        out[3] := \"FxTypeToken\"\n        out[4] := \"FxKernelFailure\"\n        return: out\n",
+          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := (\"FxIndex\" FxRecordOperands\\record)\n        out[1] := (\"FxArity\" FxRecordOperands\\record)\n        out[2] := (\"FxRecordArity\" FxRecordOperands\\record)\n        out[3] := (\"FxTypeToken\" FxRecordOperands\\record)\n        out[4] := (\"FxKernelFailure\" FxRecordOperands\\record)\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 175,
-          "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843",
+          "characters": 300,
+          "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee",
           "nonblank_lines": 11
         },
         {
@@ -1841,11 +1841,11 @@
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: text \"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"\n        if: info\\hasResult != 0\n            text := FxConcat\\concat(text; \"return: \\\\fx_answer\\n\")\n        else:\n            text := FxConcat\\concat(text; \"return\\n\")\n        text := FxConcat\\concat(text; \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\")\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
+          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: exitText\n        if: info\\hasResult != 0\n            exitText := \"return: \\\\fx_answer\\n\"\n        else:\n            exitText := \"return\\n\"\n        []char: text FxConcat\\concat(\n            FxConcat\\concat(\"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"; exitText);\n            \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\"\n        )\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 903,
-          "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54",
-          "nonblank_lines": 24
+          "characters": 898,
+          "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
+          "nonblank_lines": 27
         }
       ],
       "domain_profile": "",
@@ -1858,9 +1858,9 @@
       ],
       "source": "05_cloud_and_resilience/examples/lmx/097_retry_library_implementation.lm3",
       "primary": {
-        "characters": 576,
-        "sha256": "3ae2ac31b51fd11a02f57b6cd16b976ff7405d0335d385a142f71edea47f01c8",
-        "nonblank_lines": 29
+        "characters": 746,
+        "sha256": "e808403b1853104d08c24dc40f348793bac9da700dd710464a2af1a54936d285",
+        "nonblank_lines": 37
       },
       "shared_definitions": [
         "FxAppend",
@@ -2034,10 +2034,10 @@
         },
         {
           "name": "FxIndices",
-          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := start + i\n            i += 1\n        return: out\n",
+          "code": "FxIndices:\n    int: start\n    int: count\n    return: @\n    make:\n        throws: FxIndex\n        if: start < 0 || count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := ((start + i) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 173,
-          "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318",
+          "characters": 200,
+          "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692",
           "nonblank_lines": 15
         },
         {
@@ -2050,10 +2050,10 @@
         },
         {
           "name": "FxLabels",
-          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := FxConcat\\concat(\"p\"; FxDecimal\\decimal(i))\n            i += 1\n        return: out\n",
+          "code": "FxLabels:\n    int: count\n    return: @\n    labels:\n        throws: copy(FxThrows\\selection)\n        if: count < 0\n            throw: FxIndex()\n        @: out (copy(()))\n        sys\\resize(out; count)\n        int: i 0\n        while: i < count\n            out[i] := (FxConcat\\concat(\"p\"; FxDecimal\\decimal(i)) FxRecordOperands\\record)\n            i += 1\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 207,
-          "sha256": "e52a5f72cf729a05799d0d64e4237a5b2da10392c1c9a612a4e3394d05dd262a",
+          "characters": 232,
+          "sha256": "691ab8f8536d2fa0d565a5dfe5ee9d92e5c4bf04f5700373c92460eb6d12d3ec",
           "nonblank_lines": 14
         },
         {
@@ -2122,11 +2122,11 @@
         },
         {
           "name": "FxRetryValue",
-          "code": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    required: operation retryOn limit\n    return: @\n    retry:\n        throws: copy(FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        if: limit < 1\n            throw: FxArity()\n        int: attempt 1\n        while: 1\n            @: result FxApply\\apply(operation; arguments)\n            if: attempt = limit\n                return: result\n            @: retryArgs FxTwo\\make(result; (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(retryOn; retryArgs)) = 0\n                return: result\n            if: delay != 0\n                FxApply\\apply(delay; FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n",
+          "code": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    required: operation retryOn limit\n    return: @\n    retry:\n        throws: copy(FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        int: heldLimit limit\n        if: heldLimit < 1\n            throw: FxArity()\n        @: heldOperation operation\n        @: heldArguments arguments\n        @: heldRetryOn 0\n        @: heldDelay 0\n        if: heldLimit > 1\n            heldRetryOn := retryOn\n            heldDelay := delay\n        int: attempt 1\n        while: 1\n            @: result FxApply\\apply(heldOperation; heldArguments)\n            if: attempt = heldLimit\n                return: result\n            @: retryArgs FxTwo\\make(result; (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(heldRetryOn; retryArgs)) = 0\n                return: result\n            if: heldDelay != 0\n                FxApply\\apply(heldDelay; FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n",
           "source": "src/coreGenericOperations.lmx",
-          "characters": 512,
-          "sha256": "8b32193607953bc2c878754e64ab9a235481d323ab6a59984104742a11ed711b",
-          "nonblank_lines": 23
+          "characters": 682,
+          "sha256": "bcd11a324e67846bb3a369deef62c007801e7ea6b1a94d92038f683646e140b2",
+          "nonblank_lines": 31
         },
         {
           "name": "FxRetryValueEngine",
@@ -2138,10 +2138,10 @@
         },
         {
           "name": "FxRetryValueState",
-          "code": "FxRetryValueState:\n    @: operation 0\n    @: retryOn 0\n    int: limit\n    @: delay 0\n    @: arguments ()\n",
+          "code": "FxRetryValueState:\n    @: operation 0\n    @: retryOn 0\n    int: limit 0\n    @: delay 0\n    @: arguments ()\n",
           "source": "src/coreGenericOperations.lmx",
-          "characters": 70,
-          "sha256": "d1eefc9aff21d9cb6910a2f01fdd88246532318e3281b229db8f5dbe2374d37c",
+          "characters": 71,
+          "sha256": "07a8c1ef04e4335e55e4dd962b02972b9768e87862930c50efd023c06c7da463",
           "nonblank_lines": 6
         },
         {
@@ -2218,11 +2218,11 @@
         },
         {
           "name": "FxSequenceDifference",
-          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: firstStart < 0 || secondStart < 0 || count < 0\n            throw: ReceiverIndex()\n        if: firstStart > length(first) || secondStart > length(second)\n            throw: ReceiverIndex()\n        if: count > length(first) - firstStart || count > length(second) - secondStart\n            throw: ReceiverIndex()\n        int: i 0\n        while: i < count\n            if: FxValueSame\\test(\n                FxSeqRead\\read(first; firstStart + i);\n                FxSeqRead\\read(second; secondStart + i);\n                same\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
+          "code": "FxSequenceDifference:\n    @: first\n    @: second\n    @: same 0\n    int: firstStart 0\n    int: count\n    int: secondStart 0\n    required: first second count\n    return: int\n    find:\n        throws: copy(FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        int: heldFirstStart firstStart\n        int: heldCount count\n        int: heldSecondStart secondStart\n        FxSeqInfo\\get(heldFirst)\n        FxSeqInfo\\get(heldSecond)\n        if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0\n            throw: ReceiverIndex()\n        if: heldFirstStart > length(heldFirst) || heldSecondStart > length(heldSecond)\n            throw: ReceiverIndex()\n        if: heldCount > length(heldFirst) - heldFirstStart || heldCount > length(heldSecond) - heldSecondStart\n            throw: ReceiverIndex()\n        if: heldCount = 0\n            return: -1\n        @: heldSame same\n        int: i 0\n        while: i < heldCount\n            if: FxValueSame\\test(\n                FxSeqRead\\read(heldFirst; heldFirstStart + i);\n                FxSeqRead\\read(heldSecond; heldSecondStart + i);\n                heldSame\n            ) = 0\n                return: i\n            i += 1\n        return: -1\n",
           "source": "src/coreStandardLisp.lmx",
-          "characters": 558,
-          "sha256": "db3605aeaa1beab581339d8726e6a551b78aa1682a4f8465d3e2f74df9580266",
-          "nonblank_lines": 29
+          "characters": 789,
+          "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
+          "nonblank_lines": 37
         },
         {
           "name": "FxSignatures",
@@ -2242,18 +2242,18 @@
         },
         {
           "name": "FxSourcePolicy",
-          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := 0\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := 1\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
+          "code": "FxSourcePolicy:\n    @: operation\n    @: positions\n    @: boundPositions\n    @: boundValues\n    @: pendingPositions\n    return: @\n    make:\n        throws: copy(FxThrows\\adapter)\n        @: info FxKernel\\signature(operation)\n        int: n length(info\\inputTypes)\n        if: length(boundPositions) != length(boundValues)\n            throw: FxArity()\n        @: covered (copy(()))\n        sys\\resize(covered; n)\n        int: i 0\n        while: i < n\n            covered[i] := (0 FxRecordOperands\\record)\n            i += 1\n        @: groups (positions; boundPositions; pendingPositions)\n        int: group 0\n        while: group < length(groups)\n            @: values groups[group]\n            int: j 0\n            while: j < length(values)\n                int: at \\values[j]\n                if: at < 0 || at >= n\n                    throw: FxIndex()\n                if: \\covered[at] != 0\n                    throw: FxArity()\n                covered[at] := (1 FxRecordOperands\\record)\n                j += 1\n            group += 1\n        i := 0\n        while: i < n\n            if: \\covered[i] = 0\n                throw: FxArity()\n            i += 1\n        @: out (copy(FxInputPolicy))\n        out\\source := operation\n        out\\positions := FxSlice\\slice(positions; 0; length(positions))\n        out\\boundPositions := FxSlice\\slice(boundPositions; 0; length(boundPositions))\n        out\\boundValues := FxSlice\\slice(boundValues; 0; length(boundValues))\n        out\\pendingPositions := FxSlice\\slice(pendingPositions; 0; length(pendingPositions))\n        out\\sourcePolicy := 1\n        return: out\n",
           "source": "src/adapter_frames.lmx",
-          "characters": 964,
-          "sha256": "96cb3554b8b9eabbf367b80d7d52b2733bdd682b41c86557613524cc30a20910",
+          "characters": 1014,
+          "sha256": "b9052c85cdef064e2278e96fba160c858beff5097b7012a034fddbe48b181dde",
           "nonblank_lines": 46
         },
         {
           "name": "FxStageFailures",
-          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := \"FxIndex\"\n        out[1] := \"FxArity\"\n        out[2] := \"FxRecordArity\"\n        out[3] := \"FxTypeToken\"\n        out[4] := \"FxKernelFailure\"\n        return: out\n",
+          "code": "FxStageFailures:\n    return: @\n    names:\n        @: out (copy(()))\n        sys\\resize(out; 5)\n        out[0] := (\"FxIndex\" FxRecordOperands\\record)\n        out[1] := (\"FxArity\" FxRecordOperands\\record)\n        out[2] := (\"FxRecordArity\" FxRecordOperands\\record)\n        out[3] := (\"FxTypeToken\" FxRecordOperands\\record)\n        out[4] := (\"FxKernelFailure\" FxRecordOperands\\record)\n        return: out\n",
           "source": "src/generic_functions.lmx",
-          "characters": 175,
-          "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843",
+          "characters": 300,
+          "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee",
           "nonblank_lines": 11
         },
         {
@@ -2290,11 +2290,11 @@
         },
         {
           "name": "FxWrap",
-          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: text \"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"\n        if: info\\hasResult != 0\n            text := FxConcat\\concat(text; \"return: \\\\fx_answer\\n\")\n        else:\n            text := FxConcat\\concat(text; \"return\\n\")\n        text := FxConcat\\concat(text; \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\")\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
+          "code": "FxWrap:\n    @: contract\n    @: engine\n    @: payload\n    @: failures\n    @: policy 0\n    return: @\n    make:\n        throws: copy(FxThrows\\selection)\n        @: info FxKernel\\signature(subject := contract)\n        @: state (copy(FxEngineState))\n        state\\engine := engine\n        state\\payload := payload\n        []char: exitText\n        if: info\\hasResult != 0\n            exitText := \"return: \\\\fx_answer\\n\"\n        else:\n            exitText := \"return\\n\"\n        []char: text FxConcat\\concat(\n            FxConcat\\concat(\"@: fx_frame FxKernel\\\\currentCall(node)\\n@: fx_engine node\\\\state\\\\engine\\n@: fx_answer fx_engine(state := node\\\\state\\\\payload; frame := fx_frame)\\n\"; exitText);\n            \"catch: FxCallFailure (@: outcome)\\n    FxKernel\\\\raise(name := outcome\\\\failure; payload := outcome\\\\payload)\\n\"\n        )\n        @: engineInfo FxKernel\\signature(subject := engine)\n        @: escapingEngine FxFailureFilter\\without(engineInfo\\throws; \"FxCallFailure\")\n        @: allFailures FxFailures\\union(failures; FxStageFailures\\names())\n        allFailures := FxFailures\\union(allFailures; escapingEngine)\n        return: FxBuild\\make(contract; text; state; allFailures; policy)\n",
           "source": "src/generic_runtime.lmx",
-          "characters": 903,
-          "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54",
-          "nonblank_lines": 24
+          "characters": 898,
+          "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
+          "nonblank_lines": 27
         }
       ],
       "domain_profile": "Http503:\n    int: status\n    int: attempt\n    return: int\n    retryOn:\n        return: status = 503\n",

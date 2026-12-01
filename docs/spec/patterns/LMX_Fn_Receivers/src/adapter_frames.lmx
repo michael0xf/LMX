@@ -24,7 +24,7 @@ FxIndices:
         sys\resize(out; count)
         int: i 0
         while: i < count
-            out[i] := start + i
+            out[i] := ((start + i) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -67,7 +67,7 @@ FxSourcePolicy:
         sys\resize(covered; n)
         int: i 0
         while: i < n
-            covered[i] := 0
+            covered[i] := (0 FxRecordOperands\record)
             i += 1
         @: groups (positions; boundPositions; pendingPositions)
         int: group 0
@@ -80,7 +80,7 @@ FxSourcePolicy:
                     throw: FxIndex()
                 if: \covered[at] != 0
                     throw: FxArity()
-                covered[at] := 1
+                covered[at] := (1 FxRecordOperands\record)
                 j += 1
             group += 1
         i := 0
@@ -135,8 +135,8 @@ FxTransportKinds:
 FxTransportEntry:
     int: position 0
     int: kind 0
-    @: value
-    @: frame
+    @: value 0
+    @: frame 0
     int: sourcePosition 0
 
 FxReadyEntry:
@@ -301,9 +301,11 @@ FxFrameObserve:
             observation\declaration := slot\declaration
             observation\ownPlace := slot\ownPlace
             observation\transparentPlace := slot\transparentPlace
+            sys\resize(observation\state; length(slot\state))
             observation\state := slot\state
             observation\requirement := slot\requirement
             if: slot\ready != 0
+                observation := (merge(observation; (@: value 0)))
                 observation\value := slot\value
             out[i] := observation
             i += 1

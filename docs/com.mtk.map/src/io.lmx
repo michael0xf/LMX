@@ -10,14 +10,14 @@ MapFilePort:
     @MapFileWriteAPI: writeText
 
 MapSavedItem:
-    int: id
+    int: id 0
     int: ownerId 0
-    int: kind
-    []char: name
-    int: begin
-    int: end
-    int: local
-    int: valueKind
+    int: kind 0
+    []char: name ""
+    int: begin 0
+    int: end 0
+    int: local 0
+    int: valueKind 0
     int: valuePresent 0
     int: scopeId 0
     @: value MapNil
@@ -27,15 +27,15 @@ MapSavedItem:
 
 MapSavedDocument:
     int: format 2
-    int: revision
-    @: body
-    @: items
-    @: scopes
-    @: anchors
+    int: revision 0
+    @: body 0
+    @: items 0
+    @: scopes 0
+    @: anchors 0
 
 MapSavedLinkStep:
-    int: mode
-    []char: name
+    int: mode 0
+    []char: name ""
 
 MapSnapshotValue:
     @: item
@@ -55,6 +55,7 @@ MapSnapshotValue:
                 @: original MapVector\get(item\value\steps; i)
                 @: step (copy(MapSavedLinkStep))
                 step\mode := original\mode
+                sys\resize(step\name; length(original\key\text))
                 step\name := original\key\text
                 MapVector\push(row\value; step)
                 i += 1
@@ -73,6 +74,7 @@ MapSnapshotItem:
         row\id := item\id
         row\ownerId := ownerId
         row\kind := item\kind
+        sys\resize(row\name; length(item\key\text))
         row\name := item\key\text
         row\begin := MapCursor\position(item\cursor) - base
         row\end := MapCursor\position(item\tail) - base
@@ -344,9 +346,9 @@ MapIORead:
         return: MapSnapshotImport\import(document; position; snapshot)
 
 MapLegacyReaderModel:
-    @: document
-    @: cursor
-    @: opened
+    @: document 0
+    @: cursor 0
+    @: opened 0
     @: root MapNil
 
 MapLegacyReaderStart:

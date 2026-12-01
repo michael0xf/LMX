@@ -247,9 +247,7 @@ C99Typed_capi_6517eaa0e95eb228:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_self
+        @: argumentsVector (copy(()); arg_self)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_libcanard\capi_6517eaa0e95eb228(request := request)
 
@@ -263,11 +261,7 @@ C99Typed_capi_73fbbec55f05cc4f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_kind
-        argumentsVector[2] := arg_port_id
+        @: argumentsVector (copy(()); arg_self; arg_kind; arg_port_id)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_libcanard\capi_73fbbec55f05cc4f(request := request)
 
@@ -283,13 +277,7 @@ C99Typed_capi_458b5233f44f5823:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_timestamp
-        argumentsVector[2] := arg_iface_index
-        argumentsVector[3] := arg_extended_can_id
-        argumentsVector[4] := arg_can_data
+        @: argumentsVector (copy(()); arg_self; arg_timestamp; arg_iface_index; arg_extended_can_id; arg_can_data)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_control_extra_libcanard\capi_458b5233f44f5823(request := request)
 
@@ -301,9 +289,7 @@ C99Typed_capi_0429dec83766e5b5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kind
+        @: argumentsVector (copy(()); arg_kind)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_libcanard\capi_0429dec83766e5b5(request := request)
 
@@ -321,15 +307,7 @@ C99Typed_capi_076a70152a96d111:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_vtable
-        argumentsVector[2] := arg_memory
-        argumentsVector[3] := arg_iface_bitmap
-        argumentsVector[4] := arg_tx_queue_capacity
-        argumentsVector[5] := arg_prng_seed
-        argumentsVector[6] := arg_filter_count
+        @: argumentsVector (copy(()); arg_self; arg_vtable; arg_memory; arg_iface_bitmap; arg_tx_queue_capacity; arg_prng_seed; arg_filter_count)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_control_extra_libcanard\capi_076a70152a96d111(request := request)
 
@@ -341,9 +319,7 @@ C99Typed_capi_f2b5fba630c4bf1f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_self
+        @: argumentsVector (copy(()); arg_self)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_libcanard\capi_f2b5fba630c4bf1f(request := request)
 
@@ -356,10 +332,7 @@ C99Typed_capi_0fa886432a59bebe:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_tx_ready_iface_bitmap
+        @: argumentsVector (copy(()); arg_self; arg_tx_ready_iface_bitmap)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_libcanard\capi_0fa886432a59bebe(request := request)
 
@@ -378,16 +351,7 @@ C99Typed_capi_8a00fee45bf17b3d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_iface_bitmap
-        argumentsVector[3] := arg_priority
-        argumentsVector[4] := arg_subject_id
-        argumentsVector[5] := arg_transfer_id
-        argumentsVector[6] := arg_payload
-        argumentsVector[7] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_iface_bitmap; arg_priority; arg_subject_id; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_control_extra_libcanard\capi_8a00fee45bf17b3d(request := request)
 
@@ -406,16 +370,7 @@ C99Typed_capi_e58831eb81f471a7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_iface_bitmap
-        argumentsVector[3] := arg_priority
-        argumentsVector[4] := arg_subject_id
-        argumentsVector[5] := arg_transfer_id
-        argumentsVector[6] := arg_payload
-        argumentsVector[7] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_iface_bitmap; arg_priority; arg_subject_id; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_control_extra_libcanard\capi_e58831eb81f471a7(request := request)
 
@@ -428,10 +383,7 @@ C99Typed_capi_e3ddba7cf40ddc84:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_obj
+        @: argumentsVector (copy(()); arg_self; arg_obj)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_libcanard\capi_e3ddba7cf40ddc84(request := request)
 
@@ -443,9 +395,7 @@ C99Typed_capi_e575c723ba17d47c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_obj
+        @: argumentsVector (copy(()); arg_obj)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_libcanard\capi_e575c723ba17d47c(request := request)
 
@@ -464,16 +414,7 @@ C99Typed_capi_f80451e2c334d396:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_priority
-        argumentsVector[3] := arg_service_id
-        argumentsVector[4] := arg_server_node_id
-        argumentsVector[5] := arg_transfer_id
-        argumentsVector[6] := arg_payload
-        argumentsVector[7] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_priority; arg_service_id; arg_server_node_id; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_control_extra_libcanard\capi_f80451e2c334d396(request := request)
 
@@ -492,16 +433,7 @@ C99Typed_capi_ad6fb6be0c2e7b5c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_priority
-        argumentsVector[3] := arg_service_id
-        argumentsVector[4] := arg_client_node_id
-        argumentsVector[5] := arg_transfer_id
-        argumentsVector[6] := arg_payload
-        argumentsVector[7] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_priority; arg_service_id; arg_client_node_id; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_control_extra_libcanard\capi_ad6fb6be0c2e7b5c(request := request)
 
@@ -514,10 +446,7 @@ C99Typed_capi_746362f4d7058aec:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_node_id
+        @: argumentsVector (copy(()); arg_self; arg_node_id)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_libcanard\capi_746362f4d7058aec(request := request)
 
@@ -534,14 +463,7 @@ C99Typed_capi_429562ab10d6ee24:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_subject_id
-        argumentsVector[3] := arg_extent
-        argumentsVector[4] := arg_transfer_id_timeout
-        argumentsVector[5] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_subject_id; arg_extent; arg_transfer_id_timeout; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_control_extra_libcanard\capi_429562ab10d6ee24(request := request)
 
@@ -558,14 +480,7 @@ C99Typed_capi_9818ddd012a577a6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_subject_id
-        argumentsVector[3] := arg_extent
-        argumentsVector[4] := arg_transfer_id_timeout
-        argumentsVector[5] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_subject_id; arg_extent; arg_transfer_id_timeout; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_control_extra_libcanard\capi_9818ddd012a577a6(request := request)
 
@@ -582,14 +497,7 @@ C99Typed_capi_33b0b9606b7943bd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_service_id
-        argumentsVector[3] := arg_extent
-        argumentsVector[4] := arg_transfer_id_timeout
-        argumentsVector[5] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_service_id; arg_extent; arg_transfer_id_timeout; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_control_extra_libcanard\capi_33b0b9606b7943bd(request := request)
 
@@ -605,13 +513,7 @@ C99Typed_capi_9b821bbc59d88c26:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_service_id
-        argumentsVector[3] := arg_extent
-        argumentsVector[4] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_service_id; arg_extent; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_control_extra_libcanard\capi_9b821bbc59d88c26(request := request)
 
@@ -624,10 +526,7 @@ C99Typed_capi_273567bd55378b53:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
+        @: argumentsVector (copy(()); arg_self; arg_subscription)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_libcanard\capi_273567bd55378b53(request := request)
 
@@ -639,9 +538,7 @@ C99Typed_capi_15f79afcd27ddaef:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_data_type_signature
+        @: argumentsVector (copy(()); arg_data_type_signature)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_libcanard\capi_15f79afcd27ddaef(request := request)
 
@@ -661,17 +558,7 @@ C99Typed_capi_27e9f985243c6dff:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_iface_bitmap
-        argumentsVector[3] := arg_priority
-        argumentsVector[4] := arg_data_type_id
-        argumentsVector[5] := arg_crc_seed
-        argumentsVector[6] := arg_transfer_id
-        argumentsVector[7] := arg_payload
-        argumentsVector[8] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_iface_bitmap; arg_priority; arg_data_type_id; arg_crc_seed; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_control_extra_libcanard\capi_27e9f985243c6dff(request := request)
 
@@ -691,17 +578,7 @@ C99Typed_capi_83b69a62541fde90:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_priority
-        argumentsVector[3] := arg_data_type_id
-        argumentsVector[4] := arg_crc_seed
-        argumentsVector[5] := arg_server_node_id
-        argumentsVector[6] := arg_transfer_id
-        argumentsVector[7] := arg_payload
-        argumentsVector[8] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_priority; arg_data_type_id; arg_crc_seed; arg_server_node_id; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_control_extra_libcanard\capi_83b69a62541fde90(request := request)
 
@@ -721,17 +598,7 @@ C99Typed_capi_c407748969543ebf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 9)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_deadline
-        argumentsVector[2] := arg_priority
-        argumentsVector[3] := arg_data_type_id
-        argumentsVector[4] := arg_crc_seed
-        argumentsVector[5] := arg_client_node_id
-        argumentsVector[6] := arg_transfer_id
-        argumentsVector[7] := arg_payload
-        argumentsVector[8] := arg_user_context
+        @: argumentsVector (copy(()); arg_self; arg_deadline; arg_priority; arg_data_type_id; arg_crc_seed; arg_client_node_id; arg_transfer_id; arg_payload; arg_user_context)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 9)
         return: C99Calls_control_extra_libcanard\capi_c407748969543ebf(request := request)
 
@@ -749,15 +616,7 @@ C99Typed_capi_e5d59546f2ec7acf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_data_type_id
-        argumentsVector[3] := arg_crc_seed
-        argumentsVector[4] := arg_extent
-        argumentsVector[5] := arg_transfer_id_timeout
-        argumentsVector[6] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_data_type_id; arg_crc_seed; arg_extent; arg_transfer_id_timeout; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_control_extra_libcanard\capi_e5d59546f2ec7acf(request := request)
 
@@ -775,15 +634,7 @@ C99Typed_capi_73faa8fb783953bc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_data_type_id
-        argumentsVector[3] := arg_crc_seed
-        argumentsVector[4] := arg_extent
-        argumentsVector[5] := arg_transfer_id_timeout
-        argumentsVector[6] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_data_type_id; arg_crc_seed; arg_extent; arg_transfer_id_timeout; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_control_extra_libcanard\capi_73faa8fb783953bc(request := request)
 
@@ -800,13 +651,6 @@ C99Typed_capi_842d7fafd0c42c74:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_self
-        argumentsVector[1] := arg_subscription
-        argumentsVector[2] := arg_data_type_id
-        argumentsVector[3] := arg_crc_seed
-        argumentsVector[4] := arg_extent
-        argumentsVector[5] := arg_vtable
+        @: argumentsVector (copy(()); arg_self; arg_subscription; arg_data_type_id; arg_crc_seed; arg_extent; arg_vtable)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_control_extra_libcanard\capi_842d7fafd0c42c74(request := request)

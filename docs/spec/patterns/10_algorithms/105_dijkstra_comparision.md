@@ -39,10 +39,10 @@ DijkstraPick и DijkstraRelax общие. Процедурная форма со
 
 ```lmx
 DijkstraState:
-    @: graph
-    int: n
-    @: distance
-    @: settled
+    @: graph 0
+    int: n 0
+    @: distance 0
+    @: settled 0
     int: best -1
 
 Dijkstra:
@@ -228,8 +228,8 @@ std::vector<std::int64_t> dijkstra(
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1552 | 80 |
-| LMX — функциональный | 1637 | 76 |
+| LMX — процедурный | 1556 | 80 |
+| LMX — функциональный | 1641 | 76 |
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 

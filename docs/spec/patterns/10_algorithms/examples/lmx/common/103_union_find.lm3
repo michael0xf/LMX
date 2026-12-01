@@ -1,9 +1,9 @@
 DsuState:
-    int: n
-    @: pairs
-    @: parent
-    @: size
-    @: labels
+    int: n 0
+    @: pairs 0
+    @: parent 0
+    @: size 0
+    @: labels 0
 
 UnionFind:
     int: n

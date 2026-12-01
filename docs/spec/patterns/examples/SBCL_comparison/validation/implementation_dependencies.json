@@ -224,10 +224,10 @@
         "utf8_bytes": 651
       },
       "shared": {
-        "characters_with_whitespace": 21562,
-        "characters_without_whitespace": 14080,
-        "nonblank_lines": 774,
-        "utf8_bytes": 21615
+        "characters_with_whitespace": 21887,
+        "characters_without_whitespace": 14339,
+        "nonblank_lines": 779,
+        "utf8_bytes": 21940
       }
     },
     {
@@ -301,10 +301,10 @@
         "utf8_bytes": 1581
       },
       "shared": {
-        "characters_with_whitespace": 21408,
-        "characters_without_whitespace": 13982,
-        "nonblank_lines": 768,
-        "utf8_bytes": 21461
+        "characters_with_whitespace": 21733,
+        "characters_without_whitespace": 14241,
+        "nonblank_lines": 773,
+        "utf8_bytes": 21786
       }
     }
   ],
@@ -312,7 +312,7 @@
     {
       "name": "FxAppend",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "d26b1dc7fb5064b03ba5b94b5da5aac831c1fabe4a573afbc268c986857b417b",
       "characters_with_whitespace": 199,
       "characters_without_whitespace": 140,
@@ -322,7 +322,7 @@
     {
       "name": "FxApply",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "ca501436901701d2b7f38372e4b878124dd6e1cd42a9cdda850d51c923fca83f",
       "characters_with_whitespace": 269,
       "characters_without_whitespace": 183,
@@ -332,7 +332,7 @@
     {
       "name": "FxBuild",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "5e7f65004ce1091e0d4c33bafed648ca8c360163c1361d0f070a3f3e3809b2f9",
       "characters_with_whitespace": 489,
       "characters_without_whitespace": 357,
@@ -342,17 +342,17 @@
     {
       "name": "FxCaptureFailures",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
-      "sha256": "7d81187e1c1b8afdca66a8dfccfbe0acee7a259f85da090848115a290a297a75",
-      "characters_with_whitespace": 151,
-      "characters_without_whitespace": 97,
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
+      "sha256": "ad417bcc5ac099680c668045a3f5bc1f00b07df00a131fbb8698d9054a872870",
+      "characters_with_whitespace": 177,
+      "characters_without_whitespace": 122,
       "nonblank_lines": 7,
-      "utf8_bytes": 151
+      "utf8_bytes": 177
     },
     {
       "name": "FxCaptureOne",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "30116abff901a29793386767abdc26e4c8fd332ce609ca1e698c4e068dfaeb28",
       "characters_with_whitespace": 235,
       "characters_without_whitespace": 177,
@@ -362,7 +362,7 @@
     {
       "name": "FxCapturePrefix",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "d813b1c44b7c6c8d243c65abbbb05e7e0a7967ad9202c57e04219211fc121716",
       "characters_with_whitespace": 544,
       "characters_without_whitespace": 376,
@@ -372,7 +372,7 @@
     {
       "name": "FxConcat",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "ee0ec58ca8f9d96420bfe5cba5c0d960ed992cf068666b637d242040e005828f",
       "characters_with_whitespace": 199,
       "characters_without_whitespace": 141,
@@ -382,7 +382,7 @@
     {
       "name": "FxDecimal",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "d45db58013fc1d0ef63583f51835011d4f1d12302af3ad582ea668351a62da93",
       "characters_with_whitespace": 192,
       "characters_without_whitespace": 128,
@@ -392,7 +392,7 @@
     {
       "name": "FxEngineState",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "02a4c880d133439b1f51b47f5060f90990d4e56fd37dd9afc3de9524ec9e9850",
       "characters_with_whitespace": 48,
       "characters_without_whitespace": 33,
@@ -402,7 +402,7 @@
     {
       "name": "FxEqualFields",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
-      "file_sha256": "bd47caa11ee96d7e0b2edd85fa20669e81f3aeb51a0dfeda0f4d7e8bd7372c7a",
+      "file_sha256": "6f1b70c2158ac56c32897a2f7d44ca430e1f274770e789f7f3039dce306377e9",
       "sha256": "8b3271c443146bc9458c3f537d49cb9bf4e481e87fb5f35c36518625c55df775",
       "characters_with_whitespace": 458,
       "characters_without_whitespace": 285,
@@ -412,7 +412,7 @@
     {
       "name": "FxEqualityTypes",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "4d6b7e87f79682351c59ea769be92f8772c83867d98fa57492f59304945f252f",
       "characters_with_whitespace": 46,
       "characters_without_whitespace": 30,
@@ -422,7 +422,7 @@
     {
       "name": "FxFailureFilter",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "aaaf6f3a179b6ea71963e8cdaff78ec33644acab436d37fa422b6c5ea573117a",
       "characters_with_whitespace": 443,
       "characters_without_whitespace": 259,
@@ -432,7 +432,7 @@
     {
       "name": "FxFailures",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "e67e577f19fe86e2a812b0753a2e2a414bf4db60c2ed87846ac217a75baa7877",
       "characters_with_whitespace": 232,
       "characters_without_whitespace": 169,
@@ -472,7 +472,7 @@
     {
       "name": "FxForwardEngine",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "f9a365b1e444357e1144f171e83417a7ce30b0c6a3d908c250685b816a541eeb",
       "characters_with_whitespace": 144,
       "characters_without_whitespace": 100,
@@ -482,7 +482,7 @@
     {
       "name": "FxFrameApply",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "1fbf8b4e86d00db8e23605f6a4c5aa66591c748bafda7da673a39edb8acf0584",
       "characters_with_whitespace": 236,
       "characters_without_whitespace": 161,
@@ -492,7 +492,7 @@
     {
       "name": "FxFrameAttempt",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "6d1004c32c53da0f5d9d99a63c194088d8a7086ac77dda5f14faf470bc656616",
       "characters_with_whitespace": 148,
       "characters_without_whitespace": 109,
@@ -502,7 +502,7 @@
     {
       "name": "FxFrameRead",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "d349b76d5593755f75d9880a297c2cc8f622f5386e8fc5e207ab436446839b10",
       "characters_with_whitespace": 220,
       "characters_without_whitespace": 158,
@@ -512,7 +512,7 @@
     {
       "name": "FxFrameSnapshot",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "ad82062f3ba6c987ac88a9829ef2fe6d570f860a236f6ca38cdc85b08ecacb4f",
       "characters_with_whitespace": 427,
       "characters_without_whitespace": 287,
@@ -522,7 +522,7 @@
     {
       "name": "FxFullPolicy",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "f96988b6c3b98eabb3eae41b675613c66ac7a4e6dbe802da8a36eca38d33d17c",
       "characters_with_whitespace": 280,
       "characters_without_whitespace": 215,
@@ -532,17 +532,17 @@
     {
       "name": "FxIndices",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
-      "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318",
-      "characters_with_whitespace": 323,
-      "characters_without_whitespace": 173,
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
+      "sha256": "4b9186f32e24a86497eac004cb95376000d148de4a9ba6603ebe01b46f028692",
+      "characters_with_whitespace": 351,
+      "characters_without_whitespace": 200,
       "nonblank_lines": 15,
-      "utf8_bytes": 323
+      "utf8_bytes": 351
     },
     {
       "name": "FxInputPolicy",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "446281bd60ad1c4247c4d99bbdeab94b595e7932095ca1279e2fbca4f68da1f0",
       "characters_with_whitespace": 145,
       "characters_without_whitespace": 102,
@@ -552,12 +552,12 @@
     {
       "name": "FxLabels",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
-      "sha256": "e52a5f72cf729a05799d0d64e4237a5b2da10392c1c9a612a4e3394d05dd262a",
-      "characters_with_whitespace": 346,
-      "characters_without_whitespace": 207,
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
+      "sha256": "691ab8f8536d2fa0d565a5dfe5ee9d92e5c4bf04f5700373c92460eb6d12d3ec",
+      "characters_with_whitespace": 372,
+      "characters_without_whitespace": 232,
       "nonblank_lines": 14,
-      "utf8_bytes": 346
+      "utf8_bytes": 372
     },
     {
       "name": "FxMap",
@@ -632,7 +632,7 @@
     {
       "name": "FxOne",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "f6113a6bcf843f70d562f74b31553e942e0d53a31313e928023c434872cd6c21",
       "characters_with_whitespace": 141,
       "characters_without_whitespace": 81,
@@ -642,7 +642,7 @@
     {
       "name": "FxOwnPolicy",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "af68345c2c264bdb437b207a59be3aba8fff6a01044eb1556486598b0c3221fe",
       "characters_with_whitespace": 428,
       "characters_without_whitespace": 310,
@@ -652,7 +652,7 @@
     {
       "name": "FxPartial",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883",
       "characters_with_whitespace": 651,
       "characters_without_whitespace": 480,
@@ -662,7 +662,7 @@
     {
       "name": "FxPrefixPolicy",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
       "sha256": "d4182c89c12d5970e81b1a667fd62f969b5471d6cdb4ee6f57cf1a7d173e3f09",
       "characters_with_whitespace": 393,
       "characters_without_whitespace": 282,
@@ -672,7 +672,7 @@
     {
       "name": "FxPreparedOperands",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "d26eafcbd9e72e09a2a561b59e1bf9d7b8b3b8ab690171f150887b5d20b092d1",
       "characters_with_whitespace": 96,
       "characters_without_whitespace": 69,
@@ -682,27 +682,27 @@
     {
       "name": "FxRecordAdapter",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
-      "sha256": "e635175cebb250e537d71f10e6b981ea508c42a4a90bd0cb192159b031c5c2aa",
-      "characters_with_whitespace": 1227,
-      "characters_without_whitespace": 872,
-      "nonblank_lines": 32,
-      "utf8_bytes": 1227
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
+      "sha256": "ce253b6698bf0695e256e602c165d209d5cd8ca029058f064120e7102adda15b",
+      "characters_with_whitespace": 1261,
+      "characters_without_whitespace": 883,
+      "nonblank_lines": 34,
+      "utf8_bytes": 1261
     },
     {
       "name": "FxRecordAdapterState",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
-      "sha256": "06cb2da6418423e0713d0731c9fb75141abd23913e3e01ec0396e36917d8b599",
-      "characters_with_whitespace": 76,
-      "characters_without_whitespace": 62,
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
+      "sha256": "f3a308e0169d9a8e2b63c9de216fb81ade79dfefef32142e040766d7d21f37f1",
+      "characters_with_whitespace": 78,
+      "characters_without_whitespace": 63,
       "nonblank_lines": 3,
-      "utf8_bytes": 76
+      "utf8_bytes": 78
     },
     {
       "name": "FxRecordOperands",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "bc9eea7b1ed13fbf19ba9dab65a8d66ba156fb32509a24c21eacc0144df7a51a",
       "characters_with_whitespace": 258,
       "characters_without_whitespace": 179,
@@ -882,7 +882,7 @@
     {
       "name": "FxSequenceDifference",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-      "file_sha256": "1c6a3dfd0746ba36c86fda0aed8afd80ba25ca3099e3266386ff88f1fd92dca3",
+      "file_sha256": "0a7fb49e4de15d3e6f50b387cbde3bd7598de2e8fee193e794550b756d50fb72",
       "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c",
       "characters_with_whitespace": 1218,
       "characters_without_whitespace": 789,
@@ -892,7 +892,7 @@
     {
       "name": "FxSignatures",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "904c1a1c690286490a766cf824a192a1d41e9103ceb03fdd917e69495814abf6",
       "characters_with_whitespace": 294,
       "characters_without_whitespace": 209,
@@ -902,7 +902,7 @@
     {
       "name": "FxSlice",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "27b279678b5c159f6bf961d1dd4eae61fa4d47377adc32ff8ef41a932c52adf8",
       "characters_with_whitespace": 372,
       "characters_without_whitespace": 250,
@@ -932,22 +932,22 @@
     {
       "name": "FxSourcePolicy",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
-      "sha256": "96cb3554b8b9eabbf367b80d7d52b2733bdd682b41c86557613524cc30a20910",
-      "characters_with_whitespace": 1547,
-      "characters_without_whitespace": 964,
+      "file_sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0",
+      "sha256": "b9052c85cdef064e2278e96fba160c858beff5097b7012a034fddbe48b181dde",
+      "characters_with_whitespace": 1599,
+      "characters_without_whitespace": 1014,
       "nonblank_lines": 46,
-      "utf8_bytes": 1547
+      "utf8_bytes": 1599
     },
     {
       "name": "FxStageFailures",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
-      "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843",
-      "characters_with_whitespace": 273,
-      "characters_without_whitespace": 175,
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
+      "sha256": "de1658efb0245d13d57c58fee63d8892f537d67e4f6026a1b6acdd1fa13847ee",
+      "characters_with_whitespace": 403,
+      "characters_without_whitespace": 300,
       "nonblank_lines": 11,
-      "utf8_bytes": 273
+      "utf8_bytes": 403
     },
     {
       "name": "FxThrows",
@@ -962,7 +962,7 @@
     {
       "name": "FxTry",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "3c2e637b51d57e5340f45f1d144cc0ee6b0b99e406f18fb044a9e8c19652c163",
       "characters_with_whitespace": 221,
       "characters_without_whitespace": 162,
@@ -972,7 +972,7 @@
     {
       "name": "FxTwo",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "ff9b679b8755d2443fec0a85546698918465273e4264d5c12e58326f6dc16dab",
       "characters_with_whitespace": 180,
       "characters_without_whitespace": 103,
@@ -982,7 +982,7 @@
     {
       "name": "FxTypeTokens",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+      "file_sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945",
       "sha256": "da5d8c254555a2500fd464fd8c0ed2872a5fb7dee0006ca478deeec137983b7d",
       "characters_with_whitespace": 46,
       "characters_without_whitespace": 30,
@@ -1002,7 +1002,7 @@
     {
       "name": "FxValueSame",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
       "sha256": "d78dd3cdfd711b7888feb8e405ef40cb660bbc36bcbc9190e188558504660178",
       "characters_with_whitespace": 737,
       "characters_without_whitespace": 496,
@@ -1012,12 +1012,12 @@
     {
       "name": "FxWrap",
       "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
-      "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54",
-      "characters_with_whitespace": 1165,
-      "characters_without_whitespace": 903,
-      "nonblank_lines": 24,
-      "utf8_bytes": 1165
+      "file_sha256": "5c3b316c854c230ea3d5249722ca93ae463fbdd74309b3164c3b8b44ff68f264",
+      "sha256": "38cf22c9ebd82d988998b31e3646bdaee3cfc488cbb798e38a7ac413e12d4bd3",
+      "characters_with_whitespace": 1192,
+      "characters_without_whitespace": 898,
+      "nonblank_lines": 27,
+      "utf8_bytes": 1192
     },
     {
       "name": "FxZipWith",
@@ -1032,16 +1032,16 @@
   ],
   "unique_definitions": 72,
   "unique_lmx_total": {
-    "characters_with_whitespace": 37197,
-    "characters_without_whitespace": 24048,
-    "nonblank_lines": 1250,
-    "utf8_bytes": 37250
+    "characters_with_whitespace": 37522,
+    "characters_without_whitespace": 24307,
+    "nonblank_lines": 1255,
+    "utf8_bytes": 37575
   },
   "shared_not_in_primary": {
-    "characters_with_whitespace": 22996,
-    "characters_without_whitespace": 15108,
-    "nonblank_lines": 821,
-    "utf8_bytes": 23049
+    "characters_with_whitespace": 23321,
+    "characters_without_whitespace": 15367,
+    "nonblank_lines": 826,
+    "utf8_bytes": 23374
   },
   "common_lisp_runtime": {
     "characters_with_whitespace": 1270,

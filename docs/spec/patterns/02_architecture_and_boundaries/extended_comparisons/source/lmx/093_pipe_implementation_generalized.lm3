@@ -8,8 +8,10 @@ FxCompositionEngine:
     return: @
     run:
         throws: copy(FxThrows\call)
-        @: middle FxFrameApply\apply(frame)
-        return: FxApply\apply(state\outer; FxOne\make(middle))
+        @: activeState state
+        @: activeFrame frame
+        @: middle FxFrameApply\apply(activeFrame)
+        return: FxApply\apply(activeState\outer; FxOne\make(middle))
 
 FxCompose:
     @: outer

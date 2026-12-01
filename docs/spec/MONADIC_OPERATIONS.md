@@ -61,7 +61,7 @@ FxRecordConstructor :: (@: value; return: @)
 
 FxRecordAdapterState:
     @: record 0
-    @FxRecordConstructor: constructor
+    @FxRecordConstructor: constructor 0
 
 FxRecordAdapter:
     @: typeToken
@@ -81,13 +81,15 @@ FxRecordAdapter:
         state\record := FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body "return: (p0 node\\\state\\record)\n"
+        []char: body
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
-            body := "return: node\\\state\\constructor((p0 node\\\state\\record))\n"
+            body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        else:
+            body := "return: (p0 node\\state\\record)\n"
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
@@ -107,6 +109,8 @@ FxCaptureOne:
 ```
 
 Это замена построения внутри `FxCaptureOne`, а не второе тело того же алгоритма. В новой версии нужно оставить одну реализацию каждого определения.
+
+`FxRecordAdapterState` — хранимое состояние возвращаемой функции, поэтому его ссылочные поля изначально имеют готовые нулевые payload. Входы `typeToken`, `requirement` и `sourceRecord` остаются обычными неинициализированными формалами: их значения передаются в кадрах, а не публикуются в исходные записи этих формалов. Локальная строка `body` тоже объявлена без инициализатора: выбранная ветка один раз задаёт её значение в кадре, поэтому нет присваивания строки другой длины уже готовому Array.
 
 Используемые помощники — существующие `FxOne`, `FxLabels`, `FxCaptureFailures`, `FxFailures` и `FxBuild`. Строка тела разбирается существующим `sys\fromLmx` внутри `FxBuild`; строится обычный граф функции. Повторного вычисления пользовательского выражения, скрытой компиляции или заимствования адреса завершившегося native-кадра здесь нет. Правила хранения и времени жизни записи остаются правилами [типизированных значений](L2_spec_en.md#value-record) и [prepared operand storage](LMX_semantics.en.md#operand-storage).
 

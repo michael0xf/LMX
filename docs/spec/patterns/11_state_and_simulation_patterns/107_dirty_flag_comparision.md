@@ -26,7 +26,7 @@ C++ характерен для кэшей производных данных �
 
 ```lmx
 CachedMaximum:
-    @: values
+    @: values 0
     int: dirty 1
     int: cached 0
     int: rebuilds 0
@@ -216,8 +216,8 @@ A cached maximum is invalidated by reset and every successful indexed write, inc
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 802 | 53 |
-| LMX — функциональный | 745 | 47 |
+| LMX — процедурный | 803 | 53 |
+| LMX — функциональный | 746 | 47 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

@@ -1,5 +1,5 @@
 {
-  "edition": "2026-11-29",
+  "edition": "2026-11-30",
   "source_module": "haskell_comparision/Analogies.hs",
   "source_module_sha256": "000fefaf6e094eb4901fbad0180e53f4dfd904dca339b86670f935bbfdcb958b",
   "scope": "24 independently published Haskell modules, two byte-preserved LMX forms, explicit shared GraphCopy dependency and external fixtures. Analogies.hs remains a legacy guide runner.",
@@ -10,7 +10,7 @@
     "lmx_only": "No Haskell code; no current rows have this status."
   },
   "extraction_policy": "Each foreign_code is the exact complete independent source/haskell/<ID>.hs module. Custom GraphCopy dependency is explicit for both callers; validation/Main.hs is external harness.",
-  "measurement_policy": "No numerical recount was performed. Previous published measurements are retained in validation/published_metrics_before_expansion.json and existing global reports. New Haskell listing metrics are unset until an explicitly requested rebuild.",
+  "measurement_policy": "Full-source metrics were refreshed from the current LMX sources on 2026-11-30; all declarations and Throws are included. Historical execution receipts remain unchanged.",
   "summary": {
     "complete_pair": 9,
     "related_analogy": 15
@@ -1393,39 +1393,39 @@
       "source_ranges": [],
       "contract_notes": "Тот же GraphCopy заносит новый узел в memo до обхода его рёбер, поэтому цикл завершается и сохраняется. Проверяются self==copy, copy/=original и прежнее значение отдельного снимка 3. Снимок не объявляется реализацией LMX-группирующей структуры с собственными ячейками; этот графовый аспект остаётся за пределом модели.",
       "lmx_source": "haskell_comparision/source/lmx/R06b.lm3",
-      "lmx_source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
+      "lmx_source_sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561",
       "pair_ratio_eligible": false,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06b.lm3",
           "contract_id": "root/R06b",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 139,
-            "characters_with_whitespace": 213,
+            "characters": 140,
+            "characters_with_whitespace": 215,
             "nonblank_lines": 10,
-            "utf8_bytes": 213,
-            "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+            "utf8_bytes": 215,
+            "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
           },
-          "source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
+          "source_sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06b.lm3",
           "contract_id": "root/R06b",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 139,
-            "characters_with_whitespace": 213,
+            "characters": 140,
+            "characters_with_whitespace": 215,
             "nonblank_lines": 10,
-            "utf8_bytes": 213,
-            "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+            "utf8_bytes": 215,
+            "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
           },
-          "source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
+          "source_sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }

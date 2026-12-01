@@ -1,6 +1,6 @@
 # Dynamic: полные объявления, чтение и запись в обычные места
 
-Редакция 2026-11-29. Здесь семь конкретных LMX-исходников и одиннадцать нормативных наблюдений. **Production parser, translator и runtime не запускались (NOT_RUN)**. Локальный `doc_examples` содержит зеркала и координаты, а не свидетельство исполнения. Каждый entrypoint — обычный вызов из уже работающего R0/тестового обработчика, не особая точка запуска языка.
+Редакция 2026-11-30. Здесь девять конкретных LMX-исходников и пятнадцать нормативных наблюдений. **Production parser, translator и runtime не запускались (NOT_RUN)**. Локальный `doc_examples` содержит зеркала и координаты, а не свидетельство исполнения. Каждый entrypoint — обычный вызов из уже работающего R0/тестового обработчика, не особая точка запуска языка.
 
 Принимающий `dynamic` разрешает контекстный поиск. Обычные поля caller предоставляют чтение и заполнение собственного места без модификаторов. Непосредственную динамическую запись в выбранное caller-place разрешает `dynamic` у исходного поля, причём только там, где допустима соответствующая обычная лексическая запись. Приём типа, const/immutable, инициализация и время жизни сохраняют прежние правила. Отказ записи не меняет выбранное место, не создаёт копию и не вводит copy-back. Явные пути и явно переданные ссылки сохраняют обычные правила записи без дополнительного source dynamic.
 
@@ -17,12 +17,14 @@
 | [005_lexical_and_default.lm3](005_lexical_and_default.lm3) | Непомеченный получатель лексический; свой default имеет приоритет | 10, 7, 20 |
 | [006_unmarked_missing.lm3](006_unmarked_missing.lm3) | Обычный пустой вход не заполняется от caller | Отказ reached required |
 | [007_source_write_permission.lm3](007_source_write_permission.lm3) | Обычный источник разрешает чтение, но не прямую динамическую запись | 5, Отказ прямой динамической записи |
+| [008_frame_value_binding.lm3](008_frame_value_binding.lm3) | Значение кадра без публикации: связывание, явный actual, общий DATA и LMX-проверка | 77, 7, 1 |
+| [009_uninit_graph_write_rejected.lm3](009_uninit_graph_write_rejected.lm3) | Запись в отсутствующий payload исходного графа | Обычный отказ графовой записи |
 
 [Полная семантика](../../LMX_semantics.ru.md#dynamic-binding); [договор записи](../../LMX_semantics.ru.md#dynamic-write-permission); [формы объявлений](../../TYPE_DECLARATION_FORMS.md#dynamic-computed-type).
 
 ## Связь с сохранением общего DATA
 
-В примерах autofill ниже DATA-owner вызывающего и вызываемого различаются:
+В отдельных примерах autofill ниже DATA-owner вызывающего и вызываемого различаются:
 заполнение собственного формала не делает его алиасом локального места
 CODE вызывающего. Это не означает создание нового DATA при каждом вызове.
 Если нужный DATA-owner уже активен в сохранённом контексте, его места
@@ -32,6 +34,26 @@ CODE вызывающего. Это не означает создание но�
 Собственные CODE-локалы каждого вызова остаются отдельными. Конкретные
 соседние, глубокие, рекурсивные и именованные вызовы — в
 [DATA-frame примерах](../data_frames/README.md).
+
+## Связывание вместо явного actual
+
+Связывание позволяет не писать аргумент в вызове, если его значение уже доступно
+по обычным правилам. В 008 caller объявляет `int: value` без инициализатора,
+а CODE устанавливает `value := 7`. `FrameValueReader\read()` получает это
+значение через принимающий `dynamic`, а `read(value := value)` показывает
+явный эквивалент. Caller для чтения не нужен модификатор. Контрольный
+`LexicalFrameValue\read()` использует общий активный DATA без `dynamic`.
+
+Ни кадровое присваивание, ни передача не создают значения в исходной записи
+графа. Отрицательный 009 специально пытается записать в неё значение и должен
+быть отвергнут. Эти примеры не меняют выбор вызова, приём типов и `required`: в
+читателе 008 проверка `required` находится в достигнутом CODE, после обычного
+заполнения. Пустое поле графа не заменяется фиктивным нулём.
+
+Синхронизация исходников, полных блоков README и локальных копий:
+`python3 -B docs/spec/examples/dynamic_binding/register.py`; проверка — `--check`.
+
+<!-- generated-dynamic-binding-sources:start -->
 
 ## 001_typed_own: Типизированный dynamic-вход остаётся собственным
 
@@ -161,7 +183,7 @@ RunDefaultActual:
 
 ## 006_unmarked_missing: Обычный пустой вход не заполняется от caller
 
-Вызов `RunUnmarkedMissing\run()`: ожидается отказ по обычному договору. Отрицательный случай: x остаётся uninit:int и reached CODE required отказывает. Caller x=21 не спасает обычный вход. Конкретное имя диагностики не выдумывается; это требование к поведению нового договора.
+Вызов `RunUnmarkedMissing\run()`: ожидается "ordinary reached required refuses uninit:int". Отрицательный случай: x остаётся uninit:int и reached CODE required отказывает. Caller x=21 не спасает обычный вход. Конкретное имя диагностики не выдумывается; это требование к поведению нового договора.
 
 ```lmx
 PlainInput:
@@ -182,7 +204,7 @@ RunUnmarkedMissing:
 
 Вызов `RunUnmarkedRead\run()`: ожидается 5. Чтение выбранного caller-place не требует dynamic у source. Принимающее внешнее x разрешает lookup; caller обычный int:x5.
 
-Вызов `RunUnmarkedWrite\run()`: ожидается отказ по обычному договору. Выбрано то же caller-place, но его объявление не dynamic. Прямая динамическая запись отказывает; не разрешается искать дальний источник, создавать копию или делать copy-back. Имя диагностического исключения здесь не выдумывается.
+Вызов `RunUnmarkedWrite\run()`: ожидается "ordinary refusal of direct dynamic write: selected caller source has no dynamic modifier". Выбрано то же caller-place, но его объявление не dynamic. Прямая динамическая запись отказывает; не разрешается искать дальний источник, создавать копию или делать copy-back. Имя диагностического исключения здесь не выдумывается.
 
 ```lmx
 ExternalReadWrite:
@@ -206,4 +228,64 @@ RunUnmarkedWrite:
     run:
         int: x 5
         return: ExternalReadWrite\Worker\write()
+```
+
+## 008_frame_value_binding: Неявный и явный actual используют значение кадра
+
+Вызов `FrameValueCaller\run()`: ожидается 77. Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; required достигается внутри CODE читателя.
+
+Вызов `LexicalFrameValue\run()`: ожидается 7. read и run используют активный DATA LexicalFrameValue. После value:=7 read() читает готовое кадровое значение без actual и без dynamic; исходный граф по-прежнему uninit.
+
+Вызов `BindingChecks\check()`: ожидается 1. Тело check действительно вызывает оба примера и сравнивает 77 и 7, возвращая 0 при несовпадении и 1 после обеих проверок.
+
+```lmx
+FrameValueReader:
+    dynamic: int: value
+    return: int
+    read:
+        required: value
+        return: value
+
+FrameValueCaller:
+    int: value
+    return: int
+    run:
+        value := 7
+        int: bound FrameValueReader\read()
+        int: direct FrameValueReader\read(value := value)
+        return: bound * 10 + direct
+
+LexicalFrameValue:
+    int: value
+    return: int
+    read:
+        required: value
+        return: value
+    run:
+        value := 7
+        return: read()
+
+BindingChecks:
+    return: int
+    check:
+        if: FrameValueCaller\run() != 77
+            return: 0
+        if: LexicalFrameValue\run() != 7
+            return: 0
+        return: 1
+```
+
+## 009_uninit_graph_write_rejected: Изменение кадра не создаёт payload исходного графа
+
+Вызов `UninitializedGraphTarget\refused()`: ожидается "ordinary refusal: write to an uninitialized clean-graph field has no value payload". Кадровое value:=7 допустимо; следующий явный графовый store отклоняется транслятором/интерпретатором. Это не отказ P0, не crash и не timeout. Форма оставлена отрицательным примером, без инициализации исходного value нулём.
+
+```lmx
+# Expected ordinary refusal of the reached graph write, not a P0 syntax error.
+UninitializedGraphTarget:
+    int: value
+    return: int
+    refused:
+        value := 7
+        UninitializedGraphTarget\value := value
+        return: value
 ```

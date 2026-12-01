@@ -246,18 +246,20 @@ Ordinary Structure templates and copy/merge build the correct derived parent. Th
 
 ```lmx
 ArrayViewFields:
-    @: source
-    @: owner
-    @: sourceRegion
-    @: shape
-    @: strides
+    @: source 0
+    @: owner 0
+    @: sourceRegion 0
+    @: shape 0
+    @: strides 0
     int: offset 0
     int: writable 0
     []char: addressUnit "element"
     []char: lifetime "retained"
     []char: reallocation "reject"
-    @: read
+    @: read 0
 ```
+
+The initialized null references belong to this persistent context storage template. They provide ready graph payloads for the builder to replace; the builder's required input declarations remain uninitialized and receive their values in its frame.
 
 This is ordinary DATA. The [complete context builder](TENSOR_EXPRESSIONS.md#view-context) uses merge and actual references; the Array constructor places its result in system parent. Field presence does not implement reading, owner retention or rights checking. The executor must actually consume these fields and call the admitted methods. Missing support is diagnosed rather than advertised as implemented.
 

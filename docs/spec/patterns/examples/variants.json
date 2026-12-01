@@ -1589,13 +1589,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "metrics": {
-            "characters": 139,
-            "characters_with_whitespace": 213,
+            "characters": 140,
+            "characters_with_whitespace": 215,
             "nonblank_lines": 10,
-            "utf8_bytes": 213,
-            "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+            "utf8_bytes": 215,
+            "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -1613,13 +1613,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "metrics": {
-            "characters": 139,
-            "characters_with_whitespace": 213,
+            "characters": 140,
+            "characters_with_whitespace": 215,
             "nonblank_lines": 10,
-            "utf8_bytes": 213,
-            "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+            "utf8_bytes": 215,
+            "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -1637,32 +1637,32 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06b.lm3",
           "contract_id": "root/R06b",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 139,
-            "characters_with_whitespace": 213,
+            "characters": 140,
+            "characters_with_whitespace": 215,
             "nonblank_lines": 10,
-            "utf8_bytes": 213,
-            "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+            "utf8_bytes": 215,
+            "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
           },
           "source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Ring:\n    int: value 3\n    @: self\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
+          "code": "Ring:\n    int: value 3\n    @: self 0\n\nCycleProbe:\n    return: int\n    run:\n        Ring\\self := Ring\n        @: copied (copy(Ring))\n        copied\\self\\value := 8\n        return: copied\\self\\value * 10 + Ring\\value\n",
           "source_file": "haskell_comparision/source/lmx/R06b.lm3",
           "contract_id": "root/R06b",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 139,
-            "characters_with_whitespace": 213,
+            "characters": 140,
+            "characters_with_whitespace": 215,
             "nonblank_lines": 10,
-            "utf8_bytes": 213,
-            "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+            "utf8_bytes": 215,
+            "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
           },
           "source_sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4",
           "measurement_status": "CURRENT_FULL_SOURCE",

@@ -47,7 +47,7 @@ Complete canonical source files for the entry and its LMX dependencies:
 - [sequences.lmx](../../LMX_Fn_Receivers/src/sequences.lmx)
 - [sequences_core.lmx](../../LMX_Fn_Receivers/src/sequences_core.lmx)
 
-The reachable roots are: `FxIndices`, `FxInputPolicy`, `FxOwnPolicy`, `FxBuild`, `FxCaptureFailures`, `FxThrows`, `FxSeqInfo`, `FxSeqAllocate`, `FxSeqRead`, `FxSeqSize`, `FxSeqConcat`, `FxAppend`, `FxFailures`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxOne`, `FxRecordConstructor`, `FxRecordAdapterState`, `FxPreparedOperands`, `FxRecordOperands`, `FxTypeTokens`, `FxRecordAdapter`, `FxCaptureOne`, `FxCapturePrefix`, `FxFrameAttempt`, `FxFrameApply`, `FxForwardEngine`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxPrefixPolicy`, `FxSignatures`, `FxEngineState`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxFullPolicy`, `FxPredicateEngine`, `FxPredicateState`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxFailureFilter`, `FxStageFailures`, `FxWrap`, `FxPartial`.
+The reachable roots are: `FxPreparedOperands`, `FxRecordOperands`, `FxIndices`, `FxInputPolicy`, `FxOwnPolicy`, `FxBuild`, `FxCaptureFailures`, `FxThrows`, `FxSeqInfo`, `FxSeqAllocate`, `FxSeqRead`, `FxSeqSize`, `FxSeqConcat`, `FxAppend`, `FxFailures`, `FxConcat`, `FxSeqReverse`, `FxFormat`, `FxDecimal`, `FxLabels`, `FxOne`, `FxRecordConstructor`, `FxRecordAdapterState`, `FxTypeTokens`, `FxRecordAdapter`, `FxCaptureOne`, `FxCapturePrefix`, `FxFrameAttempt`, `FxFrameApply`, `FxForwardEngine`, `FxSeqBounds`, `FxSeqSlice`, `FxSlice`, `FxSourcePolicy`, `FxPrefixPolicy`, `FxSignatures`, `FxEngineState`, `FxTry`, `FxApply`, `FxEqualityTypes`, `FxBooleanToken`, `FxFullPolicy`, `FxPredicateEngine`, `FxPredicateState`, `FxPredicate`, `FxSeqPredicate`, `FxTwo`, `FxValueSame`, `FxSequenceDifference`, `FxEqualFields`, `FxFailureFilter`, `FxStageFailures`, `FxWrap`, `FxPartial`.
 These shared definitions are kept once in the canonical source package rather than copied into every comparison. Their full bodies remain available by the links above and in [LMX_Receivers.lmx](../../LMX_Fn_Receivers/LMX_Receivers.lmx).
 
 The kernel-provider boundary is explicit in [KERNEL_REQUIREMENTS.md](../../LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The declaration/body bridge and ownership contract are detailed in [CORE_EXAMPLE_HELPERS.md](../../LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md). A linked integration requirement is not a claim that its native implementation has already run.
@@ -97,7 +97,7 @@ capture binary first = \second -> binary first second
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 480 | 17 | 651 |
-| All reachable LMX source roots, counted once | 15419 | 824 | 23389 |
+| All reachable LMX source roots, counted once | 15678 | 829 | 23714 |
 | Complete Haskell comparison module | 699 | 17 | 847 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

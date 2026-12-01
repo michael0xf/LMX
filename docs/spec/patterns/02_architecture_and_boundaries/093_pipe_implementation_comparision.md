@@ -24,11 +24,12 @@ FxPipe:
     return: @
     pipe:
         throws: copy(FxThrows\call) FxArity ReceiverIndex
-        FxSeqInfo\get(stages)
+        @: heldStages stages
+        FxSeqInfo\get(heldStages)
         @: current value
         int: i 0
-        while: i < length(stages)
-            @: stage \FxSeqRead\read(stages; i)
+        while: i < length(heldStages)
+            @: stage \FxSeqRead\read(heldStages; i)
             @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
@@ -88,7 +89,7 @@ func Apply(value int, stages ...func(int) int) int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 359 | 18 |
+| LMX | 389 | 19 |
 | Java | 215 | 8 |
 | Go | 111 | 5 |
 

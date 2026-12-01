@@ -356,10 +356,7 @@ C99Typed_capi_9210f89c0c483df3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_9210f89c0c483df3(request := request)
 
@@ -372,10 +369,7 @@ C99Typed_capi_77e21fd890345d6b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tab
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_tab; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_77e21fd890345d6b(request := request)
 
@@ -387,9 +381,7 @@ C99Typed_capi_9f74ed88731bde31:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arr
+        @: argumentsVector (copy(()); arg_arr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_9f74ed88731bde31(request := request)
 
@@ -401,9 +393,7 @@ C99Typed_capi_6bac848a8e56de2f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arr
+        @: argumentsVector (copy(()); arg_arr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_6bac848a8e56de2f(request := request)
 
@@ -415,9 +405,7 @@ C99Typed_capi_f17a05b71ce615c8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arr
+        @: argumentsVector (copy(()); arg_arr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_f17a05b71ce615c8(request := request)
 
@@ -429,9 +417,7 @@ C99Typed_capi_637e536d5d965baf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arr
+        @: argumentsVector (copy(()); arg_arr)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_637e536d5d965baf(request := request)
 
@@ -444,10 +430,7 @@ C99Typed_capi_b4e770b49faa2f07:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_b4e770b49faa2f07(request := request)
 
@@ -460,10 +443,7 @@ C99Typed_capi_ea0cd8ac819a0185:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_arr; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_ea0cd8ac819a0185(request := request)
 
@@ -476,10 +456,7 @@ C99Typed_capi_f21c5d51df147b8d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_f21c5d51df147b8d(request := request)
 
@@ -492,10 +469,7 @@ C99Typed_capi_730875c89f027077:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_arr; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_730875c89f027077(request := request)
 
@@ -507,9 +481,7 @@ C99Typed_capi_7a6fd6cc0cb8d1f7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tab
+        @: argumentsVector (copy(()); arg_tab)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_7a6fd6cc0cb8d1f7(request := request)
 
@@ -522,10 +494,7 @@ C99Typed_capi_4374b2a1f03ccada:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_4374b2a1f03ccada(request := request)
 
@@ -538,10 +507,7 @@ C99Typed_capi_bb64740d2b42fc09:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_arr; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_bb64740d2b42fc09(request := request)
 
@@ -554,10 +520,7 @@ C99Typed_capi_59e49fa8ca06d773:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tab
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_tab; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_59e49fa8ca06d773(request := request)
 
@@ -570,10 +533,7 @@ C99Typed_capi_013ef6d12a9986db:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tab
-        argumentsVector[1] := arg_keyidx
+        @: argumentsVector (copy(()); arg_tab; arg_keyidx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_013ef6d12a9986db(request := request)
 
@@ -587,11 +547,7 @@ C99Typed_capi_e9da4580c34079bf:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_conf
-        argumentsVector[1] := arg_errbuf
-        argumentsVector[2] := arg_errbufsz
+        @: argumentsVector (copy(()); arg_conf; arg_errbuf; arg_errbufsz)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_documents_tomlc99\capi_e9da4580c34079bf(request := request)
 
@@ -605,11 +561,7 @@ C99Typed_capi_a7e2c8a4373ace87:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_fp
-        argumentsVector[1] := arg_errbuf
-        argumentsVector[2] := arg_errbufsz
+        @: argumentsVector (copy(()); arg_fp; arg_errbuf; arg_errbufsz)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_documents_tomlc99\capi_a7e2c8a4373ace87(request := request)
 
@@ -622,10 +574,7 @@ C99Typed_capi_ac66702396f1ee0a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_ac66702396f1ee0a(request := request)
 
@@ -638,10 +587,7 @@ C99Typed_capi_84c69666f59c6af0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tab
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_tab; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_84c69666f59c6af0(request := request)
 
@@ -654,10 +600,7 @@ C99Typed_capi_e50847cc2583c521:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_s
-        argumentsVector[1] := arg_ret
+        @: argumentsVector (copy(()); arg_s; arg_ret)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_e50847cc2583c521(request := request)
 
@@ -670,10 +613,7 @@ C99Typed_capi_3b2dc3718998dc4e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_s
-        argumentsVector[1] := arg_ret
+        @: argumentsVector (copy(()); arg_s; arg_ret)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_3b2dc3718998dc4e(request := request)
 
@@ -688,12 +628,7 @@ C99Typed_capi_8568099e3eb2b62c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_s
-        argumentsVector[1] := arg_ret
-        argumentsVector[2] := arg_buf
-        argumentsVector[3] := arg_buflen
+        @: argumentsVector (copy(()); arg_s; arg_ret; arg_buf; arg_buflen)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_documents_tomlc99\capi_8568099e3eb2b62c(request := request)
 
@@ -706,10 +641,7 @@ C99Typed_capi_aa4ef7b1d4a1edb2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_s
-        argumentsVector[1] := arg_ret
+        @: argumentsVector (copy(()); arg_s; arg_ret)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_aa4ef7b1d4a1edb2(request := request)
 
@@ -722,10 +654,7 @@ C99Typed_capi_67f34b1f9c2c77e8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_s
-        argumentsVector[1] := arg_ret
+        @: argumentsVector (copy(()); arg_s; arg_ret)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_67f34b1f9c2c77e8(request := request)
 
@@ -738,10 +667,7 @@ C99Typed_capi_27222b4a885694a1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_s
-        argumentsVector[1] := arg_ret
+        @: argumentsVector (copy(()); arg_s; arg_ret)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_27222b4a885694a1(request := request)
 
@@ -754,10 +680,7 @@ C99Typed_capi_6addb3a4df304d5a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_xxmalloc
-        argumentsVector[1] := arg_xxfree
+        @: argumentsVector (copy(()); arg_xxmalloc; arg_xxfree)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_6addb3a4df304d5a(request := request)
 
@@ -770,10 +693,7 @@ C99Typed_capi_01b0211771c2d7b3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_01b0211771c2d7b3(request := request)
 
@@ -786,10 +706,7 @@ C99Typed_capi_0094f31730766ec6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_arr; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_0094f31730766ec6(request := request)
 
@@ -802,10 +719,7 @@ C99Typed_capi_84c3a3ce64cc9632:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_84c3a3ce64cc9632(request := request)
 
@@ -818,10 +732,7 @@ C99Typed_capi_75f98c4e30a945af:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tab
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_tab; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_75f98c4e30a945af(request := request)
 
@@ -833,9 +744,7 @@ C99Typed_capi_1161bfb9f7724054:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tab
+        @: argumentsVector (copy(()); arg_tab)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_1161bfb9f7724054(request := request)
 
@@ -847,9 +756,7 @@ C99Typed_capi_68b9cbed05e47c9a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tab
+        @: argumentsVector (copy(()); arg_tab)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_68b9cbed05e47c9a(request := request)
 
@@ -861,9 +768,7 @@ C99Typed_capi_378a55c6d3ed52a8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tab
+        @: argumentsVector (copy(()); arg_tab)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_378a55c6d3ed52a8(request := request)
 
@@ -875,9 +780,7 @@ C99Typed_capi_0eade40fe32480b6:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tab
+        @: argumentsVector (copy(()); arg_tab)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_tomlc99\capi_0eade40fe32480b6(request := request)
 
@@ -890,10 +793,7 @@ C99Typed_capi_c38484a05faf165c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_idx
+        @: argumentsVector (copy(()); arg_arr; arg_idx)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_c38484a05faf165c(request := request)
 
@@ -906,10 +806,7 @@ C99Typed_capi_17a10be1d9259004:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arr
-        argumentsVector[1] := arg_key
+        @: argumentsVector (copy(()); arg_arr; arg_key)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_17a10be1d9259004(request := request)
 
@@ -922,10 +819,7 @@ C99Typed_capi_47901208b90c119c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_code
-        argumentsVector[1] := arg_buf
+        @: argumentsVector (copy(()); arg_code; arg_buf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_tomlc99\capi_47901208b90c119c(request := request)
 
@@ -939,10 +833,6 @@ C99Typed_capi_d2ce916e8e035c7e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_orig
-        argumentsVector[1] := arg_len
-        argumentsVector[2] := arg_ret
+        @: argumentsVector (copy(()); arg_orig; arg_len; arg_ret)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_documents_tomlc99\capi_d2ce916e8e035c7e(request := request)

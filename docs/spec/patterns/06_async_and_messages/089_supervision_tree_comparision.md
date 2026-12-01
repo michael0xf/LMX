@@ -18,7 +18,7 @@ SupervisorMessage:
     int: restarts 0
     @: template
     @: lifecycle
-    @: child
+    @: child 0
     stopped:
         if: failed = 0
             return
@@ -83,7 +83,7 @@ LMX использует штатное отношение прямого род
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 204 | 14 |
+| LMX | 205 | 14 |
 | Go | 181 | 10 |
 | Erlang | 269 | 6 |
 

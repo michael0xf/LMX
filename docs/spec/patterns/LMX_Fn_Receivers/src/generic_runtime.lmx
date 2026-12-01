@@ -1,5 +1,5 @@
 # ОБЩИЙ ТИПИЗИРОВАННЫЙ ПРОТОКОЛ ЗНАЧЕНИЙ.
-# Ссылка указывает на запись {type,payload}, а не на сам payload.
+# Ссылка указывает на значение; TypeRef хранится непосредственно перед ним.
 # Structure / Array<@> хранит такие ссылки. Вектор (5; "x") содержит
 # int- и string-записи, а не дополнительные @-обёртки над этими записями.
 # Плотный Array<T> остаётся отдельным значением; не reinterpret_cast массива.
@@ -90,12 +90,15 @@ FxWrap:
         @: state (copy(FxEngineState))
         state\engine := engine
         state\payload := payload
-        []char: text "@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"
+        []char: exitText
         if: info\hasResult != 0
-            text := FxConcat\concat(text; "return: \\fx_answer\n")
+            exitText := "return: \\fx_answer\n"
         else:
-            text := FxConcat\concat(text; "return\n")
-        text := FxConcat\concat(text; "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n")
+            exitText := "return\n"
+        []char: text FxConcat\concat(
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
+            "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
+        )
         @: engineInfo FxKernel\signature(subject := engine)
         @: escapingEngine FxFailureFilter\without(engineInfo\throws; "FxCallFailure")
         @: allFailures FxFailures\union(failures; FxStageFailures\names())

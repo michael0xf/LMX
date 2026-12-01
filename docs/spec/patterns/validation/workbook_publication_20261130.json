@@ -2,7 +2,7 @@
   "edition": "2026-11-30",
   "engine": "@oai/artifact-tool",
   "source": "PUBLICATION_DATA.json",
-  "source_sha256": "51fc0e41071f4d3d20cf5f867be2f39befac2c75681dd6445f21708406378649",
+  "source_sha256": "4fe3df99fa7f84c26e03968ef2c8273450ebf731564e9c3367d8b75236a2f226",
   "files": [
     {
       "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.xlsx",
@@ -217,21 +217,22 @@
     },
     {
       "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.xlsx",
-      "sha256": "436d0509162c69a9da0c5e3c476f6e49bab1ede78b91c61e914431bc9ab9f1d2",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
+      "sha256": "f4717c4213afc875f3059e066c67db04d11f3a64702288327dd9f0207bb6dc7a",
+      "generation_receipt": "validation/workbook_publication_20261130.json",
+      "generation_edition": "2026-11-30",
       "checked_cells": 72,
       "formula_totals": 0,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:F37",
-          "file": "02_architecture_and_boundaries__LMX_Comparison_02_architecture_and_boundaries_Сравнение.png"
+          "file": "02_architecture_and_boundaries__LMX_Comparison_02_architecture_and_boundaries_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -563,21 +564,22 @@
     },
     {
       "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.xlsx",
-      "sha256": "5f5a40e27d248f27441567311b934f5fbe70fd01c5538b21404005dd9d2ff46c",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
+      "sha256": "493b5161174955e14913390942dff9577263ce6ef49a87c30dbbb882bb364ee2",
+      "generation_receipt": "validation/workbook_publication_20261130.json",
+      "generation_edition": "2026-11-30",
       "checked_cells": 132,
       "formula_totals": 0,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:F51",
-          "file": "03_domain_and_persistence__LMX_Comparison_03_domain_and_persistence_Сравнение.png"
+          "file": "03_domain_and_persistence__LMX_Comparison_03_domain_and_persistence_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -1104,7 +1106,7 @@
             "E26"
           ],
           "expected_winners": [
-            "C26"
+            "D26"
           ],
           "rules": [
             {
@@ -1444,21 +1446,22 @@
     },
     {
       "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.xlsx",
-      "sha256": "a206462a20473ce63da115921f8263259bac3a3a995eddd8b1faa24220e87014",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
+      "sha256": "0fc01c80336ae2a7d8a9e102c62e3ac3e4c6ac582e359adfcf68381741d4ebcf",
+      "generation_receipt": "validation/workbook_publication_20261130.json",
+      "generation_edition": "2026-11-30",
       "checked_cells": 84,
       "formula_totals": 0,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:F39",
-          "file": "05_cloud_and_resilience__LMX_Comparison_05_cloud_and_resilience_Сравнение.png"
+          "file": "05_cloud_and_resilience__LMX_Comparison_05_cloud_and_resilience_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -1844,21 +1847,22 @@
     },
     {
       "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.xlsx",
-      "sha256": "5c11d7a1f7dcd1cdbdeae38336b308349d0cdd1dfdfc06e29f674a85cc598485",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
+      "sha256": "326141a34e557485fa1cb5ea66ec7de333d29b25c0009b73bd3c38a746baf895",
+      "generation_receipt": "validation/workbook_publication_20261130.json",
+      "generation_edition": "2026-11-30",
       "checked_cells": 90,
       "formula_totals": 0,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:F39",
-          "file": "06_async_and_messages__LMX_Comparison_06_async_and_messages_Сравнение.png"
+          "file": "06_async_and_messages__LMX_Comparison_06_async_and_messages_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -2747,21 +2751,22 @@
     },
     {
       "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.xlsx",
-      "sha256": "50fa696c575901486beeec390168d5f540b089d66e01e44c49fcc0717863c1ea",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
+      "sha256": "79efd7ec14194d790a27b818b16d0c45d279d9d4c786bf5499768282ed59bcdd",
+      "generation_receipt": "validation/workbook_publication_20261130.json",
+      "generation_edition": "2026-11-30",
       "checked_cells": 24,
       "formula_totals": 0,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:H30",
-          "file": "11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns_Сравнение.png"
+          "file": "11_state_and_simulation_patterns__LMX_Comparison_11_state_and_simulation_patterns_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -2865,21 +2870,22 @@
     },
     {
       "file": "LMX_Comparison_2026-11-20.xlsx",
-      "sha256": "ae3334c733d371b224b15f5d495d2059061783a501d50165839e7d40a667cd98",
-      "generation_receipt": "validation/workbook_publication_20261129.json",
-      "generation_edition": "2026-11-29",
+      "sha256": "26ea2c1a9d2f41405ddc3bb952d979c38d75ba55044de8b96ce5a6a14247ef3e",
+      "generation_receipt": "validation/workbook_publication_20261130.json",
+      "generation_edition": "2026-11-30",
       "checked_cells": 100,
       "formula_totals": 8,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:J26",
-          "file": "LMX_Comparison_2026-11-20_Сравнение.png"
+          "file": "LMX_Comparison_2026-11-20_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -3741,21 +3747,22 @@
     },
     {
       "file": "10_algorithms/LMX_Comparison_10_algorithms.xlsx",
-      "sha256": "1ea259ffc3501f8de04adc1c52292dc1b0d69d9587b27e7959e0dc4cd4dc5a3d",
+      "sha256": "c0222da21049449b0ec5634a3b142e66456545d66ecc1432c294105aa60f22d4",
       "generation_receipt": "validation/workbook_publication_20261130.json",
       "generation_edition": "2026-11-30",
       "checked_cells": 48,
       "formula_totals": 0,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Сравнение"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Сравнение",
-          "range": "A1:H33",
-          "file": "10_algorithms__LMX_Comparison_10_algorithms_Сравнение.png"
+          "file": "10_algorithms__LMX_Comparison_10_algorithms_Сравнение_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -4497,12 +4504,11 @@
     },
     {
       "file": "examples/STATISTICS.xlsx",
-      "sha256": "5a91fe4136f8d5dd139f4aeabcf618f480319c483e0ffb0f784e81e8a12f85bb",
+      "sha256": "a0d397fd6662059298bc0a7546d75fe05bcc5b903a44a3c3045ee56163f1031a",
       "generation_receipt": "validation/workbook_publication_20261130.json",
       "generation_edition": "2026-11-30",
       "checked_cells": 738,
       "formula_totals": 12,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Обзор",
@@ -4512,36 +4518,25 @@
         "Реализации",
         "SBCL"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Обзор",
-          "range": "A1:F28",
-          "file": "examples__STATISTICS_Обзор.png"
+          "file": "examples__STATISTICS_Обзор_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Haskell",
-          "range": "A1:F49",
-          "file": "examples__STATISTICS_Haskell.png"
+          "file": "examples__STATISTICS_Haskell_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Julia",
-          "range": "A1:F52",
-          "file": "examples__STATISTICS_Julia.png"
+          "file": "examples__STATISTICS_Perl_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Perl",
-          "range": "A1:F49",
-          "file": "examples__STATISTICS_Perl.png"
-        },
-        {
-          "sheet": "Реализации",
-          "range": "A1:D43",
-          "file": "examples__STATISTICS_Реализации.png"
-        },
-        {
-          "sheet": "SBCL",
-          "range": "A1:F49",
-          "file": "examples__STATISTICS_SBCL.png"
+          "file": "examples__STATISTICS_Реализации_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -7540,27 +7535,27 @@
     },
     {
       "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
-      "sha256": "bdccf124ed0abdb15b361daa368402e5ebf05a9c30037c97f60fc52cb3f0b047",
+      "sha256": "37a294f20f925872d6f96dfea2ad20c97bad057b3e20500c1dc97cb59cae2bfd",
       "generation_receipt": "validation/workbook_publication_20261130.json",
       "generation_edition": "2026-11-30",
       "checked_cells": 178,
       "formula_totals": 3,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Примеры",
         "Реализации"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Примеры",
-          "range": "A1:F49",
-          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Примеры.png"
+          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Примеры_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Реализации",
-          "range": "A1:D26",
-          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Реализации.png"
+          "file": "examples__haskell_comparision__LMX_Comparison_Haskell_Реализации_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -8868,27 +8863,27 @@
     },
     {
       "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
-      "sha256": "79ff4d77738e359d0523ab17505c720a6442e3d8e8cf1eb388c99a2fddc43dfe",
+      "sha256": "0b3b94fa7ec6e27a6875de3fb95a78a2359c318dbd171e06fae2563b9c45f4af",
       "generation_receipt": "validation/workbook_publication_20261130.json",
       "generation_edition": "2026-11-30",
       "checked_cells": 178,
       "formula_totals": 3,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Примеры",
         "Реализации"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Примеры",
-          "range": "A1:F49",
-          "file": "examples__perl_comparison__LMX_Comparison_Perl_Примеры.png"
+          "file": "examples__perl_comparison__LMX_Comparison_Perl_Примеры_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Реализации",
-          "range": "A1:D26",
-          "file": "examples__perl_comparison__LMX_Comparison_Perl_Реализации.png"
+          "file": "examples__perl_comparison__LMX_Comparison_Perl_Реализации_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -10535,12 +10530,11 @@
     },
     {
       "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
-      "sha256": "5a91fe4136f8d5dd139f4aeabcf618f480319c483e0ffb0f784e81e8a12f85bb",
+      "sha256": "a0d397fd6662059298bc0a7546d75fe05bcc5b903a44a3c3045ee56163f1031a",
       "generation_receipt": "validation/workbook_publication_20261130.json",
       "generation_edition": "2026-11-30",
       "checked_cells": 738,
       "formula_totals": 12,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Обзор",
@@ -10550,36 +10544,25 @@
         "Реализации",
         "SBCL"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Обзор",
-          "range": "A1:F28",
-          "file": "examples__STATISTICS_Обзор.png"
+          "file": "examples__STATISTICS_Обзор_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Haskell",
-          "range": "A1:F49",
-          "file": "examples__STATISTICS_Haskell.png"
+          "file": "examples__STATISTICS_Haskell_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Julia",
-          "range": "A1:F52",
-          "file": "examples__STATISTICS_Julia.png"
+          "file": "examples__STATISTICS_Perl_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Perl",
-          "range": "A1:F49",
-          "file": "examples__STATISTICS_Perl.png"
-        },
-        {
-          "sheet": "Реализации",
-          "range": "A1:D43",
-          "file": "examples__STATISTICS_Реализации.png"
-        },
-        {
-          "sheet": "SBCL",
-          "range": "A1:F49",
-          "file": "examples__STATISTICS_SBCL.png"
+          "file": "examples__STATISTICS_Реализации_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -13869,12 +13852,11 @@
     },
     {
       "file": "STATISTICS_2026-11-22.xlsx",
-      "sha256": "b38d73a4100a3fe62464c9f88d289cfe99e4c734bd9291f92b1424d52e007c23",
+      "sha256": "3d058bea535da632e4efcdf12c1eae86488e0aac7f00bf8b6f33faecc40247c0",
       "generation_receipt": "validation/workbook_publication_20261130.json",
       "generation_edition": "2026-11-30",
       "checked_cells": 520,
       "formula_totals": 7,
-      "recalculation_change_restore": true,
       "formula_errors": 0,
       "sheets": [
         "Группы",
@@ -13882,26 +13864,25 @@
         "GoF",
         "Варианты"
       ],
+      "recalculated": true,
+      "native_excel_execution": "NOT_RUN",
+      "update_scope": "Existing workbooks imported with @oai/artifact-tool; only changed numeric count cells edited; formulas recalculated; exported values, caches, rules, and minima checked against current model.",
       "renders": [
         {
-          "sheet": "Группы",
-          "range": "A1:J56",
-          "file": "STATISTICS_2026-11-22_Группы.png"
+          "file": "STATISTICS_2026-11-22_Группы_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Примеры",
-          "range": "A1:F49",
-          "file": "STATISTICS_2026-11-22_Примеры.png"
+          "file": "STATISTICS_2026-11-22_Примеры_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "GoF",
-          "range": "A1:I17",
-          "file": "STATISTICS_2026-11-22_GoF.png"
+          "file": "STATISTICS_2026-11-22_GoF_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         },
         {
-          "sheet": "Варианты",
-          "range": "A1:E45",
-          "file": "STATISTICS_2026-11-22_Варианты.png"
+          "file": "STATISTICS_2026-11-22_Варианты_edit.png",
+          "scope": "A1 through row 20, affected sheets"
         }
       ],
       "comparison_groups": [
@@ -15617,5 +15598,6 @@
     }
   ],
   "visual_review": "separate rendered-sheet inspection",
-  "lmx_runtime_execution": "NOT_RUN"
+  "lmx_runtime_execution": "NOT_RUN",
+  "update_scope": "Graph storage initializer migration: 60 literal numeric cells updated in 11 primary workbooks, with one byte-identical mirror; no layout or sheet-structure changes."
 }

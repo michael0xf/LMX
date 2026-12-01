@@ -39,9 +39,9 @@ O(V+E) времени в худшем случае, O(V) дополнитель�
 
 ```lmx
 BfsState:
-    @: graph
-    @: distance
-    @: queue
+    @: graph 0
+    @: distance 0
+    @: queue 0
     int: head 0
     int: tail 1
     int: nextDistance 0
@@ -202,8 +202,8 @@ final class BreadthFirstExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1197 | 62 |
-| LMX — функциональный | 1346 | 65 |
+| LMX — процедурный | 1200 | 62 |
+| LMX — функциональный | 1349 | 65 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 

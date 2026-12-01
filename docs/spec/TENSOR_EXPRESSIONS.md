@@ -1536,19 +1536,21 @@ TypeRef продолжает обозначать тип. Параметры к�
 
 Ниже **целевой библиотечный код, статус NOT_RUN**. Он следует уже используемым приёмам `FxRangeProfile`/`FxForms`: DATA-шаблон, `copy`/`merge`, фактические ссылки на методы, назначаемые после построения. Он не объявляет готовым новый backend и не вводит системные функции.
 
+`ArrayViewFields` описывает хранимый объект контекста: его ссылочные поля имеют готовые нулевые payload, которые затем заменяет построитель. Обязательные входы `ArrayViewContext` остаются без инициализаторов и получают значения в кадре через обычную передачу аргументов. Запись результата в готовый объект не публикует эти входные переменные в их исходные неинициализированные записи.
+
 ```lmx
 ArrayViewFields:
-    @: source
-    @: owner
-    @: sourceRegion
-    @: shape
-    @: strides
+    @: source 0
+    @: owner 0
+    @: sourceRegion 0
+    @: shape 0
+    @: strides 0
     int: offset 0
     int: writable 0
     []char: addressUnit "element"
     []char: lifetime "retained"
     []char: reallocation "reject"
-    @: read
+    @: read 0
 
 ArrayViewContext:
     @: baseParent

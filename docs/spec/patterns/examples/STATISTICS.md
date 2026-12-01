@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | Haskell | 24 | 9 | 2576 | <span style="color:#176233"><u>2128</u></span> | 2794 |
 | Julia | 27 | 27 | 10104 | 5190 | <span style="color:#176233"><u>2752</u></span> |
-| Perl | 24 | 24 | 10967 | 6230 | <span style="color:#176233"><u>3963</u></span> |
+| Perl | 24 | 24 | 10967 | 6281 | <span style="color:#176233"><u>3963</u></span> |
 | Common Lisp (SBCL) | 24 | 23 | 6478 | 5744 | <span style="color:#176233"><u>4411</u></span> |
 
 Разные наборы не образуют общий рейтинг языков. Для каждой полной пары показаны оба стиля LMX.
@@ -41,7 +41,7 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | R03 | Imported parent identity versus copied parent identity | 226 | 226 | 568 | Аналогия |
 | R04 | Computed initializer, local write and repeated activation | 383 | 383 | 514 | Аналогия |
 | R06a | Graph copy preserving shared targets | 189 | 189 | 909 | Аналогия |
-| R06b | Graph copy preserving a cycle | 139 | 139 | 911 | Аналогия |
+| R06b | Graph copy preserving a cycle | 140 | 140 | 911 | Аналогия |
 | R07 | User operand and preserved computation | 159 | 159 | 217 | Аналогия |
 | R09 | Uninitialized payload and local versus graph write | 189 | 189 | 454 | Аналогия |
 | A01 | Shared structural slots and replacement field identity | 126 | 126 | 486 | Аналогия |
@@ -127,14 +127,14 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | P15 | Отбор допустимых имён и число отклонений | 669 | 343 | <span style="color:#176233"><u>154</u></span> | Полная пара |
 | P16 | Именованные группы с явным отсутствием | 549 | 442 | <span style="color:#176233"><u>144</u></span> | Полная пара |
 | P17 | Слова журнала с порогом длины | 577 | 471 | <span style="color:#176233"><u>182</u></span> | Полная пара |
-| P18 | Буквальная замена с отчётом о числе изменений | 488 | 443 | <span style="color:#176233"><u>155</u></span> | Полная пара |
+| P18 | Буквальная замена с отчётом о числе изменений | 488 | 494 | <span style="color:#176233"><u>155</u></span> | Полная пара |
 | P19 | Вычисляемая замена с сохранением ширины | 390 | 304 | <span style="color:#176233"><u>88</u></span> | Полная пара |
 | P20 | Исправление повторённого слова в списке строк | 724 | 526 | <span style="color:#176233"><u>153</u></span> | Полная пара |
 | P21 | Обратная комплементарная последовательность ДНК | 286 | 131 | <span style="color:#176233"><u>90</u></span> | Полная пара |
 | P22 | Независимые замыкания со своим счётчиком | 522 | 290 | <span style="color:#176233"><u>224</u></span> | Полная пара |
 | P23 | Ленивый итератор, в котором ноль не означает конец | 373 | 247 | <span style="color:#176233"><u>242</u></span> | Полная пара |
 | P24 | Освобождение ресурса при успехе и исключении | 800 | 678 | <span style="color:#176233"><u>365</u></span> | Полная пара |
-| Итого | — | 10967 | 6230 | <span style="color:#176233"><u>3963</u></span> | — |
+| Итого | — | 10967 | 6281 | <span style="color:#176233"><u>3963</u></span> | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -160,7 +160,7 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | Perl / PI04 | Группировка с произвольным ключом | 737 | <span style="color:#176233"><u>568</u></span> |
 | Perl / PI05 | Композиция записей и копирование data-графа | <span style="color:#176233"><u>71</u></span> | 1002 |
 | Perl / PI06 | Полный синхронный bracket | <span style="color:#176233"><u>403</u></span> | 454 |
-| Perl / PI07 | Построение шаблонов и операции над regex-движком | 9319 | <span style="color:#176233"><u>3999</u></span> |
+| Perl / PI07 | Построение шаблонов и операции над regex-движком | 9467 | <span style="color:#176233"><u>3999</u></span> |
 | Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 2534 | <span style="color:#176233"><u>1503</u></span> |
 | Common Lisp (SBCL) / SI02 | Короткие предикаты, первый индекс и запись значения | 1554 | <span style="color:#176233"><u>674</u></span> |
 | Common Lisp (SBCL) / SI03 | Устойчивая сортировка и первые уникальные элементы | 1655 | <span style="color:#176233"><u>1218</u></span> |
@@ -168,9 +168,9 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 480 | <span style="color:#176233"><u>454</u></span> |
 | Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1116 | <span style="color:#176233"><u>508</u></span> |
 | Haskell / H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| Haskell / H03 | partial | 15419 | <span style="color:#176233"><u>699</u></span> |
-| Haskell / H06 | compose | 13603 | <span style="color:#176233"><u>389</u></span> |
-| Haskell / H07 | lazy, once | 13826 | <span style="color:#176233"><u>1309</u></span> |
+| Haskell / H03 | partial | 15678 | <span style="color:#176233"><u>699</u></span> |
+| Haskell / H06 | compose | 13825 | <span style="color:#176233"><u>389</u></span> |
+| Haskell / H07 | lazy, once | 14048 | <span style="color:#176233"><u>1309</u></span> |
 | Haskell / H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
 | Haskell / V02 | between | <span style="color:#176233"><u>251</u></span> | 315 |
 | Haskell / R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |

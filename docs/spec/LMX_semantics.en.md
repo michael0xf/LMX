@@ -2401,6 +2401,15 @@ The overlay resolves names in an activation without merging or rewriting the sou
 
 In both an own place and a transparent caller place, `x` retains its actual type `T`. Native transport may pass a hidden address, but `x` does not thereby become `@T`; `x`, `x := value` and `@x` act on the selected ordinary place. Explicit arguments, ready defaults and initializer descriptions keep their existing priority. Receiving permission alone does not convert an own value into an alias or an alias into a copy. Implicit dynamic filling follows [declaration selection](#declaration-selection); it cannot rescue a rejected candidate.
 
+<a id="binding-omitted-actual"></a>
+#### Binding can supply an omitted argument
+
+**Binding removes the need to pass an argument explicitly when the ordinary rules already provide its source.** This describes the existing call mechanism, not a new call form. A method using an active lexical DATA place can read its current frame value without an actual and without `dynamic`. For a value from another caller namespace, the receiving declaration must permit dynamic binding. The caller needs no modifier merely to supply that value.
+
+In particular, a source declaration `int: value` may remain uninitialized in the clean graph while `value := 7` establishes its value in the active frame. An allowed binding can use that frame value, just as an explicit `read(value := value)` can pass it. Neither route publishes the frame variable into its source record. The graph record still has `uninit:int` and no value payload, so an explicit write to that uninitialized graph field remains invalid.
+
+Each call still performs ordinary selection, binding, admission and applicable `required` checks. Binding does not rescue a rejected candidate, replace an already established own source, create a caller-place alias merely by filling an own formal, or add copy-back. The [paired LMX example and check](examples/dynamic_binding/008_frame_value_binding.lm3) compare omitted and explicit actuals and include an unmarked lexical-DATA control. Its `required` check is in the reached reader CODE, after ordinary filling. A [separate negative source](examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) requires refusal of writing the uninitialized graph field; it is not a syntax-error fixture.
+
 <a id="binding-autofill"></a>
 #### An own declared place: explicit actual, own default, then opted-in autofill
 

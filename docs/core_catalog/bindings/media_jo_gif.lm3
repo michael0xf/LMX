@@ -40,9 +40,7 @@ C99Typed_capi_b51b879aeb0dccae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_gif
+        @: argumentsVector (copy(()); arg_gif)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_media_jo_gif\capi_b51b879aeb0dccae(request := request)
 
@@ -57,12 +55,7 @@ C99Typed_capi_d0152a072505d0ae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_gif
-        argumentsVector[1] := arg_rgba
-        argumentsVector[2] := arg_delayCsec
-        argumentsVector[3] := arg_localPalette
+        @: argumentsVector (copy(()); arg_gif; arg_rgba; arg_delayCsec; arg_localPalette)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_media_jo_gif\capi_d0152a072505d0ae(request := request)
 
@@ -78,12 +71,6 @@ C99Typed_capi_004a3b6330597532:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_filename
-        argumentsVector[1] := arg_width
-        argumentsVector[2] := arg_height
-        argumentsVector[3] := arg_repeat
-        argumentsVector[4] := arg_palSize
+        @: argumentsVector (copy(()); arg_filename; arg_width; arg_height; arg_repeat; arg_palSize)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_media_jo_gif\capi_004a3b6330597532(request := request)

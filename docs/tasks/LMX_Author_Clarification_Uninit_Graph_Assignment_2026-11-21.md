@@ -1,8 +1,8 @@
 # Author clarification: complete program graph, methods binary, zero-payload uninit, and graph assignment
 
-> **Historical notes · 27 November 2026.** The numeric type code in §2 and the corresponding test in §5 are historical. The record stores a canonical TypeRef. Zero value payload and replacement of the selected graph fragment remain in force. [Current references](README.md#standalone-status)
+> **Reconciled · 30 November 2026.** The original note is retained under its stable filename and anchors. The record stores a canonical TypeRef. An uninitialized primitive has no value payload and cannot receive a value through graph assignment. A frame assignment does not publish into that graph record. The old replacement example and `private` rule have been corrected below. [Current references](README.md#standalone-status)
 
-Date: 2026-11-21. Status: accepted author clarification, incorporated into this documentation review.
+Original date: 2026-11-21. Status: accepted author clarification, reconciled with the current declarations and binding rules on 2026-11-30.
 
 This note records the author's direct answers during the review. It resolves the former physical-layout question P01. It has priority over older prose that reserves a future `T` value cell inside `uninit:T`, describes a nested `T` record, or treats execution as replacing written source forms with their computed results.
 
@@ -36,42 +36,45 @@ Both the walker and compiled methods use the complete program graph and the ordi
 An explicitly requested `copy` or `merge` still creates the result prescribed by that operation. That ordinary graph value is not a licence to insert a second, implicit execution representation for every program or call.
 
 <a id="private-without-marked-graph"></a>
-### 1.3. `private` is read from that same graph
+<a id="dynamic-without-marked-graph"></a>
+### 1.3. Binding modifiers are read from that same graph
 
-The receiver `private:` is present in the clean graph. The interpreter and translator can identify it there and apply its ordinary binding rules. The translator expresses those rules in the generated methods; it does not need to place a second graph of access marks in the binary.
+The language has no `private` modifier. A receiving declaration uses `dynamic` to permit dynamic lookup; an ordinary caller field can supply a read without a modifier. A direct dynamic write into a caller place additionally requires `dynamic` on that selected caller declaration and the ordinary write permissions. Own arguments and local fields have no implicit copy-back.
 
-An additional marked graph for privacy or equivalent source properties is a working graph under another name and violates the primary requirement. Keeping the visible `private:` record while actually relying on such a hidden graph does not satisfy source-graph completeness.
+The written `dynamic` receiver remains in the clean graph. Its modifier meaning applies when CODE executes in its frame. Graph inspection reads the same ordinary structures, without a second marked program graph in the binary. Executing CODE has no lexically nested callable declarations that could capture its non-dynamic local variables.
 
 <a id="uninit-zero-payload"></a>
 ## 2. `uninit:T` has no value payload
 
-`uninit:int` is itself a type code. An uninitialized primitive does not contain a value of its eventual initialized type:
+An uninitialized primitive contains its canonical TypeRef and no value of its eventual initialized type:
 
 ```text
-{uninit_int}             sizeof(value) = 0
-{int 5}                  initialized integer record
+{TypeRef(uninit:int)}    sizeof(value) = 0
+{TypeRef(int), 5}        initialized integer record
 ```
 
-There is no inner `{int ...}` record, no reserved `int` value cell, and no unspecified integer stored behind the `uninit_int` code. The same rule applies to other uninitialized type codes: their value payload is empty. A ready numeric zero and a ready null reference remain initialized values; neither is an encoding of absence.
+There is no inner `{int ...}` record, no reserved `int` value cell, and no unspecified integer stored behind the TypeRef. Other uninitialized primitive records likewise have empty payload. A ready numeric zero and a ready null reference remain initialized values; neither is an encoding of absence.
 
-The type-code family can contain the required uninitialized types. This rule requires no new wrapper representation or mandatory indirection mechanism.
+The TypeRef identifies the declared type. This rule requires no new wrapper representation or mandatory indirection mechanism.
 
 <a id="frame-and-graph-assignment"></a>
 ## 3. Assignment in a frame and assignment to the graph
 
 Assignment to a place in the execution frame changes that local runtime value. It does not change the source graph, initialize its corresponding source record, or replace an initializer in that graph. The local value may be held by the executor in an ordinary frame or register under the existing activation rules.
 
-An explicit assignment to a graph place assigns a new graph fragment to that place. In the author's example:
+If a field must be writable in the graph, initialize it in its declaration:
 
 ```lmx
-struct\novalue := 5
+Values:
+    int: pending
+    int: saved 0
 ```
 
-the selected structure cell changes from referring to `{uninit_int}`, which has no value storage, to referring to `{int 5}`. This is graph-fragment replacement. It is not a write into a previously allocated `int` value cell, and it carries no promise that a former raw record or value address remains the address of the replacement.
+`Values\saved := 5` writes an existing initialized `int` place. `Values\pending := 5` must be rejected: the source declaration has no payload. Ordinary assignment neither changes the place's type nor replaces an uninitialized declaration with a ready record. Adding `0` to the declaration is sufficient when initialized persistent storage is intended.
 
-Two paths selecting the same structure cell see its replacement. Two distinct structure cells that happened to refer to the same old fragment are not thereby one assignment destination. Replacing one cell's fragment does not implicitly replace the other cell's fragment. Existing graph-copying rules for shared targets, cycles, and lexical parents continue to determine those relationships.
+The corresponding frame place may still receive a value during execution. That value can be supplied explicitly as an argument or obtained through permitted binding; binding removes the need to spell out the argument. Dynamic lookup requires `dynamic` on the receiving declaration. Neither argument passing nor binding writes the frame value into the original uninitialized graph record.
 
-This clarification does not change the separate contracts for a stable `Lmx` descriptor or an L3 Array reference represented by descriptor and index. Those contracts are not a requirement to preserve a primitive payload address across graph-fragment replacement.
+An explicitly selected physical `Structure` slot, `S[i]`, is a place of type `@`. Retargeting that slot to another admitted typed-record reference follows the ordinary Array contract. It is distinct from assigning a primitive value through `Values\pending`, and does not make the latter write valid. Stable descriptors, Array references, graph copying, shared targets and lexical parents retain their existing contracts.
 
 <a id="import-copy-merge-identity"></a>
 ### 3.1. Import, deep copying, and distinct receiving cells
@@ -88,7 +91,7 @@ The established retention contracts for reusable native implementation reference
 
 An explicit group collecting any of these streams is a distinct Structure with its own storage cells. Its cells refer to the emitted original or copied material. They are distinct from the referenced owner's cells; grouping does not reparent a method or deep-copy the emitted graph again.
 
-Replacing a group's slot changes that slot. A state write intended for the method follows the method's actual DATA or lexical-owner link and changes the selected slot there. Shared references inside the result keep their ordinary meaning: if both routes lead into the same nested Structure, they can select that nested Structure's same cell. Distinct outer containers do not imply independent copies of every reachable target.
+Replacing a group's physical slot changes that slot. A state write intended for the method follows the method's actual DATA or lexical-owner link and changes the selected initialized place there. Shared references inside the result keep their ordinary meaning: if both routes lead into the same nested Structure, they can select that nested Structure's same place. Distinct outer containers do not imply independent copies of every reachable target.
 
 <a id="receiver-replacement"></a>
 ## 4. Executable structures can also be replaced
@@ -102,15 +105,15 @@ The existing rule for execution before the update boundary is retained. This not
 <a id="regression-obligations"></a>
 ## 5. Required regression observations
 
-1. Inspect an uninitialized primitive leaf and confirm its type code and zero value-payload size. Reject an implementation that reserves a hidden future `T` cell or nests a `T` record there.
+1. Inspect an uninitialized primitive leaf and confirm its TypeRef and zero value-payload size. Reject an implementation that reserves a hidden future `T` cell or nests a `T` record there.
 2. Assign the corresponding local place during execution. Observe the new frame value and verify that the source record remains uninitialized.
-3. Explicitly assign the graph field. Observe the new `{int 5}` fragment at that structural place without requiring old/new raw address equality.
+3. Reject a value assignment to the uninitialized graph field. Initialize another field with `int: saved 0`, assign `5` through its graph path, and observe the ready value. Passing or binding the frame value must leave the original uninitialized source field unchanged.
 4. Distinguish uninitialized `int` from initialized `0`, and an uninitialized reference from an initialized null reference (`0`). `nil` denotes typed absence under the existing receiver contract.
 5. Inspect the source graph before and after ordinary execution. Written `for`, `if`, `merge`, `copy`, and `import` receiver forms and their argument structure remain present; terminal primitive leaves are present in their typed representation.
 6. Explicitly replace a receiver structure with another fragment. Inspect the edited graph. Where the change requires a machine update, compile the relevant unit and cross `endturn`; check the next entry against the edited program.
 7. When a copied field stream is collected into a new grouping container, verify that the group and copied lexical owner are distinct Structures with distinct cells. Replacing a group slot leaves the owner's corresponding slot unchanged. Use the actual owner when a write is intended to change a copied method's DATA or lexical state. For import, verify original declaration/owner identity; for copy and merge, verify the corresponding deeply copied graph relationships.
 8. Inspect the generated program representation: graph contents remain in `Lmx` structures and primitive records; the binary contains the native methods. Verify that binary R0 uses a local pointer to its R0 graph and is also present for interpreted execution. Do not introduce hidden source-data tables, a second callable graph, or a separate interpreter-only program representation to satisfy this check.
 9. Trace both interpreted and native execution and verify the absence of a second working program graph, including a renamed or per-entry reconstruction. Local values, binding metadata, and explicit user-requested graph copies are checked by their own contracts; none may silently substitute for the complete program graph.
-10. Use a source `private:` receiver as a concrete control: its implicit-binding restrictions and allowed explicit accesses follow the existing receiver contract in both execution paths. The receiver remains in the clean graph, and no additional marked graph in the binary supplies its meaning.
+10. Use a source `dynamic:` receiver as a concrete control: permitted lookup can supply an omitted argument, and direct writes to a caller place require that source declaration's write eligibility. The receiver remains in the clean graph; execution applies the rules without a separate marked graph. A non-dynamic CODE local is not captured by a nested callable.
 
 No author decision remains pending on the former P01 question. Older anchors named `uninit-layout-conflict` or `uninit-record-control` may remain as stable links, but their content must state this resolved rule.

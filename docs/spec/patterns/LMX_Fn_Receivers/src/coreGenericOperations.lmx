@@ -128,7 +128,7 @@ FxRetryValue:
 FxRetryValueState:
     @: operation 0
     @: retryOn 0
-    int: limit
+    int: limit 0
     @: delay 0
     @: arguments ()
 

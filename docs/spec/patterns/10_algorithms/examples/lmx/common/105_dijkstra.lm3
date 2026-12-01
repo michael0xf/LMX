@@ -1,8 +1,8 @@
 DijkstraState:
-    @: graph
-    int: n
-    @: distance
-    @: settled
+    @: graph 0
+    int: n 0
+    @: distance 0
+    @: settled 0
     int: best -1
 
 Dijkstra:

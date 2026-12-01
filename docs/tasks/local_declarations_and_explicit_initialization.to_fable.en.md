@@ -1,8 +1,8 @@
 # Local declarations and explicit initialization
 
-> **Historical notes · 27 November 2026.** The numeric `uninit` code in the local-leaf examples is historical. The TypeRef remains in the record with zero value payload. Local initialization and writes into a selected graph place retain their distinct contracts. [Current references](README.md#standalone-status)
+> **Reconciled · 30 November 2026.** An uninitialized primitive record contains only its TypeRef. Initializing its execution-frame place does not create payload in the graph. A graph field intended for value writes needs an initializer in its declaration. [Current references](README.md#standalone-status)
 
-**Status:** applied documentation requirement, reconciled through 2026-11-21.
+**Status:** applied documentation requirement, reconciled through 2026-11-30.
 The current [construction](../spec/LMX_semantics.en.md#construction),
 [declaration arguments](LMX_Fable_TZ_Declaration_Arguments_and_Import_v2_2026-11-20.md),
 and [binding rules](LMX_Fable_TZ_Binding_and_Callables_v2_2026-11-19.md) govern this note.
@@ -27,10 +27,16 @@ establishes an uninitialized int place; it does not silently substitute zero. Th
 its initializer under the ordinary declaration contract. A bare findValue reference does not call it, and
 i: `findValue()` is an ordinary structural form, not assignment.
 
-An uninitialized graph leaf is the code `uninit:int` alone, with zero value bytes. It contains no hidden
-preallocated int cell or nested record. Initializing the execution-local i leaves that source leaf unchanged;
-an explicit graph assignment to `M\i` replaces its selected fragment with the supplied `{int value}`.
-No stable raw payload address across that replacement is promised. [Author clarification](LMX_Author_Clarification_Uninit_Graph_Assignment_2026-11-21.md).
+An uninitialized graph leaf contains only the TypeRef for `uninit:int`, with zero value bytes. It contains no hidden
+preallocated int cell or nested record. Initializing the execution-local `i` leaves that source leaf unchanged;
+assigning a value through the corresponding graph path `M\i` is rejected. If the field is intended for graph
+writes, declare `int: i 0` instead. Assignment changes its initialized value without changing its type.
+[Author clarification](LMX_Author_Clarification_Uninit_Graph_Assignment_2026-11-21.md).
+
+The frame value may be passed explicitly or supplied by permitted binding. Binding removes the need to write
+the corresponding actual argument. Dynamic lookup is enabled on the receiving declaration with `dynamic`;
+the ordinary caller value needs no modifier for a read. Neither route publishes a frame-only value into the
+original uninitialized graph field.
 
 A direct source path such as `M\i` addresses the corresponding graph record; it does not evaluate a stored call or
 read a hidden activation cache. A computed namespace input obtains its value on demand through the common
@@ -51,6 +57,7 @@ actual caller has no x to supply. The outer x = 5 stays unchanged; a reached req
 This follows from the existing caller-source rule without an additional initialization mechanism.
 
 Writing a bound name does not promote it into a method field. Own actual/autofill/fallback places have no
-write-back; a transparent caller binding writes the caller's real place immediately. Explicit graph paths follow
+write-back; a permitted direct caller binding writes the caller's real place immediately. Dynamic write access
+also requires `dynamic` on that selected caller declaration and the ordinary write permissions. Explicit graph paths follow
 ordinary restrictions. No hidden constructor, persistent auxiliary graph, automatic local publication, or new var
 layout is introduced here. See [assignment is not declaration](assignment_is_not_declaration.en.md).

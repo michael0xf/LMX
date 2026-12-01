@@ -26,9 +26,13 @@ FxEquals:
     return: int
     equals:
         throws: copy(FxThrows\predicate)
-        @: a FxProjectValue\get(first; projection)
-        @: b FxProjectValue\get(second; projection)
-        return: FxValueSame\test(a; b; same)
+        @: heldFirst first
+        @: heldSecond second
+        @: heldProjection projection
+        @: heldSame same
+        @: a FxProjectValue\get(heldFirst; heldProjection)
+        @: b FxProjectValue\get(heldSecond; heldProjection)
+        return: FxValueSame\test(a; b; heldSame)
 ```
 
 Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.
@@ -90,7 +94,7 @@ Python использует базовый immutable tuple, запрещает i
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 224 | 12 |
+| LMX | 318 | 16 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

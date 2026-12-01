@@ -3,7 +3,7 @@ SupervisorMessage:
     int: restarts 0
     @: template
     @: lifecycle
-    @: child
+    @: child 0
     stopped:
         if: failed = 0
             return

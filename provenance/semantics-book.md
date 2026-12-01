@@ -4403,6 +4403,15 @@ The key observations B01–B08, B11–B15, B18–B21 and C01/C17 are checked for
 
 И в собственном месте, и в прозрачном месте вызывающего `x` сохраняет фактический тип `T`. Нативный транспорт может передать скрытый адрес, но тип `x` не становится `@T`; `x`, `x := value` и `@x` действуют на выбранное обычное место. Явные аргументы, готовые defaults и описания инициализаторов сохраняют прежний приоритет. Разрешение принимающей стороны само по себе не превращает собственное значение в алиас или алиас в копию. Неявное динамическое заполнение применяется после [выбора объявления](#declaration-selection) и не спасает отклонённого кандидата.
 
+<a id="binding-omitted-actual"></a>
+#### Связывание позволяет не передавать аргумент явно
+
+**Связывание избавляет от необходимости явно передавать аргумент, если обычные правила уже предоставляют его источник.** Это описание существующего механизма вызова, а не новая форма вызова. Метод, использующий активное лексическое DATA-место, читает его текущее значение кадра без actual и без `dynamic`. Для значения из другого namespace вызывающего динамическое связывание должно быть разрешено принимающим объявлением. Вызывающему не нужен модификатор только ради предоставления этого значения.
+
+В частности, исходное объявление `int: value` может оставаться неинициализированным в чистом графе, когда `value := 7` установило значение в активном кадре. Разрешённое связывание использует это значение кадра, как его могла бы передать явная форма `read(value := value)`. Ни один путь не публикует переменную кадра в её исходную запись. В графе остаётся `uninit:int` без полезной нагрузки, поэтому явная запись в это неинициализированное графовое поле по-прежнему недопустима.
+
+При каждом вызове сохраняются обычные выбор, связывание, допуск и применимые проверки `required`. Связывание не спасает отвергнутого кандидата, не вытесняет уже установленный собственный источник, не создаёт alias места вызывающего только из заполнения собственного формала и не вводит copy-back. [Парный LMX-пример и проверка](examples/dynamic_binding/008_frame_value_binding.lm3) сопоставляют пропущенный и явный actual и содержат контроль с непомеченным лексическим DATA. Его `required` расположен в достигнутом CODE читателя, после обычного заполнения. [Отдельный отрицательный исходник](examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) требует отказа записи в неинициализированное графовое поле; это не пример синтаксической ошибки.
+
 <a id="binding-autofill"></a>
 #### Собственное объявленное место: actual, собственный default, затем разрешённое автозаполнение
 
@@ -4788,6 +4797,15 @@ The form without an explicit type is a full declaration with a computed type. In
 The overlay resolves names in an activation without merging or rewriting the source graph. Explicit `node\x`, `reference\x` and indexing retain their direct graph/target meanings. Written receiver records remain in the source graph: a typed field wrapped by `dynamic:` is addressed through that written record, for example `S\dynamic\x`. A typed terminal `int:` record itself still needs no extra path step. Namespace preparation consumes these declarations through the common receiver mechanism; no additional graph of binding flags is created.
 
 In both an own place and a transparent caller place, `x` retains its actual type `T`. Native transport may pass a hidden address, but `x` does not thereby become `@T`; `x`, `x := value` and `@x` act on the selected ordinary place. Explicit arguments, ready defaults and initializer descriptions keep their existing priority. Receiving permission alone does not convert an own value into an alias or an alias into a copy. Implicit dynamic filling follows [declaration selection](#declaration-selection); it cannot rescue a rejected candidate.
+
+<a id="binding-omitted-actual"></a>
+#### Binding can supply an omitted argument
+
+**Binding removes the need to pass an argument explicitly when the ordinary rules already provide its source.** This describes the existing call mechanism, not a new call form. A method using an active lexical DATA place can read its current frame value without an actual and without `dynamic`. For a value from another caller namespace, the receiving declaration must permit dynamic binding. The caller needs no modifier merely to supply that value.
+
+In particular, a source declaration `int: value` may remain uninitialized in the clean graph while `value := 7` establishes its value in the active frame. An allowed binding can use that frame value, just as an explicit `read(value := value)` can pass it. Neither route publishes the frame variable into its source record. The graph record still has `uninit:int` and no value payload, so an explicit write to that uninitialized graph field remains invalid.
+
+Each call still performs ordinary selection, binding, admission and applicable `required` checks. Binding does not rescue a rejected candidate, replace an already established own source, create a caller-place alias merely by filling an own formal, or add copy-back. The [paired LMX example and check](examples/dynamic_binding/008_frame_value_binding.lm3) compare omitted and explicit actuals and include an unmarked lexical-DATA control. Its `required` check is in the reached reader CODE, after ordinary filling. A [separate negative source](examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) requires refusal of writing the uninitialized graph field; it is not a syntax-error fixture.
 
 <a id="binding-autofill"></a>
 #### An own declared place: explicit actual, own default, then opted-in autofill
@@ -7213,8 +7231,8 @@ Structure использует общий механизм переменных 
 дескриптора сохраняется. L2-адреса storage после перемещения не исправляются;
 L3-ссылка на элемент хранит дескриптор и index. Присваивание элемента не добавляет поле.
 
-Запись в чистый граф записывает значение в запись `{type value}` выбранного поля. Лист `uninit:T`, существующий
-только в CODE, имеет нулевую полезную нагрузку и не резервирует ячейку T: запись в чистый граф в него невозможна.
+Запись в чистый граф записывает значение в запись `{type value}` выбранного поля. Лист `uninit:T`
+с одной TypeRef имеет нулевую полезную нагрузку и не резервирует ячейку T: запись в чистый граф в него невозможна.
 Ссылку в `storage` подменяет только физическая запись по индексу. Это отделено от
 описанных выше контрактов стабильного дескриптора Structure и дескриптора/индекса элемента Array. Присваивания
 обычным локальным переменным исполнения не публикуются в исходный граф.

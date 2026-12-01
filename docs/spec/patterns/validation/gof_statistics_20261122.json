@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-11-26",
   "scope": "23 GoF primary listings; all 184 counted blocks",
   "records": [
     {
@@ -150,12 +150,12 @@
       "title": "Factory: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 306,
-          "total_characters": 495,
+          "characters": 313,
+          "total_characters": 503,
           "physical_lines": 23,
           "nonblank_lines": 22,
-          "utf8_bytes": 495,
-          "sha256": "c886c15885f3ec57baa2774576751c49d0e377d629374fcc57a38b3760391757"
+          "utf8_bytes": 503,
+          "sha256": "da03b87789ff09b078fd11c846f5a2423e79e2d42bc32b68122948eda2ffd2b2"
         },
         "Python": {
           "characters": 328,
@@ -1640,7 +1640,7 @@
     "1–9": {
       "count": 9,
       "totals": {
-        "LMX": 2241,
+        "LMX": 2248,
         "Python": 2592,
         "Java": 3905,
         "C++": 3018,
@@ -1649,7 +1649,7 @@
         "Go": 3249,
         "Rust": 3446
       },
-      "reduction_python": 13.541666666666663,
+      "reduction_python": 13.271604938271608,
       "shorter_python": 6,
       "minimum_all": 5
     },
@@ -1688,7 +1688,7 @@
     "1–18": {
       "count": 18,
       "totals": {
-        "LMX": 4698,
+        "LMX": 4705,
         "Python": 5243,
         "Java": 7839,
         "C++": 5965,
@@ -1697,14 +1697,14 @@
         "Go": 6393,
         "Rust": 6725
       },
-      "reduction_python": 10.394812130459663,
+      "reduction_python": 10.261300781995041,
       "shorter_python": 10,
       "minimum_all": 8
     },
     "1–23": {
       "count": 23,
       "totals": {
-        "LMX": 6057,
+        "LMX": 6064,
         "Python": 6870,
         "Java": 9809,
         "C++": 7743,
@@ -1713,7 +1713,7 @@
         "Go": 8241,
         "Rust": 8890
       },
-      "reduction_python": 11.834061135371176,
+      "reduction_python": 11.732168850072778,
       "shorter_python": 14,
       "minimum_all": 12
     }

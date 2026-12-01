@@ -2,7 +2,7 @@
 
 > **Historical notes · 27 November 2026.** The numeric `uninit:T` code is historical. The record now stores a TypeRef with no value payload. [Current references](README.md#standalone-status)
 
-**Status:** applied documentation requirement, reconciled with the accepted rules through 2026-11-21.
+**Status:** applied documentation requirement, reconciled with the accepted rules through 2026-11-30.
 The directory name Old_TZ does not make its surviving contracts optional. This revision states the current rule;
 it does not claim that a runtime or native/walker test has passed.
 See [assignment](../spec/LMX_semantics.en.md#assign-known),
@@ -22,19 +22,22 @@ The write target is determined by the ordinary binding contract:
 
 - An explicit ordinary actual, autofill, or preserved fallback supplies an own namespace place; writing it does
   not write back to its source.
-- Transparent binding of a free name to a caller local uses that actual place; a write changes it immediately.
-  This is neither publication nor copy-out on exit.
-- An explicit graph assignment replaces the fragment at its selected structural place subject to the applicable
-  type, const, immutable, ownership, and lifetime rules. A typed machine-storage dereference retains its own
+- A permitted direct binding of a free name to a caller local uses that actual place; a write changes it immediately.
+  Dynamic writes require `dynamic` on the selected caller declaration. Own argument places still have no copy-back.
+- An explicit value assignment to an initialized graph field preserves its type and follows the applicable
+  const, immutable, ownership, and lifetime rules. Retargeting a physical Structure reference slot follows the
+  separate `Array<@>` element contract. A typed machine-storage dereference retains its own
   ordinary storage-write contract.
 
 Thus a bare assignment to an outer name y does not create a field `M\y` in the method's source Structure.
 A native hidden pointer transports a selected logical place without adding a pointer level to y's LMX type.
 Address-taking selects that place's real storage and does not extend its lifetime.
-An uninitialized graph leaf has no T-value storage to address: `uninit:T` is its type code alone,
-with `sizeof(value) = 0`. `struct\novalue := 5` replaces that graph fragment with `{int 5}`;
-it does not retag or preserve an already allocated raw T cell. Frame-local assignment still
-leaves the source graph unchanged. [Latest author clarification](LMX_Author_Clarification_Uninit_Graph_Assignment_2026-11-21.md).
+An uninitialized graph leaf has no T-value storage to address: its record contains only TypeRef,
+with `sizeof(value) = 0`. `struct\novalue := 5` is rejected when `novalue` was declared without an initializer.
+Declare `int: novalue 0` if that field must be writable in the graph. Frame-local assignment leaves the source
+graph unchanged; explicit argument passing and permitted binding transmit the frame value without publishing
+it into that source record. Binding removes the need to spell out the corresponding argument.
+[Latest author clarification](LMX_Author_Clarification_Uninit_Graph_Assignment_2026-11-21.md).
 Reserved node remains lexical; it is not a synonym for a dynamically selected namespace or the current stream
 recipient. Explicit `@Structure` is a numeric address, not a request for a copied descriptor.
 

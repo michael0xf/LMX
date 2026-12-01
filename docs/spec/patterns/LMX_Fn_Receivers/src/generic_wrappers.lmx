@@ -220,6 +220,7 @@ FxTraceEmit:
     emit:
         throws: copy(FxThrows\recordcall)
         @: event (copy(FxTraceEvent))
+        sys\resize(event\phase; length(phase))
         event\phase := phase
         event\args := args
         event\value := value

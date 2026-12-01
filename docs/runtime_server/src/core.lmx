@@ -41,8 +41,8 @@ LmxServerDispatch:
 # after delivery; a sender must post submitText/submitGraph, not the slot.
 # The physical fields are ordinary graph state. They are not security secrets.
 LmxServerService:
-    @LmxServerRuntimePort: runtime
-    @: scope
+    @LmxServerRuntimePort: runtime 0
+    @: scope 0
     @LmxServerHandlerAPI: handler LmxServerDispatch\execute
     []char: source
     @: graph

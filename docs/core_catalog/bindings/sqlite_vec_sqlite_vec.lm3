@@ -42,11 +42,7 @@ C99Typed_capi_ed587c8c4b279f1f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_db
-        argumentsVector[1] := arg_pzErrMsg
-        argumentsVector[2] := arg_pApi
+        @: argumentsVector (copy(()); arg_db; arg_pzErrMsg; arg_pApi)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_sqlite_vec_sqlite_vec\capi_ed587c8c4b279f1f(request := request)
 
@@ -60,11 +56,7 @@ C99Typed_capi_5cbd69000ecd14bb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_db
-        argumentsVector[1] := arg_pzErrMsg
-        argumentsVector[2] := arg_pApi
+        @: argumentsVector (copy(()); arg_db; arg_pzErrMsg; arg_pApi)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_sqlite_vec_sqlite_vec\capi_5cbd69000ecd14bb(request := request)
 
@@ -78,10 +70,6 @@ C99Typed_capi_76a7ef813c7b5a8c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_db
-        argumentsVector[1] := arg_pzErrMsg
-        argumentsVector[2] := arg_pApi
+        @: argumentsVector (copy(()); arg_db; arg_pzErrMsg; arg_pApi)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_sqlite_vec_sqlite_vec\capi_76a7ef813c7b5a8c(request := request)

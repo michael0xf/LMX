@@ -123,11 +123,7 @@ C99Typed_capi_480f41f89effe56e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_input_buffer_size
-        argumentsVector[1] := arg_expansion_buffer_sz2
-        argumentsVector[2] := arg_lookahead_sz2
+        @: argumentsVector (copy(()); arg_input_buffer_size; arg_expansion_buffer_sz2; arg_lookahead_sz2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_storage_extra_heatshrink\capi_480f41f89effe56e(request := request)
 
@@ -139,9 +135,7 @@ C99Typed_capi_0789c79a656d9661:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_hsd
+        @: argumentsVector (copy(()); arg_hsd)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_storage_extra_heatshrink\capi_0789c79a656d9661(request := request)
 
@@ -153,9 +147,7 @@ C99Typed_capi_2da6e039ce6421d0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_hsd
+        @: argumentsVector (copy(()); arg_hsd)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_storage_extra_heatshrink\capi_2da6e039ce6421d0(request := request)
 
@@ -170,12 +162,7 @@ C99Typed_capi_e0f2a470998dfc9c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_hsd
-        argumentsVector[1] := arg_out_buf
-        argumentsVector[2] := arg_out_buf_size
-        argumentsVector[3] := arg_output_size
+        @: argumentsVector (copy(()); arg_hsd; arg_out_buf; arg_out_buf_size; arg_output_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_storage_extra_heatshrink\capi_e0f2a470998dfc9c(request := request)
 
@@ -187,9 +174,7 @@ C99Typed_capi_b285215ebad18dbd:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_hsd
+        @: argumentsVector (copy(()); arg_hsd)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_storage_extra_heatshrink\capi_b285215ebad18dbd(request := request)
 
@@ -204,12 +189,7 @@ C99Typed_capi_91ccb88d82ec9ee1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_hsd
-        argumentsVector[1] := arg_in_buf
-        argumentsVector[2] := arg_size
-        argumentsVector[3] := arg_input_size
+        @: argumentsVector (copy(()); arg_hsd; arg_in_buf; arg_size; arg_input_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_storage_extra_heatshrink\capi_91ccb88d82ec9ee1(request := request)
 
@@ -222,10 +202,7 @@ C99Typed_capi_fd628a7f774b29bc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_window_sz2
-        argumentsVector[1] := arg_lookahead_sz2
+        @: argumentsVector (copy(()); arg_window_sz2; arg_lookahead_sz2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_storage_extra_heatshrink\capi_fd628a7f774b29bc(request := request)
 
@@ -237,9 +214,7 @@ C99Typed_capi_b8588be1a24e967b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_hse
+        @: argumentsVector (copy(()); arg_hse)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_storage_extra_heatshrink\capi_b8588be1a24e967b(request := request)
 
@@ -251,9 +226,7 @@ C99Typed_capi_8d6e64b00066c6c1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_hse
+        @: argumentsVector (copy(()); arg_hse)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_storage_extra_heatshrink\capi_8d6e64b00066c6c1(request := request)
 
@@ -268,12 +241,7 @@ C99Typed_capi_856c4373ec4ffde1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_hse
-        argumentsVector[1] := arg_out_buf
-        argumentsVector[2] := arg_out_buf_size
-        argumentsVector[3] := arg_output_size
+        @: argumentsVector (copy(()); arg_hse; arg_out_buf; arg_out_buf_size; arg_output_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_storage_extra_heatshrink\capi_856c4373ec4ffde1(request := request)
 
@@ -285,9 +253,7 @@ C99Typed_capi_4f059dbaf5fcefb3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_hse
+        @: argumentsVector (copy(()); arg_hse)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_storage_extra_heatshrink\capi_4f059dbaf5fcefb3(request := request)
 
@@ -302,11 +268,6 @@ C99Typed_capi_658a875594e807c2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_hse
-        argumentsVector[1] := arg_in_buf
-        argumentsVector[2] := arg_size
-        argumentsVector[3] := arg_input_size
+        @: argumentsVector (copy(()); arg_hse; arg_in_buf; arg_size; arg_input_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_storage_extra_heatshrink\capi_658a875594e807c2(request := request)

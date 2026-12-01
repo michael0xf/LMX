@@ -1,5 +1,5 @@
 # LMX: ОБЩИЕ ПРЯМЫЕ РЕСИВЕРЫ И КОНТЕЙНЕРЫ
-# Редакция 2026-11-29, tensor v0.4, matrix review. Собрано из src/ и явно запускаемых examples/.
+# Редакция 2026-11-30, initialized graph storage, retained DATA. Собрано из src/ и явно запускаемых examples/.
 # DATA-описания ядра; старые Int-специализации сюда не входят.
 # 215 вызовных имён и отдельно готовые Pattern/config/type значения. Каждая Structure — []@.
 # FxKernel: 8 исходных границ + 5 фаз вызова + 4 доступа к Array + AE01 + AR01 + PD01.
@@ -371,7 +371,7 @@ FxIndices:
         sys\resize(out; count)
         int: i 0
         while: i < count
-            out[i] := start + i
+            out[i] := ((start + i) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -414,7 +414,7 @@ FxSourcePolicy:
         sys\resize(covered; n)
         int: i 0
         while: i < n
-            covered[i] := 0
+            covered[i] := (0 FxRecordOperands\record)
             i += 1
         @: groups (positions; boundPositions; pendingPositions)
         int: group 0
@@ -427,7 +427,7 @@ FxSourcePolicy:
                     throw: FxIndex()
                 if: \covered[at] != 0
                     throw: FxArity()
-                covered[at] := 1
+                covered[at] := (1 FxRecordOperands\record)
                 j += 1
             group += 1
         i := 0
@@ -482,8 +482,8 @@ FxTransportKinds:
 FxTransportEntry:
     int: position 0
     int: kind 0
-    @: value
-    @: frame
+    @: value 0
+    @: frame 0
     int: sourcePosition 0
 
 FxReadyEntry:
@@ -648,9 +648,11 @@ FxFrameObserve:
             observation\declaration := slot\declaration
             observation\ownPlace := slot\ownPlace
             observation\transparentPlace := slot\transparentPlace
+            sys\resize(observation\state; length(slot\state))
             observation\state := slot\state
             observation\requirement := slot\requirement
             if: slot\ready != 0
+                observation := (merge(observation; (@: value 0)))
                 observation\value := slot\value
             out[i] := observation
             i += 1
@@ -734,7 +736,7 @@ FxCaptureFailures:
     names:
         @: out (copy(()))
         sys\resize(out; 1)
-        out[0] := "FxRecordArity"
+        out[0] := ("FxRecordArity" FxRecordOperands\record)
         return: out
 
 FxStageFailures:
@@ -742,11 +744,11 @@ FxStageFailures:
     names:
         @: out (copy(()))
         sys\resize(out; 5)
-        out[0] := "FxIndex"
-        out[1] := "FxArity"
-        out[2] := "FxRecordArity"
-        out[3] := "FxTypeToken"
-        out[4] := "FxKernelFailure"
+        out[0] := ("FxIndex" FxRecordOperands\record)
+        out[1] := ("FxArity" FxRecordOperands\record)
+        out[2] := ("FxRecordArity" FxRecordOperands\record)
+        out[3] := ("FxTypeToken" FxRecordOperands\record)
+        out[4] := ("FxKernelFailure" FxRecordOperands\record)
         return: out
 
 # Конкатенация LMX-строк. Вспомогательные процедуры тоже написаны на LMX.
@@ -809,7 +811,7 @@ FxLabels:
         sys\resize(out; count)
         int: i 0
         while: i < count
-            out[i] := FxConcat\concat("p"; FxDecimal\decimal(i))
+            out[i] := (FxConcat\concat("p"; FxDecimal\decimal(i)) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -865,7 +867,7 @@ FxRecordConstructor :: (@: value; return: @)
 
 FxRecordAdapterState:
     @: record 0
-    @FxRecordConstructor: constructor
+    @FxRecordConstructor: constructor 0
 
 FxRecordAdapter:
     @: typeToken
@@ -885,13 +887,15 @@ FxRecordAdapter:
         state\record := FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body "return: (p0 node\\state\\record)\n"
+        []char: body
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
             body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        else:
+            body := "return: (p0 node\\state\\record)\n"
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
@@ -1025,8 +1029,8 @@ FxFlip:
         if: n < 2
             throw: FxArity()
         @: positions FxIndices\make(0; n)
-        positions[0] := 1
-        positions[1] := 0
+        positions[0] := (1 FxRecordOperands\record)
+        positions[1] := (0 FxRecordOperands\record)
         return: FxPermute\permute(operation; positions)
 
 FxUncurryState:
@@ -1200,7 +1204,7 @@ FxTypeOperand:
 
 # SOURCE: src/generic_runtime.lmx
 # ОБЩИЙ ТИПИЗИРОВАННЫЙ ПРОТОКОЛ ЗНАЧЕНИЙ.
-# Ссылка указывает на запись {type,payload}, а не на сам payload.
+# Ссылка указывает на значение; TypeRef хранится непосредственно перед ним.
 # Structure / Array<@> хранит такие ссылки. Вектор (5; "x") содержит
 # int- и string-записи, а не дополнительные @-обёртки над этими записями.
 # Плотный Array<T> остаётся отдельным значением; не reinterpret_cast массива.
@@ -1291,12 +1295,15 @@ FxWrap:
         @: state (copy(FxEngineState))
         state\engine := engine
         state\payload := payload
-        []char: text "@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"
+        []char: exitText
         if: info\hasResult != 0
-            text := FxConcat\concat(text; "return: \\fx_answer\n")
+            exitText := "return: \\fx_answer\n"
         else:
-            text := FxConcat\concat(text; "return\n")
-        text := FxConcat\concat(text; "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n")
+            exitText := "return\n"
+        []char: text FxConcat\concat(
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
+            "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
+        )
         @: engineInfo FxKernel\signature(subject := engine)
         @: escapingEngine FxFailureFilter\without(engineInfo\throws; "FxCallFailure")
         @: allFailures FxFailures\union(failures; FxStageFailures\names())
@@ -2005,7 +2012,7 @@ FxArrayDepth:
 # No reduced axes means one term and no reducer, seed or fake one-element fold.
 FxArrayFoldState:
     int: present 0
-    @: value
+    @: value 0
 
 FxArrayIndexedCell:
     @: context
@@ -3884,6 +3891,7 @@ FxTraceEmit:
     emit:
         throws: copy(FxThrows\recordcall)
         @: event (copy(FxTraceEvent))
+        sys\resize(event\phase; length(phase))
         event\phase := phase
         event\args := args
         event\value := value
@@ -4058,7 +4066,7 @@ FxRetryValue:
 FxRetryValueState:
     @: operation 0
     @: retryOn 0
-    int: limit
+    int: limit 0
     @: delay 0
     @: arguments ()
 
@@ -4252,6 +4260,7 @@ FxRetryEmptyFailure:
     return: @
     make:
         @: outcome (copy(FxOutcome))
+        sys\resize(outcome\failure; length(name))
         outcome\failure := name
         outcome\payload := (copy(()))
         return: outcome
@@ -4342,6 +4351,7 @@ FxRetryPostJob:
             if: job\completed != 0
                 return
             @: result (copy(FxRetryPostResult))
+            sys\resize(result\kind; length(kind))
             result\kind := kind
             result\attempts := job\attempts
             result\outcome := outcome
@@ -4734,30 +4744,30 @@ FxUnique:
 
 TextView:
     @: prepare RxTextPrepareSource\make
-    int: profile
-    []char: source
+    int: profile 0
+    []char: source ""
 
 # Explicit per-operation text index. It is ordinary data, never executable
 # source or a second graph of the program. view is the original public view.
 RxPreparedText:
     @TextView: view 0
-    int: profile
-    []char: source
-    []int: units
-    []int: byteOffsets
+    int: profile 0
+    []char: source ""
+    []int: units []
+    []int: byteOffsets []
 
 Span:
-    @: source
-    int: begin
-    int: end
-    @RxPreparedSource: prepared
+    @: source 0
+    int: begin 0
+    int: end 0
+    @RxPreparedSource: prepared 0
 
 Match:
-    @: source
-    int: begin
-    int: end
-    @: captures
-    @RxPreparedSource: prepared
+    @: source 0
+    int: begin 0
+    int: end 0
+    @: captures 0
+    @RxPreparedSource: prepared 0
 
 Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
 
@@ -4817,6 +4827,7 @@ RxCaptureAdd:
     add:
         @: out (copy(RxCaptureEntry))
         out\previous := previous
+        sys\resize(out\name; length(name))
         out\name := name
         out\begin := begin
         out\end := end
@@ -5036,8 +5047,11 @@ RxTextBuild:
         sys\resize(offsets; used + 1)
         @: out (copy(RxPreparedText))
         out\profile := profile
+        sys\resize(out\source; length(source))
         out\source := source
+        sys\resize(out\units; length(units))
         out\units := units
+        sys\resize(out\byteOffsets; length(offsets))
         out\byteOffsets := offsets
         return: out
 
@@ -5050,6 +5064,7 @@ RxTextViewMake:
     make:
         @: validated RxTextBuild\make(source := source; profile := profile)
         @: out (copy(TextView))
+        sys\resize(out\source; length(source))
         out\source := source
         out\profile := profile
         return: out
@@ -5564,6 +5579,7 @@ RxSameAs:
     return: @
     sameAs:
         @: payload (copy(RxNameConfig))
+        sys\resize(payload\name; length(name))
         payload\name := name
         return: RxPrimitiveMake\make(RxSameAsProbe\probe; payload)
 
@@ -6019,6 +6035,7 @@ RxPartsPrepare:
             i += 1
         @: config (copy(RxPartsConfig))
         config\originalParts := patterns
+        sys\resize(config\parts; length(parts))
         config\parts := parts
         return: config
 
@@ -6308,6 +6325,7 @@ RxCapture:
     capture:
         throws: copy(FxThrows\pattern)
         @: config (copy(RxCaptureConfig))
+        sys\resize(config\name; length(name))
         config\name := name
         config\pattern := RxNormalize\make(value := pattern)
         return: RxPatternFactory\make(RxCaptureOpen\open; config)
@@ -6325,6 +6343,7 @@ RxCaptureOpen:
     return: @
     open:
         @: state (copy(RxCaptureState))
+        sys\resize(state\name; length(config\name))
         state\name := config\name
         state\begin := position
         state\cursor := RxOpen\open(config\pattern; source; position; captures)
@@ -7820,8 +7839,8 @@ FxRemoveProperty:
         return: 1
 
 FxPropertyMatch:
-    @: key
-    @: value
+    @: key 0
+    @: value 0
     int: index 0
 
 FxGetProperties:

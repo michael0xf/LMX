@@ -2,7 +2,7 @@
 
 Updated **21 November 2026**. [Русская версия](about_languages_comparision.ru.md).
 
-**In this collection, LMX is shorter than Python in 14 of 23 examples**, with **11.83%** less application source overall. The model combines compact notation with typing, actor-style concurrency, low-level operations, and interpretation or native execution. These figures describe the current programs and the stated application/kernel counting boundary.
+**In this collection, LMX is shorter than Python in 14 of 23 examples**, with **11.73%** less application source overall. The model combines compact notation with typing, actor-style concurrency, low-level operations, and interpretation or native execution. These figures describe the current programs and the stated application/kernel counting boundary.
 
 The discussion concerns the model and the cost of its operations. Native performance comparable to optimized JVM execution is an architectural possibility: typed calculations and known calls can lower to ordinary C, while an external compiler performs machine-code optimization.
 
@@ -36,12 +36,12 @@ LMX was reviewed against the model and its results are expectations. All 161 lis
 
 | Examples | LMX | Python | Overall LMX reduction | LMX shorter than Python |
 | --- | ---: | ---: | ---: | --- |
-| 1–9 | 2241 | 2592 | 13.54% | 6 of 9 |
+| 1–9 | 2248 | 2592 | 13.27% | 6 of 9 |
 | 10–18 | 2457 | 2651 | 7.32% | 4 of 9 |
 | 19–23 | 1359 | 1627 | 16.47% | 4 of 5 |
-| All 1–23 | 6057 | 6870 | 11.83% | 14 of 23 |
+| All 1–23 | 6064 | 6870 | 11.73% | 14 of 23 |
 
-The first 18 examples total **4698 versus 5243**, a **10.39%** reduction. LMX is shorter than Python in 10 of 18 cases and shortest among eight languages in 8. Python has the smallest total among the other seven; C++ is shorter than Python for Factory, Builder, Prototype and Memento. In Factory, C++ is also shorter than LMX: **297 versus 306**.
+The first 18 examples total **4705 versus 5243**, a **10.26%** reduction. LMX is shorter than Python in 10 of 18 cases and shortest among eight languages in 8. Python has the smallest total among the other seven; C++ is shorter than Python for Factory, Builder, Prototype and Memento. In Factory, C++ is also shorter than LMX: **297 versus 306**.
 
 Across the full collection, LMX is shortest among eight languages in **17 of 23** cases. Python is the minimum among the other seven in **17 of 23** rows. Other language totals are Java **9809**, C++ **7743**, C# **9105**, TypeScript **8843**, Go **8241**, and Rust **8890**.
 

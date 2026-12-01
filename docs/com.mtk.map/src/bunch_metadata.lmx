@@ -3,18 +3,18 @@
 # Overlap within either result document remains supported.
 
 MapCutRow:
-    @: item
-    int: begin
-    int: end
-    int: right
+    @: item 0
+    int: begin 0
+    int: end 0
+    int: right 0
 
 MapCutAdmission:
-    int: documentId
-    int: revision
-    int: position
+    int: documentId 0
+    int: revision 0
+    int: position 0
     int: approved 0
-    @: rows
-    @: scopes
+    @: rows 0
+    @: scopes 0
 
 MapCutCapture:
     @: plan

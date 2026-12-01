@@ -22,7 +22,7 @@
 | R03 | Imported parent identity versus copied parent identity | 226 | 226 | 568 | Аналогия |
 | R04 | Computed initializer, local write and repeated activation | 383 | 383 | 514 | Аналогия |
 | R06a | Graph copy preserving shared targets | 189 | 189 | 909 | Аналогия |
-| R06b | Graph copy preserving a cycle | 139 | 139 | 911 | Аналогия |
+| R06b | Graph copy preserving a cycle | 140 | 140 | 911 | Аналогия |
 | R07 | User operand and preserved computation | 159 | 159 | 217 | Аналогия |
 | R09 | Uninitialized payload and local versus graph write | 189 | 189 | 454 | Аналогия |
 | A01 | Shared structural slots and replacement field identity | 126 | 126 | 486 | Аналогия |
@@ -49,9 +49,9 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
 | H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| H03 | partial | 15419 | <span style="color:#176233"><u>699</u></span> |
-| H06 | compose | 13603 | <span style="color:#176233"><u>389</u></span> |
-| H07 | lazy, once | 13826 | <span style="color:#176233"><u>1309</u></span> |
+| H03 | partial | 15678 | <span style="color:#176233"><u>699</u></span> |
+| H06 | compose | 13825 | <span style="color:#176233"><u>389</u></span> |
+| H07 | lazy, once | 14048 | <span style="color:#176233"><u>1309</u></span> |
 | H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
 | V02 | between | <span style="color:#176233"><u>251</u></span> | 315 |
 | R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |

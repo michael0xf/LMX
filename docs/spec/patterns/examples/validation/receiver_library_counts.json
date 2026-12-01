@@ -51,6 +51,8 @@
         "partial"
       ],
       "roots": [
+        "FxPreparedOperands",
+        "FxRecordOperands",
         "FxIndices",
         "FxInputPolicy",
         "FxOwnPolicy",
@@ -72,8 +74,6 @@
         "FxOne",
         "FxRecordConstructor",
         "FxRecordAdapterState",
-        "FxPreparedOperands",
-        "FxRecordOperands",
         "FxTypeTokens",
         "FxRecordAdapter",
         "FxCaptureOne",
@@ -125,10 +125,10 @@
         "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
       },
       "lmx": {
-        "characters": 15419,
-        "nonblank_lines": 824,
-        "utf8_bytes": 23389,
-        "sha256": "79c8b4aa616d1098cc4ae0c0dabfbb0ae76a3fda073e3c1f0977dbcd972f588d"
+        "characters": 15678,
+        "nonblank_lines": 829,
+        "utf8_bytes": 23714,
+        "sha256": "440e4cfa1b1e0897f211242735f0d0a9361d10f4097c83cc32ac0d563595a868"
       },
       "haskell": {
         "characters": 699,
@@ -165,6 +165,8 @@
         "FxSeqConcat",
         "FxAppend",
         "FxFailures",
+        "FxPreparedOperands",
+        "FxRecordOperands",
         "FxIndices",
         "FxInputPolicy",
         "FxSeqBounds",
@@ -183,8 +185,6 @@
         "FxEngineState",
         "FxEqualityTypes",
         "FxBooleanToken",
-        "FxPreparedOperands",
-        "FxRecordOperands",
         "FxPredicateEngine",
         "FxPredicateState",
         "FxPredicate",
@@ -217,10 +217,10 @@
         "sha256": "d551fb721d50b5e3cf986dbf4a41ba7d03a1e8aed5ae45b377259c1177459e22"
       },
       "lmx": {
-        "characters": 13603,
-        "nonblank_lines": 746,
-        "utf8_bytes": 20823,
-        "sha256": "7ba6327928ccf76068f0fa445bb5b7ea7c0918a8c1a4f4933e0987f812e8c3b1"
+        "characters": 13825,
+        "nonblank_lines": 749,
+        "utf8_bytes": 21086,
+        "sha256": "e13467fee6d3d5b37096643a89b56fbabdd58f96d3737b7fd8c6d48b15663c4e"
       },
       "haskell": {
         "characters": 389,
@@ -255,6 +255,8 @@
         "FxSeqConcat",
         "FxAppend",
         "FxFailures",
+        "FxPreparedOperands",
+        "FxRecordOperands",
         "FxIndices",
         "FxInputPolicy",
         "FxSeqBounds",
@@ -275,8 +277,6 @@
         "FxApply",
         "FxEqualityTypes",
         "FxBooleanToken",
-        "FxPreparedOperands",
-        "FxRecordOperands",
         "FxPredicateEngine",
         "FxPredicateState",
         "FxPredicate",
@@ -311,10 +311,10 @@
         "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
       },
       "lmx": {
-        "characters": 13826,
-        "nonblank_lines": 756,
-        "utf8_bytes": 21174,
-        "sha256": "075b6e11bd51c935f08cb68c5e2d4708733ef304d041166891355f9b8786672f"
+        "characters": 14048,
+        "nonblank_lines": 759,
+        "utf8_bytes": 21437,
+        "sha256": "6494ed0c1bd587f83016bae6c15e679baeaf9316f41823aa38dc8a29827d9584"
       },
       "haskell": {
         "characters": 1309,
@@ -378,6 +378,8 @@
           "FxApply",
           "FxEqualityTypes",
           "FxBooleanToken",
+          "FxPreparedOperands",
+          "FxRecordOperands",
           "FxIndices",
           "FxInputPolicy",
           "FxSeqAllocate",
@@ -388,8 +390,6 @@
           "FxFullPolicy",
           "FxFrameAttempt",
           "FxFrameApply",
-          "FxPreparedOperands",
-          "FxRecordOperands",
           "FxPredicateEngine",
           "FxPredicateState",
           "FxSeqSize",
@@ -436,10 +436,10 @@
           "sha256": "15560395af5924555c34b09f596d441f4fa9349e1485ec58e43ff2e64b38334a"
         },
         "lmx": {
-          "characters": 13166,
-          "nonblank_lines": 725,
-          "utf8_bytes": 20267,
-          "sha256": "4f9a6b33ce5b2cfa2061da8a0d7db2c6d2054e2e17a457052c4044e6ae9a645d"
+          "characters": 13388,
+          "nonblank_lines": 728,
+          "utf8_bytes": 20530,
+          "sha256": "be2d1463b53d4b3a18564ec99e21f0716e8cbaf037193f4dc291ff6ca7f4a33f"
         },
         "different_failure_api": true,
         "included_in_primary_metric": false

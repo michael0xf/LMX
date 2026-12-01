@@ -5,30 +5,30 @@
 
 TextView:
     @: prepare RxTextPrepareSource\make
-    int: profile
-    []char: source
+    int: profile 0
+    []char: source ""
 
 # Explicit per-operation text index. It is ordinary data, never executable
 # source or a second graph of the program. view is the original public view.
 RxPreparedText:
     @TextView: view 0
-    int: profile
-    []char: source
-    []int: units
-    []int: byteOffsets
+    int: profile 0
+    []char: source ""
+    []int: units []
+    []int: byteOffsets []
 
 Span:
-    @: source
-    int: begin
-    int: end
-    @RxPreparedSource: prepared
+    @: source 0
+    int: begin 0
+    int: end 0
+    @RxPreparedSource: prepared 0
 
 Match:
-    @: source
-    int: begin
-    int: end
-    @: captures
-    @RxPreparedSource: prepared
+    @: source 0
+    int: begin 0
+    int: end 0
+    @: captures 0
+    @RxPreparedSource: prepared 0
 
 Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
 
@@ -88,6 +88,7 @@ RxCaptureAdd:
     add:
         @: out (copy(RxCaptureEntry))
         out\previous := previous
+        sys\resize(out\name; length(name))
         out\name := name
         out\begin := begin
         out\end := end

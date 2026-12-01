@@ -31,9 +31,7 @@ C99Typed_capi_3b81ddd5a532c191:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_pid
+        @: argumentsVector (copy(()); arg_pid)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_pid\capi_3b81ddd5a532c191(request := request)
 
@@ -47,10 +45,6 @@ C99Typed_capi_939f3e869425716a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_pid
-        argumentsVector[1] := arg_setpoint
-        argumentsVector[2] := arg_measurement
+        @: argumentsVector (copy(()); arg_pid; arg_setpoint; arg_measurement)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_pid\capi_939f3e869425716a(request := request)

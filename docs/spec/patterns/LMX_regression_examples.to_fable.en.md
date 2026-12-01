@@ -1799,17 +1799,17 @@ Pricing:
 
 ```lmx
 Packet:
-    int: payload
+    int: payload 0
     return: int
     read:
         return: payload
     create:
         return: Packet
         small:
-            node\payload := 6
+            Packet\payload := 6
             return: (copy(Packet))
         large:
-            node\payload := 14
+            Packet\payload := 14
             return: (copy(Packet))
 
 PacketClient:
@@ -2490,7 +2490,7 @@ Preserving the internal relationship does **not** mean retaining a reference to 
 ```lmx
 Ring:
     int: value 3
-    @: self
+    @: self 0
 
 RingProbe:
     return: int

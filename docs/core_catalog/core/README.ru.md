@@ -41,11 +41,11 @@
 | `graph\names` | `default` | `names(source)` | [RxNames\names](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 19 |
 | `graph\signature` | `default` | `signature(operation)` | [RxSignature\signature](../../../docs/spec/patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx), строка 8 |
 | `call\->` | `default` | ``->`(inputTypes...; resultType)` | [FxToTokens\`->`](../../../docs/spec/patterns/LMX_Fn_Receivers/src/fn_operand.lmx), строка 43 |
-| `call\curry` | `default` | `curry(operation)` | [FxLambda\lambda](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 346 |
+| `call\curry` | `default` | `curry(operation)` | [FxLambda\lambda](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 348 |
 | `call\apply` | `default` | `apply(operation; args)` | [FxApply\apply](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), строка 66 |
-| `call\partial` | `default` | `partial(operation; prefix)` | [FxPartial\partial](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 270 |
-| `call\uncurry` | `default` | `uncurry(operation; contract; failures)` | [FxUncurry\uncurry](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 422 |
-| `call\flip` | `default` | `flip(operation)` | [FxFlip\flip](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 354 |
+| `call\partial` | `default` | `partial(operation; prefix)` | [FxPartial\partial](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 272 |
+| `call\uncurry` | `default` | `uncurry(operation; contract; failures)` | [FxUncurry\uncurry](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 424 |
+| `call\flip` | `default` | `flip(operation)` | [FxFlip\flip](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 356 |
 | `call\compose` | `default` | `compose(outer; inner)` | [FxCompose\compose](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 24 |
 | `call\identity` | `default` | `identity(typeToken)` | [FxIdentity\identity](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 40 |
 | `seq\map` | `default` | `map(items; transform)` | [FxMap\map](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 14 |
@@ -85,7 +85,7 @@
 | `call\overload` | `default` | `overload(candidates; accepts; contract)` | [FxOverload\overload](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 334 |
 | `call\predicate` | `default` | `predicate(operation)` | [FxPredicate\predicate](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 229 |
 | `call\guard` | `default` | `guard(operation; accepts)` | [FxGuard\guard](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 296 |
-| `call\trace` | `default` | `trace(operation; sink)` | [FxTrace\trace](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 255 |
+| `call\trace` | `default` | `trace(operation; sink)` | [FxTrace\trace](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 256 |
 | `call\contract` | `default` | `contract(operation; pre; post)` | [FxContract\contract](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 275 |
 | `graph\composeData` | `default` | `composeData(code; overlay)` | [RxComposeData\composeData](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 198 |
 | `call\record` | `default` | `record(left; right=())` | [FxRecordOperands\record](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 52 |
@@ -119,17 +119,17 @@
 | `pattern\satisfy` | `default` | `satisfy(predicate)` | [RxSatisfy\satisfy](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 179 |
 | `pattern\boundaryOf` | `default` | `boundaryOf(predicate)` | [RxBoundaryOf\boundaryOf](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 210 |
 | `pattern\sameAs` | `default` | `sameAs(name)` | [RxSameAs\sameAs](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 243 |
-| `pattern\then` | `Pattern` | `then(patterns...)` | [RxSequence\then](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 30 |
-| `pattern\choice` | `default` | `choice(patterns)` | [RxChoice\choice](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 43 |
-| `pattern\repeated` | `default` | `repeated(pattern; minimum=0; maximum=unbounded; order=extendFirst)` | [RxRepeated\repeated](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 165 |
-| `pattern\atomic` | `default` | `atomic(pattern)` | [RxAtomic\atomic](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 268 |
-| `pattern\capture` | `default` | `capture(name; pattern)` | [RxCapture\capture](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 309 |
-| `pattern\ahead` | `default` | `ahead(pattern)` | [RxAhead\ahead](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 392 |
-| `pattern\notAhead` | `default` | `notAhead(pattern)` | [RxNotAhead\notAhead](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 404 |
-| `pattern\behind` | `default` | `behind(pattern)` | [RxBehind\behind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 416 |
-| `pattern\notBehind` | `default` | `notBehind(pattern)` | [RxNotBehind\notBehind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 428 |
-| `pattern\utf8Text` | `default` | `utf8Text(source)` | [RxUtf8Text\utf8Text](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 122 |
-| `pattern\byteText` | `default` | `byteText(source)` | [RxByteText\byteText](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 129 |
+| `pattern\then` | `Pattern` | `then(patterns...)` | [RxSequence\then](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 31 |
+| `pattern\choice` | `default` | `choice(patterns)` | [RxChoice\choice](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 44 |
+| `pattern\repeated` | `default` | `repeated(pattern; minimum=0; maximum=unbounded; order=extendFirst)` | [RxRepeated\repeated](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 166 |
+| `pattern\atomic` | `default` | `atomic(pattern)` | [RxAtomic\atomic](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 269 |
+| `pattern\capture` | `default` | `capture(name; pattern)` | [RxCapture\capture](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 310 |
+| `pattern\ahead` | `default` | `ahead(pattern)` | [RxAhead\ahead](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 395 |
+| `pattern\notAhead` | `default` | `notAhead(pattern)` | [RxNotAhead\notAhead](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 407 |
+| `pattern\behind` | `default` | `behind(pattern)` | [RxBehind\behind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 419 |
+| `pattern\notBehind` | `default` | `notBehind(pattern)` | [RxNotBehind\notBehind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 431 |
+| `pattern\utf8Text` | `default` | `utf8Text(source)` | [RxUtf8Text\utf8Text](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 126 |
+| `pattern\byteText` | `default` | `byteText(source)` | [RxByteText\byteText](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 133 |
 | `pattern\matchAt` | `default` | `matchAt(source; pattern; position)` | [RxMatchAt\matchAt](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx), строка 38 |
 | `pattern\wholeMatch` | `default` | `wholeMatch(source; pattern)` | [RxWholeMatch\wholeMatch](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx), строка 49 |
 | `pattern\find` | `default` | `find(source; pattern)` | [RxFind\find](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx), строка 107 |
@@ -154,7 +154,7 @@
 | `seq\findFirst` | `default` | `findFirst(items; accepts)` | [FxFindFirst\findFirst](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 10 |
 | `call\allOf` | `default` | `allOf(predicates; contract=0)` | [FxAllOf\allOf](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 85 |
 | `graph\equalFields` | `default` | `equalFields(first; second; same=0)` | [FxEqualFields\equalFields](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 37 |
-| `message\retryPost` | `default` | `retryPost(request; retryOn; attempts; delay; firstDelay; maxDelay; timeoutMs; complete)` | [FxRetryPost\retryPost](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 337 |
+| `message\retryPost` | `default` | `retryPost(request; retryOn; attempts; delay; firstDelay; maxDelay; timeoutMs; complete)` | [FxRetryPost\retryPost](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx), строка 339 |
 | `call\between` | `default` | `between(left; right)` | [FxBetween\between](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx), строка 10 |
 | `call\iterateUntilStop` | `default` | `iterateUntilStop(iteration; body)` | [FxIterateUntilStop\iterateUntilStop](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx), строка 25 |
 | `seq\sort` | `default` | `sort(items; compare)` | [FxSort\sort](../../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx), строка 16 |
@@ -257,7 +257,7 @@
 | `math\divMod` | `default` | `divMod(dividend; divisor)` | [FxDivMod\divMod](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx), строка 170 |
 | `graph\type` | `default` | `type(value)` | [FxValueType\type](../../../docs/spec/patterns/LMX_Fn_Receivers/src/operation_forms.lmx), строка 24 |
 | `pattern\arrayView` | `default` | `arrayView(items)` | [RxArrayView\arrayView](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx), строка 24 |
-| `pattern\element` | `default` | `element(value)` | [RxElement\element](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 429 |
+| `pattern\element` | `default` | `element(value)` | [RxElement\element](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx), строка 430 |
 | `call\equals` | `default` | `equals(first; second; projection=0; same=0)` | [FxEquals\equals](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx), строка 23 |
 | `call\pipe` | `default` | `pipe(value; stages)` | [FxPipe\pipe](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx), строка 38 |
 | `call\retry` | `default` | `retry(operation; retryOn; limit; delay=0; arguments=())` | [FxRetryValue\retry](../../../docs/spec/patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx), строка 101 |

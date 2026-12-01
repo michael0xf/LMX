@@ -25,11 +25,6 @@ C99Typed_capi_fccffc9fb2add23b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_rawData
-        argumentsVector[1] := arg_rawSize
-        argumentsVector[2] := arg_w
-        argumentsVector[3] := arg_h
+        @: argumentsVector (copy(()); arg_rawData; arg_rawSize; arg_w; arg_h)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_graphics_tpng\capi_fccffc9fb2add23b(request := request)

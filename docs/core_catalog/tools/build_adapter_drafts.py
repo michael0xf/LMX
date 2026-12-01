@@ -482,11 +482,14 @@ def typed_facades(plans):
             if typ == "void":
                 typ = "@BridgeAbi\\NativeValue"
             lines += ["    " + typ + ": " + arg["lmx_name"]]
+        # An explicit field-stream collector preserves zero and singleton
+        # arities. Ordinary value transport materializes typed value records;
+        # physical Structure slots must never receive scalar payloads or
+        # untagged addresses of native CODE locals.
+        collector = "(copy(())" + "".join("; " + name for name in names) + ")"
         lines += ["    required: " + " ".join(["context"] + names), "    return: @BridgeData\\CallResult", "    invoke:",
                   "        throws: BridgeLowerError",
-                  "        @: " + vector + " (copy(()))",
-                  "        sys\\resize(" + vector + "; " + str(len(names)) + ")"]
-        lines += ["        " + vector + "[" + str(i) + "] := " + name for i, name in enumerate(names)]
+                  "        @: " + vector + " " + collector]
         lines += ["        @: request BridgeDraftRequest\\make(context := context; arguments := " + vector + "; expectedArity := " + str(len(names)) + ")",
                   "        return: " + p["prepared_binding_path"] + "(request := request)"]
     return "\n".join(lines) + "\n"
@@ -508,6 +511,7 @@ BridgeDraftRequest:
         ---
         @: result (copy(BridgeData\CallRequest))
         result\context := context
+        sys\resize(result\arguments; length(arguments))
         result\arguments := arguments
         return: result
 '''
@@ -677,7 +681,7 @@ def generate_bindings_only(root):
                       if hashlib.sha256(p.read_bytes()).hexdigest() != digest]
     if changed_inputs:
         raise RuntimeError("Generation input changed before receipt: " + repr(changed_inputs))
-    report_name = "validation/binding_sources_dynamic_20261129.json"
+    report_name = "validation/binding_sources_graph_v6_20261130.json"
     report = {"format": FORMAT, "status": "BINDINGS_REEMITTED_FROM_PRESERVED_PLANS",
               "mode": "bindings-only", "components": len(components), "counts": dict(counts),
               "component_reports": reports,

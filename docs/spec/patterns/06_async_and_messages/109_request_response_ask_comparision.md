@@ -15,8 +15,8 @@
 ```lmx
 # DRAFT. One pending business request; ordinary post owns transport correlation.
 AskReply:
-    i64: token
-    int: value
+    i64: token 0
+    int: value 0
 
 AskClientMessage:
     int: value
@@ -178,7 +178,7 @@ LMX показывает post/answer и owner state; Go — тот же авто
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 898 | 52 |
+| LMX | 900 | 52 |
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 

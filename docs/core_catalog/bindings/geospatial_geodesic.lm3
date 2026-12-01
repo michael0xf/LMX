@@ -209,16 +209,7 @@ C99Typed_capi_0c21c2a7b33f129b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_lat1
-        argumentsVector[2] := arg_lon1
-        argumentsVector[3] := arg_azi1
-        argumentsVector[4] := arg_s12
-        argumentsVector[5] := arg_plat2
-        argumentsVector[6] := arg_plon2
-        argumentsVector[7] := arg_pazi2
+        @: argumentsVector (copy(()); arg_g; arg_lat1; arg_lon1; arg_azi1; arg_s12; arg_plat2; arg_plon2; arg_pazi2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_geospatial_geodesic\capi_0c21c2a7b33f129b(request := request)
 
@@ -236,15 +227,7 @@ C99Typed_capi_56093e955659ac4e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_g
-        argumentsVector[2] := arg_lat1
-        argumentsVector[3] := arg_lon1
-        argumentsVector[4] := arg_azi1
-        argumentsVector[5] := arg_s12
-        argumentsVector[6] := arg_caps
+        @: argumentsVector (copy(()); arg_l; arg_g; arg_lat1; arg_lon1; arg_azi1; arg_s12; arg_caps)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_geospatial_geodesic\capi_56093e955659ac4e(request := request)
 
@@ -269,22 +252,7 @@ C99Typed_capi_ff5d23aa23cd4fa2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 14)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_lat1
-        argumentsVector[2] := arg_lon1
-        argumentsVector[3] := arg_azi1
-        argumentsVector[4] := arg_flags
-        argumentsVector[5] := arg_s12_a12
-        argumentsVector[6] := arg_plat2
-        argumentsVector[7] := arg_plon2
-        argumentsVector[8] := arg_pazi2
-        argumentsVector[9] := arg_ps12
-        argumentsVector[10] := arg_pm12
-        argumentsVector[11] := arg_pM12
-        argumentsVector[12] := arg_pM21
-        argumentsVector[13] := arg_pS12
+        @: argumentsVector (copy(()); arg_g; arg_lat1; arg_lon1; arg_azi1; arg_flags; arg_s12_a12; arg_plat2; arg_plon2; arg_pazi2; arg_ps12; arg_pm12; arg_pM12; arg_pM21; arg_pS12)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 14)
         return: C99Calls_geospatial_geodesic\capi_ff5d23aa23cd4fa2(request := request)
 
@@ -303,16 +271,7 @@ C99Typed_capi_a095513452939bb2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_g
-        argumentsVector[2] := arg_lat1
-        argumentsVector[3] := arg_lon1
-        argumentsVector[4] := arg_azi1
-        argumentsVector[5] := arg_flags
-        argumentsVector[6] := arg_s12_a12
-        argumentsVector[7] := arg_caps
+        @: argumentsVector (copy(()); arg_l; arg_g; arg_lat1; arg_lon1; arg_azi1; arg_flags; arg_s12_a12; arg_caps)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_geospatial_geodesic\capi_a095513452939bb2(request := request)
 
@@ -335,20 +294,7 @@ C99Typed_capi_526003efb9fc7595:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 12)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_lat1
-        argumentsVector[2] := arg_lon1
-        argumentsVector[3] := arg_lat2
-        argumentsVector[4] := arg_lon2
-        argumentsVector[5] := arg_ps12
-        argumentsVector[6] := arg_pazi1
-        argumentsVector[7] := arg_pazi2
-        argumentsVector[8] := arg_pm12
-        argumentsVector[9] := arg_pM12
-        argumentsVector[10] := arg_pM21
-        argumentsVector[11] := arg_pS12
+        @: argumentsVector (copy(()); arg_g; arg_lat1; arg_lon1; arg_lat2; arg_lon2; arg_ps12; arg_pazi1; arg_pazi2; arg_pm12; arg_pM12; arg_pM21; arg_pS12)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 12)
         return: C99Calls_geospatial_geodesic\capi_526003efb9fc7595(request := request)
 
@@ -370,19 +316,7 @@ C99Typed_capi_d523970b980f6516:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 11)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_flags
-        argumentsVector[2] := arg_s12_a12
-        argumentsVector[3] := arg_plat2
-        argumentsVector[4] := arg_plon2
-        argumentsVector[5] := arg_pazi2
-        argumentsVector[6] := arg_ps12
-        argumentsVector[7] := arg_pm12
-        argumentsVector[8] := arg_pM12
-        argumentsVector[9] := arg_pM21
-        argumentsVector[10] := arg_pS12
+        @: argumentsVector (copy(()); arg_l; arg_flags; arg_s12_a12; arg_plat2; arg_plon2; arg_pazi2; arg_ps12; arg_pm12; arg_pM12; arg_pM21; arg_pS12)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 11)
         return: C99Calls_geospatial_geodesic\capi_d523970b980f6516(request := request)
 
@@ -396,11 +330,7 @@ C99Typed_capi_6d51b443b7581cfe:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_flags
-        argumentsVector[2] := arg_s13_a13
+        @: argumentsVector (copy(()); arg_l; arg_flags; arg_s13_a13)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_geospatial_geodesic\capi_6d51b443b7581cfe(request := request)
 
@@ -414,11 +344,7 @@ C99Typed_capi_aa25a8704ef3bb24:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_a
-        argumentsVector[2] := arg_f
+        @: argumentsVector (copy(()); arg_g; arg_a; arg_f)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_geospatial_geodesic\capi_aa25a8704ef3bb24(request := request)
 
@@ -437,16 +363,7 @@ C99Typed_capi_1ddf2392ac9cac68:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_lat1
-        argumentsVector[2] := arg_lon1
-        argumentsVector[3] := arg_lat2
-        argumentsVector[4] := arg_lon2
-        argumentsVector[5] := arg_ps12
-        argumentsVector[6] := arg_pazi1
-        argumentsVector[7] := arg_pazi2
+        @: argumentsVector (copy(()); arg_g; arg_lat1; arg_lon1; arg_lat2; arg_lon2; arg_ps12; arg_pazi1; arg_pazi2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_geospatial_geodesic\capi_1ddf2392ac9cac68(request := request)
 
@@ -464,15 +381,7 @@ C99Typed_capi_ca37107106eb5591:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_g
-        argumentsVector[2] := arg_lat1
-        argumentsVector[3] := arg_lon1
-        argumentsVector[4] := arg_lat2
-        argumentsVector[5] := arg_lon2
-        argumentsVector[6] := arg_caps
+        @: argumentsVector (copy(()); arg_l; arg_g; arg_lat1; arg_lon1; arg_lat2; arg_lon2; arg_caps)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_geospatial_geodesic\capi_ca37107106eb5591(request := request)
 
@@ -489,14 +398,7 @@ C99Typed_capi_7596259e58406e18:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_g
-        argumentsVector[2] := arg_lat1
-        argumentsVector[3] := arg_lon1
-        argumentsVector[4] := arg_azi1
-        argumentsVector[5] := arg_caps
+        @: argumentsVector (copy(()); arg_l; arg_g; arg_lat1; arg_lon1; arg_azi1; arg_caps)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_geospatial_geodesic\capi_7596259e58406e18(request := request)
 
@@ -511,12 +413,7 @@ C99Typed_capi_27244952222eeab7:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_p
-        argumentsVector[2] := arg_azi
-        argumentsVector[3] := arg_s
+        @: argumentsVector (copy(()); arg_g; arg_p; arg_azi; arg_s)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_geospatial_geodesic\capi_27244952222eeab7(request := request)
 
@@ -531,12 +428,7 @@ C99Typed_capi_80429e3911b491b0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_p
-        argumentsVector[2] := arg_lat
-        argumentsVector[3] := arg_lon
+        @: argumentsVector (copy(()); arg_g; arg_p; arg_lat; arg_lon)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_geospatial_geodesic\capi_80429e3911b491b0(request := request)
 
@@ -548,9 +440,7 @@ C99Typed_capi_d7459d3e8916986e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_p
+        @: argumentsVector (copy(()); arg_p)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_geospatial_geodesic\capi_d7459d3e8916986e(request := request)
 
@@ -567,14 +457,7 @@ C99Typed_capi_3b3aaeb3065dffda:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_p
-        argumentsVector[2] := arg_reverse
-        argumentsVector[3] := arg_sign
-        argumentsVector[4] := arg_pA
-        argumentsVector[5] := arg_pP
+        @: argumentsVector (copy(()); arg_g; arg_p; arg_reverse; arg_sign; arg_pA; arg_pP)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_geospatial_geodesic\capi_3b3aaeb3065dffda(request := request)
 
@@ -587,10 +470,7 @@ C99Typed_capi_8080e962e56ab2a9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_p
-        argumentsVector[1] := arg_polylinep
+        @: argumentsVector (copy(()); arg_p; arg_polylinep)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_geospatial_geodesic\capi_8080e962e56ab2a9(request := request)
 
@@ -609,16 +489,7 @@ C99Typed_capi_9f42006a5ac78ac8:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_p
-        argumentsVector[2] := arg_azi
-        argumentsVector[3] := arg_s
-        argumentsVector[4] := arg_reverse
-        argumentsVector[5] := arg_sign
-        argumentsVector[6] := arg_pA
-        argumentsVector[7] := arg_pP
+        @: argumentsVector (copy(()); arg_g; arg_p; arg_azi; arg_s; arg_reverse; arg_sign; arg_pA; arg_pP)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_geospatial_geodesic\capi_9f42006a5ac78ac8(request := request)
 
@@ -637,16 +508,7 @@ C99Typed_capi_b1ad9400e99ac427:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 8)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_p
-        argumentsVector[2] := arg_lat
-        argumentsVector[3] := arg_lon
-        argumentsVector[4] := arg_reverse
-        argumentsVector[5] := arg_sign
-        argumentsVector[6] := arg_pA
-        argumentsVector[7] := arg_pP
+        @: argumentsVector (copy(()); arg_g; arg_p; arg_lat; arg_lon; arg_reverse; arg_sign; arg_pA; arg_pP)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 8)
         return: C99Calls_geospatial_geodesic\capi_b1ad9400e99ac427(request := request)
 
@@ -663,14 +525,7 @@ C99Typed_capi_5d48fa951877e053:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_g
-        argumentsVector[1] := arg_lats
-        argumentsVector[2] := arg_lons
-        argumentsVector[3] := arg_n
-        argumentsVector[4] := arg_pA
-        argumentsVector[5] := arg_pP
+        @: argumentsVector (copy(()); arg_g; arg_lats; arg_lons; arg_n; arg_pA; arg_pP)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_geospatial_geodesic\capi_5d48fa951877e053(request := request)
 
@@ -686,13 +541,7 @@ C99Typed_capi_d166686d72f355ea:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_s12
-        argumentsVector[2] := arg_plat2
-        argumentsVector[3] := arg_plon2
-        argumentsVector[4] := arg_pazi2
+        @: argumentsVector (copy(()); arg_l; arg_s12; arg_plat2; arg_plon2; arg_pazi2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_geospatial_geodesic\capi_d166686d72f355ea(request := request)
 
@@ -705,9 +554,6 @@ C99Typed_capi_9ede2e257a1b2a28:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_l
-        argumentsVector[1] := arg_s13
+        @: argumentsVector (copy(()); arg_l; arg_s13)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_geospatial_geodesic\capi_9ede2e257a1b2a28(request := request)

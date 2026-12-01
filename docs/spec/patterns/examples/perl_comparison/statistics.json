@@ -7,9 +7,9 @@
   "totals": {
     "client": {
       "LMX": {
-        "characters": 8730,
-        "nonwhitespace": 6230,
-        "nonblank_lines": 311
+        "characters": 8792,
+        "nonwhitespace": 6281,
+        "nonblank_lines": 312
       },
       "Perl": {
         "characters": 5202,
@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 28529,
-        "nonwhitespace": 18685,
-        "nonblank_lines": 879
+        "characters": 28717,
+        "nonwhitespace": 18833,
+        "nonblank_lines": 883
       },
       "Perl": {
         "characters": 13257,
@@ -32,18 +32,18 @@
   },
   "style_totals": {
     "procedural": 10967,
-    "functional": 6230,
+    "functional": 6281,
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 47964,
-    "nonwhitespace": 31460,
-    "nonblank_lines": 1660
+    "characters": 48540,
+    "nonwhitespace": 31916,
+    "nonblank_lines": 1670
   },
   "unique_lmx_implementation": {
-    "characters": 76500,
-    "nonwhitespace": 50145,
-    "nonblank_lines": 2539
+    "characters": 77264,
+    "nonwhitespace": 50749,
+    "nonblank_lines": 2553
   },
   "rows": [
     {
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 13454,
-      "nonwhitespace": 9319,
-      "nonblank_lines": 417
+      "characters": 13642,
+      "nonwhitespace": 9467,
+      "nonblank_lines": 421
     },
     {
       "scope": "implementation",
@@ -483,9 +483,9 @@
       "id": "P18",
       "title": "Буквальная замена с отчётом о числе изменений",
       "language": "LMX",
-      "characters": 593,
-      "nonwhitespace": 443,
-      "nonblank_lines": 21
+      "characters": 655,
+      "nonwhitespace": 494,
+      "nonblank_lines": 22
     },
     {
       "scope": "client",
@@ -1272,11 +1272,11 @@
       "style": "functional",
       "contract_id": "P18",
       "source_file": "source/lmx/P18.lm3",
-      "characters": 443,
-      "characters_with_whitespace": 593,
-      "nonblank_lines": 21,
-      "utf8_bytes": 593,
-      "sha256": "b3ba349916054bcabb0d7681c357f799811438c4ce9460930937806c6a0df770"
+      "characters": 494,
+      "characters_with_whitespace": 655,
+      "nonblank_lines": 22,
+      "utf8_bytes": 655,
+      "sha256": "eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706"
     },
     {
       "id": "P18",

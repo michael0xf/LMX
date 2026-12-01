@@ -13,7 +13,7 @@ R02,Copy a field stream into group assignment,related_analogy,93,93,192,10,10,8
 R03,Imported parent identity versus copied parent identity,related_analogy,226,226,568,15,15,19
 R04,"Computed initializer, local write and repeated activation",related_analogy,383,383,514,26,26,21
 R06a,Graph copy preserving shared targets,related_analogy,189,189,909,11,11,31
-R06b,Graph copy preserving a cycle,related_analogy,139,139,911,10,10,31
+R06b,Graph copy preserving a cycle,related_analogy,140,140,911,10,10,31
 R07,User operand and preserved computation,related_analogy,159,159,217,12,12,10
 R09,Uninitialized payload and local versus graph write,related_analogy,189,189,454,13,13,17
 A01,Shared structural slots and replacement field identity,related_analogy,126,126,486,11,11,14

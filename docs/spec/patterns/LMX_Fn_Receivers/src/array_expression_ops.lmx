@@ -175,7 +175,7 @@ FxArrayDepth:
 # No reduced axes means one term and no reducer, seed or fake one-element fold.
 FxArrayFoldState:
     int: present 0
-    @: value
+    @: value 0
 
 FxArrayIndexedCell:
     @: context

@@ -202,7 +202,8 @@ def main():
             save(path,data)
     if not args.dependencies_only:
         sync_extended(definitions)
-        sync_reviewed_hashes()
+        # Historical review receipts retain their original source hashes.
+        # Current dependency inventories below describe the refreshed sources.
     save(ROOT/"validation/common_operation_dependencies.json",{"scope":"Current source accounting, not runtime execution","components":ledger})
     lines=[
         "# Общие реализации примеров и их зависимости",

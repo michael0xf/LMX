@@ -26,10 +26,12 @@ FxAllOfEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
+        @: activeState state
+        @: activeFrame frame
         int: i 0
-        while: i < length(state\predicates)
-            @: predicate \state\predicates[i]
-            @: flag FxApplyPlaces\apply(predicate; frame)
+        while: i < length(activeState\predicates)
+            @: predicate \activeState\predicates[i]
+            @: flag FxApplyPlaces\apply(predicate; activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
@@ -132,7 +134,7 @@ public static class PredicateSet {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 1529 |
+| LMX | 1583 |
 | Python | 246 |
 | C# | 417 |
 

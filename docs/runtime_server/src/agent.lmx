@@ -6,16 +6,16 @@
 # Dynamic lookup is opt-in only at a receiving name; these methods use lexical inputs.
 
 LmxServerAgentJob:
-    @LmxServerService: service
-    @LmxServerModelPort: model
-    @LmxServerEventSinkAPI: sink
-    @LmxServerExchange: exchange
-    @LmxServerModelAnswer: activeModelAnswer
-    int: remaining
-    int: timeoutMs
+    @LmxServerService: service 0
+    @LmxServerModelPort: model 0
+    @LmxServerEventSinkAPI: sink 0
+    @LmxServerExchange: exchange 0
+    @LmxServerModelAnswer: activeModelAnswer 0
+    int: remaining 0
+    int: timeoutMs 0
     int: stopped 0
     int: eventUndelivered 0
-    @LmxServerEvent: lastEvent
+    @LmxServerEvent: lastEvent 0
     dispatch:
         @: job node
         if: job\stopped != 0
@@ -140,6 +140,7 @@ LmxServerAgentJob:
         emit:
             @: job parent(node)
             @: event (copy(LmxServerEvent))
+            sys\resize(event\kind; length(kind))
             event\kind := kind
             event\payload := payload
             job\lastEvent := event

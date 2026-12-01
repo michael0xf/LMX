@@ -85,9 +85,7 @@ C99Typed_capi_f2f92e1e72142ad3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_rng
+        @: argumentsVector (copy(()); arg_rng)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_xoshiro\capi_f2f92e1e72142ad3(request := request)
 
@@ -99,9 +97,7 @@ C99Typed_capi_f2777f54811d33f3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_rng
+        @: argumentsVector (copy(()); arg_rng)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_xoshiro\capi_f2777f54811d33f3(request := request)
 
@@ -115,11 +111,7 @@ C99Typed_capi_00e5ef6fcc01711f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_rng
-        argumentsVector[1] := arg_c
-        argumentsVector[2] := arg_e
+        @: argumentsVector (copy(()); arg_rng; arg_c; arg_e)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_base_xoshiro\capi_00e5ef6fcc01711f(request := request)
 
@@ -132,10 +124,7 @@ C99Typed_capi_6c3cf423212f5210:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_rng
-        argumentsVector[1] := arg_jump
+        @: argumentsVector (copy(()); arg_rng; arg_jump)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_xoshiro\capi_6c3cf423212f5210(request := request)
 
@@ -147,9 +136,7 @@ C99Typed_capi_ad1bf3aec6be9f2e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_rng
+        @: argumentsVector (copy(()); arg_rng)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_xoshiro\capi_ad1bf3aec6be9f2e(request := request)
 
@@ -161,9 +148,7 @@ C99Typed_capi_7976a554554eb93e:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_rng
+        @: argumentsVector (copy(()); arg_rng)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_xoshiro\capi_7976a554554eb93e(request := request)
 
@@ -176,10 +161,7 @@ C99Typed_capi_57e95fda36331ea3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_rng
-        argumentsVector[1] := arg_seed
+        @: argumentsVector (copy(()); arg_rng; arg_seed)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_base_xoshiro\capi_57e95fda36331ea3(request := request)
 
@@ -191,8 +173,6 @@ C99Typed_capi_134ad63c085e06c4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_rng
+        @: argumentsVector (copy(()); arg_rng)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_base_xoshiro\capi_134ad63c085e06c4(request := request)

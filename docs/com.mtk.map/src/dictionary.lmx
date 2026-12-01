@@ -157,10 +157,10 @@ MapSelectVisit:
     return: int
     visit:
         throws: copy(MapThrows)
-        selector\init(MapVector\size(values))
+        selector\init(count := MapVector\size(values))
         int: i 0
         while: i < MapVector\size(values)
-            if: selector\addElement(MapVector\get(values; i)) = 0
+            if: selector\addElement(item := MapVector\get(values; i)) = 0
                 selector\end()
                 return: i
             i += 1
@@ -168,7 +168,7 @@ MapSelectVisit:
         return: i
 
 MapSelectBufferModel:
-    @: items
+    @: items 0
     int: count
     @: item
     return: int
@@ -212,8 +212,8 @@ MapDictionaryCode:
         return: code
 
 MapCodeItem:
-    int: code
-    @: item
+    int: code 0
+    @: item 0
 
 MapDictionaryCodeRange:
     @: dictionary

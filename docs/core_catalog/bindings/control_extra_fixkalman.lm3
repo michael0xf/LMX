@@ -293,10 +293,7 @@ C99Typed_capi_8740c90190cacdde:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_kfm
+        @: argumentsVector (copy(()); arg_kf; arg_kfm)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_8740c90190cacdde(request := request)
 
@@ -309,10 +306,7 @@ C99Typed_capi_76a11ec9c25b371d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_kfm
+        @: argumentsVector (copy(()); arg_kf; arg_kfm)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_76a11ec9c25b371d(request := request)
 
@@ -325,10 +319,7 @@ C99Typed_capi_01542b26020b10d1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_deltaT
+        @: argumentsVector (copy(()); arg_kf; arg_deltaT)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_01542b26020b10d1(request := request)
 
@@ -341,10 +332,7 @@ C99Typed_capi_e595a5d704518d8c:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_deltaT
+        @: argumentsVector (copy(()); arg_kf; arg_deltaT)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_e595a5d704518d8c(request := request)
 
@@ -357,10 +345,7 @@ C99Typed_capi_faeecec4531fbf91:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_deltaT
+        @: argumentsVector (copy(()); arg_kf; arg_deltaT)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_faeecec4531fbf91(request := request)
 
@@ -374,11 +359,7 @@ C99Typed_capi_803c25066ae04fc5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_num_states
-        argumentsVector[2] := arg_num_inputs
+        @: argumentsVector (copy(()); arg_kf; arg_num_states; arg_num_inputs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_fixkalman\capi_803c25066ae04fc5(request := request)
 
@@ -391,10 +372,7 @@ C99Typed_capi_406ef932083b3559:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_num_states
+        @: argumentsVector (copy(()); arg_kf; arg_num_states)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_406ef932083b3559(request := request)
 
@@ -406,9 +384,7 @@ C99Typed_capi_5cac032959d295bc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_5cac032959d295bc(request := request)
 
@@ -420,9 +396,7 @@ C99Typed_capi_0be482e1702e9ed3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_0be482e1702e9ed3(request := request)
 
@@ -434,9 +408,7 @@ C99Typed_capi_dc9d63e9766d5445:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_dc9d63e9766d5445(request := request)
 
@@ -448,9 +420,7 @@ C99Typed_capi_eb3263a178f10571:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kfm
+        @: argumentsVector (copy(()); arg_kfm)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_eb3263a178f10571(request := request)
 
@@ -462,9 +432,7 @@ C99Typed_capi_5db71cdc219d6f46:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kfm
+        @: argumentsVector (copy(()); arg_kfm)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_5db71cdc219d6f46(request := request)
 
@@ -476,9 +444,7 @@ C99Typed_capi_50c7ac983bcc3772:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kfm
+        @: argumentsVector (copy(()); arg_kfm)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_50c7ac983bcc3772(request := request)
 
@@ -490,9 +456,7 @@ C99Typed_capi_91cfaad17e702608:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_91cfaad17e702608(request := request)
 
@@ -504,9 +468,7 @@ C99Typed_capi_9bd284fa14da9058:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_9bd284fa14da9058(request := request)
 
@@ -518,9 +480,7 @@ C99Typed_capi_a9346de9013bf90a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_a9346de9013bf90a(request := request)
 
@@ -532,9 +492,7 @@ C99Typed_capi_5a3c64675543ae11:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_5a3c64675543ae11(request := request)
 
@@ -546,9 +504,7 @@ C99Typed_capi_d2e869bc22b8ffa1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_d2e869bc22b8ffa1(request := request)
 
@@ -560,9 +516,7 @@ C99Typed_capi_479e4bfcdc8e514b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_479e4bfcdc8e514b(request := request)
 
@@ -574,9 +528,7 @@ C99Typed_capi_be261444cb0a1ffa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_be261444cb0a1ffa(request := request)
 
@@ -590,11 +542,7 @@ C99Typed_capi_56542ba728e14748:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_kfm
-        argumentsVector[1] := arg_num_states
-        argumentsVector[2] := arg_num_observations
+        @: argumentsVector (copy(()); arg_kfm; arg_num_states; arg_num_observations)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_fixkalman\capi_56542ba728e14748(request := request)
 
@@ -606,9 +554,7 @@ C99Typed_capi_22b5f42230814278:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_22b5f42230814278(request := request)
 
@@ -620,9 +566,7 @@ C99Typed_capi_ec6b25e2fc8d4eb2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_ec6b25e2fc8d4eb2(request := request)
 
@@ -635,10 +579,7 @@ C99Typed_capi_d6ec0fc5b0c5f488:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_lambda
+        @: argumentsVector (copy(()); arg_kf; arg_lambda)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_d6ec0fc5b0c5f488(request := request)
 
@@ -651,10 +592,7 @@ C99Typed_capi_cdb11c268f1cc102:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_lambda
+        @: argumentsVector (copy(()); arg_kf; arg_lambda)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_cdb11c268f1cc102(request := request)
 
@@ -666,9 +604,7 @@ C99Typed_capi_6f6c1cb8184367ef:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_6f6c1cb8184367ef(request := request)
 
@@ -681,10 +617,7 @@ C99Typed_capi_3a8b7361528ed6cb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_lambda
+        @: argumentsVector (copy(()); arg_kf; arg_lambda)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_3a8b7361528ed6cb(request := request)
 
@@ -697,10 +630,7 @@ C99Typed_capi_8e2230a35053dee4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_kf
-        argumentsVector[1] := arg_lambda
+        @: argumentsVector (copy(()); arg_kf; arg_lambda)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_fixkalman\capi_8e2230a35053dee4(request := request)
 
@@ -712,9 +642,7 @@ C99Typed_capi_c4ea6901ad8e7cbc:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_c4ea6901ad8e7cbc(request := request)
 
@@ -726,9 +654,7 @@ C99Typed_capi_1f78aa14d54ea612:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_1f78aa14d54ea612(request := request)
 
@@ -740,8 +666,6 @@ C99Typed_capi_9b3683e32df50868:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_kf
+        @: argumentsVector (copy(()); arg_kf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_fixkalman\capi_9b3683e32df50868(request := request)

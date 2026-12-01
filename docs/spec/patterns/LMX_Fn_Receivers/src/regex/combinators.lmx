@@ -20,6 +20,7 @@ RxPartsPrepare:
             i += 1
         @: config (copy(RxPartsConfig))
         config\originalParts := patterns
+        sys\resize(config\parts; length(parts))
         config\parts := parts
         return: config
 
@@ -309,6 +310,7 @@ RxCapture:
     capture:
         throws: copy(FxThrows\pattern)
         @: config (copy(RxCaptureConfig))
+        sys\resize(config\name; length(name))
         config\name := name
         config\pattern := RxNormalize\make(value := pattern)
         return: RxPatternFactory\make(RxCaptureOpen\open; config)
@@ -326,6 +328,7 @@ RxCaptureOpen:
     return: @
     open:
         @: state (copy(RxCaptureState))
+        sys\resize(state\name; length(config\name))
         state\name := config\name
         state\begin := position
         state\cursor := RxOpen\open(config\pattern; source; position; captures)

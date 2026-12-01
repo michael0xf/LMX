@@ -22,7 +22,7 @@ MapTagCreate:
             throw: MapFailure("tag range")
         if: key\document != document
             throw: MapFailure("foreign key")
-        @: tag (copy(MapTagModel))
+        @: tag (merge(MapItemModel; MapTagModel))
         tag\id := MapTree\allocateId(document)
         tag\kind := 1
         tag\document := document
@@ -478,6 +478,7 @@ MapLookup:
                 return: MapVector\get(active; MapVector\size(active) - 1)
             if: MapVector\size(found) > 0
                 return: MapVector\get(found; MapVector\size(found) - 1)
+        ---
         if: mode = 42
             int: i 0
             while: i < MapVector\size(found)
@@ -490,6 +491,7 @@ MapLookup:
         else:
             if: MapVector\size(found) > 0
                 return: MapVector\get(found; 0)
+        ---
         if: create = 0
             return: MapNil
         if: mode = 35
@@ -515,12 +517,13 @@ MapLinkResolve:
     return: @
     resolve:
         throws: copy(MapThrows)
+        @: activeLink link
         if: seen = MapNil
             seen := MapVector\create()
         @: current item
         int: i 0
-        while: i < MapVector\size(link\steps)
-            @: step MapVector\get(link\steps; i)
+        while: i < MapVector\size(activeLink\steps)
+            @: step MapVector\get(activeLink\steps; i)
             @: previous current
             current := MapLookup\find(current; step\key; step\mode; create)
             if: current != MapNil

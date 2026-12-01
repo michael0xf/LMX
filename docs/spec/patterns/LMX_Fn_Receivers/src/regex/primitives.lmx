@@ -242,6 +242,7 @@ RxSameAs:
     return: @
     sameAs:
         @: payload (copy(RxNameConfig))
+        sys\resize(payload\name; length(name))
         payload\name := name
         return: RxPrimitiveMake\make(RxSameAsProbe\probe; payload)
 

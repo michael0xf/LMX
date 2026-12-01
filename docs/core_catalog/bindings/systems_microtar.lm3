@@ -139,9 +139,7 @@ C99Typed_capi_cca171f37c2023c0:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tar
+        @: argumentsVector (copy(()); arg_tar)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_microtar\capi_cca171f37c2023c0(request := request)
 
@@ -153,9 +151,7 @@ C99Typed_capi_111876a16fbcacac:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tar
+        @: argumentsVector (copy(()); arg_tar)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_microtar\capi_111876a16fbcacac(request := request)
 
@@ -169,11 +165,7 @@ C99Typed_capi_11a12f4594220cea:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_name
-        argumentsVector[2] := arg_h
+        @: argumentsVector (copy(()); arg_tar; arg_name; arg_h)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_systems_microtar\capi_11a12f4594220cea(request := request)
 
@@ -185,9 +177,7 @@ C99Typed_capi_d1ae9b003cb45e02:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tar
+        @: argumentsVector (copy(()); arg_tar)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_microtar\capi_d1ae9b003cb45e02(request := request)
 
@@ -201,11 +191,7 @@ C99Typed_capi_0ee291788cf66b28:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_filename
-        argumentsVector[2] := arg_mode
+        @: argumentsVector (copy(()); arg_tar; arg_filename; arg_mode)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_systems_microtar\capi_0ee291788cf66b28(request := request)
 
@@ -219,11 +205,7 @@ C99Typed_capi_423c7d59fa1ed388:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_ptr
-        argumentsVector[2] := arg_size
+        @: argumentsVector (copy(()); arg_tar; arg_ptr; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_systems_microtar\capi_423c7d59fa1ed388(request := request)
 
@@ -236,10 +218,7 @@ C99Typed_capi_77ed8f2eca2347c3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_h
+        @: argumentsVector (copy(()); arg_tar; arg_h)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_microtar\capi_77ed8f2eca2347c3(request := request)
 
@@ -251,9 +230,7 @@ C99Typed_capi_06b4c6c00e0ad7a1:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tar
+        @: argumentsVector (copy(()); arg_tar)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_microtar\capi_06b4c6c00e0ad7a1(request := request)
 
@@ -266,10 +243,7 @@ C99Typed_capi_a978d58cd6b21922:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_pos
+        @: argumentsVector (copy(()); arg_tar; arg_pos)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_microtar\capi_a978d58cd6b21922(request := request)
 
@@ -281,9 +255,7 @@ C99Typed_capi_e87b93434283606d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_err
+        @: argumentsVector (copy(()); arg_err)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_systems_microtar\capi_e87b93434283606d(request := request)
 
@@ -297,11 +269,7 @@ C99Typed_capi_a77791e16179c5fb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_data
-        argumentsVector[2] := arg_size
+        @: argumentsVector (copy(()); arg_tar; arg_data; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_systems_microtar\capi_a77791e16179c5fb(request := request)
 
@@ -314,10 +282,7 @@ C99Typed_capi_5d1c70396ff66794:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_name
+        @: argumentsVector (copy(()); arg_tar; arg_name)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_microtar\capi_5d1c70396ff66794(request := request)
 
@@ -331,11 +296,7 @@ C99Typed_capi_b20585f4eb9815a5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_name
-        argumentsVector[2] := arg_size
+        @: argumentsVector (copy(()); arg_tar; arg_name; arg_size)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_systems_microtar\capi_b20585f4eb9815a5(request := request)
 
@@ -348,9 +309,6 @@ C99Typed_capi_6d312216e6c118e2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_tar
-        argumentsVector[1] := arg_h
+        @: argumentsVector (copy(()); arg_tar; arg_h)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_systems_microtar\capi_6d312216e6c118e2(request := request)

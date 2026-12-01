@@ -38,7 +38,7 @@
 
 ## Tag, атрибуты и endpoint views
 
-`MapTagModel` переиспользует DATA `MapItemModel` через `copy`. `MapItemModel` хранит `cursor`, `tail`, `tag`, `key`, `value`, `valueKind`, `local`, `deleted`. Tag добавляет `attributes`, biases и optional Var/scope связи. Обычный getter соответствует чтению этих полей. `getBaseRoot` возвращает document; `getDict` — document.keys. Root facade хранит отдельно физический document и семантический root Tag.
+`MapTagCreate\create` явно собирает объект из базовых полей и расширения: `(merge(MapItemModel; MapTagModel))`. `MapItemModel` хранит `cursor`, `tail`, `tag`, `key`, `value`, `valueKind`, `local`, `deleted`. Tag добавляет `attributes`, biases и optional Var/scope связи. Обычный getter соответствует чтению этих полей. `getBaseRoot` возвращает document; `getDict` — document.keys. Root facade хранит отдельно физический document и семантический root Tag.
 
 - `LocalAttr` — Item kind2/local1 с точечной привязкой; он не становится глобальным interval binding.
 - `Attr` — Item kind2/local0 с интервалом Tag.

@@ -141,25 +141,28 @@ MapStorageInsertChild:
     return: @
     insertChild:
         throws: copy(MapThrows)
-        if: parent\kind != 0 || at < 0 || at > length(parent\slots)
+        @: targetParent parent
+        int: targetAt at
+        @: targetChild child
+        if: targetParent\kind != 0 || targetAt < 0 || targetAt > length(targetParent\slots)
             throw: MapFailure("child insertion")
-        if: length(parent\slots) < parent\capacity
-            MapVector\insert(parent\slots; at; child)
-            MapStorage\renumber(parent; at)
-            return: child
-        @: higher MapStorage\ensureParent(parent)
-        @: sibling MapStorage\newNode(parent\document; 0; parent\capacity)
-        MapStorage\insertChild(higher; parent\index + 1; sibling)
-        if: at = length(parent\slots)
-            MapVector\push(sibling\slots; child)
+        if: length(targetParent\slots) < targetParent\capacity
+            MapVector\insert(targetParent\slots; targetAt; targetChild)
+            MapStorage\renumber(targetParent; targetAt)
+            return: targetChild
+        @: higher MapStorage\ensureParent(targetParent)
+        @: sibling MapStorage\newNode(targetParent\document; 0; targetParent\capacity)
+        MapStorage\insertChild(higher; targetParent\index + 1; sibling)
+        if: targetAt = length(targetParent\slots)
+            MapVector\push(sibling\slots; targetChild)
             MapStorage\renumber(sibling)
-            return: child
-        @: moved MapVector\pop(parent\slots)
+            return: targetChild
+        @: moved MapVector\pop(targetParent\slots)
         MapVector\push(sibling\slots; moved)
         MapStorage\renumber(sibling)
-        MapVector\insert(parent\slots; at; child)
-        MapStorage\renumber(parent; at)
-        return: child
+        MapVector\insert(targetParent\slots; targetAt; targetChild)
+        MapStorage\renumber(targetParent; targetAt)
+        return: targetChild
 
 MapStorageUnlinkNode:
     @: page
@@ -167,6 +170,7 @@ MapStorageUnlinkNode:
     return: @
     unlinkNode:
         throws: copy(MapThrows)
+        @: removed page
         @: parent page\parent
         if: parent = MapNil
             return: page
@@ -176,7 +180,7 @@ MapStorageUnlinkNode:
         page\index := 0
         if: length(parent\slots) = 0 && parent\parent != MapNil
             MapStorage\unlinkNode(parent)
-        return: page
+        return: removed
 
 MapTreeNewBranch:
     @: document
@@ -728,6 +732,7 @@ MapTreeSplitBunch:
                 throw: MapFailure("metadata cut preflight required")
             if: admission\documentId != document\id || admission\revision != document\revision || admission\position != position || admission\approved != 1
                 throw: MapFailure("stale bunch cut admission")
+        ---
         @: location MapStorage\locate(document; position; 1)
         @: right location\leaf
         if: location\slot > 0 || right\prev = MapNil

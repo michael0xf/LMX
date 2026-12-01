@@ -407,11 +407,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 359,
-              "characters_with_whitespace": 555,
-              "nonblank_lines": 18,
-              "utf8_bytes": 555,
-              "sha256": "ad0ac0a874de09135b91b129eb398364d577bdeaa9cc01f0b7979a0ed51e3fb3"
+              "characters": 389,
+              "characters_with_whitespace": 596,
+              "nonblank_lines": 19,
+              "utf8_bytes": 596,
+              "sha256": "bfec087883199d091bd633a7c63d6b198d05419997693ceaab727caa49464a31"
             },
             "Java": {
               "characters": 215,
@@ -579,11 +579,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 331,
-              "characters_with_whitespace": 508,
-              "nonblank_lines": 17,
-              "utf8_bytes": 508,
-              "sha256": "135d9ad2dc3294829135d47950d0e77f8bba2ac0ae476c96dcce7d63c0514f39"
+              "characters": 413,
+              "characters_with_whitespace": 638,
+              "nonblank_lines": 21,
+              "utf8_bytes": 638,
+              "sha256": "5d14a4fc9dc20aac281ecd283f0857adfd0ffb74f3abf0d312b2a573f166b7fb"
             },
             "Python": {
               "characters": 68,
@@ -1011,11 +1011,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 1529,
-              "characters_with_whitespace": 2286,
-              "nonblank_lines": 63,
-              "utf8_bytes": 2286,
-              "sha256": "f42a9cd7baf5638862d5aa661f64954b68fcfcaaeb1da778b3591bfd9f958684"
+              "characters": 1583,
+              "characters_with_whitespace": 2362,
+              "nonblank_lines": 65,
+              "utf8_bytes": 2362,
+              "sha256": "62ea8a8960ab3e7b310c601ef4cd62c2918e189445a8a07fa13a9a12df3208cd"
             },
             "Python": {
               "characters": 83,
@@ -1065,11 +1065,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 224,
-              "characters_with_whitespace": 315,
-              "nonblank_lines": 12,
-              "utf8_bytes": 315,
-              "sha256": "603847833c8241ff692c2c50b76dcc23dc1a6760afd96a236a80ee0381397cbb"
+              "characters": 318,
+              "characters_with_whitespace": 453,
+              "nonblank_lines": 16,
+              "utf8_bytes": 453,
+              "sha256": "d0802e5bf955cb20f519cf599d9d0bfd307ce3e6fd8a55b2c3038224a93f17a8"
             },
             "Python": {
               "characters": 268,
@@ -1463,11 +1463,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 576,
-              "characters_with_whitespace": 878,
-              "nonblank_lines": 29,
-              "utf8_bytes": 878,
-              "sha256": "3ae2ac31b51fd11a02f57b6cd16b976ff7405d0335d385a142f71edea47f01c8"
+              "characters": 746,
+              "characters_with_whitespace": 1145,
+              "nonblank_lines": 37,
+              "utf8_bytes": 1145,
+              "sha256": "e808403b1853104d08c24dc40f348793bac9da700dd710464a2af1a54936d285"
             },
             "Go": {
               "characters": 276,
@@ -2040,11 +2040,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 204,
-              "characters_with_whitespace": 326,
+              "characters": 205,
+              "characters_with_whitespace": 328,
               "nonblank_lines": 14,
-              "utf8_bytes": 326,
-              "sha256": "757183035fc098349e3923c1f7f76aaf5dc6349e1fdf4240545f1174c880fcc6"
+              "utf8_bytes": 328,
+              "sha256": "4ff2156ce461560325dcfb75b2c5d63ff95744f0749b20b8c7c2811c9c5d3acf"
             },
             "Go": {
               "characters": 181,
@@ -2094,11 +2094,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 898,
-              "characters_with_whitespace": 1382,
+              "characters": 900,
+              "characters_with_whitespace": 1386,
               "nonblank_lines": 52,
-              "utf8_bytes": 1382,
-              "sha256": "0dd97951d434eb824cb33b899d6ef8e2b77eb9383e0117cc252f482a039a46db"
+              "utf8_bytes": 1386,
+              "sha256": "18e93d8a7a88dc3bc5752f9bb4beac9478d9c078ac2a1d938ee8452cac0cb07a"
             },
             "Go": {
               "characters": 799,
@@ -3004,11 +3004,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1346,
-              "characters_with_whitespace": 1898,
+              "characters": 1349,
+              "characters_with_whitespace": 1904,
               "nonblank_lines": 65,
-              "utf8_bytes": 1898,
-              "sha256": "373c90e45b6a1e0d7da895b13ba681b18cccf93372c02570ded4b2f73550d8ed"
+              "utf8_bytes": 1904,
+              "sha256": "c26bd35909f2343aa3e5250d1cdea8e9538c4f1fa8ef3c808fdb49b0aeee1894"
             },
             "Python": {
               "characters": 293,
@@ -3027,18 +3027,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1197,
-              "characters_with_whitespace": 1774,
+              "characters": 1200,
+              "characters_with_whitespace": 1780,
               "nonblank_lines": 62,
-              "utf8_bytes": 1774,
-              "sha256": "4dbb40f1459243eb7a3a530401a081560055df2b2612ef0f3d13d06c0a5a84df"
+              "utf8_bytes": 1780,
+              "sha256": "fdea296b837856b579e884047a61619cd851a3b9585c2ffa5448bae01ec791a3"
             },
             "functional": {
-              "characters": 1346,
-              "characters_with_whitespace": 1898,
+              "characters": 1349,
+              "characters_with_whitespace": 1904,
               "nonblank_lines": 65,
-              "utf8_bytes": 1898,
-              "sha256": "373c90e45b6a1e0d7da895b13ba681b18cccf93372c02570ded4b2f73550d8ed"
+              "utf8_bytes": 1904,
+              "sha256": "c26bd35909f2343aa3e5250d1cdea8e9538c4f1fa8ef3c808fdb49b0aeee1894"
             }
           },
           "languages": [
@@ -3051,11 +3051,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1768,
-              "characters_with_whitespace": 2498,
+              "characters": 1772,
+              "characters_with_whitespace": 2506,
               "nonblank_lines": 89,
-              "utf8_bytes": 2498,
-              "sha256": "e169e225691d4100af6a179eda31e0c4927654623e123dd8762abe712ef2dec7"
+              "utf8_bytes": 2506,
+              "sha256": "43746268cf1e5cae180c7163c423acb05fbec08feaa88cf5e0da3fc28072e8b7"
             },
             "Python": {
               "characters": 333,
@@ -3074,18 +3074,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1528,
-              "characters_with_whitespace": 2365,
+              "characters": 1532,
+              "characters_with_whitespace": 2373,
               "nonblank_lines": 88,
-              "utf8_bytes": 2365,
-              "sha256": "b9ec44a484be8bc3c9624cd7282cd05db8594475cd636db78768a1b2d6e01dab"
+              "utf8_bytes": 2373,
+              "sha256": "3096500c8c7ea471276b79b85f7756607bbb19c7fb938e25452fbabd947b65d1"
             },
             "functional": {
-              "characters": 1768,
-              "characters_with_whitespace": 2498,
+              "characters": 1772,
+              "characters_with_whitespace": 2506,
               "nonblank_lines": 89,
-              "utf8_bytes": 2498,
-              "sha256": "e169e225691d4100af6a179eda31e0c4927654623e123dd8762abe712ef2dec7"
+              "utf8_bytes": 2506,
+              "sha256": "43746268cf1e5cae180c7163c423acb05fbec08feaa88cf5e0da3fc28072e8b7"
             }
           },
           "languages": [
@@ -3098,11 +3098,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1630,
-              "characters_with_whitespace": 2305,
+              "characters": 1635,
+              "characters_with_whitespace": 2315,
               "nonblank_lines": 82,
-              "utf8_bytes": 2305,
-              "sha256": "90a8a040a176b24687c2e07292942b945c828827ea5f800c7af681fc7afec687"
+              "utf8_bytes": 2315,
+              "sha256": "0d25cb8385a696b5857f03f893fd88923c47f237a814ffff6520a9b69bcb9a1d"
             },
             "C++": {
               "characters": 578,
@@ -3121,18 +3121,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1680,
-              "characters_with_whitespace": 2475,
+              "characters": 1685,
+              "characters_with_whitespace": 2485,
               "nonblank_lines": 91,
-              "utf8_bytes": 2475,
-              "sha256": "56705cec6bd05d23dec62923695595ef5a49025c26b3ba3006a428fca48648ed"
+              "utf8_bytes": 2485,
+              "sha256": "30c7b6041bdd69eb600666d69bfd52d0aba4cafaf6a59227393dc8a78023e582"
             },
             "functional": {
-              "characters": 1630,
-              "characters_with_whitespace": 2305,
+              "characters": 1635,
+              "characters_with_whitespace": 2315,
               "nonblank_lines": 82,
-              "utf8_bytes": 2305,
-              "sha256": "90a8a040a176b24687c2e07292942b945c828827ea5f800c7af681fc7afec687"
+              "utf8_bytes": 2315,
+              "sha256": "0d25cb8385a696b5857f03f893fd88923c47f237a814ffff6520a9b69bcb9a1d"
             }
           },
           "languages": [
@@ -3145,11 +3145,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1473,
-              "characters_with_whitespace": 2089,
+              "characters": 1478,
+              "characters_with_whitespace": 2099,
               "nonblank_lines": 70,
-              "utf8_bytes": 2089,
-              "sha256": "8165ec54b50517e6aab947251a9755e9b5b561f2b7bc2b67dfb01db4dba3d817"
+              "utf8_bytes": 2099,
+              "sha256": "0a51230eb009a68aacfda56733f1f19900f77bf5f542d42bc270fae61ff87fee"
             },
             "Python": {
               "characters": 296,
@@ -3168,18 +3168,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1148,
-              "characters_with_whitespace": 1785,
+              "characters": 1153,
+              "characters_with_whitespace": 1795,
               "nonblank_lines": 62,
-              "utf8_bytes": 1785,
-              "sha256": "72e7997fe1e3408f63e456a74d32ef4e0598b23cf12ffda579929fc8a84a414d"
+              "utf8_bytes": 1795,
+              "sha256": "b37c8dced414907699beab2ac40796c23659f2f653e0392c88fcf45c649abab6"
             },
             "functional": {
-              "characters": 1473,
-              "characters_with_whitespace": 2089,
+              "characters": 1478,
+              "characters_with_whitespace": 2099,
               "nonblank_lines": 70,
-              "utf8_bytes": 2089,
-              "sha256": "8165ec54b50517e6aab947251a9755e9b5b561f2b7bc2b67dfb01db4dba3d817"
+              "utf8_bytes": 2099,
+              "sha256": "0a51230eb009a68aacfda56733f1f19900f77bf5f542d42bc270fae61ff87fee"
             }
           },
           "languages": [
@@ -3192,11 +3192,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1637,
-              "characters_with_whitespace": 2304,
+              "characters": 1641,
+              "characters_with_whitespace": 2312,
               "nonblank_lines": 76,
-              "utf8_bytes": 2304,
-              "sha256": "9e355b45f4803bad26212f664b57ec2e5374db9c50b15415a5b7d8df0349d860"
+              "utf8_bytes": 2312,
+              "sha256": "defc9fcd49ca074782fb88e9fcecb4634a7e3a2778bd2531c8ae8d7ba064c891"
             },
             "Python": {
               "characters": 443,
@@ -3215,18 +3215,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 1552,
-              "characters_with_whitespace": 2357,
+              "characters": 1556,
+              "characters_with_whitespace": 2365,
               "nonblank_lines": 80,
-              "utf8_bytes": 2357,
-              "sha256": "d0093558b4cfbcb919fd28e287ebc1914efcf42ab8da17726cdebfdc96e03c0f"
+              "utf8_bytes": 2365,
+              "sha256": "cc2e3233190d08925682d271b01b5389f27c9dd590cdd701f67c89a8314e1d77"
             },
             "functional": {
-              "characters": 1637,
-              "characters_with_whitespace": 2304,
+              "characters": 1641,
+              "characters_with_whitespace": 2312,
               "nonblank_lines": 76,
-              "utf8_bytes": 2304,
-              "sha256": "9e355b45f4803bad26212f664b57ec2e5374db9c50b15415a5b7d8df0349d860"
+              "utf8_bytes": 2312,
+              "sha256": "defc9fcd49ca074782fb88e9fcecb4634a7e3a2778bd2531c8ae8d7ba064c891"
             }
           },
           "languages": [
@@ -3251,11 +3251,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1147,
-              "characters_with_whitespace": 1726,
+              "characters": 1149,
+              "characters_with_whitespace": 1730,
               "nonblank_lines": 66,
-              "utf8_bytes": 1726,
-              "sha256": "cf024cfb852451994177d42fc8cba688d15d0d1b2e60a9d818eb8de8298fa15a"
+              "utf8_bytes": 1730,
+              "sha256": "2fccb41fcfe6b4d9fd9e89a5878eec6ce7cedf69b93942d646db6cf84d7cff70"
             },
             "C++": {
               "characters": 516,
@@ -3274,18 +3274,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 904,
-              "characters_with_whitespace": 1483,
+              "characters": 906,
+              "characters_with_whitespace": 1487,
               "nonblank_lines": 58,
-              "utf8_bytes": 1483,
-              "sha256": "eb9af8c8f3e77ad5ce09ba6b01b561b18bb8d1e92e5286995d0435815625a186"
+              "utf8_bytes": 1487,
+              "sha256": "2c86d5c4f7e0232415810d709d427570ef2cad427bf859da9b4f563bb8d38b2e"
             },
             "functional": {
-              "characters": 1147,
-              "characters_with_whitespace": 1726,
+              "characters": 1149,
+              "characters_with_whitespace": 1730,
               "nonblank_lines": 66,
-              "utf8_bytes": 1726,
-              "sha256": "cf024cfb852451994177d42fc8cba688d15d0d1b2e60a9d818eb8de8298fa15a"
+              "utf8_bytes": 1730,
+              "sha256": "2fccb41fcfe6b4d9fd9e89a5878eec6ce7cedf69b93942d646db6cf84d7cff70"
             }
           },
           "languages": [
@@ -3298,11 +3298,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 745,
-              "characters_with_whitespace": 1132,
+              "characters": 746,
+              "characters_with_whitespace": 1134,
               "nonblank_lines": 47,
-              "utf8_bytes": 1132,
-              "sha256": "25b0fa700e5e48cd2339df542646bd01a794cd24981ae4a1027d666c4be2d84e"
+              "utf8_bytes": 1134,
+              "sha256": "32f17db450434f60f007d60a81e50547b077ec4636c21715196943f66fb66daf"
             },
             "C++": {
               "characters": 555,
@@ -3321,18 +3321,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 802,
-              "characters_with_whitespace": 1272,
+              "characters": 803,
+              "characters_with_whitespace": 1274,
               "nonblank_lines": 53,
-              "utf8_bytes": 1272,
-              "sha256": "32cc382b748d6f111a3eea8a0d7dcbbef5f6ee1e12cf9948a10db16410b0a8c1"
+              "utf8_bytes": 1274,
+              "sha256": "f9cfe1c500307af4dd9a98fcf96e334259bf7d44605747d439898547be62c762"
             },
             "functional": {
-              "characters": 745,
-              "characters_with_whitespace": 1132,
+              "characters": 746,
+              "characters_with_whitespace": 1134,
               "nonblank_lines": 47,
-              "utf8_bytes": 1132,
-              "sha256": "25b0fa700e5e48cd2339df542646bd01a794cd24981ae4a1027d666c4be2d84e"
+              "utf8_bytes": 1134,
+              "sha256": "32f17db450434f60f007d60a81e50547b077ec4636c21715196943f66fb66daf"
             }
           },
           "languages": [
@@ -3345,11 +3345,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 1090,
-              "characters_with_whitespace": 1639,
+              "characters": 1091,
+              "characters_with_whitespace": 1641,
               "nonblank_lines": 61,
-              "utf8_bytes": 1639,
-              "sha256": "bc5fe794555366da25e2983aefa1d01e8ea0d6e205896bdd6d9d815723d2bf33"
+              "utf8_bytes": 1641,
+              "sha256": "462f29cdf98da0662f9338ecfae009bc190cbc63eaa62e322029371f789b2d44"
             },
             "C++": {
               "characters": 713,
@@ -3368,18 +3368,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 912,
-              "characters_with_whitespace": 1452,
+              "characters": 913,
+              "characters_with_whitespace": 1454,
               "nonblank_lines": 53,
-              "utf8_bytes": 1452,
-              "sha256": "b64bedd235ceca6ec1889ed742e655e650271b7880eebac2be3c9f5168f71a2f"
+              "utf8_bytes": 1454,
+              "sha256": "ae12b5d1ee86d06ad5a6a296243db83f4f5a78caf3507cecfcbb3b6c7b51caf5"
             },
             "functional": {
-              "characters": 1090,
-              "characters_with_whitespace": 1639,
+              "characters": 1091,
+              "characters_with_whitespace": 1641,
               "nonblank_lines": 61,
-              "utf8_bytes": 1639,
-              "sha256": "bc5fe794555366da25e2983aefa1d01e8ea0d6e205896bdd6d9d815723d2bf33"
+              "utf8_bytes": 1641,
+              "sha256": "462f29cdf98da0662f9338ecfae009bc190cbc63eaa62e322029371f789b2d44"
             }
           },
           "languages": [
@@ -3415,7 +3415,7 @@
       "cases": 24,
       "paired": 24,
       "procedural": 10967,
-      "functional": 6230,
+      "functional": 6281,
       "foreign": 3963
     },
     {
@@ -3625,18 +3625,18 @@
       "title": "Breadth-first search / поиск в ширину",
       "lmx_variants": {
         "procedural": {
-          "characters": 1197,
-          "characters_with_whitespace": 1774,
+          "characters": 1200,
+          "characters_with_whitespace": 1780,
           "nonblank_lines": 62,
-          "utf8_bytes": 1774,
-          "sha256": "4dbb40f1459243eb7a3a530401a081560055df2b2612ef0f3d13d06c0a5a84df"
+          "utf8_bytes": 1780,
+          "sha256": "fdea296b837856b579e884047a61619cd851a3b9585c2ffa5448bae01ec791a3"
         },
         "functional": {
-          "characters": 1346,
-          "characters_with_whitespace": 1898,
+          "characters": 1349,
+          "characters_with_whitespace": 1904,
           "nonblank_lines": 65,
-          "utf8_bytes": 1898,
-          "sha256": "373c90e45b6a1e0d7da895b13ba681b18cccf93372c02570ded4b2f73550d8ed"
+          "utf8_bytes": 1904,
+          "sha256": "c26bd35909f2343aa3e5250d1cdea8e9538c4f1fa8ef3c808fdb49b0aeee1894"
         }
       },
       "foreign": {
@@ -3663,18 +3663,18 @@
       "title": "Kahn topological sort / порядок зависимостей",
       "lmx_variants": {
         "procedural": {
-          "characters": 1528,
-          "characters_with_whitespace": 2365,
+          "characters": 1532,
+          "characters_with_whitespace": 2373,
           "nonblank_lines": 88,
-          "utf8_bytes": 2365,
-          "sha256": "b9ec44a484be8bc3c9624cd7282cd05db8594475cd636db78768a1b2d6e01dab"
+          "utf8_bytes": 2373,
+          "sha256": "3096500c8c7ea471276b79b85f7756607bbb19c7fb938e25452fbabd947b65d1"
         },
         "functional": {
-          "characters": 1768,
-          "characters_with_whitespace": 2498,
+          "characters": 1772,
+          "characters_with_whitespace": 2506,
           "nonblank_lines": 89,
-          "utf8_bytes": 2498,
-          "sha256": "e169e225691d4100af6a179eda31e0c4927654623e123dd8762abe712ef2dec7"
+          "utf8_bytes": 2506,
+          "sha256": "43746268cf1e5cae180c7163c423acb05fbec08feaa88cf5e0da3fc28072e8b7"
         }
       },
       "foreign": {
@@ -3701,18 +3701,18 @@
       "title": "Union–find / непересекающиеся множества",
       "lmx_variants": {
         "procedural": {
-          "characters": 1680,
-          "characters_with_whitespace": 2475,
+          "characters": 1685,
+          "characters_with_whitespace": 2485,
           "nonblank_lines": 91,
-          "utf8_bytes": 2475,
-          "sha256": "56705cec6bd05d23dec62923695595ef5a49025c26b3ba3006a428fca48648ed"
+          "utf8_bytes": 2485,
+          "sha256": "30c7b6041bdd69eb600666d69bfd52d0aba4cafaf6a59227393dc8a78023e582"
         },
         "functional": {
-          "characters": 1630,
-          "characters_with_whitespace": 2305,
+          "characters": 1635,
+          "characters_with_whitespace": 2315,
           "nonblank_lines": 82,
-          "utf8_bytes": 2305,
-          "sha256": "90a8a040a176b24687c2e07292942b945c828827ea5f800c7af681fc7afec687"
+          "utf8_bytes": 2315,
+          "sha256": "0d25cb8385a696b5857f03f893fd88923c47f237a814ffff6520a9b69bcb9a1d"
         }
       },
       "foreign": {
@@ -3739,18 +3739,18 @@
       "title": "Levenshtein distance / расстояние редактирования",
       "lmx_variants": {
         "procedural": {
-          "characters": 1148,
-          "characters_with_whitespace": 1785,
+          "characters": 1153,
+          "characters_with_whitespace": 1795,
           "nonblank_lines": 62,
-          "utf8_bytes": 1785,
-          "sha256": "72e7997fe1e3408f63e456a74d32ef4e0598b23cf12ffda579929fc8a84a414d"
+          "utf8_bytes": 1795,
+          "sha256": "b37c8dced414907699beab2ac40796c23659f2f653e0392c88fcf45c649abab6"
         },
         "functional": {
-          "characters": 1473,
-          "characters_with_whitespace": 2089,
+          "characters": 1478,
+          "characters_with_whitespace": 2099,
           "nonblank_lines": 70,
-          "utf8_bytes": 2089,
-          "sha256": "8165ec54b50517e6aab947251a9755e9b5b561f2b7bc2b67dfb01db4dba3d817"
+          "utf8_bytes": 2099,
+          "sha256": "0a51230eb009a68aacfda56733f1f19900f77bf5f542d42bc270fae61ff87fee"
         }
       },
       "foreign": {
@@ -3777,18 +3777,18 @@
       "title": "Dijkstra / кратчайшие взвешенные пути",
       "lmx_variants": {
         "procedural": {
-          "characters": 1552,
-          "characters_with_whitespace": 2357,
+          "characters": 1556,
+          "characters_with_whitespace": 2365,
           "nonblank_lines": 80,
-          "utf8_bytes": 2357,
-          "sha256": "d0093558b4cfbcb919fd28e287ebc1914efcf42ab8da17726cdebfdc96e03c0f"
+          "utf8_bytes": 2365,
+          "sha256": "cc2e3233190d08925682d271b01b5389f27c9dd590cdd701f67c89a8314e1d77"
         },
         "functional": {
-          "characters": 1637,
-          "characters_with_whitespace": 2304,
+          "characters": 1641,
+          "characters_with_whitespace": 2312,
           "nonblank_lines": 76,
-          "utf8_bytes": 2304,
-          "sha256": "9e355b45f4803bad26212f664b57ec2e5374db9c50b15415a5b7d8df0349d860"
+          "utf8_bytes": 2312,
+          "sha256": "defc9fcd49ca074782fb88e9fcecb4634a7e3a2778bd2531c8ae8d7ba064c891"
         }
       },
       "foreign": {
@@ -3815,18 +3815,18 @@
       "title": "Double Buffer",
       "lmx_variants": {
         "procedural": {
-          "characters": 904,
-          "characters_with_whitespace": 1483,
+          "characters": 906,
+          "characters_with_whitespace": 1487,
           "nonblank_lines": 58,
-          "utf8_bytes": 1483,
-          "sha256": "eb9af8c8f3e77ad5ce09ba6b01b561b18bb8d1e92e5286995d0435815625a186"
+          "utf8_bytes": 1487,
+          "sha256": "2c86d5c4f7e0232415810d709d427570ef2cad427bf859da9b4f563bb8d38b2e"
         },
         "functional": {
-          "characters": 1147,
-          "characters_with_whitespace": 1726,
+          "characters": 1149,
+          "characters_with_whitespace": 1730,
           "nonblank_lines": 66,
-          "utf8_bytes": 1726,
-          "sha256": "cf024cfb852451994177d42fc8cba688d15d0d1b2e60a9d818eb8de8298fa15a"
+          "utf8_bytes": 1730,
+          "sha256": "2fccb41fcfe6b4d9fd9e89a5878eec6ce7cedf69b93942d646db6cf84d7cff70"
         }
       },
       "foreign": {
@@ -3853,18 +3853,18 @@
       "title": "Dirty Flag",
       "lmx_variants": {
         "procedural": {
-          "characters": 802,
-          "characters_with_whitespace": 1272,
+          "characters": 803,
+          "characters_with_whitespace": 1274,
           "nonblank_lines": 53,
-          "utf8_bytes": 1272,
-          "sha256": "32cc382b748d6f111a3eea8a0d7dcbbef5f6ee1e12cf9948a10db16410b0a8c1"
+          "utf8_bytes": 1274,
+          "sha256": "f9cfe1c500307af4dd9a98fcf96e334259bf7d44605747d439898547be62c762"
         },
         "functional": {
-          "characters": 745,
-          "characters_with_whitespace": 1132,
+          "characters": 746,
+          "characters_with_whitespace": 1134,
           "nonblank_lines": 47,
-          "utf8_bytes": 1132,
-          "sha256": "25b0fa700e5e48cd2339df542646bd01a794cd24981ae4a1027d666c4be2d84e"
+          "utf8_bytes": 1134,
+          "sha256": "32f17db450434f60f007d60a81e50547b077ec4636c21715196943f66fb66daf"
         }
       },
       "foreign": {
@@ -3891,18 +3891,18 @@
       "title": "Fixed Timestep Game Loop",
       "lmx_variants": {
         "procedural": {
-          "characters": 912,
-          "characters_with_whitespace": 1452,
+          "characters": 913,
+          "characters_with_whitespace": 1454,
           "nonblank_lines": 53,
-          "utf8_bytes": 1452,
-          "sha256": "b64bedd235ceca6ec1889ed742e655e650271b7880eebac2be3c9f5168f71a2f"
+          "utf8_bytes": 1454,
+          "sha256": "ae12b5d1ee86d06ad5a6a296243db83f4f5a78caf3507cecfcbb3b6c7b51caf5"
         },
         "functional": {
-          "characters": 1090,
-          "characters_with_whitespace": 1639,
+          "characters": 1091,
+          "characters_with_whitespace": 1641,
           "nonblank_lines": 61,
-          "utf8_bytes": 1639,
-          "sha256": "bc5fe794555366da25e2983aefa1d01e8ea0d6e205896bdd6d9d815723d2bf33"
+          "utf8_bytes": 1641,
+          "sha256": "462f29cdf98da0662f9338ecfae009bc190cbc63eaa62e322029371f789b2d44"
         }
       },
       "foreign": {
@@ -4363,18 +4363,18 @@
       "title": "Graph copy preserving a cycle",
       "lmx_variants": {
         "procedural": {
-          "characters": 139,
-          "characters_with_whitespace": 213,
+          "characters": 140,
+          "characters_with_whitespace": 215,
           "nonblank_lines": 10,
-          "utf8_bytes": 213,
-          "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+          "utf8_bytes": 215,
+          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
         },
         "functional": {
-          "characters": 139,
-          "characters_with_whitespace": 213,
+          "characters": 140,
+          "characters_with_whitespace": 215,
           "nonblank_lines": 10,
-          "utf8_bytes": 213,
-          "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+          "utf8_bytes": 215,
+          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
         }
       },
       "foreign": {
@@ -6044,11 +6044,11 @@
           "sha256": "60ca18214cd92f798a27a743614c96c9ca20502e0188b30ecb1479c9ad0da791"
         },
         "functional": {
-          "characters": 443,
-          "characters_with_whitespace": 593,
-          "nonblank_lines": 21,
-          "utf8_bytes": 593,
-          "sha256": "b3ba349916054bcabb0d7681c357f799811438c4ce9460930937806c6a0df770"
+          "characters": 494,
+          "characters_with_whitespace": 655,
+          "nonblank_lines": 22,
+          "utf8_bytes": 655,
+          "sha256": "eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706"
         }
       },
       "foreign": {
@@ -7108,7 +7108,7 @@
     {
       "stem": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries",
       "title": "Архитектура и границы компонентов",
-      "edition": "2026-11-29",
+      "edition": "2026-11-30",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7184,7 +7184,7 @@
                 [
                   "093",
                   "Pipe — implementation",
-                  359,
+                  389,
                   215,
                   111,
                   "Реализация"
@@ -7264,7 +7264,7 @@
     {
       "stem": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence",
       "title": "Доменная модель и хранение данных",
-      "edition": "2026-11-29",
+      "edition": "2026-11-30",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7292,7 +7292,7 @@
                 [
                   "094",
                   "FindById — implementation",
-                  331,
+                  413,
                   68,
                   266,
                   "Реализация"
@@ -7420,7 +7420,7 @@
                 [
                   "095",
                   "Specification combinator — implementation",
-                  1529,
+                  1583,
                   83,
                   176,
                   "Реализация"
@@ -7436,7 +7436,7 @@
                 [
                   "096",
                   "Money value equality — implementation",
-                  224,
+                  318,
                   268,
                   335,
                   "Реализация"
@@ -7639,7 +7639,7 @@
     {
       "stem": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience",
       "title": "Облако, HTTP и отказоустойчивость",
-      "edition": "2026-11-29",
+      "edition": "2026-11-30",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7675,7 +7675,7 @@
                 [
                   "097",
                   "Retry Library — Implementation",
-                  576,
+                  746,
                   276,
                   420,
                   "Реализация"
@@ -7813,7 +7813,7 @@
     {
       "stem": "06_async_and_messages/LMX_Comparison_06_async_and_messages",
       "title": "Асинхронность, исполнители и Message",
-      "edition": "2026-11-29",
+      "edition": "2026-11-30",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7905,7 +7905,7 @@
                 [
                   "089",
                   "Supervision Tree",
-                  204,
+                  205,
                   181,
                   269,
                   "Сценарий"
@@ -7921,7 +7921,7 @@
                 [
                   "109",
                   "Request-Response / Ask",
-                  898,
+                  900,
                   799,
                   1024,
                   "Сценарий"
@@ -8436,8 +8436,8 @@
                 [
                   "101",
                   "Breadth-first search / поиск в ширину",
-                  1197,
-                  1346,
+                  1200,
+                  1349,
                   "Python",
                   293,
                   "Java",
@@ -8446,8 +8446,8 @@
                 [
                   "102",
                   "Kahn topological sort / порядок зависимостей",
-                  1528,
-                  1768,
+                  1532,
+                  1772,
                   "Python",
                   333,
                   "Java",
@@ -8456,8 +8456,8 @@
                 [
                   "103",
                   "Union–find / непересекающиеся множества",
-                  1680,
-                  1630,
+                  1685,
+                  1635,
                   "C++",
                   578,
                   "Java",
@@ -8466,8 +8466,8 @@
                 [
                   "104",
                   "Levenshtein distance / расстояние редактирования",
-                  1148,
-                  1473,
+                  1153,
+                  1478,
                   "Python",
                   296,
                   "JavaScript",
@@ -8476,8 +8476,8 @@
                 [
                   "105",
                   "Dijkstra / кратчайшие взвешенные пути",
-                  1552,
-                  1637,
+                  1556,
+                  1641,
                   "Python",
                   443,
                   "C++",
@@ -8524,7 +8524,7 @@
     {
       "stem": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns",
       "title": "Состояние и последовательные симуляции",
-      "edition": "2026-11-24",
+      "edition": "2026-11-30",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8546,8 +8546,8 @@
                 [
                   "106",
                   "Double Buffer",
-                  904,
-                  1147,
+                  906,
+                  1149,
                   "C++",
                   516,
                   "Go",
@@ -8556,8 +8556,8 @@
                 [
                   "107",
                   "Dirty Flag",
-                  802,
-                  745,
+                  803,
+                  746,
                   "C++",
                   555,
                   "JavaScript",
@@ -8566,8 +8566,8 @@
                 [
                   "108",
                   "Fixed Timestep Game Loop",
-                  912,
-                  1090,
+                  913,
+                  1091,
                   "C++",
                   713,
                   "JavaScript",
@@ -8611,7 +8611,7 @@
     {
       "stem": "LMX_Comparison_2026-11-20",
       "title": "LMX: паттерны 1–9",
-      "edition": "2026-11-29",
+      "edition": "2026-11-30",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8659,7 +8659,7 @@
                 [
                   "03",
                   "Factory: LMX и семь других языков",
-                  306,
+                  313,
                   328,
                   411,
                   297,
@@ -8779,7 +8779,7 @@
                 "values": [
                   "Итого",
                   null,
-                  2241,
+                  2248,
                   2592,
                   3905,
                   3018,
@@ -9229,7 +9229,7 @@
                   24,
                   24,
                   10967,
-                  6230,
+                  6281,
                   3963
                 ],
                 [
@@ -9399,8 +9399,8 @@
                 [
                   "R06b",
                   "Graph copy preserving a cycle",
-                  139,
-                  139,
+                  140,
+                  140,
                   911,
                   "Аналогия"
                 ],
@@ -10035,7 +10035,7 @@
                   "P18",
                   "Буквальная замена с отчётом о числе изменений",
                   488,
-                  443,
+                  494,
                   155,
                   "Полная пара"
                 ],
@@ -10133,7 +10133,7 @@
                   "Итого",
                   null,
                   10967,
-                  6230,
+                  6281,
                   3963,
                   null
                 ],
@@ -10254,7 +10254,7 @@
                 [
                   "Perl / PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  9319,
+                  9467,
                   3999
                 ],
                 [
@@ -10302,19 +10302,19 @@
                 [
                   "Haskell / H03",
                   "partial",
-                  15419,
+                  15678,
                   699
                 ],
                 [
                   "Haskell / H06",
                   "compose",
-                  13603,
+                  13825,
                   389
                 ],
                 [
                   "Haskell / H07",
                   "lazy, once",
-                  13826,
+                  14048,
                   1309
                 ],
                 [
@@ -10814,8 +10814,8 @@
                 [
                   "R06b",
                   "Graph copy preserving a cycle",
-                  139,
-                  139,
+                  140,
+                  140,
                   911,
                   "Аналогия"
                 ],
@@ -10989,19 +10989,19 @@
                 [
                   "H03",
                   "partial",
-                  15419,
+                  15678,
                   699
                 ],
                 [
                   "H06",
                   "compose",
-                  13603,
+                  13825,
                   389
                 ],
                 [
                   "H07",
                   "lazy, once",
-                  13826,
+                  14048,
                   1309
                 ],
                 [
@@ -11609,7 +11609,7 @@
                   "P18",
                   "Буквальная замена с отчётом о числе изменений",
                   488,
-                  443,
+                  494,
                   155,
                   "Полная пара"
                 ],
@@ -11707,7 +11707,7 @@
                   "Итого",
                   null,
                   10967,
-                  6230,
+                  6281,
                   3963,
                   null
                 ],
@@ -11804,7 +11804,7 @@
                 [
                   "PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  9319,
+                  9467,
                   3999
                 ]
               ],
@@ -12281,7 +12281,7 @@
                   "Архитектура и границы компонентов",
                   "Реализация",
                   1,
-                  359,
+                  389,
                   null,
                   null,
                   "Java",
@@ -12305,7 +12305,7 @@
                   "Доменная модель и хранение данных",
                   "Реализация",
                   3,
-                  2084,
+                  2314,
                   null,
                   null,
                   "Python",
@@ -12365,7 +12365,7 @@
                   "Облако, HTTP и отказоустойчивость",
                   "Реализация",
                   1,
-                  576,
+                  746,
                   null,
                   null,
                   "Go",
@@ -12377,7 +12377,7 @@
                   "Асинхронность, исполнители и Message",
                   "Сценарий",
                   15,
-                  6428,
+                  6431,
                   null,
                   null,
                   "Go",
@@ -12414,8 +12414,8 @@
                   "Сценарии",
                   2,
                   null,
-                  2080,
-                  2452,
+                  2084,
+                  2456,
                   "Python",
                   625,
                   "C++",
@@ -12426,8 +12426,8 @@
                   "Сценарии",
                   2,
                   null,
-                  2725,
-                  3114,
+                  2732,
+                  3121,
                   "Python",
                   626,
                   "Java",
@@ -12438,8 +12438,8 @@
                   "Сценарии",
                   1,
                   null,
-                  1680,
-                  1630,
+                  1685,
+                  1635,
                   "C++",
                   578,
                   "Java",
@@ -12450,8 +12450,8 @@
                   "Сценарии",
                   1,
                   null,
-                  1148,
-                  1473,
+                  1153,
+                  1478,
                   "Python",
                   296,
                   "JavaScript",
@@ -12462,8 +12462,8 @@
                   "Сценарии",
                   1,
                   null,
-                  904,
-                  1147,
+                  906,
+                  1149,
                   "C++",
                   516,
                   "Go",
@@ -12474,8 +12474,8 @@
                   "Сценарии",
                   2,
                   null,
-                  1714,
-                  1835,
+                  1716,
+                  1837,
                   "C++",
                   1268,
                   "JavaScript",
@@ -12797,8 +12797,8 @@
                 [
                   "R06b",
                   "Graph copy preserving a cycle",
-                  139,
-                  139,
+                  140,
+                  140,
                   911,
                   "Аналогия"
                 ],
@@ -12970,7 +12970,7 @@
               "rows": [
                 [
                   "23 сценария",
-                  6057,
+                  6064,
                   6870,
                   9809,
                   7743,
@@ -13126,8 +13126,8 @@
                 ],
                 [
                   "R06b",
-                  139,
-                  139,
+                  140,
+                  140,
                   "Одна минимальная форма",
                   "Оба стиля обязаны сохранить и проверить цикл графа. copy, запись через self и чтение исходника — минимальные необходимые операции."
                 ],

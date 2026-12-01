@@ -49,9 +49,7 @@ C99Typed_capi_23a6863cfadd7c26:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_arg1
+        @: argumentsVector (copy(()); arg_arg1)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_documents_yxml\capi_23a6863cfadd7c26(request := request)
 
@@ -65,11 +63,7 @@ C99Typed_capi_9ebfdf3b6695c6fa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_arg1
-        argumentsVector[1] := arg_arg2
-        argumentsVector[2] := arg_arg3
+        @: argumentsVector (copy(()); arg_arg1; arg_arg2; arg_arg3)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_documents_yxml\capi_9ebfdf3b6695c6fa(request := request)
 
@@ -82,10 +76,7 @@ C99Typed_capi_97192bcdb93d77e2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_arg1
-        argumentsVector[1] := arg_arg2
+        @: argumentsVector (copy(()); arg_arg1; arg_arg2)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_yxml\capi_97192bcdb93d77e2(request := request)
 
@@ -98,9 +89,6 @@ C99Typed_capi_0a12629201f8dfec:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_x
-        argumentsVector[1] := arg_s
+        @: argumentsVector (copy(()); arg_x; arg_s)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_documents_yxml\capi_0a12629201f8dfec(request := request)

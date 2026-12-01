@@ -232,10 +232,10 @@ MapTagClearNumbered:
         return: count
 
 MapBoundaryModel:
-    @: item
-    @: cursor
-    int: tail
-    int: position
+    @: item 0
+    @: cursor 0
+    int: tail 0
+    int: position 0
 
 MapBoundaryQuery:
     @: document
@@ -321,11 +321,11 @@ MapDictionaryNearest:
         return: lower
 
 MapLogEntry:
-    int: level
-    []char: text
+    int: level 0
+    []char: text ""
 
 MapLogBuffer:
-    @: entries
+    @: entries ()
     int: level
     []char: text
     return: @
@@ -333,6 +333,7 @@ MapLogBuffer:
         throws: copy(MapThrows)
         @: entry (copy(MapLogEntry))
         entry\level := level
+        sys\resize(entry\text; length(text))
         entry\text := text
         MapVector\push(node\entries; entry)
         return: entry
@@ -437,8 +438,8 @@ MapCursorFollow:
         return: target
 
 MapRootModel:
-    @: document
-    @: tag
+    @: document 0
+    @: tag 0
 
 MapRootCreate:
     []char: name

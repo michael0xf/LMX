@@ -164,44 +164,50 @@ LanguageFormRoles:
         int: sourceLine 191
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0028:
-        []char: forms "`sys\\check/checkL3/translate/compile/toLmx/fromLmx`"
-        []char: contract "Graph/text, phase policy и explicit compilation; осмотр не запускает программу."
+        []char: forms "`sys\\changeParent`, `sys\\moveStruct`"
+        []char: contract "Настоящая Structure по её адресу: меняются поле `parent` заголовка и элементы владельцев. Без копии; имя и native остаются при адресе."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 192
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0029:
-        []char: forms "`sys\\assert`, `sys\\endturn`, `print/log/error`"
-        []char: contract "Сохранить вид диагностики, system exit, cleanup; не делать всё recoverable throw."
+        []char: forms "`sys\\check/checkL3/translate/compile/toLmx/fromLmx`"
+        []char: contract "Graph/text, phase policy и explicit compilation; осмотр не запускает программу."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 193
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0030:
-        []char: forms "`post`, `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `send`, `receive`"
-        []char: contract "Exchange DATA, отложенные вызовы/handlers, Message owner; подготовка целого описания до publish."
+        []char: forms "`sys\\assert`, `sys\\endturn`, `print/log/error`"
+        []char: contract "Сохранить вид диагностики, system exit, cleanup; не делать всё recoverable throw."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 194
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0031:
-        []char: forms "`adopt`, `independent: msg newParent`"
-        []char: contract "Message identities/владение; preflight и отсутствие частичной публикации."
+        []char: forms "`post`, `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `send`, `receive`"
+        []char: contract "Exchange DATA, отложенные вызовы/handlers, Message owner; подготовка целого описания до publish."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 195
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0032:
-        []char: forms "`L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.sizeof`, `c.name`, `synchronized`"
-        []char: contract "Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей."
+        []char: forms "`adopt`, `independent: msg newParent`"
+        []char: contract "Message identities/владение; preflight и отсутствие частичной публикации."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 196
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0033:
-        []char: forms "Пользовательские операнды"
-        []char: contract "Настоящие DATA, режим, приоритет, результат; receiver ведёт в тот же метод."
+        []char: forms "`L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.sizeof`, `c.name`, `synchronized`"
+        []char: contract "Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей."
         []char: source "docs/spec/OPERATION_FORMS.md"
         int: sourceLine 197
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0034:
+        []char: forms "Пользовательские операнды"
+        []char: contract "Настоящие DATA, режим, приоритет, результат; receiver ведёт в тот же метод."
+        []char: source "docs/spec/OPERATION_FORMS.md"
+        int: sourceLine 198
+        []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+    entry0035:
         []char: forms "Дополнительные библиотеки/провайдеры"
         []char: contract "Та же классификация; отсутствующий provider не объявляется реализованным."
         []char: source "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine 198
+        int: sourceLine 199
         []char: status "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"

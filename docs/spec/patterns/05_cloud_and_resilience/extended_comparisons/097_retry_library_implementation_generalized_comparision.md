@@ -18,6 +18,7 @@ FxRetryEmptyFailure:
     return: @
     make:
         @: outcome (copy(FxOutcome))
+        sys\resize(outcome\failure; length(name))
         outcome\failure := name
         outcome\payload := (copy(()))
         return: outcome
@@ -108,6 +109,7 @@ FxRetryPostJob:
             if: job\completed != 0
                 return
             @: result (copy(FxRetryPostResult))
+            sys\resize(result\kind; length(kind))
             result\kind := kind
             result\attempts := job\attempts
             result\outcome := outcome
@@ -466,7 +468,7 @@ public sealed class RetryJob<T> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 3864 |
+| LMX | 3940 |
 | Go | 2456 |
 | C# | 3462 |
 

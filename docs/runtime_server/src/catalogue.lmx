@@ -35,9 +35,9 @@ LmxCatalogueNext:
     @LmxCatalogueFact: value
 
 LmxCatalogueProblem:
-    []char: reason
-    int: limit
-    @: detail
+    []char: reason ""
+    int: limit 0
+    @: detail 0
 
 LmxCatalogueProblemMake:
     []char: reason
@@ -47,6 +47,7 @@ LmxCatalogueProblemMake:
     return: @LmxCatalogueProblem
     make:
         @: problem (copy(LmxCatalogueProblem))
+        sys\resize(problem\reason; length(reason))
         problem\reason := reason
         problem\limit := limit
         problem\detail := detail

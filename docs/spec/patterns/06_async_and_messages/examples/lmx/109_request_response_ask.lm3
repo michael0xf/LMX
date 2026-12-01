@@ -1,7 +1,7 @@
 # DRAFT. One pending business request; ordinary post owns transport correlation.
 AskReply:
-    i64: token
-    int: value
+    i64: token 0
+    int: value 0
 
 AskClientMessage:
     int: value

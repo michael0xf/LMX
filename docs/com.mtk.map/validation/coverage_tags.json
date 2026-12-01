@@ -25,7 +25,7 @@
       "mapping": "Root facade retains document and root Tag separately. dictionary(create=0/1) and document.keys/factory use the same common owner implementation; physical bunch is root.document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 439
+        "line": 440
       }
     },
     {
@@ -60,7 +60,7 @@
       "mapping": "Root facade retains document and root Tag separately. dictionary(create=0/1) and document.keys/factory use the same common owner implementation; physical bunch is root.document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 449
+        "line": 450
       }
     },
     {
@@ -77,7 +77,7 @@
       "mapping": "Root facade retains document and root Tag separately. dictionary(create=0/1) and document.keys/factory use the same common owner implementation; physical bunch is root.document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 439
+        "line": 440
       }
     },
     {
@@ -94,7 +94,7 @@
       "mapping": "Root facade retains document and root Tag separately. dictionary(create=0/1) and document.keys/factory use the same common owner implementation; physical bunch is root.document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 466
+        "line": 467
       }
     },
     {
@@ -111,7 +111,7 @@
       "mapping": "Root facade retains document and root Tag separately. dictionary(create=0/1) and document.keys/factory use the same common owner implementation; physical bunch is root.document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 466
+        "line": 467
       }
     },
     {
@@ -128,7 +128,7 @@
       "mapping": "MapAccess\\resolve(name, create=orNew) then content/identity comparison through MapValueSame.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 360,
+        "line": 361,
         "alias_of": "MapAccessEquals\\equal"
       }
     },
@@ -146,7 +146,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -164,7 +164,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -182,7 +182,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -200,7 +200,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -218,7 +218,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -236,7 +236,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -254,7 +254,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -272,7 +272,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -290,7 +290,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -308,7 +308,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -379,7 +379,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -397,7 +397,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -415,7 +415,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -433,7 +433,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -451,7 +451,7 @@
       "mapping": "Parse string link then move the stable Cursor to resolved item. Physical goTo(Cursor) belongs to storage coverage.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 428
+        "line": 429
       }
     },
     {
@@ -468,7 +468,7 @@
       "mapping": "mode=36; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -486,7 +486,7 @@
       "mapping": "mode=36; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -504,7 +504,7 @@
       "mapping": "mode=37; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -522,7 +522,7 @@
       "mapping": "mode=64; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -540,7 +540,7 @@
       "mapping": "mode=64; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -558,7 +558,7 @@
       "mapping": "mode=36; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -576,7 +576,7 @@
       "mapping": "mode=36; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -594,7 +594,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -702,7 +702,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -720,7 +720,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -774,7 +774,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -792,7 +792,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -810,7 +810,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -828,7 +828,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -846,7 +846,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -864,7 +864,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -882,7 +882,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -900,7 +900,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -918,7 +918,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -936,7 +936,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -954,7 +954,7 @@
       "mapping": "Return the actual attribute, without following its value. Name is interned in the owner document.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -972,7 +972,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -990,7 +990,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1008,7 +1008,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1026,7 +1026,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1044,7 +1044,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1062,7 +1062,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1080,7 +1080,7 @@
       "mapping": "Return existing raw attribute or create it when absent; ordinary value resolution is a separate operation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -1098,7 +1098,7 @@
       "mapping": "Resolve the named item first; split comma-separated text and intern each field in the document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 361,
+        "line": 362,
         "alias_of": "MapAccessKeys\\keys"
       }
     },
@@ -1116,7 +1116,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 582,
+        "line": 585,
         "alias_of": "MapTagAt\\at"
       }
     },
@@ -1134,7 +1134,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1152,7 +1152,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1170,7 +1170,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1188,7 +1188,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1206,7 +1206,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1224,7 +1224,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1242,7 +1242,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1260,7 +1260,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1278,7 +1278,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1296,7 +1296,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -1314,7 +1314,7 @@
       "mapping": "Canonical snapshot serializer replaces Java storage-format fragments.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -1368,7 +1368,7 @@
       "mapping": "Key.text bytes; key identity is document-local. Bytes adapters call MapBytes\\toText; ILet adapter reads item.key. all() is document.keys, never process-global mutable state.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 30
+        "line": 29
       }
     },
     {
@@ -1385,7 +1385,7 @@
       "mapping": "Key.text bytes; key identity is document-local. Bytes adapters call MapBytes\\toText; ILet adapter reads item.key. all() is document.keys, never process-global mutable state.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 30
+        "line": 29
       }
     },
     {
@@ -1402,7 +1402,7 @@
       "mapping": "Key.text bytes; key identity is document-local. Bytes adapters call MapBytes\\toText; ILet adapter reads item.key. all() is document.keys, never process-global mutable state.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 364,
+        "line": 365,
         "alias_of": "MapKeyIndex\\find"
       }
     },
@@ -1420,7 +1420,7 @@
       "mapping": "Key.text bytes; key identity is document-local. Bytes adapters call MapBytes\\toText; ILet adapter reads item.key. all() is document.keys, never process-global mutable state.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 365,
+        "line": 366,
         "alias_of": "MapKeySlice\\subKey"
       }
     },
@@ -1438,7 +1438,7 @@
       "mapping": "Key.text bytes; key identity is document-local. Bytes adapters call MapBytes\\toText; ILet adapter reads item.key. all() is document.keys, never process-global mutable state.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 30
+        "line": 29
       }
     },
     {
@@ -1455,7 +1455,7 @@
       "mapping": "Key.text bytes; key identity is document-local. Bytes adapters call MapBytes\\toText; ILet adapter reads item.key. all() is document.keys, never process-global mutable state.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 111,
+        "line": 110,
         "alias_of": "MapTextEqual\\equal"
       }
     },
@@ -1652,7 +1652,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 344
+        "line": 345
       }
     },
     {
@@ -1939,7 +1939,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 372,
+        "line": 373,
         "alias_of": "MapDictionaryNearest\\nearest"
       }
     },
@@ -1975,7 +1975,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 36
+        "line": 35
       }
     },
     {
@@ -1992,7 +1992,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 369,
+        "line": 370,
         "alias_of": "MapBoundaryQuery\\ordered"
       }
     },
@@ -2010,7 +2010,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -2028,7 +2028,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -2046,7 +2046,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2064,7 +2064,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2082,7 +2082,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2100,7 +2100,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -2118,7 +2118,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -2136,7 +2136,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -2154,7 +2154,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -2208,7 +2208,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2370,7 +2370,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -2388,7 +2388,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -2405,7 +2405,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -2422,7 +2422,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 578,
+        "line": 581,
         "alias_of": "MapTagResize\\resize"
       }
     },
@@ -2440,7 +2440,7 @@
       "mapping": "Current Cursor coordinates are authoritative; no stale address sorting/cache. First/last selects corresponding result; flags encode exact/direction/index enabled/before-change. See PORT_COVERAGE_TAGS.md.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -2458,7 +2458,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -2476,7 +2476,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2493,7 +2493,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2510,7 +2510,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2527,7 +2527,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2544,7 +2544,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2561,7 +2561,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2578,7 +2578,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2596,7 +2596,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2614,7 +2614,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2631,7 +2631,7 @@
       "mapping": "TLink uses a singleton steps vector; Link uses all steps.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 362,
+        "line": 363,
         "alias_of": "MapLinkText\\text"
       }
     },
@@ -2649,7 +2649,7 @@
       "mapping": "TLink uses a singleton steps vector; Link uses all steps.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 362,
+        "line": 363,
         "alias_of": "MapLinkText\\text"
       }
     },
@@ -2667,7 +2667,7 @@
       "mapping": "Construct a one-step Link from step; the actual lookup body is MapLinks\\resolve.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 50
+        "line": 49
       }
     },
     {
@@ -2684,7 +2684,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -2702,7 +2702,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2719,7 +2719,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2736,7 +2736,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2754,7 +2754,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2772,7 +2772,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -2790,7 +2790,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2807,7 +2807,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2824,7 +2824,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2842,7 +2842,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2860,7 +2860,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -2878,7 +2878,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2895,7 +2895,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2912,7 +2912,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2930,7 +2930,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -2948,7 +2948,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -2966,7 +2966,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -2983,7 +2983,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -3000,7 +3000,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3018,7 +3018,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3036,7 +3036,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -3054,7 +3054,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -3071,7 +3071,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -3088,7 +3088,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3106,7 +3106,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3124,7 +3124,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -3142,7 +3142,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -3159,7 +3159,7 @@
       "mapping": "Read mode or compare mode with the corresponding legacy sigil code; no polymorphic Java subtype needed.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 46
+        "line": 45
       }
     },
     {
@@ -3176,7 +3176,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=0.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3194,7 +3194,7 @@
       "mapping": "mode from step.mode: Current $36, Internal #35, Previous ^94, Next *42, Far @64, Local %37; create=1.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3229,7 +3229,7 @@
       "mapping": "Six sigils preserved; double initial sigil is text escaping, not a second LMX expression parser.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -3247,7 +3247,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -3265,7 +3265,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 565,
+        "line": 568,
         "alias_of": "MapLinkParse\\parse"
       }
     },
@@ -3402,7 +3402,7 @@
       "mapping": "Diagnostics are structured LMX text and explicit sink.emit(level,text). MapLogBuffer is a real in-memory sink; console/filesystem sinks are application I/O bindings.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 374,
+        "line": 375,
         "alias_of": "MapDebugDocument\\print"
       }
     },
@@ -3420,7 +3420,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -3582,7 +3582,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -3600,7 +3600,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 422,
+        "line": 423,
         "alias_of": "MapItemTerminal\\terminal"
       }
     },
@@ -3618,7 +3618,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 422,
+        "line": 423,
         "alias_of": "MapItemTerminal\\terminal"
       }
     },
@@ -3636,7 +3636,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 422,
+        "line": 423,
         "alias_of": "MapItemTerminal\\terminal"
       }
     },
@@ -3654,7 +3654,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -3708,7 +3708,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 566,
+        "line": 569,
         "alias_of": "MapLinkResolve\\resolve"
       }
     },
@@ -3726,7 +3726,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 566,
+        "line": 569,
         "alias_of": "MapLinkResolve\\resolve"
       }
     },
@@ -3778,7 +3778,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 363,
+        "line": 364,
         "alias_of": "MapLinkDetect\\check"
       }
     },
@@ -3796,7 +3796,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 363,
+        "line": 364,
         "alias_of": "MapLinkDetect\\check"
       }
     },
@@ -3814,7 +3814,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 422,
+        "line": 423,
         "alias_of": "MapItemTerminal\\terminal"
       }
     },
@@ -3832,7 +3832,7 @@
       "mapping": "Common resolution/selector path; nearest=1 only for getEndPointerByLink, create from orNew; bytes are explicitly decoded before Link admission. clearNodes is automatic registry removal, not a second cleanup loop.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -3936,7 +3936,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 587,
+        "line": 590,
         "alias_of": "MapTagClone\\clone"
       }
     },
@@ -3954,7 +3954,7 @@
       "mapping": "projection=4; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -3972,7 +3972,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -3990,7 +3990,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -4076,7 +4076,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -4094,7 +4094,7 @@
       "mapping": "projection=1; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4146,7 +4146,7 @@
       "mapping": "projection=2; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4164,7 +4164,7 @@
       "mapping": "projection=2; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4182,7 +4182,7 @@
       "mapping": "projection=1; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4200,7 +4200,7 @@
       "mapping": "projection=3; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4218,7 +4218,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4236,7 +4236,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4271,7 +4271,7 @@
       "mapping": "projection=4; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4289,7 +4289,7 @@
       "mapping": "projection=3; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4307,7 +4307,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -4359,7 +4359,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -4447,7 +4447,7 @@
       "mapping": "Return the actual attribute, without following its value. Name is interned in the owner document.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -4465,7 +4465,7 @@
       "mapping": "Return the actual attribute, without following its value. Name is interned in the owner document.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -4483,7 +4483,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4501,7 +4501,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4519,7 +4519,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4537,7 +4537,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4555,7 +4555,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4573,7 +4573,7 @@
       "mapping": "Return existing raw attribute or create it when absent; ordinary value resolution is a separate operation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -4625,7 +4625,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -4694,7 +4694,7 @@
       "mapping": "MapAccess\\resolve(name, create=orNew) then content/identity comparison through MapValueSame.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 360,
+        "line": 361,
         "alias_of": "MapAccessEquals\\equal"
       }
     },
@@ -4712,7 +4712,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4730,7 +4730,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4748,7 +4748,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4766,7 +4766,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4784,7 +4784,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4802,7 +4802,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4820,7 +4820,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4838,7 +4838,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4856,7 +4856,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4874,7 +4874,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4892,7 +4892,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4910,7 +4910,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4928,7 +4928,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4946,7 +4946,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4964,7 +4964,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -4982,7 +4982,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5000,7 +5000,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5018,7 +5018,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5036,7 +5036,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5054,7 +5054,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5072,7 +5072,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5090,7 +5090,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5108,7 +5108,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5126,7 +5126,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5162,7 +5162,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -5180,7 +5180,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=36), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -5198,7 +5198,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=64), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -5216,7 +5216,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -5234,7 +5234,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -5252,7 +5252,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5270,7 +5270,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5288,7 +5288,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5306,7 +5306,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5324,7 +5324,7 @@
       "mapping": "projection=2; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5342,7 +5342,7 @@
       "mapping": "projection=2; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5360,7 +5360,7 @@
       "mapping": "mode=36; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -5378,7 +5378,7 @@
       "mapping": "mode=37; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -5396,7 +5396,7 @@
       "mapping": "mode=64; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -5414,7 +5414,7 @@
       "mapping": "Return existing raw attribute or create it when absent; ordinary value resolution is a separate operation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -5432,7 +5432,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5450,7 +5450,7 @@
       "mapping": "Return the actual attribute, without following its value. Name is interned in the owner document.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -5468,7 +5468,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5486,7 +5486,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5504,7 +5504,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5522,7 +5522,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5540,7 +5540,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5558,7 +5558,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5576,7 +5576,7 @@
       "mapping": "Resolve the named item first; split comma-separated text and intern each field in the document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 361,
+        "line": 362,
         "alias_of": "MapAccessKeys\\keys"
       }
     },
@@ -5594,7 +5594,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5612,7 +5612,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5630,7 +5630,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5648,7 +5648,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5666,7 +5666,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -5701,7 +5701,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5719,7 +5719,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5737,7 +5737,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5772,7 +5772,7 @@
       "mapping": "projection=4; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5790,7 +5790,7 @@
       "mapping": "projection=3; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5808,7 +5808,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5844,7 +5844,7 @@
       "mapping": "projection=4; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5862,7 +5862,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 582,
+        "line": 585,
         "alias_of": "MapTagAt\\at"
       }
     },
@@ -5880,7 +5880,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -5898,7 +5898,7 @@
       "mapping": "projection=1; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5916,7 +5916,7 @@
       "mapping": "projection=3; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5934,7 +5934,7 @@
       "mapping": "projection=1; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -5969,7 +5969,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 483
+        "line": 484
       }
     },
     {
@@ -6003,7 +6003,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -6157,7 +6157,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -6175,7 +6175,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -6312,7 +6312,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -6330,7 +6330,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -6401,7 +6401,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -6419,7 +6419,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -6454,7 +6454,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -6472,7 +6472,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -6490,7 +6490,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 578,
+        "line": 581,
         "alias_of": "MapTagResize\\resize"
       }
     },
@@ -6577,7 +6577,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -6595,7 +6595,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 483
+        "line": 484
       }
     },
     {
@@ -6612,7 +6612,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -6630,7 +6630,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -6648,7 +6648,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -6684,7 +6684,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -6737,7 +6737,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -6755,7 +6755,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -6773,7 +6773,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -6791,7 +6791,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -6843,7 +6843,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6861,7 +6861,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6879,7 +6879,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6897,7 +6897,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6933,7 +6933,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6951,7 +6951,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6969,7 +6969,7 @@
       "mapping": "Shared Tag initialization; normalize constructor inputs and reuse interval/attribute construction.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -6987,7 +6987,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 366,
+        "line": 367,
         "alias_of": "MapTagAddAttributes\\add"
       }
     },
@@ -7005,7 +7005,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -7023,7 +7023,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 366,
+        "line": 367,
         "alias_of": "MapTagAddAttributes\\add"
       }
     },
@@ -7041,7 +7041,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -7059,7 +7059,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -7077,7 +7077,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -7095,7 +7095,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -7113,7 +7113,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -7131,7 +7131,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -7149,7 +7149,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -7167,7 +7167,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -7185,7 +7185,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=36), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -7203,7 +7203,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=64), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -7221,7 +7221,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -7239,7 +7239,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -7274,7 +7274,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 483
+        "line": 484
       }
     },
     {
@@ -7291,7 +7291,7 @@
       "mapping": "projection=1; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -7309,7 +7309,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 578,
+        "line": 581,
         "alias_of": "MapTagResize\\resize"
       }
     },
@@ -7327,7 +7327,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 578,
+        "line": 581,
         "alias_of": "MapTagResize\\resize"
       }
     },
@@ -7345,7 +7345,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 578,
+        "line": 581,
         "alias_of": "MapTagResize\\resize"
       }
     },
@@ -7363,7 +7363,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -7380,7 +7380,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -7397,7 +7397,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 584,
+        "line": 587,
         "alias_of": "MapTagClearBody\\clear"
       }
     },
@@ -7415,7 +7415,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 584,
+        "line": 587,
         "alias_of": "MapTagClearBody\\clear"
       }
     },
@@ -7433,7 +7433,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 580,
+        "line": 583,
         "alias_of": "MapTagClearAttributes\\clear"
       }
     },
@@ -7451,7 +7451,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -7469,7 +7469,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 585,
+        "line": 588,
         "alias_of": "MapTagWholeDelete\\remove"
       }
     },
@@ -7487,7 +7487,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 583,
+        "line": 586,
         "alias_of": "MapTagBody\\values"
       }
     },
@@ -7522,7 +7522,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -7540,7 +7540,7 @@
       "mapping": "mode=37; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -7558,7 +7558,7 @@
       "mapping": "Key/value overload selects self when name matches tag key, otherwise updates the named attribute.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -7576,7 +7576,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -7594,7 +7594,7 @@
       "mapping": "Return existing raw attribute or create it when absent; ordinary value resolution is a separate operation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -7629,7 +7629,7 @@
       "mapping": "mode=64; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -7664,7 +7664,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -7682,7 +7682,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -7700,7 +7700,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -7769,7 +7769,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -7787,7 +7787,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -7874,7 +7874,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -7892,7 +7892,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -7910,7 +7910,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -7928,7 +7928,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -7946,7 +7946,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 574,
+        "line": 577,
         "alias_of": "MapTagCreate\\create"
       }
     },
@@ -7964,7 +7964,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -7981,7 +7981,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -7998,7 +7998,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 382
+        "line": 383
       }
     },
     {
@@ -8049,7 +8049,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 400
+        "line": 401
       }
     },
     {
@@ -8066,7 +8066,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 400
+        "line": 401
       }
     },
     {
@@ -8134,7 +8134,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -8152,7 +8152,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -8170,7 +8170,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 400
+        "line": 401
       }
     },
     {
@@ -8187,7 +8187,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 400
+        "line": 401
       }
     },
     {
@@ -8204,7 +8204,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -8222,7 +8222,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -8326,7 +8326,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 368,
+        "line": 369,
         "alias_of": "MapTagClearNumbered\\clear"
       }
     },
@@ -8344,7 +8344,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 367,
+        "line": 368,
         "alias_of": "MapTagClearPrefix\\clear"
       }
     },
@@ -8362,7 +8362,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8380,7 +8380,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8398,7 +8398,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8416,7 +8416,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8434,7 +8434,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8452,7 +8452,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8470,7 +8470,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8488,7 +8488,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8506,7 +8506,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8524,7 +8524,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8542,7 +8542,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8560,7 +8560,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8578,7 +8578,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8596,7 +8596,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8614,7 +8614,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8632,7 +8632,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8650,7 +8650,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8668,7 +8668,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8686,7 +8686,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8704,7 +8704,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8722,7 +8722,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8740,7 +8740,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -8776,7 +8776,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 579,
+        "line": 582,
         "alias_of": "MapTagRename\\rename"
       }
     },
@@ -8794,7 +8794,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -8848,7 +8848,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -8884,7 +8884,7 @@
       "mapping": "Recomputed active intervals replace address-hashed mutable inverse caches. Upper is a query view; duplicate manual registration is eliminated.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -8902,7 +8902,7 @@
       "mapping": "Recomputed active intervals replace address-hashed mutable inverse caches. Upper is a query view; duplicate manual registration is eliminated.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -8920,7 +8920,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -8938,7 +8938,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -8956,7 +8956,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -9042,7 +9042,7 @@
       "mapping": "mode=37; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -9094,7 +9094,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -9112,7 +9112,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=36), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -9130,7 +9130,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=64), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -9148,7 +9148,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -9166,7 +9166,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -9184,7 +9184,7 @@
       "mapping": "projection=1; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9202,7 +9202,7 @@
       "mapping": "projection=4; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9220,7 +9220,7 @@
       "mapping": "projection=3; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9238,7 +9238,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9256,7 +9256,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 582,
+        "line": 585,
         "alias_of": "MapTagAt\\at"
       }
     },
@@ -9308,7 +9308,7 @@
       "mapping": "projection=4; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9326,7 +9326,7 @@
       "mapping": "projection=3; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9344,7 +9344,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9362,7 +9362,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9380,7 +9380,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -9398,7 +9398,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -9416,7 +9416,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 426,
+        "line": 427,
         "alias_of": "MapItemCreate\\create"
       }
     },
@@ -9434,7 +9434,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9452,7 +9452,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 483
+        "line": 484
       }
     },
     {
@@ -9486,7 +9486,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -9521,7 +9521,7 @@
       "mapping": "projection=1; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9539,7 +9539,7 @@
       "mapping": "projection=2; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9557,7 +9557,7 @@
       "mapping": "projection=2; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -9575,7 +9575,7 @@
       "mapping": "Return the actual attribute, without following its value. Name is interned in the owner document.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -9593,7 +9593,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -9611,7 +9611,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -9629,7 +9629,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -9647,7 +9647,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -9682,7 +9682,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -9754,7 +9754,7 @@
       "mapping": "Actual operation CODE slot; storage text uses canonical LMX value records.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 344
+        "line": 345
       }
     },
     {
@@ -9789,7 +9789,7 @@
       "mapping": "constructor/calculator CODE and indexed integer DATA; default indexed=0.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 36
+        "line": 35
       }
     },
     {
@@ -9823,7 +9823,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -9875,7 +9875,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -9893,7 +9893,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 370,
+        "line": 371,
         "alias_of": "MapBoundaryUpper\\upper"
       }
     },
@@ -9979,7 +9979,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -9997,7 +9997,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 371,
+        "line": 372,
         "alias_of": "MapBoundaryPrevious\\previous"
       }
     },
@@ -10033,7 +10033,7 @@
       "mapping": "mode=36; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -10051,7 +10051,7 @@
       "mapping": "mode=37; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -10069,7 +10069,7 @@
       "mapping": "mode=64; getLetForAddress uses MapDictionary\\boundary(exact=1). Tail real binding uses MapAccess\\previous at endpoint.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 571,
+        "line": 574,
         "alias_of": "MapLookup\\find"
       }
     },
@@ -10087,7 +10087,7 @@
       "mapping": "Return existing raw attribute or create it when absent; ordinary value resolution is a separate operation.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 577,
+        "line": 580,
         "alias_of": "MapTagSetAttribute\\set"
       }
     },
@@ -10105,7 +10105,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10123,7 +10123,7 @@
       "mapping": "Return the actual attribute, without following its value. Name is interned in the owner document.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 576,
+        "line": 579,
         "alias_of": "MapTagAttribute\\get"
       }
     },
@@ -10141,7 +10141,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=2). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10159,7 +10159,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10177,7 +10177,7 @@
       "mapping": "Resolve the named item first; split comma-separated text and intern each field in the document.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 361,
+        "line": 362,
         "alias_of": "MapAccessKeys\\keys"
       }
     },
@@ -10195,7 +10195,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10213,7 +10213,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10231,7 +10231,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10249,7 +10249,7 @@
       "mapping": "name -> document-local Key; mode=36; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10267,7 +10267,7 @@
       "mapping": "MapAccess\\resolve(name, create=orNew) then content/identity comparison through MapValueSame.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 360,
+        "line": 361,
         "alias_of": "MapAccessEquals\\equal"
       }
     },
@@ -10285,7 +10285,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10303,7 +10303,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10321,7 +10321,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10339,7 +10339,7 @@
       "mapping": "name -> document-local Key; mode=37; create=0; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10357,7 +10357,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10375,7 +10375,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=0). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10393,7 +10393,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=3). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10411,7 +10411,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=4). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10429,7 +10429,7 @@
       "mapping": "name -> document-local Key; mode=36; create=1; then MapAccess\\project(projection=1). GetOrNewAttr uses MapTag\\setAttribute; Java Class becomes accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10447,7 +10447,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10465,7 +10465,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10483,7 +10483,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10501,7 +10501,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10519,7 +10519,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10537,7 +10537,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10555,7 +10555,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=0, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10573,7 +10573,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=3, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10591,7 +10591,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=4, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10609,7 +10609,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=1, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10627,7 +10627,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10645,7 +10645,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10663,7 +10663,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10681,7 +10681,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10699,7 +10699,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10717,7 +10717,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10735,7 +10735,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10753,7 +10753,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10771,7 +10771,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=0, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10789,7 +10789,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=3, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10807,7 +10807,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=4, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10825,7 +10825,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=1, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10843,7 +10843,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=1; then MapAccess\\project(projection=2, create=1). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10861,7 +10861,7 @@
       "mapping": "Parse String/Bytes with MapLinks\\parse, or pass Link directly; create=0; then MapAccess\\project(projection=2, create=0). Java Class overload becomes explicit accept CODE in project.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 358,
+        "line": 359,
         "alias_of": "MapAccessResolve\\resolve"
       }
     },
@@ -10947,7 +10947,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=36), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -10965,7 +10965,7 @@
       "mapping": "Lookup key once; range from tag or whole document (mode=64), then MapDictionary\\visit or direct value selector.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 570,
+        "line": 573,
         "alias_of": "MapQueryRange\\select"
       }
     },
@@ -10983,7 +10983,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 373,
+        "line": 374,
         "alias_of": "MapDebugItem\\text"
       }
     },
@@ -11001,7 +11001,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 483
+        "line": 484
       }
     },
     {
@@ -11035,7 +11035,7 @@
       "mapping": "See shared profile table: local/interval attributes differ by local; remove leaves bytes, wholeDelete removes bytes; deleteBody removeNested=0; boundary movement selects head/tail. Historical Upper/Nodes caches are derived views. Input/key overloads normalize once.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 427,
+        "line": 428,
         "alias_of": "MapItemRemove\\remove"
       }
     },
@@ -11070,7 +11070,7 @@
       "mapping": "projection=4; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11088,7 +11088,7 @@
       "mapping": "projection=3; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11106,7 +11106,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11124,7 +11124,7 @@
       "mapping": "projection=0; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11142,7 +11142,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11160,7 +11160,7 @@
       "mapping": "projection=4; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11178,7 +11178,7 @@
       "mapping": "projection=3; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11196,7 +11196,7 @@
       "mapping": "projection=0; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11232,7 +11232,7 @@
       "mapping": "projection=1; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11250,7 +11250,7 @@
       "mapping": "projection=2; create=0; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11268,7 +11268,7 @@
       "mapping": "projection=2; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11286,7 +11286,7 @@
       "mapping": "projection=1; create=1; ordinary valueKind/Link/Item resolution with active-path cycle detection; Java Class is explicit accept CODE.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 359,
+        "line": 360,
         "alias_of": "MapAccessProject\\project"
       }
     },
@@ -11408,7 +11408,7 @@
       "mapping": "Anonymous Java callback/collector lifecycle is folded into the actual common operation; selected lists are snapshotted before mutation.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 344
+        "line": 345
       }
     },
     {
@@ -11425,7 +11425,7 @@
       "mapping": "Names/calculators are actual CODE bindings. LMX recipe/links/names DATA replaces Java instanceof dispatch over untyped raw body cells; async mirror is post source.exportTag then owner.loaded.",
       "target_location": {
         "file": "src/values.lmx",
-        "line": 36
+        "line": 35
       }
     },
     {
@@ -11544,7 +11544,7 @@
       "mapping": "Names/calculators are actual CODE bindings. LMX recipe/links/names DATA replaces Java instanceof dispatch over untyped raw body cells; async mirror is post source.exportTag then owner.loaded.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 185,
+        "line": 190,
         "alias_of": "MapTransferStart\\start"
       }
     },
@@ -11562,7 +11562,7 @@
       "mapping": "Anonymous Java callback/collector lifecycle is folded into the actual common operation; selected lists are snapshotted before mutation.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 186,
+        "line": 191,
         "alias_of": "MapTransferAccept\\accept"
       }
     },
@@ -11580,7 +11580,7 @@
       "mapping": "Anonymous Java callback/collector lifecycle is folded into the actual common operation; selected lists are snapshotted before mutation.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 186,
+        "line": 191,
         "alias_of": "MapTransferAccept\\accept"
       }
     },
@@ -12041,7 +12041,7 @@
       "mapping": "Diagnostics are structured LMX text and explicit sink.emit(level,text). MapLogBuffer is a real in-memory sink; console/filesystem sinks are application I/O bindings.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 374,
+        "line": 375,
         "alias_of": "MapDebugDocument\\print"
       }
     },
@@ -12059,7 +12059,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 444,
+        "line": 446,
         "alias_of": "MapLegacyReaderFinish\\finish"
       }
     },
@@ -12077,7 +12077,7 @@
       "mapping": "Constructor profiles use copy(Model), assign owner references after copying, and call one common allocator. No Java inheritance/runtime class creation.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 440,
+        "line": 442,
         "alias_of": "MapLegacyReaderStart\\start"
       }
     },
@@ -12095,7 +12095,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 441,
+        "line": 443,
         "alias_of": "MapLegacyReaderBegin\\begin"
       }
     },
@@ -12113,7 +12113,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 442,
+        "line": 444,
         "alias_of": "MapLegacyReaderEnd\\end"
       }
     },
@@ -12131,7 +12131,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 442,
+        "line": 444,
         "alias_of": "MapLegacyReaderEnd\\end"
       }
     },
@@ -12149,7 +12149,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 442,
+        "line": 444,
         "alias_of": "MapLegacyReaderEnd\\end"
       }
     },
@@ -12167,7 +12167,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/tags.lmx",
-        "line": 578,
+        "line": 581,
         "alias_of": "MapTagResize\\resize"
       }
     },
@@ -12185,7 +12185,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 446,
+        "line": 448,
         "alias_of": "MapLegacyRename\\rename"
       }
     },
@@ -12203,7 +12203,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 440,
+        "line": 442,
         "alias_of": "MapLegacyReaderStart\\start"
       }
     },
@@ -12221,7 +12221,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 444,
+        "line": 446,
         "alias_of": "MapLegacyReaderFinish\\finish"
       }
     },
@@ -12239,7 +12239,7 @@
       "mapping": "Raw text profile uses MapReader\\text; property-line handling is real LMX; JSON decodeJson is an explicit external syntax decoder. Listener is ordinary post after commit, and suffix stripping is MapReader\\rename.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 445,
+        "line": 447,
         "alias_of": "MapLegacyProperties\\read"
       }
     },
@@ -12257,7 +12257,7 @@
       "mapping": "Bundled mtk.util.XParserImpl/DocHandler are absent; callers bind their legacy decoder to begin/end/text events. LMX code uses the one sys.fromLmx/P0 parser.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 441,
+        "line": 443,
         "alias_of": "MapLegacyReaderBegin\\begin"
       }
     },
@@ -12309,7 +12309,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 162
+        "line": 166
       }
     },
     {
@@ -12326,7 +12326,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 157
+        "line": 161
       }
     },
     {
@@ -12360,7 +12360,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 162
+        "line": 166
       }
     },
     {
@@ -12377,7 +12377,7 @@
       "mapping": "Actual Message creation/launch remains the existing runtime lifecycle provider. Registry get/register implementation is included; no substitute scheduler or pretend launch.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 171
+        "line": 175
       }
     },
     {
@@ -12394,7 +12394,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/api.lmx",
-        "line": 374,
+        "line": 375,
         "alias_of": "MapDebugDocument\\print"
       }
     },
@@ -12412,7 +12412,7 @@
       "mapping": "XML lexer is absent in supplied source. Canonical LMX file read is implemented; optional legacy decoder feeds MapReader events.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 142
+        "line": 144
       }
     },
     {
@@ -12429,7 +12429,7 @@
       "mapping": "Actual Message creation/launch remains the existing runtime lifecycle provider. Registry get/register implementation is included; no substitute scheduler or pretend launch.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 171
+        "line": 175
       }
     },
     {
@@ -12480,7 +12480,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 185,
+        "line": 190,
         "alias_of": "MapTransferStart\\start"
       }
     },
@@ -12498,7 +12498,7 @@
       "mapping": "Pending owner-local Cursor + request ID replace Bridge cross-thread pointers; asynchronous snapshot copy.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 185,
+        "line": 190,
         "alias_of": "MapTransferStart\\start"
       }
     },
@@ -12516,7 +12516,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 186,
+        "line": 191,
         "alias_of": "MapTransferAccept\\accept"
       }
     },
@@ -12534,7 +12534,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 185,
+        "line": 190,
         "alias_of": "MapTransferStart\\start"
       }
     },
@@ -12552,7 +12552,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 186,
+        "line": 191,
         "alias_of": "MapTransferAccept\\accept"
       }
     },
@@ -12570,7 +12570,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 186,
+        "line": 191,
         "alias_of": "MapTransferAccept\\accept"
       }
     },
@@ -12588,7 +12588,7 @@
       "mapping": "Serial Message owner replaces Java monitor/thread registry. Cross-owner work uses IDs + post + serialized snapshot; roots/cursors are read only within their owning arena.",
       "target_location": {
         "file": "src/transfer.lmx",
-        "line": 186,
+        "line": 191,
         "alias_of": "MapTransferAccept\\accept"
       }
     },
@@ -12641,7 +12641,7 @@
       "mapping": "Canonical LMX snapshot format2 replaces Java IStorage XML-ish wire format; filesystem port explicitly supplied.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -12659,7 +12659,7 @@
       "mapping": "Legacy printBegin/printEnd/indent fragments are removed together with the legacy writer. Canonical whole-graph serialization is sys.toLmx, no second grammar/printer.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -12694,7 +12694,7 @@
       "mapping": "Legacy printBegin/printEnd/indent fragments are removed together with the legacy writer. Canonical whole-graph serialization is sys.toLmx, no second grammar/printer.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -12712,7 +12712,7 @@
       "mapping": "Legacy printBegin/printEnd/indent fragments are removed together with the legacy writer. Canonical whole-graph serialization is sys.toLmx, no second grammar/printer.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -12730,7 +12730,7 @@
       "mapping": "Legacy printBegin/printEnd/indent fragments are removed together with the legacy writer. Canonical whole-graph serialization is sys.toLmx, no second grammar/printer.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },
@@ -12748,7 +12748,7 @@
       "mapping": "Legacy printBegin/printEnd/indent fragments are removed together with the legacy writer. Canonical whole-graph serialization is sys.toLmx, no second grammar/printer.",
       "target_location": {
         "file": "src/io.lmx",
-        "line": 436,
+        "line": 438,
         "alias_of": "MapIOWrite\\write"
       }
     },

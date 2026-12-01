@@ -10,35 +10,35 @@ MapEditRequest:
     @: values
 
 MapEditReceipt:
-    int: documentId
-    int: revision
-    int: affected
+    int: documentId 0
+    int: revision 0
+    int: affected 0
 
 MapNoticeRange:
-    int: sequence
-    int: kind
-    int: begin
-    int: oldEnd
-    int: newEnd
-    int: itemId
+    int: sequence 0
+    int: kind 0
+    int: begin 0
+    int: oldEnd 0
+    int: newEnd 0
+    int: itemId 0
 
 MapNotice:
-    int: subscriberId
-    int: documentId
-    int: beforeRevision
-    int: revision
-    int: origin
-    @: edits
+    int: subscriberId 0
+    int: documentId 0
+    int: beforeRevision 0
+    int: revision 0
+    int: origin 0
+    @: edits 0
 
 MapNoticeAck:
-    int: subscriberId
-    int: revision
+    int: subscriberId 0
+    int: revision 0
 
 MapSubscription:
-    int: id
-    @: target
-    int: accepted
-    int: sent
+    int: id 0
+    @: target 0
+    int: accepted 0
+    int: sent 0
 
 MapNoticeBuild:
     @: change
@@ -203,9 +203,9 @@ MapOwnerReplay:
 # This template is launched by the existing LMX Message runtime. Naming a
 # Structure "...Message" does not by itself create a Thread or another scheduler.
 MapDocumentMessage:
-    @: document
-    @: subscribers
-    @: pendingTransfers
+    @: document 0
+    @: subscribers 0
+    @: pendingTransfers 0
     @: envelope
     int: requestId
     int: tagId
@@ -259,8 +259,8 @@ MapDocumentMessageCreate:
 # The reader is a separate serial owner. A missing revision is reported; it
 # never silently applies a patch to a different basis or reruns an edit.
 MapNoticeConsumer:
-    int: documentId
-    int: revision
+    int: documentId 0
+    int: revision 0
     []char: text
     return: @
     changed:

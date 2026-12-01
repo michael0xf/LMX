@@ -26,8 +26,8 @@ C++ показывает явное владение двумя массивам
 
 ```lmx
 Buffers:
-    @: current
-    @: next
+    @: current 0
+    @: next 0
 
 BufferMake:
     []int: cells
@@ -233,8 +233,8 @@ A binary ring evolves synchronously from two neighbours of the previous generati
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 904 | 58 |
-| LMX — функциональный | 1147 | 66 |
+| LMX — процедурный | 906 | 58 |
+| LMX — функциональный | 1149 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

@@ -18,7 +18,6 @@ MapItemModel:
     @: constructor MapNil
 
 MapTagModel:
-    copy(MapItemModel)
     @: attributes MapNil
     int: empty 1
     int: beginBias 0
@@ -30,25 +29,25 @@ MapTagModel:
 MapKeyModel:
     int: id 0
     @: document MapNil
-    @: text
+    @: text 0
     @: dictionary MapNil
 
 MapDictionaryModel:
-    @: key
-    @: mentions
-    @: values
-    @: suffixes
+    @: key 0
+    @: mentions 0
+    @: values 0
+    @: suffixes 0
     @: codes MapNil
     int: indexed 0
     @: calculator MapNil
     @: constructor MapNil
 
 MapLinkStepModel:
-    int: mode
-    @: key
+    int: mode 0
+    @: key 0
 
 MapLinkModel:
-    @: steps
+    @: steps 0
 
 MapTextEqual:
     @: left
@@ -114,10 +113,10 @@ MapText:
 
 MapKeyTrieNode:
     @: key MapNil
-    @: children
+    @: children 0
 MapKeyTrieEdge:
-    int: code
-    @: target
+    int: code 0
+    @: target 0
 MapKeyTrie:
     @: document
     []char: text
@@ -157,6 +156,7 @@ MapKeyTrie:
             current := found
             i += 1
         return: current
+
 MapKeyFind:
     @: document
     []char: text
@@ -274,23 +274,24 @@ MapItemTerminal:
     return: @
     terminal:
         throws: copy(MapThrows)
-        if: item = MapNil
+        @: currentItem item
+        if: currentItem = MapNil
             return: MapNil
-        if: item\deleted != 0
+        if: currentItem\deleted != 0
             throw: MapFailure("deleted item")
         if: seen = MapNil
             seen := MapVector\create()
-        if: MapVector\indexOf(seen; item) >= 0
+        if: MapVector\indexOf(seen; currentItem) >= 0
             throw: MapFailure("cyclic Item/Link reference")
-        MapVector\push(seen; item)
-        @: result item
-        if: item\valueKind = 2
-            result := terminal(item\value; create; seen)
-        if: item\valueKind = 1
-            result := MapLinks\resolve(item; item\value; create := create; seen := seen)
+        MapVector\push(seen; currentItem)
+        @: result currentItem
+        if: currentItem\valueKind = 2
+            result := terminal(currentItem\value; create; seen)
+        if: currentItem\valueKind = 1
+            result := MapLinks\resolve(currentItem; currentItem\value; create := create; seen := seen)
         # This is the active resolution path, not a global visited set. A later
         # independent step may legally use the same object or Link again.
-        MapVector\removeValue(seen; item)
+        MapVector\removeValue(seen; currentItem)
         return: result
 
 MapItemInteger:

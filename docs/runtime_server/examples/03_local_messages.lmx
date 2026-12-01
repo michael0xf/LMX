@@ -34,8 +34,8 @@ LmxServerExampleLocalGraph:
 # It does not flatten an error, no-result, suspension or turn boundary to @0.
 LmxServerExampleReceiptSink:
     State:
-        @LmxServerReceipt: last
-        @: failure
+        @LmxServerReceipt: last 0
+        @: failure 0
     Receiver:
         @LmxServerReceipt: receipt
         required: receipt

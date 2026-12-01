@@ -9,7 +9,7 @@ perl,PI03,Стабильная сортировка и unique,1655,Perl,1174,91,
 perl,PI04,Группировка с произвольным ключом,737,Perl,568,42,26,implementation_only
 perl,PI05,Композиция записей и копирование data-графа,71,Perl,1002,6,44,implementation_only
 perl,PI06,Полный синхронный bracket,403,Perl,454,18,23,implementation_only
-perl,PI07,Построение шаблонов и операции над regex-движком,9319,Perl,3999,417,168,implementation_only
+perl,PI07,Построение шаблонов и операции над regex-движком,9467,Perl,3999,421,168,implementation_only
 sbcl,SI01,"Обходы, фильтрация и свёртка",2534,Common Lisp (SBCL),1503,127,47,implementation_only
 sbcl,SI02,"Короткие предикаты, первый индекс и запись значения",1554,Common Lisp (SBCL),674,89,24,implementation_only
 sbcl,SI03,Устойчивая сортировка и первые уникальные элементы,1655,Common Lisp (SBCL),1218,91,43,implementation_only
@@ -17,9 +17,9 @@ sbcl,SI04,Замена диапазона и сохранение target,1601,Co
 sbcl,SI05,Частичное применение произвольной конечной функции,480,Common Lisp (SBCL),454,17,13,implementation_only
 sbcl,SI06,Мемоизация с явным равенством полного ключа,1116,Common Lisp (SBCL),508,48,15,implementation_only
 haskell,H01,apply,2051,Haskell,79,165,3,implementation_only
-haskell,H03,partial,15419,Haskell,699,824,17,implementation_only
-haskell,H06,compose,13603,Haskell,389,746,15,implementation_only
-haskell,H07,"lazy, once",13826,Haskell,1309,756,35,implementation_only
+haskell,H03,partial,15678,Haskell,699,829,17,implementation_only
+haskell,H06,compose,13825,Haskell,389,749,15,implementation_only
+haskell,H07,"lazy, once",14048,Haskell,1309,759,35,implementation_only
 haskell,H09,Cycles\iterate,73,Haskell,644,9,19,implementation_only
 haskell,V02,between,251,Haskell,315,14,6,implementation_only
 haskell,R01,derive / record composition,71,Haskell,108,6,3,implementation_only

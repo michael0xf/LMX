@@ -116,13 +116,7 @@ C99Typed_capi_978eb2430789b8f5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_tess
-        argumentsVector[1] := arg_size
-        argumentsVector[2] := arg_pointer
-        argumentsVector[3] := arg_stride
-        argumentsVector[4] := arg_count
+        @: argumentsVector (copy(()); arg_tess; arg_size; arg_pointer; arg_stride; arg_count)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_text_hash_extra_libtess2\capi_978eb2430789b8f5(request := request)
 
@@ -134,9 +128,7 @@ C99Typed_capi_5e43d201f0e80eea:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_5e43d201f0e80eea(request := request)
 
@@ -148,9 +140,7 @@ C99Typed_capi_91d3e09bf582cb8b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_91d3e09bf582cb8b(request := request)
 
@@ -162,9 +152,7 @@ C99Typed_capi_79947d17440aa25a:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_79947d17440aa25a(request := request)
 
@@ -176,9 +164,7 @@ C99Typed_capi_491fe1e976dbd214:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_491fe1e976dbd214(request := request)
 
@@ -190,9 +176,7 @@ C99Typed_capi_26428dc780dcabde:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_26428dc780dcabde(request := request)
 
@@ -204,9 +188,7 @@ C99Typed_capi_23b1ed6ae05fe9de:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_23b1ed6ae05fe9de(request := request)
 
@@ -218,9 +200,7 @@ C99Typed_capi_837d0492d29616a5:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_tess
+        @: argumentsVector (copy(()); arg_tess)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_837d0492d29616a5(request := request)
 
@@ -232,9 +212,7 @@ C99Typed_capi_0523c7767eee8e2b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_alloc
+        @: argumentsVector (copy(()); arg_alloc)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_text_hash_extra_libtess2\capi_0523c7767eee8e2b(request := request)
 
@@ -248,11 +226,7 @@ C99Typed_capi_62ed488404da0ee2:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_tess
-        argumentsVector[1] := arg_option
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_tess; arg_option; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_text_hash_extra_libtess2\capi_62ed488404da0ee2(request := request)
 
@@ -269,13 +243,6 @@ C99Typed_capi_c8e1f5868b0f5b0f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_tess
-        argumentsVector[1] := arg_windingRule
-        argumentsVector[2] := arg_elementType
-        argumentsVector[3] := arg_polySize
-        argumentsVector[4] := arg_vertexSize
-        argumentsVector[5] := arg_normal
+        @: argumentsVector (copy(()); arg_tess; arg_windingRule; arg_elementType; arg_polySize; arg_vertexSize; arg_normal)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_text_hash_extra_libtess2\capi_c8e1f5868b0f5b0f(request := request)

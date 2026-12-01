@@ -1,5 +1,5 @@
 CachedMaximum:
-    @: values
+    @: values 0
     int: dirty 1
     int: cached 0
     int: rebuilds 0

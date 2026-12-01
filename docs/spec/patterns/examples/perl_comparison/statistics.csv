@@ -51,7 +51,7 @@ client,P17,Слова журнала с порогом длины,LMX проце
 client,P17,Слова журнала с порогом длины,LMX функциональный,functional,471,590,15,590,d0b0bb906d322a1fe867ba03ea7803fb020fedbae32d592d51dcb216ead33abe
 client,P17,Слова журнала с порогом длины,Perl,foreign,182,232,8,232,1a007c7d7ec39a7df94e1e1ffc684cbc5e4285a2ffdfb45a4549db062b14404f
 client,P18,Буквальная замена с отчётом о числе изменений,LMX процедурный,procedural,488,952,31,952,60ca18214cd92f798a27a743614c96c9ca20502e0188b30ecb1479c9ad0da791
-client,P18,Буквальная замена с отчётом о числе изменений,LMX функциональный,functional,443,593,21,593,b3ba349916054bcabb0d7681c357f799811438c4ce9460930937806c6a0df770
+client,P18,Буквальная замена с отчётом о числе изменений,LMX функциональный,functional,494,655,22,655,eee303023deeba37c1ac5ad2702cbab186e2c82ee1998668fda27f85eca68706
 client,P18,Буквальная замена с отчётом о числе изменений,Perl,foreign,155,200,8,200,ad89d24ba5895f739592a365e39a771240ba1de54a25b2e7e9a4d7db04dfacaa
 client,P19,Вычисляемая замена с сохранением ширины,LMX процедурный,procedural,390,754,31,754,00f4e7410566f1f01f3d76e8aabd682f8dd1afa21c5a16a1ad27cafe18c19227
 client,P19,Вычисляемая замена с сохранением ширины,LMX функциональный,functional,304,391,12,391,c5744aba0c87688f1c3866ea01c5f50796330f1550e2979c74b1f2feabbc5883
@@ -83,5 +83,5 @@ implementation,PI05,Композиция записей и копировани�
 implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc
 implementation,PI06,Полный синхронный bracket,LMX,shared,403,562,18,562,1f9c2acc38ca19b410e45ce10feae1e9a25ef4777d42020d2bf1fb4bd5217852
 implementation,PI06,Полный синхронный bracket,Perl,shared,454,637,23,637,913d7320a0c14f895b748ad654921fb7b147efe214d74c3afd01fe2defa26f0e
-implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,9319,13454,417,13454,fd76f7d2a6bd227f8980cbe84cc8bc5e118a3a9ee44b77d9b6f3dad2809908e1
+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,9467,13642,421,13642,50e10fc4686332fe91588b5f61a7ed53bb40bdd33d2087520be45995376437a1
 implementation,PI07,Построение шаблонов и операции над regex-движком,Perl,shared,3999,5209,168,5209,e1ab33074a7c5b5b6327e6d01bc6fadd8fb255ada654584034cd3ad676e0286d

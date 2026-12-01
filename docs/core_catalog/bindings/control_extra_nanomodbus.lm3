@@ -274,9 +274,7 @@ C99Typed_capi_63c99a8e5a69fb81:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_callbacks
+        @: argumentsVector (copy(()); arg_callbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_nanomodbus\capi_63c99a8e5a69fb81(request := request)
 
@@ -289,10 +287,7 @@ C99Typed_capi_fa0c996e9eac46f4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_platform_conf
+        @: argumentsVector (copy(()); arg_nmbs; arg_platform_conf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_nanomodbus\capi_fa0c996e9eac46f4(request := request)
 
@@ -306,11 +301,7 @@ C99Typed_capi_bce7824b23c58671:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_data
-        argumentsVector[1] := arg_length
-        argumentsVector[2] := arg_arg
+        @: argumentsVector (copy(()); arg_data; arg_length; arg_arg)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_nanomodbus\capi_bce7824b23c58671(request := request)
 
@@ -322,9 +313,7 @@ C99Typed_capi_148e00fd8ed9464d:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_platform_conf
+        @: argumentsVector (copy(()); arg_platform_conf)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_nanomodbus\capi_148e00fd8ed9464d(request := request)
 
@@ -339,12 +328,7 @@ C99Typed_capi_6333411f696f30d9:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_quantity
-        argumentsVector[3] := arg_coils_out
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_quantity; arg_coils_out)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_6333411f696f30d9(request := request)
 
@@ -359,12 +343,7 @@ C99Typed_capi_16c74b04ce969c29:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_object_id
-        argumentsVector[2] := arg_buffer
-        argumentsVector[3] := arg_buffer_length
+        @: argumentsVector (copy(()); arg_nmbs; arg_object_id; arg_buffer; arg_buffer_length)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_16c74b04ce969c29(request := request)
 
@@ -380,13 +359,7 @@ C99Typed_capi_ffb2855e26f471c4:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_vendor_name
-        argumentsVector[2] := arg_product_code
-        argumentsVector[3] := arg_major_minor_revision
-        argumentsVector[4] := arg_buffers_length
+        @: argumentsVector (copy(()); arg_nmbs; arg_vendor_name; arg_product_code; arg_major_minor_revision; arg_buffers_length)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_control_extra_nanomodbus\capi_ffb2855e26f471c4(request := request)
 
@@ -404,15 +377,7 @@ C99Typed_capi_78416b4a0135c0fb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_object_id_start
-        argumentsVector[2] := arg_ids
-        argumentsVector[3] := arg_buffers
-        argumentsVector[4] := arg_ids_length
-        argumentsVector[5] := arg_buffer_length
-        argumentsVector[6] := arg_objects_count_out
+        @: argumentsVector (copy(()); arg_nmbs; arg_object_id_start; arg_ids; arg_buffers; arg_ids_length; arg_buffer_length; arg_objects_count_out)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_control_extra_nanomodbus\capi_78416b4a0135c0fb(request := request)
 
@@ -429,14 +394,7 @@ C99Typed_capi_eaa752d188749f18:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 6)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_vendor_url
-        argumentsVector[2] := arg_product_name
-        argumentsVector[3] := arg_model_name
-        argumentsVector[4] := arg_user_application_name
-        argumentsVector[5] := arg_buffers_length
+        @: argumentsVector (copy(()); arg_nmbs; arg_vendor_url; arg_product_name; arg_model_name; arg_user_application_name; arg_buffers_length)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 6)
         return: C99Calls_control_extra_nanomodbus\capi_eaa752d188749f18(request := request)
 
@@ -451,12 +409,7 @@ C99Typed_capi_896bc9e7db416b69:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_quantity
-        argumentsVector[3] := arg_inputs_out
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_quantity; arg_inputs_out)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_896bc9e7db416b69(request := request)
 
@@ -472,13 +425,7 @@ C99Typed_capi_9e0077755d086aae:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_file_number
-        argumentsVector[2] := arg_record_number
-        argumentsVector[3] := arg_registers
-        argumentsVector[4] := arg_count
+        @: argumentsVector (copy(()); arg_nmbs; arg_file_number; arg_record_number; arg_registers; arg_count)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_control_extra_nanomodbus\capi_9e0077755d086aae(request := request)
 
@@ -493,12 +440,7 @@ C99Typed_capi_3c2112b0822b51ca:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_quantity
-        argumentsVector[3] := arg_registers_out
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_quantity; arg_registers_out)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_3c2112b0822b51ca(request := request)
 
@@ -513,12 +455,7 @@ C99Typed_capi_8743e02e095efe8b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_quantity
-        argumentsVector[3] := arg_registers_out
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_quantity; arg_registers_out)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_8743e02e095efe8b(request := request)
 
@@ -536,15 +473,7 @@ C99Typed_capi_14ee930cb1545d43:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 7)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_read_address
-        argumentsVector[2] := arg_read_quantity
-        argumentsVector[3] := arg_registers_out
-        argumentsVector[4] := arg_write_address
-        argumentsVector[5] := arg_write_quantity
-        argumentsVector[6] := arg_registers
+        @: argumentsVector (copy(()); arg_nmbs; arg_read_address; arg_read_quantity; arg_registers_out; arg_write_address; arg_write_quantity; arg_registers)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
         return: C99Calls_control_extra_nanomodbus\capi_14ee930cb1545d43(request := request)
 
@@ -558,11 +487,7 @@ C99Typed_capi_c6ee27c00e06ebbe:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_data_out
-        argumentsVector[2] := arg_data_out_len
+        @: argumentsVector (copy(()); arg_nmbs; arg_data_out; arg_data_out_len)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_nanomodbus\capi_c6ee27c00e06ebbe(request := request)
 
@@ -577,12 +502,7 @@ C99Typed_capi_0b3db436a56508fa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_fc
-        argumentsVector[2] := arg_data
-        argumentsVector[3] := arg_data_len
+        @: argumentsVector (copy(()); arg_nmbs; arg_fc; arg_data; arg_data_len)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_0b3db436a56508fa(request := request)
 
@@ -597,12 +517,7 @@ C99Typed_capi_c00a582f5b2df6c3:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address_rtu
-        argumentsVector[2] := arg_platform_conf
-        argumentsVector[3] := arg_callbacks
+        @: argumentsVector (copy(()); arg_nmbs; arg_address_rtu; arg_platform_conf; arg_callbacks)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_c00a582f5b2df6c3(request := request)
 
@@ -614,9 +529,7 @@ C99Typed_capi_346021da5466ae43:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_nmbs
+        @: argumentsVector (copy(()); arg_nmbs)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_nanomodbus\capi_346021da5466ae43(request := request)
 
@@ -629,10 +542,7 @@ C99Typed_capi_e5d2ecb1ab826809:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_timeout_ms
+        @: argumentsVector (copy(()); arg_nmbs; arg_timeout_ms)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_nanomodbus\capi_e5d2ecb1ab826809(request := request)
 
@@ -645,10 +555,7 @@ C99Typed_capi_ef6d0e3a2b01d6ec:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_arg
+        @: argumentsVector (copy(()); arg_nmbs; arg_arg)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_nanomodbus\capi_ef6d0e3a2b01d6ec(request := request)
 
@@ -661,10 +568,7 @@ C99Typed_capi_9843b2b70f975cfa:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
+        @: argumentsVector (copy(()); arg_nmbs; arg_address)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_nanomodbus\capi_9843b2b70f975cfa(request := request)
 
@@ -677,10 +581,7 @@ C99Typed_capi_c0fef3744b773109:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_arg
+        @: argumentsVector (copy(()); arg_nmbs; arg_arg)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_nanomodbus\capi_c0fef3744b773109(request := request)
 
@@ -693,10 +594,7 @@ C99Typed_capi_649c240b0b841837:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 2)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_timeout_ms
+        @: argumentsVector (copy(()); arg_nmbs; arg_timeout_ms)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
         return: C99Calls_control_extra_nanomodbus\capi_649c240b0b841837(request := request)
 
@@ -708,9 +606,7 @@ C99Typed_capi_3ba89788dff69a56:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 1)
-        argumentsVector[0] := arg_error
+        @: argumentsVector (copy(()); arg_error)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
         return: C99Calls_control_extra_nanomodbus\capi_3ba89788dff69a56(request := request)
 
@@ -726,13 +622,7 @@ C99Typed_capi_79551df3b5374d3f:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 5)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_file_number
-        argumentsVector[2] := arg_record_number
-        argumentsVector[3] := arg_registers
-        argumentsVector[4] := arg_count
+        @: argumentsVector (copy(()); arg_nmbs; arg_file_number; arg_record_number; arg_registers; arg_count)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
         return: C99Calls_control_extra_nanomodbus\capi_79551df3b5374d3f(request := request)
 
@@ -747,12 +637,7 @@ C99Typed_capi_5869c1097fc90d25:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_quantity
-        argumentsVector[3] := arg_coils
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_quantity; arg_coils)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_5869c1097fc90d25(request := request)
 
@@ -767,12 +652,7 @@ C99Typed_capi_d598ed73619d0437:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 4)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_quantity
-        argumentsVector[3] := arg_registers
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_quantity; arg_registers)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
         return: C99Calls_control_extra_nanomodbus\capi_d598ed73619d0437(request := request)
 
@@ -786,11 +666,7 @@ C99Typed_capi_429f92611ca5076b:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_nanomodbus\capi_429f92611ca5076b(request := request)
 
@@ -804,10 +680,6 @@ C99Typed_capi_9660b78995c131cb:
     return: @BridgeData\CallResult
     invoke:
         throws: BridgeLowerError
-        @: argumentsVector (copy(()))
-        sys\resize(argumentsVector; 3)
-        argumentsVector[0] := arg_nmbs
-        argumentsVector[1] := arg_address
-        argumentsVector[2] := arg_value
+        @: argumentsVector (copy(()); arg_nmbs; arg_address; arg_value)
         @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
         return: C99Calls_control_extra_nanomodbus\capi_9660b78995c131cb(request := request)

@@ -39,7 +39,7 @@ FxCaptureFailures:
     names:
         @: out (copy(()))
         sys\resize(out; 1)
-        out[0] := "FxRecordArity"
+        out[0] := ("FxRecordArity" FxRecordOperands\record)
         return: out
 
 FxCaptureOne:
@@ -206,7 +206,7 @@ FxIndices:
         sys\resize(out; count)
         int: i 0
         while: i < count
-            out[i] := start + i
+            out[i] := ((start + i) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -229,7 +229,7 @@ FxLabels:
         sys\resize(out; count)
         int: i 0
         while: i < count
-            out[i] := FxConcat\concat("p"; FxDecimal\decimal(i))
+            out[i] := (FxConcat\concat("p"; FxDecimal\decimal(i)) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -322,13 +322,15 @@ FxRecordAdapter:
         state\record := FxRecordOperands\record
         @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
         @: failures FxCaptureFailures\names()
-        []char: body "return: (p0 node\\state\\record)\n"
+        []char: body
         if: constructor != 0
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures; shape\throws)
             body := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        else:
+            body := "return: (p0 node\\state\\record)\n"
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
@@ -339,7 +341,7 @@ FxRecordAdapter:
 
 FxRecordAdapterState:
     @: record 0
-    @FxRecordConstructor: constructor
+    @FxRecordConstructor: constructor 0
 
 FxRecordConstructor :: (@: value; return: @)
 
@@ -551,7 +553,7 @@ FxSourcePolicy:
         sys\resize(covered; n)
         int: i 0
         while: i < n
-            covered[i] := 0
+            covered[i] := (0 FxRecordOperands\record)
             i += 1
         @: groups (positions; boundPositions; pendingPositions)
         int: group 0
@@ -564,7 +566,7 @@ FxSourcePolicy:
                     throw: FxIndex()
                 if: \covered[at] != 0
                     throw: FxArity()
-                covered[at] := 1
+                covered[at] := (1 FxRecordOperands\record)
                 j += 1
             group += 1
         i := 0
@@ -586,11 +588,11 @@ FxStageFailures:
     names:
         @: out (copy(()))
         sys\resize(out; 5)
-        out[0] := "FxIndex"
-        out[1] := "FxArity"
-        out[2] := "FxRecordArity"
-        out[3] := "FxTypeToken"
-        out[4] := "FxKernelFailure"
+        out[0] := ("FxIndex" FxRecordOperands\record)
+        out[1] := ("FxArity" FxRecordOperands\record)
+        out[2] := ("FxRecordArity" FxRecordOperands\record)
+        out[3] := ("FxTypeToken" FxRecordOperands\record)
+        out[4] := ("FxKernelFailure" FxRecordOperands\record)
         return: out
 
 FxStdCut:
@@ -850,12 +852,15 @@ FxWrap:
         @: state (copy(FxEngineState))
         state\engine := engine
         state\payload := payload
-        []char: text "@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"
+        []char: exitText
         if: info\hasResult != 0
-            text := FxConcat\concat(text; "return: \\fx_answer\n")
+            exitText := "return: \\fx_answer\n"
         else:
-            text := FxConcat\concat(text; "return\n")
-        text := FxConcat\concat(text; "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n")
+            exitText := "return\n"
+        []char: text FxConcat\concat(
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; exitText);
+            "catch: FxCallFailure (@: outcome)\n    FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
+        )
         @: engineInfo FxKernel\signature(subject := engine)
         @: escapingEngine FxFailureFilter\without(engineInfo\throws; "FxCallFailure")
         @: allFailures FxFailures\union(failures; FxStageFailures\names())

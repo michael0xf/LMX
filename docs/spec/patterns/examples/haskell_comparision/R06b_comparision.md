@@ -13,7 +13,7 @@
 ```lmx
 Ring:
     int: value 3
-    @: self
+    @: self 0
 
 CycleProbe:
     return: int

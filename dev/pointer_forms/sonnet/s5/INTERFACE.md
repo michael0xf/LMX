@@ -123,6 +123,10 @@ transport type by `lmx_graph_pointer_transport`).
    is built as written (no int Array first); the dense construction of rows other than int and char
    (`[2][2]double`) is the executor's.
 
+10. Merge at the L1.3 freeze (`d4d49bd40`): each file here three-way merged, base `061b0f289`, against the effective
+    sources (tree1c, then `*/l1_3`, then `pointer_forms/sonnet`). The files here already held every effective change
+    but one: `tools/build.lm2` gained `lm_compiler_type_sizes` in the helpers' name table.
+
 ## 4. Open for helper
 
 - Which walker value (kind, type, ref, source_type) a pointer leaf read should give so that your evaluator changes

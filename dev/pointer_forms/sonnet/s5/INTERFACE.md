@@ -41,7 +41,7 @@ fn: lmx_graph_record (g; description; parent; count) @(c.Lmx)       # typed Stru
 fn: lmx_graph_record_class (g; value) int                           # COMPUTED, DECLARATION, or 0
 fn: lmx_graph_leaf_kind (description) int                           # field 4 of a leaf's description
 fn: lmx_graph_pointer_read (g; leaf; @@description; @@target) int   # 0; 1 absent (description: the absence); 4 other
-fn: lmx_graph_pointer_admit (g; place; source; target) int          # 0; 4; 2 the requirement is a model or a group
+fn: lmx_graph_pointer_admit (g; place; source; target) int          # 0; 4; 2 the requirement is a model
 fn: lmx_graph_pointer_set (g; place; target) int                    # write an already admitted address; 0, 4
 fn: lmx_graph_pointer_store (g; place; source; target) int          # admit, then set; 0, 4, 2
 fn: lmx_graph_pointer_new (g; description; target; @@out) int       # 0, 4, 2, 3
@@ -56,14 +56,28 @@ transport type by `lmx_graph_pointer_transport`).
 
 ## 3. What the interpreter side changes (helper)
 
-1. Reads of kinds 5, 6, 8, 9 and `lmx_graph_reference_cell`/`_payload`/`_holding`/`uninit_reference` become pointer
-   leaf reads, stores and news.
+1. Reads of kinds 5, 6, 8, 9 and of the removed functions become pointer leaf reads, stores and news. Graph side done
+   (`8b6b7f666`); removed: `lmx_graph_reference_cell`, `_reference_payload`, `_reference_holding`,
+   `_uninit_reference`. Instead:
+   - `lmx_graph_reference_kind(g, value)` (through the binding) and `lmx_graph_pointer_class(g, value)` (the record
+     itself): 5 a pointer to a primitive, an Array or a pointer, 6 to a model's Structure or universal, 8/9 without a
+     value, 0 otherwise. The tool emits `lmx_graph_reference_kind(...) != 0` before `lmx_graph_reference_value`.
+   - `lmx_graph_assign_reference(g, place, value)`: 0; 4 a place without a value or a refused address; 2 a model
+     requirement (admit, then `lmx_graph_pointer_set`).
+   - `lmx_graph_ref_int` (address-of: a new `@int` leaf) and `lmx_graph_ref_lmx` (a new universal leaf) keep their
+     names; `lmx_graph_pointer_holding(g, description, target)` makes any other one without admission.
+   - Emitted code compares a place's kind with 5/6: `lmx_graph_own_kind` and `lmx_graph_known_place` should answer
+     5 or 6 for a pointer leaf (absent folded), as the old cells did.
 2. `lmx_graph_normalize_array_type` and `lmx_graph_use_type_entry` read the pieces of a computed TYPE record (no
    integer base code, no `(mode, operand)` entries).
 3. Declarations: the `type_form = 2` and `3` branches (50e743582 numbering :253, :6086, :6273, :7096, :7565,
    :7832-:7843) read declaration records and R1 applications.
-4. `lmx_graph_copy_owned`: a typed Structure record keeps its TypeRef; a pointer leaf copies by relocating its target
+4. `lmx_graph_copy_owned`: a typed Structure record keeps its TypeRef (`lmx_arena_take_record`;
+   `lmx_arena_take_struct_role` refuses its pool role, and the pool's stride carries the TypeRef); a pointer leaf copies by relocating its target
    (payload kind 2), never by bytes.
+
+5. The tool does not yet emit the run of a declaration record (`@int: p @i`): its old `@:` statement branch is to be
+   replaced together with your reading of those records (item 3).
 
 ## 4. Open for helper
 

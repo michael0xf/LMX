@@ -37,6 +37,7 @@ PFX = r'(@@|@|\[\d*\])'
 POST = re.compile(r'(?<![\w.@])(' + TY + r')(@{1,3})(?![\w@])')
 PREF = re.compile(r'(?<![\w.@])@(@?):(\s*)(' + TY + r')(?:(\s+)(' + TY + r'))?')
 PREF_TRIPLE = re.compile(r'(?<![\w.@])@@@:\s*(' + TY + r')?')
+HEAD_DECL = re.compile(r'(?<![\w.@])(' + TY + r')(@{0,2}):\s*([A-Za-z_]\w*)')
 GROUP_AFTER = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r'|\d+)\)')
 GROUP_BEFORE = re.compile(r'\((' + TY + r')\)' + PFX + r'(?=\s*:)')
 GROUP_NAMED = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r')\s+(\w+)\)(?!\w)')
@@ -94,6 +95,8 @@ K_UNTYPED = 'untyped reference @: name or @@: name'
 K_RANK = 'rank or depth digits in a group: [](2)T, @(3)T'
 K_SIZE = 'size word in a group: [](N)T, [](sizes)T'
 H_CARRAY = 'c.array line (decided after the inventory)'
+CAPITAL_REASONS = (R_POST_NOTLIST, R_CAPWORD, R_CAPNAME, R_CNOT, R_CAST2, R_RESULT_NOTLIST, R_DOUBLE, R_TBN,
+                   R_GROUP_NOTLIST)
 
 
 def code_spans(line):
@@ -464,13 +467,36 @@ def build_lists():
             for a, b in code_spans(line):
                 for m in POST.finditer(line[a:b]):
                     CONCRETE.setdefault(m.group(1), 'postfix type in the kernel L2 sources')
+                for m in HEAD_DECL.finditer(line[a:b]):
+                    if m.group(1).startswith('c.'):
+                        CONCRETE.setdefault(m.group(1), 'declaration head c.X in the kernel L2 sources')
+                for m in re.finditer(r'\bc\.sizeof\((c\.[A-Za-z_]\w*)\)', line[a:b]):
+                    CONCRETE.setdefault(m.group(1), 'sizeof type in the kernel L2 sources')
     for p in git_paths('l1src') + git_paths('l2src'):
         if '/tests/' in p or not (p.endswith('.h') or p.endswith('.h.lm1')):
             continue
         text = git_text(p)
-        for name in re.findall(r'typedef struct (\w+)', text) + re.findall(r'\bstruct (\w+) *\{', text):
+        for name in re.findall(r'^struct:\s*([A-Za-z_]\w*)', text, re.M) + re.findall(r'typedef struct (\w+)', text) + re.findall(r'\bstruct (\w+) *\{', text):
             CONCRETE.setdefault(name, 'kernel header struct: ' + p)
             CONCRETE.setdefault('c.' + name, 'c.X door type of a kernel header struct')
+    # Declaration heads of the in-scope L2 sources: `T: name` and `T@: name` with T capitalised or c.X are
+    # types (MainLetter: m; c.LmxArena: a). `Name: (...)` is a constructor call and is not matched (the head
+    # needs a name after the colon). Lowercase heads are not types here (got:, class:, count: are fields,
+    # keywords or table columns), and the role words are never added (Model stays a requirement).
+    files, _excl = scope()
+    for (_path, _sha, _size), (_s, data) in zip(files, iter_blobs([x[1] for x in files])):
+        for line in data.decode('utf-8', 'surrogateescape').split('\n'):
+            if line.lstrip().startswith('#'):
+                continue
+            for a, b in code_spans(line):
+                seg = line[a:b]
+                for m in HEAD_DECL.finditer(seg):
+                    w = m.group(1)
+                    if w in ROLE or seg[m.end(3):m.end(3) + 1] == '.':
+                        continue
+                    camel = w[2:3].isupper() if w.startswith('c.') else w[:1].isupper()
+                    if camel:
+                        CONCRETE.setdefault(w, 'declaration head T: name in the L2 sources (capitalised or c.X)')
 
 
 def iter_blobs(shas):
@@ -624,6 +650,22 @@ def write_reports(report_dir, excl, files, st1, st2, types_rows, flag_rows, rows
     w('- Concrete type words: %d (REPLACE-FORMS-TYPES.tsv, with the source of each word).' % len(types_rows))
     w('- Role words kept: %s.' % ', '.join(sorted(ROLE)))
     w('- Size words kept in groups: %s.' % ', '.join(sorted(SIZE_WORDS)))
+    w('')
+    w('## 10. Remaining capitalised words and c.X words (the real questions)')
+    w('')
+    w('Each word is flagged, not changed. A type is added to the list only from the kernel declarations (section 9).')
+    w('')
+    w('| word | flagged occurrences | reasons |')
+    w('|---|---:|---|')
+    caps = collections.Counter()
+    reasons = collections.defaultdict(set)
+    for reason, key, count, _example in flag_rows:
+        if reason in CAPITAL_REASONS and (key[:1].isupper() or key.startswith('c.')):
+            head = key.split(' ')[0] if reason == R_TBN else key
+            caps[head] += count
+            reasons[head].add(reason)
+    for word, count in caps.most_common(80):
+        w('| %s | %d | %s |' % (word, count, '; '.join(sorted(reasons[word]))))
     w('')
     with open(os.path.join(report_dir, 'REPLACE-FORMS-REPORT.md'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('\n'.join(lines) + '\n')

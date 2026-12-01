@@ -1,6 +1,39 @@
 name	source
+A	declaration head T: name in the L2 sources (capitalised or c.X)
+Alias	declaration head T: name in the L2 sources (capitalised or c.X)
+AltCopy	declaration head T: name in the L2 sources (capitalised or c.X)
+B	declaration head T: name in the L2 sources (capitalised or c.X)
+Bad	declaration head T: name in the L2 sources (capitalised or c.X)
+Bare	declaration head T: name in the L2 sources (capitalised or c.X)
+BatchBPoint	declaration head T: name in the L2 sources (capitalised or c.X)
 Boolean	primitive.lm2 profile row
+Box	declaration head T: name in the L2 sources (capitalised or c.X)
+CPoint	declaration head T: name in the L2 sources (capitalised or c.X)
+Copied	declaration head T: name in the L2 sources (capitalised or c.X)
+Copy	declaration head T: name in the L2 sources (capitalised or c.X)
+CopyNear	declaration head T: name in the L2 sources (capitalised or c.X)
+D	declaration head T: name in the L2 sources (capitalised or c.X)
+DeepRead	declaration head T: name in the L2 sources (capitalised or c.X)
+E	declaration head T: name in the L2 sources (capitalised or c.X)
+ECallback	declaration head T: name in the L2 sources (capitalised or c.X)
+Equatable	declaration head T: name in the L2 sources (capitalised or c.X)
+Extra	declaration head T: name in the L2 sources (capitalised or c.X)
+FCallback	declaration head T: name in the L2 sources (capitalised or c.X)
 FILE	primitive.lm2 profile row
+First	declaration head T: name in the L2 sources (capitalised or c.X)
+HelloConfig	declaration head T: name in the L2 sources (capitalised or c.X)
+Holder	declaration head T: name in the L2 sources (capitalised or c.X)
+Inner	declaration head T: name in the L2 sources (capitalised or c.X)
+IntLetter	declaration head T: name in the L2 sources (capitalised or c.X)
+L2ImmutQuery	kernel header struct: l2src/l2_immut_query.h.lm1
+L2TestAllocFn	declaration head T: name in the L2 sources (capitalised or c.X)
+L2TestPair	declaration head T: name in the L2 sources (capitalised or c.X)
+L2TestTickFn	declaration head T: name in the L2 sources (capitalised or c.X)
+Lacks	declaration head T: name in the L2 sources (capitalised or c.X)
+Leaf	declaration head T: name in the L2 sources (capitalised or c.X)
+Left	declaration head T: name in the L2 sources (capitalised or c.X)
+LmBranch	declaration head T: name in the L2 sources (capitalised or c.X)
+LmMessageThread	declaration head T: name in the L2 sources (capitalised or c.X)
 LmOwnArena	kernel header struct: l1src/p0.h
 LmOwnPtrStack	kernel header struct: l1src/p0.h
 LmP0Diagnostic	kernel header struct: l1src/p0.h
@@ -14,6 +47,7 @@ LmP0Frame	kernel header struct: l1src/p0.h
 LmP0IndentStack	kernel header struct: l1src/p0.h
 LmP0Node	kernel header struct: l1src/p0.h
 LmP0NodeAs	kernel header struct: l1src/p0.h
+LmP0NodeKind	declaration head T: name in the L2 sources (capitalised or c.X)
 LmP0PendingDelimiter	kernel header struct: l1src/p0.h
 LmP0PendingMix	kernel header struct: l1src/p0.h
 LmP0PostprocessFrame	kernel header struct: l1src/p0.h
@@ -23,28 +57,127 @@ LmP0StreamEvent	kernel header struct: l1src/p0.h
 LmP0Structure	kernel header struct: l1src/p0.h
 LmP0Text	kernel header struct: l1src/p0.h
 LmP0Trailer	kernel header struct: l1src/p0.h
+LmP0TrailerRole	declaration head T: name in the L2 sources (capitalised or c.X)
 Lmx	postfix type in the kernel L2 sources
 LmxArena	postfix type in the kernel L2 sources
 LmxArenaBlock	postfix type in the kernel L2 sources
 LmxArray	postfix type in the kernel L2 sources
 LmxCharArray	postfix type in the kernel L2 sources
+LmxCharDynamicArray	kernel header struct: l2src/lmx.h.lm1
 LmxChunk	postfix type in the kernel L2 sources
+LmxCopyMap	kernel header struct: l2src/lmx_graph_copy_owned.h.lm1
+LmxCopyStack	kernel header struct: l2src/lmx_graph_copy_owned.h.lm1
+LmxDec	kernel header struct: l2src/lmx_dec.h.lm1
+LmxDecCtx	kernel header struct: l2src/lmx_dec.h.lm1
 LmxImplContract	postfix type in the kernel L2 sources
 LmxImplContractFactArray	postfix type in the kernel L2 sources
 LmxImplEntry	postfix type in the kernel L2 sources
+LmxManager	kernel header struct: l2src/lmx_manager.h.lm1
+LmxManagerApi	kernel header struct: l2src/lmx_manager.h.lm1
+LmxManagerThread	kernel header struct: l2src/lmx_posix_abi.h.lm1
+LmxMergePair	kernel header struct: l2src/lmx_merge_owned.h.lm1
+LmxMsg	kernel header struct: l2src/lmx_message.h.lm1
+LmxOp	kernel header struct: l2src/lmx.h.lm1
+LmxOrphanLedger	kernel header struct: l2src/lmx_orphan.h.lm1
 LmxPool	postfix type in the kernel L2 sources
+LmxPosixDeadline	kernel header struct: l2src/lmx_posix_abi.h.lm1
+LmxPosixLane	kernel header struct: l2src/lmx_posix_abi.h.lm1
+LmxPost	kernel header struct: l2src/lmx_post.h.lm1
+LmxPostApi	kernel header struct: l2src/lmx_post.h.lm1
+LmxPostCursor	kernel header struct: l2src/lmx_post.h.lm1
+LmxPostInboxSlot	kernel header struct: l2src/lmx_post.h.lm1
+LmxPostInboxSlotArray	kernel header struct: l2src/lmx_post.h.lm1
+LmxPostInboxSlotDynamicArray	kernel header struct: l2src/lmx_post.h.lm1
+LmxPostLink	kernel header struct: l2src/lmx_post.h.lm1
 LmxPrimitive	postfix type in the kernel L2 sources
+LmxProcessDeadline	kernel header struct: l2src/lmx_process_deadline.h.lm1
 LmxRange	postfix type in the kernel L2 sources
 LmxRangeArray	postfix type in the kernel L2 sources
+LmxRangeDynamicArray	kernel header struct: l2src/lmx.h.lm1
+LmxReservation	kernel header struct: l2src/lmx_child.h.lm1
+LmxRoot	kernel header struct: l2src/lmx_root.h.lm1
+LmxRootExit	kernel header struct: l2src/lmx_root.h.lm1
+LmxRootLaunch	kernel header struct: l2src/lmx_root.h.lm1
+LmxSchedule	kernel header struct: l2src/lmx_schedule.h.lm1
+LmxScratch	kernel header struct: l2src/lmx_scratch.h.lm1
+LmxScratchMark	kernel header struct: l2src/lmx_scratch.h.lm1
+LmxService	kernel header struct: l2src/lmx_service.h.lm1
+LmxServiceEntry	kernel header struct: l2src/lmx_service.h.lm1
+LmxServiceEntryArray	kernel header struct: l2src/lmx_service.h.lm1
+LmxServiceEntryDynamicArray	kernel header struct: l2src/lmx_service.h.lm1
 LmxSourceName	postfix type in the kernel L2 sources
+LmxThread	kernel header struct: l2src/lmx_thread.h.lm1
+LmxThreadApi	kernel header struct: l2src/lmx_thread.h.lm1
+LmxThreadMailApi	kernel header struct: l2src/lmx_thread.h.lm1
+LmxWalkContext	kernel header struct: l2src/lmx_walk.h.lm1
+LmxWalkFrame	kernel header struct: l2src/lmx_walk.h.lm1
 LmxWalkValue	postfix type in the kernel L2 sources
+LmxWalkWork	kernel header struct: l2src/lmx_walk.h.lm1
+LongLetter	declaration head T: name in the L2 sources (capitalised or c.X)
+M	declaration head T: name in the L2 sources (capitalised or c.X)
+MainLetter	declaration head T: name in the L2 sources (capitalised or c.X)
+Mid	declaration head T: name in the L2 sources (capitalised or c.X)
+Middle	declaration head T: name in the L2 sources (capitalised or c.X)
+Near	declaration head T: name in the L2 sources (capitalised or c.X)
+Need	declaration head T: name in the L2 sources (capitalised or c.X)
+NoSuchModel	declaration head T: name in the L2 sources (capitalised or c.X)
+Nope	declaration head T: name in the L2 sources (capitalised or c.X)
+OccCopy	declaration head T: name in the L2 sources (capitalised or c.X)
+Other	declaration head T: name in the L2 sources (capitalised or c.X)
+Outer	declaration head T: name in the L2 sources (capitalised or c.X)
+P	declaration head T: name in the L2 sources (capitalised or c.X)
+Pair	declaration head T: name in the L2 sources (capitalised or c.X)
+Part	declaration head T: name in the L2 sources (capitalised or c.X)
+Places	declaration head T: name in the L2 sources (capitalised or c.X)
+Plain	declaration head T: name in the L2 sources (capitalised or c.X)
+Point	declaration head T: name in the L2 sources (capitalised or c.X)
+ProbeReal	declaration head T: name in the L2 sources (capitalised or c.X)
+Pt	declaration head T: name in the L2 sources (capitalised or c.X)
+Q	declaration head T: name in the L2 sources (capitalised or c.X)
+R	declaration head T: name in the L2 sources (capitalised or c.X)
+R1	declaration head T: name in the L2 sources (capitalised or c.X)
+R2	declaration head T: name in the L2 sources (capitalised or c.X)
+R3	declaration head T: name in the L2 sources (capitalised or c.X)
+Req	declaration head T: name in the L2 sources (capitalised or c.X)
+Rich	declaration head T: name in the L2 sources (capitalised or c.X)
+Right	declaration head T: name in the L2 sources (capitalised or c.X)
+S	declaration head T: name in the L2 sources (capitalised or c.X)
+Shape	declaration head T: name in the L2 sources (capitalised or c.X)
+Size	declaration head T: name in the L2 sources (capitalised or c.X)
+Struct	declaration head T: name in the L2 sources (capitalised or c.X)
+Struct1	declaration head T: name in the L2 sources (capitalised or c.X)
+Struct2	declaration head T: name in the L2 sources (capitalised or c.X)
+T	declaration head T: name in the L2 sources (capitalised or c.X)
+Thin	declaration head T: name in the L2 sources (capitalised or c.X)
+TopModel	declaration head T: name in the L2 sources (capitalised or c.X)
+UsedRoot	declaration head T: name in the L2 sources (capitalised or c.X)
+User	declaration head T: name in the L2 sources (capitalised or c.X)
 VoidArray	postfix type in the kernel L2 sources
 VoidDynamicArray	postfix type in the kernel L2 sources
+WholeUse	declaration head T: name in the L2 sources (capitalised or c.X)
+Wide	declaration head T: name in the L2 sources (capitalised or c.X)
+Z	declaration head T: name in the L2 sources (capitalised or c.X)
+Z2	declaration head T: name in the L2 sources (capitalised or c.X)
 _Bool	primitive.lm2 profile row
 bool	primitive.lm2 profile row
+c.BY_HANDLE_FILE_INFORMATION	declaration head T: name in the L2 sources (capitalised or c.X)
+c.CloseHandle	declaration head T: name in the L2 sources (capitalised or c.X)
+c.Custom	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DIR	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DWORD	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevEffective	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevHeap	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevIndex	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevJson	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevMember	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevMemory	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevRun	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevSection	declaration head T: name in the L2 sources (capitalised or c.X)
 c.FILE	postfix type in the kernel L2 sources
-c.L2Address	postfix type in the kernel L2 sources
-c.L2AdmissionPlan	postfix type in the kernel L2 sources
+c.Foo	declaration head T: name in the L2 sources (capitalised or c.X)
+c.JOBOBJECT_BASIC_ACCOUNTING_INFORMATION	declaration head T: name in the L2 sources (capitalised or c.X)
+c.L2Address	declaration head c.X in the kernel L2 sources
+c.L2AdmissionPlan	declaration head c.X in the kernel L2 sources
 c.L2ApplicationActual	postfix type in the kernel L2 sources
 c.L2ApplicationActuals	postfix type in the kernel L2 sources
 c.L2ApplicationSite	postfix type in the kernel L2 sources
@@ -58,17 +191,40 @@ c.L2D105Plan	postfix type in the kernel L2 sources
 c.L2D105Step	postfix type in the kernel L2 sources
 c.L2D105StepDynamicArray	postfix type in the kernel L2 sources
 c.L2Declaration	postfix type in the kernel L2 sources
+c.L2DispatchPair	declaration head T: name in the L2 sources (capitalised or c.X)
 c.L2ExpressionSite	postfix type in the kernel L2 sources
+c.L2FrontendScratchChar1024	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar1100	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar128	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar160	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar192	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar240	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar256	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar32	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar320	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar4096	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar48	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar64	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar8	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchChar96	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchInt1	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchInt2	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchInt4	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchInt42	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchInt8	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchP0FieldPtr4	declaration head c.X in the kernel L2 sources
+c.L2FrontendScratchP0NodePtr8	declaration head c.X in the kernel L2 sources
 c.L2GraphField	postfix type in the kernel L2 sources
 c.L2GraphPlace	postfix type in the kernel L2 sources
 c.L2HeadExpression	postfix type in the kernel L2 sources
+c.L2ImmutQuery	c.X door type of a kernel header struct
 c.L2NumericReceive	postfix type in the kernel L2 sources
 c.L2OwnReuse	postfix type in the kernel L2 sources
 c.L2Path	postfix type in the kernel L2 sources
 c.L2PathFact	postfix type in the kernel L2 sources
 c.L2PathStep	postfix type in the kernel L2 sources
 c.L2PrimaryBody	postfix type in the kernel L2 sources
-c.L2ReferenceSource	postfix type in the kernel L2 sources
+c.L2ReferenceSource	declaration head c.X in the kernel L2 sources
 c.L2SchemaField	postfix type in the kernel L2 sources
 c.L2SourceContainer	postfix type in the kernel L2 sources
 c.L2SourceField	postfix type in the kernel L2 sources
@@ -84,24 +240,36 @@ c.L2UseReceiver	postfix type in the kernel L2 sources
 c.L2UseScope	postfix type in the kernel L2 sources
 c.L2ValueSource	postfix type in the kernel L2 sources
 c.L2ValueSpan	postfix type in the kernel L2 sources
+c.LmL1GuardScratch	declaration head c.X in the kernel L2 sources
+c.LmL1NestedScratch	declaration head c.X in the kernel L2 sources
+c.LmL1StringScratch	declaration head c.X in the kernel L2 sources
+c.LmL1TextScratch256	declaration head c.X in the kernel L2 sources
+c.LmL1TextScratch64	declaration head c.X in the kernel L2 sources
 c.LmOwnArena	postfix type in the kernel L2 sources
+c.LmOwnDelete	declaration head c.X in the kernel L2 sources
+c.LmOwnDestroyFields	declaration head c.X in the kernel L2 sources
 c.LmOwnPtrStack	postfix type in the kernel L2 sources
 c.LmP0BoundaryProbe	postfix type in the kernel L2 sources
-c.LmP0BoundaryRow	postfix type in the kernel L2 sources
+c.LmP0BoundaryRow	declaration head c.X in the kernel L2 sources
 c.LmP0Diagnostic	postfix type in the kernel L2 sources
 c.LmP0DisabledScan	postfix type in the kernel L2 sources
 c.LmP0DisabledState	postfix type in the kernel L2 sources
 c.LmP0Document	postfix type in the kernel L2 sources
 c.LmP0Dump	postfix type in the kernel L2 sources
 c.LmP0DumpFrame	postfix type in the kernel L2 sources
+c.LmP0DumpScratch	declaration head c.X in the kernel L2 sources
 c.LmP0FenceScan	postfix type in the kernel L2 sources
 c.LmP0Field	postfix type in the kernel L2 sources
+c.LmP0FieldParseLoopContinuation	declaration head c.X in the kernel L2 sources
 c.LmP0FieldParseLoopFrame	postfix type in the kernel L2 sources
+c.LmP0FileScratch	declaration head c.X in the kernel L2 sources
 c.LmP0Frame	postfix type in the kernel L2 sources
+c.LmP0FrameFlags	declaration head T: name in the L2 sources (capitalised or c.X)
 c.LmP0IndentStack	postfix type in the kernel L2 sources
 c.LmP0LayoutScan	postfix type in the kernel L2 sources
 c.LmP0Node	postfix type in the kernel L2 sources
 c.LmP0NodeAs	postfix type in the kernel L2 sources
+c.LmP0NodeKind	declaration head c.X in the kernel L2 sources
 c.LmP0PendingDelimiter	postfix type in the kernel L2 sources
 c.LmP0PendingMix	postfix type in the kernel L2 sources
 c.LmP0PostprocessFrame	postfix type in the kernel L2 sources
@@ -112,12 +280,15 @@ c.LmP0StreamState	postfix type in the kernel L2 sources
 c.LmP0Structure	postfix type in the kernel L2 sources
 c.LmP0Text	postfix type in the kernel L2 sources
 c.LmP0Trailer	postfix type in the kernel L2 sources
+c.LmP0TrailerRole	declaration head c.X in the kernel L2 sources
 c.Lmx	postfix type in the kernel L2 sources
-c.LmxActivation	postfix type in the kernel L2 sources
+c.LmxActivation	declaration head c.X in the kernel L2 sources
 c.LmxActivationBinding	postfix type in the kernel L2 sources
 c.LmxArena	postfix type in the kernel L2 sources
 c.LmxArenaBlock	postfix type in the kernel L2 sources
+c.LmxArenaBlockDisposer	declaration head c.X in the kernel L2 sources
 c.LmxArray	postfix type in the kernel L2 sources
+c.LmxCallEntry	declaration head c.X in the kernel L2 sources
 c.LmxCallInputRows	postfix type in the kernel L2 sources
 c.LmxCallPlaces	postfix type in the kernel L2 sources
 c.LmxCharArray	postfix type in the kernel L2 sources
@@ -125,8 +296,13 @@ c.LmxCharDynamicArray	postfix type in the kernel L2 sources
 c.LmxChunk	postfix type in the kernel L2 sources
 c.LmxCopyMap	postfix type in the kernel L2 sources
 c.LmxCopyStack	postfix type in the kernel L2 sources
+c.LmxDec	c.X door type of a kernel header struct
+c.LmxDecCtx	c.X door type of a kernel header struct
 c.LmxExecutionRoots	postfix type in the kernel L2 sources
+c.LmxFsDirent	declaration head T: name in the L2 sources (capitalised or c.X)
+c.LmxFsStat	declaration head T: name in the L2 sources (capitalised or c.X)
 c.LmxGraph	postfix type in the kernel L2 sources
+c.LmxGraphEmitScratch	declaration head c.X in the kernel L2 sources
 c.LmxGraphFrame	postfix type in the kernel L2 sources
 c.LmxGraphInput	postfix type in the kernel L2 sources
 c.LmxGraphInputCursor	postfix type in the kernel L2 sources
@@ -145,24 +321,28 @@ c.LmxImplEntry	postfix type in the kernel L2 sources
 c.LmxImplObligation	postfix type in the kernel L2 sources
 c.LmxImplPreparedView	postfix type in the kernel L2 sources
 c.LmxImplResolve	postfix type in the kernel L2 sources
-c.LmxImplSourceReader	postfix type in the kernel L2 sources
+c.LmxImplSourceReader	declaration head c.X in the kernel L2 sources
 c.LmxImplTemplate	postfix type in the kernel L2 sources
 c.LmxImplUses	postfix type in the kernel L2 sources
-c.LmxImplementsFrame	postfix type in the kernel L2 sources
+c.LmxImplementsFrame	declaration head c.X in the kernel L2 sources
 c.LmxManager	postfix type in the kernel L2 sources
 c.LmxManagerApi	postfix type in the kernel L2 sources
-c.LmxManagerRound	postfix type in the kernel L2 sources
-c.LmxManagerWork	postfix type in the kernel L2 sources
+c.LmxManagerRound	declaration head c.X in the kernel L2 sources
+c.LmxManagerThread	c.X door type of a kernel header struct
+c.LmxManagerWork	declaration head c.X in the kernel L2 sources
 c.LmxMergePair	postfix type in the kernel L2 sources
 c.LmxMsg	postfix type in the kernel L2 sources
 c.LmxName	postfix type in the kernel L2 sources
 c.LmxNativeBinding	postfix type in the kernel L2 sources
 c.LmxNativeTable	postfix type in the kernel L2 sources
-c.LmxOp	postfix type in the kernel L2 sources
+c.LmxOp	sizeof type in the kernel L2 sources
 c.LmxOrphanLedger	postfix type in the kernel L2 sources
-c.LmxPointerCellRead	postfix type in the kernel L2 sources
-c.LmxPointerCellWrite	postfix type in the kernel L2 sources
+c.LmxPathStat	declaration head T: name in the L2 sources (capitalised or c.X)
+c.LmxPointerCellRead	declaration head c.X in the kernel L2 sources
+c.LmxPointerCellWrite	declaration head c.X in the kernel L2 sources
 c.LmxPool	postfix type in the kernel L2 sources
+c.LmxPosixDeadline	c.X door type of a kernel header struct
+c.LmxPosixLane	c.X door type of a kernel header struct
 c.LmxPost	postfix type in the kernel L2 sources
 c.LmxPostApi	postfix type in the kernel L2 sources
 c.LmxPostCursor	postfix type in the kernel L2 sources
@@ -171,7 +351,8 @@ c.LmxPostInboxSlotArray	postfix type in the kernel L2 sources
 c.LmxPostInboxSlotDynamicArray	postfix type in the kernel L2 sources
 c.LmxPostLink	postfix type in the kernel L2 sources
 c.LmxPrimitive	postfix type in the kernel L2 sources
-c.LmxPrimitiveEntry	postfix type in the kernel L2 sources
+c.LmxPrimitiveEntry	declaration head c.X in the kernel L2 sources
+c.LmxProcessDeadline	declaration head c.X in the kernel L2 sources
 c.LmxQualifySpan	postfix type in the kernel L2 sources
 c.LmxQualifySpansDynamicArray	postfix type in the kernel L2 sources
 c.LmxRange	postfix type in the kernel L2 sources
@@ -184,10 +365,13 @@ c.LmxReparentEdit	postfix type in the kernel L2 sources
 c.LmxReparentEdits	postfix type in the kernel L2 sources
 c.LmxReservation	postfix type in the kernel L2 sources
 c.LmxRoot	postfix type in the kernel L2 sources
-c.LmxRootBeforeTurn	postfix type in the kernel L2 sources
+c.LmxRootBeforeTurn	declaration head c.X in the kernel L2 sources
 c.LmxRootExit	postfix type in the kernel L2 sources
 c.LmxRootLaunch	postfix type in the kernel L2 sources
+c.LmxRootProgram	declaration head c.X in the kernel L2 sources
+c.LmxRootSettings	declaration head c.X in the kernel L2 sources
 c.LmxScalarABI	postfix type in the kernel L2 sources
+c.LmxScalarIntegerMagnitude	declaration head c.X in the kernel L2 sources
 c.LmxScalarMagnitude	postfix type in the kernel L2 sources
 c.LmxSchedule	postfix type in the kernel L2 sources
 c.LmxScratch	postfix type in the kernel L2 sources
@@ -200,18 +384,40 @@ c.LmxSourceName	postfix type in the kernel L2 sources
 c.LmxThread	postfix type in the kernel L2 sources
 c.LmxThreadApi	postfix type in the kernel L2 sources
 c.LmxThreadMailApi	postfix type in the kernel L2 sources
+c.LmxToolDirent	declaration head T: name in the L2 sources (capitalised or c.X)
+c.LmxToolStat	declaration head T: name in the L2 sources (capitalised or c.X)
+c.LmxToolTimespec	declaration head T: name in the L2 sources (capitalised or c.X)
 c.LmxTypeRefRow	postfix type in the kernel L2 sources
 c.LmxTypeRow	postfix type in the kernel L2 sources
 c.LmxTypes	postfix type in the kernel L2 sources
 c.LmxWalkContext	postfix type in the kernel L2 sources
-c.LmxWalkFrame	postfix type in the kernel L2 sources
+c.LmxWalkConvertLookup	declaration head c.X in the kernel L2 sources
+c.LmxWalkFrame	declaration head c.X in the kernel L2 sources
 c.LmxWalkPlace	postfix type in the kernel L2 sources
 c.LmxWalkReceiving	postfix type in the kernel L2 sources
 c.LmxWalkValue	postfix type in the kernel L2 sources
-c.LmxWalkWork	postfix type in the kernel L2 sources
+c.LmxWalkWork	declaration head c.X in the kernel L2 sources
+c.LmxWin32ThreadStart	declaration head T: name in the L2 sources (capitalised or c.X)
+c.Member139Table	declaration head T: name in the L2 sources (capitalised or c.X)
+c.PInner	declaration head T: name in the L2 sources (capitalised or c.X)
+c.PNode	declaration head T: name in the L2 sources (capitalised or c.X)
+c.PROCESS_INFORMATION	declaration head T: name in the L2 sources (capitalised or c.X)
+c.PText	declaration head T: name in the L2 sources (capitalised or c.X)
+c.Root136Record	declaration head T: name in the L2 sources (capitalised or c.X)
+c.SECURITY_ATTRIBUTES	declaration head T: name in the L2 sources (capitalised or c.X)
+c.STARTUPINFOW	declaration head T: name in the L2 sources (capitalised or c.X)
 c.VoidArray	postfix type in the kernel L2 sources
 c.VoidDynamicArray	postfix type in the kernel L2 sources
+c.WCHAR	declaration head T: name in the L2 sources (capitalised or c.X)
+c.WIN32_FIND_DATAW	declaration head T: name in the L2 sources (capitalised or c.X)
+c.char	sizeof type in the kernel L2 sources
+c.int	sizeof type in the kernel L2 sources
+c.long	declaration head c.X in the kernel L2 sources
+c.size_t	sizeof type in the kernel L2 sources
 c.uchar	postfix type in the kernel L2 sources
+c.uint64_t	declaration head c.X in the kernel L2 sources
+c.uintptr_t	declaration head c.X in the kernel L2 sources
+c.unsigned	sizeof type in the kernel L2 sources
 char	primitive.lm2 profile row
 double	primitive.lm2 profile row
 f32	primitive.lm2 profile row

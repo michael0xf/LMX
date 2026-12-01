@@ -1,17 +1,11 @@
 reason	word	occurrences	first example
 2-argument cast @: W, W not on the list (not changed)	c.LmxScalarType9	11	selfbuild/tests/dyn/exact_scalar_storage.lm2:139
-2-argument cast @: W, W not on the list (not changed)	c.LmxProcessDeadline	3	selfbuild/src/l2src/lmx_process_deadline.lm2:59
 2-argument cast @: W, W not on the list (not changed)	c.LmxScalarType31	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:161
-2-argument cast @: W, W not on the list (not changed)	c.WCHAR	2	tools/l2/lmxchild.lm2:18
 2-argument cast @: W, W not on the list (not changed)	c.LmxScalarType26	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:182
 2-argument cast @: W, W not on the list (not changed)	c.LmxScalarType10	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:190
 2-argument cast @: W, W not on the list (not changed)	c.LmxScalarType8	1	selfbuild/tests/dyn/exact_scalar_storage.lm2:198
 c.X word not on the concrete list	c.void	17	tools/l2/lmxchild.lm2:17
 c.X word not on the concrete list	c.LmxScalarType9	12	selfbuild/tests/dyn/exact_scalar_storage.lm2:113
-c.X word not on the concrete list	c.Root136Record	9	steps/witnesses/used-scope-20261020/pending-path138-foreign-root-open.lm2:6
-c.X word not on the concrete list	c.LmxProcessDeadline	7	selfbuild/src/l2src/lmx_process_deadline.lm2:8
-c.X word not on the concrete list	c.WCHAR	6	tools/l2/lmxchild.lm2:18
-c.X word not on the concrete list	c.PNode	5	steps/witnesses/fix238-20261027/probes/probeN.lm2:11
 c.X word not on the concrete list	c.Member139Steps	4	steps/witnesses/used-scope-20261020/ready-member139-dynamic-probe.lm2:2
 c.X word not on the concrete list	c.L2Tm	2	selfbuild/tests/cdoor/define_struct_tm.lm2:9
 c.X word not on the concrete list	c.LmxScalarType8	2	selfbuild/tests/dyn/exact_scalar_storage.lm2:116
@@ -21,32 +15,15 @@ c.X word not on the concrete list	c.LmxScalarType26	2	selfbuild/tests/dyn/exact_
 c.X word not on the concrete list	c.int8_t	2	selfbuild/tests/dyn/index_integer_value.lm2:78
 c.X word not on the concrete list	c.div_t	2	steps/witnesses/colon-census-20261110/records/probes/m7i-assign.lm2:3
 c.X word not on the concrete list	c.L2Lconv	2	steps/witnesses/fix171-20261023/defects/cmember_char_actual.lm2:9
-c.X word not on the concrete list	c.Member139Table	2	steps/witnesses/used-scope-20261020/ready-member139-call-probe.lm2:7
-c.X word not on the concrete list	c.uint64_t	1	selfbuild/tests/dyn/index_integer_value.lm2:163
-c.X word not on the concrete list	c.DWORD	1	steps/witnesses/l2tools170-20261023/defects/dword_deref.lm2:4
 c.X word not on the concrete list	c.Member139Cells	1	steps/witnesses/used-scope-20261020/ready-member139-store-probe.lm2:2
-c.X word not on the concrete list	c.SECURITY_ATTRIBUTES	1	tools/l2/lmxtool.lm2:51
-c.X word not on the concrete list	c.STARTUPINFOW	1	tools/l2/lmxtool.lm2:52
-c.X word not on the concrete list	c.PROCESS_INFORMATION	1	tools/l2/lmxtool.lm2:53
-c.X word not on the concrete list	c.JOBOBJECT_BASIC_ACCOUNTING_INFORMATION	1	tools/l2/lmxtool.lm2:66
-c.X word not on the concrete list	c.WIN32_FIND_DATAW	1	tools/l2/lmxtool.lm2:306
-c.X word not on the concrete list	c.LmxToolTimespec	1	tools/l2/lmxtool.lm2:538
-c.X word not on the concrete list	c.DIR	1	tools/l2/lmxtool.lm2:598
-c.X word not on the concrete list	c.LmxToolDirent	1	tools/l2/lmxtool.lm2:599
-c.X word not on the concrete list	c.LmxToolStat	1	tools/l2/lmxtool.lm2:600
 capitalised name first (@: Name word): type or role?	Hw	65	selfbuild/tests/dyn/bound_order_axby.lm2:99
 capitalised name first (@: Name word): type or role?	Hc	12	selfbuild/tests/dyn/callable_place_fields.lm2:81
-capitalised name first (@: Name word): type or role?	R	10	selfbuild/tests/graph/declare_merge.lm3:19
 capitalised name first (@: Name word): type or role?	Hv	9	selfbuild/tests/dyn/callable_place_fields.lm2:103
 capitalised name first (@: Name word): type or role?	Hb	7	selfbuild/tests/dyn/callable_place_signature.lm2:217
 capitalised name first (@: Name word): type or role?	Hp	5	selfbuild/tests/dyn/entry_admission_order.lm2:271
 capitalised name first (@: Name word): type or role?	Hf	4	selfbuild/tests/dyn/immutable_reached_write.lm2:46
-capitalised name first (@: Name word): type or role?	Inner	4	selfbuild/tests/graph/select_opened_value_field.lm3:8
-capitalised name first (@: Name word): type or role?	Other	3	l2src/tests/unit_addr_slot_structure_projection.lm2:19
 capitalised name first (@: Name word): type or role?	Hq	3	selfbuild/tests/dyn/bound_order_axby.lm2:100
-capitalised name first (@: Name word): type or role?	Alias	3	selfbuild/tests/graph/admission_structure_index.lm3:7
 capitalised name first (@: Name word): type or role?	Banana	2	l2src/tests/unit_addr_unknown_type_refused.lm2:12
-capitalised name first (@: Name word): type or role?	MainLetter	2	l2src/tests/unit_admit_letter_formal.lm2:18
 capitalised name first (@: Name word): type or role?	Hd	2	selfbuild/tests/dyn/bound_order_axby.lm2:101
 capitalised name first (@: Name word): type or role?	Hs	2	selfbuild/tests/dyn/callable_place_signature.lm2:214
 capitalised name first (@: Name word): type or role?	Hu	2	selfbuild/tests/dyn/callable_place_signature.lm2:216
@@ -55,69 +32,39 @@ capitalised name first (@: Name word): type or role?	Hi	2	selfbuild/tests/dyn/im
 capitalised name first (@: Name word): type or role?	Hx	2	selfbuild/tests/dyn/whole_arguments.lm2:160
 capitalised name first (@: Name word): type or role?	Number	2	selfbuild/tests/graph/received_assignment_snapshots.lm3:23
 capitalised name first (@: Name word): type or role?	Literal	2	selfbuild/tests/graph/received_assignment_snapshots.lm3:24
-capitalised name first (@: Name word): type or role?	Box	1	l2src/tests/unit_local_init_graph_ref_admit_refused.lm2:18
 capitalised name first (@: Name word): type or role?	InA	1	l2src/tests/unit_walk_d105_nested.lm2:15
 capitalised name first (@: Name word): type or role?	InB	1	l2src/tests/unit_walk_d105_nested.lm2:18
 capitalised name first (@: Name word): type or role?	Ww	1	selfbuild/tests/dyn/bound_typed_reception.lm2:88
 capitalised name first (@: Name word): type or role?	Ho	1	selfbuild/tests/dyn/callable_place_fields.lm2:218
 capitalised name first (@: Name word): type or role?	Hh	1	selfbuild/tests/dyn/callable_place_signature.lm2:215
 capitalised name first (@: Name word): type or role?	Hb2	1	selfbuild/tests/dyn/callable_place_signature.lm2:218
-capitalised name first (@: Name word): type or role?	Part	1	selfbuild/tests/dyn/immutable_reached_write.lm2:168
-capitalised name first (@: Name word): type or role?	R1	1	selfbuild/tests/graph/fn_return_forms.lm2:13
-capitalised name first (@: Name word): type or role?	R2	1	selfbuild/tests/graph/fn_return_forms.lm2:14
-capitalised name first (@: Name word): type or role?	R3	1	selfbuild/tests/graph/fn_return_forms.lm2:15
-capitalised name first (@: Name word): type or role?	S	1	selfbuild/tests/graph/merge_reference.lm3:9
-capitalised name first (@: Name word): type or role?	P	1	selfbuild/tests/graph/reference_alias.lm3:10
 capitalised name first (@: Name word): type or role?	Ref	1	selfbuild/tests/graph/sc_reference_keeps_parent.lm3:11
 capitalised name first (@: Name word): type or role?	Src	1	selfbuild/tests/graph/slot_atom_copy.lm3:26
 capitalised name first (@: Name word): type or role?	Mixed	1	selfbuild/tests/graph/uninit_reference_merge.lm3:10
-capitalised name first (@: Name word): type or role?	Need	1	steps/witnesses/used-scope-20261020/contract-source145-before_binding_01.lm2:5
-capitalised word after the name, not on the list: type or role?	Point	58	selfbuild/tests/dyn/entry_admission_order.lm2:47
-capitalised word after the name, not on the list: type or role?	Holder	50	selfbuild/tests/dyn/copy_name_codes.lm2:25
-capitalised word after the name, not on the list: type or role?	R	43	steps/witnesses/used-scope-20261020/indirect-value132-deep.lm2:61
-capitalised word after the name, not on the list: type or role?	E	41	steps/witnesses/used-scope-20261020/declared-result-model98.lm2:19
-capitalised word after the name, not on the list: type or role?	D	40	selfbuild/tests/dyn/code_place_data_input.lm2:11
-capitalised word after the name, not on the list: type or role?	Box	40	selfbuild/tests/dyn/comma_boundary.lm2:25
 capitalised word after the name, not on the list: type or role?	ZeroX	39	steps/witnesses/used-scope-20261020/hidden-growth.lm2:92
-capitalised word after the name, not on the list: type or role?	Inner	28	selfbuild/tests/dyn/comma_boundary.lm2:12
-capitalised word after the name, not on the list: type or role?	A	26	selfbuild/tests/graph/admission_structure_snapshot.lm3:14
 capitalised word after the name, not on the list: type or role?	Any	20	selfbuild/tests/graph/declarg_a03c_absent_computed_alone.lm3:12
-capitalised word after the name, not on the list: type or role?	Thin	18	selfbuild/tests/dyn/entry_admission_order.lm2:250
-capitalised word after the name, not on the list: type or role?	S	17	selfbuild/tests/dyn/code_place_absent_assigned.lm2:21
 capitalised word after the name, not on the list: type or role?	RefHolder	17	selfbuild/tests/dyn/structure_slot_write.lm2:298
 capitalised word after the name, not on the list: type or role?	RefBox	13	selfbuild/tests/dyn/structure_slot_write.lm2:283
-capitalised word after the name, not on the list: type or role?	First	11	selfbuild/tests/dyn/place_map.lm2:171
 capitalised word after the name, not on the list: type or role?	FullRead	11	selfbuild/tests/dyn/structure_slot_write.lm2:148
 capitalised word after the name, not on the list: type or role?	Empty	10	selfbuild/tests/dyn/source_occurrences.lm2:117
-capitalised word after the name, not on the list: type or role?	Near	9	selfbuild/tests/dyn/map_chain.lm2:115
-capitalised word after the name, not on the list: type or role?	Q	9	selfbuild/tests/graph/computed_body_privacy.lm3:13
-capitalised word after the name, not on the list: type or role?	Other	8	selfbuild/tests/dyn/code_write_words.lm2:80
 capitalised word after the name, not on the list: type or role?	AltRead	8	selfbuild/tests/dyn/structure_slot_write.lm2:117
-capitalised word after the name, not on the list: type or role?	T	8	selfbuild/tests/dyn/written_form.lm2:159
-capitalised word after the name, not on the list: type or role?	M	7	selfbuild/tests/dyn/source_occurrences.lm2:96
 capitalised word after the name, not on the list: type or role?	Code	7	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ak_im_own.lm2:14
 capitalised word after the name, not on the list: type or role?	Data	5	selfbuild/tests/dyn/immutable_reached_write.lm2:176
 capitalised word after the name, not on the list: type or role?	Inner2	5	selfbuild/tests/dyn/structure_slot_write.lm2:41
-capitalised word after the name, not on the list: type or role?	B	5	selfbuild/tests/graph/physical_reference_records.lm3:9
-capitalised word after the name, not on the list: type or role?	Leaf	5	selfbuild/tests/lib/lib_owner.lm2:48
 capitalised word after the name, not on the list: type or role?	Two	5	steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279b_free2.lm2:23
 capitalised word after the name, not on the list: type or role?	Node	4	selfbuild/tests/dyn/held_structure_places.lm2:35
 capitalised word after the name, not on the list: type or role?	Far	4	selfbuild/tests/dyn/map_chain.lm2:114
-capitalised word after the name, not on the list: type or role?	Req	4	selfbuild/tests/dyn/place_map.lm2:106
 capitalised word after the name, not on the list: type or role?	Second	4	selfbuild/tests/dyn/split_selected_code.lm2:23
 capitalised word after the name, not on the list: type or role?	Formed	4	selfbuild/tests/dyn/written_form.lm2:112
 capitalised word after the name, not on the list: type or role?	Missing	4	selfbuild/tests/graph/deferred_reference_places.lm3:43
 capitalised word after the name, not on the list: type or role?	LibM	4	selfbuild/tests/lib/lib_owner.lm2:90
 capitalised word after the name, not on the list: type or role?	NullBox	3	selfbuild/tests/dyn/structure_slot_write.lm2:221
-capitalised word after the name, not on the list: type or role?	Outer	3	selfbuild/tests/dyn/structure_slot_write.lm2:376
 capitalised word after the name, not on the list: type or role?	Has	3	selfbuild/tests/dyn/written_form.lm2:196
-capitalised word after the name, not on the list: type or role?	Pair	3	selfbuild/tests/graph/declarg_a03r_reference_declaration_absent_name.lm3:12
 capitalised word after the name, not on the list: type or role?	LibA	3	selfbuild/tests/lib/lib_owner.lm2:125
 capitalised word after the name, not on the list: type or role?	Alt	3	steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281e_local.lm2:18
 capitalised word after the name, not on the list: type or role?	Takes	3	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283au_im_catch_param.lm2:22
 capitalised word after the name, not on the list: type or role?	OnlyY	3	steps/witnesses/used-scope-20261020/hidden-consumers.lm2:11
 capitalised word after the name, not on the list: type or role?	Callables	2	selfbuild/tests/dyn/callable_place_fields.lm2:69
-capitalised word after the name, not on the list: type or role?	Bare	2	selfbuild/tests/dyn/immutable_reached_write.lm2:157
 capitalised word after the name, not on the list: type or role?	I	2	selfbuild/tests/dyn/map_chain.lm2:98
 capitalised word after the name, not on the list: type or role?	N	2	selfbuild/tests/dyn/source_occurrences.lm2:102
 capitalised word after the name, not on the list: type or role?	Branch	2	selfbuild/tests/dyn/source_occurrences.lm2:326
@@ -154,7 +101,6 @@ capitalised word after the name, not on the list: type or role?	Fielded	1	selfbu
 capitalised word after the name, not on the list: type or role?	LibC	1	selfbuild/tests/lib/lib_owner.lm2:83
 capitalised word after the name, not on the list: type or role?	LibB	1	selfbuild/tests/lib/lib_owner.lm2:127
 capitalised word after the name, not on the list: type or role?	LibR	1	steps/witnesses/fix175-20261023/probes/probe_owner.lm2:14
-capitalised word after the name, not on the list: type or role?	Copy	1	steps/witnesses/fix264-20261103/records/probe-split_copy_scope.lm2:22
 capitalised word after the name, not on the list: type or role?	BelowD	1	steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280h_below.lm2:53
 capitalised word after the name, not on the list: type or role?	WritesChar	1	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ar_im_own_char.lm2:14
 capitalised word after the name, not on the list: type or role?	WritesCatch	1	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283as_im_own_catch.lm2:19
@@ -163,9 +109,7 @@ capitalised word after the name, not on the list: type or role?	F	1	steps/witnes
 capitalised word after the name, not on the list: type or role?	ModelA	1	steps/witnesses/used-scope-20261020/hidden-order.lm2:4
 capitalised word after the name, not on the list: type or role?	ModelB	1	steps/witnesses/used-scope-20261020/hidden-order.lm2:5
 capitalised word after the name, not on the list: type or role?	Short	1	steps/witnesses/used-scope-20261020/receiving-hidden-synthetic-used-views.lm2:20
-capitalised word after the name, not on the list: type or role?	TopModel	1	steps/witnesses/used-scope-20261020/receiving-reference-copy-address.lm2:23
 capitalised word after the name, not on the list: type or role?	Long	1	steps/witnesses/used-scope-20261020/receiving165-letter-asserted.lm2:12
-capitalised word after the name, not on the list: type or role?	MainLetter	1	steps/witnesses/used-scope-20261020/receiving165-letter-receiving.lm2:15
 double prefix @@: with a type (not in the table)	void	295	selfbuild/src/l2src/l2_driver.lm2:280
 double prefix @@: with a type (not in the table)	char	158	selfbuild/tests/dyn/address_of_local.lm2:20
 double prefix @@: with a type (not in the table)	Point	20	selfbuild/tests/dyn/entry_admission_order.lm2:46
@@ -197,7 +141,6 @@ double prefix @@: with a type (not in the table)	Lmx	1	steps/witnesses/fix264-20
 double prefix @@: with a type (not in the table)	target	1	steps/witnesses/used-scope-20261020/operand-places152-method-address.lm2:8
 group after or before a prefix: word not on the list and not a size word	c.L2TestAllocVTable	14	l2src/tests/library_fnptr_local_forms.lm2:5
 group after or before a prefix: word not on the list and not a size word	c.L2TestAllocVTable av	14	l2src/tests/library_fnptr_local_forms.lm2:5
-group after or before a prefix: word not on the list and not a size word	Inner	8	selfbuild/tests/dyn/place_write_form.lm2:200
 group after or before a prefix: word not on the list and not a size word	withZero	5	selfbuild/tests/graph/array_axis_sizes.lm3:7
 group after or before a prefix: word not on the list and not a size word	p	5	steps/witnesses/used-scope-20261020/index-value140-address-probe.lm2:9
 group after or before a prefix: word not on the list and not a size word	p int	5	steps/witnesses/used-scope-20261020/index-value140-address-probe.lm2:9
@@ -216,31 +159,8 @@ group after or before a prefix: word not on the list and not a size word	Foo	1	l
 group after or before a prefix: word not on the list and not a size word	Foo x	1	l2src/tests/unit_unknown_type.lm2:1
 group after or before a prefix: word not on the list and not a size word	box c.Root136Record	1	steps/witnesses/used-scope-20261020/raw-const137-formal-refused.lm2:2
 postfix in another context (not in the table)	c.LmxScalarABI@	1	selfbuild/src/l2src/lmx_graph.lm2:1517
-postfix type not on the concrete list	c.DevJson	395	tools/lmx_dev/native/data.lm2:50
-postfix type not on the concrete list	c.DevMember	134	tools/lmx_dev/native/data.lm2:82
-postfix type not on the concrete list	c.DevHeap	99	tools/lmx_dev/native/data.lm2:4
 postfix type not on the concrete list	c.void	48	selfbuild/tools/lmxchild.lm2:17
-postfix type not on the concrete list	c.DevSection	27	tools/lmx_dev/native/spec.lm2:174
-postfix type not on the concrete list	c.WCHAR	20	selfbuild/tools/lmxchild.lm2:18
-postfix type not on the concrete list	c.DevEffective	12	tools/lmx_dev/native/runner.lm2:131
-postfix type not on the concrete list	c.DevRun	8	tools/lmx_dev/native/runner.lm2:126
-postfix type not on the concrete list	c.DevMemory	6	tools/lmx_dev/native/data.lm2:5
-postfix type not on the concrete list	c.DevIndex	5	tools/lmx_dev/native/spec.lm2:174
-postfix type not on the concrete list	c.WIN32_FIND_DATAW	3	selfbuild/tools/lmxtool_methods.lm2:294
 postfix type not on the concrete list	c._Bool	2	selfbuild/tests/dyn/index_integer_value.lm2:334
-postfix type not on the concrete list	c.DIR	2	selfbuild/tools/lmxtool_methods.lm2:587
-postfix type not on the concrete list	c.LmxFsStat	2	selfbuild/tools/os_filesystem.lm2:209
-postfix type not on the concrete list	c.SECURITY_ATTRIBUTES	1	selfbuild/tools/lmxtool_methods.lm2:39
-postfix type not on the concrete list	c.STARTUPINFOW	1	selfbuild/tools/lmxtool_methods.lm2:40
-postfix type not on the concrete list	c.PROCESS_INFORMATION	1	selfbuild/tools/lmxtool_methods.lm2:41
-postfix type not on the concrete list	c.JOBOBJECT_BASIC_ACCOUNTING_INFORMATION	1	selfbuild/tools/lmxtool_methods.lm2:54
-postfix type not on the concrete list	c.LmxToolTimespec	1	selfbuild/tools/lmxtool_methods.lm2:527
-postfix type not on the concrete list	c.LmxToolDirent	1	selfbuild/tools/lmxtool_methods.lm2:588
-postfix type not on the concrete list	c.LmxToolStat	1	selfbuild/tools/lmxtool_methods.lm2:589
-postfix type not on the concrete list	c.BY_HANDLE_FILE_INFORMATION	1	selfbuild/tools/os_filesystem.lm2:82
-postfix type not on the concrete list	c.LmxFsDirent	1	selfbuild/tools/os_filesystem.lm2:229
-postfix type not on the concrete list	c.LmxPathStat	1	selfbuild/tools/os_paths.lm2:232
-postfix type not on the concrete list	c.DWORD	1	selfbuild/tools/os_windows_paths.lm2:187
 postfix type not on the concrete list	void	1	tools/lmx_dev/native/data.lm2:20
 postfix with three @ (not in the table)	c.LmP0Node@@@	1094	selfbuild/src/l2src/l2_frontend_context.lm2:69
 postfix with three @ (not in the table)	c.LmP0Text@@@	601	selfbuild/src/l2src/l2_frontend_alloc.lm2:108
@@ -263,8 +183,6 @@ result @: W in a head, W not on the list (not changed)	FullRead	6	selfbuild/test
 result @: W in a head, W not on the list (not changed)	GArgs	2	selfbuild/tests/dyn/whole_arguments.lm2:81
 result @: W in a head, W not on the list (not changed)	c.void	2	tools/l2/lmxtool.lm2:15
 result @: W in a head, W not on the list (not changed)	c.L2ForeignPair	1	l2src/tests/unit_foreign_type.lm2:3
-result @: W in a head, W not on the list (not changed)	Holder	1	selfbuild/tests/dyn/immutable_formal.lm2:16
-result @: W in a head, W not on the list (not changed)	Thin	1	steps/witnesses/fix278-20261104/records/cold-tp140/tests/dyn/p278m_uses2.lm2:9
 result @: W in a head, W not on the list (not changed)	OnlyQ	1	steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281b_forms.lm2:17
 triple prefix @@@: (not in the table)	p	8	selfbuild/tests/dyn/public_pointer_names.lm2:3
 triple prefix @@@: (not in the table)	m_fn_cell	7	selfbuild/src/l2src/l2_frontend_core.lm2:926
@@ -284,6 +202,7 @@ type before the name (@: T name)	char receiver	28	l2src/convert.lm2:4
 type before the name (@: T name)	char impl	28	l2src/convert.lm2:4
 type before the name (@: T name)	int p	26	l2src/tests/unit_addr_own_array_element.lm2:5
 type before the name (@: T name)	size_t p	15	l2src/tests/unit_addr_arg.lm2:8
+type before the name (@: T name)	R merge	9	selfbuild/tests/graph/declare_merge.lm3:19
 type before the name (@: T name)	c.LmP0Document document	7	l2src/parser_alloc_port.lm2:38
 type before the name (@: T name)	size_t out_column	7	l2src/parser_physical_line.lm2:60
 type before the name (@: T name)	size_t out_offset	6	l2src/parser_physical_line.lm2:109
@@ -312,6 +231,7 @@ type before the name (@: T name)	size_t out_dot_level	2	l2src/parser_scan_layout
 type before the name (@: T name)	char dump	2	l2src/printTree.lm2:19
 type before the name (@: T name)	void buf	2	l2src/tests/entry_index.lm2:15
 type before the name (@: T name)	void object	2	l2src/tests/repro_fnptr_value.lm2:24
+type before the name (@: T name)	MainLetter m	2	l2src/tests/unit_admit_letter_formal.lm2:18
 type before the name (@: T name)	c.LmP0Document doc	2	l2src/tests/unit_c_member_twohop.lm2:5
 type before the name (@: T name)	c.LmP0Document d	2	l2src/tests/unit_c_member_twohop.lm2:9
 type before the name (@: T name)	void v	2	l2src/tests/unit_cast_ptr_int.lm2:5
@@ -321,6 +241,9 @@ type before the name (@: T name)	void p	2	l2src/tests/unit_fnptr_call_arg_colon.
 type before the name (@: T name)	c.LmP0IndentStack stack	2	l2src/tests/unit_indent_stack_field_index.lm2:18
 type before the name (@: T name)	char text	2	l2src/tests/unit_native_activation.lm2:2
 type before the name (@: T name)	char b	2	l2src/tests/unit_s7_tbl_named_table.lm2:6
+type before the name (@: T name)	Other Answers	2	selfbuild/tests/dyn/written_form.lm2:449
+type before the name (@: T name)	Alias Candidate	2	selfbuild/tests/graph/admission_structure_index.lm3:7
+type before the name (@: T name)	Inner Other	2	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283am_im_own_slot.lm2:11
 type before the name (@: T name)	c.LmP0Structure structure	1	l2src/parser_alloc_port.lm2:39
 type before the name (@: T name)	c.LmP0Frame frame	1	l2src/parser_alloc_port.lm2:48
 type before the name (@: T name)	c.LmP0Text result	1	l2src/parser_text_heap.lm2:6
@@ -328,6 +251,7 @@ type before the name (@: T name)	c.LmP0Text text	1	l2src/parser_text_heap.lm2:17
 type before the name (@: T name)	char usage	1	l2src/tests/entry_immut.lm2:3
 type before the name (@: T name)	int r	1	l2src/tests/unit_addr_own_array_arith.lm2:11
 type before the name (@: T name)	c.FILE f	1	l2src/tests/unit_addr_raw_c_door.lm2:8
+type before the name (@: T name)	Other slot2	1	l2src/tests/unit_addr_slot_structure_projection.lm2:19
 type before the name (@: T name)	int dp	1	l2src/tests/unit_arg_addr_dyn_types.lm2:109
 type before the name (@: T name)	int pp	1	l2src/tests/unit_arg_addr_pointer.lm2:12
 type before the name (@: T name)	c.LmP0Diagnostic diag	1	l2src/tests/unit_c_member_twohop.lm2:10
@@ -340,6 +264,7 @@ type before the name (@: T name)	c.LmP0Text formal	1	l2src/tests/unit_formal_slo
 type before the name (@: T name)	c.LmP0Text local	1	l2src/tests/unit_formal_slot_disjoint.lm2:2
 type before the name (@: T name)	char copy	1	l2src/tests/unit_lm_own_actual_span.lm2:14
 type before the name (@: T name)	int cells	1	l2src/tests/unit_lm_own_actual_span.lm2:25
+type before the name (@: T name)	Box b	1	l2src/tests/unit_local_init_graph_ref_admit_refused.lm2:18
 type before the name (@: T name)	size_t off	1	l2src/tests/unit_nested_index_cast.lm2:6
 type before the name (@: T name)	int pn	1	l2src/tests/unit_ns_ref_field_general.lm2:25
 type before the name (@: T name)	int first	1	l2src/tests/unit_own_pointer_fields.lm2:2
@@ -384,6 +309,17 @@ type before the name (@: T name)	char e	1	l2src/tests/unit_slots6.lm2:6
 type before the name (@: T name)	char f	1	l2src/tests/unit_slots6.lm2:7
 type before the name (@: T name)	unsigned one	1	l2src/tests/unit_unsigned_ptr.lm2:1
 type before the name (@: T name)	int value	1	l2src/tests/unit_void_fn.lm2:1
+type before the name (@: T name)	Part h	1	selfbuild/tests/dyn/immutable_reached_write.lm2:168
+type before the name (@: T name)	R1 merge	1	selfbuild/tests/graph/fn_return_forms.lm2:13
+type before the name (@: T name)	R2 merge	1	selfbuild/tests/graph/fn_return_forms.lm2:14
+type before the name (@: T name)	R3 merge	1	selfbuild/tests/graph/fn_return_forms.lm2:15
+type before the name (@: T name)	S merge	1	selfbuild/tests/graph/merge_reference.lm3:9
+type before the name (@: T name)	P M	1	selfbuild/tests/graph/reference_alias.lm3:10
+type before the name (@: T name)	Inner Model	1	selfbuild/tests/graph/select_opened_value_field.lm3:8
+type before the name (@: T name)	Alias S	1	selfbuild/tests/graph/selector_collision.lm3:16
+type before the name (@: T name)	R copy	1	steps/witnesses/docs-20261121-map/probes/c_alias_copy.lm3:8
+type before the name (@: T name)	Inner h	1	steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ao_im_hosted.lm2:9
+type before the name (@: T name)	Need Need	1	steps/witnesses/used-scope-20261020/contract-source145-before_binding_01.lm2:5
 type before the name (@: T name)	char name	1	tests/parser/imported/01-old-worked/tests/trans_getenv_index_probe.lm2:8
 type before the name (@: T name)	void reusable	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:16
 type before the name (@: T name)	void registryA	1	tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2:20

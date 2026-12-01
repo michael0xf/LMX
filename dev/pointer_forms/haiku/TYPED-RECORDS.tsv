@@ -1,0 +1,39 @@
+id	tree	file	line	function	function_line	site	assumes	structure_payload_treated_as	evidence_lines	note
+1	sonnet-src	l2_graph_tool.lm2	109	lm_graph_emit_node	73	call record_reference -> type_ref; if type_ref != 0 recurses on the TypeRef as a node	any (returns the TypeRef)	no	109-111	the TypeRef is emitted as a node, not read as an array or a leaf
+2	sonnet-src	l2_graph_tool.lm2	147	lm_graph_emit_node	73	call record_reference -> leaf_ref in the kind = 10 branch; emits leaf text	leaf	YES (leaf)	146-154	kind 10 is what lmx_graph_own_kind returns for every typed record (see helper 11075, tree-lw13o 10997), so a Structure payload reaches this leaf emit
+3	sonnet-src	l2_graph_tool.lm2	2091	lm_graph_emit_declaration	2074	call record_reference in kind = 0 test; returns emit_site (a place)	declaration place	no	2091-2097	
+4	sonnet-src	l2_graph_tool.lm2	2228	lm_graph_emit_block	2156	call record_reference in the declaration-kinds condition; calls emit_declaration	declaration place	no	2228-2229	
+5	sonnet-src	lmx_graph.lm2	3654	lmx_graph_dump_token	3636	call record_reference; dumps "(TypeHead: name)" with the TypeRef head	typed declaration head	no	3654-3661	
+6	sonnet-src	lmx_graph.lm2	4108	lmx_graph_dump_at	4091	call record_reference in the kind = 0 test; calls dump_token	typed declaration head	no	4108-4110	
+7	sonnet-src	lmx_reparent.lm2	28	lmx_reparent_profile_root	14	test entry\array\type_ref != 0 inside the kind = ARRAY condition	array (gated by kind = ARRAY)	no (gated by kind = ARRAY)	28	a Structure-kind pool does not enter the array branch
+8	sonnet-src	lmx_reparent.lm2	32	lmx_reparent_profile_root	14	test entry\array\type_ref != 0: skips the TypeRef, then walks parts	array (a sequence of parts)	YES (array walk)	31-36	the walk over parts treats the payload as a sequence; a Structure payload is walked as its parts
+9	sonnet-src	lmx_types.lm2	1737	lmx_types_record_reference (definition)	1737	definition: the TypeRef is the word before the payload	any (uninit composed handled first)	no	1741-1748	the uninit composed type is read as a pointer before the TypeRef test
+10	sonnet-l1_3	l2_graph_tool.lm2	106	lm_graph_emit_node	73	call record_reference (as sonnet-src 109)	any	no	106-107	same text as sonnet-src 109
+11	sonnet-l1_3	l2_graph_tool.lm2	144	lm_graph_emit_node	73	call record_reference in the kind = 10 branch (as sonnet-src 147)	leaf	YES (leaf)	143-152	same as sonnet-src 147
+12	sonnet-l1_3	l2_graph_tool.lm2	2024	lm_graph_emit_declaration	2007	call record_reference in the kind = 0 test (as sonnet-src 2091)	declaration place	no	2024	
+13	sonnet-l1_3	l2_graph_tool.lm2	2161	lm_graph_emit_block	2089	call record_reference in the declaration-kinds condition (as sonnet-src 2228)	declaration place	no	2161	
+14	sonnet-l1_3	lmx_graph.lm2	3620	lmx_graph_dump_token	3602	call record_reference (as sonnet-src 3654)	typed declaration head	no	3620	
+15	sonnet-l1_3	lmx_graph.lm2	4074	lmx_graph_dump_at	4057	call record_reference in kind 0, or kind 4 with reference_parts (as sonnet-src 4108)	typed declaration head; kind 4: type description parts	no	4074	the kind 4 branch reads type parts (any)
+16	sonnet-l1_3	lmx_gc_graph.lm2	111	lmx_gc_cells	87	test pool\type_ref != 0: prefix := sizeof(@) + record_pad; stride check for STRUCT/ARRAY kinds	one Lmx node per record (stride = sizeof(c.Lmx) + prefix)	no (the payload is one Lmx node, the Structure itself)	111-115	line 114 checks the stride of a STRUCT or ARRAY pool against one Lmx plus the prefix
+17	helper-l1_3	lmx_graph_copy_owned.lm2	2115	lmx_copy_sequence_cell_owner	2080	test pool\type_ref != 0 in the ARRAY/LIST condition (stride = sizeof(LmxArray) + sizeof(@))	array (LmxArray) for kind ARRAY; list for kind LIST	conditional: YES only for kind ARRAY or LIST	2115, 2126-2134	a STRUCT pool does not enter this condition
+18	helper-l1_3	lmx_graph_copy_owned.lm2	2121	lmx_copy_sequence_cell_owner	2080	test pool\type_ref != 0: candidate skips the TypeRef (2122); then kind ARRAY reads LmxArray (2127-2129)	array (kind ARRAY) or list (kind LIST)	conditional: YES only for kind ARRAY or LIST (line 2126)	2121-2134	
+19	helper-l1_3	lmx_graph_run.lm2	2935	lmx_graph_binding_name	2915	call record_reference in kind = 0: returns head as the place	declaration place	no	2935-2937	
+20	helper-l1_3	lmx_graph_run.lm2	6186	lmx_graph_block_declaration	6087	call record_reference in kind = 0: required_kind := 10	leaf (kind 10)	YES (leaf)	6186-6187, 6195-6196	every typed record must have kind 10 here; a Structure payload is refused unless it is a leaf
+21	helper-l1_3	lmx_graph_run.lm2	6290	lmx_graph_block_body	6238	call record_reference in the kind = 0 condition; calls block_declaration (6291)	leaf (through block_declaration 6187)	YES (leaf, via callee)	6290-6291, 6186-6187	
+22	helper-l1_3	lmx_graph_run.lm2	7218	lmx_graph_use_type_entry	7167	call record_reference; reference_parts arank; reads LmxArray size and data (7222-7224)	array, gated by arank = 1	no (gated: arank != 1U returns 4 at 7219)	7218-7224	a Structure has arank 0 and is refused
+23	helper-l1_3	lmx_graph_run.lm2	7516	lmx_graph_array_typeof	7502	return record_reference(operand) at 7516, 7518 and 7521	any (returns the TypeRef)	no	7516, 7518, 7521	
+24	helper-l1_3	lmx_graph_run.lm2	7584	lmx_graph_eval_value	7524	test type_ref != 0 after lmx_graph_array_typeof; out[0] := TypeRef	any (type value)	no	7583-7586	
+25	helper-l1_3	lmx_graph_run.lm2	11075	lmx_graph_own_kind	11071	call record_reference in kind = 0: return 10	leaf (kind 10)	YES (leaf)	11075-11077	comment at 11076: "Physical Array declaration, initialized or represented by its TypeRef alone"; every typed record, including a Structure payload, is kind 10
+26	opus-tree-lw13o	lmx_graph_run.lm2	2908	lmx_graph_binding_name	2888	call record_reference in kind = 0: returns head as the place	declaration place	no	2908-2910	
+27	opus-tree-lw13o	lmx_graph_run.lm2	6117	lmx_graph_block_declaration	6018	call record_reference in kind = 0: required_kind := 10	leaf (kind 10)	YES (leaf)	6117-6118	as helper 6186
+28	opus-tree-lw13o	lmx_graph_run.lm2	6221	lmx_graph_block_body	6169	call record_reference in the condition; calls block_declaration	leaf (through block_declaration 6118)	YES (leaf, via callee)	6221-6222, 6117-6118	
+29	opus-tree-lw13o	lmx_graph_run.lm2	7149	lmx_graph_use_type_entry	7098	call record_reference; reference_parts arank gate; reads LmxArray	array, gated by arank = 1	no (gated at 7150)	7149-7154	
+30	opus-tree-lw13o	lmx_graph_run.lm2	7447	lmx_graph_array_typeof	7433	return record_reference(operand) at 7447, 7449 and 7452	any (returns the TypeRef)	no	7447, 7449, 7452	
+31	opus-tree-lw13o	lmx_graph_run.lm2	7515	lmx_graph_eval_value	7455	test type_ref != 0 after lmx_graph_array_typeof	any (type value)	no	7514-7516	
+32	opus-tree-lw13o	lmx_graph_run.lm2	10997	lmx_graph_own_kind	10993	call record_reference in kind = 0: return 10	leaf (kind 10)	YES (leaf)	10997-10999	as helper 11075
+33	opus-tree-lw13o	lmx_pool.lm2	349	lmx_pool_take_n	343	test pool\type_ref != 0 && count != 1U: returns 0	one element only (count 1)	no (a Structure is one element; a typed array of count > 1 is refused)	349-350	
+34	opus-tree-lw13o	lmx_pool.lm2	403	lmx_pool_take_n	343	test pool\type_ref != 0: payload after the TypeRef (405)	any (payload address)	no	403-405	
+35	opus-tree-lw13o	lmx_pool.lm2	497	lmx_pool_make_storage	439	test type_ref != 0: pool\role := c.LMX_POOL_ROLE_TYPED_RECORD (498); payload (499)	any (role and payload)	no	497-499	the LMX_POOL_ROLE_TYPED_RECORD site
+36	opus-tree-lw13o	lmx_range.lm2	460	lmx_range_cell_pool	440	test array\type_ref != 0: offset minus sizeof(@) and record_pad (461-464)	any (offset)	no	460-464	
+37	opus-tree-lw13o	lmx_range.lm2	517	lmx_range_stride	511	test array\type_ref != 0: stride - sizeof(@) - record_pad (518)	any (one element stride)	no	517-518	
+38	opus-tree-lw13o	lmx_types.lm2	1191	lmx_types_record_reference (definition)	1191	definition (as sonnet-src 1737)	any	no	1191-1205	

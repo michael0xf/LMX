@@ -337,10 +337,11 @@ for any compatible element type. The equivalent spelling `[](1)T` has the same t
 
 Admission preserves the object, its storage, element stride and actual shape.
 The receiving place can rely on the guarantees it declares. An extent required at
-that place must follow from the actual type and current length under the
-[shape derivation rules](#array-profiles). For example, checking the current length
-of a one-axis `[]int` against 3 establishes the extent for this value at a `[3]int`
-place. That result does not generalize to the type pair.
+that place must follow from the actual type, never from the current length: a more
+general type admits a less general one, and not the reverse. An admission that the
+types do not establish is ambiguous and is refused (the author, 1 Dec 2026). After
+`[]int: u [1 2 3]` and `[3]int: b [0 0 0]`, `u := b` is admitted and `b := u` is
+refused whatever the current length of `u`. Types do not change on assignment.
 
 #### TypeRef after admission
 

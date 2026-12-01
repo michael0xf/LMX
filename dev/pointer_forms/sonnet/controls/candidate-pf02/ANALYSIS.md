@@ -20,7 +20,7 @@ Owner: to assign. 14: T01_accept, T01_absent, T01_assign, T03_accept, T03_absent
 
 Owner: interpreter. 15: T04_absent, S1_empty, C03_absent, C05_absent, C06_absent, C07_absent, C08_absent, C10_absent, C11_absent, C13_absent, D08_absent, Z01_absent, Z02_empty, Z03_empty, Z04_empty
 
-## D. a pointer without a value or with a literal one -- s5 pointer leaves
+## D. a pointer without a value or with a literal one -- s5 pointer leaves AND the `nil` word (NIL-ITEM.md): these programs compare with `nil`, which no tree has yet
 
 Owner: s5. 12: T02_absent, T02_assign, S1_null, C01_absent, C02_absent, C04_absent, C12_absent, L08_absent, L01_null, L07_null, L05_absent, L06_absent
 

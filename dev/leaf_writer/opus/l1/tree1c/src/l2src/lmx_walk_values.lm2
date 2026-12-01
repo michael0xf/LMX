@@ -2826,18 +2826,38 @@ end: lmx_walk_leaf_witness_present
 # The number atom a frame variable write takes its right side from, by the origin of the operand in the graph (SPEC-L1-2
 # section 3, Fable 19): a bare cell of the graph has no operation over it (lmx_walk_node gives none), and a literal
 # operation of the frontend (two or four parts) names its root cell. Any other operand is an expression or a place: 0.
-# The kind and the type of the cell are not read here; the core's atom entry checks them.
+# A nameless group of one FOREIGN cell is the builder's wrapper of that atom (Fable 19.1, lw12j): its cell is the atom,
+# and one level only. The core's atom entry checks the rest.
 fn: lmx_walk_atom_operand (c.LmxWalkFrame@: f; @: operand) @
     c.Lmx@: operand_node (cast: (c.Lmx@) operand)
     c.VoidArray@: operand_fields 0
     int: op 0
+    @: inner void 0
+    c.LmxPool@: pool 0
     if: f = 0 || operand = 0
         return: 0
     ---
     op := lmx_walk_node(f, operand)
     # A leaf in operand position is a value of a description, not a number atom of the graph.
     if: op = c.LMX_WALK_OP_NONE && lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), operand) = 0
-        return: operand
+        # A bare cell is its own atom; a node is not one. The builder wraps one FOREIGN atom in an unnamed group of one
+        # element (Fable 19.1, lw12j): l2_graph_build:717 unwraps the kinds 2, 4, 5, 6 and an unnamed 1 only, so a kind-0
+        # atom stays wrapped. That one level is unwrapped here. An expression group stays an expression: 0.
+        if: c.lmx_graph_node_in((cast: (c.LmxArena@) f\arena), operand) = 0
+            return: operand
+        ---
+        if: c.lmx_graph_count(operand_node) != 1U
+            return: 0
+        ---
+        inner := c.lmx_graph_value_in((cast: (c.LmxArena@) f\arena), operand, 0U)
+        if: inner = 0 || lmx_walk_is_leaf((cast: (c.LmxArena@) f\arena), inner) != 0 || c.lmx_graph_node_in((cast: (c.LmxArena@) f\arena), inner) != 0
+            return: 0
+        ---
+        pool := c.lmx_range_cell_pool((cast: (c.LmxArena@) f\arena), inner)
+        if: pool = 0 || pool\kind != c.LMX_KIND_PRIMITIVE || c.lmx_type_base(pool\type) != c.LMX_TYPE_FOREIGN
+            return: 0
+        ---
+        return: inner
     ---
     if: op = c.LMX_WALK_OP_LIT
         operand_fields := @ operand_node\array

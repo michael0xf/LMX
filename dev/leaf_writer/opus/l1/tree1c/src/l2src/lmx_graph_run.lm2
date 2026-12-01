@@ -2446,8 +2446,16 @@ fn: lmx_graph_eval_assignment (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: statement; 
         # Fable 19 (SPEC §3, OPUS-…-02): a literal right side is the number atom as built; the
         # executor knows it and calls the atom entry itself -- the store never guesses. Every
         # other right side keeps the value path (read, then the leaf writer or the scalar store).
+        # Fable 19.1 (lw12j): a FOREIGN literal reaches the statement as the builder's wrapper of
+        # exactly one atom -- unnamed, count 1 (l2_graph_build:717 unwraps kinds 2/4/5/6/1 only,
+        # so the kind-0 cell stays wrapped). One level is unwrapped and the inner cell goes to the
+        # atom entry; a group of an expression stays an expression.
         rhs := c.lmx_graph_get_in(g, statement, 2U)
         rhs_kind := c.lmx_graph_kind(g, rhs)
+        if: rhs_kind = 4 && c.lmx_graph_name_of(g, rhs) = 0 && c.lmx_graph_count(rhs) = 1U
+            rhs := c.lmx_graph_get_in(g, rhs, 0U)
+            rhs_kind := c.lmx_graph_kind(g, rhs)
+        ---
         if: rhs_kind = 1 || (rhs_kind = 0 && lmx_graph_scalar_pool(g, rhs) != 0)
             if: name != 0 && mode != 0
                 if: c.lmx_graph_kind(g, cell) = 10

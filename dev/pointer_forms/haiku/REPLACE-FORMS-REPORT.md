@@ -2,7 +2,7 @@
 
 Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus decisions 0-4). Rules and decisions: REPLACE-FORMS-README.md.
 Run on a dry copy only (build2/haiku-pf-dry/, ignored by git). The tracked tree is not changed.
-Source: main (commit 4f559670b52318b747ee4b2305f0cc231aa5e8b3). Script: replace_forms.py.
+Source: main (commit ee89c2e538d87bc5b4657c04b2f7146fb6606743). Script: replace_forms.py.
 
 ## 1. Scope
 
@@ -19,7 +19,7 @@ In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
 | rule | meaning | lines changed | applications |
 |---|---|---:|---:|
 | R1 | postfix mark on the type of a declaration moves to the front of the type: `@T: name v`, `@@T: name v` (a double mark gives `@@T`) | 21637 | 29110 |
-| R2 | postfix mark on a type inside a cast moves to the front: `(cast: (@T) x)`; also inside a constant-qualified cast | 17292 | 19036 |
+| R2 | postfix mark on a type inside a cast moves to the front: `(cast: (@T) x)`; also inside a constant-qualified cast | 17293 | 19037 |
 | R2b | two-argument cast: the type moves to the norm form, void is dropped: `(cast: (@T) x)`, `(cast: (@) x)`, `(cast: (@@T) x)` | 874 | 1103 |
 | R3 | postfix mark on a type inside sizeof moves to the front: `sizeof(@T)` | 263 | 264 |
 | R4 | postfix mark on a function result type (paren depth 0 of a fn: or sub: head) moves to the front: `@T` | 698 | 698 |
@@ -40,16 +40,15 @@ In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
 | R12dv | void before the name, double prefix: `@@: name v` | 2 | 2 |
 | R13 | a digit count after a single mark (a depth count in a group after the mark) becomes N marks: `@@T` for N = 2 | 0 | 0 |
 
-Lines changed (any rule): 35181 in 520 files. Lines flagged: 61. Head lines (fn:/sub:) changed: 5964 of 5966 with a form.
+Lines changed (any rule): 35182 in 520 files. Lines flagged: 56. Head lines (fn:/sub:) changed: 5964 of 5966 with a form.
 
 ## 3. Flags: not changed, for a person (grouped by reason)
 
 | reason | occurrences | distinct words | most frequent words (count) |
 |---|---:|---:|---|
 | capitalised word first (a name or a type?): type or role? | 51 | 26 | Hw (15), Hv (6), Hb (3), Banana (2), Hq (2), Hf (2), Hi (2), Hd (1) |
-| group after or before a prefix: word not on the list and not a size word | 6 | 5 | Foo (2), getSizes() (1), (initSizes) (1), (getSizes()) (1), getDepth() (1) |
 | capitalised word after the name, not on the list: type or role? | 4 | 1 | Missing (4) |
-| postfix mark in another context (not in the table) | 1 | 1 | c.LmxScalarABI (postfix, 1 marks) (1) |
+| group after or before a prefix: word not on the list and not a size word | 2 | 1 | Foo (2) |
 
 Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines file (build2, not versioned).
 
@@ -75,8 +74,8 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 | folder | files | files changed | changed lines | flagged lines | held lines |
 |---|---:|---:|---:|---:|---:|
 | l2src/tests | 1213 | 145 | 268 | 3 | 0 |
-| selfbuild/tests | 1084 | 225 | 2600 | 57 | 0 |
-| selfbuild/src | 75 | 71 | 28936 | 1 | 20 |
+| selfbuild/tests | 1084 | 225 | 2600 | 53 | 0 |
+| selfbuild/src | 75 | 71 | 28937 | 0 | 20 |
 | tests/l2 | 59 | 0 | 0 | 0 | 0 |
 | selfbuild/tools | 37 | 37 | 1590 | 0 | 0 |
 | l2src | 22 | 18 | 67 | 0 | 0 |
@@ -201,7 +200,7 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 ## 8. Idempotence
 
-- Run 1 (apply to the snapshot of main): 35181 lines changed in 520 files.
+- Run 1 (apply to the snapshot of main): 35182 lines changed in 520 files.
 - Run 2 (apply again to the run-1 output): 0 lines changed in 0 files. PASS: a second run changes nothing.
 
 ## 9. Lists

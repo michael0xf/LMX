@@ -65,7 +65,8 @@ GROUP_BEFORE = re.compile(r'\((' + TY + r')\)' + PFX + r'(?=\s*:)')
 GROUP_NAMED = re.compile(r'(?<![\w.])' + PFX + r'\((' + TY + r')\s+(\w+)((?:\s+[^()]+)?)\)(?!\w)')
 GROUP_OTHER = re.compile(r'(?<![\w.])' + PFX + r'\(([^()]+)\)')
 ARITH = re.compile(r'[\d\s+\-*/]+')
-CAST_CTX = re.compile(r'\(cast:\s*\((?:const:\s*)?$')
+# the type of a cast, at any nesting of type groups: (cast: (const: (T@)) x) (Opus, 1 Dec: the postfix-cast rule applies at any depth)
+CAST_CTX = re.compile(r'\(cast:\s*(?:\((?:const:\s*)?)+$')
 SIZEOF_CTX = re.compile(r'sizeof\($')
 HEAD = re.compile(r'\s*(fn|sub):')
 VALUE_NEXT = ('(', '[', '\\')
@@ -195,6 +196,9 @@ def group_is_count(body):
         return True
     # a lowercase name first, not a call: the compact Frame or a count name (Opus (c), 1 Dec)
     if re.match(r'[a-z_]\w*(?![\w.(])', c):
+        return True
+    # a count expression: a name, or a call with no arguments, possibly in parentheses (Opus (3), 1 Dec)
+    if re.fullmatch(r'\(*\s*[a-z_]\w*(?:\(\))?\s*\)*', c):
         return True
     # a nested count group, such as the inner group of an array of a count name
     return re.fullmatch(r'(?:@+|\[\d*\])\(\s*[a-z_]\w*\s*\)', c) is not None
@@ -936,6 +940,10 @@ SELFTEST_CASES = [
     ('    @@(phase_cell char (x))', '    @@(phase_cell char (x))', set(), []),
     ('    @: Alias S', '    @: Alias S', set(), []),
     ('    @: R merge(A; B)', '    @: R merge(A; B)', set(), []),
+    ('    x := (cast: (const: (c.LmP0Node@)) y)', '    x := (cast: (const: (@c.LmP0Node)) y)', {'R2'}, []),
+    ('    k [](getSizes())int', '    k [](getSizes())int', set(), []),
+    ('    p @(getDepth())int: pointer', '    p @(getDepth())int: pointer', set(), []),
+    ('    q []((initSizes))int', '    q []((initSizes))int', set(), []),
     ('    # int@: p is a comment', '    # int@: p is a comment', set(), []),
     ('    s := "int@: p in a string"', '    s := "int@: p in a string"', set(), []),
     ('fn: f (int: a) int@', 'fn: f (int: a) @int', {'R4'}, []),

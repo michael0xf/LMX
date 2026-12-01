@@ -35,6 +35,7 @@ predef: "l1src/libc_abi.lm1"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<limits.h>"
+include: "<stdio.h>"
 
 # Take the gate of the table: every function that reads or writes it holds it, as a write may move its storage.
 sub: lmx_types_enter ()
@@ -639,9 +640,9 @@ fn: lmx_types_system_description (c.LmxArena@: arena; const: (char@: label); siz
         slots[6] := (cast: (@) row_description)
     return: description
 
-# The description of absence over a row description (point 2): the name "uninit:" and the row's, size 0, alignment 1.
-fn: lmx_types_absent_description (c.LmxArena@: arena; size_t: row; c.Lmx@: canonical; c.Lmx@: row_description) c.Lmx@
-    char@: name lmx_types_row_name(row)
+# The description of absence over a row description (point 2): the name "uninit:" and name -- the row's, or c.X of a C
+# door description --, size 0, alignment 1.
+fn: lmx_types_absent_description (c.LmxArena@: arena; const: (char@: name); size_t: row; c.Lmx@: canonical; c.Lmx@: row_description) c.Lmx@
     char@: label (cast: (char@) c.calloc(c.strlen(name) + 8U, 1U))
     if: label = 0
         return: 0
@@ -678,19 +679,100 @@ fn: lmx_types_bootstrap_rows (c.LmxTypes@: ctx; c.LmxArena@: arena) int
             if: first < row
                 canonical := absent[first]
             if: rows[row] != 0
-                absent[row] := lmx_types_absent_description(arena, row, canonical, rows[row])
+                absent[row] := lmx_types_absent_description(arena, lmx_types_row_name(row), row, canonical, rows[row])
             if: absent[row] = 0
                 status := 1
             ---
         row := row + 1U
     return: status
 
-# The tables of the row descriptions, given back when the family could not be made.
+# ---- The descriptions of c.X (SPEC-L1-3 part 3; Fable 16, 20) -------------------------------------------------------
+
+# The C door name of a row of the profile (c.uint8_t), "" for a row without one: the names follow one another, each
+# ended by a NUL.
+fn: lmx_types_c_name (size_t: row) char@
+    char@: name (cast: (char@) c.lmx_primitive_profile_c_names)
+    size_t: i 0U
+    while: i < row
+        name := name + c.strlen(name) + 1U
+        i := i + 1U
+    return: name
+
+# The canonical description of the field set of a system Structure of a row: its field 3.
+fn: lmx_types_canonical_of (c.Lmx@: description) c.Lmx@
+    c.VoidArray@: fields @ description\array
+    @@: slots void (cast: (@@) fields\data)
+    return: (cast: (c.Lmx@) slots[3])
+
+# The description of the C door name of the table: its spelling's full rows are the rows of that name whose values are
+# all values of the C type (lmx_primitive_profile_full). The head's own description -- name c.X, the size and alignment
+# of the first full row in profile order, the canonical description of the full rows, that row and its profile row --
+# and its description of absence stand in the tables at that row. 0; 1 without memory, or for a defect of the table,
+# reported on stderr with nothing invented: no full row, or full rows of unequal canonical descriptions.
+fn: lmx_types_bootstrap_door (c.LmxTypes@: ctx; c.LmxArena@: arena; const: (char@: name)) int
+    size_t: count c.lmx_primitive_profile_count
+    c.Lmx@@: rows ctx\row_descriptions
+    c.Lmx@@: absent ctx\uninit_descriptions
+    c.Lmx@@: held ctx\c_descriptions
+    c.Lmx@@: gone ctx\c_uninit
+    size_t: full count
+    size_t: row 0U
+    while: row < count
+        if: c.strcmp(lmx_types_c_name(row), name) = 0 && rows[row] != 0 && c.lmx_primitive_profile_full(row) != 0
+            if: full = count
+                full := row
+            else:
+                if: lmx_types_canonical_of(rows[row]) != lmx_types_canonical_of(rows[full])
+                    c.fprintf(c.stderr, "profile: %s: full rows of unequal descriptions: %s and %s\n", name, lmx_types_row_name(full), lmx_types_row_name(row))
+                    return: 1
+                ---
+            ---
+        row := row + 1U
+    if: full = count
+        c.fprintf(c.stderr, "profile: %s: no row holds every value of its C type\n", name)
+        return: 1
+    held[full] := lmx_types_system_description(arena, name, full, lmx_types_row_size(full), lmx_types_row_align(full), lmx_types_canonical_of(rows[full]), 0)
+    if: held[full] != 0
+        gone[full] := lmx_types_absent_description(arena, name, full, lmx_types_canonical_of(absent[full]), held[full])
+    if: gone[full] = 0
+        return: 1
+    return: 0
+
+# One description of every C door name of the table (lmx_types_bootstrap_door), made once, at the first row of the name.
+# 0, or 1 (the caller frees the tables).
+fn: lmx_types_bootstrap_doors (c.LmxTypes@: ctx; c.LmxArena@: arena) int
+    size_t: count c.lmx_primitive_profile_count
+    c.Lmx@@: held (cast: (c.Lmx@@) c.calloc(count, sizeof(@)))
+    c.Lmx@@: gone (cast: (c.Lmx@@) c.calloc(count, sizeof(@)))
+    char@: name 0
+    size_t: row 0U
+    size_t: earlier 0U
+    ctx\c_descriptions := held
+    ctx\c_uninit := gone
+    if: held = 0 || gone = 0
+        return: 1
+    while: row < count
+        name := lmx_types_c_name(row)
+        earlier := 0U
+        while: earlier < row && c.strcmp(lmx_types_c_name(earlier), name) != 0
+            earlier := earlier + 1U
+        if: name[0] != 0 && earlier = row
+            if: lmx_types_bootstrap_door(ctx, arena, name) != 0
+                return: 1
+            ---
+        row := row + 1U
+    return: 0
+
+# The tables of the row and C door descriptions, given back when the family could not be made.
 sub: lmx_types_free_rows (c.LmxTypes@: ctx)
     c.free((cast: (@) ctx\row_descriptions))
     c.free((cast: (@) ctx\uninit_descriptions))
+    c.free((cast: (@) ctx\c_descriptions))
+    c.free((cast: (@) ctx\c_uninit))
     ctx\row_descriptions := 0
     ctx\uninit_descriptions := 0
+    ctx\c_descriptions := 0
+    ctx\c_uninit := 0
 end: lmx_types_free_rows
 
 # Bootstrap this type family before exposing any references. Its arena is
@@ -713,7 +795,7 @@ fn: lmx_types_bootstrap_references (c.LmxTypes@: ctx) int
     ---
     # int and char are the descriptions of their rows (SPEC-L1-1b point 5), made with every row of the profile; their
     # Arrays are fixed descriptions of the same family, composed by one construction (the prerequisite П1, 2026-11-28).
-    if: lmx_types_bootstrap_rows(ctx, arena) = 0 && int_row < c.lmx_primitive_profile_count && char_row < c.lmx_primitive_profile_count
+    if: lmx_types_bootstrap_rows(ctx, arena) = 0 && lmx_types_bootstrap_doors(ctx, arena) = 0 && int_row < c.lmx_primitive_profile_count && char_row < c.lmx_primitive_profile_count
         c.Lmx@@: rows ctx\row_descriptions
         int_type := rows[int_row]
         char_type := rows[char_row]
@@ -780,9 +862,10 @@ fn: lmx_types_reference (c.LmxArena@: arena; int: type) c.Lmx@
     return: result
 end: lmx_types_reference
 
-# The row description of row (absent = 0) or its description of absence (absent != 0), seen by arena; 0 for a row past
-# the profile or without a cell, without arena or without memory.
-fn: lmx_types_row_visible (c.LmxArena@: arena; size_t: row; int: absent) c.Lmx@
+# A description of row seen by arena: of kind 0 the row's, 1 its description of absence, 2 the description of c.X that
+# stands at the row, 3 that one's description of absence; 0 for a row past the profile or without that description,
+# without arena or without memory.
+fn: lmx_types_row_visible (c.LmxArena@: arena; size_t: row; int: kind) c.Lmx@
     c.LmxTypes@: ctx 0
     c.Lmx@: result 0
     if: arena = 0 || row >= c.lmx_primitive_profile_count
@@ -791,8 +874,12 @@ fn: lmx_types_row_visible (c.LmxArena@: arena; size_t: row; int: absent) c.Lmx@
     ctx := lmx_types_ready()
     if: ctx != 0
         c.Lmx@@: held ctx\row_descriptions
-        if: absent != 0
+        if: kind = 1
             held := ctx\uninit_descriptions
+        if: kind = 2
+            held := ctx\c_descriptions
+        if: kind = 3
+            held := ctx\c_uninit
         result := held[row]
         if: result != 0 && c.lmx_range_classify(arena, (cast: (@) result)) != c.LMX_KIND_STRUCT
             if: c.lmx_range_import(arena, (cast: (c.LmxArena@) ctx\type_arena)) != 0
@@ -802,8 +889,8 @@ fn: lmx_types_row_visible (c.LmxArena@: arena; size_t: row; int: absent) c.Lmx@
     lmx_types_leave()
     return: result
 
-# The row field 4 of a system Structure of the type arena names, when it is that row's description or its description of
-# absence; else the number of rows. Under the gate.
+# The row field 4 of a system Structure of the type arena names, when it is that row's description, the description of
+# c.X that stands at the row, or one of their descriptions of absence; else the number of rows. Under the gate.
 fn: lmx_types_field_row (c.LmxTypes@: ctx; c.Lmx@: description) size_t
     size_t: count c.lmx_primitive_profile_count
     c.VoidArray@: fields @ description\array
@@ -816,7 +903,9 @@ fn: lmx_types_field_row (c.LmxTypes@: ctx; c.Lmx@: description) size_t
     size_t: row (cast: (size_t) \cell)
     c.Lmx@@: rows ctx\row_descriptions
     c.Lmx@@: absent ctx\uninit_descriptions
-    if: rows[row] != description && absent[row] != description
+    c.Lmx@@: door ctx\c_descriptions
+    c.Lmx@@: gone ctx\c_uninit
+    if: rows[row] != description && absent[row] != description && door[row] != description && gone[row] != description
         return: count
     return: row
 
@@ -826,12 +915,28 @@ fn: lmx_types_field_row (c.LmxTypes@: ctx; c.Lmx@: description) size_t
 fn: lmx_types_row_description (c.LmxArena@: arena; size_t: row) c.Lmx@
     return: lmx_types_row_visible(arena, row, 0)
 
-# The description of absence, uninit:T, over a row description (point 2); 0 for anything else.
+# The description of the c.X head name, a C door name of the table (SPEC-L1-3 part 3), seen by arena; 0 for another
+# word, without arena or without memory.
+fn: lmx_types_c_description (c.LmxArena@: arena; const: (char@: name)) c.Lmx@
+    size_t: count c.lmx_primitive_profile_count
+    c.Lmx@: result 0
+    size_t: row 0U
+    if: name = 0 || name[0] = 0
+        return: 0
+    while: row < count && result = 0
+        if: c.strcmp(lmx_types_c_name(row), name) = 0
+            result := lmx_types_row_visible(arena, row, 2)
+        row := row + 1U
+    return: result
+
+# The description of absence, uninit:T, over a row description or a description of c.X (point 2); 0 for anything else.
 fn: lmx_types_uninit_description (c.LmxArena@: arena; c.Lmx@: row_description) c.Lmx@
     size_t: row lmx_types_row_of(row_description)
-    if: lmx_types_row_visible(arena, row, 0) != row_description
-        return: 0
-    return: lmx_types_row_visible(arena, row, 1)
+    if: lmx_types_row_visible(arena, row, 0) = row_description
+        return: lmx_types_row_visible(arena, row, 1)
+    if: lmx_types_row_visible(arena, row, 2) = row_description
+        return: lmx_types_row_visible(arena, row, 3)
+    return: 0
 
 # The profile row of a description of the family -- a row's or its description of absence -- read from its field 4
 # (point 4); the number of rows for another address. The operations of the row are the generated profile functions by

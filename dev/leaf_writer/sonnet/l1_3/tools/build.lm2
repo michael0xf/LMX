@@ -1321,7 +1321,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("# code_dead removed ones); the counters and the next code.\n", f) < 0
         return: 1
-    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    @: size_t axes\n    size_t: rank\n    size_t: depth\n    int: base\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
+    if: c.fputs("struct: LmxTypeRefRow\n    @: LmxTypeRefRow next\n    @: LmxArena arena\n    @: Lmx description\n    @: size_t axes\n    size_t: rank\n    size_t: depth\n    int: base\nend: LmxTypeRefRow\n\nstruct: LmxTypes\n    @: LmxArena type_arena\n    @: Lmx int_type_ref\n    @: Lmx int_array_type_ref\n    @: Lmx char_type_ref\n    @: Lmx char_array_type_ref\n    @@: Lmx row_descriptions\n    @@: Lmx uninit_descriptions\n    @@: Lmx c_descriptions\n    @@: Lmx c_uninit\n    @: LmxTypeRefRow type_refs\n    @: LmxTypeRow rows\n    size_t: cap\n    size_t: used\n", f) < 0
         return: 1
     if: c.fputs("    size_t: free_head\n    @: size_t by_key\n    @: size_t by_model\n", f) < 0
         return: 1
@@ -1353,7 +1353,7 @@ fn: decl_types (c.FILE@: f) int
         return: 1
     if: c.fputs("    fn: lmx_types_arena_next (@: LmxArena arena; size_t: after; @@: void model) size_t\n", f) < 0
         return: 1
-    if: c.fputs("    fn: lmx_types_row_description (@: LmxArena arena; size_t: row) @: Lmx\n    fn: lmx_types_uninit_description (@: LmxArena arena; @: Lmx row_description) @: Lmx\n    fn: lmx_types_row_of (@: Lmx description) size_t\n", f) < 0
+    if: c.fputs("    fn: lmx_types_row_description (@: LmxArena arena; size_t: row) @: Lmx\n    fn: lmx_types_uninit_description (@: LmxArena arena; @: Lmx row_description) @: Lmx\n    fn: lmx_types_row_of (@: Lmx description) size_t\n    fn: lmx_types_c_description (@: LmxArena arena; const: @: char name) @: Lmx\n", f) < 0
         return: 1
     if: c.fputs("end: prototype\n", f) < 0
         return: 1
@@ -2348,7 +2348,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: value_names c.calloc(65U, sizeof(char@))
     char@@: source_names c.calloc(16U, sizeof(char@))
     char@@: ids_names c.calloc(6U, sizeof(char@))
-    char@@: types_names c.calloc(23U, sizeof(char@))
+    char@@: types_names c.calloc(24U, sizeof(char@))
     char@@: gc_graph_names c.calloc(5U, sizeof(char@))
     char@@: implements_names c.calloc(78U, sizeof(char@))
     char@@: copy_names c.calloc(32U, sizeof(char@))
@@ -3451,6 +3451,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     types_names[20] := "lmx_types_row_description"
     types_names[21] := "lmx_types_uninit_description"
     types_names[22] := "lmx_types_row_of"
+    types_names[23] := "lmx_types_c_description"
     gc_graph_names[0] := "lmx_gc_note"
     gc_graph_names[1] := "lmx_gc_cells"
     gc_graph_names[2] := "lmx_gc_mark_value"
@@ -3500,7 +3501,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1
     # The type context (Р155) declares its functions itself: decls_write_all wrote lmx_types.h.lm1.
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 23, 0) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_types", types_names, 24, 0) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_source_names", source_names, 16, 0) != 0
         return: 1

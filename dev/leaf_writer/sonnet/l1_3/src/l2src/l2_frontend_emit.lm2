@@ -869,10 +869,10 @@ fn: lm_compiler_profile_scalar_type_name (int: row; const: (c.LmP0Text@: spellin
     return: selected
 end: lm_compiler_profile_scalar_type_name
 
-# The `integer` flag of ONE row of the ACTIVE primitive table: 1 only when the cell is the literal 1. A row out of
-# range, a table without that column and a cell that is not a literal answer 0; nothing is read from a name or a
-# width.
-fn: lm_compiler_profile_integer_row (int: row) int
+# The flag of the column named column in ONE row of the ACTIVE primitive table: 1 only when the cell is the literal 1.
+# A row out of range, a table without that column and a cell that is not a literal answer 0; nothing is read from a name
+# or a width.
+fn: lm_compiler_profile_flag_row (int: row; const: (char@: column)) int
     int@: pr_t (cast: (int@) (@ c.l2_pr_t))
     int@@: tb_nrow (cast: (int@@) (@ c.l2_tb_nrow))
     int@@: tb_ncol (cast: (int@@) (@ c.l2_tb_ncol))
@@ -884,7 +884,7 @@ fn: lm_compiler_profile_integer_row (int: row) int
     int: at 0
     if: row < 0 || c.lm_compiler_prim_load() != 0 || row >= tb_nrow[0][pr_t[0]]
         return: 0
-    col := c.lm_compiler_table_col(pr_t[0], "integer")
+    col := c.lm_compiler_table_col(pr_t[0], column)
     if: col < 0
         return: 0
     at := tb_cell0[0][pr_t[0]] + row * tb_ncol[0][pr_t[0]] + col
@@ -892,6 +892,11 @@ fn: lm_compiler_profile_integer_row (int: row) int
     if: tbx_name[0][at] = 0 || item = 0 || item\kind != c.LM_P0_NODE_ATOM || item\as = 0
         return: 0
     return: (cast: (int) (c.lm_compiler_payload_eq((cast: (const: c.LmP0Text@) item\as\atom), "1") != 0))
+end: lm_compiler_profile_flag_row
+
+# The `integer` flag of one row (lm_compiler_profile_flag_row).
+fn: lm_compiler_profile_integer_row (int: row) int
+    return: lm_compiler_profile_flag_row(row, "integer")
 end: lm_compiler_profile_integer_row
 
 # Does ANY eligible row of the group that shares this C spelling carry integer = 1? The group's physical functions are
@@ -1080,6 +1085,111 @@ fn: lm_compiler_emit_profile_admit (c.FILE@: out; int: rows; int@: ids) int
     return: 0
 end: lm_compiler_emit_profile_admit
 
+# One bound of a range cell as C text in parentheses: a decimal number with an optional leading minus, or a C macro name
+# (SCHAR_MIN, UINT8_MAX, ...). 1 for any other text.
+fn: lm_compiler_emit_c_bound (c.FILE@: out; const: (char@: bytes); size_t: n) int
+    size_t: i 0U
+    int: ch 0
+    if: bytes = 0 || n = 0U
+        return: 1
+    if: bytes[0] = 45
+        i := 1U
+    if: i >= n
+        return: 1
+    while: i < n
+        ch := (cast: (int) bytes[i])
+        if: (ch < 48 || ch > 57) && (ch < 65 || ch > 90) && ch != 95
+            return: 1
+        i := i + 1U
+    if: c.fputs("(", out) < 0 || c.fwrite(bytes, 1U, n, out) != n || c.fputs(")", out) < 0
+        return: 1
+    return: 0
+end: lm_compiler_emit_c_bound
+
+# The full flag of the profile rows (SPEC-L1-3 part 3; Fable 16, 20).  With header != 0: LMX_SCALAR_FULL of every row
+# with physical access, 1 when every value of the row's C type is a value of the row -- 1 for a floating row and for a
+# range of the C type's own form "C99-..."; for bounds "A..B" C computes it: an unsigned type, A is 0 and B its largest
+# value; a signed one, A and B are the bounds its size and CHAR_BIT give.  A range cell of another form stops the
+# generation.  With header 0: the accessor lmx_primitive_profile_full, answering that define, 1 for an opaque row (it
+# has no bound to narrow) and 0 for a row without physical access that is not opaque.
+fn: lm_compiler_emit_profile_full (c.FILE@: out; int: rows; int@: ids; int: header) int
+    int@: pr_t (cast: (int@) (@ c.l2_pr_t))
+    int@@: widths (cast: (int@@) (@ c.l2_tb_ncol))
+    int@@: first (cast: (int@@) (@ c.l2_tb_cell0))
+    c.LmP0Node@@@: nodes (cast: (c.LmP0Node@@@) (@ c.l2_tbx_arg))
+    c.LmP0Node@: item 0
+    c.LmP0Text: range_word
+    const: (char@: bytes 0)
+    size_t: n 0U
+    size_t: dots 0U
+    size_t: tail 0U
+    int: range_col c.lm_compiler_table_col(pr_t[0], "range")
+    int: row 0
+    int: at 0
+    int: id 0
+    if: range_col < 0 || ids = 0
+        return: 1
+    if: header = 0
+        if: c.fputs("fn: lmx_primitive_profile_full (size_t: row) int\n", out) < 0
+            return: 1
+        while: row < rows
+            if: ids[row] >= 0
+                if: c.fprintf(out, "    if: row = %dU\n        return: c.LMX_SCALAR_FULL%d\n    end: if\n", row, row) < 0
+                    return: 1
+                ---
+            else:
+                if: lm_compiler_profile_flag_row(row, "opaque") != 0 && c.fprintf(out, "    if: row = %dU\n        return: 1\n    end: if\n", row) < 0
+                    return: 1
+                ---
+            row := row + 1
+        if: c.fputs("    return: 0\nend: lmx_primitive_profile_full\n", out) < 0
+            return: 1
+        return: 0
+    ---
+    while: row < rows
+        id := ids[row]
+        if: id >= 0
+            at := first[0][pr_t[0]] + row * widths[0][pr_t[0]] + range_col
+            item := nodes[0][at]
+            if: item = 0 || item\kind != c.LM_P0_NODE_ATOM || item\as = 0 || item\as\atom = 0
+                return: 1
+            if: c.lm_compiler_profile_payload((cast: (const: c.LmP0Text@) item\as\atom), @ range_word) = 0
+                return: 1
+            bytes := range_word\data
+            n := range_word\length
+            if: n >= 2U && (bytes[0] = 34 || bytes[0] = 96) && bytes[n - 1U] = bytes[0]
+                bytes := bytes + 1
+                n := n - 2U
+            ---
+            if: lm_compiler_profile_flag_row(row, "floating") != 0 || (n > 4U && c.memcmp(bytes, "C99-", 4U) = 0)
+                if: c.fprintf(out, "define: LMX_SCALAR_FULL%d 1\n", row) < 0
+                    return: 1
+                ---
+            else:
+                tail := n
+                if: n > 9U && c.memcmp(bytes + n - 9U, "(profile)", 9U) = 0
+                    tail := n - 9U
+                dots := 0U
+                while: dots + 1U < tail && (bytes[dots] != 46 || bytes[dots + 1U] != 46)
+                    dots := dots + 1U
+                if: dots = 0U || dots + 1U >= tail
+                    return: 1
+                if: c.fprintf(out, "define: LMX_SCALAR_FULL%d `(((LmxScalarType%d)-1 > (LmxScalarType%d)0) ? ((long long)", row, id, id) < 0 || lm_compiler_emit_c_bound(out, bytes, dots) != 0
+                    return: 1
+                if: c.fputs(" == 0 && (unsigned long long)", out) < 0 || lm_compiler_emit_c_bound(out, bytes + dots + 2U, tail - dots - 2U) != 0
+                    return: 1
+                if: c.fprintf(out, " == (unsigned long long)(LmxScalarType%d)-1) : ((long long)", id) < 0 || lm_compiler_emit_c_bound(out, bytes + dots + 2U, tail - dots - 2U) != 0
+                    return: 1
+                if: c.fprintf(out, " == (long long)(((unsigned long long)1 << (sizeof(LmxScalarType%d) * CHAR_BIT - 1)) - 1) && (long long)", id) < 0 || lm_compiler_emit_c_bound(out, bytes, dots) != 0
+                    return: 1
+                if: c.fprintf(out, " == -(long long)(((unsigned long long)1 << (sizeof(LmxScalarType%d) * CHAR_BIT - 1)) - 1) - 1))`\n", id) < 0
+                    return: 1
+                ---
+            ---
+        row := row + 1
+    return: 0
+end: lm_compiler_emit_profile_full
+
 # Generate exact scalar access contracts from the SAME selected source rows.
 # Equal C spellings can share access functions; source descriptions stay distinct.
 # None/void, reference/opaque/callable/descriptor rows have no scalar binding.
@@ -1170,7 +1280,9 @@ fn: lm_compiler_emit_profile_scalar_bindings (int: header) int
         ---
         row := row + 1
     if: header != 0
-        if: status = 0 && c.fputs("\nprototype:\n    fn: lmx_primitive_profile_scalar (size_t: row) const: @: LmxScalarABI\n    fn: lmx_primitive_profile_scalar_type (size_t: row) int\n    fn: lmx_primitive_profile_admit (size_t: row) LmxScalarAdmit\n    fn: lmx_primitive_profile_admit_row (size_t: row; @: LmxScalarLiteral literal) int\n    fn: lmx_primitive_profile_rows () size_t\n    fn: lmx_primitive_profile_name (size_t: row) const: @: char\n    fn: lmx_primitive_profile_cell (size_t: row) int\nend: prototype\n", out) < 0
+        if: status = 0 && lm_compiler_emit_profile_full(out, rows, ids, 1) != 0
+            status := 1
+        if: status = 0 && c.fputs("\nprototype:\n    fn: lmx_primitive_profile_scalar (size_t: row) const: @: LmxScalarABI\n    fn: lmx_primitive_profile_scalar_type (size_t: row) int\n    fn: lmx_primitive_profile_admit (size_t: row) LmxScalarAdmit\n    fn: lmx_primitive_profile_admit_row (size_t: row; @: LmxScalarLiteral literal) int\n    fn: lmx_primitive_profile_rows () size_t\n    fn: lmx_primitive_profile_name (size_t: row) const: @: char\n    fn: lmx_primitive_profile_cell (size_t: row) int\n    fn: lmx_primitive_profile_full (size_t: row) int\nend: prototype\n", out) < 0
             status := 1
         ---
     else:
@@ -1198,6 +1310,8 @@ fn: lm_compiler_emit_profile_scalar_bindings (int: header) int
         if: status = 0 && c.fputs("    return: LMX_TYPE_NONE\nend: lmx_primitive_profile_scalar_type\n", out) < 0
             status := 1
         if: status = 0 && lm_compiler_emit_profile_admit(out, rows, ids) != 0
+            status := 1
+        if: status = 0 && lm_compiler_emit_profile_full(out, rows, ids, 0) != 0
             status := 1
     ---
     c.lm_compiler_xfree((cast: (@) ids))

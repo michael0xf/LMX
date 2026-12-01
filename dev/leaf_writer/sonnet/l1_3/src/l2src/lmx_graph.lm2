@@ -1499,8 +1499,8 @@ end: lmx_graph_char_scan
 # size, 2 the alignment, 3 the canonical description of its field set; a description of absence has seven fields. None
 # of these functions asks the name of a row or a kernel type code, but the transitional adapter to the evaluator.
 
-# The row description of the catalog word word (not a c. spelling), seen by the graph's arena; 0 for another word or
-# without memory.
+# The description of a declaration head, seen by the graph's arena: of the catalog row word, or of c.X when word is a C
+# door name of the table (SPEC-L1-3 part 3); 0 for another word or without memory.
 fn: lmx_graph_row_description (c.LmxGraph@: g; char@: word) c.Lmx@
     c.LmxGraphState@: state lmx_graph_state()
     const: (char@: cells c.lmx_primitive_profile_cells)
@@ -1514,6 +1514,8 @@ fn: lmx_graph_row_description (c.LmxGraph@: g; char@: word) c.Lmx@
         if: state\receivers[first + i] = word && cells[i] != 0
             return: c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), i)
         i := i + 1U
+    if: word[0] = 99 && word[1] = 46
+        return: c.lmx_types_c_description((cast: (c.LmxArena@) g\arena), word)
     return: 0
 end: lmx_graph_row_description
 
@@ -1930,26 +1932,33 @@ fn: lmx_graph_scalar_source_word (@: description) char@
     return: 0
 end: lmx_graph_scalar_source_word
 
-# The catalog word of a row of the primitive profile, its interned spelling; 0 past the rows.
-fn: lmx_graph_row_word (size_t: row) char@
-    const: (char@: names c.lmx_primitive_profile_names)
-    size_t: at 0U
-    size_t: i 0U
-    if: row >= c.lmx_primitive_profile_count
+# The head word a leaf description of the type family names -- its row's name, or c.X for a description of a C door name
+# (SPEC-L1-3 part 3) --, a description of absence naming that of the description it stands over (field 6): the head the
+# declaration was written with. The interned spelling of the name (field 0), or 0.
+fn: lmx_graph_description_head (c.Lmx@: description) char@
+    c.Lmx@: named description
+    if: lmx_graph_count(named) = 7U
+        c.VoidArray@: absent_fields @ named\array
+        @@: absent_slots void (cast: (@@) absent_fields\data)
+        named := (cast: (c.Lmx@) absent_slots[6])
+    ---
+    if: lmx_graph_count(named) < 6U
         return: 0
-    while: i < row
-        at := at + c.strlen(names + at) + 1U
-        i := i + 1U
-    return: lmx_graph_intern(names + at, c.strlen(names + at))
-end: lmx_graph_row_word
+    c.VoidArray@: fields @ named\array
+    @@: slots void (cast: (@@) fields\data)
+    c.Lmx@: name (cast: (c.Lmx@) slots[0])
+    c.VoidArray@: text @ name\array
+    return: lmx_graph_intern((cast: (const: char@) text\data), (cast: (size_t) text\size))
+end: lmx_graph_description_head
 
-# The row word of a leaf, with or without a value, from its description; 0 for any other value.
+# The head word of a leaf, with or without a value, from its description (lmx_graph_description_head); 0 for any other
+# value.
 fn: lmx_graph_leaf_word (c.LmxGraph@: g; @: value) char@
     c.Lmx@: description 0
     size_t: size 0U
     if: g = 0 || lmx_graph_kind(g, value) != 10 || lmx_graph_leaf_read(g, value, @ description, @ size) != 0
         return: 0
-    return: lmx_graph_row_word(c.lmx_types_row_of(description))
+    return: lmx_graph_description_head(description)
 end: lmx_graph_leaf_word
 
 # 1 when the cell of the column named column in the profile row row, the data of its description, is expected.
@@ -1982,7 +1991,7 @@ fn: lmx_graph_leaf_literal (c.LmxGraph@: g; @: value; char@@: source_word; char@
     if: lmx_graph_leaf_read(g, value, @ description, @ size) != 0 || lmx_graph_leaf_absent(description) != 0
         return: 1
     row := c.lmx_types_row_of(description)
-    source_word[0] := lmx_graph_row_word(row)
+    source_word[0] := lmx_graph_description_head(description)
     abi := c.lmx_primitive_profile_scalar(row)
     if: source_word[0] = 0 || abi = 0 || abi\text = 0
         return: 1
@@ -2098,7 +2107,7 @@ fn: lmx_graph_dump_leaf (c.LmxGraph@: g; @: value; c.FILE@: f) int
     if: lmx_graph_leaf_read(g, value, @ description, @ size) != 0
         return: 1
     row := c.lmx_types_row_of(description)
-    word := lmx_graph_row_word(row)
+    word := lmx_graph_description_head(description)
     if: word = 0
         return: 1
     name := lmx_graph_name_of(g, value)

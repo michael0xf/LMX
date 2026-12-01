@@ -2,17 +2,17 @@
 
 Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus decisions 0-4). Rules and decisions: REPLACE-FORMS-README.md.
 Run on a dry copy only (build2/haiku-pf-dry/, ignored by git). The tracked tree is not changed.
-Source: main (commit ee89c2e538d87bc5b4657c04b2f7146fb6606743). Script: replace_forms.py.
+Source: main (commit 3938a516504e28ed79a288c44991f097940ea837). Script: replace_forms.py.
 
 ## 1. Scope
 
-In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
+In scope: 2531 tracked .lm2 and .lm3 files. Excluded (count):
 
-- dev/ (out: Opus decision 4): 5067
+- dev/ (out: Opus decision 4): 5112
 - steps/handoff (frozen hand-over snapshots) and steps/witnesses (HISTORY, Opus 1 Dec): 1141
-- tests/*examples (derived from docs/, through their registrars): 934
-- docs/ (documents; spec examples go through their registrars): 821
-- history-named paths: 67
+- docs/ (documents; spec examples go through their registrars): 817
+- tests/*examples (derived from docs/, through their registrars): 733
+- history-named paths: 1
 
 ## 2. Rules: changed lines and applications
 
@@ -26,12 +26,12 @@ In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
 | R5 | a type after the name, followed by a value, moves in front of the name: `@T: name v` (T on the list) | 1541 | 1541 |
 | R6 | a type after the name at statement end moves in front of the name: `@T: name` (T on the list) | 98 | 98 |
 | R7 | a formal with a type after the name, inside a group: `(@T: p)` (T on the list) | 473 | 967 |
-| R8 | a result type at paren depth 0 of a head moves to the norm form: `@T`; void gives `@` | 140 | 140 |
+| R8 | a result type at paren depth 0 of a head moves to the norm form: `@T`; void gives `@` | 139 | 139 |
 | R9 | void after the name is dropped, the value stays: `@: name v` | 1163 | 1201 |
 | R10 | no grouped base: a type in parentheses before a mark, or in a group after a prefix, moves to the norm form: `@@T: n`, `[]T: n`, `@T`, `[]T`, `@` | 10 | 10 |
 | R11 | a group after a prefix holding a type and a name moves to the norm form: `@T: n`, `[]T: n` | 86 | 95 |
-| R12 | type before the name, single prefix: `@T: name v` (T on the list) | 202 | 309 |
-| R12v | void before the name, single prefix: `@: name v`; the value after the name is held from the type rules | 18 | 18 |
+| R12 | type before the name, single prefix: `@T: name v` (T on the list) | 190 | 289 |
+| R12v | void before the name, single prefix: `@: name v`; the value after the name is held from the type rules | 15 | 15 |
 | R5d | R5 for the double prefix: `@@T: name v` (T on the list); the same mechanism as R5 | 153 | 153 |
 | R6d | R6 for the double prefix: `@@T: name` (T on the list) | 0 | 0 |
 | R7d | R7 for the double prefix: `(@@T: p)` (T on the list) | 33 | 38 |
@@ -40,7 +40,7 @@ In scope: 2530 tracked .lm2 and .lm3 files. Excluded (count):
 | R12dv | void before the name, double prefix: `@@: name v` | 2 | 2 |
 | R13 | a digit count after a single mark (a depth count in a group after the mark) becomes N marks: `@@T` for N = 2 | 0 | 0 |
 
-Lines changed (any rule): 35182 in 520 files. Lines flagged: 56. Head lines (fn:/sub:) changed: 5964 of 5966 with a form.
+Lines changed (any rule): 35166 in 516 files. Lines flagged: 56. Head lines (fn:/sub:) changed: 5963 of 5965 with a form.
 
 ## 3. Flags: not changed, for a person (grouped by reason)
 
@@ -56,7 +56,7 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 | kept as | occurrences | most frequent words (count) |
 |---|---:|---|
-| untyped reference @: name or @@: name | 2923 | @: cell (192), @: value (188), @: char (134), @: raw (117), @@: out (111), @: p (80), @@: refs (70), @: source (60) |
+| untyped reference @: name or @@: name | 2949 | @: cell (195), @: value (189), @: char (134), @: raw (118), @@: out (114), @: p (80), @@: refs (73), @: source (60) |
 | value expression after the name (call, path or index) | 862 | node (494), c.lmx_graph_get_in (40), c.calloc (38), c.lmx_graph_int (24), c.lmx_graph_value_in (17), main (16), fd_cell (13), data (10) |
 | lowercase word after the name: value (inventory-B rule) | 127 | raw (9), r (6), rn_shadow (6), bad (4), replacement (4), a (4), handle (3), p (3) |
 | role word after the name (value, Model, Resource) | 34 | Model (33), value (1) |
@@ -67,7 +67,7 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 ## 5. Held by scope (not changed)
 
-- c.array lines: 21 lines (decided after the inventory, per Fable 3).
+- c.array lines: 20 lines (decided after the inventory, per Fable 3).
 
 ## 6. Per folder (run 1)
 
@@ -76,12 +76,12 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 | l2src/tests | 1213 | 145 | 268 | 3 | 0 |
 | selfbuild/tests | 1084 | 225 | 2600 | 53 | 0 |
 | selfbuild/src | 75 | 71 | 28937 | 0 | 20 |
-| tests/l2 | 59 | 0 | 0 | 0 | 0 |
+| tests/l2 | 74 | 0 | 0 | 0 | 0 |
 | selfbuild/tools | 37 | 37 | 1590 | 0 | 0 |
 | l2src | 22 | 18 | 67 | 0 | 0 |
-| tests/parser | 16 | 4 | 16 | 0 | 1 |
 | tools/lmx_dev | 16 | 12 | 870 | 0 | 0 |
 | tools/l2 | 8 | 8 | 834 | 0 | 0 |
+| tests/parser | 2 | 0 | 0 | 0 | 0 |
 
 ## 7. Sample diff per rule (first three changed lines per rule)
 
@@ -200,12 +200,12 @@ Full grouped list: REPLACE-FORMS-FLAGGED.tsv. Every flagged line: the --lines fi
 
 ## 8. Idempotence
 
-- Run 1 (apply to the snapshot of main): 35182 lines changed in 520 files.
+- Run 1 (apply to the snapshot of main): 35166 lines changed in 516 files.
 - Run 2 (apply again to the run-1 output): 0 lines changed in 0 files. PASS: a second run changes nothing.
 
 ## 9. Lists
 
-- Concrete type words: 549 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
+- Concrete type words: 547 (REPLACE-FORMS-TYPES.tsv, with the source of each word).
 - Role words kept: Model, Resource, value.
 - Size words kept in groups: N, sizes.
 

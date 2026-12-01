@@ -582,12 +582,12 @@ end: lmx_arena_pointer_cells_profiled
 # A Structure record with the TypeRef description before its Lmx, in the pools of pool_profile (0: no profile;
 # lmx_pool_take_struct_record); the caller opens its elements as of any Structure. 0 for a refused request or without
 # memory.
-fn: lmx_arena_take_record_profiled (c.LmxArena@: arena; c.Lmx@: description; c.Lmx@: pool_profile) c.Lmx@
-    return: (cast: (c.Lmx@) c.lmx_pool_take_struct_record(arena, pool_profile, description))
+fn: lmx_arena_take_record_profiled (@c.LmxArena: arena; @c.Lmx: description; @c.Lmx: pool_profile) c.Lmx@
+    return: (cast: (@c.Lmx) c.lmx_pool_take_struct_record(arena, pool_profile, description))
 end: lmx_arena_take_record_profiled
 
 # A Structure record with the TypeRef description before its Lmx, of no profile.
-fn: lmx_arena_take_record (c.LmxArena@: arena; c.Lmx@: description) c.Lmx@
+fn: lmx_arena_take_record (@c.LmxArena: arena; @c.Lmx: description) c.Lmx@
     return: lmx_arena_take_record_profiled(arena, description, 0)
 end: lmx_arena_take_record
 

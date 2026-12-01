@@ -1383,6 +1383,8 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     c.LmxGraphWork@: row 0
     c.LmxWalkValue@: supplied 0
     char@: name 0
+    c.LmxPool@: atom_pool 0
+    @: atom_cell void 0
     size_t: capacity 0U
     int: place 0
     int: expected 0
@@ -1428,7 +1430,20 @@ fn: lmx_graph_work_open_row (c.LmxGraph@: g; c.LmxGraphFrame@: frame; c.Lmx@: da
     if: (row\loaded & 32) != 0 && c.lmx_graph_kind(g, raw) = 10
         status := lmx_graph_work_snapshot(g, row, raw)
         if: status = 0 && supplied != 0
-            status := lmx_graph_frame_leaf_store(g, row, supplied)
+            # A number atom of the code is received by the formal row's literal entry, as a
+            # declaration's written literal is (Fable 19.3); every other actual by the value
+            # store. The stores go into the frame's own copy of the formal.
+            if: supplied\kind = c.LMX_WALK_VALUE_NUMBER && supplied\source_type = 0
+                atom_pool := c.lmx_range_cell_pool(g\arena, supplied\ref)
+                if: atom_pool != 0 && atom_pool\kind = c.LMX_KIND_PRIMITIVE && atom_pool\type = 0 - c.LMX_TYPE_INT
+                    atom_cell := supplied\ref
+                    status := lmx_graph_frame_leaf_store_atom(g, row, atom_cell)
+                else:
+                    status := lmx_graph_frame_leaf_store(g, row, supplied)
+                ---
+            else:
+                status := lmx_graph_frame_leaf_store(g, row, supplied)
+            ---
         ---
     else:
         if: supplied != 0
@@ -2073,7 +2088,7 @@ fn: lmx_graph_place_store_scalar (c.LmxGraph@: g; c.Lmx@: code; size_t: token; @
     c.LmxGraphFrame@: frame 0
     c.LmxGraphWork@: row 0
     c.LmxWalkValue@: current 0
-    c.LmxWalkValue@: walked 0
+    c.LmxWalkValue: walked
     @: cell void 0
     @: owned_cell void 0
     c.LmxWalkValue: local
@@ -2096,7 +2111,7 @@ fn: lmx_graph_place_store_scalar (c.LmxGraph@: g; c.Lmx@: code; size_t: token; @
     if: c.lmx_graph_kind(g, row\cell) = 10
         if: c.lmx_walk_value_cell(g\arena, value, @ walked) != c.LMX_WALK_OK
             return: 4
-        status := lmx_graph_frame_leaf_store(g, row, walked)
+        status := lmx_graph_frame_leaf_store(g, row, @ walked)
         if: status != 0
             return: status
         row\loaded := row\loaded | 1
@@ -5149,8 +5164,10 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
     @: formal void lmx_graph_formal_raw(g, args, index)
     @: model void 0
     c.Lmx@: declaration 0
+    c.Lmx@: fresh 0
     char@: requirement 0
     @: target void 0
+    c.LmxPool@: atom_pool 0
     int: kind (cast: (int) c.lmx_graph_kind(g, formal))
     int: status 0
     int: number 0
@@ -5173,10 +5190,24 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
             @@: held_slots void (cast: (@@) held_fields\data)
             held_description := (cast: (c.Lmx@) held_slots[6])
         ---
-        # Fable 19.2 and Fable 18 (#binding-omitted-actual): the pair is only checked here --
-        # the value itself goes to the frame, into the frame's own copy of the formal
-        # (work_open_row, the frame leaf store). The declaration leaf is never written and the
-        # launch's data is not overwritten.
+        # Fable 19.3: a number atom of the code is received by the formal row's literal entry,
+        # like a declaration's written literal -- it is not compared as an int value. The check
+        # runs on a throwaway leaf of the row; the frame store receives the atom into the
+        # frame's copy (work_open_row, the atom entry), and the declaration leaf is never
+        # written (Fable 18, #binding-omitted-actual).
+        atom_pool := c.lmx_range_cell_pool(g\arena, actual)
+        if: atom_pool != 0 && atom_pool\kind = c.LMX_KIND_PRIMITIVE && atom_pool\type = 0 - c.LMX_TYPE_INT
+            fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), held_description)
+            if: fresh = 0
+                return: 4
+            status := c.lmx_graph_leaf_store_atom(g, fresh, actual)
+            if: status != 0
+                return: status
+            out[0] := actual
+            return: 0
+        ---
+        # Fable 19.2: the pair is checked here -- the value itself goes to the frame, into the
+        # frame's own copy of the formal (work_open_row, the frame leaf store).
         source_description := c.lmx_graph_value_description_in(g\arena, @ leaf_actual)
         if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
             return: 4
@@ -5250,7 +5281,10 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
     if: c.lmx_graph_kind(g, formal) = 10
         c.Lmx@: held_description 0
         c.Lmx@: source_description 0
+        c.Lmx@: fresh 0
+        c.LmxPool@: atom_pool 0
         size_t: held_size 0U
+        int: status 0
         if: c.lmx_graph_leaf_read(g, formal, @ held_description, @ held_size) != 0
             return: 4
         # An absence formal compares the description under it (field 6), not the absence record.
@@ -5259,14 +5293,30 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
             @@: held_slots void (cast: (@@) held_fields\data)
             held_description := (cast: (c.Lmx@) held_slots[6])
         ---
-        # Fable 19.2 and Fable 18 (#binding-omitted-actual): the pair is only checked here --
-        # the frame's own copy of the formal receives the value (work_open_row, the frame leaf
-        # store). The declaration leaf is never written and the launch's data is not
-        # overwritten; out carries the value to that frame.
+        # Fable 18/#binding-omitted-actual: the admission never writes the declaration leaf nor
+        # the launch's data. The value is received into a new leaf of the formal's row, and the
+        # walk of that leaf goes to the frame: the evaluator's NUMBER of the row, the row's
+        # description as SOURCE (SPEC-L1-2 section 4); the frame leaf store copies it into the
+        # frame's own copy.
+        fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), held_description)
+        if: fresh = 0
+            return: 4
+        if: out\kind = c.LMX_WALK_VALUE_NUMBER && out\source_type = 0
+            atom_pool := c.lmx_range_cell_pool(g\arena, out\ref)
+            if: atom_pool != 0 && atom_pool\kind = c.LMX_KIND_PRIMITIVE && atom_pool\type = 0 - c.LMX_TYPE_INT
+                status := c.lmx_graph_leaf_store_atom(g, fresh, out\ref)
+                if: status != 0
+                    return: status
+                return: c.lmx_graph_leaf_walk_value(g, fresh, out)
+            ---
+        ---
         source_description := c.lmx_graph_value_description_in(g\arena, out)
         if: source_description = 0 || c.lmx_graph_leaf_canonical(source_description) != c.lmx_graph_leaf_canonical(held_description)
             return: 4
-        return: 0
+        status := c.lmx_graph_leaf_store(g, fresh, out)
+        if: status != 0
+            return: status
+        return: c.lmx_graph_leaf_walk_value(g, fresh, out)
     if: branch = 2
         # This field is physically C int. The active language word int can
         # describe another C scalar; it is not proof for reading these bytes.
@@ -5302,6 +5352,12 @@ fn: lmx_graph_primitive_branch (c.LmxGraph@: g; @: formal; c.LmxPool@: pool) int
     if: pool != 0
         return: 1
     if: lmx_graph_own_kind(g, formal) = 1
+        return: 2
+    # L1.3 (Fable 19.2): an evaluator primitive, class (b), is a value of the row its type
+    # code names -- today the int row. A leaf formal whose canonical description is that row's
+    # takes it (the target kind answers 1 for an int-canonical leaf); a u8 or long leaf formal
+    # does not -- no pair before L1.4.
+    if: c.lmx_graph_kind(g, formal) = 10 && c.lmx_graph_target_kind(g, formal) = 1
         return: 2
     return: 0
 

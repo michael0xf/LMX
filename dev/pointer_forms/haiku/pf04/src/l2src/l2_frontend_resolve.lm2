@@ -66,7 +66,7 @@ fn: lm_compiler_head_absent (const: (c.LmP0Text@: t); const: (c.LmP0Node@: item)
         # occurrence of an unknown head), merge's construction or a reference binding (data).  A definition below
         # makes no head above it known: an ordinary named Structure is visible from its place on
         # (docs/LMX_semantics.en.md#declaration-visibility; the author, 2026-10-07).
-        if: f\value != 0 && f\value\kind = c.LM_P0_NODE_FRAME && f\value\as != 0 && f\value\as\frame != 0 && f\value\as\frame\head != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (f\value\as\frame\head)), t) != 0 && c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (f\value\as\frame))) != 0
+        if: f\value != 0 && f\value\kind = c.LM_P0_NODE_FRAME && f\value\as != 0 && f\value\as\frame != 0 && c.lm_compiler_decl_head_name(f\value) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(f\value))), t) != 0 && c.lm_compiler_retained_body((cast: (const: c.LmP0Frame@) (f\value\as\frame))) != 0
             return: (cast: (int) (0))
         f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (f\next)))
     ---
@@ -279,7 +279,7 @@ fn: lm_compiler_rb_declaration (const: (c.LmP0Node@: source_node)) c.L2Declarati
     c.memset((cast: (@) result), 0, (cast: (size_t) (c.sizeof(c.L2Declaration))))
     result\source := (cast: (c.LmP0Node@) source_node)
     result\contract := c.lm_compiler_contract_new(2, 1, 0, leaf)
-    result\name := source_node\as\frame\head
+    result\name := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(source_node)))
     result\candidate := c.lm_compiler_next_active((cast: (c.LmP0Field@) (source_node\as\frame\body\first_field)))
     result\candidate_count := 1
     result\extent := 0
@@ -308,10 +308,10 @@ fn: lm_compiler_unit_value_above (const: (c.LmP0Text@: a); const: (c.LmP0Node@: 
         it := f\value
         if: c.lm_compiler_receiver_frame(it, @ got) != 0 && c.lm_compiler_text_same(got, a) != 0
             return: (cast: (int) (1))
-        if: it != 0 && it\kind = c.LM_P0_NODE_FRAME && it\as != 0 && it\as\frame != 0 && it\as\frame\head != 0 && it\as\frame\body != 0
-            if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (it\as\frame\head)), a) != 0 && lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (it\as\frame)), it, 0 - 1, 0 - 1) = 3
+        if: it != 0 && it\kind = c.LM_P0_NODE_FRAME && it\as != 0 && it\as\frame != 0 && c.lm_compiler_decl_head_name(it) != 0 && it\as\frame\body != 0
+            if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(it))), a) != 0 && lm_compiler_decl_content((cast: (const: c.LmP0Frame@) (it\as\frame)), it, 0 - 1, 0 - 1) = 3
                 return: (cast: (int) (1))
-            if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (it\as\frame\head)), a) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (it\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (it\as\frame)), it) != 0 && lm_compiler_head_absent(a, it) != 0
+            if: c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(it))), a) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (it\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (it\as\frame)), it) != 0 && lm_compiler_head_absent(a, it) != 0
                 return: (cast: (int) (1))
             if: c.lm_compiler_decl_depth(it) = 1
                 g := c.lm_compiler_next_active((cast: (c.LmP0Field@) (it\as\frame\body\first_field)))
@@ -384,7 +384,7 @@ fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
     # `include` and `include()` are one item each, meeting one contract.
     if: c.lm_compiler_root_method_head(ah) != 0
         return: (cast: (int) (1))
-    if: c.lm_compiler_text_eq(ah, "independent") != 0
+    if: c.lm_compiler_text_eq((cast: (const: c.LmP0Text@) (c.lm_compiler_app_type_word(item))), "independent") != 0
         return: (cast: (int) (2))
     if: c.lm_compiler_text_eq(ah, "os") != 0
         return: (cast: (int) (3))
@@ -393,11 +393,11 @@ fn: lm_compiler_unit_role (const: (c.LmP0Node@: item)) int
     if: item = 0 || item\kind != c.LM_P0_NODE_FRAME || item\as = 0 || item\as\frame = 0 || item\as\frame\body = 0
         return: (cast: (int) (0))
     fr := item\as\frame
-    if: c.lm_compiler_ident((cast: (const: c.LmP0Text@) (fr\head))) = 0 || c.lm_compiler_unit_names_method((cast: (const: c.LmP0Text@) (fr\head))) != 0
+    if: c.lm_compiler_ident((cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(fr)))) = 0 || c.lm_compiler_unit_names_method((cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(fr)))) != 0
         return: (cast: (int) (0))
     # An empty Frame on an existing Structure writes its current graph slot;
     # only an as-yet absent name introduces a new named Structure.
-    if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (fr\head))) >= 0 && ns_parent_cell[0][c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (fr\head)))] < 0
+    if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(fr)))) >= 0 && ns_parent_cell[0][c.lm_compiler_ns_find((cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(fr))))] < 0
         return: (cast: (int) (0))
     if: c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (fr\body))) = 0 && lm_compiler_head_absent((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(item))), item) != 0
         return: (cast: (int) (5))
@@ -437,9 +437,9 @@ fn: lm_compiler_unit_declares (const: (c.LmP0Text@: name); const: (c.LmP0Node@: 
     while: field != 0 && (stop = 0 || field\value != stop)
         item := field\value
         # K03 NS-ROLES-1: a root reference binding `name: A` declares name (l2_unit_ref_bind).
-        if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && item\as\frame\head != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (item\as\frame\head)), name) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (item\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (item\as\frame)), item) != 0 && lm_compiler_head_absent(name, item) != 0
+        if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && c.lm_compiler_decl_head_name(item) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item))), name) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (item\as\frame))) != 0 && lm_compiler_unit_ref_bind((cast: (const: c.LmP0Frame@) (item\as\frame)), item) != 0 && lm_compiler_head_absent(name, item) != 0
             return: (cast: (int) (1))
-        if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && item\as\frame\body != 0 && item\as\frame\head != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (item\as\frame\head)), name) = 0
+        if: item != 0 && item\kind = c.LM_P0_NODE_FRAME && item\as != 0 && item\as\frame != 0 && item\as\frame\body != 0 && c.lm_compiler_decl_head_name(item) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(item))), name) = 0
             # K03 S5: receive declares the name it binds (its contract, l2_receive_msg_shape, one name or two).
             if: c.lm_compiler_receive_msg_shape(item, @ bound, 0) = 0 && c.lm_compiler_text_same(bound, name) != 0
                 return: (cast: (int) (1))
@@ -991,7 +991,7 @@ fn: lm_compiler_declaration (const: (c.LmP0Node@: source_node)) c.L2Declaration@
                 int: same_reference_level 0
                 if: kind = 2 && depth = 1 && inner_contract != 0 && inner_contract\kind = 2 && inner_contract\depth = 1 && c.lm_compiler_application((cast: (const: c.LmP0Node@) (first\value))) != 0 && c.lm_compiler_ref_tail_atom((cast: (const: c.LmP0Frame@) (c.lm_compiler_application((cast: (const: c.LmP0Node@) (first\value)))))) != 0
                     c.LmP0Frame@: application_at_head c.lm_compiler_application((cast: (const: c.LmP0Node@) (first\value)))
-                    if: lm_compiler_head_structure(here_mi_cell[0], (cast: (const: c.LmP0Text@) (application_at_head\head))) != 0
+                    if: lm_compiler_head_structure(here_mi_cell[0], (cast: (const: c.LmP0Text@) (c.lm_compiler_frame_head_name(application_at_head)))) != 0
                         same_reference_level := 1
                     ---
                 ---
@@ -1182,6 +1182,7 @@ end: lm_compiler_colon_field_ty
 
 # Original: l2src/l2trans.lm1:7620
 fn: lm_compiler_colon_simple_ty (const: (c.LmP0Node@: value); int: mi; int@: out_ty) int
+    c.LmP0Text@: vh
     int@@: ml_ty_cell (cast: (int@@) (@ c.l2_ml_ty))
     int: m
     int: source_type
@@ -1221,7 +1222,7 @@ fn: lm_compiler_colon_simple_ty (const: (c.LmP0Node@: value); int: mi; int@: out
             \out_ty := -12
             return: (cast: (int) (0))
         return: (cast: (int) (c.lm_compiler_colon_bound_ty(mi, atom, out_ty)))
-    if: value\kind != c.LM_P0_NODE_FRAME || value\as\frame = 0 || value\as\frame\head = 0
+    if: value\kind != c.LM_P0_NODE_FRAME || value\as\frame = 0 || c.lm_compiler_decl_head_name(value) = 0
         return: (cast: (int) (1))
     # A prefix sign applied to a group: the group's own type, promoted as C
     # promotes it; a group that is a literal alone is a number literal. A
@@ -1252,10 +1253,10 @@ fn: lm_compiler_colon_simple_ty (const: (c.LmP0Node@: value); int: mi; int@: out
         return: (cast: (int) (c.lm_compiler_cast_resolve((cast: (const: c.LmP0Node@) (next_active_field\value)), out_ty, 0)))
     ---
     # A call by name or through a callable field path (`Holder\viaPath(4U)`).
-    m := lm_compiler_call_head_method(mi, (cast: (const: c.LmP0Text@) (value\as\frame\head)), @ formal)
+    m := lm_compiler_call_head_method(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value))), @ formal)
     # D-106: a callable formal of this method shadows a unit method of its name -- typed as when the
     # unit has no such method.
-    if: m >= 0 && lm_compiler_head_is_callable_formal(mi, (cast: (const: c.LmP0Text@) (value\as\frame\head))) != 0
+    if: m >= 0 && lm_compiler_head_is_callable_formal(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))) != 0
         m := 0 - 1
     # A predef'd C function (l2_is_known: the c.* door, or a name the unit's
     # own predef: files declare) is an external ABI leaf, not an L2 method
@@ -1272,14 +1273,15 @@ fn: lm_compiler_colon_simple_ty (const: (c.LmP0Node@: value); int: mi; int@: out
     # a real L2 method's would. A raw C result is opaque to L2 (-12), not a
     # numeric literal: its receiving C type checks the expression. No C-name
     # dictionary is inferred here.
-    if: m < 0 && c.lm_compiler_is_known((cast: (const: c.LmP0Text@) (value\as\frame\head))) != 0
+    if: m < 0 && c.lm_compiler_is_known((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))) != 0
         # A predef function's result is its prototype's; an unreadable one is
         # an unknown type (D-88), distinct from the explicitly raw C door.
         int: rt
-        rt := c.lm_compiler_predef_result_ty((cast: (const: c.LmP0Text@) (value\as\frame\head)), out_ty)
+        rt := c.lm_compiler_predef_result_ty((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value))), out_ty)
         if: rt = 2
             return: (cast: (int) (1))
-        if: rt = 0 && (value\as\frame\head\length < 3U || value\as\frame\head\data[0] != 99 || value\as\frame\head\data[1] != 46)
+        vh := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))
+        if: rt = 0 && (vh\length < 3U || vh\data[0] != 99 || vh\data[1] != 46)
             return: (cast: (int) (1))
         if: rt = 0
             \out_ty := -12
@@ -1287,15 +1289,15 @@ fn: lm_compiler_colon_simple_ty (const: (c.LmP0Node@: value); int: mi; int@: out
     # A call through a C function pointer the method holds -- a function-pointer local, or a binding of a C
     # function-pointer type (l2_head_cfn_type: a formal, a field, an input) -- has the result its declared C
     # function-pointer ABI gives: the receiving C type checks it. It is neither an unresolved name nor an int.
-    if: m < 0 && ((c.lm_compiler_ml_find((cast: (const: c.LmP0Text@) (value\as\frame\head))) >= 0 && ml_ty_cell[0][c.lm_compiler_ml_find((cast: (const: c.LmP0Text@) (value\as\frame\head)))] = 40) || c.lm_compiler_head_cfn_type(mi, (cast: (const: c.LmP0Text@) (value\as\frame\head))) >= 0)
+    if: m < 0 && ((c.lm_compiler_ml_find((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))) >= 0 && ml_ty_cell[0][c.lm_compiler_ml_find((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value))))] = 40) || c.lm_compiler_head_cfn_type(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))) >= 0)
         \out_ty := -12
         return: (cast: (int) (0))
     # A held callable's call has the type of its header's result.
-    if: m < 0 && lm_compiler_call_head_held(mi, (cast: (const: c.LmP0Text@) (value\as\frame\head))) >= 0
-        return: (cast: (int) (lm_compiler_mad_held_value_ty((cast: (int) (lm_compiler_call_head_held(mi, (cast: (const: c.LmP0Text@) (value\as\frame\head))))), out_ty)))
+    if: m < 0 && lm_compiler_call_head_held(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))) >= 0
+        return: (cast: (int) (lm_compiler_mad_held_value_ty((cast: (int) (lm_compiler_call_head_held(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))))), out_ty)))
     # An ordinary named Structure's Frame is a structural value. Its written
     # body, not the name alone, supplies the candidate to the receiving place.
-    if: m < 0 && lm_compiler_head_resolve(mi, (cast: (const: c.LmP0Text@) (value\as\frame\head)), 0, 0) = 5
+    if: m < 0 && lm_compiler_head_resolve(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(value))), 0, 0) = 5
         \out_ty := c.lm_compiler_graph_ft()
         return: (cast: (int) (0))
     if: m < 0
@@ -1317,7 +1319,7 @@ fn: lm_compiler_colon_value_ty (c.LmP0Field@: field; int: mi; int@: out_ty) int
     if: value\kind = c.LM_P0_NODE_ATOM
         t := value\as\atom
     if: value\kind = c.LM_P0_NODE_FRAME && value\as\frame != 0
-        t := value\as\frame\head
+        t := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))
     if: value\kind = c.LM_P0_NODE_ATOM
         return: (cast: (int) (lm_compiler_colon_field_ty(field, mi, out_ty)))
     if: t != 0 && mi >= 0
@@ -1398,8 +1400,8 @@ fn: lm_compiler_native_leaf_ty (const: (c.LmP0Node@: source_node); int: mi) int
         if: c.lm_compiler_prefix_frame(source_node) != 0
             return: (cast: (int) (c.lm_compiler_prefix_native_ty((cast: (int) (lm_compiler_value_group_type((cast: (c.LmP0Field@) (source_node\as\frame\body\first_field)), (cast: (int) (c.lm_compiler_count_active((cast: (const: c.LmP0Structure@) (source_node\as\frame\body))))), mi, 0))), source_node)))
         # A callable formal's call: its contract's result (l2_native_cf_ty).
-        if: source_node\as\frame != 0 && lm_compiler_native_cf_ty(mi, (cast: (const: c.LmP0Text@) (source_node\as\frame\head))) != 0 - 100
-            return: (cast: (int) (lm_compiler_native_cf_ty(mi, (cast: (const: c.LmP0Text@) (source_node\as\frame\head)))))
+        if: source_node\as\frame != 0 && lm_compiler_native_cf_ty(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(source_node)))) != 0 - 100
+            return: (cast: (int) (lm_compiler_native_cf_ty(mi, (cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(source_node))))))
         if: lm_compiler_colon_simple_ty(source_node, mi, @ ty) != 0
             return: (cast: (int) (0 - 99))
         if: c.lm_compiler_colon_is_graph_ty(ty) != 0
@@ -3061,7 +3063,7 @@ fn: lm_compiler_root_head_text (int: mi; const: (c.LmP0Node@: value)) c.LmP0Text
     # holds x in one place and neither a bare x nor data\x is ambiguous.
     if: (value\as\frame\flags & c.LM_P0_FRAME_ASSIGN) != 0U
         return: (cast: (c.LmP0Text@) (0))
-    head := value\as\frame\head
+    head := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(value)))
     # What the written words make of it decides: a repeated `@: y v` is a head of y; `if: x > 0` has a record with no place of its own, and
     # heads itself.
     declaration := lm_compiler_declaration(value)
@@ -3150,6 +3152,7 @@ end: lm_compiler_mres_bare_ambiguous
 # place of the name, as the bare path reads it; any other head is the slot of its statement, read and written as a Structure with no
 # schema (locus 9, its source node in out_head).  A bare name whose one head declares nothing is that statement's slot too.
 fn: lm_compiler_ns_head_select (int: ni; const: (char@: pd); size_t: off; size_t: len; int@: slot; int@: kind; int@: ent; int@: locus; c.LmP0Node@@: out_head) int
+    c.LmP0Text@: vh2
     int@@: ns_proc_cell (cast: (int@@) (@ c.l2_ns_proc))
     c.LmP0Node@@@: nsf_source_cell (cast: (c.LmP0Node@@@) (@ c.l2_nsf_source))
     c.LmP0Structure@: body c.lm_compiler_ns_source_body(ni)
@@ -3175,7 +3178,8 @@ fn: lm_compiler_ns_head_select (int: ni; const: (char@: pd); size_t: off; size_t
         return: 0
     # A written form's definition has its own row: this occurrence reads as the Structure written there, by its schema.
     if: c.lm_compiler_written_definition_node((cast: (const: c.LmP0Node@) head)) != 0
-        row := c.lm_compiler_ns_named_row(ni, (cast: (const: char@) head\as\frame\head\data), 0U, head\as\frame\head\length, kind, ent)
+        vh2 := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(head)))
+        row := c.lm_compiler_ns_named_row(ni, (cast: (const: char@) vh2\data), 0U, vh2\length, kind, ent)
         if: row >= 0
             \slot := row
             return: 0
@@ -3200,6 +3204,7 @@ end: lm_compiler_ns_head_select
 # count as any other's.  A bare lexical name is a binding and never comes here.  The caller has resolved the written segment; an
 # occurrence is compared with what the bare name resolves to, the one place, and any other head is its statement's slot.
 fn: lm_compiler_node_head_select (int: mi; const: (char@: pd); size_t: off; size_t: len; int@: slot; int@: kind; int@: ent; int@: field_own; int@: node_ns; int@: host; c.LmP0Node@@: scope; int@: locus) int
+    c.LmP0Text@: vh3
     int@: e_cell (cast: (int@) (@ c.l2_e))
     const: (c.LmP0Structure@@: cur_unit_cell (cast: (const: c.LmP0Structure@@) (@ c.l2_cur_unit)))
     c.LmP0Node@@@: m_body_cell (cast: (c.LmP0Node@@@) (@ c.l2_m_body))
@@ -3243,7 +3248,8 @@ fn: lm_compiler_node_head_select (int: mi; const: (char@: pd); size_t: off; size
         return: 0
     # A written form's definition has its own row: this occurrence reads as the Structure written there, by its schema.
     if: occurrence >= 0 && c.lm_compiler_written_definition_node((cast: (const: c.LmP0Node@) head)) != 0
-        if: lm_compiler_node_seg_resolve(mi, (cast: (const: char@) head\as\frame\head\data), 0U, head\as\frame\head\length, 0, slot, kind, ent, field_own, node_ns, host, scope) = 0 && \slot >= 0
+        vh3 := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(head)))
+        if: lm_compiler_node_seg_resolve(mi, (cast: (const: char@) vh3\data), 0U, vh3\length, 0, slot, kind, ent, field_own, node_ns, host, scope) = 0 && \slot >= 0
             return: 0
         ---
     ---
@@ -3909,7 +3915,7 @@ fn: lm_compiler_unit_defines_struct (const: (c.LmP0Text@: t); const: (c.LmP0Node
         return: (cast: (int) (0))
     f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (cur_unit_cell[0]\first_field)))
     while: f != 0 && f\value != stop
-        if: f\value != 0 && f\value\kind = c.LM_P0_NODE_FRAME && f\value\as != 0 && f\value\as\frame != 0 && f\value\as\frame\head != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (f\value\as\frame\head)), t) != 0 && lm_compiler_unit_role((cast: (const: c.LmP0Node@) (f\value))) = 5
+        if: f\value != 0 && f\value\kind = c.LM_P0_NODE_FRAME && f\value\as != 0 && f\value\as\frame != 0 && c.lm_compiler_decl_head_name(f\value) != 0 && c.lm_compiler_text_same((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_head_name(f\value))), t) != 0 && lm_compiler_unit_role((cast: (const: c.LmP0Node@) (f\value))) = 5
             return: (cast: (int) (1))
         f := c.lm_compiler_next_active((cast: (c.LmP0Field@) (f\next)))
     ---
@@ -4218,7 +4224,7 @@ fn: lm_compiler_head_expression (const: (c.LmP0Node@: stmt); int@: status) c.L2H
     \status := 1
     if: stmt = 0 || stmt\kind != c.LM_P0_NODE_FRAME || stmt\as = 0 || stmt\as\frame = 0
         return: (cast: (c.L2HeadExpression@) (0))
-    head := stmt\as\frame\head
+    head := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(stmt)))
     if: head = 0 || head\data = 0 || head\length = 0U || (c.memchr(head\data, 91, head\length) = 0 && c.memchr(head\data, 92, head\length) = 0)
         return: (cast: (c.L2HeadExpression@) (0))
     while: expression != 0
@@ -4554,7 +4560,7 @@ fn: lm_compiler_node_role (const: (c.LmP0Node@: source_node); int: mi) int
     int: formal
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_FRAME || source_node\as = 0 || source_node\as\frame = 0
         return: (cast: (int) (0))
-    head := source_node\as\frame\head
+    head := (cast: (c.LmP0Text@) (c.lm_compiler_decl_head_name(source_node)))
     site := lm_compiler_application_site_find(source_node, mi)
     if: site != 0 && (site\signature >= 0 || site\held >= 0)
         return: (cast: (int) (0))
@@ -4568,7 +4574,7 @@ fn: lm_compiler_node_role (const: (c.LmP0Node@: source_node); int: mi) int
         return: (cast: (int) (5))
     if: lm_compiler_external_head(head, mi) != 0
         return: (cast: (int) (3))
-    if: c.lm_compiler_ret_type_word(head, 0, 0, @ numeric_type) = 0 && numeric_type != 8 && c.lm_compiler_prim_code_name(numeric_type) != 0
+    if: c.lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(source_node))), 0, 0, @ numeric_type) = 0 && numeric_type != 8 && c.lm_compiler_prim_code_name(numeric_type) != 0
         return: 6
     return: (cast: (int) (0))
 end: lm_compiler_node_role
@@ -5074,7 +5080,7 @@ end: lm_compiler_mad_held_value_ty
 
 # Original: l2src/l2trans.lm1:54306
 fn: lm_compiler_qual_value_app (const: (c.LmP0Node@: source_node)) int
-    if: source_node = 0 || c.lm_compiler_qual_word(c.lm_compiler_app_head(source_node)) = 0
+    if: source_node = 0 || c.lm_compiler_qual_word(c.lm_compiler_app_type_word(source_node)) = 0
         return: (cast: (int) (0))
     return: (cast: (int) ((cast: (int) (lm_compiler_merge_frame_in(c.lm_compiler_merge_host(source_node)) != 0))))
 end: lm_compiler_qual_value_app
@@ -5118,7 +5124,7 @@ fn: lm_compiler_merge_frame_in (const: (c.LmP0Node@: host)) c.LmP0Node@
     # route builds them (l2_merge_typed_decl's one-field Structures), merges them into the N-field construction, copies
     # it under the profile, preflights and seals it as it does a merge result (the construction had no identity
     # before).  A name, a call or a path there is an EXISTING value, not this (RuntimeImmutable, Q3).
-    if: c.lm_compiler_qual_word((cast: (const: c.LmP0Text@) (host\as\frame\head))) != 0 && lm_compiler_construction_actuals((cast: (const: c.LmP0Structure@) (host\as\frame\body))) != 0
+    if: c.lm_compiler_qual_word((cast: (const: c.LmP0Text@) (c.lm_compiler_decl_type_word(host)))) != 0 && lm_compiler_construction_actuals((cast: (const: c.LmP0Structure@) (host\as\frame\body))) != 0
         return: (cast: (c.LmP0Node@) ((cast: (c.LmP0Node@) host)))
     return: (cast: (c.LmP0Node@) (0))
 end: lm_compiler_merge_frame_in
@@ -5534,9 +5540,9 @@ fn: lm_compiler_primary_numeric_receiver (c.L2ValueSpan@: value; int@: type; c.L
     if: value = 0 || value\node = 0 || value\node\kind != c.LM_P0_NODE_FRAME || value\node\as = 0 || type = 0 || operand = 0
         return: 1
     frame := value\node\as\frame
-    if: frame = 0 || frame\head = 0 || frame\body = 0 || frame\trailer != 0 || frame\body\trailer != 0
+    if: frame = 0 || c.lm_compiler_frame_head_name(frame) = 0 || frame\body = 0 || frame\trailer != 0 || frame\body\trailer != 0
         return: 1
-    if: c.lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) frame\head), 0, 0, type) != 0 || type[0] = 8 || c.lm_compiler_prim_code_name(type[0]) = 0
+    if: c.lm_compiler_ret_type_word((cast: (const: c.LmP0Text@) c.lm_compiler_frame_type_word(frame)), 0, 0, type) != 0 || type[0] = 8 || c.lm_compiler_prim_code_name(type[0]) = 0
         return: 1
     if: c.lm_compiler_primary_slice(value, 0, -1, operand) != 0 || operand\count < 1
         return: 1

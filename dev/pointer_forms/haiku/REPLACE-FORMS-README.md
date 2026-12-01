@@ -1,127 +1,138 @@
 # REPLACE-FORMS: the phase-B mass replacement, dry run (haiku, 1 Dec 2026)
 
-Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus), with Opus's decisions 0 to 4 (section 3) and the
-mechanical pass to derive the type list from the declarations (section 4).
-Files here: `replace_forms.py` (the script), `REPLACE-FORMS-REPORT.md` (counts, samples, checks, the remaining
-capitalised words in its section 10), `REPLACE-FORMS-FLAGGED.tsv` (every flag, grouped by word),
-`REPLACE-FORMS-TYPES.tsv` (every concrete type word, with the source of each).
-The rules are the table in `DESIGN-POINTER-FORMS.md` section 3 (`dev/pointer_forms/opus/`), plus the decisions.
-Nothing in the tracked tree is changed: the script works on a dry copy in `build2/haiku-pf-dry/`, which
-`.gitignore` covers (`/build2/`).
+Request: FABLE-OPUS-POINTER-FORMS-20261201-01, phase B (Opus), with Opus's decisions 0 to 4 and the decisions (a) to (e)
+of 1 Dec 2026 (section 2). Source: `main` as read by the script (the commit is in the report's header line).
 
-## 1. The rules
+## Files
 
-A line changes only when every type word it names is on the concrete list (section 4). Any other word is a flag
-(section 5) and is not changed. Changes are made to a fixpoint on each code span, so a conversion can make the next
-form convertible (`@: p void c.LmxArena 0` gives R9, then R5). The second run finds nothing.
+- `replace_forms.py`: the script. `--selftest` runs 67 fixtures. The default run rebuilds a dry copy in
+  `build2/haiku-pf-dry` (not versioned) and writes the reports here.
+- `REPLACE-FORMS-REPORT.md`: counts per rule and per folder, flags by class, kept forms, the remaining capitalised
+  words (section 10), idempotence.
+- `REPLACE-FORMS-FLAGGED.tsv`: every flag by class and word, with the first place it occurs (path and line number).
+- `REPLACE-FORMS-TYPES.tsv`: every concrete type word with its source; the one removed name; the per-file decisions.
+- `CAPWORD-DECISIONS.tsv`: decision (c), one row per file and word: the decision, the number of flagged uses, the
+  basis, and the line numbers of the declaration, the first use and a comment.
 
-| rule | change | counts (lines; applications) | from |
-|---|---|---:|---|
-| R1 | `T@: name v` -> `@T: name v`; `T@@: name v` -> `@@T: name v` | 20536; 27986 | design row 1 |
-| R2 | `(cast: (T@) x)` -> `(cast: (@T) x)`; also `(const: T@)` inside a cast | 16227; 17971 | design row 2 |
-| R2b | `(cast: (@: T) x)` -> `(cast: (@T) x)`; `(@: void)` -> `(@)`; `(@@: T)` -> `(@@T)` | 937; 1178 | decision 1 |
-| R3 | `sizeof(T@)` -> `sizeof(@T)` (after A1) | 263; 264 | design row 3 |
-| R4 | result `T@` -> `@T` at paren depth 0 of a `fn:`/`sub:` head (after A1) | 695; 695 | design row 4; decision 3 |
-| R5 | `@: name T v` -> `@T: name v` (a value follows) | 1908; 1908 | design row 5 |
-| R6 | `@: name T` -> `@T: name` (statement end) | 101; 101 | design row 6 |
-| R7 | formal `(@: p T)` -> `(@T: p)` (inside a group; `)` or `;` follows) | 648; 1168 | design row 7; decision 3 |
-| R8 | result `@: T` -> `@T` at paren depth 0 of a head (`@: void` -> `@`) | 401; 401 | design row 8; decision 1 |
-| R9 | `@: name void v` -> `@: name v` | 1614; 1684 | design row 9 |
-| R10 | no grouped base: `(T)@@: n` -> `@@T: n`; `(T)[]: n` -> `[]T: n`; `@(T)` -> `@T`; `[](T)` -> `[]T`; `@(void)` -> `@` | 27; 27 | decision 0 |
-| R11 | a group holding a type and a name: `@(T n)` -> `@T: n`; `[](T n)` -> `[]T: n` | 70; 77 | decision 0 |
+The withdrawn spellings are not written in these files (Opus, 1 Dec). A line is identified by its path and line
+number; its text is in `main` at that path. The rules below describe each withdrawn form in words and show the norm
+form it becomes.
 
-R10 and R11 implement the author's order that there is no grouped form after a prefix. A group is kept only when it
-holds a rank or depth (digits or arithmetic: `[](2)`, `[](1 + 1)`), a size word (`N`, `sizes`, from
-TYPE_DECLARATION_FORMS section 6), or a path (`@(A\x)`, the address of a value).
+## 1. Rules
 
-## 2. Scope
+Counts are lines changed; applications are rule firings (the same line can fire more than one rule).
 
-- In scope: the 3653 tracked `.lm2` and `.lm3` files of `main` (the commit is in the report), including the
-  `fn:`/`sub:` heads (decision 3). Only the `fn:`/`sub:` keyword and the names are outside the rewriting.
-- Excluded:
-  - `dev/` (decision 4; no live overlay folder exists in the tracked tree, and the script refuses to run if one
-    appears);
-  - `docs/` (documents; the specification examples go through their registrars);
-  - `tests/doc_examples/`, `tests/spec_revision_examples/`, `tests/draft_examples/` (derived from `docs/`, through
-    their registrars);
-  - `steps/handoff/` (frozen hand-over snapshots; a change would falsify their checksums);
-  - paths with `history` in the name (67 files).
-- Held, not changed: the `c.array` lines (21 lines; decided after the inventory, per Fable 3). The only held form.
-- `.lm1` files are not in scope (phase D).
+| rule | converts (in words) | becomes (norm form) | lines; applications |
+|---|---|---|---:|
+| R1 | a mark after the type name of a declaration | `@T: name v`, `@@T: name v` | 20536; 27986 |
+| R2 | a mark after a type inside a cast | `(cast: (@T) x)`, also inside a constant cast | 16227; 17971 |
+| R2b | two-argument cast with a type, a void or a double mark | `(cast: (@T) x)`, `(cast: (@) x)`, `(cast: (@@T) x)` | 937; 1178 |
+| R3 | a mark inside sizeof | `sizeof(@T)` | 263; 264 |
+| R4 | a mark on a result type at depth 0 of a fn: or sub: head | `@T` | 695; 695 |
+| R5 | a type after the name, a value follows | `@T: name v` | 2001; 2001 |
+| R6 | a type after the name, statement end | `@T: name` | 131; 131 |
+| R7 | a formal with a type after the name | `(@T: p)` | 723; 1245 |
+| R8 | a result type at depth 0 of a head | `@T`; void gives `@` | 395; 395 |
+| R9 | void after the name | `@: name v` | 1614; 1684 |
+| R10 | a grouped base: a type in parentheses before a mark, or in a group after a prefix | `@@T: n`, `[]T: n`, `@T`, `[]T`, `@` | 19; 19 |
+| R11 | a group after a prefix holding a type and a name | `@T: n`, `[]T: n` | 68; 73 |
+| R12 | a type before the name, single mark | `@T: name v` | 197; 304 |
+| R12v | void before the name, single mark | `@: name v` | 18; 18 |
+| R5d | R5 for a double mark | `@@T: name v` | 167; 167 |
+| R6d | R6 for a double mark | `@@T: name` | 0; 0 |
+| R7d | R7 for a double mark | `(@@T: p)` | 45; 50 |
+| R9d | R9 for a double mark | `@@: name v` | 275; 295 |
+| R12d | a type before the name, double mark | `@@T: name v` | 15; 15 |
+| R12dv | void before the name, double mark | `@@: name v` | 2; 2 |
+| R12tv | void before the name, triple mark | `@@@: name` | 0; 0 |
 
-## 3. The decisions and how each is implemented
+A group after a prefix is kept only as a count: rank or depth digits or arithmetic (`[](2)T`, `@(3)T`), a size word
+(`[](N)T`, `[](sizes)T`), or one address path. Kept forms are counted in the report (section 4): 1017 value expressions
+after a name, 252 lowercase values, 107 role words (value, Model, Resource), 6 rank or depth groups, 4 size groups.
 
-- 0. No grouped base: R10 and R11; the catch-all flag reports every other group after a prefix (71 occurrences).
-- 1. Two-argument casts and results are withdrawn: R2b and R8 convert the type words on the list; the rest stay
-  flagged (16 casts, 12 results).
-- 2. Lowercase words after a name are values and stay (180 kept). A capitalised word on the list is a type and
-  converts; a capitalised word off the list stays flagged (244 after the name, 132 as a name first).
-- 3. Heads are in scope: R4, R7 and R8 apply in them (6448 head lines changed).
-- 4. `dev/` is out.
+Value after a removed void: a word after a removed void type is a value. It is held out of the type rules while its
+line is rewritten, so the next pass does not read it as a type (rules R9, R12v and their double forms).
 
-## 4. The lists (concrete type words), derived from the declarations
+## 2. The decisions of 1 Dec and how each is implemented
 
-`REPLACE-FORMS-TYPES.tsv` names the source of each word. The four sources, all read from `main` by the script:
+- (a) A type before the name, the type on the list: R12. Void before the name: R12v (the void is dropped; the value
+  after the name is held from the type rules).
+- (b) Double mark: a type before the name, the type on the list: R12d; void before the name: R12dv; void after the name:
+  R9d; triple mark with void before the name: R12tv (`@@@: name`). For a type after the name of a double mark, the rules
+  of the single mark are applied (R5d, R6d, R7d); this is my reading of (b) and needs Opus's confirmation (section 7).
+- (c) Capitalised words after a single name: per-file decisions in `CAPWORD-DECISIONS.tsv`. 141 (file, word) pairs in
+  92 files, all decided as types. Evidence: 62 formal types (a formal holds no value), 47 types before a value, 32
+  type-only declarations. 137 of the 141 have a declaration line for the word in their file. 4 do not (`Missing`,
+  section 7). A decided word is a type in its own file only; the script adds it while that file is
+  rewritten, and its other uses in that file follow the same rules.
+- (d) A name that the in-scope sources call as a function is not a type. One name is removed this way: `c.CloseHandle`
+  (its calls stay values). The rule is general, so the table records any further removal.
+- (e) Converted output never contains a group after a prefix that is not a count. The check counts balanced
+  parentheses, so nested groups are caught. A line whose converted form would keep such a group is left unchanged and
+  flagged (23 lines).
 
-1. the 33 profile rows of `selfbuild/src/l2src/primitive.lm2` (`None` and `void` excluded);
-2. the kernel's C struct names: the `struct: NAME` forms of the L1 headers (`l1src/*.h`, `l2src/*.h.lm1`, for
-   example `LmxArena`) and the C `typedef struct` names, with their `c.` forms;
-3. the kernel L2 sources (`selfbuild/src/*.lm2`): the postfix type positions (`T@`), the declaration heads with a
-   `c.X` type (`c.LmxArena: a`), and the `c.sizeof(c.X)` arguments;
-4. the declaration heads of every in-scope L2 source: `T: name` and `T@: name` (the head is followed by a name), with
-   `T` capitalised or `c.X` with a capital after the `c.`. These are the types the sources declare (for example
-   `MainLetter: m`). Excluded: the role words; a head followed by `.` (a C call in colon syntax, `c.fprintf: c.stderr`);
-   lowercase heads (`got:`, `class:`, `count:` are fields, keywords or table columns); and `Name: (...)`, which is a
-   constructor call, not a declaration (the head needs a name after the colon).
+## 3. Lists (concrete type words)
 
-Role words, kept after a name: `value`, `Model`, `Resource` (TYPE_DECLARATION_FORMS section 3). `Model` and `Resource`
-count as types inside a group, a cast or a result (R10, R2b, R8), because the norm writes `@Model:`.
+The list is derived from the declarations, as before: the profile rows; the kernel's C struct names from the L1 headers;
+the kernel L2 postfix type positions, declaration heads with a `c.X` type, and `c.sizeof` arguments; the declaration
+heads `T: name` of the in-scope L2 sources (capitalised, or `c.X`). Role words (value, Model, Resource) are kept.
+A name the sources call as a function is removed (d). The per-file decisions (c) are added only in their file.
+`REPLACE-FORMS-TYPES.tsv` gives the source of each word.
 
-The list has 452 lines in `REPLACE-FORMS-TYPES.tsv` (header and roles included). One example of how a probe adds a
-type: `c.CloseHandle` is declared once in a probe file (`steps/witnesses/.../door_probe.lm2`), and it is a function in
-the kernel; its calls `c.CloseHandle(...)` stay values (a call is kept), so the risk is small, but it is a question.
+## 4. Flags (not changed; a person decides)
 
-## 5. Flags (not changed; a person decides)
+Occurrences and distinct words, from `REPLACE-FORMS-FLAGGED.tsv`.
 
-Counts by class from the report's section 3 (the run on the current `main`).
-
-| reason | occurrences | what decides it |
+| class | occurrences; words | decides it |
 |---|---:|---|
-| double prefix `@@: T` with a type | 538 | a rule for `@@: T name` (not in the table; `@@: void` is most of them) |
-| type before the name `@: T name` | 341 | a rule for `@: T name` -> `@T: name` (not in the table; TYPE_DECLARATION_FORMS names it as a tail that needs migration) |
-| capitalised word after the name, not on the list | 244 | type or role (for example `Hw`, `ZeroX`, `Any`, `RefHolder`) |
-| capitalised name first (`@: Name word`) | 132 | type or role (for example `Hw`, `Hc`, `Hv`) |
-| group after or before a prefix, not on the list | 63 | a type to add, or a value (for example `c.L2TestAllocVTable av`, `Inner`) |
-| postfix type not on the list | 51 | a Structure or C type to add (its declaration is outside the sources) |
-| `c.X` word not on the list | 50 | the C type to add, or not a type (for example `c.LmxScalarType9`, `c.void`) |
-| triple prefix `@@@:` | 40 | a rule for three `@` (not in the table) |
-| 2-argument cast, word not on the list | 16 | a type to add (for example `c.LmxScalarType9`) |
-| result `@: W` in a head, word not on the list | 12 | a type to add, or not a type |
-| postfix in another context | 1 | the context |
+| a mark, three marks, on a type (not in the table) | 2141; 17 | question 1 |
+| capitalised word first, a name or a type? | 132; 25 | question 7 (`Hw` 65, `Hc` 12, `Hv` 9, `Hb` 7) |
+| group after or before a prefix, word not on the list | 78; 22 | a type to add, or a value (`c.L2TestAllocVTable` 28) |
+| `c.X` word not on the concrete list | 52; 12 | question 8 (`c.void` 19, `c.LmxScalarType9` 12) |
+| postfix type not on the concrete list | 51; 3 | question 6 (`c.void` 48, `c._Bool` 2) |
+| triple prefix (not in the table) | 40; 13 | question 1 |
+| line left unchanged: a non-count group would remain | 23; 1 | the group (e) |
+| type before the name, no name follows it | 19; 10 | a rule for a type alone (not in the table) |
+| two-argument cast, word not on the list | 16; 5 | a type to add (`c.LmxScalarType9`) |
+| result type in a head, word not on the list | 5; 3 | a type to add |
+| mark in another context (not in the table) | 1; 1 | the context |
 
-The capitalised words that remain are the real questions. Report section 10 lists them with their counts and the
-reasons, for example `Hw` (65), `ZeroX` (39), `c.LmxScalarType9` (23), `Any` (20), `Point` (20), `RefHolder` (17),
-`FullRead` (17), `c.L2TestAllocVTable` (14), `c.LmP0Text` (14), `RefBox` (13), `Hc` (12).
+Lines flagged: 1435 (report section 2).
 
-## 6. Kept by rule (not changed, not flagged)
+## 5. Remaining capitalised words
 
-- an untyped reference `@: name` or `@@: name` (3225);
-- a value expression after the name: a call, a path or an index (972);
-- a lowercase word after the name, a value (180);
-- a role word (`Model`, `Resource`, `value`; 108);
-- rank or depth digits in a group (6); size words (4).
+Report section 10 lists them with their counts: `Hw` 65, `c.L2TestAllocVTable` 28, `c.LmxScalarType9` 23, `Hc` 12, `R` 10,
+`Hv` 9, `Hb` 7, `Hp` 5, `c.LmxScalarType31` 4, `c.Member139Steps` 4, `Hf` 4, and more.
 
-## 7. Checks
+## 6. Checks
 
+- Self-test: 67 fixtures, 0 failures (the void protection, the double mark, the nested group, the flag labels).
 - Idempotence: the second run changes 0 lines in 0 files (report section 8).
-- Self-test: 50 fixtures; each rule, the fixpoint case, the head cases, the flags, the kept forms, and each
-  fixture's output checked again (`--selftest`).
-- Group check on the converted copy: every prefix group left in code is a flagged word, a path, a rank or a size.
-- Declaration-head derivation: checked by the sources of the added words (section 4): the C functions written in
-  colon syntax (`c.fprintf`, `c.fputs`, `c.puts`, `c.setvbuf`), the keyword `c.struct` and the lowercase C types were
-  found in call or keyword position and excluded.
-- Inventory B: its prefix-group rows (`other/ptr-group-noncount-decl`, 2 rows; `arr/bare-colon-type-decl`, 1 row) are
-  non-count groups, withdrawn under R10 and R11. The inventory counts are not regenerated.
+- Converted output: 0 of the 35484 changed lines keeps a group after a prefix that is not a count (checked by reading
+  the changed lines of the run back).
+- Groups still in the converted files on unchanged, flagged lines: 60.
+- Decisions file: 141 rows, 92 files, all `type`; each row names its declaration and first use by line number.
+- Not run: the build and the byte-equality check. They come after phase A, when the tools accept the new forms.
+
+## 7. Questions for Opus
+
+1. A mark on a type with three marks (2141 occurrences, 17 words, mostly the kernel's `c.LmP0Node`): the table has no
+   row. Does the norm have a three-mark form? If yes, R1 extends to three marks; if not, these stay flagged.
+2. The double-mark rules R5d, R6d, R7d and R9d apply the single-mark rules to a double mark (a type after the name, and
+   void after the name). I read (b) that way. Confirm, or name the rule.
+3. Scope: 43 of the 92 decided files (62 of the 141 pairs) are archived witness programs under `steps/witnesses`. They
+   are converted in this run. Confirm they are in scope; otherwise their pairs become `kept`.
+4. `Missing`: four files under `selfbuild/tests/graph` use it as the type of a reference (in a formal or a type-only
+   declaration) and do not declare it in the file. Confirm that it is a type declared elsewhere; otherwise it is a value
+   and its four pairs stay.
+5. Model declarations: some test models are declared as a root untyped reference holding a group (for example `Any`
+   and `Mark`, `Empty`, `Fielded`). The converted formals name them as types. Does the new norm declare models this way?
+   If not, these files need a model rule.
+6. `c.void` (48 postfix, 17 `c.X`, 2 results): the C door's void. Is it the universal base (as `void` is), or a type?
+7. Capitalised word first (132; `Hw` 65): a name before the type or the type's role? Decide the rule, or accept them as
+   flagged.
+8. `c.X` words not on the list (`c.LmxScalarType9` and others): they are declared outside the in-scope sources. Decide
+   whether they are types.
 
 ## 8. How to run
 
@@ -131,13 +142,6 @@ python -I dev/pointer_forms/haiku/replace_forms.py      # rebuilds build2/haiku-
 ```
 
 The script reads the tracked files of `main` through `git cat-file`; the working tree does not change its result.
-Writes go only to `build2/haiku-pf-dry` (removed and rebuilt each run; refused if it is elsewhere), to
-`dev/pointer_forms/` and to `build2/haiku-pf-lines.tsv` (every changed and flagged line, not versioned).
-
-## 9. Not done here
-
-- No build. The byte-equality check of the generated C and of the prints comes after phase A, when the tools accept
-  the new forms.
-- The flags need the person's decisions (sections 5 and report section 10). Each decision that adds a word to the list
-  is a rerun. The two rule questions (`@@: T name`, `@: T name`) are for Opus.
-- The published tree (after L1.3 and phase A are merged into selfbuild) is the real input; this run is on `main`.
+Writes go only to `build2/haiku-pf-dry` (removed and rebuilt each run), to `dev/pointer_forms/haiku/` (the reports),
+and to `build2/haiku-pf-lines.tsv` (every changed and flagged line; not versioned, and it contains the text of the
+lines, so it is not committed).

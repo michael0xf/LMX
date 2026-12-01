@@ -1,0 +1,142 @@
+path	word	decision	flagged_uses	basis	declaration_line	first_flagged_line	comment_line
+selfbuild/tests/dyn/callable_place_fields.lm2	Callables	type	2	formal type (a formal holds no value); declared in the file	3	69	
+selfbuild/tests/dyn/code_write_words.lm2	S1	type	1	type before a value; declared in the file	36	79	69
+selfbuild/tests/dyn/held_structure_places.lm2	Node	type	2	type before a value; declared in the file	30	35	
+selfbuild/tests/dyn/held_structure_places.lm2	LinkCode	type	1	type-only declaration (no value follows); declared in the file	33	45	
+selfbuild/tests/dyn/immutable_reached_write.lm2	OnlyWrites	type	1	type-only declaration (no value follows); declared in the file	129	158	
+selfbuild/tests/dyn/immutable_reached_write.lm2	WritesC	type	1	type-only declaration (no value follows); declared in the file	135	159	
+selfbuild/tests/dyn/immutable_reached_write.lm2	WritesSlot	type	1	type-only declaration (no value follows); declared in the file	149	160	
+selfbuild/tests/dyn/immutable_reached_write.lm2	Data	type	3	formal type (a formal holds no value); declared in the file	117	176	
+selfbuild/tests/dyn/immutable_reached_write.lm2	SlotData	type	1	formal type (a formal holds no value); declared in the file	141	200	
+selfbuild/tests/dyn/map_chain.lm2	I	type	1	formal type (a formal holds no value); declared in the file	7	98	
+selfbuild/tests/dyn/map_chain.lm2	Far	type	2	type before a value; declared in the file	19	114	
+selfbuild/tests/dyn/source_occurrences.lm2	N	type	2	formal type (a formal holds no value); declared in the file	99	102	3
+selfbuild/tests/dyn/source_occurrences.lm2	Empty	type	6	type before a value; declared in the file	58	117	
+selfbuild/tests/dyn/source_occurrences.lm2	HeldTwo	type	1	type before a value; declared in the file	126	135	
+selfbuild/tests/dyn/source_occurrences.lm2	ReqNested	type	1	formal type (a formal holds no value); declared in the file	148	153	
+selfbuild/tests/dyn/source_occurrences.lm2	Note1	type	1	type before a value; declared in the file	35	318	
+selfbuild/tests/dyn/source_occurrences.lm2	Note2	type	1	type before a value; declared in the file	38	322	
+selfbuild/tests/dyn/source_occurrences.lm2	Branch	type	2	type before a value; declared in the file	42	326	
+selfbuild/tests/dyn/split_selected_code.lm2	Second	type	1	type-only declaration (no value follows); declared in the file	7	23	
+selfbuild/tests/dyn/struct_call_selected.lm2	Second	type	1	type-only declaration (no value follows); declared in the file	13	28	
+selfbuild/tests/dyn/structure_path_write.lm2	BoxFormal	type	1	formal type (a formal holds no value); declared in the file	21	60	
+selfbuild/tests/dyn/structure_path_write.lm2	Second	type	1	type before a value; declared in the file	34	69	
+selfbuild/tests/dyn/structure_path_write.lm2	Empty	type	1	formal type (a formal holds no value); declared in the file	46	99	
+selfbuild/tests/dyn/structure_slot_write.lm2	Inner2	type	2	type-only declaration (no value follows); declared in the file	35	41	
+selfbuild/tests/dyn/structure_slot_write.lm2	AltRead	type	3	formal type (a formal holds no value); declared in the file	92	117	
+selfbuild/tests/dyn/structure_slot_write.lm2	FullRead	type	4	formal type (a formal holds no value); declared in the file	136	148	
+selfbuild/tests/dyn/structure_slot_write.lm2	TwoRead	type	1	formal type (a formal holds no value); declared in the file	198	207	
+selfbuild/tests/dyn/structure_slot_write.lm2	NullBox	type	1	formal type (a formal holds no value); declared in the file	216	221	
+selfbuild/tests/dyn/structure_slot_write.lm2	RefBox	type	2	type before a value; declared in the file	278	283	
+selfbuild/tests/dyn/structure_slot_write.lm2	RefHolder	type	4	formal type (a formal holds no value); declared in the file	282	298	
+selfbuild/tests/dyn/unary_data_selection.lm2	NoData	type	2	type-only declaration (no value follows); declared in the file	5	34	
+selfbuild/tests/dyn/unary_data_selection.lm2	FreeOnly	type	1	type-only declaration (no value follows); declared in the file	8	51	
+selfbuild/tests/dyn/written_form.lm2	Formed	type	2	formal type (a formal holds no value); declared in the file	103	112	
+selfbuild/tests/dyn/written_form.lm2	Has	type	1	formal type (a formal holds no value); declared in the file	193	196	
+selfbuild/tests/dyn/written_form.lm2	OccNothing	type	1	type before a value; declared in the file	327	330	
+selfbuild/tests/dyn/written_form.lm2	OccModel	type	1	formal type (a formal holds no value); declared in the file	314	338	
+selfbuild/tests/dyn/written_form.lm2	OccRead	type	1	type before a value; declared in the file	318	343	
+selfbuild/tests/dyn/written_path_form.lm2	Read	type	1	type before a value; declared in the file	6	19	
+selfbuild/tests/graph/bind_place_chain_reference_pass.lm3	Mark	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/construction_shape_path_group.lm3	Empty	type	1	formal type (a formal holds no value); declared in the file	6	10	
+selfbuild/tests/graph/declared_model_interface.lm3	FactModel	type	1	type before a value; declared in the file	6	6	
+selfbuild/tests/graph/declared_model_missing.lm3	FactModel	type	1	type before a value; declared in the file	2	4	
+selfbuild/tests/graph/declarg_a03c_absent_computed_alone.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a03c_absent_computed_then_positional.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a03c_then_named_own_position.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a03m_absent_literal_alone.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a03m_absent_literal_then_positional.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a03n_literal_and_computed_forms_same_kind.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	12	13	
+selfbuild/tests/graph/declarg_a03r_reference_declaration_absent_name.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a05c_outer_named_computed.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a05m_outer_named_literal.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	7	8	
+selfbuild/tests/graph/declarg_a07c_form_after_off_position.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_a08c_reversed_with_form.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	11	12	
+selfbuild/tests/graph/declarg_no_position_left.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	12	13	
+selfbuild/tests/graph/declarg_outer_name_literal_length.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	14	15	
+selfbuild/tests/graph/declarg_outer_name_same_inner.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	13	14	
+selfbuild/tests/graph/declarg_same_name_by_position.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	13	14	
+selfbuild/tests/graph/declarg_same_name_then_positional.lm3	Any	type	1	formal type (a formal holds no value); declared in the file	13	14	
+selfbuild/tests/graph/declsel_both_readings.lm2	Any	type	2	formal type (a formal holds no value); declared in the file	12	13	5
+selfbuild/tests/graph/declsel_c02.lm3	C	type	1	type-only declaration (no value follows); declared in the file	12	12	
+selfbuild/tests/graph/declsel_c03.lm3	C	type	1	type-only declaration (no value follows); declared in the file	9	9	
+selfbuild/tests/graph/declsel_t05.lm3	M1	type	1	formal type (a formal holds no value); declared in the file	12	14	
+selfbuild/tests/graph/declsel_t06.lm3	M1	type	1	formal type (a formal holds no value); declared in the file	9	11	
+selfbuild/tests/graph/deferred_numeric_type_refused.lm3	Target	type	1	type-only declaration (no value follows); declared in the file	19	22	4
+selfbuild/tests/graph/deferred_reference_places.lm3	Missing	type	1	type-only declaration (no value follows)		43	
+selfbuild/tests/graph/deferred_reference_places.lm3	Target	type	1	type-only declaration (no value follows); declared in the file	39	48	
+selfbuild/tests/graph/deferred_reference_read_refused.lm3	Missing	type	1	type-only declaration (no value follows)		10	
+selfbuild/tests/graph/frame_computed_description.lm3	Observed	type	1	type-only declaration (no value follows); declared in the file	11	22	
+selfbuild/tests/graph/nested_expressions.lm3	Flat	type	1	formal type (a formal holds no value); declared in the file	27	38	2
+selfbuild/tests/graph/physical_reference_int_refused.lm3	Missing	type	1	type-only declaration (no value follows)		21	
+selfbuild/tests/graph/place_reference_launch.lm3	Add	type	1	type-only declaration (no value follows); declared in the file	7	12	
+selfbuild/tests/graph/received_structure_values.lm3	Missing	type	1	formal type (a formal holds no value)		22	
+selfbuild/tests/graph/receiving_group_roles.lm2	Any	type	2	formal type (a formal holds no value); declared in the file	20	21	26
+selfbuild/tests/graph/receiving_group_roles.lm2	Fielded	type	1	formal type (a formal holds no value); declared in the file	28	29	25
+selfbuild/tests/lib/lib_m.lm2	Node	type	1	type before a value; declared in the file	6	13	2
+selfbuild/tests/lib/lib_owner.lm2	LibC	type	1	type before a value; declared in the file	35	83	9
+selfbuild/tests/lib/lib_owner.lm2	LibM	type	4	type before a value; declared in the file	68	90	
+selfbuild/tests/lib/lib_owner.lm2	LibA	type	2	type before a value; declared in the file	27	125	
+selfbuild/tests/lib/lib_owner.lm2	LibB	type	1	type before a value; declared in the file	31	127	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	Inner2	type	2	type-only declaration (no value follows); declared in the file	35	41	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	AltRead	type	3	formal type (a formal holds no value); declared in the file	92	117	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	FullRead	type	4	formal type (a formal holds no value); declared in the file	136	148	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	TwoRead	type	1	formal type (a formal holds no value); declared in the file	198	207	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	NullBox	type	1	formal type (a formal holds no value); declared in the file	216	221	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	RefBox	type	2	type before a value; declared in the file	278	283	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2	RefHolder	type	4	formal type (a formal holds no value); declared in the file	282	298	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2	Formed	type	2	formal type (a formal holds no value); declared in the file	103	112	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2	Has	type	1	formal type (a formal holds no value); declared in the file	193	196	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2	OccNothing	type	1	type before a value; declared in the file	327	330	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2	OccModel	type	1	formal type (a formal holds no value); declared in the file	314	338	
+steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2	OccRead	type	1	type before a value; declared in the file	318	343	
+steps/witnesses/fix175-20261023/probes/bad_provider.lm2	LibA	type	1	type before a value; declared in the file	3	9	
+steps/witnesses/fix175-20261023/probes/probe_owner.lm2	LibR	type	1	type before a value; declared in the file	4	14	
+steps/witnesses/fix175-20261023/probes/probe_owner.lm2	LibD	type	1	type before a value; declared in the file	8	15	
+steps/witnesses/fix175-20261023/probes/probe_owner_d.lm2	LibD	type	1	type before a value; declared in the file	4	9	
+steps/witnesses/fix177-20261023/callable-neg-01/lib_m_calls_f.lm2	Node	type	1	type before a value; declared in the file	6	13	2
+steps/witnesses/fix264-20261103/records/probe-split_selected_code.lm2	Second	type	1	type-only declaration (no value follows); declared in the file	6	21	
+steps/witnesses/fix275-20261103/records/cold-tp137/tests/dyn/probe275_f7.lm2	Inner2	type	1	type before a value; declared in the file	2	8	
+steps/witnesses/fix276-20261104/records/cold-tp138/tests/dyn/p276j_chain.lm2	I	type	1	formal type (a formal holds no value); declared in the file	1	24	
+steps/witnesses/fix276-20261104/records/cold-tp138/tests/dyn/p276j_chain.lm2	Far	type	2	type before a value; declared in the file	13	40	
+steps/witnesses/fix278-20261104/records/cold-tp140/tests/dyn/p278k_s_index2.lm2	Empty	type	1	type before a value; declared in the file	6	13	
+steps/witnesses/fix278-20261104/records/cold-tp140/tests/dyn/p278n_nested_bodies.lm2	Has	type	1	formal type (a formal holds no value); declared in the file	22	25	
+steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279b_free2.lm2	Two	type	2	formal type (a formal holds no value); declared in the file	6	23	
+steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279k_model2.lm2	Two	type	1	formal type (a formal holds no value); declared in the file	2	9	
+steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279k_model_full.lm2	Two	type	2	formal type (a formal holds no value); declared in the file	2	9	
+steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280b_nested.lm2	AltRead	type	2	formal type (a formal holds no value); declared in the file	2	23	
+steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280d_full.lm2	FullRead	type	3	formal type (a formal holds no value); declared in the file	5	17	
+steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280f_nullcall.lm2	NullBox	type	1	formal type (a formal holds no value); declared in the file	5	14	
+steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280h_below.lm2	BelowD	type	1	type before a value; declared in the file	46	53	
+steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280i_refstatic.lm2	RefBox	type	1	type before a value; declared in the file	2	7	
+steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280j_reffree.lm2	RefBox	type	1	type before a value; declared in the file	2	7	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281a_letter.lm2	RefBox	type	1	type before a value; declared in the file	2	7	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281b_forms.lm2	RefBox	type	2	type before a value; declared in the file	2	7	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281b_forms.lm2	OnlyQ	type	2	type before a value; declared in the file	14	26	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281d_stages.lm2	RefBox	type	1	type before a value; declared in the file	2	7	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281d_stages.lm2	RefHolder	type	3	formal type (a formal holds no value); declared in the file	6	22	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281e_local.lm2	Alt	type	3	type before a value; declared in the file	2	18	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281f_ref_local.lm2	RefBox	type	2	type before a value; declared in the file	2	7	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281f_ref_local.lm2	RefHolder	type	6	type before a value; declared in the file	6	25	
+steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281g_refstatic.lm2	RefBox	type	1	type before a value; declared in the file	2	7	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ak_im_own.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	8	14	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283am_im_own_slot.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	10	13	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ap_own_slot_plain.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	10	13	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ar_im_own_char.lm2	WritesChar	type	1	type-only declaration (no value follows); declared in the file	8	14	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ar_im_own_char.lm2	Data	type	1	formal type (a formal holds no value); declared in the file	2	15	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283as_im_own_catch.lm2	WritesCatch	type	1	type-only declaration (no value follows); declared in the file	8	19	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283as_im_own_catch.lm2	Data	type	1	formal type (a formal holds no value); declared in the file	2	20	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283at_im_own_slot_var.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	12	20	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283au_im_catch_param.lm2	Takes	type	1	type-only declaration (no value follows); declared in the file	13	22	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283av_catch_param_plain.lm2	Takes	type	1	type-only declaration (no value follows); declared in the file	13	22	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283aw_im_catch_free.lm2	Takes	type	1	type-only declaration (no value follows); declared in the file	10	16	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ax_own_slot_var_plain.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	12	20	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ay_im_own_slot_top.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	13	21	
+steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283az_own_slot_top_plain.lm2	Code	type	1	type-only declaration (no value follows); declared in the file	13	21	
+steps/witnesses/m8-structure-values-20261113/structure-fields-program.lm2	Reader	type	1	formal type (a formal holds no value); declared in the file	2	7	
+steps/witnesses/m8-structure-values-20261113/structure-fields-program.lm2	Empty	type	1	formal type (a formal holds no value); declared in the file	4	9	
+steps/witnesses/used-scope-20261020/declared-result-model98.lm2	F	type	1	type before a value; declared in the file	3	41	
+steps/witnesses/used-scope-20261020/hidden-order.lm2	ModelA	type	1	type before a value; declared in the file	1	4	
+steps/witnesses/used-scope-20261020/hidden-order.lm2	ModelB	type	1	type before a value; declared in the file	2	5	
+steps/witnesses/used-scope-20261020/receiving-hidden-synthetic-used-views.lm2	Short	type	1	type before a value; declared in the file	4	20	
+steps/witnesses/used-scope-20261020/receiving165-letter-asserted.lm2	Long	type	1	type before a value; declared in the file	6	12	

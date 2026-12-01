@@ -106,7 +106,7 @@ fn: gm_var_chain (c.LmxGraph@: g) int
     ---
     if: copied != 0 && copied\parent != 0
         kept := c.lmx_graph_field(g, (cast: (@) copied\parent), field)
-    return: gm_report("var-copy-keeps-the-lexical-chain-of-a-reached-structure", (cast: (int) (status = 0 && c.lmx_graph_kind(g, held) = 6 && copied != inner && copied\parent != 0 && copied\parent != outer && kept != k && c.lmx_graph_int_value(g, kept, @ value) = 0 && value = 7 && inner\parent = outer && c.lmx_graph_target(g, c.lmx_graph_get_in(g, written, 0U)) = (cast: (@) inner))))
+    return: gm_report("var-copy-keeps-the-lexical-chain-of-a-reached-structure", (cast: (int) (status = 0 && c.lmx_graph_kind(g, held) = 10 && c.lmx_graph_reference_kind(g, held) = 6 && copied != inner && copied\parent != 0 && copied\parent != outer && kept != k && c.lmx_graph_int_value(g, kept, @ value) = 0 && value = 7 && inner\parent = outer && c.lmx_graph_target(g, c.lmx_graph_get_in(g, written, 0U)) = (cast: (@) inner))))
 end: gm_var_chain
 
 # A pointer leaf keeps its identity across writes; the construction map copies the leaf and its referent without aliasing the
@@ -316,9 +316,9 @@ fn: gm_method () int
         return: 1
     if: c.fputs("Point:\n    int: y 0\n    int: x 0\nend: Point\n\n", file) < 0
         return: 1
-    if: c.fputs("fn: take (@: p Point; int: q) int\n    return: p\\y * 10 + q\nend: take\n\n", file) < 0
+    if: c.fputs("fn: take (@Point: p; int: q) int\n    return: p\\y * 10 + q\nend: take\n\n", file) < 0
         return: 1
-    if: c.fputs("fn: take2 (@: p Point; int: q) int\n    return: p\\y * 10 + q\nend: take2\n", file) < 0 || c.fclose(file) != 0
+    if: c.fputs("fn: take2 (@Point: p; int: q) int\n    return: p\\y * 10 + q\nend: take2\n", file) < 0 || c.fclose(file) != 0
         return: 1
     status := c.lm_graph_build_file(g, "graph_mutation_witness.lm3", @ root)
     c.remove("graph_mutation_witness.lm3")
@@ -444,8 +444,8 @@ fn: gm_path_replace () int
     fails := fails + gm_report("int-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 0U) = x && c.lmx_graph_int_value(g, x, @ value) = 0 && value = 9)))
     status := c.lmx_graph_store_path_reference(g, source, 1U, (cast: (@) second))
     now := c.lmx_graph_get_in(g, source, 1U)
-    fails := fails + gm_report("reference-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != p && c.lmx_graph_target(g, now) = (cast: (@) second) && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
-    fails := fails + gm_report("reference-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 1U) = p && c.lmx_graph_target(g, p) = (cast: (@) first))))
+    fails := fails + gm_report("reference-path-write-writes-the-leaf-in-place", (cast: (int) (status = 0 && now = p && c.lmx_graph_target(g, now) = (cast: (@) second) && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
+    fails := fails + gm_report("reference-path-write-is-seen-by-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 1U) = p && c.lmx_graph_target(g, p) = (cast: (@) second))))
     status := c.lmx_graph_store_path_int(g, source, 2U, 4)
     now := c.lmx_graph_get_in(g, source, 2U)
     fails := fails + gm_report("place-without-value-path-write-replaces-the-fragment", (cast: (int) (status = 4 && now = u && gm_absent(g, now) != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_intern("u", 1U))))
@@ -469,7 +469,7 @@ fn: gm_path_replace () int
     fails := fails + gm_report("unchecked-int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now = x && c.lmx_graph_kind(g, now) = 10 && c.lmx_graph_int_value(g, now, @ value) = 0 && value = 11 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x) && c.lmx_graph_get_in(g, holder, 0U) = x)))
     status := c.lmx_graph_path_reference_store(g, source, 1U, 6, c.lmx_graph_int(g, 0))
     now := c.lmx_graph_get_in(g, source, 1U)
-    fails := fails + gm_report("unchecked-reference-path-write-takes-the-typed-null", (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 6 && c.lmx_arena_pointer_void_read(now) = 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
+    fails := fails + gm_report("unchecked-reference-path-write-takes-the-typed-null", (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 10 && c.lmx_graph_reference_kind(g, now) = 6 && c.lmx_graph_target(g, now) = 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
     # `S[n]` is the void* slot write: no former-slot, address or foreign test, and a signed index. A view whose data
     # is the second slot of holder's real backing writes the first at -1; the checked index write refuses -1.
     status := c.lmx_graph_slot_store(g, holder, 1U, (cast: (@) (@ value)))

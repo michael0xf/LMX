@@ -128,14 +128,18 @@ fn: glr_descriptions () int
                 align := abi\align
             if: glr_number(graph, description, 1U) != (cast: (int) size) || glr_number(graph, description, 2U) != (cast: (int) align)
                 return: 37
-            if: c.lmx_graph_count(description) != 6U || c.lmx_graph_count(absence) != 7U
+            # s5 (DESIGN-LEAF-WRITER 11.1): every description starts with the common head -- 0 the name, 1 the size, 2 the
+            # alignment, 3 the canonical description, 4 the payload kind (1 the value's bytes, 0 none for an absence). A row's
+            # description then has 5 its profile row number and 6 the profile row as data: seven fields; its description
+            # of absence also 7 the row description: eight.
+            if: c.lmx_graph_count(description) != 7U || c.lmx_graph_count(absence) != 8U
                 return: 38
-            if: glr_number(graph, description, 4U) != (cast: (int) row) || glr_number(graph, absence, 4U) != (cast: (int) row)
+            if: glr_number(graph, description, 5U) != (cast: (int) row) || glr_number(graph, absence, 5U) != (cast: (int) row)
                 return: 39
-            if: glr_number(graph, absence, 1U) != 0 || glr_number(graph, absence, 2U) != 1 || glr_field(graph, absence, 6U) != description
+            if: glr_number(graph, absence, 1U) != 0 || glr_number(graph, absence, 2U) != 1 || glr_field(graph, absence, 7U) != description || glr_number(graph, description, 4U) != (cast: (int) (size != 0U)) || glr_number(graph, absence, 4U) != 0
                 return: 40
-            # Field 5 is the profile row as data: its first cell is the row's name.
-            c.Lmx@: record glr_field(graph, description, 5U)
+            # Field 6 is the profile row as data: its first cell is the row's name.
+            c.Lmx@: record glr_field(graph, description, 6U)
             c.VoidArray@: text @ record\array
             if: c.strcmp((cast: (char@) text\data), glr_name(row)) != 0
                 return: 41

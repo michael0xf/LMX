@@ -16,7 +16,7 @@ switch; coding at the L1.3 freeze.
   `#explicit-copy` reading rule 4).
 - The norm gives `nil` three places: a declaration value (`int: x nil` = `int: x`), `nil: T` as a typed absence value
   (it may fill a formal explicitly), and a comparison. It defines no assignment of `nil`: `a := nil` and
-  `S := nil` would make a present place absent -- in a graph field an absence record with storage, which never
+  `S\f := nil` would make a present place absent -- in a graph field an absence record with storage, which never
   exists in the graph -- so such an assignment is refused, as every ambiguity is (Opus, 1 December).
 
 ## 1. Sonnet: the word and the builder (graph side)

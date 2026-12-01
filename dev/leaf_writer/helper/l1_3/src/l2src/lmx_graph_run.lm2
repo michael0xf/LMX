@@ -12984,8 +12984,22 @@ fn: lmx_graph_form_record (c.LmxGraph@: g; @: cell; @@: out) int
     c.Lmx@: description 0
     @: copy void 0
     int: number 0
-    if: made = 0 || c.lmx_graph_value_int(g, cell, @ number) != 0
+    if: made = 0
         return: 4
+    # L1.3 (declarg_a03m, OPUS-HELPER-L1-3-SITES-20261130-03): the written form's record is
+    # a leaf -- the builder makes leaves of bare and literal declarations -- and its number
+    # reads by the restorer; value_int reads no leaf record. A named int cell of the older
+    # graphs keeps the value_int read.
+    if: c.lmx_graph_kind(g, cell) = 10
+        c.LmxWalkValue: leaf_value
+        if: c.lmx_graph_leaf_walk_value(g, cell, @ leaf_value) != 0 || leaf_value\present = 0
+            return: 4
+        ---
+    else:
+        if: c.lmx_graph_value_int(g, cell, @ number) != 0
+            return: 4
+        ---
+    ---
     description := c.lmx_types_row_description((cast: (c.LmxArena@) g\arena), c.lmx_graph_code_row(c.LMX_TYPE_INT))
     if: description = 0
         return: 4

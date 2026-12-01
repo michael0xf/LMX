@@ -60,10 +60,10 @@ fn: lmx_gc_scalar (c.LmxPool@: pool) int
     # the description is the type family's, borrowed.
     if: base_type = c.LMX_TYPE_LEAF
         return: (cast: (int) (lmx_gc_leaf_address((cast: (c.Lmx@) pool\type_ref)) = 0))
-    # A dense store of a described element (ARRAY-ELEMENT-ROW) holds values when the element's payload is the value's
-    # bytes; an address or a flat Lmx (kinds 2 and 3) is read by the words of the cell, as every cell of references is.
+    # A dense store of a described element (ARRAY-ELEMENT-ROW) holds the value's bytes: an element that is an address or
+    # a flat Lmx is stored in a pointer pool or a pool of Structure records, never in a DENSE one.
     if: base_type = c.LMX_TYPE_DENSE
-        return: (cast: (int) (c.lmx_types_head_cell((cast: (c.Lmx@) pool\element), 4U) = 1))
+        return: 1
     return: 0
 end: lmx_gc_scalar
 
@@ -119,7 +119,7 @@ fn: lmx_gc_cells (c.LmxArena@: arena; c.LmxPool@: pool; c.LmxChunk@: chunk; unsi
     if: pool\kind = c.LMX_DOMAIN_KIND_SCRATCH
         return: c.LMX_GC_OK
     # The description a dense store is keyed by stays as long as the store does.
-    if: pool\kind = c.LMX_KIND_PRIMITIVE && c.lmx_type_base(pool\type) = c.LMX_TYPE_DENSE
+    if: pool\role = c.LMX_POOL_ROLE_DENSE && pool\element != 0
         status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) pool\element), gen, depth + 1))
     if: lmx_gc_scalar(pool) != 0 && chunk\value_contexts = 0
         return: status

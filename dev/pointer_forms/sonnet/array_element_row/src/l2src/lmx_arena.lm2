@@ -672,6 +672,39 @@ fn: lmx_arena_take_dense (c.LmxArena@: arena; c.Lmx@: element; size_t: stride; c
     return: (cast: (@) c.lmx_chunk_data(pool\head))
 end: lmx_arena_take_dense
 
+# The cells of a dense store of flat Lmx elements (payload kind 3 of the element description): `count` consecutive
+# Lmx records of the arena's pools of Structures -- kind STRUCT, no TypeRef before a cell --, in a pool of the role
+# LMX_POOL_ROLE_DENSE keyed by the element description and the profile, so that no plain Structure record is ever taken
+# from it. The collector and the walker trace each cell as a Structure record. The bytes are zero (hygiene, not a
+# value); each element is written by the construction that makes the Array. The address of the first cell; 0 without
+# arena or memory, for a source view, or a profile that is no Structure of the arena.
+fn: lmx_arena_take_flat (c.LmxArena@: arena; c.Lmx@: element; c.Lmx@: pool_profile; size_t: count) @
+    c.LmxPool@: pool 0
+    @: taken void 0
+    size_t: stride c.sizeof(c.Lmx)
+    if: arena = 0 || arena\source_view != 0U || element = 0 || count = 0U || count > (cast: (size_t) -1) / stride
+        return: 0
+    if: pool_profile != 0 && c.lmx_range_classify(arena, (cast: (@) pool_profile)) != c.LMX_KIND_STRUCT
+        return: 0
+    # A pool that cannot grow (a sealed one, a simple arena) is passed over: a new one is made.
+    pool := (cast: (LmxPool@) lmx_arena_kind_list(arena, c.LMX_KIND_STRUCT))
+    while: pool != 0
+        if: pool\kind = c.LMX_KIND_STRUCT && pool\type = c.LMX_TYPE_STRUCT && pool\role = c.LMX_POOL_ROLE_DENSE && pool\element = element && pool\profile = pool_profile && pool\stride = stride
+            taken := (cast: (@) c.lmx_pool_take_n(arena, pool, count))
+            if: taken != 0
+                return: taken
+            ---
+        ---
+        pool := (cast: (LmxPool@) pool\next)
+    ---
+    pool := c.lmx_pool_make_profiled(arena, count * stride, stride, c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, pool_profile)
+    if: pool = 0
+        return: 0
+    pool\role := c.LMX_POOL_ROLE_DENSE
+    pool\element := element
+    return: (cast: (@) c.lmx_chunk_data(pool\head))
+end: lmx_arena_take_flat
+
 # Exact scalar objects share the ordinary arena arrays. The physical access
 # contract is part of the pool key, separately from any language Model/profile.
 fn: lmx_arena_scalar_cells_profiled (c.LmxArena@: arena; int: type; c.Lmx@: pool_profile; const: (c.LmxScalarABI@: abi); size_t: count) @

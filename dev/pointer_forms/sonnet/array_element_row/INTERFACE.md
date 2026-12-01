@@ -158,12 +158,15 @@ transport type by `lmx_graph_pointer_transport`).
       the Array in `out`, `LMX_ARRAY_NOMEM` 1, `LMX_ARRAY_INVALID` 2. The Array's TypeRef is composed from `element`
       (`lmx_types_array_of`, open axis, rank 1) and stands before the record; the element is read from it, never from a
       code. `int` and `char` elements keep the physical store (their fixed `[]int`/`[]char` TypeRef); every other
-      element -- size_t, ulong, unsigned char too, whose physical Arrays carry no TypeRef -- is stored in a pool of
-      `LMX_TYPE_DENSE` cells (`lmx_arena_take_dense`), keyed by the element description, the profile and the stride; the
-      Array record is of `LMX_TYPE_ARRAY_OF_DENSE`. Both are layout codes, never an element type. Cells are zero bytes
-      (hygiene, not a value).
-    - Pools carry `element` (the key description, 0 elsewhere) and the role `LMX_POOL_ROLE_DENSE`; the collector marks
-      it, treats a store of payload kind 1 as values and scans kinds 2 and 3 by words.
+      element -- size_t, ulong, unsigned char too, whose physical Arrays carry no TypeRef -- is stored by the payload
+      kind of its description (Opus: a pool classifies by it, never by a code): kind 1 in a pool of `LMX_TYPE_DENSE` cells
+      (`lmx_arena_take_dense`), keyed by the element, the profile and the stride; kind 2 (an address, size = a pointer) in
+      the pointer pool of `LMX_TYPE_GRAPH_REF` cells; kind 3 (a flat Lmx, size = an Lmx) in a STRUCT-kind pool of the role
+      DENSE keyed by the element (`lmx_arena_take_flat`), each cell a Structure record the collector and the walker
+      trace. The Array record is of `LMX_TYPE_ARRAY_OF_DENSE`. DENSE and ARRAY_OF_DENSE are layout codes, never an
+      element type. Cells are zero bytes (hygiene, not a value): a store comes only from a construction that writes
+      every element (a short literal is refused by the norm, ARRAY_STORAGE.ru.md 647-648).
+    - Pools of the role `LMX_POOL_ROLE_DENSE` carry `element` (the key description, 0 elsewhere); the collector marks it.
     - Not here: reading and writing by index, print, typeof, the walker (haiku), the copy and the interpreter
       (helper). The print and `typeof` of such an Array read `lmx_types_array_element` of its TypeRef.
 

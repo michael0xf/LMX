@@ -12,6 +12,8 @@ predef: "l2src/lmx_array_owned.lm1"
 predef: "l2src/lmx_array_ref_owned.lm1"
 predef: "l2src/lmx_list_owned.lm1"
 predef: "l2src/lmx_pool.h.lm1"
+predef: "l2src/lmx_types.h.lm1"
+predef: "l2src/lmx_arena.h.lm1"
 predef: "l2src/lmx_range.lm1"
 predef: "l2src/lmx_implements.h.lm1"
 predef: "l1src/libc_abi.lm1"
@@ -1704,7 +1706,19 @@ fn: lmx_copy_struct_storage (c.Lmx@: src; c.LmxCopyMap@: map; c.LmxCopyStack@: t
     target_role := pool\role
     if: (map\value_policy & 4) != 0
         target_role := c.LMX_POOL_ROLE_PLAIN
-    dst := c.lmx_node_new_physical_role_profiled(dst_arena, target_type, target_profile, target_role)
+    # A typed Structure record (a computed TYPE or a declaration, DESIGN-TYPE-CONSUMER section 5) keeps its TypeRef
+    # prefix: its pool carries type_ref (lmx_pool_take_struct_record), and take_struct_role refuses it. The TypeRef is
+    # the source's description, shared as a leaf's description is (lmx_copy_leaf_description). lmx_arena_take_record
+    # takes no profile, so a profiled copy of such a record is refused.
+    if: pool\type_ref != 0
+        if: target_profile != 0
+            \status := c.LMX_GRAPH_COPY_UNSUPPORTED
+            return: 0
+        ---
+        dst := c.lmx_arena_take_record(dst_arena, (cast: (c.Lmx@) pool\type_ref))
+    else:
+        dst := c.lmx_node_new_physical_role_profiled(dst_arena, target_type, target_profile, target_role)
+    ---
     if: dst = 0 || lmx_copy_map_put(map, (cast: (@) src), (cast: (@) dst)) != 0
         \status := c.LMX_GRAPH_COPY_NOMEM
         return: 0
@@ -2038,12 +2052,16 @@ fn: lmx_copy_slot_owner (c.LmxArena@: arena; @: slot) c.Lmx@
     while: r < c.lmx_arena_index_len(arena)
         entry := ranges + r
         pool := entry\array
-        if: pool != 0 && pool\kind = c.LMX_KIND_STRUCT && c.lmx_type_base(pool\type) = c.LMX_TYPE_STRUCT && pool\stride = c.sizeof(c.Lmx)
+        if: pool != 0 && pool\kind = c.LMX_KIND_STRUCT && c.lmx_type_base(pool\type) = c.LMX_TYPE_STRUCT && (pool\stride = c.sizeof(c.Lmx) || (pool\type_ref != 0 && pool\stride = c.sizeof(c.Lmx) + sizeof(@)))
             chunk := c.lmx_pool_chunk_at(pool, entry\lo)
             if: chunk != 0
                 i := 0U
                 while: i < c.lmx_chunk_cells(chunk, pool\stride)
-                    candidate := (cast: (c.Lmx@) c.lmx_chunk_data(chunk)) + i
+                    # A typed record's Lmx follows its TypeRef in each stride (lmx_pool_take_n), as in the array walk.
+                    candidate := (cast: (c.Lmx@) ((cast: (size_t) c.lmx_chunk_data(chunk)) + i * pool\stride))
+                    if: pool\type_ref != 0
+                        candidate := (cast: (c.Lmx@) ((cast: (char@) candidate) + sizeof(@)))
+                    ---
                     if: candidate != 0
                         part_candidate_array := (cast: (c.VoidArray@) (@ candidate\array))
                     ---
@@ -2314,6 +2332,38 @@ fn: lmx_copy_leaf_value (c.LmxArena@: dst_arena; @: v; c.LmxCopyMap@: map; int@:
     return: cell
 end: lmx_copy_leaf_value
 
+# A pointer leaf (payload kind 2 of its description, lmx_types) holds one address. Its copy is a new leaf of the same
+# description, entered in the copy map before its target is copied, so a cycle through pointers ends at the map. Its
+# address is the destination address of the copied target, relocated: never the source's address bytes. A null pointer
+# stays null; a refused target refuses the copy.
+fn: lmx_copy_pointer_leaf (c.Lmx@: description; @: v; c.LmxArena@: src_arena; c.LmxArena@: dst_arena; c.Lmx@@: retain_profiles; size_t: retain_count; c.LmxCopyMap@: map; c.LmxCopyMap@: wholes; c.LmxCopyStack@: todo; int@: status; c.Lmx@: dst_profile; c.Lmx@@: leaves; size_t: leaf_count; c.LmxCopyMap@: profile_map; int: requested_type) @
+    @: cell void 0
+    @: target void 0
+    @: dst_target void 0
+    @@: src_slot void 0
+    @@: dst_slot void 0
+    cell := c.lmx_arena_take_leaf(dst_arena, description)
+    if: cell = 0
+        \status := c.LMX_GRAPH_COPY_NOMEM
+        return: (cast: (@) 0)
+    if: lmx_copy_map_put(map, v, cell) != 0
+        \status := c.LMX_GRAPH_COPY_NOMEM
+        return: (cast: (@) 0)
+    src_slot := (cast: (@@) v)
+    target := src_slot[0]
+    if: target = 0
+        return: cell
+    dst_target := lmx_copy_value(target, src_arena, dst_arena, retain_profiles, retain_count, map, wholes, todo, status, dst_profile, leaves, leaf_count, profile_map, requested_type)
+    if: \status != c.LMX_GRAPH_COPY_OK
+        return: (cast: (@) 0)
+    if: dst_target = 0
+        \status := c.LMX_GRAPH_COPY_INVALID
+        return: (cast: (@) 0)
+    dst_slot := (cast: (@@) cell)
+    dst_slot[0] := dst_target
+    return: cell
+end: lmx_copy_pointer_leaf
+
 # One child value or array element: returns the destination reference for it,
 # copying language-owned mutable data exactly once per source address.
 fn: lmx_copy_value (@: v; c.LmxArena@: src_arena; c.LmxArena@: dst_arena; c.Lmx@@: retain_profiles; size_t: retain_count; c.LmxCopyMap@: map; c.LmxCopyMap@: wholes; c.LmxCopyStack@: todo; int@: status; c.Lmx@: dst_profile; c.Lmx@@: leaves; size_t: leaf_count; c.LmxCopyMap@: profile_map; int: requested_type) @
@@ -2337,6 +2387,7 @@ fn: lmx_copy_value (@: v; c.LmxArena@: src_arena; c.LmxArena@: dst_arena; c.Lmx@
     size_t: list_capacity 0U
     size_t: i 0U
     c.Lmx@: cell_profile
+    c.Lmx@: leaf_description 0
     @: pointee
     c.Lmx@: slot_owner
     c.LmxPool@: pointer_pool
@@ -2511,6 +2562,10 @@ fn: lmx_copy_value (@: v; c.LmxArena@: src_arena; c.LmxArena@: dst_arena; c.Lmx@
             return: 0
         return: cell
     if: kind = c.LMX_KIND_PRIMITIVE && c.lmx_l3_type(src_arena, v) = 10
+        leaf_description := lmx_copy_leaf_description(v)
+        if: leaf_description != 0 && c.lmx_types_payload_kind(leaf_description) = 2
+            return: lmx_copy_pointer_leaf(leaf_description, v, src_arena, dst_arena, retain_profiles, retain_count, map, wholes, todo, status, cell_profile, leaves, leaf_count, profile_map, requested_type)
+        ---
         return: lmx_copy_leaf_value(dst_arena, v, map, status)
     if: kind = c.LMX_KIND_PRIMITIVE
         if: base_type = c.LMX_TYPE_FOREIGN

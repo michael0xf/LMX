@@ -441,6 +441,7 @@ fn: lmx_gc_refs (c.LmxArena@: arena; @@: refs; size_t: count; unsigned: gen) int
 
 fn: lmx_gc_walk_frame (c.LmxArena@: arena; c.LmxWalkFrame@: frame; unsigned: gen) int
     c.LmxWalkWork@: work 0
+    c.LmxWalkValue@: held 0
     c.LmxWalkContext@: context 0
     c.LmxScratch@: scratch 0
     size_t: i 0U
@@ -467,7 +468,11 @@ fn: lmx_gc_walk_frame (c.LmxArena@: arena; c.LmxWalkFrame@: frame; unsigned: gen
     while: i < frame\nwork && work != 0 && status = c.LMX_GC_OK
         status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) work\holder), gen, 0))
         status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) work\slot), gen, 0))
-        status := lmx_gc_note(status, lmx_gc_value(arena, (cast: (c.LmxWalkValue@) (@ work\value)), gen, 0))
+        held := (cast: (c.LmxWalkValue@) (@ work\value))
+        status := lmx_gc_note(status, lmx_gc_value(arena, held, gen, 0))
+        # The frame place of a declaration without a value hangs on the reference of a value that is not present
+        # (SPEC-L1-3 section 4): a live activation keeps its frame place whether or not it holds a value.
+        status := lmx_gc_note(status, lmx_gc_mark_value(arena, (cast: (@) held\ref), gen, 0))
         work := (cast: (c.LmxWalkWork@) work\next)
         i := i + 1U
     return: status

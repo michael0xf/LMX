@@ -381,6 +381,54 @@ fn: lm_compiler_foreign_core_pointer (int: i) int
     return: (cast: (int) (c.lm_compiler_core_pointer_type(words[0][i], depth[0][i], @ core) = 0))
 end: lm_compiler_foreign_core_pointer
 
+# 1 when the C spelling of a row is a single word (char, int, size_t, long, double, unsigned, uint8_t): such a row is
+# never aliased and every use of it is the word itself. A spelling of several words (unsigned long long, long double) has
+# exactly one alias per file, and every use of the row is the alias: one type, one spelling.
+fn: lm_compiler_spelling_single (const: (@c.LmP0Text: spelling)) int
+    size_t: i 0U
+    int: ch 0
+    if: spelling = 0 || spelling\length = 0U
+        return: 0
+    ---
+    while: i < spelling\length
+        ch := (cast: (int) spelling\data[i])
+        if: ch < 0
+            ch := ch + 256
+        ---
+        if: (ch < 48 || ch > 57) && (ch < 65 || ch > 90) && (ch < 97 || ch > 122) && ch != 95
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    return: 1
+end: lm_compiler_spelling_single
+
+# 1 when the core's word names the row whose C spelling is spelling: the row of that word has the same spelling.
+fn: lm_compiler_core_word_spells (const: (char@: word); const: (@c.LmP0Text: spelling)) int
+    c.LmP0Text: key
+    c.LmP0Text: other
+    int: row -1
+    key\data := word
+    key\length := c.strlen(word)
+    row := lm_compiler_primitive_scalar_row(@ key)
+    if: row < 0 || lm_compiler_primitive_scalar_spelling(row, @ other) = 0
+        return: 0
+    ---
+    return: (cast: (int) (c.lm_compiler_text_same(spelling, @ other) != 0))
+end: lm_compiler_core_word_spells
+
+# The word the core itself has for a row of several words -- ulong for unsigned long --, else 0. Such a row is spelled by
+# that word everywhere in a file, by value and behind a pointer: one base, one spelling.
+fn: lm_compiler_row_core_word (const: (@c.LmP0Text: spelling)) const: char@
+    if: lm_compiler_core_word_spells("ulong", spelling) != 0
+        return: (cast: (const: char@) ("ulong"))
+    ---
+    if: lm_compiler_core_word_spells("unsigned", spelling) != 0
+        return: (cast: (const: char@) ("unsigned"))
+    ---
+    return: (cast: (const: char@) (0))
+end: lm_compiler_row_core_word
+
 # Native spelling is a projection only. type_parts still returns the source word.
 fn: lm_compiler_native_type_text (int: raw; c.L2Tx@: dest) int
     int@: count (cast: (int@) (@ c.l2_foreign_n))
@@ -388,6 +436,7 @@ fn: lm_compiler_native_type_text (int: raw; c.L2Tx@: dest) int
     c.LmP0Text: word_storage
     c.LmP0Text@: word @ word_storage
     c.LmP0Text: spelling
+    c.LmP0Text@: spelling_view @ spelling
     int: depth 0
     int: qualified 0
     int: row -1
@@ -400,6 +449,12 @@ fn: lm_compiler_native_type_text (int: raw; c.L2Tx@: dest) int
         if: raw_c[0][i] = 0 && lm_compiler_foreign_core_pointer(i) = 0
             row := lm_compiler_primitive_scalar_row(word)
             if: row >= 0 && lm_compiler_primitive_scalar_spelling(row, @ spelling) != 0
+                if: lm_compiler_spelling_single(spelling_view) != 0
+                    return: c.lm_compiler_tx_wrapn(dest, 0, spelling_view\data, spelling_view\length, 0)
+                ---
+                if: lm_compiler_row_core_word(spelling_view) != 0
+                    return: c.lm_compiler_tx_set(dest, lm_compiler_row_core_word(spelling_view))
+                ---
                 return: lm_compiler_scalar_alias_name(@ spelling, dest)
             ---
         ---
@@ -459,8 +514,10 @@ fn: lm_compiler_emit_scalar_aliases (c.FILE@: out) int
             if: started = 0 && c.fputs("include: \"<stdint.h>\"\n", out) < 0
                 return: 1
             started := 1
-            if: text = 0 || lm_compiler_scalar_alias_name(spelling, text) != 0 || c.fprintf(out, "type: %s ", text\data) < 0 || c.fwrite(spelling\data, 1U, spelling\length, out) != spelling\length || c.fputs("\n", out) < 0
-                return: 1
+            if: lm_compiler_spelling_single(spelling) = 0 && lm_compiler_row_core_word(spelling) = 0
+                if: text = 0 || lm_compiler_scalar_alias_name(spelling, text) != 0 || c.fprintf(out, "type: %s ", text\data) < 0 || c.fwrite(spelling\data, 1U, spelling\length, out) != spelling\length || c.fputs("\n", out) < 0
+                    return: 1
+                ---
             ---
         ---
         i := i + 1
@@ -1228,6 +1285,42 @@ fn: lm_compiler_emit_binding_private (const: (char@: key); const: (c.LmP0Node@: 
     return: 0
 end: lm_compiler_emit_binding_private
 
+# 1 when word is a run of `@` alone: where a type stands (`(cast: (@) x)`, `sizeof(@@)`, `const: @`) it is the reference to
+# void at the depth of the run, as `@: void` writes it.
+fn: lm_compiler_at_run (const: (@c.LmP0Text: word)) int
+    size_t: i 0U
+    if: word = 0 || word\length = 0U
+        return: 0
+    ---
+    while: i < word\length
+        if: word\data[i] != '@'
+            return: 0
+        ---
+        i := i + 1U
+    ---
+    return: 1
+end: lm_compiler_at_run
+
+# The contract of the reference to void at depth: the universal reference, `@: void`. 0 without memory or for a depth
+# that does not fit.
+fn: lm_compiler_void_reference (size_t: depth) c.L2TypeContract@
+    @c.LmP0Text: none (cast: (@c.LmP0Text) c.lm_compiler_xmalloc(c.sizeof(c.LmP0Text)))
+    @c.L2TypeContract: inner 0
+    if: none = 0
+        return: (cast: (c.L2TypeContract@) (0))
+    ---
+    if: depth = 0U || depth > (cast: (size_t) c.INT_MAX)
+        return: (cast: (c.L2TypeContract@) (0))
+    ---
+    none\data := "void"
+    none\length := 4U
+    inner := lm_compiler_contract_new(0, 0, none, 0)
+    if: inner = 0
+        return: (cast: (c.L2TypeContract@) (0))
+    ---
+    return: (cast: (c.L2TypeContract@) (lm_compiler_contract_new(2, (cast: (int) depth), 0, inner)))
+end: lm_compiler_void_reference
+
 fn: lm_compiler_contract_type (const: (c.LmP0Node@: source_node)) c.L2TypeContract@
     c.LmP0Field@: field
     c.L2TypeContract@: operand
@@ -1236,6 +1329,9 @@ fn: lm_compiler_contract_type (const: (c.LmP0Node@: source_node)) c.L2TypeContra
     if: source_node = 0 || source_node\as = 0
         return: (cast: (c.L2TypeContract@) (0))
     if: source_node\kind = c.LM_P0_NODE_ATOM
+        if: lm_compiler_at_run((cast: (@c.LmP0Text) source_node\as\atom)) != 0
+            return: (cast: (c.L2TypeContract@) (lm_compiler_void_reference((cast: (size_t) source_node\as\atom\length))))
+        ---
         return: (cast: (c.L2TypeContract@) (lm_compiler_contract_new(0, 0, (cast: (const: c.LmP0Text@) (source_node\as\atom)), 0)))
     if: source_node\kind = c.LM_P0_NODE_STRUCTURE
         if: source_node\as\structure = 0 || c.lm_compiler_count_active(source_node\as\structure) != 1

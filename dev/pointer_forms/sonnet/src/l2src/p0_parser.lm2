@@ -8102,68 +8102,6 @@ fn: lm_p0_lower_types_base (c.LmP0Document@: document; c.LmP0Structure@: structu
     tail\flags := tail\flags | mark
     return: lm_p0_lower_types_splice(structure, after, read)
 
-# The field that holds the type of a Frame whose head says so: the only field of the type group of a `cast`, the only field of a `sizeof` and of a `const:`; 0 for any other Frame and when the
-# field is not there. A function result is read by the translator's TYPE consumer (pf04 stage 2).
-fn: lm_p0_lower_types_slot (const: (c.LmP0Node@: p0_node)) c.LmP0Field@
-    c.LmP0Structure@: body
-    c.LmP0Structure@: group
-    c.LmP0Field@: start
-    c.LmP0Field@: field
-    c.LmP0Field@: second
-    if: p0_node = 0 || p0_node\kind != c.LM_P0_NODE_FRAME || p0_node\as\frame = 0 || p0_node\as\frame\body = 0
-        return: 0
-    body := p0_node\as\frame\body
-    start := body\first_field
-    field := lm_p0_lower_types_first_live(start)
-    if: field = 0
-        return: 0
-    if: lm_p0_node_head_is(p0_node, "cast") != 0
-        if: field\value\kind != c.LM_P0_NODE_STRUCTURE || field\value\as\structure\field_count != 1U
-            return: 0
-        group := field\value\as\structure
-        field := group\first_field
-        return: field
-    if: lm_p0_node_head_is(p0_node, "sizeof") != 0 || lm_p0_node_head_is(p0_node, "const") != 0
-        start := field\next
-        second := lm_p0_lower_types_first_live(start)
-        if: second != 0
-            return: 0
-        return: field
-    return: 0
-
-# A run of `@` alone where a type stands is the reference to `void`, as `@: void` writes it: `(cast: (@) x)`, `sizeof(@)`, `const: @`. The Frame says where the type stands. 1 done or
-# nothing to do, 0 failed.
-fn: lm_p0_lower_types_bare (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
-    c.LmP0Field@: slot
-    c.LmP0Node@: only
-    c.LmP0Node@: operand
-    c.LmP0Node@: made
-    char@: run
-    size_t: run_size 0U
-    size_t: i 0U
-    slot := lm_p0_lower_types_slot(p0_node)
-    if: slot = 0
-        return: 1
-    only := slot\value
-    if: only = 0 || only\kind != c.LM_P0_NODE_ATOM || only\as\atom\length = 0U || (only\flags & c.LM_P0_NODE_POSTFIX) != 0U
-        return: 1
-    while: i < only\as\atom\length
-        if: only\as\atom\data[i] != '@'
-            return: 1
-        i := i + 1U
-    ---
-    run := (cast: (char@) only\as\atom\data)
-    run_size := only\as\atom\length
-    operand := lm_p0_lower_types_atom(document, "void", 4U, only)
-    if: operand = 0
-        return: 0
-    made := lm_p0_lower_types_reference(document, run, run_size, operand, only, run_size)
-    if: made = 0
-        return: 0
-    made\flags := made\flags | (only\flags & (c.LM_P0_NODE_SEPARATOR_AFTER | c.LM_P0_NODE_SEMICOLON_AFTER))
-    slot\value := made
-    return: 1
-
 # A static pointer declaration `@..T: name tail` and its historical spelling `T@..:` use the same internal Frame `@..: name T tail`.
 # The base is an atom for a word or exact name, or the fields P0 reads for a path or group. This pass consumes only declaration heads.
 fn: lm_p0_lower_types_frame (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
@@ -8398,8 +8336,6 @@ fn: lm_p0_lower_types_node (c.LmP0Document@: document; c.LmP0Node@: p0_node) int
         if: lm_p0_lower_types_structure(document, body) = 0
             return: 0
         ---
-    if: lm_p0_lower_types_bare(document, p0_node) = 0
-        return: 0
     return: lm_p0_lower_types_frame(document, p0_node)
 
 # The pass over a parsed document: 0 done, 1 refused or failed with a diagnostic of the document. The tree is open to allocation for the length of the pass and frozen again after it.

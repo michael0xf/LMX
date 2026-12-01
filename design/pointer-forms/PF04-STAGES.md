@@ -79,8 +79,11 @@ P0 даёт префиксный результат несколькими со�
   `immutable` / `independent` в `contract_type`); понижение `lm_p0_lower_cast_pointer` убрано. Контроли только
   перевода: `dev/pointer_forms/sonnet/pf04_s3/controls/run_operands.py` (на фронтенде pf06 — 6 из 9; три остальных —
   новые возможности).
-- **3b**: голый `@` без базы — сегодня его переписывает `lm_p0_lower_types_bare` по полю из
-  `lm_p0_lower_types_slot`; чтение переходит к потребителю, и обе функции уходят.
+- **3b** (код в pf10): голый `@` без базы — раньше его переписывал `lm_p0_lower_types_bare` по полю из
+  `lm_p0_lower_types_slot`. Теперь его читает потребитель: серия `@` в позиции типа — ссылка на `void` на глубину серии
+  (`lm_compiler_at_run`, `lm_compiler_void_reference`; читатели — `lm_compiler_contract_type` для приведения и
+  квалификатора, `lm_compiler_value_type_operand` для `sizeof`); обе функции P0 и вызов из `lm_p0_lower_types_node`
+  удалены. Контракт тот же, что давал разворот (`@..` над `void`), поэтому L1 не меняется.
 
 ## pf09: константный указатель на базу ядра пишется со встроенной базой
 
@@ -98,4 +101,36 @@ P0 даёт префиксный результат несколькими со�
 `l2_frontend_emit`, `l2_frontend_lower`, `l2_frontend_resolve`, `l2_frontend_types`, `l2_frontend_useplan`,
 `l2_graph_tool`, `lmx_graph_run`, `lmx_types`, `p0_parser` (формальные `const: (char@@ …)` и `const: (size_t@ …)`).
 Остальные 103 из 118 файлов с псевдонимами — скаляры по значению: не меняются. Проверка — по подстановке, как для pf08c.
+
+## pf10: один тип — одно написание в файле
+
+Обзор haiku pf09 против pf08c нашёл пары псевдоним/встроенное в одном файле: `l2_driver`, `l2_frontend_alloc`,
+`l2_frontend_useplan` (после pf09 константные указатели встроенные, определение псевдонима и остальные использования —
+нет), и до этого этапа `l2_copy_uses` (char), `l2_frontend_context` (char, int), `l2_frontend_intern` (char, size_t, int),
+`lmx_graph` (long, double), `l2_frontend_coords` (int: 10 псевдонимов рядом с 3983 встроенными). Частные исправления не
+правило. Правило (Opus):
+
+- строка, чьё C-написание — одно слово (`char`, `int`, `size_t`, `long`, `double`, `unsigned`, `uint8_t`, …), **никогда не
+  получает псевдоним**; каждое использование — само слово;
+- строка с написанием из нескольких слов (`unsigned long long`, `long double`, `unsigned char`) получает **ровно один**
+  псевдоним на файл, и каждое использование строки — этот псевдоним;
+- исключение, одно слово ядра (Opus): строка из нескольких слов, которую ядро пишет собственным словом (`ulong` для
+  `unsigned long`), пишется этим словом везде в файле, и по значению тоже; «одно слово» — слово самого C или слово ядра
+  (`lm_compiler_row_core_word`: слово `ulong` или `unsigned`, если у строки то же C-написание, что у строки этого слова).
+
+Код: `lm_compiler_spelling_single` в `values`; `lm_compiler_native_type_text` пишет слово строки без псевдонима, когда оно
+одно, `lm_compiler_emit_scalar_aliases` не пишет `type:` для одного слова (`include: "<stdint.h>"` остаётся с первой
+строкой, как раньше). `lm_compiler_foreign_core_pointer` остаётся: указатель на базу, которую ядро пишет само (`ulong` —
+встроенное слово L1), пишется ею.
+
+Ожидаемые различия L1 pf10 против pf09 (подстановка: пропавшая строка `type: L2S…_<слово> <слово>` и написание
+`L2S…_<слово>` → `<слово>`) — модули, где в L1 pf09 есть определение однословного псевдонима: `l1_backend_emit`,
+`l1_backend_state_helpers`, `l2_copy_uses`, `l2_driver`, `l2_frontend_alloc`, `l2_frontend_context`, `l2_frontend_coords`,
+`l2_frontend_core`, `l2_frontend_emit`, `l2_frontend_graph`, `l2_frontend_helpers`, `l2_frontend_intern`,
+`l2_frontend_lower`, `l2_frontend_resolve`, `l2_frontend_types`, `l2_frontend_useplan`, `l2_frontend_values`,
+`l2_frontend_views`, `lmx_graph`, `lmx_unit_fd_mapped_check_graph_fn_data_typed`,
+`lmx_unit_gs_working_check_graph_scalar_working`, `lmx_unit_gv_values_check_graph_call_values`, `lmx_value_owned`,
+`lmxtool_methods` (24 файлов; слова `char`, `int`, `size_t`, `long`, `float`, `double`). Определения псевдонимов из
+нескольких слов остаются по одному на файл и не меняются: `unsigned long long` в 89 модулях, `unsigned char` в 5,
+`long long` в 3, `long double` в 2. Обзор haiku пар по файлам после pf10 должен дать 0.
 

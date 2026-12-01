@@ -8247,6 +8247,7 @@ WALKED-ROOT-C-DOOR-UNSUPPORTED (ошибка ожидания теста, реш
 ARENA-LOOKUPS-LINEAR, LIBRARY-ROWS-OLD-PROFILE и NAMED-ACTUAL-ADMISSION-NO-SOURCE.
 Главная цель — перенос на L3 + L2 (план §8). Состояние по пунктам — в
 [чек-листе](../next_core_tasks_v3_checklist.md).
+Witness (haiku, 1 Dec): dev/pointer_forms/haiku/array_element_row/src/l2src/lmx_graph_copy_owned.lm2, lmx_copy_process typed row copy: member actual `part_dst_array\data` before the later call `c.lmx_types_size`; the call is hoisted to the typed local `element_size` (C-DOOR-MEMBER-ACTUAL-UNTYPED).
 
 **Verified204 (`d7cfc918`) — turn/settle in L2; NOT the L3+L2 self-build:**
 

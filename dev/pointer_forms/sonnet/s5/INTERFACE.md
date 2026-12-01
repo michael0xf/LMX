@@ -71,7 +71,15 @@ transport type by `lmx_graph_pointer_transport`).
 2. `lmx_graph_normalize_array_type` and `lmx_graph_use_type_entry` read the pieces of a computed TYPE record (no
    integer base code, no `(mode, operand)` entries).
 3. Declarations: the `type_form = 2` and `3` branches (50e743582 numbering :253, :6086, :6273, :7096, :7565,
-   :7832-:7843) read declaration records and R1 applications.
+   :7832-:7843) read declaration records and R1 applications. The graph side builds them now:
+   - computed TYPE: a record (class COMPUTED) of the written pieces in order -- word atoms (`@`, `@@`, the base), a
+     round group as an ordinary Structure of its expression, a square group as a record of class SQUARE (an empty one
+     included). `lmx_graph_type_form` answers 2.
+   - declaration with a computed head: an application of three elements -- 0 the computed record, 1 the word `()`,
+     2 the actuals [name word, values...]. `lmx_graph_type_form` answers 3; `lmx_graph_declaration_parts` gives leaf =
+     the application, model = the computed record, candidate = actual 1.
+   - `$type`, `$array-type`, `$array-place` and the integer base codes are gone from builder and graph; the builder
+     no longer calls `lmx_graph_normalize_array_type`.
 4. `lmx_graph_copy_owned`: a typed Structure record keeps its TypeRef (`lmx_arena_take_record`;
    `lmx_arena_take_struct_role` refuses its pool role, and the pool's stride carries the TypeRef); a pointer leaf copies by relocating its target
    (payload kind 2), never by bytes.

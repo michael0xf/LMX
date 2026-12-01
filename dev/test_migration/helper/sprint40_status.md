@@ -844,3 +844,13 @@ result_receive_structure → source_interface; описанный блок бе�
 захвачен на запуске — сравнение selected vs selected через читатели; точку ищу).
 Проверки: dedent 0, l2_check ok (scratch, ядро 68ae42f05). Инцидент-правила opus занесены в
 память (pathspec, --cached --stat, без бэктиков в -m, без -a, не amend запушенное).
+
+L1.3 IMPLEMENTS-FACT СТРОКИ ЗАКРЫТ: 510754939. Семья Structure-result (graph_structure_result,
+sc_nested_*, sc_tail_*, sc_input_path_written_uninit — 12+ строк, ответ 4): source_fact давал
+каждой стороне описание, которое называет её собственный restorer — leaf_read ABSENCE-записи
+даёт описание отсутствия (7 полей), present — описание строки (6); implements walk сравнивает
+declared_type по тождеству (lmx_implements :1604) → описанный блок с голыми объявлениями
+отвергал всякий источник, держащий поле со значением. Фикс: обе leaf-ветви source_fact называют
+СТРОКУ — absence даёт её полем 6 (та же развязка, что target_kind и формальные допуски);
+пара сравнивает описания строк. lmx_implements (ядро) не трогал. Проверки: dedent 0,
+l2_check ok (scratch).

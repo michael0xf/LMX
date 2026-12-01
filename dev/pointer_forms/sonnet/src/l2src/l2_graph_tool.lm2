@@ -99,8 +99,11 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
     # Reserve and allocate before following any edge: a pointer target or a
     # lexical parent may lead back to this very cell or Structure.
     c.fprintf(f, "        @: void l2_gv%zu 0\n", id)
-    if: kind = 4 && lm_graph_emit_type_reference(g, f, value, id) != 0
-        return: 0
+    if: kind = 4
+        status := lm_graph_emit_type_reference(g, f, value, id, map, next)
+        if: status != 0
+            return: (cast: (int) (status != 1))
+        ---
     ---
     if: kind = 0
         c.Lmx@: type_ref c.lmx_types_record_reference(g\arena, value)
@@ -249,35 +252,99 @@ fn: lm_graph_emit_node (c.LmxGraph@: g; c.FILE@: f; @: value; c.LmxCopyMap@: map
     return: status
 end: lm_graph_emit_node
 
-fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: id) int
-    size_t@: axes 0
-    size_t: rank 0U
-    size_t: depth 0U
-    int: base c.LMX_TYPE_NONE
-    if: c.lmx_types_reference_details(g\arena, value, @ axes, @ rank, @ depth, @ base) = 0
+# A type description is made again from its levels by the type context, what it is built over before it: an element or
+# a member description, the model Structure of a model description, the row of a row, c.X or absence description. 0 when
+# value is no type description of the graph, 1 when emitted, 2 on a failure.
+fn: lm_graph_emit_type_reference (c.LmxGraph@: g; c.FILE@: f; @: value; size_t: id; c.LmxCopyMap@: map; size_t@: next) int
+    int: kind 0
+    size_t: count 0U
+    size_t: i 0U
+    size_t: target 0U
+    size_t: row 0U
+    size_t: width 0U
+    @size_t: axes 0
+    @c.Lmx: element 0
+    @c.Lmx: held 0
+    @c.Lmx: description (cast: (@c.Lmx) value)
+    @c.LmxArena: arena (cast: (@c.LmxArena) g\arena)
+    @@: slots 0
+    c.LmxGraphEmitScratch: name_storage
+    @char: name (cast: (@char) name_storage\failure)
+    if: c.lmx_types_level(arena, description, @ kind, @ count, @ axes, @ element) = 0
         return: 0
     ---
-    if: axes = 0
-        int: word c.LMX_TYPE_INT
-        if: rank != 0U
-            word := c.LMX_TYPE_ARRAY_OF_INT
+    if: element != 0
+        if: lm_graph_emit_node(g, f, (cast: (@) element), map, next, @ target) != 0 || target = 0U
+            return: 2
         ---
-        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_reference(arena, %d))\n", id, word)
-    else:
-        if: rank = 0U
-            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_composed_base(arena, %d, %zuU, 0, 0U))\n", id, base, depth)
+    ---
+    @c.VoidArray: fields @ description\array
+    slots := (cast: (@@) fields\data)
+    if: kind = c.LMX_TYPE_CTOR_POINTER
+        if: element = 0
+            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_pointer_of(arena, 0, %zuU))\n", id, count)
         else:
-            c.fprintf(f, "        []: size_t l2_axes%zu %zu\n", id, rank)
-            size_t: i 0U
-            while: i < rank
-                if: axes[i] = (cast: (size_t) -1)
-                    c.fprintf(f, "        l2_axes%zu[%zu]: (cast: (size_t) -1)\n", id, i)
-                else:
-                    c.fprintf(f, "        l2_axes%zu[%zu]: %zuU\n", id, i, axes[i])
-                ---
-                i := i + 1U
+            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_pointer_of(arena, (cast: (@: Lmx) l2_gv%zu), %zuU))\n", id, target, count)
+        ---
+    ---
+    if: kind = c.LMX_TYPE_CTOR_ARRAY
+        if: element = 0 || count = 0U || axes = 0
+            return: 2
+        ---
+        c.fprintf(f, "        []: size_t l2_axes%zu %zu\n", id, count)
+        while: i < count
+            if: axes[i] = (cast: (size_t) -1)
+                c.fprintf(f, "        l2_axes%zu[%zu]: (cast: (size_t) -1)\n", id, i)
+            else:
+                c.fprintf(f, "        l2_axes%zu[%zu]: %zuU\n", id, i, axes[i])
             ---
-            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_composed_base(arena, %d, %zuU, l2_axes%zu, %zuU))\n", id, base, depth, id, rank)
+            i := i + 1U
+        ---
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_array_of(arena, (cast: (@: Lmx) l2_gv%zu), l2_axes%zu, %zuU))\n", id, target, id, count)
+    ---
+    if: kind = c.LMX_TYPE_CTOR_MODEL
+        if: element = 0
+            return: 2
+        ---
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_model_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
+    ---
+    if: kind = c.LMX_TYPE_CTOR_GROUP
+        # today the builder writes groups of one member
+        if: count != 1U || fields\size != 2U
+            return: 2
+        ---
+        if: lm_graph_emit_node(g, f, slots[1], map, next, @ target) != 0 || target = 0U
+            return: 2
+        ---
+        c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_group_description(arena, (cast: (@@: Lmx) (@ l2_gv%zu)), 1U))\n", id, target)
+    ---
+    if: kind = c.LMX_TYPE_CTOR_NONE
+        row := c.lmx_types_row_of(description)
+        held := (cast: (@c.Lmx) slots[0])
+        @c.VoidArray: text @ held\array
+        width := text\size
+        if: width >= 64U
+            return: 2
+        ---
+        c.memcpy((cast: (@) name), (cast: (const: @) text\data), width)
+        name[width] := 0
+        if: c.lmx_types_row_description(arena, row) = description
+            c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_row_description(arena, %zuU))\n", id, row)
+        else:
+            if: c.lmx_types_c_description(arena, name) = description
+                c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_c_description(arena, ", id)
+                lm_graph_emit_quoted(f, name)
+                c.fputs("))\n", f)
+            else:
+                # a description of absence holds its row description in its last field
+                if: fields\size != 7U
+                    return: 2
+                ---
+                if: lm_graph_emit_node(g, f, slots[6], map, next, @ target) != 0 || target = 0U
+                    return: 2
+                ---
+                c.fprintf(f, "        l2_gv%zu: (cast: (@: void) lmx_types_uninit_description(arena, (cast: (@: Lmx) l2_gv%zu)))\n", id, target)
+            ---
         ---
     ---
     c.fprintf(f, "        if: l2_gv%zu = 0\n            return: 1\n", id)
@@ -313,7 +380,7 @@ fn: lm_graph_emit_parents (c.LmxGraph@: g; c.FILE@: f; c.LmxCopyMap@: map; size_
     if: ordered = 0
         return: 1
     while: i < keys\capacity
-        if: sources[i] != 0 && c.lmx_graph_kind(g, sources[i]) = 4 && c.lmx_types_reference_parts(g\arena, sources[i], 0, 0, 0) = 0
+        if: sources[i] != 0 && c.lmx_graph_kind(g, sources[i]) = 4 && c.lmx_types_is_description(g\arena, sources[i]) = 0
             ordered[(cast: (size_t) labels[i])] := (cast: (c.Lmx@) sources[i])
         i := i + 1U
     while: id < limit

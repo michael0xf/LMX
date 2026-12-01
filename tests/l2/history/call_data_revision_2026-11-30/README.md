@@ -1,5 +1,5 @@
-# Исторический корпус L2 до DATA/CODE миграции
+# L2 source provenance
 
-Все 67 входных .lm2 и четыре старые TSV сохранены побайтно. Они не входят в текущую выборку. Содержавшиеся здесь fn/sub, старые colon-write и sendMessage/host-entry формы не являются текущими исполняемыми примерами LMX.
+The manifest retains the incoming identities and SHA-256 values. Obsolete source duplicates have been removed; retained non-obsolete files and historical TSV metadata are not an active selection.
 
-Исходная проверка и старые числовые ожидания — исторические данные. Современные замены, точные ограничения и новая выборка: ../../current/migration.json и ../../current/README.md. manifest.json фиксирует исходные пути и SHA-256; старые пути удалены из активной директории.
+The complete [current map](../../current/migration.json) identifies 62 structural sources for 67 original cases. Fifteen retain concrete native/module dependencies; five former OS implementation refusals are explicitly retired because they are not current language rules. Changed sources are NOT_RUN.

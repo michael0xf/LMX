@@ -8,12 +8,12 @@
       "title": "Iterator: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 285,
-          "total_characters": 527,
-          "physical_lines": 26,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "b0ef6aaa71929aa24de45ef98e127cd8707e013bbb095cc18272b6b527a56c40"
+          "characters": 287,
+          "total_characters": 561,
+          "physical_lines": 28,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "0947efa563ed2784e181cf74b0bb9a83153205236a96b973343679466476791b"
         },
         "Python": {
           "characters": 363,
@@ -576,12 +576,12 @@
       "title": "Visitor: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 460,
-          "total_characters": 803,
-          "physical_lines": 38,
-          "nonblank_lines": 37,
-          "utf8_bytes": 803,
-          "sha256": "388f3a0260aa469d4c6fa64d78081d0c4b845741ec0ef76a4df9e3be0f18b25b"
+          "characters": 462,
+          "total_characters": 829,
+          "physical_lines": 40,
+          "nonblank_lines": 39,
+          "utf8_bytes": 829,
+          "sha256": "c1581cc854b2e31f9b5c6415150d9ad6824c67d50d03e569e86259b894f22ab2"
         },
         "Python": {
           "characters": 482,
@@ -1640,7 +1640,7 @@
     "1–9": {
       "count": 9,
       "totals": {
-        "LMX": 2248,
+        "LMX": 2252,
         "Python": 2592,
         "Java": 3905,
         "C++": 3018,
@@ -1649,7 +1649,7 @@
         "Go": 3249,
         "Rust": 3446
       },
-      "reduction_python": 13.271604938271608,
+      "reduction_python": 13.117283950617287,
       "shorter_python": 6,
       "minimum_all": 5
     },
@@ -1688,7 +1688,7 @@
     "1–18": {
       "count": 18,
       "totals": {
-        "LMX": 4705,
+        "LMX": 4709,
         "Python": 5243,
         "Java": 7839,
         "C++": 5965,
@@ -1697,14 +1697,14 @@
         "Go": 6393,
         "Rust": 6725
       },
-      "reduction_python": 10.261300781995041,
+      "reduction_python": 10.1850085828724,
       "shorter_python": 10,
       "minimum_all": 8
     },
     "1–23": {
       "count": 23,
       "totals": {
-        "LMX": 6064,
+        "LMX": 6068,
         "Python": 6870,
         "Java": 9809,
         "C++": 7743,
@@ -1713,7 +1713,7 @@
         "Go": 8241,
         "Rust": 8890
       },
-      "reduction_python": 11.732168850072778,
+      "reduction_python": 11.673944687045124,
       "shorter_python": 14,
       "minimum_all": 12
     }

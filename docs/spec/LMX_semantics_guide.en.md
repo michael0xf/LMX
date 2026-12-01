@@ -791,8 +791,10 @@ cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 numbers:
@@ -841,7 +843,7 @@ For a CODE call `numbers\demo()`, the expected trace is:
 | End | `next()` throws Stop before another increment | Body is skipped | 12 |
 
 There are four `next()` calls and three body calls; `demo` returns 12 and the iterator position remains 3.
-Passing the declaration causes no extra `next()` call. The covering `catch: Stop` handles the terminating call
+Passing the declaration causes no extra `next()` call. The covering `Stop` in `catch` handles the terminating call
 under the ordinary loop-block handler rules. These are expected observations from the specification, not a
 claim that a language runtime was executed here.
 

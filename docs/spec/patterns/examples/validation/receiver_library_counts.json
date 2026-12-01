@@ -125,10 +125,10 @@
         "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
       },
       "lmx": {
-        "characters": 15678,
+        "characters": 15681,
         "nonblank_lines": 829,
-        "utf8_bytes": 23714,
-        "sha256": "440e4cfa1b1e0897f211242735f0d0a9361d10f4097c83cc32ac0d563595a868"
+        "utf8_bytes": 23727,
+        "sha256": "33a983eec3386a1692186b3bb3d4e88955e68e632565e3bc03db8bddc5dffae9"
       },
       "haskell": {
         "characters": 699,
@@ -217,10 +217,10 @@
         "sha256": "d551fb721d50b5e3cf986dbf4a41ba7d03a1e8aed5ae45b377259c1177459e22"
       },
       "lmx": {
-        "characters": 13825,
+        "characters": 13828,
         "nonblank_lines": 749,
-        "utf8_bytes": 21086,
-        "sha256": "e13467fee6d3d5b37096643a89b56fbabdd58f96d3737b7fd8c6d48b15663c4e"
+        "utf8_bytes": 21099,
+        "sha256": "e55fae2a8c00a306702e1ec8ba3de606d88e1b65049bc8e92363bce8b5686b72"
       },
       "haskell": {
         "characters": 389,
@@ -311,10 +311,10 @@
         "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
       },
       "lmx": {
-        "characters": 14048,
+        "characters": 14051,
         "nonblank_lines": 759,
-        "utf8_bytes": 21437,
-        "sha256": "6494ed0c1bd587f83016bae6c15e679baeaf9316f41823aa38dc8a29827d9584"
+        "utf8_bytes": 21450,
+        "sha256": "3309943f931ab4690e85712e4d4a1a0cfb6d252efb177179fefa86c8b5eb54e3"
       },
       "haskell": {
         "characters": 1309,
@@ -342,16 +342,16 @@
         "examples/libraries/lmx/Cycles.lm3"
       ],
       "lmx_entry": {
-        "characters": 73,
-        "nonblank_lines": 9,
-        "utf8_bytes": 159,
-        "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+        "characters": 75,
+        "nonblank_lines": 11,
+        "utf8_bytes": 193,
+        "sha256": "f94bd7d24f31bb4b9c8c4ac2ed6ff84e3fa510e85e490dda40937960b04a76db"
       },
       "lmx": {
-        "characters": 73,
-        "nonblank_lines": 9,
-        "utf8_bytes": 159,
-        "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+        "characters": 75,
+        "nonblank_lines": 11,
+        "utf8_bytes": 193,
+        "sha256": "f94bd7d24f31bb4b9c8c4ac2ed6ff84e3fa510e85e490dda40937960b04a76db"
       },
       "haskell": {
         "characters": 644,
@@ -436,10 +436,10 @@
           "sha256": "15560395af5924555c34b09f596d441f4fa9349e1485ec58e43ff2e64b38334a"
         },
         "lmx": {
-          "characters": 13388,
+          "characters": 13391,
           "nonblank_lines": 728,
-          "utf8_bytes": 20530,
-          "sha256": "be2d1463b53d4b3a18564ec99e21f0716e8cbaf037193f4dc291ff6ca7f4a33f"
+          "utf8_bytes": 20543,
+          "sha256": "2427ccc4ed2c9dd4bb0848985d30df39702fcda6feee39774f967dda7c437a0d"
         },
         "different_failure_api": true,
         "included_in_primary_metric": false

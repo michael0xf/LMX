@@ -37,5 +37,7 @@ LmxServerExamplePostReplace:
                 service\replaceHandler(replacement := LmxServerExampleTextOnlyHandler\execute)
             answer:
                 sink\Receiver\accept
-            catch: LmxServerPortFailure (@: cause)
-                sink\Failure\accept(cause := cause)
+            catch:
+                @: cause
+                LmxServerPortFailure:
+                    sink\Failure\accept(cause := cause)

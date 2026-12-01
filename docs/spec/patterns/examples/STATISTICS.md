@@ -1,6 +1,6 @@
 # LMX: все примеры
 
-Редакция 30 ноября 2026 года. Полные размеры листингов.
+Редакция 1 декабря 2026 года. Полные размеры листингов.
 
 ## LMX: все примеры
 
@@ -8,10 +8,10 @@
 
 | Набор | Сценарии | Полные пары | LMX процедурный | LMX функциональный | Контроль |
 | --- | --- | --- | --- | --- | --- |
-| Haskell | 24 | 9 | 2576 | <span style="color:#176233"><u>2128</u></span> | 2794 |
+| Haskell | 24 | 9 | 2575 | <span style="color:#176233"><u>2127</u></span> | 2794 |
 | Julia | 27 | 27 | 10104 | 5190 | <span style="color:#176233"><u>2752</u></span> |
-| Perl | 24 | 24 | 10967 | 6281 | <span style="color:#176233"><u>3963</u></span> |
-| Common Lisp (SBCL) | 24 | 23 | 6478 | 5744 | <span style="color:#176233"><u>4411</u></span> |
+| Perl | 24 | 24 | 10965 | 6280 | <span style="color:#176233"><u>3963</u></span> |
+| Common Lisp (SBCL) | 24 | 23 | 6476 | 5743 | <span style="color:#176233"><u>4411</u></span> |
 
 Разные наборы не образуют общий рейтинг языков. Для каждой полной пары показаны оба стиля LMX.
 
@@ -35,7 +35,7 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | H06 | Order of two composed computations | 223 | 167 | <span style="color:#176233"><u>67</u></span> | Полная пара |
 | H07 | Prepared value versus raw source occurrence | 354 | 354 | 582 | Аналогия |
 | H08 | Owned formal copy versus caller place | 134 | 134 | 285 | Аналогия |
-| H09 | Finite iterator with a live declaration and body | 285 | 285 | 569 | Аналогия |
+| H09 | Finite iterator with a live declaration and body | 287 | 287 | 569 | Аналогия |
 | R01 | Merge an existing record and add a field | 184 | 183 | 293 | Аналогия |
 | R02 | Copy a field stream into group assignment | 93 | 93 | 192 | Аналогия |
 | R03 | Imported parent identity versus copied parent identity | 226 | 226 | 568 | Аналогия |
@@ -47,11 +47,11 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | A01 | Shared structural slots and replacement field identity | 126 | 126 | 486 | Аналогия |
 | V02 | Whole ASCII ticket-code predicate | 226 | 160 | <span style="color:#176233"><u>146</u></span> | Полная пара |
 | V03 | Inject a read dependency and check interaction counts | 327 | <span style="color:#176233"><u>317</u></span> | 459 | Полная пара |
-| V04 | Distinguish a named failure from a numeric result | <span style="color:#176233"><u>160</u></span> | <span style="color:#176233"><u>160</u></span> | 257 | Полная пара |
+| V04 | Distinguish a named failure from a numeric result | <span style="color:#176233"><u>159</u></span> | <span style="color:#176233"><u>159</u></span> | 257 | Полная пара |
 | V05 | Command/read integration check and fault modes | <span style="color:#176233"><u>596</u></span> | <span style="color:#176233"><u>596</u></span> | 885 | Полная пара |
 | M01 | Serial state updates at one Message owner | <span style="color:#176233"><u>93</u></span> | <span style="color:#176233"><u>93</u></span> | 425 | Полная пара |
 | M05 | Void Message procedure without a fabricated reply | 49 | 49 | 289 | Аналогия |
-| Итого | — | 2576 | <span style="color:#176233"><u>2128</u></span> | 2794 | — |
+| Итого | — | 2575 | <span style="color:#176233"><u>2127</u></span> | 2794 | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -132,9 +132,9 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | P20 | Исправление повторённого слова в списке строк | 724 | 526 | <span style="color:#176233"><u>153</u></span> | Полная пара |
 | P21 | Обратная комплементарная последовательность ДНК | 286 | 131 | <span style="color:#176233"><u>90</u></span> | Полная пара |
 | P22 | Независимые замыкания со своим счётчиком | 522 | 290 | <span style="color:#176233"><u>224</u></span> | Полная пара |
-| P23 | Ленивый итератор, в котором ноль не означает конец | 373 | 247 | <span style="color:#176233"><u>242</u></span> | Полная пара |
-| P24 | Освобождение ресурса при успехе и исключении | 800 | 678 | <span style="color:#176233"><u>365</u></span> | Полная пара |
-| Итого | — | 10967 | 6281 | <span style="color:#176233"><u>3963</u></span> | — |
+| P23 | Ленивый итератор, в котором ноль не означает конец | 372 | 247 | <span style="color:#176233"><u>242</u></span> | Полная пара |
+| P24 | Освобождение ресурса при успехе и исключении | 799 | 677 | <span style="color:#176233"><u>365</u></span> | Полная пара |
+| Итого | — | 10965 | 6280 | <span style="color:#176233"><u>3963</u></span> | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -168,10 +168,10 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 480 | <span style="color:#176233"><u>454</u></span> |
 | Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1116 | <span style="color:#176233"><u>508</u></span> |
 | Haskell / H01 | apply | 2051 | <span style="color:#176233"><u>79</u></span> |
-| Haskell / H03 | partial | 15678 | <span style="color:#176233"><u>699</u></span> |
-| Haskell / H06 | compose | 13825 | <span style="color:#176233"><u>389</u></span> |
-| Haskell / H07 | lazy, once | 14048 | <span style="color:#176233"><u>1309</u></span> |
-| Haskell / H09 | Cycles\iterate | <span style="color:#176233"><u>73</u></span> | 644 |
+| Haskell / H03 | partial | 15681 | <span style="color:#176233"><u>699</u></span> |
+| Haskell / H06 | compose | 13828 | <span style="color:#176233"><u>389</u></span> |
+| Haskell / H07 | lazy, once | 14051 | <span style="color:#176233"><u>1309</u></span> |
+| Haskell / H09 | Cycles\iterate | <span style="color:#176233"><u>75</u></span> | 644 |
 | Haskell / V02 | between | <span style="color:#176233"><u>251</u></span> | 315 |
 | Haskell / R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |
 
@@ -207,11 +207,11 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | S18 | CLOS: общий вызов для разных объектов | <span style="color:#176233"><u>371</u></span> | <span style="color:#176233"><u>371</u></span> | 389 | Полная пара |
 | S19 | CLOS: изменяемый слот и сохранение полей | 306 | 306 | <span style="color:#176233"><u>281</u></span> | Полная пара |
 | S20 | Макрос: вычислить форму ровно один раз | 218 | 200 | <span style="color:#176233"><u>169</u></span> | Полная пара |
-| S21 | Условие и HANDLER-CASE | 187 | 352 | <span style="color:#176233"><u>178</u></span> | Полная пара |
-| S22 | UNWIND-PROTECT: полный жизненный цикл | <span style="color:#176233"><u>501</u></span> | 793 | 532 | Полная пара |
+| S21 | Условие и HANDLER-CASE | 186 | 352 | <span style="color:#176233"><u>178</u></span> | Полная пара |
+| S22 | UNWIND-PROTECT: полный жизненный цикл | <span style="color:#176233"><u>500</u></span> | 792 | 532 | Полная пара |
 | S23 | Мемоизация через HASH-TABLE | 532 | <span style="color:#176233"><u>230</u></span> | 231 | Полная пара |
 | S24 | SBCL: очередь сообщений и отдельный поток | 435 | 576 | 251 | Аналогия |
-| Итого | — | 6478 | 5744 | <span style="color:#176233"><u>4411</u></span> | — |
+| Итого | — | 6476 | 5743 | <span style="color:#176233"><u>4411</u></span> | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 

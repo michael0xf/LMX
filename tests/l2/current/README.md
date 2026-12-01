@@ -1,95 +1,11 @@
-# Текущие L2-кандидаты после DATA/CODE миграции
+# Current L2 source candidates
 
-Редакция 2026-11-30 для LMX-30-Nov-2026-2.tar.gz. Из 67 входных L2-исходников
-**47 получили современные DATA/CODE counterparts**, а для **20** записана
-конкретная причина, по которой нельзя выдавать поверхностную замену за
-эквивалентный современный тест. Все 67 исходников и четыре старые TSV
-сохранены побайтно в history/call_data_revision_2026-11-30; старых исполняемых
-fn/sub/sendMessage-оболочек в текущих L2-кандидатах нет.
+Revision 2026-12-01. The complete `migration.json` maps all 67 incoming L2 cases: **62 have current structural source**, and **5 former OS refusal rules are retired**. Definitions have real DATA parents and named CODE; signature-only declarations use `::`. Complete pointer/array types precede the declaration colon. Catch contains immediate DATA fields and named handler CODE, with explicit boundary closure where required.
 
-| Группа | Исходных | Современных | Без современного источника |
-| --- | ---: | ---: | ---: |
-| OS | 18 | 13 | 5: старые ограничения не установлены текущей нормой |
-| OS/unit twins | 22 | 22 | 0 |
-| Bitwise, C door, qualified merge, R0, native ABI и библиотеки | 27 | 12 | 15: недостающие текущие ABI/export/зависимости |
-| Всего | 67 | 47 | 20 |
+Of the 62 sources, 15 live under `native_pending/`. Their original conditions, constants, resource cleanup and return checks are retained. Real C entry/export shapes, separately constructed library instances, arena/thread/scheduler layouts or missing SHA modules are still execution prerequisites. Writing a structural source does not implement those dependencies; each map record says which are needed. Native exported names must be explicitly bound to the selected CODE paths listed in `required_native_exports`.
 
-[Карта migration.json](migration.json) покрывает каждый прежний путь ровно
-один раз: исходный SHA-256, исторический файл, современный counterpart или
-точное ограничение, сохранённая цель и ожидаемое наблюдение. Три групповые
-карты содержат проверенные по отдельности решения; assemble_migration.py
-лишь объединяет их. Старые suite/smoke/census TSV не являются современной
-выборкой и не применяются к новым файлам.
+`assemble_migration.py` combines the three reviewed group maps. `check_migration.py` checks source/hash selection, explicit retirements and NOT_RUN metadata only. Historical TSVs and removed-source hashes are not a current runner selection.
 
-## Общий кадр и отдельные CODE-локалы
+`data_frames/` retains the 12 canonical DATA-reuse examples and 16 pending observations. `../dynamic_binding/` retains the ten canonical binding sources and 18 pending observations. DATA remains the selected CODE's actual parent; normal argument admission overlays retained DATA at any nesting depth, and own CODE locals remain separate. No implicit dispatch to a child named code or run is introduced.
 
-Кадр переиспользуется на code-уровне и глубже, кроме его локальной для code
-части; это частный случай общего правила вложенности в code. DATA и
-ожидаемые аргументы всё ещё задаёт настоящий parent выбранного CODE.
-Повторный вызов выполняет весь прежний механизм actuals/W/E/приёма/binding/
-достигнутого required поверх доступных общих мест. Пропущенный actual не
-сбрасывает готовое значение; явный actual обновляет общее место. Новый
-режим вызова и требование передавать все DATA-поля не вводятся.
-
-В рекурсивном OS twin нужное прежнее n явно сохранено в собственном
-CODE-локале savedN перед следующим вызовом. Необходимое состояние других
-примеров передаётся явной ссылкой на объект; обращения через старый
-неявный root-контекст и чтение чужого CODE-local не используются.
-
-[Отдельный DATA-frame набор](data_frames/README.md) содержит 12 точных
-канонических источников с 16 runtime-наблюдениями, включая same-D reuse,
-partial named actuals, несколько уровней и соседние ветви, рекурсию,
-независимые последующие вызовы, недоступность CODE-local, явные пути в сырой
-граф, примитивные записи арены и настоящий R0 с DATA=0. Дополнительные
-структурные наблюдения не маскируются под выдуманный return метода.
-[Dynamic-набор](../dynamic_binding/README.md) сохраняет ещё десять источников
-с 18 нормативными наблюдениями; его прежние state-правки теперь явно
-ссылаются на историю и современные counterparts.
-
-## Что именно не переносится автоматически
-
-Пять OS negatives зависели от старых ограничений компилятора: только
-win/default, запрет повторного селектора, общий запрет повторного имени,
-запрет обычного typed DATA в os и ограничение одним os-блоком. Текущие
-правила не устанавливают именно эти прежние отказы. Они имеют статус
-BLOCKED_SPEC, а не подменяются новым запретом или произвольной диагностикой.
-
-Пятнадцать остальных записей требуют отсутствующих в архиве native
-C-entry/export и module-constructor ABI, arena/thread/scheduler записей,
-старого host-драйвера либо L2-модуля sha256_bytes. Для каждой приведены
-недостающие пути и конкретный наблюдаемый договор. В частности, обычный
-современный Bump не доказывает отдельно скомпилированный sealed-address
-сценарий, а обычный счётчик не подменяет проверку двух отдельно построенных
-экземпляров библиотеки.
-
-## Статус и запуск
-
-**Production P0, compiler и runtime: NOT_RUN.** В архиве нет ядра/selfbuild
-и существующего production runner, которыми можно получить действительную
-расписку. Новые числа в JSON — ожидаемые значения, а не наблюдённый вывод.
-
-DATA_FRAGMENT загружается как обычные графовые объявления; указанный
-ordinary_call выполняется после штатного R0/setup из действующего тестового
-обработчика. Имя run не выбирает иной host-entry. R0_CODE, напротив,
-исполняется как настоящий корень исходника, имеет DATA=0 и получает результат
-из последнего выражения. PURE_GRAPH/P0 inputs не получают искусственный
-runtime-entrypoint. Карта миграции — каталог и выборка кандидатов, а не новый
-протокол запуска языка и не альтернативный парсер.
-
-У отрицательного теста проверяется именно достигнутый обычный отказ из его
-цели. Crash, timeout, ошибка другой фазы или отсутствие нужного backend не
-являются успешным отрицательным результатом. Прежние точные строки ошибок
-и PASS-расписки остаются у исторических байтов.
-
-Проверить полноту карты, выбранные исходники, SHA-256 истории и отсутствие
-непомеченных старых исполняемых оболочек можно из корня LMX:
-
-```sh
-python -B tests/l2/current/check_migration.py
-python -B docs/spec/examples/data_frames/register.py --check
-python -B tests/spec_revision_examples/check_sync.py
-```
-
-Эти проверки не разбирают и не исполняют LMX. Их результат отделён от
-NOT_RUN production. Полная P0-карта 715 → 663 прежних ожидания и 52
-исторических записей описана в ../../parser/README.ru.md.
+All changed parser, compiler and runtime cases remain **NOT_RUN**. `DATA_FRAGMENT` requires ordinary graph loading and the written explicit CODE call; `R0_CODE` executes the actual root. Missing arguments, unrelated parser errors, crashes and timeouts cannot stand in for a specified refusal.

@@ -1,18 +1,5 @@
-# Сохранённые входы и ожидания до правки 2026-11-29
+# Binding revision provenance
 
-Это исторические копии четырёх L2 исходников и четырёх списков ожидаемых
-результатов. SHA-256 и исходные пути приведены в [manifest.json](manifest.json).
-Все файлы сохранены побайтово с суффиксом `.before`; активных расширений
-`.lm2`/`.lmx`/`.lm3`/`.tsv` здесь нет, и текущие списки suite сюда не ссылаются.
-Они не включаются в текущую suite как новые входы и не являются актуальными примерами динамического связывания.
+Original hashes and current structural counterparts are in `manifest.json`. Source snapshots carrying removed syntax have been removed. Retained TSV snapshots record historical expectations only; they are not a current runner selection or evidence that changed sources passed.
 
-В исходниках прежняя локальная `last` читалась снаружи через `os_mix\last`.
-Текущая версия передаёт структуру состояния явно и читает `State\last`.
-Нормальный собственный локал не публикуется автоматически и не копируется
-обратно. Исправлены также обе стороны os/unit twin и намеренно испорченный
-constant control.
-
-TSV — спецификации ожидаемых результатов, а не журнал запуска. Отдельной
-наблюдавшейся runtime-расписки для этих байтов в снимке не найдено. Датированные
-утверждения в прежних комментариях относятся только к прежним байтам; к новой
-версии они не перенесены. Новые исходники: **NOT_RUN**.
+Current binding and DATA-frame sources use the declared parent DATA, separate CODE locals, explicit state references and current dynamic permissions. Production execution remains NOT_RUN.

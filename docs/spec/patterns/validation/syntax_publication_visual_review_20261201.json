@@ -1,0 +1,85 @@
+{
+  "edition": "2026-12-01",
+  "scope": "Changed comparison publications after structural syntax migration",
+  "unique_documents": 7,
+  "byte_identical_mirrors": 1,
+  "pdf_pages_reviewed": 20,
+  "spreadsheet_sheets_reviewed": 18,
+  "visual_review": "PASS",
+  "checks": [
+    "Published PDF pages rendered with Poppler and visually inspected",
+    "Spreadsheet sheets rendered with @oai/artifact-tool and visually inspected",
+    "Workbook formulas recalculated and totals tested with change/restore",
+    "Current publication data matched across all 21 PDF/XLSX pairs"
+  ],
+  "numeric_verification": "publication_checks.json",
+  "lmx_production_parser": "NOT_RUN",
+  "lmx_compiler": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "files": [
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+      "sha256": "8897e8e4621ed5f209719bbd1b1d33dd054285305526ed541bb4254ebba63d83"
+    },
+    {
+      "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+      "sha256": "8b1e73d0da7614bb5e0e45c15a90551d09a1b3e968c3417217576ca12448e70e"
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.pdf",
+      "sha256": "00d27700b8e7b0ef9de153a223e3f10f035ba134e5e70acb63e324dc9143d7a3"
+    },
+    {
+      "file": "LMX_Comparison_2026-11-20.xlsx",
+      "sha256": "6618d6da6046862af39e9341c819335fbdadf69781ea516c1b70c40279806524"
+    },
+    {
+      "file": "examples/STATISTICS.pdf",
+      "sha256": "df6b3e03dc85a1c30ac0d2944117d240da757e41c4bf347844b88ae80e174a99"
+    },
+    {
+      "file": "examples/STATISTICS.xlsx",
+      "sha256": "12653368109f09d1136933ff23128024731090253f8303e38b719d6d553aa1bd"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+      "sha256": "ae4b92ce1809b20bd278f40efe1d905d054dc68be6e1f75b3b0e8430744064b0"
+    },
+    {
+      "file": "examples/haskell_comparision/LMX_Comparison_Haskell.xlsx",
+      "sha256": "4dc553d229a5549d8dbb311c4d7b001dbfa85361674e7057b78c594b8740a17c"
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+      "sha256": "fb0a9dabf1669b262bbef7a3e2f4b4838c93aa27f60a51286f962b6eba186e54"
+    },
+    {
+      "file": "examples/perl_comparison/LMX_Comparison_Perl.xlsx",
+      "sha256": "dbc45f04ba8ceeda236a0fa84135368a798c52ddb9b6c2a402bec2d432ea9f40"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.pdf",
+      "sha256": "7b04ddd55b5b68aa74ed68658e5e4cc65febdbd138c68ff8e3a098035d9bef8c"
+    },
+    {
+      "file": "examples/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
+      "sha256": "45a9d869f5e21dd866937172b07a4c3e5126a76d534cfba958f7c72598fcfe56"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "4cd8e726d4023f5d14898729fc9d15a767e1a50bbcff66887ce2e2d379455894"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.xlsx",
+      "sha256": "5e27fbc4b163025ad44c81e0100413987ea9afc0fc59315971cced39a539b3ba"
+    },
+    {
+      "file": "examples/LMX_Examples_Statistics_2026-11-23.pdf",
+      "sha256": "df6b3e03dc85a1c30ac0d2944117d240da757e41c4bf347844b88ae80e174a99"
+    },
+    {
+      "file": "examples/LMX_Examples_Statistics_2026-11-23.xlsx",
+      "sha256": "12653368109f09d1136933ff23128024731090253f8303e38b719d6d553aa1bd"
+    }
+  ]
+}

@@ -285,6 +285,7 @@ MapTreePackedAddress:
                 if: factor > limit / current\capacity
                     throw: MapFailure("packed address factor overflow")
                 factor *= current\capacity
+        ---
         return: address
 
 MapStorageLocate:
@@ -375,6 +376,7 @@ MapStorageSplitLeaf:
                 MapStorage\moveAnchor(cursor; sibling; cursor\slot - at)
             else:
                 i += 1
+        ---
         return: sibling
 
 MapStorageBoundary:
@@ -393,6 +395,7 @@ MapStorageBoundary:
                 MapStorage\moveAnchor(cursor; left; length(left\slots))
             else:
                 i += 1
+        ---
         return: right
 
 MapStorageDropEmpty:

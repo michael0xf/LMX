@@ -308,7 +308,7 @@ binding для текущей ревизии. `targetRevision` кандидат�
 Проверки P0, графа, Message execution и чистой арифметики dirty ranges
 фиксируются отдельно. [LMX cases](cases.lmx) и их
 [ожидания](../validation/p0_cases.json) готовы для обычного вызова из R0.
-[Host oracle](../validation/p0_host_oracle.lm2) сравнивает сведение dirty ranges
+[Host oracle](../validation/p0_host_oracle.py) сравнивает сведение dirty ranges
 с независимым переносом всех накопленных границ, перебирает допустимость
 checkpoint и сверяет координаты с исходными fixtures.
 [Отчёт](../validation/p0_host_report.json) содержит результаты именно этих

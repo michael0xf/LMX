@@ -42530,5 +42530,8 @@
     "spec": "857b6c688eefd90171b8c9dd1df1c367299f0767da37f57cedf6621704593f2f",
     "draft": "f8b0b068cda1c1a65ccb3d4718be5a1371e51dcd124a8c0e1e840af021ba2b0a"
   },
-  "issues": []
+  "issues": [],
+  "superseded_by": "tests/syntax_cleanup_2026-12-01/changes.json",
+  "valid_for_current_sources": false,
+  "historical_snapshot_note": "This dated report describes earlier source bytes. Removed source versions are represented by hashes and concrete current counterparts in the syntax cleanup map; its old success/count claims are not transferred to changed inputs."
 }

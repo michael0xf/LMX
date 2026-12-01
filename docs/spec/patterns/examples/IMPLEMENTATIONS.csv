@@ -17,9 +17,9 @@ sbcl,SI04,Замена диапазона и сохранение target,1601,Co
 sbcl,SI05,Частичное применение произвольной конечной функции,480,Common Lisp (SBCL),454,17,13,implementation_only
 sbcl,SI06,Мемоизация с явным равенством полного ключа,1116,Common Lisp (SBCL),508,48,15,implementation_only
 haskell,H01,apply,2051,Haskell,79,165,3,implementation_only
-haskell,H03,partial,15678,Haskell,699,829,17,implementation_only
-haskell,H06,compose,13825,Haskell,389,749,15,implementation_only
-haskell,H07,"lazy, once",14048,Haskell,1309,759,35,implementation_only
-haskell,H09,Cycles\iterate,73,Haskell,644,9,19,implementation_only
+haskell,H03,partial,15681,Haskell,699,829,17,implementation_only
+haskell,H06,compose,13828,Haskell,389,749,15,implementation_only
+haskell,H07,"lazy, once",14051,Haskell,1309,759,35,implementation_only
+haskell,H09,Cycles\iterate,75,Haskell,644,11,19,implementation_only
 haskell,V02,between,251,Haskell,315,14,6,implementation_only
 haskell,R01,derive / record composition,71,Haskell,108,6,3,implementation_only

@@ -1,2 +1,2 @@
-@: a int x
-int@: b y
+@int: a x
+@int: b y

@@ -1,0 +1,8 @@
+external:
+    main:
+        return: int
+        run:
+            int: value 1
+            value := value + 1
+            return: value != 2
+end: external

@@ -30,9 +30,9 @@
 | [P20. Исправление повторённого слова в списке строк](P20_comparision.md) | 724 | 526 | <span style="color:#176233"><u>153</u></span> |
 | [P21. Обратная комплементарная последовательность ДНК](P21_comparision.md) | 286 | 131 | <span style="color:#176233"><u>90</u></span> |
 | [P22. Независимые замыкания со своим счётчиком](P22_comparision.md) | 522 | 290 | <span style="color:#176233"><u>224</u></span> |
-| [P23. Ленивый итератор, в котором ноль не означает конец](P23_comparision.md) | 373 | 247 | <span style="color:#176233"><u>242</u></span> |
-| [P24. Освобождение ресурса при успехе и исключении](P24_comparision.md) | 800 | 678 | <span style="color:#176233"><u>365</u></span> |
-| **Всего** | 10967 | 6281 | <span style="color:#176233"><u>3963</u></span> |
+| [P23. Ленивый итератор, в котором ноль не означает конец](P23_comparision.md) | 372 | 247 | <span style="color:#176233"><u>242</u></span> |
+| [P24. Освобождение ресурса при успехе и исключении](P24_comparision.md) | 799 | 677 | <span style="color:#176233"><u>365</u></span> |
+| **Всего** | 10965 | 6280 | <span style="color:#176233"><u>3963</u></span> |
 
 [Единые библиотечные реализации](library_comparisons/README.md) PI01–PI07 и [общие зависимости](validation/implementation_dependencies.json) учитываются отдельно.
 

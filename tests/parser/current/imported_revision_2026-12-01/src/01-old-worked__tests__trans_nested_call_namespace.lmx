@@ -1,0 +1,23 @@
+L2:
+    get:
+        int: a
+        int: b
+        return: int
+        run:
+            return: a + b
+    ---
+    print:
+        int: a
+        int: b
+        int: c
+        return: int
+        run:
+            return: a + b + c
+    ---
+    external:
+        main:
+            return: int
+            run:
+                return: print\run(1, 2, get\run(1,2)) != 6
+    end: external
+end: L2

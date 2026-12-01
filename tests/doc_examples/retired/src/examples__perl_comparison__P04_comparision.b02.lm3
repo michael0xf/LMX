@@ -1,7 +1,0 @@
-Example:
-    int[]: deltas
-    int: initial
-    return: @
-    run:
-        throws: copy(scanl\throws) copy(record\throws)
-        return: scanl(deltas; (initial record); `+`)

@@ -3,107 +3,115 @@
   "files": [
     {
       "path_relative_to_spec": "CORE.md",
-      "sha256": "3c5149a856d84f529f17a41132bee928331d7e817bcb06c383908f651ca175e1"
+      "sha256": "bd7bed2bdfd928f89f0876b88b98132e9be5bc35c4dd3f7194389c107e767472"
     },
     {
       "path_relative_to_spec": "CORE_SEQUENCES_REGEX.en.md",
-      "sha256": "d161bb55f6f692770f13f3f3866d176c253d26417942563aeb3ca216d564242d"
+      "sha256": "74a605695ada082f13098731e188c946a29cb72d6bd863c211f908c6a6a1d4da"
     },
     {
       "path_relative_to_spec": "L2_spec_en.md",
-      "sha256": "ead5e1a7bca0c5c1148b0f332c47f0824636042126cc9495835d47987dff62e9"
+      "sha256": "b7f8afd8ac426487febe0cc14df3711ff17486d20fb0afc351b3f4537a2c986e"
     },
     {
       "path_relative_to_spec": "LMX_grammar.en.md",
-      "sha256": "4fd8cf204f2aeace42d5b766ff88fac3c2b4c296f5f75dd5f2c78b495f0bbcd4"
+      "sha256": "054075e029bce90483508f0f10c9381b54db101630fa22613a48ed222b1e7b89"
     },
     {
       "path_relative_to_spec": "LMX_semantics.en.md",
-      "sha256": "091c0fba9558e31bd40844134469ce7aa8ef4cdc430302623a21aa3c865e27ee"
+      "sha256": "c24e644e64cdd44bcd28d130e1f740e3501d618b0f7fc36bf2bbf74164bc30d5"
     },
     {
       "path_relative_to_spec": "LMX_semantics_guide.en.md",
-      "sha256": "1df434fe8c0edc49e1c6210afb4c340f1da7663c96a61ba8f58f059966468c8e"
+      "sha256": "54f3175cd4b3773519076320b4b1573b09d4286d61d587131ff4df78bd81076b"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md",
-      "sha256": "44bd33adc75533814898c2143a69dd591b83f4e4df071d10b7b29b80dcccd1e1"
+      "sha256": "821d293b2e5cdd7f3ef2a1ef785e3b865d289e0d4ffd9364d2aac17a116a15be"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP_ADDITIONS.json",
-      "sha256": "62c32cb2d2026bf93de48490c444764c84cab7d0381eea3e91527334827e26b7"
+      "sha256": "d6ccde4046df219c820f7b522db3ca0385f832e899f3004beaddb8618a0a5671"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/catalog.json",
-      "sha256": "9eb9d478bbf296bf04f8a80b8899a40fae5625af115c8970ba7a33963723513d"
+      "sha256": "0eb8eade8169e7dcba271d35d0099e7ff46c87bc3d0a915ff59951b1b5ba59a3"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "sha256": "6d210f8c5000978e85e187891057df7064c652e74f121876e8c75a624e4c914a"
+      "sha256": "33fa251154e24a0bec2a330d134e5a7bfccd202d83d8a9f6074b72e6ab238be0"
+    },
+    {
+      "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+      "sha256": "a4cd976921f97de5090a1c32a5b969201cd87c6f6062516e6b4374511e641968"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "00bf9ebe91722dc9b2d6e6bee08ee82e8449ee09598b1278088343c975f2b718"
+      "sha256": "69ce7e7d3deb6b54c13371809dc3d655d902958cd49f5bbf29446a1ebaf27038"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-      "sha256": "ee9053e019d2d47522f3a5d5b48d49cd506095e6ca9bb2ae96a4df9ba69f304b"
+      "sha256": "5b83b695128c193a7d58c3a9368bff0077f16289057c93089b10725ccb48429a"
+    },
+    {
+      "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+      "sha256": "ca0d46dda968e1a788678fdc1100df2101988ec16f739e75dfcda61ccefea84e"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
-      "sha256": "9d6a979426a47e2a07b251c9ff0d2cb2abf65a835f4776a2adbe75b39a495c74"
+      "sha256": "2e6130ec00202b624c783c3dc1fc7cf567efc677709a995fe167adefb6026f1e"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-      "sha256": "4769bfdc3cb6678a062211e40d6fa44cd8ff0cd6e2fd9d68610c3ff0115717f7"
+      "sha256": "0a7fb49e4de15d3e6f50b387cbde3bd7598de2e8fee193e794550b756d50fb72"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/coreStandardText.lmx",
-      "sha256": "3850325c87ce37693486043acf2799ca6e369c4677e7507d34f24f6c7e93fc57"
+      "sha256": "c17a2679c0a9182d9f5fa00d1bd2c40b0915d24ebbe429273ac2274cfe506bca"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/failures.lmx",
-      "sha256": "5dcefeaa488c13f8483bae147c854f24aa4d649af29829943827a1eacc783cf3"
+      "sha256": "d72418dac5c8ec5d6bfd30713ce538323d0c0b6e1e9d5bd75bc5db7aed5baee3"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-      "sha256": "8e233c96e0d62a720baf6ea4ab6aae292a3fda04c10919a3eef03c0ca6eeb248"
+      "sha256": "9d0fed40aee913bb368f9c9fd41e1048b4b389bbca8ebf1184a6fa4bac12594d"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "sha256": "bf82779aab91171aa3fee3225dba47fb489fe866b19b69bebba80a0bd04cc0c0"
+      "sha256": "e9caceb91205aa5e6920b9feca39221721f396fdc423868a437878acaf075945"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
-      "sha256": "77ad26cace7ba2761bdfd2974a653e843d6e1f8d99f6dea34ede5459e0583c13"
+      "sha256": "405f7a5577e2f059abe554d80842b295c4b95cb44e73d39b74068f4cec373351"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-      "sha256": "a96d9230ba48eeff5dfb6f9f0ca0ee9096364e8c45ad5a14e5bf35358f5241ea"
+      "sha256": "491f6be8220aedbd8bb91e9ac594bc0fc1eced8bde3961fc7407bb95c891fcaa"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-      "sha256": "1b102659d0a7b09844e493b97811d55a7294c069ff1dac3cba27abe2d03f944c"
+      "sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
-      "sha256": "2fc02227e9bc81aeb083a4994a5911dffecb502f93837e7e94fa95e8fd144188"
+      "sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
-      "sha256": "2980213c6bc022b3faaabcb3ca62621c34dc6f56f752b51eda8a067f1a851cf5"
+      "sha256": "db90518c6b96d2b3b720d54567092125ff0c36dae8e1b910d102705bdf59c2d4"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/tests/core_standard_lisp_cases.json",
-      "sha256": "e2c2c9e9778ee364726f29611e764f9dfacd047100717f124aa38c5b5895ee61"
+      "sha256": "f30d4016ef2f1e3888d5ecf12b848eb7a27993f9f8b1750e70e7971aea096da1"
     },
     {
       "path_relative_to_spec": "patterns/MESSAGE_HTTP_PROFILE.md",
-      "sha256": "af4bbfbe9619a548a8ccf6ad3889bebc8034dc69a9d0ffe98b5ecfadfa509f7a"
+      "sha256": "77709c1299c9f3c1f67e9d50429df75fe627ab1eeac8366364292bf877ef4c19"
     },
     {
       "path_relative_to_spec": "patterns/tools/throws_metrics.py",
-      "sha256": "b2c859a302b36ea0ee95de3c0f2f351b3c2b3ebcdd08913a02b6bba4d9a33a5e"
+      "sha256": "cf86d3d04e2bfb56344afd8841a97588236e3ab84a7533d07e1ed71333452bf4"
     }
   ],
   "note": "External spec is read, never replaced by this directory."

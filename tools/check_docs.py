@@ -79,8 +79,17 @@ def main():
     inventory=json.loads((ROOT/'provenance/parser-tests.json').read_text(encoding='utf-8'))
     files=inventory['files']
     for f in files:
+        if f.get('removed_by'):
+            # A verbatim import retired by a recorded revision: the file is gone, its counterpart is in the record.
+            assert not (ROOT/f['path']).exists(),f'Retired import still present {f["path"]}'
+            assert (ROOT/f['removed_by']).is_file(),f'Missing revision record {f["removed_by"]}'
+            continue
         raw=(ROOT/f['path']).read_bytes()
         assert len(raw)==f['bytes'] and hashlib.sha256(raw).hexdigest()==f['sha256'],f'Altered imported file {f["path"]}'
+        if f.get('revised_by'):
+            # Revised by a recorded revision: its bytes are the revision's, no longer the origin's.
+            assert (ROOT/f['revised_by']).is_file(),f'Missing revision record {f["revised_by"]}'
+            continue
         for origin in f['origins']:
             p=Path(origin['root'])/origin['path']
             if p.is_file():

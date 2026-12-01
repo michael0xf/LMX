@@ -4,7 +4,6 @@
   "noncallable_symbols": 24,
   "internal_kernel_interfaces": 20,
   "system_and_language_receiver_entries": 32,
-  "historical_selfbuild_declarations": 5762,
   "language_form_families": 35,
   "planned_profile_role_groups": 33,
   "packages": {
@@ -28,5 +27,6 @@
     "docs/spec/LMX_semantics.en.md": "eabf660dbadbf7b24ad245ceecbb617d339d2ce79b71b8335f9f953222b6d6c5",
     "docs/spec/OPERATION_FORMS.md": "464b8427f1af3b8e453ce14ca3c745d630b54a8b75e7a19ef62a0458d24f14b5",
     "docs/spec/L2_spec_en.md": "918d062bf6052391ba50b9960a0dd9e811e213095853f95a0bce15410aef891a"
-  }
+  },
+  "selfbuild_signature_declarations": 5762
 }

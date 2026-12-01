@@ -941,13 +941,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch: Stop ()\n                break\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
+          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
           "metrics": {
-            "characters": 285,
-            "characters_with_whitespace": 527,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+            "characters": 287,
+            "characters_with_whitespace": 561,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -964,13 +964,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch: Stop ()\n                break\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
+          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
           "metrics": {
-            "characters": 285,
-            "characters_with_whitespace": 527,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+            "characters": 287,
+            "characters_with_whitespace": 561,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -987,32 +987,32 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch: Stop ()\n                break\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
+          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
           "source_file": "haskell_comparision/source/lmx/H09.lm3",
           "contract_id": "root/H09",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 285,
-            "characters_with_whitespace": 527,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+            "characters": 287,
+            "characters_with_whitespace": 561,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
           },
           "source_sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch: Stop ()\n                break\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
+          "code": "Cycles:\n    @: iteration\n    @: body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nNumbers:\n    int: position 0\n    return: int\n    next:\n        throws: Stop\n        if: node\\position >= 3\n            throw: Stop()\n        node\\position += 1\n        return: node\\position\n    demo:\n        node\\position := 0\n        int: total 0\n        Cycles\\iterate: int: item Numbers\\next()\n            item *= 2\n            total += item\n        return: total\n",
           "source_file": "haskell_comparision/source/lmx/H09.lm3",
           "contract_id": "root/H09",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 285,
-            "characters_with_whitespace": 527,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+            "characters": 287,
+            "characters_with_whitespace": 561,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
           },
           "source_sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486",
           "measurement_status": "CURRENT_FULL_SOURCE",
@@ -2370,13 +2370,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch: NoSample ()\n            return: 1\n",
+          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch:\n            NoSample:\n                return: 1\n",
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 270,
-            "nonblank_lines": 15,
-            "utf8_bytes": 270,
-            "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2395,13 +2395,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch: NoSample ()\n            return: 1\n",
+          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch:\n            NoSample:\n                return: 1\n",
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 270,
-            "nonblank_lines": 15,
-            "utf8_bytes": 270,
-            "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2420,32 +2420,32 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch: NoSample ()\n            return: 1\n",
+          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch:\n            NoSample:\n                return: 1\n",
           "source_file": "haskell_comparision/source/lmx/V04.lm3",
           "contract_id": "root/V04",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 270,
-            "nonblank_lines": 15,
-            "utf8_bytes": 270,
-            "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
           },
           "source_sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch: NoSample ()\n            return: 1\n",
+          "code": "UnavailableSensor:\n    return: int\n    read:\n        throws: NoSample\n        throw: NoSample()\n    zero:\n        return: 0\n\nFailureCheck:\n    @: candidate\n    return: int\n    check:\n        candidate()\n        return: 0\n        catch:\n            NoSample:\n                return: 1\n",
           "source_file": "haskell_comparision/source/lmx/V04.lm3",
           "contract_id": "root/V04",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 270,
-            "nonblank_lines": 15,
-            "utf8_bytes": 270,
-            "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
           },
           "source_sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728",
           "measurement_status": "CURRENT_FULL_SOURCE",

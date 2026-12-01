@@ -61,10 +61,13 @@ FxRetryPostJob:
                 Events\undelivered()
             unanswered:
                 Events\unanswered()
-            catch: FxKernelFailure ()
-                Events\failed("FxKernelFailure")
-            catch: FxTypeToken ()
-                Events\failed("FxTypeToken")
+            catch:
+                FxKernelFailure:
+                    Events\failed("FxKernelFailure")
+            ---
+            catch:
+                FxTypeToken:
+                    Events\failed("FxTypeToken")
     ---
     Events:
         []char: failure
@@ -161,18 +164,30 @@ FxRetryPostJob:
                 undelivered:
                     DelayReply\undelivered()
             ---
-            catch: FxCallFailure (@: failure)
-                job\Completion\finish("policyFailure"; failure)
-            catch: FxKernelFailure ()
-                job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxKernelFailure"))
-            catch: FxTypeToken ()
-                job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxTypeToken"))
-            catch: FxPredicate ()
-                job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxPredicate"))
-            catch: ReceiverIndex ()
-                job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("ReceiverIndex"))
-            catch: FxRecordArity ()
-                job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxRecordArity"))
+            catch:
+                @: failure
+                FxCallFailure:
+                    job\Completion\finish("policyFailure"; failure)
+            ---
+            catch:
+                FxKernelFailure:
+                    job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxKernelFailure"))
+            ---
+            catch:
+                FxTypeToken:
+                    job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxTypeToken"))
+            ---
+            catch:
+                FxPredicate:
+                    job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxPredicate"))
+            ---
+            catch:
+                ReceiverIndex:
+                    job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("ReceiverIndex"))
+            ---
+            catch:
+                FxRecordArity:
+                    job\Completion\finish("policyFailure"; FxRetryEmptyFailure\make("FxRecordArity"))
     ---
     DelayReply:
         int: acknowledgement
@@ -468,7 +483,7 @@ public sealed class RetryJob<T> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 3940 |
+| LMX | 3950 |
 | Go | 2456 |
 | C# | 3462 |
 

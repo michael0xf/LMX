@@ -227,6 +227,13 @@ def remapped_doc(doc, mapping):
     return mapping.get(doc, doc)
 
 
+def removed_sources(root: Path):
+    path = root / CATALOGUE / 'removed_sources.json'
+    if not path.exists():
+        return {}
+    return {row['id']: row for row in json.loads(path.read_text())['sources']}
+
+
 def load_catalogue(root: Path):
     directory = root / CATALOGUE
     metadata = []
@@ -391,7 +398,12 @@ def check(root: Path, baseline: Path):
             if path.is_file() and normalized(path.read_bytes()) != path.read_bytes():
                 errors.append('noncanonical LF/final LF '+str(path.relative_to(directory)))
     baseline_texts, _, _, _ = load_catalogue(baseline)
+    removed = removed_sources(root)
     for identifier, entry in baseline_texts.items():
+        if identifier in removed:
+            if sha(entry['data']) != removed[identifier]['incoming_sha256']:
+                errors.append('removed baseline identity mismatch '+identifier)
+            continue
         if identifier not in texts or texts[identifier]['data'] != entry['data']:
             errors.append('baseline ID/text was lost or reused '+identifier)
         preserved = active.get(identifier) or retired.get(identifier)
@@ -417,7 +429,8 @@ def merge(root: Path, baseline: Path, path_map, revision):
     baseline_map = {place_key(p): p for p in baseline_observations}
     baseline_texts, base_metadata, baseline_places, _ = load_catalogue(baseline)
     current_texts, current_metadata, previous_places, previous_receipt = load_catalogue(root)
-    known = dict(baseline_texts)
+    removed = removed_sources(root)
+    known = {key: value for key, value in baseline_texts.items() if key not in removed}
     for identifier, value in current_texts.items():
         if identifier in known and known[identifier]['data'] != value['data']:
             raise ValueError('An existing ID was reused for different text: '+identifier)
@@ -443,13 +456,15 @@ def merge(root: Path, baseline: Path, path_map, revision):
     occurrences = collections.defaultdict(list)
     for place in observations:
         occurrences[place['sha256']].append(place)
-    reserved = set(known)
+    reserved = set(known) | set(removed)
     active = {}
     allocated = []
     # Choose deterministically by location rather than hash order.
     hashes_by_location = sorted(occurrences, key=lambda h: min((p['doc'], p['kind'], int(p['line'])) for p in occurrences[h]))
     for digest in hashes_by_location:
         places = occurrences[digest]
+        if digest in {row['incoming_sha256'] for row in removed.values()}:
+            raise ValueError('A source explicitly removed for obsolete syntax reappeared: '+places[0]['doc'])
         if digest in by_hash:
             identifier = by_hash[digest]
         else:
@@ -520,7 +535,7 @@ def merge(root: Path, baseline: Path, path_map, revision):
     # A changed occurrence can belong to a text still active elsewhere. Keep
     # its old anchor too; retiring only whole-text IDs would lose that history.
     historical_anchors = [p for p in prior if anchor_position(p) not in current_positions]
-    baseline_ids = set(baseline_texts)
+    baseline_ids = set(baseline_texts) - set(removed)
     summary = {'active_texts':len(active),'active_places':len(observations),
                'file_places':sum(p['kind']=='file' for p in observations),
                'block_places':sum(p['kind']=='block' for p in observations),
@@ -545,6 +560,7 @@ def merge(root: Path, baseline: Path, path_map, revision):
                'scope':'all .lm3, non-package .lmx, and lmx-tagged Markdown fences under docs/spec/patterns, plus explicit docs/spec/ARROW_EXAMPLES.md',
                'explicit_additional_markdown':list(EXTRA_MARKDOWN),
                'parser_execution':'NOT_RUN','build_execution':'NOT_RUN','runtime_execution':'NOT_RUN',
+               'explicitly_removed_sources':len(removed), 'removed_sources_manifest':'removed_sources.json',
                'unverified_p0_representation':"index.tsv p0='-' and class='не проверен'; note and receipt explicitly say NOT_RUN",
                'input_snapshot_sha256':current_digest,'input_hashes':input_hashes,
                'baseline_index_sha256':sha((baseline/CATALOGUE/'index.tsv').read_bytes()),

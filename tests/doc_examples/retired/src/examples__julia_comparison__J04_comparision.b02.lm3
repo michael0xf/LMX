@@ -1,7 +1,0 @@
-Example:
-    @: xs
-    int[]: mask
-    return: @
-    run:
-        throws: copy(compress\throws)
-        return: compress(xs; mask)

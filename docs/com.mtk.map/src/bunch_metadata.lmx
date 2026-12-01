@@ -96,10 +96,12 @@ MapTagCutPrepare:
                 int: ownerSide MapCursor\position(row\item\tag\cursor) >= position
                 if: ownerSide != row\right
                     throw: MapFailure("cut separates variable from owning tag")
+            ---
             if: row\item\valueKind = 2
                 int: side MapCursor\position(row\item\value\cursor) >= position
                 if: side != row\right
                     throw: MapFailure("cut crosses an Item reference")
+            ---
             i += 1
         plan\approved := 1
         return: plan

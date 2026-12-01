@@ -164,10 +164,10 @@ MapKeyFind:
     return: @
     find:
         throws: copy(MapThrows)
-        @: node MapKeyTrie\path(document; text)
-        if: node = MapNil
+        @: trieNode MapKeyTrie\path(document; text)
+        if: trieNode = MapNil
             return: MapNil
-        return: node\key
+        return: trieNode\key
 
 MapKeyIntern:
     @: document

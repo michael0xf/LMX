@@ -1,1 +1,1 @@
-char@: s (cast: (char@) c.malloc(n))
+@char: s (cast: (@char) c.malloc(n))

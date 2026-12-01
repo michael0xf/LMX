@@ -1,9 +1,9 @@
 ﻿LMX: все примеры — Итоги полных пар
 Набор,Сценарии,Полные пары,LMX процедурный,LMX функциональный,Контроль
-Haskell,24,9,2576,2128,2794
+Haskell,24,9,2575,2127,2794
 Julia,27,27,10104,5190,2752
-Perl,24,24,10967,6281,3963
-Common Lisp (SBCL),24,23,6478,5744,4411
+Perl,24,24,10965,6280,3963
+Common Lisp (SBCL),24,23,6476,5743,4411
 
 LMX / Haskell — Прикладные сценарии
 ID,Сценарий,LMX процедурный,LMX функциональный,Haskell,Граница
@@ -15,7 +15,7 @@ H05,Dynamic and lexical binding after a graph copy,264,252,362,Аналогия
 H06,Order of two composed computations,223,167,67,Полная пара
 H07,Prepared value versus raw source occurrence,354,354,582,Аналогия
 H08,Owned formal copy versus caller place,134,134,285,Аналогия
-H09,Finite iterator with a live declaration and body,285,285,569,Аналогия
+H09,Finite iterator with a live declaration and body,287,287,569,Аналогия
 R01,Merge an existing record and add a field,184,183,293,Аналогия
 R02,Copy a field stream into group assignment,93,93,192,Аналогия
 R03,Imported parent identity versus copied parent identity,226,226,568,Аналогия
@@ -27,11 +27,11 @@ R09,Uninitialized payload and local versus graph write,189,189,454,Аналог�
 A01,Shared structural slots and replacement field identity,126,126,486,Аналогия
 V02,Whole ASCII ticket-code predicate,226,160,146,Полная пара
 V03,Inject a read dependency and check interaction counts,327,317,459,Полная пара
-V04,Distinguish a named failure from a numeric result,160,160,257,Полная пара
+V04,Distinguish a named failure from a numeric result,159,159,257,Полная пара
 V05,Command/read integration check and fault modes,596,596,885,Полная пара
 M01,Serial state updates at one Message owner,93,93,425,Полная пара
 M05,Void Message procedure without a fabricated reply,49,49,289,Аналогия
-Итого,,2576,2128,2794,
+Итого,,2575,2127,2794,
 
 LMX / Julia — Прикладные сценарии
 ID,Сценарий,LMX процедурный,LMX функциональный,Julia,Граница
@@ -88,9 +88,9 @@ P19,Вычисляемая замена с сохранением ширины,3
 P20,Исправление повторённого слова в списке строк,724,526,153,Полная пара
 P21,Обратная комплементарная последовательность ДНК,286,131,90,Полная пара
 P22,Независимые замыкания со своим счётчиком,522,290,224,Полная пара
-P23,"Ленивый итератор, в котором ноль не означает конец",373,247,242,Полная пара
-P24,Освобождение ресурса при успехе и исключении,800,678,365,Полная пара
-Итого,,10967,6281,3963,
+P23,"Ленивый итератор, в котором ноль не означает конец",372,247,242,Полная пара
+P24,Освобождение ресурса при успехе и исключении,799,677,365,Полная пара
+Итого,,10965,6280,3963,
 
 Общие реализации — Общие реализации библиотеки
 Набор / ID,Операции,LMX — реализация,Контроль
@@ -112,10 +112,10 @@ Common Lisp (SBCL) / SI04,Замена диапазона и сохранени�
 Common Lisp (SBCL) / SI05,Частичное применение произвольной конечной функции,480,454
 Common Lisp (SBCL) / SI06,Мемоизация с явным равенством полного ключа,1116,508
 Haskell / H01,apply,2051,79
-Haskell / H03,partial,15678,699
-Haskell / H06,compose,13825,389
-Haskell / H07,"lazy, once",14048,1309
-Haskell / H09,Cycles\iterate,73,644
+Haskell / H03,partial,15681,699
+Haskell / H06,compose,13828,389
+Haskell / H07,"lazy, once",14051,1309
+Haskell / H09,Cycles\iterate,75,644
 Haskell / V02,between,251,315
 Haskell / R01,derive / record composition,71,108
 
@@ -141,9 +141,9 @@ S17,LOOP: условное накопление,134,120,57,Полная пара
 S18,CLOS: общий вызов для разных объектов,371,371,389,Полная пара
 S19,CLOS: изменяемый слот и сохранение полей,306,306,281,Полная пара
 S20,Макрос: вычислить форму ровно один раз,218,200,169,Полная пара
-S21,Условие и HANDLER-CASE,187,352,178,Полная пара
-S22,UNWIND-PROTECT: полный жизненный цикл,501,793,532,Полная пара
+S21,Условие и HANDLER-CASE,186,352,178,Полная пара
+S22,UNWIND-PROTECT: полный жизненный цикл,500,792,532,Полная пара
 S23,Мемоизация через HASH-TABLE,532,230,231,Полная пара
 S24,SBCL: очередь сообщений и отдельный поток,435,576,251,Аналогия
-Итого,,6478,5744,4411,
+Итого,,6476,5743,4411,
 

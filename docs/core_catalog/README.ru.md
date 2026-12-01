@@ -330,18 +330,15 @@ python3 docs/core_catalog/new_primitives/run_reference.py \
   --collection third_party/lmx_c99_compact \
   --numeric-extra third_party/lmx_c99_compact/extensions/numeric_extra \
   --build-dir build/primitive_reference --sanitize
-docs/core_catalog/tools/check_lmx_sources.exe docs/core_catalog
+python3 docs/core_catalog/tools/check_lmx_sources.py docs/core_catalog
 ```
 
-Статические формы проверяет программа для Windows из
-[check_lmx_sources.lm2](tools/check_lmx_sources.lm2) (уровень L2; перенос на L3
-остаётся открытым). Сборка и запуск вне Windows не проверялись; там и до
-приёмки на L3 эталоном остаётся
-[check_lmx_sources.py](tools/check_lmx_sources.py).
-Историческая инструкция сборки Windows-проверки находилась в
-`dev/application_sandboxes/check_lmx_sources/README.md`; этот каталог исходников
-проверки не входит в текущий снимок. Доступный здесь Python-проверяющий скрипт
-не является P0 и не доказывает исполнение LMX.
+Статические формы проверяет
+[check_lmx_sources.py](tools/check_lmx_sources.py). Устаревший bootstrap-порт
+и его Windows-бинарник удалены: воспроизводимой сборки для нынешнего языка
+в документационном снимке нет. Поддерживаемый Python-скрипт проверяет
+ограниченный набор текстовых инвариантов, не является P0 и не доказывает
+исполнение LMX. Старые отчёты относятся только к указанным в них входам.
 
 Для воспроизведения описи из текущих headers и первичного LMX-плана:
 
@@ -355,7 +352,7 @@ python3 docs/core_catalog/tools/build_c_catalog.py \
   --plan docs/core_catalog/package_plan.lmx \
   --output docs/core_catalog --replace-generated \
   --native-verification docs/c99_archive/VERIFICATION_2026-11-26.json
-docs/core_catalog/tools/check_lmx_sources.exe docs/core_catalog
+python3 docs/core_catalog/tools/check_lmx_sources.py docs/core_catalog
 ```
 
 Промежуточный полный JSON и preprocess/build trees остаются во временной

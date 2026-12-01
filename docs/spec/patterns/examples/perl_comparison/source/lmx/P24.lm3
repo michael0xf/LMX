@@ -43,5 +43,7 @@ Example:
         Trace\events := 0
         int: value \bracket(Trace\Acquire\open; Trace\Release\close; Trace\Action\use)
         return: (value; Trace\events)
-        catch: FxCallFailure (@: failure)
-            return: (0; Trace\events)
+        catch:
+            @: failure
+            FxCallFailure:
+                return: (0; Trace\events)

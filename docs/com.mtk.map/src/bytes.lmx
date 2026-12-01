@@ -492,6 +492,7 @@ MapBytesTrim:
                 if: MapBytes\get(bytes; bytes\count - 1) > 32
                     break
                 bytes\count -= 1
+        ---
         return: bytes
 
 MapBytesTakePrefix:
@@ -666,6 +667,7 @@ MapBytesAppendScalar:
                     MapBytes\append(bytes; 128 + (code / 4096) % 64)
                     MapBytes\append(bytes; 128 + (code / 64) % 64)
                     MapBytes\append(bytes; 128 + code % 64)
+        ---
         return: bytes
 
 MapBytesEncodeUtf8:
@@ -711,6 +713,7 @@ MapBytesDecodeUtf8:
                             minimum := 65536
                         else:
                             throw: MapFailure("invalid UTF-8 lead")
+            ---
             if: width > bytes\count - at
                 throw: MapFailure("truncated UTF-8")
             int: tail 1
@@ -760,6 +763,7 @@ MapBytesDecodeLegacy:
             else:
                 if: value >= 128
                     throw: MapFailure("ambiguous unescaped legacy non-ASCII byte")
+            ---
             MapVector\push(units; (value record))
         @: result MapVector\create()
         i := 0
@@ -777,6 +781,7 @@ MapBytesDecodeLegacy:
             else:
                 if: value >= 56320 && value <= 57343
                     throw: MapFailure("unpaired legacy low surrogate")
+            ---
             MapVector\push(result; (value record))
         return: result
 

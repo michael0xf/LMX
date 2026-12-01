@@ -926,7 +926,7 @@ TypeRef находится непосредственно перед нагру�
 
 ### Разрешение головы и роль хвоста
 
-Ресивер применяет свой объявленный контракт к записанному хвосту: он может объявить место, описать сигнатуру, потребить тело кода или выдать значение либо поток полей. Один только синтаксис Frame не определяет эти роли. Имя, потреблённое как имя, не вызывается: `catch: merge ()` задаёт имя отказа и описание параметра, а `SumSignature :: (int: a; int: b; return: int)` задаёт имя сигнатуры и шаблон данных. Оба используют общий механизм разбора и разрешения.
+Ресивер применяет свой объявленный контракт к записанному хвосту: он может объявить место, описать сигнатуру, потребить тело кода или выдать значение либо поток полей. Один только синтаксис Frame не определяет эти роли. Имя, потреблённое как имя, не вызывается: `merge` внутри `catch` задаёт имя отказа и описание параметра, а `SumSignature :: (int: a; int: b; return: int)` задаёт имя сигнатуры и шаблон данных. Оба используют общий механизм разбора и разрешения.
 
 <a id="resolved-head-consumption"></a>
 #### Одна модель, одно разрешение, одно потребление
@@ -1977,7 +1977,7 @@ Constructing a body description does not execute it. A named Structure is declar
 
 ### Head resolution and the role of the tail
 
-A receiver applies its declared contract to the written tail: it may declare a place, describe a signature, consume a code body, or produce a value or field stream. Frame syntax alone does not determine those roles. A name consumed as a name is not called: `catch: merge ()` supplies a failure name and parameter description, and `SumSignature :: (int: a; int: b; return: int)` supplies a signature name and data template. Both use the common parser and resolution mechanism.
+A receiver applies its declared contract to the written tail: it may declare a place, describe a signature, consume a code body, or produce a value or field stream. Frame syntax alone does not determine those roles. A name consumed as a name is not called: `merge` in `catch` supplies a failure name and parameter description, and `SumSignature :: (int: a; int: b; return: int)` supplies a signature name and data template. Both use the common parser and resolution mechanism.
 
 <a id="resolved-head-consumption"></a>
 #### One model, one resolution, one consumption
@@ -3472,8 +3472,10 @@ cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 numbers:
@@ -3507,7 +3509,7 @@ numbers:
 | 3 | Позиция становится 3; возвращается 3 | 6 | 12 |
 | 4 | Позиция уже равна 3; бросается `Stop` до увеличения | Тело пропускается | 12 |
 
-Требуемое наблюдение: **`numbers\demo()` возвращает 12, при четырёх вызовах `numbers\next`, трёх выполнениях тела и конечном `numbers\position = 3`**. `catch: Stop ()` охватывает вызов `iteration()` в своём блоке цикла; `break` завершает цикл. Ни один `Stop` с этого пути не выходит наружу. Это заданные наблюдения, а не отчёт о том, что среда исполнения выполнила пример.
+Требуемое наблюдение: **`numbers\demo()` возвращает 12, при четырёх вызовах `numbers\next`, трёх выполнениях тела и конечном `numbers\position = 3`**. `Stop` внутри `catch` охватывает вызов `iteration()` в своём блоке цикла; `break` завершает цикл. Ни один `Stop` с этого пути не выходит наружу. Это заданные наблюдения, а не отчёт о том, что среда исполнения выполнила пример.
 
 Явный именованный эквивалент может использовать `iteration := int(item numbers\next())` и `body := (item *= 2; total += item)` по тому же контракту связанного тела. Именование принимающей переменной на её текущей позиции сохраняет обычный позиционный счётчик; именование другой позиции отключает дальнейшую позиционную подачу. Внутреннее имя объявления `item` на этот счётчик не влияет. Присутствующее пустое тело по-прежнему отличается от опущенного аргумента.
 
@@ -4154,8 +4156,10 @@ cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 numbers:
@@ -4189,7 +4193,7 @@ The first actual of `cycles\iterate` is the declaration Structure `int: item num
 | 3 | Position becomes 3; returns 3 | 6 | 12 |
 | 4 | Position is already 3; throws `Stop` before incrementing | Body is skipped | 12 |
 
-The required observation is **`numbers\demo()` returns 12, with four calls of `numbers\next`, three body executions, and final `numbers\position = 3`**. `catch: Stop ()` covers the call to `iteration()` in its loop block; `break` ends the loop. No `Stop` escapes from that path. These are specified observations, not a report that a runtime has executed the example.
+The required observation is **`numbers\demo()` returns 12, with four calls of `numbers\next`, three body executions, and final `numbers\position = 3`**. `Stop` in `catch` covers the call to `iteration()` in its loop block; `break` ends the loop. No `Stop` escapes from that path. These are specified observations, not a report that a runtime has executed the example.
 
 The explicitly named equivalent can use `iteration := int(item numbers\next())` and `body := (item *= 2; total += item)` under the same associated-body contract. Naming a receiving variable at its current position preserves the ordinary positional counter; naming another position disables subsequent positional supply. The internal declaration name `item` has no effect on that counter. A present empty body remains different from an omitted argument.
 
@@ -5277,15 +5281,15 @@ without compilation, endturn alone promises no native refresh. [Full contract](#
 
 Выбранная операция публикует своё фактическое конечное описание восстановимых отказов по пути `target\throws`, включая обычные методы, опубликованные операнды и системные ресиверы. Так, `throws: copy(sys\resize\throws)` копирует контракт той же операции `sys\resize`, которую вызывает тело; чтение этого пути не вызывает resize и не подставляет пустую замену для нативной реализации. Системное представление контракта должно содержать настоящие имена и связанное DATA, которые использует его исполнитель. Семейство перегрузок не разрешается выбором его первого члена: назовите выбранный обработчик (например, `FxListBind\bind\throws`) или явно составьте конечное объединение достижимых контрактов. Любые публичные отказы адаптации остаются частью внешнего контракта. Это представление метаданных не меняет ни существующей политики распространения неявных отказов, ни превращения диагностик трансляции в восстановимые выходы. [Требования к публикации контракта операций](OPERATION_FORMS.md#operation-contract-throws) определяют обязательства реализации и приёмки; нативная и исполнительная публикация в этом автономном пакете остаётся непроверенной.
 
-`throw: Name(arguments)` вычисляет явную полезную нагрузку и покидает текущую активацию по правилам [выходов](#exits), не возвращая объявленный результат. Параметры выбранного `catch: Name (...)` принимают нагрузку. Повторный вызов из обработчика начинает новую активацию сначала и не возобновляет брошенный кадр.
+`throw: Name(arguments)` вычисляет явную полезную нагрузку и покидает текущую активацию по правилам [выходов](#exits), не возвращая объявленный результат. Нагрузку принимают DATA-поля контейнера `catch`, в котором находится выбранный обработчик `Name`. Повторный вызов из обработчика начинает новую активацию сначала и не возобновляет брошенный кадр.
 
 `catch` — точка приёма в блоке вызывающего выражения, не обычная вложенная вызываемая Structure ([`catch` в общей модели](#catch-common-model)). При первом прямом проходе её тело пропускается. После доставки соответствующего отказа тело выполняется, затем исполнение продолжается с операторов после этого `catch`. Поэтому обработчик, поставленный до вызова, повторно вводит выполнение в последующий участок; обработчик после вызова продолжает за собой. Участок ограничен следующим `catch` того же блока или концом блока. Обработчик действует на все вызовы своего блока, включая вызовы из вложенных в него операторных блоков (`if`, `while`, `for`, анонимный `---`). Доставка выбирает предусмотренную в этом блоке точку `catch`, в том числе записанную после вызова. Соседний блок имеет собственные точки доставки. Обращение к имени в CODE подчиняется [обычной последовательной видимости](#declaration-visibility).
 
 Два одноимённых обработчика в одном блоке запрещены; отдельные вложенные блоки могут иметь каждый свой. Доставка выбирает обработчик по блоку вызова, не одноимённый обработчик соседнего блока. Повторный `throw` того же имени внутри обработчика не входит в этот обработчик заново: это отказ во внешнем вызывающем контексте. Необработанное имя распространяется только через соответствующие объявления `throws`.
 
-Операторы языка, у которых программист не видит явного перечисления `throws` (например, `merge`), тоже бросают именованный отказ, но отлавливать его не обязательно: обработчик `catch: merge` — до вызова, после него или в отдельном вложенном блоке — обрабатывает его стандартно, и никуда он не улетает; неотловленный неявный отказ улетает в корень исполняющегося Message, и поток останавливается (`running = 0`). Единственное ограничение размещения — то же, что и для объявленных имён: два одноимённых `catch` не могут спорить на одном уровне.
+Операторы языка, у которых программист не видит явного перечисления `throws` (например, `merge`), тоже бросают именованный отказ, но отлавливать его не обязательно: обработчик `merge` внутри `catch` — до вызова, после него или в отдельном вложенном блоке — обрабатывает его стандартно, и никуда он не улетает; неотловленный неявный отказ улетает в корень исполняющегося Message, и поток останавливается (`running = 0`). Единственное ограничение размещения — то же, что и для объявленных имён: два одноимённых `catch` не могут спорить на одном уровне.
 
-Если интерпретатор при исполнении корректно построенного графа обнаруживает ошибку самой выполняемой операции, он создаёт обычный неявный отказ с единым именем `interpreter`. Его принимает `catch: interpreter ()` по тем же правилам области действия и распространения, что и другие неявные отказы; отдельного канала исключений интерпретатора нет. Ошибка построения исходного графа при трансляции, повреждённая форма графа и нарушение инварианта ядра не являются таким отказом: это диагностика соответствующей стадии, которую `catch` исполняемой программы не перехватывает.
+Если интерпретатор при исполнении корректно построенного графа обнаруживает ошибку самой выполняемой операции, он создаёт обычный неявный отказ с единым именем `interpreter`. Его принимает `interpreter` внутри `catch` по тем же правилам области действия и распространения, что и другие неявные отказы; отдельного канала исключений интерпретатора нет. Ошибка построения исходного графа при трансляции, повреждённая форма графа и нарушение инварианта ядра не являются таким отказом: это диагностика соответствующей стадии, которую `catch` исполняемой программы не перехватывает.
 
 <a id="admission-failure-name"></a>
 Автоматический отказ допуска, обнаруженный интерпретатором при достигнутом вызове в остальном корректно построенного графа, подчиняется этому правилу `interpreter`. Внутреннее использование стандартной `satisfies` не переименовывает этот отказ в `satisfies`. Утверждение относится к этой автоматической проверке интерпретатора: явно вызванный ресивер следует своему контракту, а явный отказ, возбуждённый достигнутым тестом или конвертером, сохраняет своё объявленное имя и нагрузку. Известное несоответствие, найденное при построении или трансляции графа, остаётся диагностикой стадии. Подготовленные native-вызовы от этого уточнения не получают новой автоматической проверки допуска при исполнении ([стадии допуска](#admission)).
@@ -5294,9 +5298,11 @@ without compilation, endturn alone promises no native refresh. [Full contract](#
 <a id="catch-common-model"></a>
 ### `catch` в общей модели данных и вызова
 
-Норма 2026-11-19 (решение [R17](#binding-decisions)). Обработчик `catch` описывается общей моделью входов и фактической связью: код обработчика читается в роли кода, а роль данных у него исполняет его `parent`, как у всякого исполняемого кода ([структурный вызов](#call-receivers)). Полезная нагрузка `throw: Name(arguments)` — явно поданные значения; параметры обработчика принимают их по общим правилам фактических аргументов. На остальные зависимости обработчика — имена, которые он использует, но не получает нагрузкой, — действуют обычное [связывание](#binding-places) и [разрешение принимающего `dynamic`](#dynamic-binding).
+`catch` — структурный контейнер обработчика. Его непосредственные поля DATA описывают полезную нагрузку; именованный дочерний узел содержит CODE обработчика, и его фактический `parent` — сама Structure `catch`. Например, полный обработчик ниже объявляет `int: badValue` непосредственно в `catch`, а исполняемое тело помещает в `SkipGreeting:`. Обработчик без полезной нагрузки не содержит входных объявлений: внутри `catch` остаётся только именованный узел CODE. После `catch` и имени обработчика нет списка параметров в скобках.
 
-Семантика обработчика при этом сохранена целиком: обработчик выбирается по имени отказа и своей области; его тело не исполняется при первом прямом проходе; вложенные и соседние области различаются; двух спорящих одноимённых `catch` на одном уровне нет; продолжение после обработчика, повторный вызов, `throws` и очистка действуют так, как описано в этой главе. `catch` не исчезает вместе со снятым `sub` и не превращается в обычную функцию от того, что представление входов стало единым. От снятых форм — исполняемых `fn` и `sub`, `fncall` и отдельной подстановки данных ([что снято](#removed-builtins)) — обработчик не зависит. Роли его частей следуют контракту обработчика. Отдельное выражение именованной сигнатуры `Name :: DATA` читает один целый правый шаблон в [роли DATA](#whole-arguments); этот контракт не переопределяет `catch`, не создаёт публичного ресивера `fn` и не раскрывает аргументы операнда сигнатуры. Запись заголовка `catch: Name (параметры)` этой нормой не менялась.
+Полезная нагрузка `throw: Name(arguments)` заполняет эти DATA-поля по общему механизму аргументов. Остальные разрешённые зависимости используют обычное [связывание](#binding-places) и принимающее [разрешение dynamic](#dynamic-binding). Это применение существующего правила DATA = parent(CODE) к обработчику, без отдельного механизма сигнатур и без лексического определения функции внутри CODE. `Name :: DATA` по-прежнему описывает сигнатуру, не создавая реализацию.
+
+Точка размещения и имя отказа сохраняют свой смысл. Тело обработчика пропускается при первоначальном прямом проходе; выбор зависит от имени отказа и объемлющей области обработчика. Вложенные и соседние области различаются; два одноимённых обработчика не могут конкурировать на одном уровне. Продолжение, повторные вызовы, `throws`, распространение отказов и очистка сохраняют прежние контракты. Структурное представление не превращает обработчик в обычный прикладной callable и не переносит область его действия внутрь нового узла CODE. Вход в именованный CODE обработчика сам по себе не создаёт обычной активации вызова. `return`, `break` и `continue` сохраняют прежние цели результата или объемлющего цикла. Источники обновлены 01.12.2026; приёмка реализации имеет статус **NOT_RUN**.
 
 Следующий пример изолирует размещение catch. Каждый анонимный блок имеет собственный обработчик RetryGreeting перед своим вызовом, а внешний блок run имеет обработчик SkipGreeting после блоков. Два обработчика RetryGreeting находятся в разных областях и не конкурируют.
 
@@ -5321,15 +5327,21 @@ Hello:
         int: first 0
         int: second 0
         ---
-            catch: RetryGreeting ()
-                first := 1
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
             Greeting\checkedGreeting(first)
         ---
-            catch: RetryGreeting ()
-                second := 2
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
             Greeting\checkedGreeting(second)
-        catch: SkipGreeting (int: badValue)
-            int: observed badValue
+        catch:
+            int: badValue
+            SkipGreeting:
+                int: observed badValue
 ```
 
 Каждый вызов с нулевым значением выбрасывает RetryGreeting без полезной нагрузки. Его локальный обработчик изменяет соответствующую переменную в namespace вызова и продолжает выполнение со следующего вызова, который начинает новую активацию с новым фактическим аргументом. Отрицательное значение выбросило бы SkipGreeting с полезной нагрузкой int, которая допускается в badValue обычным контрактом входа обработчика; затем управление продолжается после этого внешнего обработчика. Тела обработчиков на первом проходе пропускаются. Пустая строка внутри предназначенного вертикального блока не появляется: пустая строка между Greeting и Hello — намеренная граница полного корня.
@@ -5348,15 +5360,15 @@ Use a source name distinct from the receiving `throws`, or qualify it explicitly
 
 A selected operation exposes its actual finite recoverable-failure description at `target\throws`, including ordinary methods, published operands and system receivers. Thus `throws: copy(sys\resize\throws)` copies the contract of the same `sys\resize` operation that the body calls; reading this path neither calls resize nor supplies an empty substitute for a native implementation. The system contract view must contain the real names and associated DATA used by its executor. An overload family is not resolved by picking its first member: name the selected handler (for example `FxListBind\bind\throws`) or explicitly compose the finite union of reachable contracts. Any public adaptation failures remain part of the outward contract. This metadata view changes neither the existing implicit-failure propagation policy nor translation diagnostics into recoverable exits. The [operation-contract publication requirements](OPERATION_FORMS.md#operation-contract-throws) define implementation and acceptance obligations; native/runtime publication remains unverified in this standalone package.
 
-`throw: Name(arguments)` evaluates an explicit payload and leaves the current activation under the [exit rules](#exits), without returning its declared result. The selected `catch: Name (...)` parameters receive the payload. A handler's repeat call begins a new activation from the start and does not resume the abandoned frame.
+`throw: Name(arguments)` evaluates an explicit payload and leaves the current activation under the [exit rules](#exits), without returning its declared result. The DATA fields of the `catch` container holding the selected handler `Name` receive the payload. A handler's repeat call begins a new activation from the start and does not resume the abandoned frame.
 
 `catch` is a landing pad in the caller's block, not an ordinary nested callable Structure ([`catch` in the common model](#catch-common-model)). Its body is skipped on the initial straight-line pass. When the corresponding failure arrives, its body runs and execution continues with the statements after that `catch`. Consequently, a handler before a call re-enters the following region; a handler after the call continues past itself. The region ends at the next `catch` in the same block or the block's end. The handler covers every call of its block, including calls made from statement blocks nested inside it (`if`, `while`, `for`, an anonymous `---`). Delivery selects the `catch` landing pad of that block, including one written after the call. A sibling block has its own landing pads. Name lookup in CODE follows [ordinary sequential visibility](#declaration-visibility).
 
 Two same-named handlers in one block are prohibited; separate nested blocks can each have one. Delivery selects the handler by the calling block, not a same-named handler in a sibling block. Throwing the same name inside a handler does not re-enter it: this is a failure in the enclosing calling context. An unhandled name propagates only through matching `throws` declarations.
 
-Language operators whose `throws` list the programmer does not see written out (for example `merge`) also throw a named failure, but catching it is optional: a `catch: merge` handler -- before the call, after it, or in a separate nested block -- handles it in the ordinary way and nothing flies anywhere; an uncaught implicit failure flies to the root of the executing Message and the Thread stops (`running = 0`). The only placement constraint is the one declared names have: two same-named `catch` handlers cannot compete at one level.
+Language operators whose `throws` list the programmer does not see written out (for example `merge`) also throw a named failure, but catching it is optional: a `merge` in `catch` handler -- before the call, after it, or in a separate nested block -- handles it in the ordinary way and nothing flies anywhere; an uncaught implicit failure flies to the root of the executing Message and the Thread stops (`running = 0`). The only placement constraint is the one declared names have: two same-named `catch` handlers cannot compete at one level.
 
-If the interpreter detects an error in an operation while executing a correctly constructed graph, it raises an ordinary implicit failure with the single name `interpreter`. `catch: interpreter ()` receives it under the same scope and propagation rules as other implicit failures; there is no separate interpreter-exception channel. An error while constructing the source graph during translation, a malformed graph, or a violated kernel invariant is not such a failure: it is a diagnostic of the corresponding stage, which the executing program's `catch` cannot intercept.
+If the interpreter detects an error in an operation while executing a correctly constructed graph, it raises an ordinary implicit failure with the single name `interpreter`. `interpreter` in `catch` receives it under the same scope and propagation rules as other implicit failures; there is no separate interpreter-exception channel. An error while constructing the source graph during translation, a malformed graph, or a violated kernel invariant is not such a failure: it is a diagnostic of the corresponding stage, which the executing program's `catch` cannot intercept.
 
 <a id="admission-failure-name"></a>
 An automatic admission refusal detected by the interpreter at a reached call in an otherwise correctly constructed graph follows that `interpreter` rule. The internal use of standard `satisfies` does not rename this failure to `satisfies`. This statement concerns that automatic interpreter check: an explicitly invoked receiver follows its own contract, and an explicit failure raised by a reached test or converter retains its declared name and payload. A known incompatibility found while constructing/translating the graph remains a stage diagnostic. Prepared native calls acquire no new automatic runtime admission check from this clarification ([admission stages](#admission)).
@@ -5365,9 +5377,11 @@ An automatic admission refusal detected by the interpreter at a reached call in 
 <a id="catch-common-model"></a>
 ### `catch` in the common model of data and call
 
-The norm of 2026-11-19 (the decision [R17](#binding-decisions)). The handler `catch` is described by the common model of inputs and the actual link: the code of the handler is read in the role of code, and its role of data is played by its `parent`, as for any executable code ([structural call](#call-receivers)). The payload `throw: Name(arguments)` is the explicitly supplied values; the handler's parameters accept them under the general rules of actual arguments. The other dependencies of the handler -- the names it uses but does not receive as payload -- are subject to the ordinary [binding](#binding-places) and [receiving `dynamic` permission](#dynamic-binding).
+`catch` is a structural handler container. Its immediate DATA fields describe the payload; a named child contains the handler CODE, and that child's actual `parent` is the `catch` Structure. For example, the complete handler in the example below declares `int: badValue` directly in `catch`, then places the executable body under `SkipGreeting:`. A handler without payload has no input declarations and contains only its named CODE child. No parameter tuple follows `catch` or the handler name.
 
-The semantics of the handler is preserved in full: the handler is selected by the failure name and by its scope; its body is not executed on the initial straight-line pass; nested and sibling scopes are distinguished; there are no two competing same-named `catch` at one level; continuation after the handler, the repeat call, `throws` and cleanup act as described in this chapter. `catch` does not vanish together with the withdrawn `sub` and does not turn into an ordinary function because the representation of inputs has become unified. The handler does not depend on the withdrawn forms -- the executable `fn` and `sub`, `fncall` and the separate substitution of data ([what is withdrawn](#removed-builtins)). The roles of its parts follow the handler's contract. The separate named-signature expression `Name :: DATA` reads one whole right template in [the DATA role](#whole-arguments); that contract does not redefine `catch`, create a public `fn` receiver or open the signature's operand arguments. The notation of the header `catch: Name (parameters)` is not changed by this norm.
+The payload of `throw: Name(arguments)` supplies those DATA fields through the ordinary argument mechanism. Other permitted dependencies use ordinary [binding](#binding-places) and receiving [dynamic permission](#dynamic-binding). This is the existing DATA = parent(CODE) rule applied to the handler; it introduces no separate signature mechanism or lexical function definition inside CODE. `Name :: DATA` continues to describe a signature without creating an implementation.
+
+The placement and failure name retain their meaning. The handler body is skipped on the initial straight-line pass; selection uses the failure name and the enclosing handler scope. Nested and sibling scopes remain distinct; two handlers with the same name cannot compete at one level. Continuation, repeat calls, `throws`, propagation and cleanup retain their existing contracts. The new structural representation does not turn a handler into an ordinary application callable or change its scope to the new internal CODE child. No ordinary call activation is created merely by entering the named handler CODE. `return`, `break` and `continue` retain their existing enclosing result or loop targets. The source was updated on 2026-12-01; implementation acceptance is **NOT_RUN**.
 
 The following example isolates catch placement. Each anonymous block has its own RetryGreeting handler before its call, and the outer run block has a SkipGreeting handler after the blocks. The two RetryGreeting handlers are in different scopes and do not compete.
 
@@ -5392,15 +5406,21 @@ Hello:
         int: first 0
         int: second 0
         ---
-            catch: RetryGreeting ()
-                first := 1
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
             Greeting\checkedGreeting(first)
         ---
-            catch: RetryGreeting ()
-                second := 2
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
             Greeting\checkedGreeting(second)
-        catch: SkipGreeting (int: badValue)
-            int: observed badValue
+        catch:
+            int: badValue
+            SkipGreeting:
+                int: observed badValue
 ```
 
 Each zero-valued call throws RetryGreeting with no payload. Its local handler changes the corresponding call-namespace variable and continues to the following call, which begins a new activation with the new actual. A negative value would throw SkipGreeting with an int payload, admitted to badValue by the ordinary handler input contract; control then continues after that outer handler. Handler bodies are skipped on the initial pass. No blank line appears inside an intended vertical block: the one between Greeting and Hello is an intentional full root boundary.
@@ -6568,7 +6588,7 @@ A foreign resource has a separate ownership, retention, release and transfer con
 
 Принадлежность значения типу вечной ветви устанавливается так же, как принадлежность другим физическим типам: ссылкой TypeRef в записи значения. Её запечатанный диапазон остаётся в обычной арене явного владельца; срок жизни задают удержание владельцем до уничтожения арены и запрет преждевременного сбора, а не отдельное постоянное хранилище. Перед переносом Message к новому надзирающему родителю проверяется иерархия Message: владелец каждой ветви `independent: immutable`, используемой переносимым Message или его потомками, должен остаться соответствующим Message либо одним из его новых Message-предков. Если владелец выпадет из этой цепи, перенос отказывается **до** изменения членства и ссылки на родителя: прежняя цепочка взаимного контроля больше не гарантировала бы существование арены владельца на протяжении жизни перенесённого Message. Перенос, сохраняющий это условие, не запрещается лишь из-за существования ветви. Здесь речь о надзирающем `Thread.parent` и сроке жизни арен, а не о структурном `Lmx.parent`, языковом `node` или лексической видимости имён. Эти правила не заменяют TypeRef в записи и не являются флагом отдельной ветви.
 
-Переподчинение имеет явную форму `adopt: msg newParent`: `msg` — переносимый Message с исполняющим Thread, `newParent` — новый надзирающий Message с Thread. Оно не копирует ветви и не маскирует отказ. Если предварительная проверка владельцев не проходит, операция даёт обычный неявный отказ `adopt`, который принимает `catch: adopt ()`; до отказа ни членство в `Thread.children`, ни `Thread.parent` не меняются. Подготовка `independent: msg newParent` — отдельная явная операция: она копирует в арену `msg` только те фактически используемые им или его потомками вечные ветви, владельцы которых не остались бы в новой цепи предков, и перенаправляет соответствующие ссылки на копии. Она не переподчиняет Message. Копии сохраняют свойства `independent: immutable`, а общие ссылки и циклы сохраняются одной картой исходных адресов к копиям; частичная публикация при ошибке запрещена. Ветви, не мешающие именно этому переносу, остаются по прежним адресам. После подготовки `adopt: msg newParent` проходит обычную предварительную проверку заново. При неудаче подготовки действует обычный неявный отказ `independent`, без изменения опубликованного графа.
+Переподчинение имеет явную форму `adopt: msg newParent`: `msg` — переносимый Message с исполняющим Thread, `newParent` — новый надзирающий Message с Thread. Оно не копирует ветви и не маскирует отказ. Если предварительная проверка владельцев не проходит, операция даёт обычный неявный отказ `adopt`, который принимает `adopt` внутри `catch`; до отказа ни членство в `Thread.children`, ни `Thread.parent` не меняются. Подготовка `independent: msg newParent` — отдельная явная операция: она копирует в арену `msg` только те фактически используемые им или его потомками вечные ветви, владельцы которых не остались бы в новой цепи предков, и перенаправляет соответствующие ссылки на копии. Она не переподчиняет Message. Копии сохраняют свойства `independent: immutable`, а общие ссылки и циклы сохраняются одной картой исходных адресов к копиям; частичная публикация при ошибке запрещена. Ветви, не мешающие именно этому переносу, остаются по прежним адресам. После подготовки `adopt: msg newParent` проходит обычную предварительную проверку заново. При неудаче подготовки действует обычный неявный отказ `independent`, без изменения опубликованного графа.
 
 Известные записи методов — переиспользуемые нативные реализации, не вызываемые вхождения — также могут быть явно собраны в неизменяемый типизированный массив той же арены и переданы через физические ссылки. Дополнительный индекс вместе со ссылкой не образует идентичность записи. Метод не хранит лексического родителя; его конкретное вызываемое вхождение предоставляет собственную структуру. Разделяемые записи остаются живы после завершения заимствующего дочернего Message, только если их явный владелец продолжает их удерживать. Скрытого глобального или корневого реестра методов нет.
 
@@ -6587,7 +6607,7 @@ Bootstrap may place the published branches and their sealed records in the Root 
 
 Membership in the eternal-branch type is established as for all other physical types: by the TypeRef in the value's record. Its sealed range remains in the explicit owner's ordinary arena; retention until arena destruction and exclusion from premature collection determine its lifetime, not a separate permanent store. Before moving a Message under a new supervising parent, check the Message hierarchy: the owner of every `independent: immutable` branch used by the moved Message or its descendants must remain the corresponding Message itself or one of its new Message ancestors. If an owner would leave that chain, refuse the move **before** changing membership or the parent reference: the former chain of mutual control would no longer guarantee the owner's arena throughout the moved Message's lifetime. A move preserving this condition is not forbidden merely because such a branch exists. This concerns supervising `Thread.parent` and arena lifetime, not structural `Lmx.parent`, the language's `node`, or lexical name visibility. These rules neither replace the TypeRef of the record nor become a flag on each branch.
 
-Reparenting has the explicit form `adopt: msg newParent`: `msg` is the moved Message with an executing Thread, and `newParent` is the new supervising Message with a Thread. It copies no branches and does not mask refusal. If the owner preflight fails, the operation raises the ordinary implicit failure `adopt`, handled by `catch: adopt ()`; neither `Thread.children` membership nor `Thread.parent` changes before that refusal. `independent: msg newParent` is a separate, explicit preparation: it copies into `msg`'s arena only the eternal branches actually used by it or its descendants whose owners would leave the new ancestor chain, and redirects the corresponding references to the copies. It does not reparent the Message. The copies retain `independent: immutable` properties, shared references and cycles follow one source-to-copy map, and partial publication on failure is forbidden. Branches that do not obstruct this particular move retain their old addresses. After preparation, `adopt: msg newParent` performs its ordinary preflight anew. Preparation failure raises the ordinary implicit failure `independent` without changing the published graph.
+Reparenting has the explicit form `adopt: msg newParent`: `msg` is the moved Message with an executing Thread, and `newParent` is the new supervising Message with a Thread. It copies no branches and does not mask refusal. If the owner preflight fails, the operation raises the ordinary implicit failure `adopt`, handled by `adopt` in `catch`; neither `Thread.children` membership nor `Thread.parent` changes before that refusal. `independent: msg newParent` is a separate, explicit preparation: it copies into `msg`'s arena only the eternal branches actually used by it or its descendants whose owners would leave the new ancestor chain, and redirects the corresponding references to the copies. It does not reparent the Message. The copies retain `independent: immutable` properties, shared references and cycles follow one source-to-copy map, and partial publication on failure is forbidden. Branches that do not obstruct this particular move retain their old addresses. After preparation, `adopt: msg newParent` performs its ordinary preflight anew. Preparation failure raises the ordinary implicit failure `independent` without changing the published graph.
 
 Known method records -- reusable native implementations, not callable occurrences -- may likewise be assembled explicitly into an immutable typed Array in the same arena and supplied through physical references. A supplementary index alongside the reference does not form record identity. A method stores no lexical parent; its concrete callable occurrence supplies its own Structure. Shared records remain live after a borrowing child Message terminates only while their explicit owner retains them. There is no hidden global or root method registry.
 

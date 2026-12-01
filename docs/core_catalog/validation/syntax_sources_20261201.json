@@ -1,0 +1,148 @@
+{
+  "mode": "STATIC_SOURCE_CHECKS_NOT_P0_NOT_RUNTIME",
+  "counts": {
+    "files": 17,
+    "errors": 0,
+    "unsupported_forms": 0,
+    "c_tokens": 8203
+  },
+  "files": [
+    {
+      "file": "docs/core_catalog/core/selfbuild_index.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 8202
+    },
+    {
+      "file": "docs/core_catalog/core/wrapper_examples.lm3",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 1
+    },
+    {
+      "file": "docs/com.mtk.map/p0/example.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/io.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/factory.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/storage.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/bytes.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/transfer.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/values.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/dictionary.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/api.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/bunch_metadata.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/cursor.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/com.mtk.map/src/collections.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/runtime_server/examples/06_hot_replace.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/runtime_server/examples/03_local_messages.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/runtime_server/src/agent.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    }
+  ],
+  "limitations": [
+    "No type/admission/ABI checking",
+    "No declaration or semantic role resolution",
+    "No runtime execution",
+    "Only generated lexical subset supported"
+  ],
+  "input_sha256": {
+    "docs/core_catalog/core/selfbuild_index.lmx": "4ad156de44ebb38f16a26319c46bb61cbd1d6421756df73403677ff6d9442bb9",
+    "docs/core_catalog/core/wrapper_examples.lm3": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
+    "docs/com.mtk.map/p0/example.lmx": "63b4481d519069e56c79d9d5b3206bb7f0fd97d7843e52800b564c39efa32b91",
+    "docs/com.mtk.map/src/io.lmx": "2e3f3e221b36e7ac0f855efe9914aa4372759da0bdeaa64c9d1b80fc4b13c7e0",
+    "docs/com.mtk.map/src/factory.lmx": "9b1bfe59af1b317d01aaa2e0b5de3ff3274290c05e00aa07c410a8a7a9829d31",
+    "docs/com.mtk.map/src/storage.lmx": "ea6582544dd7d35009c3be63dd7f7df8564c57da3294678d8a4cbc198f0cba4b",
+    "docs/com.mtk.map/src/bytes.lmx": "04ced9d0636af64a48851aa28f3cb699d42af91b0bff2c3f4b2c35340f8e849f",
+    "docs/com.mtk.map/src/transfer.lmx": "7e34cd0c6b174acd83e0c3676503afbe37839965f4ad82d3781bc7caff491bc8",
+    "docs/com.mtk.map/src/values.lmx": "76970b40f029d0b6a309887c7e4a2433068e273949b58be0621d88fa98c015b3",
+    "docs/com.mtk.map/src/dictionary.lmx": "805567ccc05f248944a0439cfbeb534f6526030551423418569f6894e7164d92",
+    "docs/com.mtk.map/src/api.lmx": "8f4263c52766ad730cdf78da0238c9d90a122ef3a3ccb4af8b4e9b7180aa1997",
+    "docs/com.mtk.map/src/bunch_metadata.lmx": "855ee920146e0d60decae5fc446a0805fe887826435ad514056d6b09f7538635",
+    "docs/com.mtk.map/src/cursor.lmx": "0977f9e9bda47cce855aac0a03120f0a8ea61df708af6b3d4c59df031da7bf43",
+    "docs/com.mtk.map/src/collections.lmx": "137c8e6959fa01dd570d536e357b9de5071611dee5897faeeee5de21fca6511d",
+    "docs/runtime_server/examples/06_hot_replace.lmx": "eef7cf3cc1262a898f8dd96de764b890d11fe3422d3795e37c26abd3b150fe83",
+    "docs/runtime_server/examples/03_local_messages.lmx": "8661b7c8231a2fbfc16a3ad892878096e2b8e0f88ac39186bbce518f9a6e8a7e",
+    "docs/runtime_server/src/agent.lmx": "fb4ff9076b6b0e87cfae42f59da8dc707c0daff7d088907622663561e305ca1a"
+  },
+  "checker_sha256": "d4a4f0736fff2f9d9b88378ba86ce7424de5c8ec796c2e7638e3261d49d602ac",
+  "selection": "All currently changed LMX sources; rechecked after the final MapKeyFind local-name correction",
+  "broader_run_counts": {
+    "files": 1148,
+    "errors": 0,
+    "unsupported_forms": 0,
+    "c_tokens": 41762
+  },
+  "production_parser": "NOT_RUN",
+  "runtime": "NOT_RUN"
+}

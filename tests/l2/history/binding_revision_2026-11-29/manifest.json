@@ -1,34 +1,42 @@
 {
   "revision": "2026-11-29",
   "kind": "historical_source_and_expectation_snapshot",
-  "status": "PRESERVED_NOT_RERUN",
-  "scope": "Four pre-revision L2 sources and the existing TSV expectation lists, byte for byte",
+  "status": "PROVENANCE_WITH_EXPLICIT_RETIREMENTS",
+  "scope": "Original hashes, current counterpart mapping and retained non-obsolete metadata.",
   "observed_execution_receipt": null,
   "note": "TSV rows specify expected results, not a new or recovered execution receipt. Dated claims in saved source comments describe old bytes only. No production runtime is available in this snapshot.",
   "files": [
     {
       "original": "tests/l2/os/os_walk_values.lm2",
-      "snapshot": "tests/l2/history/binding_revision_2026-11-29/os/os_walk_values.lm2.before",
       "sha256": "5f8684dd3623779db569dacfa4d0243b446c190118fc28f3d739fcb5fe4fd239",
-      "bytes": 1383
+      "bytes": 1383,
+      "removed_path": "tests/l2/history/binding_revision_2026-11-29/os/os_walk_values.lm2.before",
+      "status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_source": "tests/l2/current/os/os_walk_values.lm2"
     },
     {
       "original": "tests/l2/os/os_walk_values_const.lm2",
-      "snapshot": "tests/l2/history/binding_revision_2026-11-29/os/os_walk_values_const.lm2.before",
       "sha256": "31397fd491a432cfcf63e68d072f9a849cb8c8a34fb75ecba2349dbeaef4d19e",
-      "bytes": 1114
+      "bytes": 1114,
+      "removed_path": "tests/l2/history/binding_revision_2026-11-29/os/os_walk_values_const.lm2.before",
+      "status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_source": "tests/l2/current/os/os_walk_values_const.lm2"
     },
     {
       "original": "tests/l2/os_twins/root_path_read_os.lm2",
-      "snapshot": "tests/l2/history/binding_revision_2026-11-29/os_twins/root_path_read_os.lm2.before",
       "sha256": "a338d452b9f1bd113dc976f97e16379c7303fba8a280d181e6824a459462e886",
-      "bytes": 658
+      "bytes": 658,
+      "removed_path": "tests/l2/history/binding_revision_2026-11-29/os_twins/root_path_read_os.lm2.before",
+      "status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_source": "tests/l2/current/os_twins/root_path_read_os.lm2"
     },
     {
       "original": "tests/l2/os_twins/root_path_read_unit.lm2",
-      "snapshot": "tests/l2/history/binding_revision_2026-11-29/os_twins/root_path_read_unit.lm2.before",
       "sha256": "d968e0ec6022228b1c671877102e0616a8960344c6acf9b7841d9517c155b9ba",
-      "bytes": 289
+      "bytes": 289,
+      "removed_path": "tests/l2/history/binding_revision_2026-11-29/os_twins/root_path_read_unit.lm2.before",
+      "status": "REMOVED_OBSOLETE_SYNTAX",
+      "current_source": "tests/l2/current/os_twins/root_path_read_unit.lm2"
     },
     {
       "original": "tests/l2/suite.tsv",

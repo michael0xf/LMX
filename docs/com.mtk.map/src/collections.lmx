@@ -324,6 +324,7 @@ MapOrderedLowerBound:
                 low := middle + 1
             else:
                 high := middle
+        ---
         return: low
 
 MapOrderedUpperBound:
@@ -341,6 +342,7 @@ MapOrderedUpperBound:
                 low := middle + 1
             else:
                 high := middle
+        ---
         return: low
 
 MapOrderedIndexOf:
@@ -354,6 +356,7 @@ MapOrderedIndexOf:
         if: at < length(vector)
             if: \vector[at] = value
                 return: at
+        ---
         return: -1
 
 MapOrderedInsert:
@@ -368,6 +371,7 @@ MapOrderedInsert:
         if: unique != 0 && at < length(vector)
             if: \vector[at] = value
                 return: at
+        ---
         MapVector\insert(vector; at; (value record))
         return: at
 
@@ -746,6 +750,7 @@ MapVectorEnsureSlot:
             while: i < needed
                 vector[i] := MapNil
                 i += 1
+        ---
         return: vector
 
 MapNumberIndexOf:
@@ -799,6 +804,7 @@ MapIndexFirst:
         if: at < length(index\keys)
             if: \index\keys[at] = code
                 return: at
+        ---
         return: -1
 
 MapIndexLast:
@@ -811,6 +817,7 @@ MapIndexLast:
         if: at >= 0
             if: \index\keys[at] = code
                 return: at
+        ---
         return: -1
 
 MapIndexGet:

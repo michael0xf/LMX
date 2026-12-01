@@ -322,12 +322,13 @@ FxSeqProbeSpliceBadInsert:
         # A valid first inserted value must not commit before the bad second.
         FxSeqSplice\splice(values; 0; 2; (7; "bad"))
         return: 0
-        catch: SequenceElement ()
-            sys\assert(length(values) = 3 && length(alias) = 3)
-            sys\assert(values[0] = 1 && values[1] = 2 && values[2] = 3)
-            alias[0] := 9
-            sys\assert(values[0] = 9)
-            return: 1
+        catch:
+            SequenceElement:
+                sys\assert(length(values) = 3 && length(alias) = 3)
+                sys\assert(values[0] = 1 && values[1] = 2 && values[2] = 3)
+                alias[0] := 9
+                sys\assert(values[0] = 9)
+                return: 1
 
 FxSeqProbeSpliceBadBounds:
     int: begin
@@ -340,12 +341,13 @@ FxSeqProbeSpliceBadBounds:
         @: alias values
         FxSeqSplice\splice(values; begin; end; "X")
         return: 0
-        catch: ReceiverIndex ()
-            sys\assert(length(values) = 3 && length(alias) = 3)
-            sys\assert(values[0] = 'a' && values[1] = 'b' && values[2] = 'c')
-            alias[0] := 'z'
-            sys\assert(values[0] = 'z')
-            return: 1
+        catch:
+            ReceiverIndex:
+                sys\assert(length(values) = 3 && length(alias) = 3)
+                sys\assert(values[0] = 'a' && values[1] = 'b' && values[2] = 'c')
+                alias[0] := 'z'
+                sys\assert(values[0] = 'z')
+                return: 1
 
 FxSeqProbeBadMask:
     return: int
@@ -363,9 +365,10 @@ FxSeqProbeBadMask:
         []int: values [1 2]
         FxSeqCompress\compress(values; (1; "not-an-int"))
         return: 0
-        catch: SequenceElement ()
-            sys\assert(values[0] = 1 && values[1] = 2)
-            return: 1
+        catch:
+            SequenceElement:
+                sys\assert(values[0] = 1 && values[1] = 2)
+                return: 1
 
 FxSeqProbeBadInsert:
     return: int
@@ -374,9 +377,10 @@ FxSeqProbeBadInsert:
         []int: values [1 2]
         FxSeqReplaceRange\replaceRange(values; 0; 1; (7; "bad"))
         return: 0
-        catch: SequenceElement ()
-            sys\assert(length(values) = 2 && values[0] = 1 && values[1] = 2)
-            return: 1
+        catch:
+            SequenceElement:
+                sys\assert(length(values) = 2 && values[0] = 1 && values[1] = 2)
+                return: 1
 
 FxSeqProbeZeroStep:
     return: int
@@ -384,8 +388,9 @@ FxSeqProbeZeroStep:
         throws: copy(FxThrows\rangefixture)
         FxSeqRange\range(2; 2; 0)
         return: 0
-        catch: SequenceStep ()
-            return: 1
+        catch:
+            SequenceStep:
+                return: 1
 
 # The executor supplies the actual target-profile maximum. No machine word
 # width is hard-coded into this boundary fixture or the range algorithm.

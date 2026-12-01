@@ -1,5 +1,5 @@
 {
-  "edition": "2026-11-30",
+  "edition": "2026-12-01",
   "metric": "Full nonwhitespace Unicode source; all declarations and Throws included",
   "style_policy": "Для функциональных клиентских сценариев опубликованы оба варианта LMX: процедурный с явным алгоритмом и функциональный с общими операциями и композицией. Они сохраняют один наблюдаемый договор. Выбор единственного варианта по краткости не производится. Общие реализации библиотеки учитываются отдельно и не размножаются по стилям.",
   "winner_policy": "Green underline on every equal minimum among comparable full listings",
@@ -2804,11 +2804,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 623,
-              "characters_with_whitespace": 1108,
-              "nonblank_lines": 45,
-              "utf8_bytes": 1108,
-              "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
+              "characters": 622,
+              "characters_with_whitespace": 1143,
+              "nonblank_lines": 47,
+              "utf8_bytes": 1143,
+              "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
             },
             "Haskell": {
               "characters": 642,
@@ -2827,18 +2827,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 746,
-              "characters_with_whitespace": 1304,
-              "nonblank_lines": 55,
-              "utf8_bytes": 1304,
-              "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
+              "characters": 745,
+              "characters_with_whitespace": 1322,
+              "nonblank_lines": 56,
+              "utf8_bytes": 1322,
+              "sha256": "b65f49348614cb87d1db1e0df78c396aed6d9a7b6efcc3e705b2590877f2a8d1"
             },
             "functional": {
-              "characters": 623,
-              "characters_with_whitespace": 1108,
-              "nonblank_lines": 45,
-              "utf8_bytes": 1108,
-              "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
+              "characters": 622,
+              "characters_with_whitespace": 1143,
+              "nonblank_lines": 47,
+              "utf8_bytes": 1143,
+              "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
             }
           }
         },
@@ -3396,8 +3396,8 @@
       "language": "Haskell",
       "cases": 24,
       "paired": 9,
-      "procedural": 2576,
-      "functional": 2128,
+      "procedural": 2575,
+      "functional": 2127,
       "foreign": 2794
     },
     {
@@ -3414,8 +3414,8 @@
       "language": "Perl",
       "cases": 24,
       "paired": 24,
-      "procedural": 10967,
-      "functional": 6281,
+      "procedural": 10965,
+      "functional": 6280,
       "foreign": 3963
     },
     {
@@ -3423,8 +3423,8 @@
       "language": "Common Lisp (SBCL)",
       "cases": 24,
       "paired": 23,
-      "procedural": 6478,
-      "functional": 5744,
+      "procedural": 6476,
+      "functional": 5743,
       "foreign": 4411
     }
   ],
@@ -3511,18 +3511,18 @@
       "title": "Execute Around",
       "lmx_variants": {
         "procedural": {
-          "characters": 746,
-          "characters_with_whitespace": 1304,
-          "nonblank_lines": 55,
-          "utf8_bytes": 1304,
-          "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
+          "characters": 745,
+          "characters_with_whitespace": 1322,
+          "nonblank_lines": 56,
+          "utf8_bytes": 1322,
+          "sha256": "b65f49348614cb87d1db1e0df78c396aed6d9a7b6efcc3e705b2590877f2a8d1"
         },
         "functional": {
-          "characters": 623,
-          "characters_with_whitespace": 1108,
-          "nonblank_lines": 45,
-          "utf8_bytes": 1108,
-          "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
+          "characters": 622,
+          "characters_with_whitespace": 1143,
+          "nonblank_lines": 47,
+          "utf8_bytes": 1143,
+          "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
         }
       },
       "foreign": {
@@ -4177,18 +4177,18 @@
       "title": "Finite iterator with a live declaration and body",
       "lmx_variants": {
         "procedural": {
-          "characters": 285,
-          "characters_with_whitespace": 527,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+          "characters": 287,
+          "characters_with_whitespace": 561,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
         },
         "functional": {
-          "characters": 285,
-          "characters_with_whitespace": 527,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+          "characters": 287,
+          "characters_with_whitespace": 561,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
         }
       },
       "foreign": {
@@ -4549,18 +4549,18 @@
       "title": "Distinguish a named failure from a numeric result",
       "lmx_variants": {
         "procedural": {
-          "characters": 160,
-          "characters_with_whitespace": 270,
-          "nonblank_lines": 15,
-          "utf8_bytes": 270,
-          "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+          "characters": 159,
+          "characters_with_whitespace": 284,
+          "nonblank_lines": 16,
+          "utf8_bytes": 284,
+          "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
         },
         "functional": {
-          "characters": 160,
-          "characters_with_whitespace": 270,
-          "nonblank_lines": 15,
-          "utf8_bytes": 270,
-          "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+          "characters": 159,
+          "characters_with_whitespace": 284,
+          "nonblank_lines": 16,
+          "utf8_bytes": 284,
+          "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
         }
       },
       "foreign": {
@@ -6192,11 +6192,11 @@
       "title": "Ленивый итератор, в котором ноль не означает конец",
       "lmx_variants": {
         "procedural": {
-          "characters": 373,
-          "characters_with_whitespace": 640,
-          "nonblank_lines": 24,
-          "utf8_bytes": 640,
-          "sha256": "80f1c5094b95521c3142f159dbae401c7b5cebd582b9d62cb920289189a85b0f"
+          "characters": 372,
+          "characters_with_whitespace": 655,
+          "nonblank_lines": 25,
+          "utf8_bytes": 655,
+          "sha256": "79eebb762bb25792f210f89ee3b69e634128c298c265ac88754dd07eceb0c6af"
         },
         "functional": {
           "characters": 247,
@@ -6223,18 +6223,18 @@
       "title": "Освобождение ресурса при успехе и исключении",
       "lmx_variants": {
         "procedural": {
-          "characters": 800,
-          "characters_with_whitespace": 1304,
-          "nonblank_lines": 53,
-          "utf8_bytes": 1304,
-          "sha256": "aa6aa0d64add8562d04ccfdf673215eb51ed7635ef42a005203308fcb31e3d5e"
+          "characters": 799,
+          "characters_with_whitespace": 1319,
+          "nonblank_lines": 54,
+          "utf8_bytes": 1319,
+          "sha256": "8ef92608c1d5bbe8aafebe52e9da8236b7de892a80fa62465eb52e7df6334e5e"
         },
         "functional": {
-          "characters": 678,
-          "characters_with_whitespace": 1117,
-          "nonblank_lines": 45,
-          "utf8_bytes": 1117,
-          "sha256": "33e3ab2406e8d22c4eacfabed07ce43f324dfdc75f3ea297ebcfa633c3d7355f"
+          "characters": 677,
+          "characters_with_whitespace": 1144,
+          "nonblank_lines": 47,
+          "utf8_bytes": 1144,
+          "sha256": "c746d5e24c0cd9d7ce27aff02f6162b3f43c90d1e8220889acd51310b9066438"
         }
       },
       "foreign": {
@@ -6874,11 +6874,11 @@
       "title": "Условие и HANDLER-CASE",
       "lmx_variants": {
         "procedural": {
-          "characters": 187,
-          "characters_with_whitespace": 307,
-          "nonblank_lines": 15,
-          "utf8_bytes": 307,
-          "sha256": "5c1ee938c906f2fbc17bd9633bf4e99a528884305565b759d29ae388af5becdd"
+          "characters": 186,
+          "characters_with_whitespace": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "f77ae64faca171fc393a6fe1a6feeda497a894e131e4f6e206615eb7ff49fcca"
         },
         "functional": {
           "characters": 352,
@@ -6905,18 +6905,18 @@
       "title": "UNWIND-PROTECT: полный жизненный цикл",
       "lmx_variants": {
         "procedural": {
-          "characters": 501,
-          "characters_with_whitespace": 779,
-          "nonblank_lines": 32,
-          "utf8_bytes": 779,
-          "sha256": "69b0418b0ed6e499d391f710b4fb9adbc0a5529980112536da02c3a6d878d458"
+          "characters": 500,
+          "characters_with_whitespace": 806,
+          "nonblank_lines": 34,
+          "utf8_bytes": 806,
+          "sha256": "df02a1b29fe9cae536458ff8a161d365b867753e5df9364e146f465bfaeda1e0"
         },
         "functional": {
-          "characters": 793,
-          "characters_with_whitespace": 1159,
-          "nonblank_lines": 45,
-          "utf8_bytes": 1159,
-          "sha256": "c68229c03bf67e7dabb5897851362821989b5432298667fce4a4a00b7fef18ea"
+          "characters": 792,
+          "characters_with_whitespace": 1186,
+          "nonblank_lines": 47,
+          "utf8_bytes": 1186,
+          "sha256": "6d8dda8300033e5a65d5e62d1c1325221f743bb5a05229cdb2e9812bf9ae386f"
         }
       },
       "foreign": {
@@ -8236,7 +8236,7 @@
     {
       "stem": "09_functional_computation/LMX_Comparison_09_functional_computation",
       "title": "Функциональные вычисления",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8272,8 +8272,8 @@
                 [
                   "084",
                   "Execute Around",
-                  746,
-                  623,
+                  745,
+                  622,
                   642,
                   521
                 ],
@@ -8311,8 +8311,8 @@
                 "values": [
                   "Итого",
                   null,
-                  1512,
-                  1355,
+                  1511,
+                  1354,
                   1205,
                   1090
                 ],
@@ -8611,7 +8611,7 @@
     {
       "stem": "LMX_Comparison_2026-11-20",
       "title": "LMX: паттерны 1–9",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8635,7 +8635,7 @@
                 [
                   "01",
                   "Iterator: LMX и семь других языков",
-                  285,
+                  287,
                   363,
                   524,
                   375,
@@ -8731,7 +8731,7 @@
                 [
                   "09",
                   "Visitor: LMX и семь других языков",
-                  460,
+                  462,
                   482,
                   717,
                   627,
@@ -8779,7 +8779,7 @@
                 "values": [
                   "Итого",
                   null,
-                  2248,
+                  2252,
                   2592,
                   3905,
                   3018,
@@ -9191,7 +9191,7 @@
     {
       "stem": "examples/STATISTICS",
       "title": "LMX: все примеры",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Обзор",
@@ -9212,8 +9212,8 @@
                   "Haskell",
                   24,
                   9,
-                  2576,
-                  2128,
+                  2575,
+                  2127,
                   2794
                 ],
                 [
@@ -9228,16 +9228,16 @@
                   "Perl",
                   24,
                   24,
-                  10967,
-                  6281,
+                  10965,
+                  6280,
                   3963
                 ],
                 [
                   "Common Lisp (SBCL)",
                   24,
                   23,
-                  6478,
-                  5744,
+                  6476,
+                  5743,
                   4411
                 ]
               ],
@@ -9351,8 +9351,8 @@
                 [
                   "H09",
                   "Finite iterator with a live declaration and body",
-                  285,
-                  285,
+                  287,
+                  287,
                   569,
                   "Аналогия"
                 ],
@@ -9447,8 +9447,8 @@
                 [
                   "V04",
                   "Distinguish a named failure from a numeric result",
-                  160,
-                  160,
+                  159,
+                  159,
                   257,
                   "Полная пара"
                 ],
@@ -9521,8 +9521,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2576,
-                  2128,
+                  2575,
+                  2127,
                   2794,
                   null
                 ],
@@ -10074,7 +10074,7 @@
                 [
                   "P23",
                   "Ленивый итератор, в котором ноль не означает конец",
-                  373,
+                  372,
                   247,
                   242,
                   "Полная пара"
@@ -10082,8 +10082,8 @@
                 [
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
-                  800,
-                  678,
+                  799,
+                  677,
                   365,
                   "Полная пара"
                 ]
@@ -10132,8 +10132,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10967,
-                  6281,
+                  10965,
+                  6280,
                   3963,
                   null
                 ],
@@ -10302,25 +10302,25 @@
                 [
                   "Haskell / H03",
                   "partial",
-                  15678,
+                  15681,
                   699
                 ],
                 [
                   "Haskell / H06",
                   "compose",
-                  13825,
+                  13828,
                   389
                 ],
                 [
                   "Haskell / H07",
                   "lazy, once",
-                  14048,
+                  14051,
                   1309
                 ],
                 [
                   "Haskell / H09",
                   "Cycles\\iterate",
-                  73,
+                  75,
                   644
                 ],
                 [
@@ -10558,7 +10558,7 @@
                 [
                   "S21",
                   "Условие и HANDLER-CASE",
-                  187,
+                  186,
                   352,
                   178,
                   "Полная пара"
@@ -10566,8 +10566,8 @@
                 [
                   "S22",
                   "UNWIND-PROTECT: полный жизненный цикл",
-                  501,
-                  793,
+                  500,
+                  792,
                   532,
                   "Полная пара"
                 ],
@@ -10632,8 +10632,8 @@
                 "values": [
                   "Итого",
                   null,
-                  6478,
-                  5744,
+                  6476,
+                  5743,
                   4411,
                   null
                 ],
@@ -10682,7 +10682,7 @@
     {
       "stem": "examples/haskell_comparision/LMX_Comparison_Haskell",
       "title": "LMX / Haskell",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Примеры",
@@ -10766,8 +10766,8 @@
                 [
                   "H09",
                   "Finite iterator with a live declaration and body",
-                  285,
-                  285,
+                  287,
+                  287,
                   569,
                   "Аналогия"
                 ],
@@ -10862,8 +10862,8 @@
                 [
                   "V04",
                   "Distinguish a named failure from a numeric result",
-                  160,
-                  160,
+                  159,
+                  159,
                   257,
                   "Полная пара"
                 ],
@@ -10936,8 +10936,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2576,
-                  2128,
+                  2575,
+                  2127,
                   2794,
                   null
                 ],
@@ -10989,25 +10989,25 @@
                 [
                   "H03",
                   "partial",
-                  15678,
+                  15681,
                   699
                 ],
                 [
                   "H06",
                   "compose",
-                  13825,
+                  13828,
                   389
                 ],
                 [
                   "H07",
                   "lazy, once",
-                  14048,
+                  14051,
                   1309
                 ],
                 [
                   "H09",
                   "Cycles\\iterate",
-                  73,
+                  75,
                   644
                 ],
                 [
@@ -11452,7 +11452,7 @@
     {
       "stem": "examples/perl_comparison/LMX_Comparison_Perl",
       "title": "LMX / Perl",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Примеры",
@@ -11648,7 +11648,7 @@
                 [
                   "P23",
                   "Ленивый итератор, в котором ноль не означает конец",
-                  373,
+                  372,
                   247,
                   242,
                   "Полная пара"
@@ -11656,8 +11656,8 @@
                 [
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
-                  800,
-                  678,
+                  799,
+                  677,
                   365,
                   "Полная пара"
                 ]
@@ -11706,8 +11706,8 @@
                 "values": [
                   "Итого",
                   null,
-                  10967,
-                  6281,
+                  10965,
+                  6280,
                   3963,
                   null
                 ],
@@ -11840,7 +11840,7 @@
     {
       "stem": "examples/SBCL_comparison/LMX_Comparison_SBCL",
       "title": "LMX / Common Lisp (SBCL)",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Сравнения",
@@ -12020,7 +12020,7 @@
                 [
                   "S21",
                   "Условие и HANDLER-CASE",
-                  187,
+                  186,
                   352,
                   178,
                   "Полная пара"
@@ -12028,8 +12028,8 @@
                 [
                   "S22",
                   "UNWIND-PROTECT: полный жизненный цикл",
-                  501,
-                  793,
+                  500,
+                  792,
                   532,
                   "Полная пара"
                 ],
@@ -12094,8 +12094,8 @@
                 "values": [
                   "Итого",
                   null,
-                  6478,
-                  5744,
+                  6476,
+                  5743,
                   4411,
                   null
                 ],
@@ -12220,7 +12220,7 @@
     {
       "stem": "STATISTICS_2026-11-22",
       "title": "LMX: сводная статистика",
-      "edition": "2026-11-30",
+      "edition": "2026-12-01",
       "sheets": [
         {
           "name": "Группы",
@@ -12551,8 +12551,8 @@
                 ],
                 [
                   "84",
-                  746,
-                  623,
+                  745,
+                  622,
                   642,
                   521
                 ],
@@ -12587,8 +12587,8 @@
               "total": {
                 "values": [
                   "Итого",
-                  1512,
-                  1355,
+                  1511,
+                  1354,
                   1205,
                   1090
                 ],
@@ -12749,8 +12749,8 @@
                 [
                   "H09",
                   "Finite iterator with a live declaration and body",
-                  285,
-                  285,
+                  287,
+                  287,
                   569,
                   "Аналогия"
                 ],
@@ -12845,8 +12845,8 @@
                 [
                   "V04",
                   "Distinguish a named failure from a numeric result",
-                  160,
-                  160,
+                  159,
+                  159,
                   257,
                   "Полная пара"
                 ],
@@ -12919,8 +12919,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2576,
-                  2128,
+                  2575,
+                  2127,
                   2794,
                   null
                 ],
@@ -12970,7 +12970,7 @@
               "rows": [
                 [
                   "23 сценария",
-                  6064,
+                  6068,
                   6870,
                   9809,
                   7743,
@@ -13084,8 +13084,8 @@
                 ],
                 [
                   "H09",
-                  285,
-                  285,
+                  287,
+                  287,
                   "Одна минимальная форма",
                   "Принятая декларация и тело работают в живом контексте. Stop источника поглощается, Stop тела распространяется под исходным именем. Существующий общий адаптер имеет иной failure-envelope API, поэтому корректная минимальная форма здесь общая."
                 ],
@@ -13168,8 +13168,8 @@
                 ],
                 [
                   "V04",
-                  160,
-                  160,
+                  159,
+                  159,
                   "Одна минимальная форма",
                   "Именованный catch отличает NoSample от нормального нулевого результата. Его минимальная прямая форма общая; универсальное recover изменило бы границу типов/ошибок."
                 ],

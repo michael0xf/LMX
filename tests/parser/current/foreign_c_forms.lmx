@@ -12,7 +12,7 @@ l: f(c.abs(1))
 m: a c.abs(-7) b
 n: (c.abs(1); c.abs(2))
 o: c.abs(1) # a comment
-c.FILE@: p
+@c.FILE: p
 q: c.\f(1)
 r: c..
 s: c..(1)

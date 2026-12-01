@@ -24,30 +24,6 @@
     "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
   },
   {
-    "name": "tests/repeat_head_groups.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/repeat_head_groups.stdout",
-    "reason": "P0 sole-anonymous-container normalize: frame [2][2] body lost one sole anonymous Structure around atoms int grouped; surrounding group frames unchanged.",
-    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
-  },
-  {
-    "name": "tests/short_form_body_after_inline_return.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/short_form_body_after_inline_return.stdout",
-    "reason": "P0 sole-anonymous-container normalize: const body lost one sole anonymous Structure wrapping the sole LmP0Text frame; PositionalSkip and sibling const unchanged.",
-    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
-  },
-  {
-    "name": "tests/t1.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/t1.stdout",
-    "reason": "Today's parse refuses this input with code 17 \"unindent does not match any outer indentation level\" at 82:9. Reason (the blank-line rule, author 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md, check 6): a blank line closes the whole current block; the indented line after it opens a new anonymous level from the root, and the later return to the earlier indentation falls into no level. The golden is the text of this diagnostic, not a tree; the earlier tree stays in git history and in tests/parser/imported.",
-    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
-  },
-  {
-    "name": "tests/t2.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/t2.stdout",
-    "reason": "Today's parse refuses this input with code 17 \"unindent does not match any outer indentation level\" at 127:9. Reason (the blank-line rule, author 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md, check 6): a blank line closes the whole current block; the indented line after it opens a new anonymous level from the root, and the later return to the earlier indentation falls into no level. The golden is the text of this diagnostic, not a tree; the earlier tree stays in git history and in tests/parser/imported.",
-    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
-  },
-  {
     "name": "tests/brace_mark_string_payload.lmx",
     "stdout_file": "tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout",
     "reason": "The content of a string goes through the Mix scanner (the author, 2026-11-11, journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the string atom keeps its text whole and holds the mix tree of each correct mark at the number of the character the mark starts at. The string of text holds the tree of `{mark}` at character 6; nothing else changed.",
@@ -91,41 +67,6 @@
   {
     "name": "tests/if_else_empty_body_gap_probe.lmx",
     "stdout_file": "tests/parser/previous-l1/goldens/if_else_empty_body_gap_probe.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/test.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/test.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/trans_l4_generic_table_key.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/trans_l4_generic_table_key.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/trans_registry_default_lookup.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/trans_registry_default_lookup.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/trans_registry_empty_join.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/trans_registry_empty_join.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/trans_registry_multicolumn.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/trans_registry_multicolumn.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/trans_registry_none_cell.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/trans_registry_none_cell.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/trans_registry_view_parity.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/trans_registry_view_parity.stdout",
     "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
   }
 ]

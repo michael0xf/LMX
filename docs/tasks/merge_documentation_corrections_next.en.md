@@ -1,6 +1,6 @@
 # Composition follow-up: current decision index
 
-> **Historical notes · 27 November 2026.** The paragraph describing a named `fn: name data` requirement and the old load/flush vocabulary are historical. Current contracts use `Name :: DATA`, `satisfies`, the actual `parent(C)` and one graph. [Current references](README.md#standalone-status)
+> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 **Status:** applied documentation requirements, reconciled through 2026-11-21.
 The prior follow-up questions are not reopened; this document states their surviving consequences under the
@@ -19,7 +19,7 @@ All three receivers `import`, `copy`, and `merge` consume CODE arguments in ever
 Neither operation receives the current target implicitly. Each operation preserves its own common copying map;
 accepting its stream does not mutate the source receiver or combine the maps of separate operations.
 
-A named fn: name data requirement checks the number and ordered types of explicit inputs and its result, ignoring
+A named name :: data requirement checks the number and ordered types of explicit inputs and its result, ignoring
 formal names, initializer values, and implementation-body trees. An ordinary structural model instead requires
 all its explicitly described fields and subtrees. Neither check binds arguments or changes `parent(C)`.
 Actual candidate defaults/required/throws remain in force.

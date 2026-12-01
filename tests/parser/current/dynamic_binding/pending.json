@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-29",
+  "revision": "2026-12-01",
   "kind": "pending_production_parser_inputs",
   "production_parser": "NOT_RUN",
   "production_runtime": "NOT_RUN",
@@ -76,8 +76,8 @@
       "id": "array_expressions__008_matrix_bridge_models",
       "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
-      "sha256": "152d7cae34c50c3847d948095a643eb5086504cb0238c2dab528fb438d7fe1a8",
-      "bytes": 1897,
+      "sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
+      "bytes": 2114,
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ]

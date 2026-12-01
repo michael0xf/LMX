@@ -52,8 +52,8 @@ def main():
         check(normalize(canonical)==normalize(actual),f'{ident}: exact current canonical implementation')
     functional=by[84]['lmx_variants']['functional']['code'];procedural=by[84]['lmx_variants']['procedural']['code']
     check('\\bracket(' in functional and 'Around:' not in functional,'084 functional: use shared bracket')
-    check(procedural.count('Around:\n')==1 and 'catch: ResourceFailure ()' in procedural,'084 procedural: complete Around and original failure handler')
-    check('catch: FxCallFailure (@: error)' in functional and 'sys\\assert' not in functional,'084 functional: closed callback-failure set without handwritten text comparison')
+    check(procedural.count('Around:\n')==1 and re.search(r'catch:\n +ResourceFailure:', procedural),'084 procedural: complete Around and original failure handler')
+    check(re.search(r'catch:\n +@: error\n +FxCallFailure:', functional) and 'sys\\assert' not in functional,'084 functional: closed callback-failure set without handwritten text comparison')
     for style in ['procedural','functional']:
         code=by[84]['lmx_variants'][style]['code']
         check(code.count('Trace\\events := Trace\\events * 10 + x')==1,'084/'+style+': one shared trace update')

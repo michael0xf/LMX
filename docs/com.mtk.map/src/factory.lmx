@@ -370,6 +370,7 @@ MapFactoryBulk:
             target := MapFactory\argument(item; "target")
             if: target = MapNil
                 return: 0
+        ---
         return: MapFactory\children(target; MapAccess\keys(names); clear; scanOuter)
 
 MapFactoryRemoveAll:
@@ -456,4 +457,5 @@ MapFactoryMethod:
                 []char: name MapItem\string(named)
                 if: length(name) > 0
                     return: MapKeys\intern(item\document; name)
+        ---
         return: item\key

@@ -82,7 +82,7 @@ pipeIO2 first second input = first input >>= second
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 459 | 16 | 620 |
-| All reachable LMX source roots, counted once | 13825 | 749 | 21086 |
+| All reachable LMX source roots, counted once | 13828 | 749 | 21099 |
 | Complete Haskell comparison module | 389 | 15 | 517 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

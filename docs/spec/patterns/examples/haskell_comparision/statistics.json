@@ -22,28 +22,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 5596,
-          "paired_characters": 2576,
-          "paired_ratio": 1.0846273291925466
+          "all_characters": 5597,
+          "paired_characters": 2575,
+          "paired_ratio": 1.0850485436893205
         },
         "functional": {
-          "all_characters": 5105,
-          "paired_characters": 2128,
-          "paired_ratio": 1.3129699248120301
+          "all_characters": 5106,
+          "paired_characters": 2127,
+          "paired_ratio": 1.313587212035731
         }
       },
       "paired_foreign_characters": 2794,
       "implementation_comparisons": 7,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 5596,
-      "paired_lmx_procedural_characters": 2576,
-      "paired_procedural_ratio": 1.0846273291925466,
-      "all_lmx_functional_characters": 5105,
-      "paired_lmx_functional_characters": 2128,
-      "paired_functional_ratio": 1.3129699248120301,
-      "all_lmx_characters": 5105,
-      "paired_lmx_characters": 2128,
-      "paired_ratio": 1.3129699248120301
+      "all_lmx_procedural_characters": 5597,
+      "paired_lmx_procedural_characters": 2575,
+      "paired_procedural_ratio": 1.0850485436893205,
+      "all_lmx_functional_characters": 5106,
+      "paired_lmx_functional_characters": 2127,
+      "paired_functional_ratio": 1.313587212035731,
+      "all_lmx_characters": 5106,
+      "paired_lmx_characters": 2127,
+      "paired_ratio": 1.313587212035731
     }
   ],
   "examples": [
@@ -527,18 +527,18 @@
       "comparison_status": "related_analogy",
       "lmx_variants": {
         "procedural": {
-          "characters": 285,
-          "characters_with_whitespace": 527,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+          "characters": 287,
+          "characters_with_whitespace": 561,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
         },
         "functional": {
-          "characters": 285,
-          "characters_with_whitespace": 527,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+          "characters": 287,
+          "characters_with_whitespace": 561,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
         }
       },
       "lmx_sources": {
@@ -552,11 +552,11 @@
       "style_relation": "same_minimal_form",
       "style_note": "Принятая декларация и тело работают в живом контексте. Stop источника поглощается, Stop тела распространяется под исходным именем. Существующий общий адаптер имеет иной failure-envelope API, поэтому корректная минимальная форма здесь общая.",
       "lmx": {
-        "characters": 285,
-        "characters_with_whitespace": 527,
-        "nonblank_lines": 25,
-        "utf8_bytes": 527,
-        "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+        "characters": 287,
+        "characters_with_whitespace": 561,
+        "nonblank_lines": 27,
+        "utf8_bytes": 561,
+        "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
       },
       "lmx_source": "haskell_comparision/source/lmx/H09.lm3",
       "ratio": null,
@@ -1235,18 +1235,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 160,
-          "characters_with_whitespace": 270,
-          "nonblank_lines": 15,
-          "utf8_bytes": 270,
-          "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+          "characters": 159,
+          "characters_with_whitespace": 284,
+          "nonblank_lines": 16,
+          "utf8_bytes": 284,
+          "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
         },
         "functional": {
-          "characters": 160,
-          "characters_with_whitespace": 270,
-          "nonblank_lines": 15,
-          "utf8_bytes": 270,
-          "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+          "characters": 159,
+          "characters_with_whitespace": 284,
+          "nonblank_lines": 16,
+          "utf8_bytes": 284,
+          "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
         }
       },
       "lmx_sources": {
@@ -1254,20 +1254,20 @@
         "functional": "haskell_comparision/source/lmx/V04.lm3"
       },
       "ratios": {
-        "procedural": 1.60625,
-        "functional": 1.60625
+        "procedural": 1.6163522012578617,
+        "functional": 1.6163522012578617
       },
       "style_relation": "same_minimal_form",
       "style_note": "Именованный catch отличает NoSample от нормального нулевого результата. Его минимальная прямая форма общая; универсальное recover изменило бы границу типов/ошибок.",
       "lmx": {
-        "characters": 160,
-        "characters_with_whitespace": 270,
-        "nonblank_lines": 15,
-        "utf8_bytes": 270,
-        "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+        "characters": 159,
+        "characters_with_whitespace": 284,
+        "nonblank_lines": 16,
+        "utf8_bytes": 284,
+        "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
       },
       "lmx_source": "haskell_comparision/source/lmx/V04.lm3",
-      "ratio": 1.60625,
+      "ratio": 1.6163522012578617,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 257,
@@ -1512,11 +1512,11 @@
         "partial"
       ],
       "lmx": {
-        "characters": 15678,
-        "characters_with_whitespace": 23661,
+        "characters": 15681,
+        "characters_with_whitespace": 23674,
         "nonblank_lines": 829,
-        "utf8_bytes": 23714,
-        "sha256": "440e4cfa1b1e0897f211242735f0d0a9361d10f4097c83cc32ac0d563595a868"
+        "utf8_bytes": 23727,
+        "sha256": "33a983eec3386a1692186b3bb3d4e88955e68e632565e3bc03db8bddc5dffae9"
       },
       "lmx_entry": {
         "characters": 480,
@@ -1558,11 +1558,11 @@
         "compose"
       ],
       "lmx": {
-        "characters": 13825,
-        "characters_with_whitespace": 21033,
+        "characters": 13828,
+        "characters_with_whitespace": 21046,
         "nonblank_lines": 749,
-        "utf8_bytes": 21086,
-        "sha256": "e13467fee6d3d5b37096643a89b56fbabdd58f96d3737b7fd8c6d48b15663c4e"
+        "utf8_bytes": 21099,
+        "sha256": "e55fae2a8c00a306702e1ec8ba3de606d88e1b65049bc8e92363bce8b5686b72"
       },
       "lmx_entry": {
         "characters": 459,
@@ -1605,11 +1605,11 @@
         "once"
       ],
       "lmx": {
-        "characters": 14048,
-        "characters_with_whitespace": 21384,
+        "characters": 14051,
+        "characters_with_whitespace": 21397,
         "nonblank_lines": 759,
-        "utf8_bytes": 21437,
-        "sha256": "6494ed0c1bd587f83016bae6c15e679baeaf9316f41823aa38dc8a29827d9584"
+        "utf8_bytes": 21450,
+        "sha256": "3309943f931ab4690e85712e4d4a1a0cfb6d252efb177179fefa86c8b5eb54e3"
       },
       "lmx_entry": {
         "characters": 1003,
@@ -1652,18 +1652,18 @@
         "Cycles\\iterate"
       ],
       "lmx": {
-        "characters": 73,
-        "characters_with_whitespace": 159,
-        "nonblank_lines": 9,
-        "utf8_bytes": 159,
-        "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+        "characters": 75,
+        "characters_with_whitespace": 193,
+        "nonblank_lines": 11,
+        "utf8_bytes": 193,
+        "sha256": "f94bd7d24f31bb4b9c8c4ac2ed6ff84e3fa510e85e490dda40937960b04a76db"
       },
       "lmx_entry": {
-        "characters": 73,
-        "characters_with_whitespace": 159,
-        "nonblank_lines": 9,
-        "utf8_bytes": 159,
-        "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+        "characters": 75,
+        "characters_with_whitespace": 193,
+        "nonblank_lines": 11,
+        "utf8_bytes": 193,
+        "sha256": "f94bd7d24f31bb4b9c8c4ac2ed6ff84e3fa510e85e490dda40937960b04a76db"
       },
       "foreign": {
         "characters": 644,

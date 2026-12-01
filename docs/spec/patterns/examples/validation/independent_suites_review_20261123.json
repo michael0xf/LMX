@@ -1157,7 +1157,7 @@
     {
       "id": "PERL-P21-COPY",
       "affected": "P21",
-      "fix": "char[] result uses [copy(text)] to collect the copied field stream."
+      "fix": "[]char result uses [copy(text)] to collect the copied field stream."
     },
     {
       "id": "PERL-NUMERIC-SCOPE",

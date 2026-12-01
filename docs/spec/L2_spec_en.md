@@ -855,14 +855,7 @@ caller: resumption uses the state of the saved activation and the ordinary lifet
 <a id="catch-common-model"></a>
 ### `catch` in the common model
 
-`catch` is brought to the common model of data and call while keeping the semantics of the handler. The payload is the explicitly
-supplied values, accepted under the common rules; the handler's other permitted dependencies follow binding
-and receiving `dynamic` permission; the inputs are described by the data, taking into account the actual `parent` link of the handler code with its data.
-Kept: the choice of the handler by the name of the failure and the scope, non-execution of its body on the initial direct pass,
-the distinction between nested and neighbouring scopes, no two competing same-named `catch` at one level,
-continuation after the handler, a repeated call, `throws` and cleanup. `catch` does not disappear together with `sub`
-and does not become an ordinary function; its dependence on the cancelled executable `fn`/`sub`, on `fncall`
-and on a separate substitution of data is removed. [Norm](LMX_semantics.en.md#catch-common-model).
+`catch` contains its payload DATA declarations and a named CODE child. The child's actual parent is the catch container. Compilation binds throw payloads to these fields using the common argument mechanism. Handler selection keeps the original failure name and enclosing scope; its body is skipped on normal entry. Continuation, repeat calls, `throws` and cleanup remain unchanged. This structural handler is not a lexical function declaration in CODE. [Norm](LMX_semantics.en.md#catch-common-model).
 
 <a id="native-structures"></a>
 <a id="direct-access-cache"></a>

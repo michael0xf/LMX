@@ -438,5 +438,8 @@
   "issues": [],
   "parser_execution": "NOT_RUN",
   "build_execution": "NOT_RUN",
-  "runtime_execution": "NOT_RUN"
+  "runtime_execution": "NOT_RUN",
+  "superseded_by": "tests/syntax_cleanup_2026-12-01/changes.json",
+  "valid_for_current_sources": false,
+  "historical_snapshot_note": "This dated report describes earlier source bytes. Removed source versions are represented by hashes and concrete current counterparts in the syntax cleanup map; its old success/count claims are not transferred to changed inputs."
 }

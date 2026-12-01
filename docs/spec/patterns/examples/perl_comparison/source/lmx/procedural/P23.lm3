@@ -23,5 +23,6 @@ Example:
         while: 1
             int: value source\Next\next()
             FxSeqPush\append(out; (value record))
-        catch: Stop()
-            return: out
+        catch:
+            Stop:
+                return: out

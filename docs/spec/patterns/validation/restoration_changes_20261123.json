@@ -918,7 +918,7 @@
         "old23_nonwhitespace": 138,
         "result_nonwhitespace": 40,
         "changed": true,
-        "reason": "Чистое поэлементное умножение — уже существующее Expression. Оно даёт новый плотный int[]; результат сравнивается по значениям. Отдельный callback Square не требуется.",
+        "reason": "Чистое поэлементное умножение — уже существующее Expression. Оно даёт новый плотный []int; результат сравнивается по значениям. Отдельный callback Square не требуется.",
         "source_sha256": "43d7bf562fcb870ac9c97ed57e7547e53b452ec17bdafeb7a332976b542a1b41",
         "core_functions": [],
         "old23_without_complex_throws": 138,
@@ -1135,7 +1135,7 @@
         "old23_nonwhitespace": 164,
         "result_nonwhitespace": 119,
         "changed": true,
-        "reason": "Две поэлементные маски int 0/1 умножаются; compress оставляет ровно ASCII-цифры и сохраняет плотный char[]. Профиль сравнения ограничен ASCII, без обещания Unicode-категорий.",
+        "reason": "Две поэлементные маски int 0/1 умножаются; compress оставляет ровно ASCII-цифры и сохраняет плотный []char. Профиль сравнения ограничен ASCII, без обещания Unicode-категорий.",
         "source_sha256": "8e63b178d308ad749711aabc3b7ff24aac34c8801432489fde520ac55f713474",
         "core_functions": [
           "compress"
@@ -1219,7 +1219,7 @@
         "old23_nonwhitespace": 172,
         "result_nonwhitespace": 45,
         "changed": true,
-        "reason": "Чистая поэлементная арифметика существующего Expression даёт новый плотный int[]; сравниваются значения и порядок. Для callback с эффектами применялся бы map.",
+        "reason": "Чистая поэлементная арифметика существующего Expression даёт новый плотный []int; сравниваются значения и порядок. Для callback с эффектами применялся бы map.",
         "source_sha256": "f8001812b9604f23e2302b9087e535f0bcbf60e3faa39864b3568e110c0d0110",
         "core_functions": [],
         "old23_without_complex_throws": 121,

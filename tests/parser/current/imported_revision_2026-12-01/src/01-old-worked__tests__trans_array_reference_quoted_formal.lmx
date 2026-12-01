@@ -1,0 +1,20 @@
+predef: "lm2/own_abi.lm2"
+include
+alias
+forward
+constant
+layout
+prototype
+lm_test_quoted_array_formal:
+    []int: `array value`
+    return: int
+    run:
+        return: `array value` = 0
+---
+external:
+    main:
+        return: int
+        run:
+            [2]int: values [3 7]
+            return: lm_test_quoted_array_formal\run(values)
+end: external

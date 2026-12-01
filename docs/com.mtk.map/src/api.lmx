@@ -93,6 +93,7 @@ MapLinkDetect:
         if: sys\typeof(value) = sys\typeof(sample)
             if: length(value) > 1 && MapLinkPrefix\matches(value[0]) != 0 && MapLinkPrefix\matches(value[1]) = 0
                 return: MapLinks\parse(document; value)
+        ---
         return: MapNil
 
 MapAccessResolve:

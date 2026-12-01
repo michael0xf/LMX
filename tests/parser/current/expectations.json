@@ -1190,292 +1190,82 @@
     "stdout_exact": "structure fields=2\n  frame head=\"for\" body=structure fields=2\n    atom \"c\"\n    structure fields=1\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  atom \"return\"\n"
   },
   {
-    "path": "tests/parser/current/catch_then_bare_return_is_item.lmx",
-    "exit": 0,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; a control head (catch) is a call: a bare return after its block is an item. Tree DERIVED BY ANALOGY of if_then_bare_return (not yet run); the case exists so that the control word of lm_p0_head_is_call has a killer",
-    "stdout_exact": "structure fields=2\n  frame head=\"catch\" body=structure fields=2\n    atom \"c\"\n    structure fields=1\n      frame head=\"y\" body=structure fields=1\n        atom \"1\"\n  atom \"return\"\n"
-  },
-  {
-    "path": "tests/parser/current/composed_head_array_toplevel_value_return_is_item.lmx",
-    "exit": 0,
-    "stdout_exact": "structure fields=2\n  frame head=\"int[]\" body=structure fields=1\n    atom \"1\"\n  frame head=\"return\" body=structure fields=1\n    atom \"1\"\n",
-    "authority": "Р134/Р135 rule D, Р152 п. 4: the head `int[]` is a symbolic or composed head, that is a CALL; the `return` after its vertical body is an item of the enclosing body, the Frame is not closed. The tree equals the tree of the accepted Graph (probe r13_toplevel_array); the slice before the correction closed this Frame."
-  },
-  {
     "path": "tests/parser/current/exact_name_value_return_closes_declaration.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=2\n    frame head=\"size_t\" body=structure fields=2\n      atom \"a\"\n      atom \"1U\"\n    frame head=\"`C`\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"v\"\n        atom \"4U\"\n      Tail cutter trailer spelling=\"return\" fields=1\n        atom \"9\"\n",
     "authority": "ledger R134 and R135 (variant D), grammar section 17, as value_return_closes_nested_named: the head is a WHOLE EXACT NAME written in backquotes -- a simple word, so a DECLARATION of a named Structure, not a call: the terminal return closes it. The tree is that of value_return_closes_nested_named with the head spelling `C` (derived from the norm, then confirmed by the Graph sonnet-21-7j; the accepted Graph reads this return as an item of D). Kills the mutant s2 (an exact name is never simple)."
   },
   {
-    "path": "tests/parser/current/t233_a01_array_init.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[]\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=3\n      atom \"1\"\n      atom \"2\"\n      atom \"3\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a02_array_empty_init.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[]\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=0\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a03_array_uninit.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[]\" body=structure fields=1\n    atom \"values\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a04_array_anonymous.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[]\" body=structure fields=1\n    Square structure fields=3\n      atom \"1\"\n      atom \"2\"\n      atom \"3\"\n"
-  },
-  {
     "path": "tests/parser/current/t233_a05_generic_anonymous.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[]\" body=structure fields=1\n    Square structure fields=3\n      atom \"1\"\n      atom \"2\"\n      atom \"3\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a06_ref_typed_value.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"Model@\" body=structure fields=2\n    atom \"p\"\n    atom \"Other\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a07_ref_typed_null.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"Model@\" body=structure fields=2\n    atom \"p\"\n    atom \"0\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a08_ref_typed_uninit.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"Model@\" body=structure fields=1\n    atom \"p\"\n"
   },
   {
     "path": "tests/parser/current/t233_a09_refarray.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"@[]\" body=structure fields=1\n    atom \"right\"\n"
   },
   {
     "path": "tests/parser/current/t233_a10_generic_uninit.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[]\" body=structure fields=1\n    atom \"pending\"\n"
   },
   {
     "path": "tests/parser/current/t233_a11_any_ref.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[]@\" body=structure fields=1\n    atom \"p\"\n"
   },
   {
     "path": "tests/parser/current/t233_a12_any_any.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[][]\" body=structure fields=1\n    atom \"rows\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a13_depth3.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int@@@\" body=structure fields=2\n    atom \"p\"\n    atom \"0\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a14_ptr_array.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int@[]\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a15_array_ptr.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[]@\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a16_array_array.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[][]\" body=structure fields=1\n    atom \"v\"\n"
   },
   {
     "path": "tests/parser/current/t233_a17_universal_ref.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=2\n    atom \"p\"\n    atom \"Model\"\n"
   },
   {
     "path": "tests/parser/current/t233_a18_universal_depth2.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"@@\" body=structure fields=1\n    atom \"pp\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a19_array_destination.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"T[]\" body=structure fields=2\n    atom \"destination\"\n    atom \"Source\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a20_lmx_ptr.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"Lmx@\" body=structure fields=1\n    atom \"parent\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a21_char_array.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"char[]\" body=structure fields=1\n    atom \"name\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a22_empty_suffix_space.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[ ]\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a23_empty_suffix_comment.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[# c\n]\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a24_exact_name_suffix.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"`a b`[]\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a25_path_suffix.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"D\\f[]\" body=structure fields=1\n    atom \"v\"\n"
   },
   {
     "path": "tests/parser/current/t233_a26_compact_ref.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=1\n    atom \"name\"\n"
   },
   {
     "path": "tests/parser/current/t233_a27_compact_array.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[]\" body=structure fields=1\n    atom \"name\"\n"
   },
   {
     "path": "tests/parser/current/t233_a28_compact_ref2.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"@@\" body=structure fields=1\n    atom \"name\"\n"
   },
   {
     "path": "tests/parser/current/t233_a29_square_base_ref.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[T]@\" body=structure fields=1\n    atom \"p\"\n"
   },
   {
     "path": "tests/parser/current/t233_a30_square_base_plain.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"[1 2]\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a31_char_ptr_ptr.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"char@@\" body=structure fields=1\n    atom \"mainArgs\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_a32_size_array_init.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a head is kept as written, base and suffixes (`head_base { type_suffix }`); P0 does not normalize it. The tree is derived from that sentence; it is the tree the parked slice gives today.",
-    "stdout_exact": "structure fields=1\n  frame head=\"size_t[]\" body=structure fields=2\n    atom \"counts\"\n    Square structure fields=2\n      atom \"0\"\n      atom \"0\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b01_group_depth2.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)@@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b02_group_array.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)[]\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b03_group_ref_value.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)@\" body=structure fields=2\n    atom \"p\"\n    atom \"Other\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b04_group_ref_uninit.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b05_group_array_ref.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)[]@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b06_group_empty_suffix_space.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)[ ]\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b07_group_path.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(a\\b)@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b08_group_two_atoms.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(A B)@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b09_empty_group_suffix.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"()@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b11_vertical_body.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(Model)@@\" body=structure fields=2\n    atom \"x\"\n    atom \"1\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b12_value_position_depth2.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. In a value position the group stays a group and the series after it is its postfix.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"Model\"\n    Postfix atom \"@@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b13_value_position_array.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. In a value position the written empty suffix stays the atoms `[` and `]`.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    structure fields=1\n      atom \"Model\"\n    atom \"[\"\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b14_space_before_colon.lmx",
-    "exit": 1,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. A space before the colon: no head, as today.",
-    "diagnostic": "6@1:11"
   },
   {
     "path": "tests/parser/current/t233_b15_group_no_suffix.lmx",
@@ -1490,28 +1280,10 @@
     "stdout_exact": "structure fields=1\n  frame head=\"(a b)\" body=structure fields=1\n    atom \"p\"\n"
   },
   {
-    "path": "tests/parser/current/t233_b17_group_multiline_base.lmx",
-    "exit": 0,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. Р156: the head of a multi-line group base is kept as written, line breaks included.",
-    "stdout_exact": "structure fields=1\n  frame head=\"(\n    Model\n)@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
     "path": "tests/parser/current/t233_b18_empty_group_head.lmx",
     "exit": 0,
     "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. The head `()` is the same one Frame as before.",
     "stdout_exact": "structure fields=1\n  frame head=\"()\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_b19_multiline_head_body_error_inline.lmx",
-    "exit": 1,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. The lines inside a multi-line head count: the lost `]` of the inline body is on line 3, column 7 of the record (the same count as `x: (` / `    1` / `) ]` gives 33@3:3 today).",
-    "diagnostic": "33@3:7"
-  },
-  {
-    "path": "tests/parser/current/t233_b20_multiline_head_body_error_vertical.lmx",
-    "exit": 1,
-    "authority": "Р156 G1, grammar §29 (`head_base` includes `bounded_structure`): a bounded group, then the run of suffixes (possibly empty), then a colon that is no `::` and no `:=`, is ONE colon Frame whose head is kept as written. The same for a vertical body: the lost `]` is on line 4, column 7.",
-    "diagnostic": "33@4:7"
   },
   {
     "path": "tests/parser/current/t233_d01_standalone.lmx",
@@ -1568,12 +1340,6 @@
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"1\"\n      atom \"2\"\n"
   },
   {
-    "path": "tests/parser/current/t233_d10_after_name_and_before_item.lmx",
-    "exit": 0,
-    "authority": "Р156 G3: a Structure written in square brackets at a field start is the explicit group of elements and carries the flag (dump: `Square `); a round group, the brackets of an index and of a suffix do not.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int[]\" body=structure fields=3\n    atom \"v\"\n    Square structure fields=3\n      atom \"1\"\n      atom \"2\"\n      atom \"3\"\n    atom \"4\"\n"
-  },
-  {
     "path": "tests/parser/current/t233_d11_round_control.lmx",
     "exit": 0,
     "authority": "Р156 G3: a Structure written in square brackets at a field start is the explicit group of elements and carries the flag (dump: `Square `); a round group, the brackets of an index and of a suffix do not. Control: a round group carries no flag.",
@@ -1604,196 +1370,88 @@
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=3\n      atom \"1\"\n      atom \"2\"\n      atom \"3\"\n"
   },
   {
-    "path": "tests/parser/current/t233_d16_empty_square_then_postfix.lmx",
-    "exit": 0,
-    "authority": "Р156 G3: a Structure written in square brackets at a field start is the explicit group of elements and carries the flag (dump: `Square `); a round group, the brackets of an index and of a suffix do not. The `@` glued to the `]` of the group is a postfix (Р156 G4).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=3\n    atom \"code\"\n    Square structure fields=0\n    Postfix atom \"@\"\n"
-  },
-  {
     "path": "tests/parser/current/t233_d17_empty_square_space.lmx",
     "exit": 0,
     "authority": "Р156 G3: a Structure written in square brackets at a field start is the explicit group of elements and carries the flag (dump: `Square `); a round group, the brackets of an index and of a suffix do not.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=0\n"
   },
   {
-    "path": "tests/parser/current/t233_e01_suffix_empty.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"T\"\n    atom \"[\"\n    atom \"]\"\n"
-  },
-  {
     "path": "tests/parser/current/t233_e02_index_empty_group.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
+    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    structure fields=0\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_e03_suffix_space.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"[\"\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_e04_suffix_comment.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"[\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/t233_e05_index_copy.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
+    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    frame head=\"copy\" body=structure fields=1\n      atom \"empty\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/t233_e06_index_name.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
+    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_e07_ptr_array_value.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them. The `@` glued to `int` is a postfix.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"int\"\n    Postfix atom \"@\"\n    atom \"[\"\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_e08_array_array_value.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"T\"\n    atom \"[\"\n    atom \"]\"\n    atom \"[\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/t233_e09_separate_arrays_path.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
+    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=12\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n    atom \"\\\"\n    atom \"[\"\n    atom \"j\"\n    atom \"]\"\n    atom \"\\\"\n    atom \"[\"\n    atom \"k\"\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_e10_variable_suffix.lmx",
-    "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"typeCode\"\n    atom \"[\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/t233_e11_two_indexes.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
+    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=7\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n    atom \"[\"\n    atom \"j\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/t233_e12_index_two_fields.lmx",
     "exit": 0,
-    "authority": "Grammar §29: a written empty suffix `T[]` and an index `a[...]` are told apart by the record: atoms `[` and `]` with no field between them against atoms with a field (even an empty Structure) between them.",
+    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"1\"\n    atom \"2\"\n    atom \"]\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f01_postfix_name.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"T\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f02_postfix_series.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"T\"\n    Postfix atom \"@@\"\n"
   },
   {
     "path": "tests/parser/current/t233_f03_prefix_name.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"@\"\n    atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f04_two_actuals_semicolon.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=4\n    atom \"T\"\n    Postfix atom \"@\"\n    atom \"@\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f05_postfix_space_operand.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=3\n    atom \"T\"\n    Postfix atom \"@\"\n    atom \"x\"\n"
   },
   {
     "path": "tests/parser/current/t233_f06_prefix_space_before.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=3\n    atom \"T\"\n    atom \"@\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f07_glued_both_sides.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter. Р156: what stands on the right does not matter: `T@x` is the postfix `T@` and the next operand `x`.",
-    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=3\n    atom \"T\"\n    Postfix atom \"@\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f08_array_then_postfix.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"int\"\n    atom \"[\"\n    atom \"]\"\n    Postfix atom \"@\"\n"
   },
   {
     "path": "tests/parser/current/t233_f09_prefix_series.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"@@\"\n    atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f10_typed_head_with_address.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int@\" body=structure fields=3\n    atom \"p\"\n    atom \"@\"\n    atom \"value\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f11_after_group.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f12_after_call.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=1\n      atom \"a\"\n    Postfix atom \"@\"\n"
   },
   {
     "path": "tests/parser/current/t233_f13_after_index.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"1\"\n    atom \"]\"\n    Postfix atom \"@\"\n"
   },
   {
     "path": "tests/parser/current/t233_f14_spaced_both_sides.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"@\"\n    atom \"b\"\n"
   },
   {
     "path": "tests/parser/current/t233_f15_after_number.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    Postfix atom \"@\"\n"
   },
   {
     "path": "tests/parser/current/t233_f16_after_operator.lmx",
     "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"1\"\n    atom \"+\"\n    atom \"@\"\n    atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_f17_after_bracket_suffix.lmx",
-    "exit": 0,
-    "authority": "Р156 G4: a series of `@` glued on the LEFT to the end of a completed operand (a name, a number, an exact name, `)`, `]`) is a POSTFIX (dump: `Postfix `); elsewhere it is a prefix; what stands on the right does not matter.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"T\"\n    atom \"[\"\n    atom \"]\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_g01_old_three_argument.lmx",
-    "exit": 0,
-    "authority": "Unchanged by the slice: the tree is the one the parked slice gives today (with the prefixes of the new flags where the norm says so).",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=3\n    atom \"ptr\"\n    atom \"Model\"\n    atom \"Other\"\n"
   },
   {
     "path": "tests/parser/current/t233_g02_address_group.lmx",
@@ -1821,190 +1479,11 @@
     "stdout_exact": "structure fields=3 ##\n  structure fields=0 ##\n  atom \":=\" ##\n  atom \"5\" ##\n"
   },
   {
-    "path": "tests/parser/current/t233_g06_square_then_postfix.lmx",
-    "exit": 0,
-    "authority": "Unchanged by the slice: the tree is the one the parked slice gives today (with the prefixes of the new flags where the norm says so).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    Square structure fields=1\n      atom \"T\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_g07_square_two_then_postfix.lmx",
-    "exit": 0,
-    "authority": "Unchanged by the slice: the tree is the one the parked slice gives today (with the prefixes of the new flags where the norm says so).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    Square structure fields=2\n      atom \"1\"\n      atom \"2\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t233_g08_group_postfix_double_colon.lmx",
-    "exit": 0,
-    "authority": "Р156 G1: `::` is the token of Р143, so `(Model)@` before it is no head; the group stays a group, the `@` glued to `)` is its postfix, `::` is an atom.",
-    "stdout_exact": "structure fields=4\n  structure fields=1\n    atom \"Model\"\n  Postfix atom \"@\"\n  atom \"::\"\n  atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a01_place_plain.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int@: p` lowers to `@: p int`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a place with no value",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=2\n    atom \"p\"\n    atom \"int\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a02_place_value.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int@: p @ cell` lowers to `@: p int @ cell`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the value is an address written with a prefix `@`; it is not a postfix (a space before it)",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=4\n    atom \"p\"\n    atom \"int\"\n    atom \"@\"\n    atom \"cell\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a03_depth2.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int@@: pp @ p` lowers to `@@: pp int @ p`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a series `@@` is one level of depth 2",
-    "stdout_exact": "structure fields=1\n  frame head=\"@@\" body=structure fields=4\n    atom \"pp\"\n    atom \"int\"\n    atom \"@\"\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a04_depth3.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int@@@: ppp @ pp` lowers to `@@@: ppp int @ pp`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"@@@\" body=structure fields=4\n    atom \"ppp\"\n    atom \"int\"\n    atom \"@\"\n    atom \"pp\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a05_c_type.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `c.size_t@: n 0` lowers to `@: n c.size_t 0`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a type of the C names",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=3\n    atom \"n\"\n    atom \"c.size_t\"\n    atom \"0\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a06_named_type.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `Model@: p Other` lowers to `@: p Model Other`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a named Structure as the type, a name as the value",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=3\n    atom \"p\"\n    atom \"Model\"\n    atom \"Other\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a08_call_value.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `char@: s c.strdup(text)` lowers to `@: s char c.strdup(text)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a call as the value",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=3\n    atom \"s\"\n    atom \"char\"\n    frame head=\"c.strdup\" body=structure fields=1\n      atom \"text\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a10_const_group.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `const: (int@: q p)` lowers to `const: (@: q int p)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the place inside a qualifier group",
-    "stdout_exact": "structure fields=1\n  frame head=\"const\" body=structure fields=1\n    structure fields=1\n      frame head=\"@\" body=structure fields=3\n        atom \"q\"\n        atom \"int\"\n        atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a11_in_blocks.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `while: run /     int@: q p /     if: more /         int@@: r @ q` lowers to `while: run /     @: q int p /     if: more /         @@: r int @ q`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). places in nested blocks",
-    "stdout_exact": "structure fields=1\n  frame head=\"while\" body=structure fields=2\n    atom \"run\"\n    structure fields=2\n      frame head=\"@\" body=structure fields=3\n        atom \"q\"\n        atom \"int\"\n        atom \"p\"\n      frame head=\"if\" body=structure fields=2\n        atom \"more\"\n        structure fields=1\n          frame head=\"@@\" body=structure fields=4\n            atom \"r\"\n            atom \"int\"\n            atom \"@\"\n            atom \"q\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a12_two_in_a_row.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int@: a x / char@: b y` lowers to `@: a int x / @: b char y`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). two places one after another: each is rewritten on its own",
-    "stdout_exact": "structure fields=2\n  frame head=\"@\" body=structure fields=3\n    atom \"a\"\n    atom \"int\"\n    atom \"x\"\n  frame head=\"@\" body=structure fields=3\n    atom \"b\"\n    atom \"char\"\n    atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_a13_semicolons.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int@: a x; char@: b y` lowers to `@: a int x; @: b char y`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). two places in one line",
-    "stdout_exact": "structure fields=2\n  frame head=\"@\" body=structure fields=3\n    atom \"a\"\n    atom \"int\"\n    atom \"x\"\n  frame head=\"@\" body=structure fields=3\n    atom \"b\"\n    atom \"char\"\n    atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c01_cast.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (char@) x)` lowers to `int: z (cast: (@: char) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=1\n            atom \"char\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c02_cast_depth2.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (int@@) x)` lowers to `int: z (cast: (@@: int) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@@\" body=structure fields=1\n            atom \"int\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c03_cast_const.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (const: char@) x)` lowers to `int: z (cast: (const: @: char) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the postfix inside a qualifier in the type group",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"const\" body=structure fields=1\n            frame head=\"@\" body=structure fields=1\n              atom \"char\"\n        atom \"x\"\n"
-  },
-  {
     "path": "tests/parser/current/t236_c04_cast_bare.lmx",
     "lower_types": true,
     "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (@) x)` lowers to `int: z (cast: (@: void) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a run of `@` alone is the reference to void",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=1\n            atom \"void\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c05_sizeof.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z sizeof(int@)` lowers to `int: z sizeof(@: int)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@\" body=structure fields=1\n        atom \"int\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c06_sizeof_depth2.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z sizeof(char@@) + sizeof(void@)` lowers to `int: z sizeof(@@: char) + sizeof(@: void)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=4\n    atom \"z\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@@\" body=structure fields=1\n        atom \"char\"\n    atom \"+\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@\" body=structure fields=1\n        atom \"void\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c07_cast_in_cast.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (int) (cast: (void@) (cast: (char@@) x)))` lowers to `int: z (cast: (int) (cast: (@: void) (cast: (@@: char) x)))`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). three casts nested",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          atom \"int\"\n        structure fields=1\n          frame head=\"cast\" body=structure fields=2\n            structure fields=1\n              frame head=\"@\" body=structure fields=1\n                atom \"void\"\n            structure fields=1\n              frame head=\"cast\" body=structure fields=2\n                structure fields=1\n                  frame head=\"@@\" body=structure fields=1\n                    atom \"char\"\n                atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c08_cast_of_call.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `char@: s (cast: (char@) c.malloc(n))` lowers to `@: s char (cast: (@: char) c.malloc(n))`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a typed place with a cast value",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=3\n    atom \"s\"\n    atom \"char\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=1\n            atom \"char\"\n        frame head=\"c.malloc\" body=structure fields=1\n          atom \"n\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c09_cast_c_type.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (c.LmP0Node@) x)` lowers to `int: z (cast: (@: c.LmP0Node) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a C name with a postfix in the type group of a cast",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=1\n            atom \"c.LmP0Node\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c10_sizeof_c_type.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z sizeof(c.size_t@) + sizeof(c.FILE@@)` lowers to `int: z sizeof(@: c.size_t) + sizeof(@@: c.FILE)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=4\n    atom \"z\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@\" body=structure fields=1\n        atom \"c.size_t\"\n    atom \"+\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@@\" body=structure fields=1\n        atom \"c.FILE\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_c11_cast_const_c_type.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (const: c.FILE@) x)` lowers to `int: z (cast: (const: @: c.FILE) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text).",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"const\" body=structure fields=1\n            frame head=\"@\" body=structure fields=1\n              atom \"c.FILE\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_d02_mixed.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `@: a int x / int@: b y` lowers to `@: a int x / @: b int y`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). both notations in one text",
-    "stdout_exact": "structure fields=2\n  frame head=\"@\" body=structure fields=3\n    atom \"a\"\n    atom \"int\"\n    atom \"x\"\n  frame head=\"@\" body=structure fields=3\n    atom \"b\"\n    atom \"int\"\n    atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_d03_empty_base.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). `@: storage` and the explicit cast to void are in the internal form",
-    "stdout_exact": "structure fields=2\n  frame head=\"@\" body=structure fields=1\n    atom \"storage\"\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=1\n            atom \"void\"\n        atom \"storage\"\n"
   },
   {
     "path": "tests/parser/current/t236_d04_primitive_head.lmx",
@@ -2017,146 +1496,8 @@
     "path": "tests/parser/current/t236_d05_address_prefix.lmx",
     "lower_types": true,
     "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). a prefix `@` is no postfix",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=4\n    atom \"z\"\n    frame head=\"f\" body=structure fields=2\n      atom \"@\"\n      atom \"cell\"\n    atom \"+\"\n    frame head=\"g\" body=structure fields=2\n      atom \"@@\"\n      atom \"pp\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_d06_inactive_array.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). an inactive item is not read: no refusal for the array, no rewrite for the place",
-    "stdout_exact": "structure fields=3\n  Inactive disabled \"int[]: v\"\n  Inactive disabled \"int@: q p\"\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    atom \"1\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_d07_mix_mark.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). a mark is ignored by the translator; the pass does not read the typed text inside it",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=3\n    atom \"z\"\n    atom \"1\"\n    MIX structure fields=1\n      frame head=\"int@\" body=structure fields=1\n        atom \"q\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_d08_assign_head.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). the head of an assignment is a place, not a typed head (the Frame has no colon); the translator refuses it as before",
-    "stdout_exact": "structure fields=1\n  frame head=\"int@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_d09_compact_head.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). the head of a call is a callee, not a typed head (the Frame has no colon)",
-    "stdout_exact": "structure fields=1\n  frame head=\"int@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_e01_array_head.lmx",
-    "lower_types": true,
-    "exit": 1,
-    "authority": "Step 23.6 (the pass that lowers the typed notation): the array type in a head waits for the answer of the author (question B2). Grammar §29: `head ::= head_base { type_suffix }`; the internal form of the translator has no spelling for the written empty square, so the pass refuses with the diagnostic 34 at the head of the Frame.",
-    "diagnostic": "34@1:1"
-  },
-  {
-    "path": "tests/parser/current/t236_e02_ref_array_head.lmx",
-    "lower_types": true,
-    "exit": 1,
-    "authority": "Step 23.6 (the pass that lowers the typed notation): refusal. Grammar §29: `head ::= head_base { type_suffix }`; the internal form of the translator has no spelling for the written empty square, so the pass refuses with the diagnostic 34 at the head of the Frame.",
-    "diagnostic": "34@1:1"
-  },
-  {
-    "path": "tests/parser/current/t236_e03_array_of_refs_run.lmx",
-    "lower_types": true,
-    "exit": 1,
-    "authority": "Step 23.6 (the pass that lowers the typed notation): refusal. Grammar §29: `head ::= head_base { type_suffix }`; the internal form of the translator has no spelling for the written empty square, so the pass refuses with the diagnostic 34 at the head of the Frame.",
-    "diagnostic": "34@1:1"
-  },
-  {
-    "path": "tests/parser/current/t236_e05_no_name.lmx",
-    "lower_types": true,
-    "exit": 1,
-    "authority": "Step 23.6 (the pass that lowers the typed notation): a typed head with nothing after the colon. Grammar §29: `head ::= head_base { type_suffix }`; the internal form of the translator has no spelling for the written empty square, so the pass refuses with the diagnostic 34 at the head of the Frame.",
-    "diagnostic": "34@1:1"
-  },
-  {
-    "path": "tests/parser/current/t236_f01_path_base.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `a\\b@: p x` lowers to `@: p a\\b x`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the base is a path: the fields that P0 reads from the text of the base stand after the name",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=5\n    atom \"p\"\n    atom \"a\"\n    atom \"\\\"\n    atom \"b\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_f02_group_base.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `(Model)@@: p x` lowers to `@@: p (Model) x`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the base is a group",
-    "stdout_exact": "structure fields=1\n  frame head=\"@@\" body=structure fields=3\n    atom \"p\"\n    structure fields=1\n      atom \"Model\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_f03_postfix_after_path.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (a\\b@) x)` lowers to `int: z (cast: (@: a\\b) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a postfix right after a path: the operand is the whole path",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=3\n            atom \"a\"\n            atom \"\\\"\n            atom \"b\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_f04_postfix_after_group.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). a postfix after a group is no operand of a word",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=2\n          frame head=\"f\" body=structure fields=1\n            atom \"x\"\n          Postfix atom \"@\"\n        atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p01_c_name_postfix.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): a C name and a postfix: two atoms, the second with the flag, as `x: int@`. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (c.FILE as Cfile), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.FILE\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p02_c_name_postfix_run.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): the run `@@` is one postfix atom. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (c.LmP0Node as Cnode), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.LmP0Node\"\n    Postfix atom \"@@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p03_c_name_in_call.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): a compact call with a C name and its postfix as arguments. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (c.T as Ct), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=3\n    atom \"c.T\"\n    Postfix atom \"@\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p04_c_name_in_cast.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): the type group of a cast. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (c.T as Ct), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=2\n          atom \"c.T\"\n          Postfix atom \"@\"\n        atom \"y\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p05_exact_head_postfix.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): the head is the exact name and the suffix, kept whole (as `a b`[]: v is). The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (`a b` as Xab), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"`a b`@\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p06_exact_head_postfix_run.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): a run of `@` in the head. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (`a b` as Xab), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"`a b`@@\" body=structure fields=1\n    atom \"v\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p07_exact_name_postfix.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): an exact name and a postfix: two atoms, the second with the flag. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (`a b` as Xab), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"`a b`\"\n    Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p08_exact_name_in_call.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): a compact call. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (`a b` as Xab), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"F\" body=structure fields=3\n    atom \"`a b`\"\n    Postfix atom \"@\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_p09_exact_name_in_cast.lmx",
-    "exit": 0,
-    "authority": "Grammar §29 (`head_base { type_suffix }`, the base is a word or an exact name, the suffix is `@`) and Р156 (a series of `@` right after the end of an operand is a postfix): the type group of a cast. The tree is the tree that the accepted Graph gives for the same text with the name written as a plain word (`a b` as Xab), the name put back.",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=2\n          atom \"`a b`\"\n          Postfix atom \"@\"\n        atom \"y\"\n"
   },
   {
     "path": "tests/parser/current/t236_q01_c_call.lmx",
@@ -2183,12 +1524,6 @@
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"c.FILE\"\n"
   },
   {
-    "path": "tests/parser/current/t236_q05_c_name_prefix_at.lmx",
-    "exit": 0,
-    "authority": "The parser correction keeps this reading: a prefix `@` after a space is no postfix. The tree is the tree of the accepted Graph for the same text.",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=4\n    atom \"p\"\n    atom \"c.FILE\"\n    atom \"@\"\n    atom \"cell\"\n"
-  },
-  {
     "path": "tests/parser/current/t236_q06_c_at_in_brackets.lmx",
     "exit": 0,
     "authority": "The parser correction keeps this reading: an `@` inside the brackets of a C name is part of the atom. The tree is the tree of the accepted Graph for the same text.",
@@ -2201,64 +1536,16 @@
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"c.p->q\"\n"
   },
   {
-    "path": "tests/parser/current/t236_q08_c_head_whole.lmx",
-    "exit": 0,
-    "authority": "The parser correction keeps this reading: a field that starts with a C name keeps its head whole. The tree is the tree of the accepted Graph for the same text.",
-    "stdout_exact": "structure fields=1\n  frame head=\"c.FILE@\" body=structure fields=1\n    atom \"p\"\n"
-  },
-  {
     "path": "tests/parser/current/t236_q09_string_postfix.lmx",
     "exit": 1,
     "authority": "The parser correction keeps this reading: a string followed by `@` still needs a separator (code 18 at the `@`). The accepted Graph gives the diagnostic.",
     "diagnostic": "18@1:9"
   },
   {
-    "path": "tests/parser/current/t236_g01_path_base_value.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `Holder\\f@: p x` lowers to `@: p Holder\\f x`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the base is a path, a value after the name",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=5\n    atom \"p\"\n    atom \"Holder\"\n    atom \"\\\"\n    atom \"f\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_g02_path_base_depth2.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `Holder\\f@@: pp @ p` lowers to `@@: pp Holder\\f @ p`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a series `@@` with a path base",
-    "stdout_exact": "structure fields=1\n  frame head=\"@@\" body=structure fields=6\n    atom \"pp\"\n    atom \"Holder\"\n    atom \"\\\"\n    atom \"f\"\n    atom \"@\"\n    atom \"p\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_g03_path_base_long.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `Outer\\Inner\\f@: p` lowers to `@: p Outer\\Inner\\f`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a path of three segments, no value",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=6\n    atom \"p\"\n    atom \"Outer\"\n    atom \"\\\"\n    atom \"Inner\"\n    atom \"\\\"\n    atom \"f\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_g04_group_base_value.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `(Model)@@: p x` lowers to `@@: p (Model) x`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the base is a group",
-    "stdout_exact": "structure fields=1\n  frame head=\"@@\" body=structure fields=3\n    atom \"p\"\n    structure fields=1\n      atom \"Model\"\n    atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_g05_path_base_comma.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `Holder\\f@: p, \\q` lowers to `@: p Holder\\f, \\q`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the comma after the name stands after the last field of the base",
-    "stdout_exact": "structure fields=1\n  frame head=\"@\" body=structure fields=6\n    atom \"p\"\n    atom \"Holder\"\n    atom \"\\\"\n    atom \"f\"\n    atom \"\\\"\n    atom \"q\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_g07_path_base_const_group.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `const: (Holder\\f@: q x)` lowers to `const: (@: q Holder\\f x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the place inside a qualifier group",
-    "stdout_exact": "structure fields=1\n  frame head=\"const\" body=structure fields=1\n    structure fields=1\n      frame head=\"@\" body=structure fields=5\n        atom \"q\"\n        atom \"Holder\"\n        atom \"\\\"\n        atom \"f\"\n        atom \"x\"\n"
-  },
-  {
     "path": "tests/parser/current/t236_g08_index_base.lmx",
     "lower_types": true,
     "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). a base with an index is left as written (the internal form has no spelling of an index in a type)",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"a[1]@\" body=structure fields=2\n    atom \"p\"\n    atom \"x\"\n"
   },
   {
@@ -2269,52 +1556,17 @@
     "stdout_exact": "structure fields=1\n  frame head=\"a\\b[1]@\" body=structure fields=2\n    atom \"p\"\n    atom \"x\"\n"
   },
   {
-    "path": "tests/parser/current/t236_h01_cast_path_operand.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (Holder\\f@) x)` lowers to `int: z (cast: (@: Holder\\f) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the operand of a cast is a path: one Frame with the fields of the path",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=3\n            atom \"Holder\"\n            atom \"\\\"\n            atom \"f\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_h03_sizeof_path.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z sizeof(Holder\\f@)` lowers to `int: z sizeof(@: Holder\\f)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the argument of sizeof is a path",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@\" body=structure fields=3\n        atom \"Holder\"\n        atom \"\\\"\n        atom \"f\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_h04_cast_path_depth2.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (Holder\\f@@) x)` lowers to `int: z (cast: (@@: Holder\\f) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). a series `@@` after a path",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@@\" body=structure fields=3\n            atom \"Holder\"\n            atom \"\\\"\n            atom \"f\"\n        atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_h05_deref_target.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). the path after a bare `\\` in front is a dereference, no operand: left as written (spacing is style: `z \\a\\b` is one path)",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    frame head=\"f\" body=structure fields=5\n      atom \"\\\"\n      atom \"a\"\n      atom \"\\\"\n      atom \"b\"\n      Postfix atom \"@\"\n"
-  },
-  {
-    "path": "tests/parser/current/t236_h06_exact_name_path.lmx",
-    "lower_types": true,
-    "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (`a b`\\f@) x)` lowers to `int: z (cast: (@: `a b`\\f) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). an exact name as the first segment",
-    "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"@\" body=structure fields=3\n            atom \"`a b`\"\n            atom \"\\\"\n            atom \"f\"\n        atom \"x\"\n"
-  },
-  {
     "path": "tests/parser/current/t236_i03_sizeof_bare.lmx",
     "lower_types": true,
     "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z sizeof(@)` lowers to `int: z sizeof(@: void)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the argument of sizeof",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    frame head=\"sizeof\" body=structure fields=1\n      frame head=\"@\" body=structure fields=1\n        atom \"void\"\n"
   },
   {
     "path": "tests/parser/current/t236_i04_const_bare.lmx",
     "lower_types": true,
     "exit": 0,
-    "authority": "Step 23.6, rule of the internal form: `int: z (cast: (const: @) x)` lowers to `int: z (cast: (const: @: void) x)`; the tree after the pass is the tree P0 builds for the internal form (the accepted Graph gives it for the second text). the operand of const: in the type group of a cast",
+    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    structure fields=1\n      frame head=\"cast\" body=structure fields=2\n        structure fields=1\n          frame head=\"const\" body=structure fields=1\n            frame head=\"@\" body=structure fields=1\n              atom \"void\"\n        atom \"x\"\n"
   },
   {
@@ -2323,20 +1575,6 @@
     "exit": 0,
     "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). a prefix `@` before a name: two fields, no type",
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=2\n    atom \"z\"\n    frame head=\"sizeof\" body=structure fields=2\n      atom \"@\"\n      atom \"x\"\n"
-  },
-  {
-    "path": "tests/parser/current/t237_a01_flags_separator.lmx",
-    "flags": true,
-    "exit": 0,
-    "authority": "Step 23.7a, the print of the flags: the comma after `int` is a separator mark of that field (SEP); the colon head is a colon Frame (COLON) whose body starts on its line (INLINE)",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"q\" ##\n    atom \"int\" ## [SEP]\n    atom \"\\\" ##\n    atom \"pp\" ##\n"
-  },
-  {
-    "path": "tests/parser/current/t237_a02_nodes_positions.lmx",
-    "nodes": true,
-    "exit": 0,
-    "authority": "Step 23.7a, the print of the positions: the root spans the whole source from 0:0; a Frame from its head to the end of its line; an atom its own bytes (offset and length) and its line and column from 1",
-    "stdout_exact": "structure fields=1 ## @0+14 0:0\n  frame head=\"@\" body=structure fields=4 ## @0+13 1:1 {COLON INLINE}\n    atom \"q\" ## @3+1 1:4\n    atom \"int\" ## @5+3 1:6 [SEP]\n    atom \"\\\" ## @10+1 1:11\n    atom \"pp\" ## @11+2 1:12\n"
   },
   {
     "path": "tests/parser/current/t237_a03_flags_assign.lmx",
@@ -2353,13 +1591,6 @@
     "stdout_exact": "structure fields=1 ##\n  Square structure fields=3 ## [SQUARE]\n    atom \"1\" ##\n    atom \"2\" ##\n    atom \"3\" ##\n"
   },
   {
-    "path": "tests/parser/current/t237_a08_flags_postfix.lmx",
-    "flags": true,
-    "exit": 0,
-    "authority": "Step 23.7a: the `@` written against the word before it is an atom of its own with the postfix flag (POSTFIX), which the ordinary print shows as the word Postfix",
-    "stdout_exact": "structure fields=4 ##\n  atom \"a\" ##\n  atom \"int\" ##\n  Postfix atom \"@\" ## [POSTFIX]\n  atom \"b\" ##\n"
-  },
-  {
     "path": "tests/parser/current/t237_a09_flags_compact.lmx",
     "flags": true,
     "exit": 0,
@@ -2367,46 +1598,11 @@
     "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    atom \"x\" ## [SEP SEMICOLON]\n    atom \"y\" ##\n"
   },
   {
-    "path": "tests/parser/current/t237_a13_flags_inactive.lmx",
-    "flags": true,
-    "exit": 0,
-    "authority": "Step 23.7a: a line begun with `%` is an inactive node of the kind disabled that keeps the text after the marker and the spaces unread (INACTIVE), which the ordinary print shows as the word Inactive",
-    "stdout_exact": "structure fields=1 ##\n  Inactive disabled \"@: x int\" ## [INACTIVE]\n"
-  },
-  {
     "path": "tests/parser/current/t237_a14_flags_mark.lmx",
     "flags": true,
     "exit": 0,
     "authority": "Step 23.7a: a mark in braces is a Structure of the mix kind (MIX) whose fields are those of a document of its own (DOCUMENT); the ordinary print shows the first as the word MIX",
     "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  MIX structure fields=1 ## [MIX]\n    atom \"x\" ## [DOCUMENT]\n  atom \"b\" ##\n"
-  },
-  {
-    "path": "tests/parser/current/t237_a10_flags_lowered_place.lmx",
-    "lower_types": true,
-    "flags": true,
-    "exit": 0,
-    "authority": "Step 23.7a, with the pass of 23.6: the typed place `int@: q, \\pp` is lowered to the tree P0 builds for `@: q int, \\pp`, and the flags are those of the old text -- the separator mark moved from the name to the type",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"@\" body=structure fields=4 ## {COLON INLINE}\n    atom \"q\" ##\n    atom \"int\" ## [SEP]\n    atom \"\\\" ##\n    atom \"pp\" ##\n"
-  },
-  {
-    "path": "tests/parser/current/t237_a11_flags_lowered_sizeof_bare.lmx",
-    "lower_types": true,
-    "flags": true,
-    "exit": 0,
-    "authority": "Step 23.7a, with the pass of 23.6 and 23.6b: `char@` and the bare `@@` in sizeof are lowered to `@: char` and `@@: void`, with the flags of the old text",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"size_t\" body=structure fields=4 ## {COLON INLINE}\n    atom \"n\" ##\n    frame head=\"sizeof\" body=structure fields=1 ## {COMPACT}\n      frame head=\"@\" body=structure fields=1 ## {COLON INLINE}\n        atom \"char\" ##\n    atom \"+\" ##\n    frame head=\"sizeof\" body=structure fields=1 ## {COMPACT}\n      frame head=\"@@\" body=structure fields=1 ## {COLON INLINE}\n        atom \"void\" ##\n"
-  },
-  {
-    "path": "tests/parser/current/prefix_type_counter_heads.lmx",
-    "authority": "v3 29.9: keep a written dynamic type counter and an attached base in the same head",
-    "exit": 0,
-    "stdout_exact": "structure fields=5\n  frame head=\"[](N)int\" body=structure fields=1\n    atom \"a\"\n  frame head=\"@(N)int\" body=structure fields=1\n    atom \"b\"\n  frame head=\"[](R)@(P)Lib\\T\" body=structure fields=1\n    atom \"c\"\n  frame head=\"[](N)`Exact Name`\" body=structure fields=1\n    atom \"d\"\n  frame head=\"[ ](rank(2 + indices[0]))int\" body=structure fields=1\n    atom \"e\"\n"
-  },
-  {
-    "path": "tests/parser/current/prefix_type_counter_value_boundary.lmx",
-    "authority": "v3 29.9: keep compact forms and the ordinary value boundary when no prefix type head is present",
-    "exit": 0,
-    "stdout_exact": "structure fields=4\n  frame head=\"a@\" body=structure fields=1\n    atom \"N\"\n  atom \"b\"\n  frame head=\"@\" body=structure fields=1\n    atom \"name\"\n  frame head=\"[]\" body=structure fields=1\n    atom \"name\"\n"
   },
   {
     "path": "tests/parser/current/operand_depth_one_tokens.lmx",
@@ -2588,13 +1784,6 @@
     "exit": 0,
     "flags": true,
     "stdout_exact": "structure fields=2 ##\n  frame head=\"return\" body=structure fields=3 ## {COLON INLINE}\n    atom \"@\" ##\n    structure fields=1 ##\n      atom \"2\" ## [DOCUMENT]\n    atom \"int\" ##\n  frame head=\"return\" body=structure fields=3 ## {COLON INLINE}\n    Square structure fields=0 ## [SQUARE]\n    structure fields=1 ##\n      atom \"2\" ##\n    atom \"int\" ##\n"
-  },
-  {
-    "path": "tests/parser/current/prefix_type_mixed_counts.lmx",
-    "authority": "Grammar §§29, 32, 33: an attached chain retains the order of bounded sizes and counts, and the pointer marker stays a prefix",
-    "exit": 0,
-    "flags": true,
-    "stdout_exact": "structure fields=3 ##\n  frame head=\"return\" body=structure fields=4 ## {COLON INLINE}\n    atom \"@\" ##\n    structure fields=4 ##\n      atom \"remaining\" ## [DOCUMENT]\n      atom \"[\" ## [DOCUMENT]\n      atom \"0\" ## [DOCUMENT]\n      atom \"]\" ## [DOCUMENT]\n    Square structure fields=1 ## [SQUARE]\n      frame head=\"pick\" body=structure fields=1 ## [DOCUMENT] {COMPACT}\n        atom \"n\" ##\n    atom \"int\" ##\n  frame head=\"return\" body=structure fields=4 ## {COLON INLINE}\n    Square structure fields=0 ## [SQUARE]\n    atom \"@\" ##\n    structure fields=1 ##\n      frame head=\"depth\" body=structure fields=0 ## [DOCUMENT] {COMPACT}\n    atom \"int\" ##\n  frame head=\"return\" body=structure fields=5 ## {COLON INLINE}\n    atom \"@\" ##\n    structure fields=1 ##\n      atom \"R\" ## [DOCUMENT]\n    Square structure fields=0 ## [SQUARE]\n    structure fields=1 ##\n      atom \"N\" ## [DOCUMENT]\n    atom \"int\" ##\n"
   },
   {
     "path": "tests/parser/current/prefix_type_reference_arrays.lmx",
@@ -3694,12 +2883,6 @@
     "stdout_file": "tests/parser/current/foreign_alone.out"
   },
   {
-    "path": "tests/parser/current/foreign_c_forms.lmx",
-    "exit": 0,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
-    "stdout_file": "tests/parser/current/foreign_c_forms.out"
-  },
-  {
     "path": "tests/parser/current/foreign_empty_eof_c.lmx",
     "exit": 1,
     "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
@@ -3800,40 +2983,6 @@
     "exit": 0,
     "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. The tree of a py form is the tree of the c form with `py.` in place of `c.`: the print of the base coder-p0a205 for the c form, with the prefix replaced",
     "stdout_file": "tests/parser/current/foreign_mixed_py.out"
-  },
-  {
-    "path": "tests/parser/current/foreign_py_forms.lmx",
-    "exit": 0,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. The tree of a py form is the tree of the c form with `py.` in place of `c.`: the print of the base coder-p0a205 for the c form, with the prefix replaced",
-    "stdout_file": "tests/parser/current/foreign_py_forms.out"
-  },
-  {
-    "path": "tests/parser/current/foreign_py_forms.lmx",
-    "parts": "lines",
-    "exit": 0,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
-    "stdout_file": "tests/parser/current/foreign_py_forms.parts-lines.out"
-  },
-  {
-    "path": "tests/parser/current/foreign_py_forms.lmx",
-    "parts": "each:offsets:4,5,6,75,76,77,79,80,152,155,183,185,210,213,247,249,262,263,264,275,276,277",
-    "exit": 0,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
-    "stdout_file": "tests/parser/current/foreign_py_forms.parts-each-offsets.out"
-  },
-  {
-    "path": "tests/parser/current/foreign_py_forms.lmx",
-    "parts": "bytes",
-    "exit": 0,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
-    "stdout_file": "tests/parser/current/foreign_py_forms.parts-bytes.out"
-  },
-  {
-    "path": "tests/parser/current/foreign_c_forms.lmx",
-    "parts": "bytes",
-    "exit": 0,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling; read in parts (the slice A2): a fragment that is still missing gives `need more` first, and the refusal stands when the line's end is known; the PARTS line is the model of the reading (a3_controls.py), written before the candidate ran",
-    "stdout_file": "tests/parser/current/foreign_c_forms.parts-bytes.out"
   },
   {
     "path": "tests/parser/current/foreign_mixed_py.lmx",

@@ -12,5 +12,6 @@ Example:
     return: int
     run:
         return: Checked\checked(value)
-        catch: InputFailure ()
-            return: 99
+        catch:
+            InputFailure:
+                return: 99

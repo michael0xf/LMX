@@ -70,6 +70,7 @@ MapCursorMove:
         if: cursor\scope != MapNil
             if: position < MapCursor\position(cursor\scope\head) || position > MapCursor\position(cursor\scope\tail)
                 throw: MapFailure("cursor escaped child document")
+        ---
         @: location MapStorage\locate(cursor\document; position; 1)
         return: MapStorage\moveAnchor(cursor; location\leaf; location\slot)
 
@@ -105,6 +106,7 @@ MapCursorRead:
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\tail)
                 return: MapNil
+        ---
         @: leaf cursor\leaf
         int: slot cursor\slot
         while: leaf != MapNil
@@ -124,6 +126,7 @@ MapCursorPreviousValue:
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\head)
                 return: MapNil
+        ---
         @: leaf cursor\leaf
         int: slot cursor\slot
         while: leaf != MapNil
@@ -132,6 +135,7 @@ MapCursorPreviousValue:
             leaf := leaf\prev
             if: leaf != MapNil
                 slot := length(leaf\slots)
+        ---
         return: MapNil
 
 MapCursorNext:
@@ -144,6 +148,7 @@ MapCursorNext:
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\tail)
                 return: 0
+        ---
         @: leaf cursor\leaf
         int: slot cursor\slot
         while: leaf != MapNil
@@ -164,6 +169,7 @@ MapCursorPrev:
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\head)
                 return: 0
+        ---
         @: leaf cursor\leaf
         int: slot cursor\slot
         while: leaf != MapNil
@@ -173,6 +179,7 @@ MapCursorPrev:
             leaf := leaf\prev
             if: leaf != MapNil
                 slot := length(leaf\slots)
+        ---
         return: 0
 
 MapCursorCompare:
@@ -255,6 +262,7 @@ MapCursorRemoveNext:
         if: cursor\scope != MapNil
             if: position >= MapCursor\position(cursor\scope\tail)
                 return: MapNil
+        ---
         if: position >= cursor\document\count
             return: MapNil
         @: value MapCursor\read(cursor)
@@ -271,6 +279,7 @@ MapCursorRemovePrev:
         if: cursor\scope != MapNil
             if: position <= MapCursor\position(cursor\scope\head)
                 return: MapNil
+        ---
         if: position = 0
             return: MapNil
         @: value MapCursor\previousValue(cursor)
@@ -323,6 +332,7 @@ MapCursorAnnotationsAt:
                 if: length(next\slots) > 0
                     break
                 next := next\next
+        ---
         return: result
 
 MapSpanCreate:
@@ -492,6 +502,7 @@ MapCursorSamePosition:
                 if: length(page\slots) > 0
                     break
                 page := page\next
+        ---
         return: 0
 
 
@@ -509,6 +520,7 @@ MapCursorRehome:
         if: cursor\scope != MapNil
             if: cursor\scope\document != document
                 throw: MapFailure("rehome bounded child document as a unit")
+        ---
         @: location MapStorage\locate(document; position; 1)
         return: MapStorage\moveAnchor(cursor; location\leaf; location\slot)
 
@@ -524,6 +536,7 @@ MapCursorReplace:
         if: cursor\scope != MapNil
             if: MapCursor\samePosition(cursor; cursor\scope\tail)
                 throw: MapFailure("replacement at child document end")
+        ---
         return: MapTree\setAt(cursor\document; MapCursor\position(cursor); value)
 
 MapCursor:

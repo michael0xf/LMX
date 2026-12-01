@@ -53,5 +53,6 @@ Trace:
             Trace\events := 0
             int: value Around\use(Acquire\open; Release\close; Action\use)
             return: value * 1000 + Trace\events
-            catch: ResourceFailure ()
-                return: -Trace\events
+            catch:
+                ResourceFailure:
+                    return: -Trace\events

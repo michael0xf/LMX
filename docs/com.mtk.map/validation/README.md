@@ -1,9 +1,15 @@
 # Проверки com.mtk.map и P0–MIX
 
 Java/C/host receipts относятся к редакции 28 ноября 2026. Статическая
-проверка исходников повторена после изменения объявлений 30 ноября; её
+проверка исходников повторена после структурной записи `catch` и исправления
+45 явных границ отступа 1 декабря; её
 `input_sha256` фиксирует текущие LMX-файлы. Разные виды проверки учитываются
 отдельно: успешный Java/C/host запуск не является запуском LMX.
+
+Исправленные границы продолжают CODE внутри того же метода. Дополнительный
+`---` закрывает вложенные блоки на целевом уровне; тела и терминальные формы
+на уровне открытия именованной Structure не менялись. Координаты LMX-целей
+в обеих таблицах покрытия перенесены, затем полнота отображения перепроверена.
 
 | Материал | Что проверено | Статус |
 | --- | --- | --- |
@@ -13,6 +19,7 @@ Java/C/host receipts относятся к редакции 28 ноября 2026
 | [coverage_summary.json](coverage_summary.json) | 591 storage + 732 upper declarations, без пропусков и пересечений. | `EXACT_AST_COVERAGE_PASS`. |
 | [coverage_storage.json](coverage_storage.json), [coverage_tags.json](coverage_tags.json) | Сопоставление исходных методов с общими LMX телами, исходными TODO и внешними зависимостями. | Полнота отображения; execution не утверждается. |
 | [static_report.json](static_report.json) | Состав LMX, определённые имена/первые шаги путей, ограниченные delimiter/indentation checks, ссылки и Java hashes. | `STATIC_CHECKS_PASS`. |
+| [source_locations_20261201.json](source_locations_20261201.json) | 1624 координаты объявлений/aliases после переноса строк и переименования локального `node` в `trieNode` в `MapKeyFind\find`; текущие хеши исходников и таблиц. | Ограниченная текстовая сверка; это не разрешение LMX-путей и не execution. |
 | [p0_host_report.json](p0_host_report.json) | 10 220 комбинаций двух edits, 4096 наборов checkpoint, 6 исходных coordinate fixtures. | `HOST_ORACLE_PASS`. |
 | [storage_cases.json](storage_cases.json), [tag_cases.json](tag_cases.json), [p0_cases.json](p0_cases.json) | Ожидания обычных LMX вызовов и интеграционных сценариев. | `NOT_RUN_PRODUCTION_LMX`. |
 
@@ -25,9 +32,9 @@ Java/C/host receipts относятся к редакции 28 ноября 2026
 Из корня `LMX/`:
 
 ```sh
-docs/com.mtk.map/validation/static_check.exe
-docs/com.mtk.map/validation/check_coverage.exe
-docs/com.mtk.map/validation/p0_host_oracle.exe
+python3 docs/com.mtk.map/validation/static_check.py
+python3 docs/com.mtk.map/validation/check_coverage.py
+python3 docs/com.mtk.map/validation/p0_host_oracle.py
 ```
 
 Команды перезаписывают только собственные JSON-отчёты. Первая не реализует
@@ -36,27 +43,14 @@ source/class/method/line ключи. Третья проверяет модел�
 и checkpoint (host oracle, не P0); её Unicode-проверки читают уже существующие
 parser fixtures.
 
-Исторические Windows-варианты этих трёх проверок собраны из
-[static_check.lm2](static_check.lm2),
-[check_coverage.lm2](check_coverage.lm2) и
-[p0_host_oracle.lm2](p0_host_oracle.lm2) (уровень L2; перенос на L3 остаётся
-открытым). Их `.lm2` сохраняют прежний синтаксис вместе с соответствующими
-бинарными файлами и не относятся к текущим L3-примерам. Каждая берёт каталог
-своего файла и пишет туда свой отчёт. Python-версии
+Поддерживаемые исходники проверок —
 [static_check.py](static_check.py), [check_coverage.py](check_coverage.py) и
-[p0_host_oracle.py](p0_host_oracle.py) сохранены как эталоны сравнения до
-приёмки на L3. На host с Python текущую проверку исходников можно повторить:
-
-```sh
-python3 docs/com.mtk.map/validation/static_check.py
-```
-
-Внешние материалы сборки и сравнения находятся в прежнем полном проекте:
-`dev/application_sandboxes/static_check/README.md`,
-`dev/application_sandboxes/check_coverage/README.md`,
-`dev/application_sandboxes/p0_host_oracle/README.md`. Эти каталоги отсутствуют
-в документационном снимке `LMX.TAR(3).GZ`; новые бинарные сборки этого этапа
-не утверждаются.
+[p0_host_oracle.py](p0_host_oracle.py). Каждая берёт каталог своего файла и
+пишет туда свой отчёт. Дубли на снятом bootstrap-диалекте и соответствующие
+Windows-бинарники удалены: в этом документационном снимке нет ядра для их
+достоверного переноса и пересборки. Проверки на Python остаются host-проверками,
+а не исполнением LMX. Старые receipts сохраняют факты своих запусков и не
+подтверждают работу изменённых LMX-исходников.
 
 [MapJavaInventory.java](MapJavaInventory.java) — исходник извлечения AST.
 Он вызывает `JavacTask.parse()` без подстановки отсутствующих внешних

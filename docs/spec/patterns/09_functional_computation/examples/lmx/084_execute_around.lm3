@@ -42,5 +42,7 @@ Trace:
             Trace\events := 0
             int: value \bracket(Acquire\open; Release\close; Action\use)
             return: value * 1000 + Trace\events
-            catch: FxCallFailure (@: error)
-                return: -Trace\events
+            catch:
+                @: error
+                FxCallFailure:
+                    return: -Trace\events

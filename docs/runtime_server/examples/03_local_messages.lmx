@@ -13,8 +13,10 @@ LmxServerExampleLocalText:
                 service\submitText(source := source)
             answer:
                 sink\Receiver\accept
-            catch: LmxServerPortFailure (@: cause)
-                sink\Failure\accept(cause := cause)
+            catch:
+                @: cause
+                LmxServerPortFailure:
+                    sink\Failure\accept(cause := cause)
 
 LmxServerExampleLocalGraph:
     @LmxServerService: service
@@ -27,8 +29,10 @@ LmxServerExampleLocalGraph:
                 service\submitGraph(graph := readyGraph)
             answer:
                 sink\Receiver\accept
-            catch: LmxServerPortFailure (@: cause)
-                sink\Failure\accept(cause := cause)
+            catch:
+                @: cause
+                LmxServerPortFailure:
+                    sink\Failure\accept(cause := cause)
 
 # Invoke this receiver with the actual Receipt; it retains the whole outcome.
 # It does not flatten an error, no-result, suspension or turn boundary to @0.

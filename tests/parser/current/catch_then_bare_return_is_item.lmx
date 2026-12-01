@@ -1,3 +1,4 @@
-catch: c
-    y: 1
+catch:
+    c:
+        y: 1
 return

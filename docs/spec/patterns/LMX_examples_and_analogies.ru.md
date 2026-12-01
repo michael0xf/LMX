@@ -19,8 +19,6 @@ LMX запускается с корня как L3 Thread без DATA и пол�
 
 Сценарий наблюдает две записи и два чтения одной callable-ячейки. Эти эффекты обязательны в обоих стилях; прямой вызов выбранной функции уже является минимальной композицией.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Arithmetic:
     int: value
@@ -39,7 +37,7 @@ ApplyProbe:
         return: first * 100 + chosen(7)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H01.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/H01.lm3). Обе формы используют этот текст. 191 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -84,8 +82,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | <span style="color:#176233"><u>191</u></span> | 14 |
-| LMX — функциональный | <span style="color:#176233"><u>191</u></span> | 14 |
+| LMX — процедурный | 191 | 14 |
+| LMX — функциональный | 191 | 14 |
 | Haskell | 256 | 10 |
 
 <a id="h02"></a>
@@ -118,7 +116,8 @@ SignatureProbe:
         return: first * 100 + second
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H02.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H02.lm3). 245 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -138,7 +137,7 @@ SignatureProbe:
         return: selected(a := 2; b := 7) * 100 + Candidate\encode(a := 2; b := 7)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H02.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/H02.lm3). 215 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -237,7 +236,8 @@ ClosureProbe:
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H03.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H03.lm3). 495 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -258,7 +258,7 @@ ClosureProbe:
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H03.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/H03.lm3). 239 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -302,7 +302,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | --- | ---: | ---: |
 | LMX — процедурный | 495 | 31 |
 | LMX — функциональный | 239 | 14 |
-| Haskell | <span style="color:#176233"><u>137</u></span> | 7 |
+| Haskell | 137 | 7 |
 
 <a id="h04"></a>
 ### H04. Overrideable copied default
@@ -336,7 +336,8 @@ DefaultProbe:
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H04.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H04.lm3). 265 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -356,7 +357,7 @@ DefaultProbe:
         return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H04.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/H04.lm3). 205 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -398,7 +399,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | --- | ---: | ---: |
 | LMX — процедурный | 265 | 17 |
 | LMX — функциональный | 205 | 13 |
-| Haskell | <span style="color:#176233"><u>162</u></span> | 5 |
+| Haskell | 162 | 5 |
 
 <a id="h05"></a>
 ### H05. Dynamic and lexical binding after a graph copy
@@ -407,7 +408,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Скопировать исходное значение 5, изменить источник на 8, затем прочитать динамическое окружение 25 и лексическую копию 5 с аргументом 1: 26 и 6.
 
-**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит.
+**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\y читает поле именно выбранной копии. dynamic — теперь имя receiver, поэтому метод называется contextual.
 
 ## LMX — процедурный
 
@@ -434,7 +435,8 @@ BindingProbe:
         return: a * 100 + b
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H05.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H05.lm3). 264 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -458,7 +460,7 @@ BindingProbe:
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H05.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/H05.lm3). 252 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -508,8 +510,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 218 | 18 |
-| LMX — функциональный | 206 | 16 |
+| LMX — процедурный | 264 | 19 |
+| LMX — функциональный | 252 | 17 |
 | Haskell | 362 | 14 |
 
 <a id="h06"></a>
@@ -542,7 +544,8 @@ CompositionProbe:
         return: first * 100 + second
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H06.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H06.lm3). 223 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -560,7 +563,7 @@ CompositionProbe:
         return: Functions\next(Functions\twice(4)) * 100 + Functions\twice(Functions\next(4))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H06.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/H06.lm3). 167 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -599,7 +602,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | --- | ---: | ---: |
 | LMX — процедурный | 223 | 15 |
 | LMX — функциональный | 167 | 11 |
-| Haskell | <span style="color:#176233"><u>67</u></span> | 3 |
+| Haskell | 67 | 3 |
 
 <a id="h07"></a>
 ### H07. Prepared value versus raw source occurrence
@@ -613,8 +616,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 ## LMX — общая минимальная форма обоих стилей
 
 Это проверка prepared/raw ролей и повторного вычисления исходного occurrence. Замена сохраняемого узла на lambda или заранее вычисленное значение изменила бы договор, поэтому минимальная запись общая.
-
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
 
 ```lmx
 PreparedOps:
@@ -644,7 +645,7 @@ Evaluation:
         return: (Meter\next() RawOps\twice 0)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H07.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/H07.lm3). Обе формы используют этот текст. 354 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -706,13 +707,11 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Один шаг +3; через собственную копию формального поля вызывающая ячейка остаётся 0, через общее место становится 3.
 
-**Сопоставимость: аналогия.** freeStep содержит единственную реализацию изменения. ownStep создаёт отдельную ячейку и вызывает тот же шаг; stateProbe принимает произвольную операцию. Разница владения проверяется настоящими IORef, но передача ссылки в Haskell явная и не воспроизводит автоматическое динамическое связывание LMX.
+**Сопоставимость: аналогия.** freeStep содержит единственную реализацию изменения. ownStep создаёт отдельную ячейку и вызывает тот же шаг; stateProbe принимает произвольную операцию. Разница владения проверяется настоящими IORef, но передача ссылки в Haskell явная и не воспроизводит автоматическое динамическое связывание LMX. В LMX Context содержит принимающее dynamic-объявление для свободного y; у Context\Own есть собственный dynamic-аргумент y. Поэтому Own меняет собственную копию, а Free без собственного y достигает места вызывающего. Поле y в StateProbe\run помечено dynamic для записи из Free. Это динамический доступ к выбранному месту namespace с обычными условиями записи, допуска типа, const/immutable и времени жизни; он не захватывает CODE-локаль runner лексически, не превращает собственный аргумент Own в alias и не вводит copy-back.
 
 ## LMX — общая минимальная форма обоих стилей
 
 Проверяемый эффект — изменение собственной ячейки формального параметра либо живого места вызывающего. Одно тело операции и runner необходимы в обоих стилях; дополнительная обвязка не меняет стиль наблюдаемой операции.
-
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
 
 ```lmx
 Context:
@@ -735,7 +734,7 @@ StateProbe:
         return: y
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H08.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/H08.lm3). Обе формы используют этот текст. 134 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -781,8 +780,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 94 | 14 |
-| LMX — функциональный | 94 | 14 |
+| LMX — процедурный | 134 | 17 |
+| LMX — функциональный | 134 | 17 |
 | Haskell | 285 | 10 |
 
 <a id="h09"></a>
@@ -798,8 +797,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Принятая декларация и тело работают в живом контексте. Stop источника поглощается, Stop тела распространяется под исходным именем. Существующий общий адаптер имеет иной failure-envelope API, поэтому корректная минимальная форма здесь общая.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Cycles:
     @: iteration
@@ -807,8 +804,10 @@ Cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 Numbers:
@@ -829,7 +828,7 @@ Numbers:
         return: total
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H09.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/H09.lm3). Обе формы используют этот текст. 287 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -888,8 +887,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 285 | 25 |
-| LMX — функциональный | 285 | 25 |
+| LMX — процедурный | 287 | 27 |
+| LMX — функциональный | 287 | 27 |
 | Haskell | 569 | 22 |
 
 <a id="r01"></a>
@@ -919,7 +918,8 @@ MergeProbe:
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/R01.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/R01.lm3). 184 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -938,7 +938,7 @@ MergeProbe:
         return: result\width * 100 + result\height * 10 + result\depth
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R01.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/R01.lm3). 183 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1000,8 +1000,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Групповое присваивание принимает поток полей `copy(Pair)` напрямую; внешняя группа вокруг `copy` для этого списка мест не нужна. В обоих стилях сохранены позиционные записи a=2 и b=7, чтение всех правых значений до первой записи и результат 27. Минимальная форма общая.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Pair:
     int: first 2
@@ -1016,7 +1014,7 @@ StreamProbe:
         return: a * 10 + b
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R02.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R02.lm3). Обе формы используют этот текст. 93 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1077,8 +1075,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Обязательны import исходного владельца, copy графа и запись в владельца копии. Эти наблюдаемые операции одинаковы; искусственная функциональная обвязка не вводится.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Provider:
     int: value 7
@@ -1098,7 +1094,7 @@ ImportProbe:
         return: original * 100 + copied\read()
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R03.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R03.lm3). Обе формы используют этот текст. 226 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1172,8 +1168,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Инициализатор с побочным эффектом и различие локальной/графовой записи являются предметом проверки. Их порядок, число вызовов и два отдельных entry сохраняются одинаково.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 ReadSource:
     int: calls 0
@@ -1205,7 +1199,7 @@ LocalProbe:
         return: i
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R04.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R04.lm3). Обе формы используют этот текст. 383 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1279,8 +1273,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Оба стиля должны выполнить настоящий graph copy и проверить сохранённую общую цель после записи. Числовая имитация или сборка новой записи не эквивалентна этому договору.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 SharedValue:
     int: value 7
@@ -1297,7 +1289,7 @@ SharingProbe:
         return: copied\right\value * 100 + SharedValue\value
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R06a.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R06a.lm3). Обе формы используют этот текст. 189 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1351,8 +1343,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | LMX — функциональный | 189 | 11 |
 | Haskell | 909 | 31 |
 
-Включены зависимости: `haskell_comparision/source/haskell/GraphCopy.hs`.
-
 <a id="r06b"></a>
 ### R06b. Graph copy preserving a cycle
 
@@ -1365,8 +1355,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 ## LMX — общая минимальная форма обоих стилей
 
 Оба стиля обязаны сохранить и проверить цикл графа. copy, запись через self и чтение исходника — минимальные необходимые операции.
-
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
 
 ```lmx
 Ring:
@@ -1382,7 +1370,7 @@ CycleProbe:
         return: copied\self\value * 10 + Ring\value
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R06b.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R06b.lm3). Обе формы используют этот текст. 139 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1436,8 +1424,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | LMX — функциональный | 139 | 10 |
 | Haskell | 911 | 31 |
 
-Включены зависимости: `haskell_comparision/source/haskell/GraphCopy.hs`.
-
 <a id="r07"></a>
 ### R07. User operand and preserved computation
 
@@ -1450,8 +1436,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 ## LMX — общая минимальная форма обоих стилей
 
 Это упражнение самого пользовательского операнда в обычном Expression, а не только вычисления числа20. Общий шаблон и форма вызова обязательны в обоих стилях.
-
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
 
 ```lmx
 Operands:
@@ -1468,7 +1452,7 @@ Operands:
             return: calculate(2) + calculate(5)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R07.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R07.lm3). Обе формы используют этот текст. 159 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1532,8 +1516,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Неинициализированные поля и отдельные пути локальной/графовой записи нельзя заменить значениями-константами. Минимальная форма одинакова.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 UninitializedGraph:
     int: number
@@ -1551,7 +1533,7 @@ ReadyValues:
     @: reference 0
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R09.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/R09.lm3). Обе формы используют этот текст. 189 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1623,8 +1605,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Проверяется замена структурной позиции с изменением видимого имени поля и сохранением общего descriptor. Нужна настоящая запись в слот; обе формы минимально совпадают.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Slots:
     int: x 1
@@ -1641,7 +1621,7 @@ SlotProbe:
         return: length(Slots) * 100 + Slots\z
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/A01.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/A01.lm3). Обе формы используют этот текст. 126 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1729,7 +1709,8 @@ TicketCode:
         return: candidate[2] = '-'
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/V02.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/V02.lm3). 226 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -1741,7 +1722,7 @@ TicketCode:
         return: matches(byteText(candidate); (within("A"; "Z") times 2) then "-" then (asciiDigit times 2))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V02.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/V02.lm3). 160 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1785,7 +1766,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 | --- | ---: | ---: |
 | LMX — процедурный | 226 | 19 |
 | LMX — функциональный | 160 | 6 |
-| Haskell | <span style="color:#176233"><u>146</u></span> | 7 |
+| Haskell | 146 | 7 |
 
 <a id="v03"></a>
 ### V03. Inject a read dependency and check interaction counts
@@ -1794,7 +1775,7 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Checker принимает произвольный кандидат, внедряет read, проверяет результат 28 и ровно одно чтение. Good: True/1, biased: False/1, readsTwice: False/2.
 
-**Сопоставимость: полная пара.** В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Haskell передаёт gain и read явно; LMX связывает их через текущий контекст. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.
+**Сопоставимость: полная пара.** В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Обе версии передают gain и read явно: checker задаёт их candidate, а biased/readsTwice передают их общему sample. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.
 
 ## LMX — процедурный
 
@@ -1826,7 +1807,8 @@ SamplingCheck:
         return: node\calls = 1
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/V03.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/procedural/V03.lm3). 327 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+
 ## LMX — функциональный
 
 ```lmx
@@ -1855,7 +1837,7 @@ SamplingCheck:
         return: result = 28 && node\calls = 1
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V03.lm3)
+[Полный исходник](examples/haskell_comparision/source/lmx/V03.lm3). 317 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1906,8 +1888,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 308 | 25 |
-| LMX — функциональный | <span style="color:#176233"><u>298</u></span> | 23 |
+| LMX — процедурный | 327 | 24 |
+| LMX — функциональный | 317 | 22 |
 | Haskell | 459 | 14 |
 
 <a id="v04"></a>
@@ -1922,8 +1904,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 ## LMX — общая минимальная форма обоих стилей
 
 Именованный catch отличает NoSample от нормального нулевого результата. Его минимальная прямая форма общая; универсальное recover изменило бы границу типов/ошибок.
-
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
 
 ```lmx
 UnavailableSensor:
@@ -1940,11 +1920,12 @@ FailureCheck:
     check:
         candidate()
         return: 0
-        catch: NoSample ()
-            return: 1
+        catch:
+            NoSample:
+                return: 1
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V04.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/V04.lm3). Обе формы используют этот текст. 159 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1990,8 +1971,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | <span style="color:#176233"><u>160</u></span> | 15 |
-| LMX — функциональный | <span style="color:#176233"><u>160</u></span> | 15 |
+| LMX — процедурный | 159 | 16 |
+| LMX — функциональный | 159 | 16 |
 | Haskell | 257 | 9 |
 
 <a id="v05"></a>
@@ -2006,8 +1987,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 ## LMX — общая минимальная форма обоих стилей
 
 Оба цикла set/observe должны выполняться безусловно, в том числе после неуспешного первого. Замена на короткое замыкание пропустила бы off. Общие mark/cycle и обязательные эффекты сохраняются.
-
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
 
 ```lmx
 Indicator:
@@ -2052,7 +2031,7 @@ Commissioning:
         return: on && off
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V05.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/V05.lm3). Обе формы используют этот текст. 596 непробельных символов; 39 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -2121,8 +2100,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | <span style="color:#176233"><u>547</u></span> | 39 |
-| LMX — функциональный | <span style="color:#176233"><u>547</u></span> | 39 |
+| LMX — процедурный | 596 | 39 |
+| LMX — функциональный | 596 | 39 |
 | Haskell | 885 | 31 |
 
 <a id="m01"></a>
@@ -2138,8 +2117,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Сериализованное изменение состояния одного Message-owner — сам договор. Одна запись и вызов общего read являются минимальной формой в обоих стилях.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Counter:
     int: value 0
@@ -2152,7 +2129,7 @@ Counter:
         return: node\value
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/M01.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/M01.lm3). Обе формы используют этот текст. 93 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -2202,8 +2179,8 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | <span style="color:#176233"><u>93</u></span> | 9 |
-| LMX — функциональный | <span style="color:#176233"><u>93</u></span> | 9 |
+| LMX — процедурный | 93 | 9 |
+| LMX — функциональный | 93 | 9 |
 | Haskell | 425 | 14 |
 
 <a id="m05"></a>
@@ -2219,8 +2196,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 Единственная операция — void-процедура Message с записью состояния и без выдуманного reply. Обе формы совпадают; возвращаемое значение не добавляется.
 
-Оба стилевых варианта ссылаются на один полный исходник; повторный листинг не нужен.
-
 ```lmx
 Lamp:
     int: state 0
@@ -2229,7 +2204,7 @@ Lamp:
         node\state := command
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/M05.lm3)
+[Общий исходник](examples/haskell_comparision/source/lmx/M05.lm3). Обе формы используют этот текст. 49 непробельных символов; 5 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -3018,7 +2993,7 @@ lazy создаёт типизированный nullary-callable и кешир�
 
 Haskell-выражения `sum (map (*2) [1,2,3])` и `sum (take 3 (map (*2) [1..]))` дают **12**. Чтобы честно показать механизм пользовательской библиотеки, рядом теперь приведены [оба полных цикла LMX/Haskell](examples/library_comparisons/h09_iterator_comparision.md), а не только готовый список.
 
-[H09.lm3](examples/haskell_comparision/source/lmx/H09.lm3) снова содержит полный короткий `Cycles\iterate` из 22-Nov. Декларация и связанное тело исполняются обычными вызовами; это прямо описанный авторский пример [текущей нормы](../LMX_semantics.en.md#declaration-arguments). `catch: Stop` относится только к источнику; отказ тела не перехватывается и не переименовывается. Отдельный adapter `iterateUntilStop` с `FxCallFailure` остаётся [показан рядом](examples/library_comparisons/h09_iterator_comparision.md), но его другой API отказов не требуется этому сценарию и не получает приоритета только из-за размещения в ядре.
+[H09.lm3](examples/haskell_comparision/source/lmx/H09.lm3) снова содержит полный короткий `Cycles\iterate` из 22-Nov. Декларация и связанное тело исполняются обычными вызовами; это прямо описанный авторский пример [текущей нормы](../LMX_semantics.en.md#declaration-arguments). `Stop` внутри `catch` относится только к источнику; отказ тела не перехватывается и не переименовывается. Отдельный adapter `iterateUntilStop` с `FxCallFailure` остаётся [показан рядом](examples/library_comparisons/h09_iterator_comparision.md), но его другой API отказов не требуется этому сценарию и не получает приоритета только из-за размещения в ядре.
 
 
 `Numbers\demo()` → **12**. next вызывается **четыре** раза: три значения и один Stop. Тело исполняется **три** раза. Форма `int: item Numbers\next()` сохранена; очередной шаг исполняет её в принимающем корневом namespace, а тело использует полученное место item. Повторного вычисления инициализатора только ради входа в тело нет.

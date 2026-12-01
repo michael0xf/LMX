@@ -59,11 +59,11 @@ client,S19,CLOS: изменяемый слот и сохранение поле�
 client,S20,Макрос: вычислить форму ровно один раз,lmx_procedural,complete_pair,218,327,16,327,8d60e23778331030934866a3497b3580c446690d5a43de719528f3514d8e06ca
 client,S20,Макрос: вычислить форму ровно один раз,lmx_functional,complete_pair,200,298,15,298,952b84fe606d198e605212677aca1af2d3a1b6d6af26e4ca2cfb8bc5bd56b436
 client,S20,Макрос: вычислить форму ровно один раз,foreign,complete_pair,169,215,6,215,4ec3a3576e65bfac9963cb9a791a50a9509abfdb6b136076659466079ea6be4d
-client,S21,Условие и HANDLER-CASE,lmx_procedural,complete_pair,187,307,15,307,5c1ee938c906f2fbc17bd9633bf4e99a528884305565b759d29ae388af5becdd
+client,S21,Условие и HANDLER-CASE,lmx_procedural,complete_pair,186,321,16,321,f77ae64faca171fc393a6fe1a6feeda497a894e131e4f6e206615eb7ff49fcca
 client,S21,Условие и HANDLER-CASE,lmx_functional,complete_pair,352,521,24,521,320193555e1bfea3c2a66a4422c22a2b8d604605fa8d7d220ebd398260ef1cd0
 client,S21,Условие и HANDLER-CASE,foreign,complete_pair,178,214,7,214,1fbc4a74edda7182a3c0b6ed9d1fa21032ed263c4ba18b4c2567fef9ac64f8e1
-client,S22,UNWIND-PROTECT: полный жизненный цикл,lmx_procedural,complete_pair,501,779,32,779,69b0418b0ed6e499d391f710b4fb9adbc0a5529980112536da02c3a6d878d458
-client,S22,UNWIND-PROTECT: полный жизненный цикл,lmx_functional,complete_pair,793,1159,45,1159,c68229c03bf67e7dabb5897851362821989b5432298667fce4a4a00b7fef18ea
+client,S22,UNWIND-PROTECT: полный жизненный цикл,lmx_procedural,complete_pair,500,806,34,806,df02a1b29fe9cae536458ff8a161d365b867753e5df9364e146f465bfaeda1e0
+client,S22,UNWIND-PROTECT: полный жизненный цикл,lmx_functional,complete_pair,792,1186,47,1186,6d8dda8300033e5a65d5e62d1c1325221f743bb5a05229cdb2e9812bf9ae386f
 client,S22,UNWIND-PROTECT: полный жизненный цикл,foreign,complete_pair,532,881,19,881,19860fb591082981075917ae3751e3ff9624d1f607bc16e307edbc102c49b26f
 client,S23,Мемоизация через HASH-TABLE,lmx_procedural,complete_pair,532,854,33,854,962300bf0e771fd1ba1ffac90329b2c7fddaab67826d594324f454202bb6bf6a
 client,S23,Мемоизация через HASH-TABLE,lmx_functional,complete_pair,230,346,16,346,1169e8e1efdfaaae4b2a3ab531d45512b26d29438d3a42c8843236220f436ed8

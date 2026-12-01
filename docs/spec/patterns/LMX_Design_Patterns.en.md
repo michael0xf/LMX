@@ -51,8 +51,10 @@ cycles:
     iterate:
         while: 1
             iteration()
-            catch: Stop ()
-                break
+            catch:
+                Stop:
+                    break
+            ---
             body()
 
 numbers:
@@ -369,8 +371,10 @@ Actions:
         int: result 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
-        catch: NoAction ()
-            result := -1
+        catch:
+            NoAction:
+                result := -1
+        ---
         return: result
 ```
 **Call:** `Actions\demo()`. **Expected result: 12.**
@@ -416,7 +420,7 @@ The following figures come from all 72 programs in the nine companion files. The
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Iterator | 285 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
+| Iterator | 287 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
 | Strategy | 206 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
 | Factory | 313 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
 | Adapter | 163 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
@@ -424,9 +428,9 @@ The following figures come from all 72 programs in the nine companion files. The
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
 | Command | 210 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
 | Template Method | 243 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 460 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Total** | **2248** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Total / LMX** | 1.000× | 1.153× | 1.737× | 1.343× | 1.518× | 1.527× | 1.445× | 1.533× |
+| Visitor | 462 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Total** | **2252** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Total / LMX** | 1.000× | 1.151× | 1.734× | 1.340× | 1.516× | 1.524× | 1.443× | 1.530× |
 
 These numbers describe the displayed programs. Names are not normalized, Python omits optional annotations, and identical static guarantees are not claimed. The examples compare concrete scenarios: two Observer subscriptions, a fixed Decorator chain, two Visitor visits, and one numeric field in Factory products.
 

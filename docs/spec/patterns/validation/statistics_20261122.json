@@ -3672,10 +3672,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 623,
-              "nonblank_lines": 45,
-              "utf8_bytes": 1108,
-              "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
+              "characters": 622,
+              "nonblank_lines": 47,
+              "utf8_bytes": 1143,
+              "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
             },
             "Haskell": {
               "characters": 642,
@@ -3696,11 +3696,11 @@
               "contract_id": "functional/084",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 746,
-                "characters_with_whitespace": 1304,
-                "nonblank_lines": 55,
-                "utf8_bytes": 1304,
-                "sha256": "b4c26ca51ed4ab2870ff1be0ea6d9690d50da69509a7f24e07972c9d09c2f360"
+                "characters": 745,
+                "characters_with_whitespace": 1322,
+                "nonblank_lines": 56,
+                "utf8_bytes": 1322,
+                "sha256": "b65f49348614cb87d1db1e0df78c396aed6d9a7b6efcc3e705b2590877f2a8d1"
               }
             },
             "functional": {
@@ -3708,11 +3708,11 @@
               "contract_id": "functional/084",
               "runtime_execution": "NOT_RUN",
               "metrics": {
-                "characters": 623,
-                "characters_with_whitespace": 1108,
-                "nonblank_lines": 45,
-                "utf8_bytes": 1108,
-                "sha256": "3abe58be740b2e0e5ffd251e8cbadb8283f8f78eb431947be9d0e8cfacd2dd02"
+                "characters": 622,
+                "characters_with_whitespace": 1143,
+                "nonblank_lines": 47,
+                "utf8_bytes": 1143,
+                "sha256": "dcc0f8f5fb04f82095d70898424253a06946827fd4e98cc60265b7d35b4b2dbd"
               }
             }
           },
@@ -3872,9 +3872,9 @@
         },
         "usage": {
           "LMX": {
-            "characters": 1355,
-            "nonblank_lines": 94,
-            "utf8_bytes": 2285
+            "characters": 1354,
+            "nonblank_lines": 96,
+            "utf8_bytes": 2320
           },
           "Haskell": {
             "characters": 1205,
@@ -3942,14 +3942,14 @@
         },
         "usage": {
           "procedural": {
-            "characters": 1512,
-            "nonblank_lines": 110,
-            "utf8_bytes": 2566
+            "characters": 1511,
+            "nonblank_lines": 111,
+            "utf8_bytes": 2584
           },
           "functional": {
-            "characters": 1355,
-            "nonblank_lines": 94,
-            "utf8_bytes": 2285
+            "characters": 1354,
+            "nonblank_lines": 96,
+            "utf8_bytes": 2320
           }
         },
         "shared_implementation_client": {
@@ -5362,10 +5362,10 @@
       ],
       "fairness_note": "Оба подхода сохраняют один сценарий и три результата; локальный Around включён полностью. Прямой именованный отказ и упакованный generic failure — разные подходы. Основным является кратчайший полный сопоставимый листинг, а не автоматически клиент core.",
       "characters": {
-        "procedural": 746,
-        "functional": 623
+        "procedural": 745,
+        "functional": 622
       },
-      "selected_characters": 623,
+      "selected_characters": 622,
       "primary_role": "compatibility_mirror_not_separate_comparison",
       "comparison_variants": [
         "procedural",
@@ -6258,10 +6258,10 @@
     {
       "id": "H09",
       "source": "examples/haskell_comparision/source/lmx/H09.lm3",
-      "characters": 285,
-      "nonblank_lines": 25,
-      "utf8_bytes": 527,
-      "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486",
+      "characters": 287,
+      "nonblank_lines": 27,
+      "utf8_bytes": 561,
+      "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6272,11 +6272,11 @@
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 285,
-            "characters_with_whitespace": 527,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+            "characters": 287,
+            "characters_with_whitespace": 561,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
           }
         },
         "functional": {
@@ -6287,11 +6287,11 @@
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 285,
-            "characters_with_whitespace": 527,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+            "characters": 287,
+            "characters_with_whitespace": 561,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
           }
         }
       },
@@ -6882,10 +6882,10 @@
     {
       "id": "V04",
       "source": "examples/haskell_comparision/source/lmx/V04.lm3",
-      "characters": 160,
-      "nonblank_lines": 15,
-      "utf8_bytes": 270,
-      "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728",
+      "characters": 159,
+      "nonblank_lines": 16,
+      "utf8_bytes": 284,
+      "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
@@ -6896,11 +6896,11 @@
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 270,
-            "nonblank_lines": 15,
-            "utf8_bytes": 270,
-            "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
           }
         },
         "functional": {
@@ -6911,11 +6911,11 @@
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
-            "characters": 160,
-            "characters_with_whitespace": 270,
-            "nonblank_lines": 15,
-            "utf8_bytes": 270,
-            "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+            "characters": 159,
+            "characters_with_whitespace": 284,
+            "nonblank_lines": 16,
+            "utf8_bytes": 284,
+            "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
           }
         }
       },
@@ -7019,14 +7019,14 @@
           "characters_with_whitespace": 362,
           "nonblank_lines": 14,
           "utf8_bytes": 362,
-          "sha256": "d29ee535947aabaf29212394f4aef3c38dc95478805b8e0f97d374472642f19e"
+          "sha256": "9809f081a0f5bde159b0a944d03cfa30275a5667d3ef8341323183ccee166702"
         },
         "functional": {
           "characters": 215,
           "characters_with_whitespace": 310,
           "nonblank_lines": 12,
           "utf8_bytes": 310,
-          "sha256": "252fd568e46734139bbc6309b1ef1b329d00c1c5aa7aed5dcae824ef068832b3"
+          "sha256": "6e3810038be0f44f703144ed2effb616174b3e1223a4b4d28da5532f91460e22"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7090,18 +7090,18 @@
         "status": "related_analogy",
         "style_relation": "distinct",
         "procedural": {
-          "characters": 218,
-          "characters_with_whitespace": 383,
-          "nonblank_lines": 18,
-          "utf8_bytes": 383,
-          "sha256": "b745ff9743cb9c72924a2c3f1bbe749a66388083b9df8d6ead457fa1e3577dde"
+          "characters": 264,
+          "characters_with_whitespace": 445,
+          "nonblank_lines": 19,
+          "utf8_bytes": 445,
+          "sha256": "ed0eeca9387d09e0a5e18e3ec7894ffd5d3dc37e9a5e34b1b12017572d64ea0b"
         },
         "functional": {
-          "characters": 206,
-          "characters_with_whitespace": 349,
-          "nonblank_lines": 16,
-          "utf8_bytes": 349,
-          "sha256": "1efa0aab92f30b89bcf2ae9740f60b482101d12c1e9767c13d10298100c2d34d"
+          "characters": 252,
+          "characters_with_whitespace": 411,
+          "nonblank_lines": 17,
+          "utf8_bytes": 411,
+          "sha256": "410f52473a245313ed363bdbef12bfbd333fdfaeecf40b777d29030ab13eb9db"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7159,18 +7159,18 @@
         "status": "lmx_only",
         "style_relation": "same_minimal_form",
         "procedural": {
-          "characters": 94,
-          "characters_with_whitespace": 182,
-          "nonblank_lines": 14,
-          "utf8_bytes": 182,
-          "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
+          "characters": 134,
+          "characters_with_whitespace": 264,
+          "nonblank_lines": 17,
+          "utf8_bytes": 264,
+          "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
         },
         "functional": {
-          "characters": 94,
-          "characters_with_whitespace": 182,
-          "nonblank_lines": 14,
-          "utf8_bytes": 182,
-          "sha256": "1621071225ae4b31e554d0190b5f70ab55878decc47ea9dc88043afbda551895"
+          "characters": 134,
+          "characters_with_whitespace": 264,
+          "nonblank_lines": 17,
+          "utf8_bytes": 264,
+          "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7180,18 +7180,18 @@
         "status": "related_analogy",
         "style_relation": "same_minimal_form",
         "procedural": {
-          "characters": 285,
-          "characters_with_whitespace": 527,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+          "characters": 287,
+          "characters_with_whitespace": 561,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
         },
         "functional": {
-          "characters": 285,
-          "characters_with_whitespace": 527,
-          "nonblank_lines": 25,
-          "utf8_bytes": 527,
-          "sha256": "29a9c1336f27efd0d80ee9a5db1f166ed9b7cee5d1d336097da056c1ec01c486"
+          "characters": 287,
+          "characters_with_whitespace": 561,
+          "nonblank_lines": 27,
+          "utf8_bytes": 561,
+          "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7222,18 +7222,18 @@
         "status": "lmx_only",
         "style_relation": "same_minimal_form",
         "procedural": {
-          "characters": 95,
-          "characters_with_whitespace": 171,
+          "characters": 93,
+          "characters_with_whitespace": 169,
           "nonblank_lines": 10,
-          "utf8_bytes": 171,
-          "sha256": "97d21444a79536a19e1ae234369972455e842bed31c0401ef9c066b6a9203b36"
+          "utf8_bytes": 169,
+          "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
         },
         "functional": {
-          "characters": 95,
-          "characters_with_whitespace": 171,
+          "characters": 93,
+          "characters_with_whitespace": 169,
           "nonblank_lines": 10,
-          "utf8_bytes": 171,
-          "sha256": "97d21444a79536a19e1ae234369972455e842bed31c0401ef9c066b6a9203b36"
+          "utf8_bytes": 169,
+          "sha256": "e2fc29d306076753d8fd7d9f777ddb59356ca0ea7ef640ab4007220e07ac0089"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7306,18 +7306,18 @@
         "status": "lmx_only",
         "style_relation": "same_minimal_form",
         "procedural": {
-          "characters": 139,
-          "characters_with_whitespace": 213,
+          "characters": 140,
+          "characters_with_whitespace": 215,
           "nonblank_lines": 10,
-          "utf8_bytes": 213,
-          "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+          "utf8_bytes": 215,
+          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
         },
         "functional": {
-          "characters": 139,
-          "characters_with_whitespace": 213,
+          "characters": 140,
+          "characters_with_whitespace": 215,
           "nonblank_lines": 10,
-          "utf8_bytes": 213,
-          "sha256": "6fe929ca2086d62a65e57972c0dba8fc385d696cd2b965049ceb5c56d86fc2a4"
+          "utf8_bytes": 215,
+          "sha256": "c82796e0bd852ba87fb83763dbb8dbcb8b15117a2687da61292660bab4347561"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7390,18 +7390,18 @@
         "status": "complete_pair",
         "style_relation": "distinct",
         "procedural": {
-          "characters": 223,
-          "characters_with_whitespace": 483,
-          "nonblank_lines": 18,
-          "utf8_bytes": 483,
-          "sha256": "a4d0dfa1a785f3ab5402647d114a15abf290c40490057de45689a53c7efbc238"
+          "characters": 226,
+          "characters_with_whitespace": 503,
+          "nonblank_lines": 19,
+          "utf8_bytes": 503,
+          "sha256": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce"
         },
         "functional": {
           "characters": 160,
           "characters_with_whitespace": 208,
           "nonblank_lines": 6,
           "utf8_bytes": 208,
-          "sha256": "0246eb09dd1852f7d77164d3d49cff396293a02bc1be68aad53edff72921f414"
+          "sha256": "c04f46b3e81e1852a927ab5178843517ff23bb29231ce44e088eed349f820dbd"
         },
         "foreign": {
           "characters": 132,
@@ -7417,18 +7417,18 @@
         "status": "related_analogy",
         "style_relation": "distinct",
         "procedural": {
-          "characters": 308,
-          "characters_with_whitespace": 512,
-          "nonblank_lines": 25,
-          "utf8_bytes": 512,
-          "sha256": "2516827ee9c9814de3719020a767a480226e2d6ac40f6d6d47a7ca63ffb52a32"
+          "characters": 327,
+          "characters_with_whitespace": 525,
+          "nonblank_lines": 24,
+          "utf8_bytes": 525,
+          "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
         },
         "functional": {
-          "characters": 298,
-          "characters_with_whitespace": 480,
-          "nonblank_lines": 23,
-          "utf8_bytes": 480,
-          "sha256": "b4c730a3673836c65edd4bc0801136145c55e1dfc0f9620b2e4ecba3ede626f7"
+          "characters": 317,
+          "characters_with_whitespace": 493,
+          "nonblank_lines": 22,
+          "utf8_bytes": 493,
+          "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7438,18 +7438,18 @@
         "status": "lmx_only",
         "style_relation": "same_minimal_form",
         "procedural": {
-          "characters": 160,
-          "characters_with_whitespace": 270,
-          "nonblank_lines": 15,
-          "utf8_bytes": 270,
-          "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+          "characters": 159,
+          "characters_with_whitespace": 284,
+          "nonblank_lines": 16,
+          "utf8_bytes": 284,
+          "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
         },
         "functional": {
-          "characters": 160,
-          "characters_with_whitespace": 270,
-          "nonblank_lines": 15,
-          "utf8_bytes": 270,
-          "sha256": "9dba0380b48df28fad71d803579da6dc8d24392ded88768096b93bd148589728"
+          "characters": 159,
+          "characters_with_whitespace": 284,
+          "nonblank_lines": 16,
+          "utf8_bytes": 284,
+          "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7459,18 +7459,18 @@
         "status": "lmx_only",
         "style_relation": "same_minimal_form",
         "procedural": {
-          "characters": 547,
-          "characters_with_whitespace": 902,
+          "characters": 596,
+          "characters_with_whitespace": 957,
           "nonblank_lines": 39,
-          "utf8_bytes": 902,
-          "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
+          "utf8_bytes": 957,
+          "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
         },
         "functional": {
-          "characters": 547,
-          "characters_with_whitespace": 902,
+          "characters": 596,
+          "characters_with_whitespace": 957,
           "nonblank_lines": 39,
-          "utf8_bytes": 902,
-          "sha256": "37a72ebca803e0c1c741019e9c8edc0ed40042b25dd300a599e4fb748115062a"
+          "utf8_bytes": 957,
+          "sha256": "22891a4aa17037e6f3b8cc2d44e6174b0bbb2bf07cade4570913b0a6d0ba3171"
         },
         "foreign": null,
         "foreign_ratio_eligible": false
@@ -7524,7 +7524,9 @@
         "foreign_ratio_eligible": false
       }
     ],
-    "runtime_executed": false
+    "runtime_executed": false,
+    "source_measurement_date": "2026-12-01",
+    "runtime_execution": "NOT_RUN"
   },
   "receiver_library_counts": {
     "format": "receiver-library-comparisons-v2",
@@ -7653,10 +7655,10 @@
           "sha256": "01fac71cac4c6bba64f0350c5c949a5a4ce6e13444f6c66d1b6bb3817e50e883"
         },
         "lmx": {
-          "characters": 15678,
+          "characters": 15681,
           "nonblank_lines": 829,
-          "utf8_bytes": 23714,
-          "sha256": "440e4cfa1b1e0897f211242735f0d0a9361d10f4097c83cc32ac0d563595a868"
+          "utf8_bytes": 23727,
+          "sha256": "33a983eec3386a1692186b3bb3d4e88955e68e632565e3bc03db8bddc5dffae9"
         },
         "haskell": {
           "characters": 699,
@@ -7745,10 +7747,10 @@
           "sha256": "d551fb721d50b5e3cf986dbf4a41ba7d03a1e8aed5ae45b377259c1177459e22"
         },
         "lmx": {
-          "characters": 13825,
+          "characters": 13828,
           "nonblank_lines": 749,
-          "utf8_bytes": 21086,
-          "sha256": "e13467fee6d3d5b37096643a89b56fbabdd58f96d3737b7fd8c6d48b15663c4e"
+          "utf8_bytes": 21099,
+          "sha256": "e55fae2a8c00a306702e1ec8ba3de606d88e1b65049bc8e92363bce8b5686b72"
         },
         "haskell": {
           "characters": 389,
@@ -7839,10 +7841,10 @@
           "sha256": "899c316666b3c5c73e97162515577732f1549fa5e2dc656ffca130d03f1d5bec"
         },
         "lmx": {
-          "characters": 14048,
+          "characters": 14051,
           "nonblank_lines": 759,
-          "utf8_bytes": 21437,
-          "sha256": "6494ed0c1bd587f83016bae6c15e679baeaf9316f41823aa38dc8a29827d9584"
+          "utf8_bytes": 21450,
+          "sha256": "3309943f931ab4690e85712e4d4a1a0cfb6d252efb177179fefa86c8b5eb54e3"
         },
         "haskell": {
           "characters": 1309,
@@ -7870,16 +7872,16 @@
           "examples/libraries/lmx/Cycles.lm3"
         ],
         "lmx_entry": {
-          "characters": 73,
-          "nonblank_lines": 9,
-          "utf8_bytes": 159,
-          "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+          "characters": 75,
+          "nonblank_lines": 11,
+          "utf8_bytes": 193,
+          "sha256": "f94bd7d24f31bb4b9c8c4ac2ed6ff84e3fa510e85e490dda40937960b04a76db"
         },
         "lmx": {
-          "characters": 73,
-          "nonblank_lines": 9,
-          "utf8_bytes": 159,
-          "sha256": "f9a00041d9c3232a13261b7b71a56302fd8f2cd1e7c73d418e8e2a165b21adf4"
+          "characters": 75,
+          "nonblank_lines": 11,
+          "utf8_bytes": 193,
+          "sha256": "f94bd7d24f31bb4b9c8c4ac2ed6ff84e3fa510e85e490dda40937960b04a76db"
         },
         "haskell": {
           "characters": 644,
@@ -7964,10 +7966,10 @@
             "sha256": "15560395af5924555c34b09f596d441f4fa9349e1485ec58e43ff2e64b38334a"
           },
           "lmx": {
-            "characters": 13388,
+            "characters": 13391,
             "nonblank_lines": 728,
-            "utf8_bytes": 20530,
-            "sha256": "be2d1463b53d4b3a18564ec99e21f0716e8cbaf037193f4dc291ff6ca7f4a33f"
+            "utf8_bytes": 20543,
+            "sha256": "2427ccc4ed2c9dd4bb0848985d30df39702fcda6feee39774f967dda7c437a0d"
           },
           "different_failure_api": true,
           "included_in_primary_metric": false
@@ -9965,12 +9967,12 @@
         "file": "01_iterator_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 285,
-            "nonblank_lines": 25,
-            "utf8_bytes": 527,
-            "sha256": "b0ef6aaa71929aa24de45ef98e127cd8707e013bbb095cc18272b6b527a56c40",
-            "total_characters": 527,
-            "physical_lines": 26
+            "characters": 287,
+            "nonblank_lines": 27,
+            "utf8_bytes": 561,
+            "sha256": "0947efa563ed2784e181cf74b0bb9a83153205236a96b973343679466476791b",
+            "total_characters": 561,
+            "physical_lines": 28
           },
           "Python": {
             "characters": 363,
@@ -10517,12 +10519,12 @@
         "file": "09_visitor_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 460,
-            "nonblank_lines": 37,
-            "utf8_bytes": 803,
-            "sha256": "388f3a0260aa469d4c6fa64d78081d0c4b845741ec0ef76a4df9e3be0f18b25b",
-            "total_characters": 803,
-            "physical_lines": 38
+            "characters": 462,
+            "nonblank_lines": 39,
+            "utf8_bytes": 829,
+            "sha256": "c1581cc854b2e31f9b5c6415150d9ad6824c67d50d03e569e86259b894f22ab2",
+            "total_characters": 829,
+            "physical_lines": 40
           },
           "Python": {
             "characters": 482,
@@ -11550,7 +11552,7 @@
       }
     ],
     "total_characters": {
-      "LMX": 6064,
+      "LMX": 6068,
       "Python": 6870,
       "Java": 9809,
       "C++": 7743,
@@ -11563,13 +11565,13 @@
   "receiver_library": {
     "public_receivers": 215,
     "assembled": {
-      "characters": 267508,
-      "nonblank_lines": 10723,
-      "utf8_bytes": 385215,
-      "sha256": "5fcfc7d1b690758e4c1064f5cf40a1b71de1d39da73eb7eaad09838a8bf2681a"
+      "characters": 267516,
+      "nonblank_lines": 10743,
+      "utf8_bytes": 385595,
+      "sha256": "042b887f171564c0a85db1bb8471a202d4f6069d701469417806aa4ad6e9c1b6"
     },
-    "assembled_file_utf8_bytes": 385216,
-    "assembled_file_sha256": "301dd98d46770bdab8d4bd99fa5a50f5585c34e47364a95c1daef122da580a4e",
+    "assembled_file_utf8_bytes": 385596,
+    "assembled_file_sha256": "54701402b349554fa9138dd5820dd15ccdf14f9e3baf3f10abcdba4524194c7a",
     "runtime_executed": false
   }
 }

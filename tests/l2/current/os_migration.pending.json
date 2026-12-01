@@ -7,7 +7,6 @@
   "cases": [
     {
       "original": "tests/l2/os/os_bodies.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_bodies.lm2",
       "original_sha256": "aa541b2787e2c58dad6fd78b5269c6715d68863fdf80f5eea1206fad47ac7322",
       "current": "tests/l2/current/os/os_bodies.lm2",
       "current_sha256": "0ba5f9f1d4822dbbcf79636105ad7b1874925a012af8202c8def2688848fe743",
@@ -26,11 +25,12 @@
       "expected_return": {
         "win": 7,
         "default": 8
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_bodies.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_branch_head_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_head_refused.lm2",
       "original_sha256": "3d3847c76305f4d75d75ad4e92ef993d07b5c68542c15cb007cf2ae152b834a4",
       "current": null,
       "current_sha256": null,
@@ -42,14 +42,15 @@
       "compiler": "NOT_RUN",
       "runtime": "NOT_RUN",
       "migration_status": "BLOCKED_SPEC",
-      "blocker": "The historical test treats every branch name except win/default as invalid. The current platform-selection contract does not establish that closed enumeration, and supported platforms include Linux. Preserve the historical source; do not invent a current refusal for a linux branch.",
+      "blocker": "The historical test treats every branch name except win/default as invalid. The current platform-selection contract does not establish that closed enumeration, and supported platforms include Linux. Keep its source identity and removed-rule reason; do not invent a current refusal for a linux branch.",
       "limitations": [
         "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_head_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_branch_twice_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_twice_refused.lm2",
       "original_sha256": "3688ec955c74f2c7706cfb516bd5d80551582735586e0665bdab70531790097a",
       "current": null,
       "current_sha256": null,
@@ -64,11 +65,12 @@
       "blocker": "The historical compiler rejected repeated win branches. The current specification states target selection and common DATA occurrence rules, but does not define this repeated-selector outcome sufficiently to claim the historical refusal.",
       "limitations": [
         "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_twice_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_callable_result.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_callable_result.lm2",
       "original_sha256": "5956982f32a427e4085356bc8441104ded3fbb29a6b8cf8e52d11d8278a7ce46",
       "current": "tests/l2/current/os/os_callable_result.lm2",
       "current_sha256": "f2c2f12cca90bc5511da4390b01768d086191a5b17a8a8fa8694abc7e943ba60",
@@ -86,11 +88,12 @@
       ],
       "expected_return": {
         "all": 7
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_callable_result.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_duplicate_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_duplicate_refused.lm2",
       "original_sha256": "d6f88368f9aa20cef8237954788da27c95658748708dbfac4c5986d891d1f716",
       "current": null,
       "current_sha256": null,
@@ -105,11 +108,12 @@
       "blocker": "The historical compiler rejected duplicate method definitions. Current DATA retains repeated physical declarations as distinct occurrences; the old blanket duplicate-definition refusal is not a current language rule.",
       "limitations": [
         "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_duplicate_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_implements.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements.lm2",
       "original_sha256": "710de9931428d446ad0b734bf272ff022b6b378fc5a1362b2ead1830f3a8e678",
       "current": "tests/l2/current/os/os_implements.lm2",
       "current_sha256": "1a2f31e2c502029dced3ec941550904b8c28f7e619100d96cf64f69ba57adf8d",
@@ -127,11 +131,12 @@
       ],
       "expected_return": {
         "all": 7
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_implements_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements_refused.lm2",
       "original_sha256": "d8385b3564b531fac8dd80ce7788c69f0ee439eba626c31c590877e801776f2b",
       "current": "tests/l2/current/os/os_implements_refused.lm2",
       "current_sha256": "1973c4f511818f6cbf45d58228a6bec19f99d44344700acebe7891a73e97221c",
@@ -153,11 +158,12 @@
           "phase": "ordinary admission during preparation/translation, or reached interpreter admission where deferred",
           "cause": "A lacks the required B field b; only the selected branch contract applies."
         }
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_item_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_item_refused.lm2",
       "original_sha256": "70f843ee7fd4295a401b09ff9a528a2afc02f18be332f623c764a85b21dcf834",
       "current": null,
       "current_sha256": null,
@@ -172,11 +178,12 @@
       "blocker": "The historical compiler admitted only methods/include/define/predef inside os. The current os contract selects ordinary contents through the common L2 pipeline; the old restriction against an ordinary typed DATA declaration is unsupported.",
       "limitations": [
         "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_item_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_requirements.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_requirements.lm2",
       "original_sha256": "b532b3d5aca845adb4024d2f42f367270d8efecc4f7f7cbe08256521adc41dae",
       "current": "tests/l2/current/os/os_requirements.lm2",
       "current_sha256": "51f00a290fc38b38fc01e2f2b283ad518ab4bdcfd40bd9a406731279375e6d12",
@@ -194,11 +201,12 @@
       ],
       "expected_return": {
         "all": 7
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_requirements.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_second_block_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_second_block_refused.lm2",
       "original_sha256": "f3d8af224718b15035d8d1b12d90542a195a3c8c75af2ebaa98f8cba11eab74e",
       "current": null,
       "current_sha256": null,
@@ -213,11 +221,12 @@
       "blocker": "The historical test records that multiple os blocks were not yet supported. That implementation limitation is not a current normative refusal; the current text does not define a unique negative observation for the proposed fixture.",
       "limitations": [
         "No current refusal or executable replacement is asserted. The original is preserved byte-for-byte as historical evidence."
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_second_block_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_select_header_poison.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_select_header_poison.lm2",
       "original_sha256": "75328c36d662cbdb14683fad9ed50952fd45f7b1cee903df4186e04dcd36668b",
       "current": "tests/l2/current/os/os_select_header_poison.lm2",
       "current_sha256": "221a2e6a7020639e7f51e81a04c14069b634d561115b794c52be4a2f78bc7f58",
@@ -241,11 +250,12 @@
           "phase": "generated C compilation",
           "cause": "Selected include names the deliberately absent l2_os_sentinel_missing_header_171.h header."
         }
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_select_header_poison.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_select_only.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_select_only.lm2",
       "original_sha256": "8cdeea782f9e161637448f10f3266b3b95d188166907a25be89c4785e839fd62",
       "current": "tests/l2/current/os/os_select_only.lm2",
       "current_sha256": "9077898fbafd1f3cc33f2b471b666460d93d5646bf701753db5ffb6ec7ce5241",
@@ -272,11 +282,12 @@
       },
       "requested_profiles": [
         "win"
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_select_only.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_signatures_differ.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_signatures_differ.lm2",
       "original_sha256": "4a0fbe06eb3ca40b0b586d627fc95fc680c806ca6b2cf711d4eaed76f0b71e55",
       "current": "tests/l2/current/os/os_signatures_differ.lm2",
       "current_sha256": "881d3dc2911e364b28f17dd652c9ff41714b76103b9bb32aed3233192fb85941",
@@ -297,14 +308,15 @@
       },
       "requested_profiles": [
         "win"
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_signatures_differ.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_throws.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_throws.lm2",
       "original_sha256": "bbff78b9568d42bacaed54fc66a36607e0bfcbcaf20fcfe4dc8a71411e99808e",
       "current": "tests/l2/current/os/os_throws.lm2",
-      "current_sha256": "ec340076df2bc1441173b08fc151d919cc34157f97f29efc2b2629397663c49f",
+      "current_sha256": "40e21aee21a9cf2e0556f1744aac82112bbdeef08117ad8e870072b9bf5e562b",
       "source_role": "DATA_FRAGMENT",
       "receiving_profile": "L2",
       "execution_rule": "Admit this DATA fragment under the L2 receiving profile during normal R0/setup, then issue the ordinary call OsCase\\run(); do not infer a host entrypoint or substitute DATA.",
@@ -319,11 +331,12 @@
       ],
       "expected_return": {
         "all": 7
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_throws.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_unknown_name_refused.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_unknown_name_refused.lm2",
       "original_sha256": "ee746e95e9645e9293227edf5afe8bdd11cbb6b00916f85258e12a4373e422da",
       "current": "tests/l2/current/os/os_unknown_name_refused.lm2",
       "current_sha256": "27e6bd8bbd62cf44fe801e9778b4fb921fe88447f5b181cd57fdff7598566ac2",
@@ -345,11 +358,12 @@
           "phase": "ordinary selected-body name resolution",
           "cause": "MissingHelper is not declared in any available source or receiving context."
         }
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_unknown_name_refused.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_unselected_invalid.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_unselected_invalid.lm2",
       "original_sha256": "bffcbedb4223657c9ed6be0d5cac2e113d8d431dc16858515bb06cc4d08dfcc4",
       "current": "tests/l2/current/os/os_unselected_invalid.lm2",
       "current_sha256": "1590bb817c4de6a8f105f3984e14f9bfebc442e32df3abecb3cc4e4a068c84d3",
@@ -376,11 +390,12 @@
       },
       "requested_profiles": [
         "win"
-      ]
+      ],
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_unselected_invalid.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_walk_values.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
       "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
       "current": "tests/l2/current/os/os_walk_values.lm2",
       "current_sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
@@ -399,11 +414,12 @@
       "expected_return": {
         "win": 7,
         "default": 8
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     },
     {
       "original": "tests/l2/os/os_walk_values_const.lm2",
-      "historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
       "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
       "current": "tests/l2/current/os/os_walk_values_const.lm2",
       "current_sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
@@ -422,7 +438,10 @@
       "expected_return": {
         "win": 82,
         "default": 8
-      }
+      },
+      "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
+      "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
     }
-  ]
+  ],
+  "revision": "2026-12-01"
 }

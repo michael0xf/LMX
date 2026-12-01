@@ -1,2 +1,0 @@
-fn: f (int@: p) int@
-    return: p

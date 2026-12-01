@@ -800,3 +800,23 @@ Fable 19.2); absence-формал сравнивает поле 6; атом ко
 referent по target_kind (int-лист = int-место), чтение int_value. K-5: deref/index путь —
 int_value. Ожидаемые самотесты: graph_scalar_working, graph_mutation, graph_call_values.
 Проверки: dedent 0, l2_check ok (scratch с ядром 68ae42f05).
+
+L1.3 DEFERRED-REACH И CONVERT ЗАКРЫТЫ: d723b59a3 (e2/r4/receiving_names после lw13c).
+(e2) place_store_scalar: NUMBER walk value идёт через frame_leaf_store_int с вычисленным
+числом — как маршрут пути (Fable 19.2); kind один решает (walk выражения без источника,
+тип может быть NONE); прочие Value — прежний полный frame_leaf_store.
+(r4) корень был в reach, не в чтении: block_declaration (deferred) клал число в свежий лист
+строки, но не ставил bit 1 и оставлял expected_kind = 1 при cell = лист (10) — первое чтение
+падало на refused-бит (5), запись голым именем — на gate expected/actual (4). Отложенные
+маршруты теперь помечают строку загруженной и следуют собственному виду записи:
+block_declaration (deferred store), хвост deferred в work_load, Frame-ветви трёх frame leaf
+store. Блокировка: записи именованы головой (name_of = "int", deferred_kind = 1) — рецепт
+sonnet для описания строки стоит; probe-проверки t9/t12/s3/s6 на инструментах lw12k/lw13c.
+block_body: Frame вычисляемого объявления идёт в block_declaration сразу после списка
+объявлений ( прежний нижний маршрут снят — один путь).
+(receiving_names) construct_slot: лист любой строки — 0 (не цель конструкции; заголовок
+строки: цепочки приёма остаются записанными до типового lowering).
+ИНЦИДЕНТ: сообщение коммита d723b59a3 потеряло два слова (бэктики съел shell) — content
+полный, force-push переписанного коммита поверх общей main не делался; amend случайно
+втащил чужую staged-удаление to+helper.md — откатано (git reset --soft d723b59a3; restore
+--staged; удаление осталось незастёгнутым в worktree). Проверки: dedent 0, l2_check ok.

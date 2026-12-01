@@ -1871,6 +1871,10 @@ fn: lmx_graph_place_site (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; size_t: 
         return: status
     row := frame\rows + at
     actual := lmx_graph_own_kind(g, (cast: (@) row\cell))
+    # L1.3: the cell the computation left is a leaf; an int-required statement takes it
+    # as an int place when its canonical description is the int row's.
+    if: actual = 10 && required = 1 && c.lmx_graph_target_kind(g, (cast: (@) row\cell)) = 1
+        actual := 1
     if: actual != required || (row\expected_kind != 0 && actual != row\expected_kind)
         return: 4
     if: at >= (cast: (size_t) -1) - active\width
@@ -1922,8 +1926,9 @@ fn: lmx_graph_place_store_int (c.LmxGraph@: g; c.Lmx@: code; size_t: token; int:
     if: row = 0
         return: 3
     # L1.3: the frame record of an int declaration is its leaf copy; the int value goes through
-    # the frame leaf store (the absent variable takes its new leaf).
-    if: c.lmx_graph_kind(g, row\cell) = 10
+    # the frame leaf store (the absent variable takes its new leaf; the Frame cell of a
+    # computed declaration takes a new leaf of the head's row).
+    if: c.lmx_graph_kind(g, row\cell) = 10 || lmx_graph_deferred_kind(g, (cast: (@) row\cell)) = 1
         return: lmx_graph_frame_leaf_store_int(g, row, number)
     if: lmx_graph_own_kind(g, (cast: (@) row\cell)) != 1
         return: 4
@@ -2223,27 +2228,48 @@ fn: lmx_graph_slot_leaf_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: c
     return: c.lmx_graph_slot_store(g, inner, at, cell)
 end: lmx_graph_slot_leaf_store
 
-# An int path write, `S\x := n` (the interpreter's route and the emitted one): a new int cell replaces the field's
-# fragment (lmx_graph_replace_leaf). The field's declared kind decides (lmx_graph_own_kind): an int cell, a place
-# without a value (the book: `S\novalue := 5` gives `{int 5}`) and a declaration record of an int place -- R0's own
-# places among them -- are replaced alike. 4 for an owner that is no Structure; 1 for a field that declares no int.
+# An int path write, `S\x := n` (the interpreter's route and the emitted one): a leaf field keeps
+# its record -- the number goes into it by the leaf store; another fragment is replaced by a new
+# int cell (lmx_graph_replace_leaf). The field's declared kind decides (lmx_graph_own_kind): an
+# int cell, a place without a value and a declaration record of an int place -- R0's own places
+# among them -- are replaced alike; an absence leaf refuses, as any graph absence write does.
+# 4 for an owner that is no Structure; 1 for a field that declares no int.
 fn: lmx_graph_store_path_int (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
     int: kind 0
     int: type 0
+    c.Lmx@: inner 0
+    size_t: at 0U
+    @: field void 0
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
     type := lmx_graph_place_type(g, owner, slot, @ kind)
     if: kind != 1
         return: 1
+    if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) = 0
+        field := c.lmx_graph_value_in(g\arena, inner, at)
+        if: field != 0 && c.lmx_graph_kind(g, field) = 10
+            return: c.lmx_graph_leaf_store_int(g, field, number)
+        ---
+    ---
     return: lmx_graph_replace_leaf(g, owner, slot, lmx_graph_int_typed(g, type, number))
 end: lmx_graph_store_path_int
 
-# The unchecked int path write of native L2: the field's receiving context is an int, so a new int cell of the number
-# replaces the fragment; no owner or kind test. 0, or 1 for no leaf or no memory.
+# The unchecked int path write of native L2: a leaf field keeps its record -- the number goes into
+# it by the leaf store; otherwise a new int cell of the number replaces the fragment; no owner or
+# kind test. 0, or 1 for no leaf or no memory.
 fn: lmx_graph_path_int_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; int: number) int
     int: kind 0
     int: type 0
+    c.Lmx@: inner 0
+    size_t: at 0U
     @: cell void 0
+    @: field void 0
+    if: c.lmx_graph_receiving_place(g, owner, slot, @ inner, @ at) = 0
+        field := c.lmx_graph_value_in(g\arena, inner, at)
+        if: field != 0 && c.lmx_graph_kind(g, field) = 10
+            return: c.lmx_graph_leaf_store_int(g, field, number)
+        ---
+    ---
     type := lmx_graph_place_type(g, owner, slot, @ kind)
     if: kind != 1
         type := 0
@@ -5009,7 +5035,12 @@ fn: lmx_graph_admit_field (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: args; size_t: i
         return: c.lmx_graph_leaf_store(g, formal, @ leaf_actual)
     if: lmx_graph_own_kind(g, formal) = 1
         if: c.lmx_graph_value_int(g, actual, @ number) != 0
-            return: 4
+            # L1.3: the actual of an int field is a leaf; its number reads by the target
+            # kind (an atom or a cell answers above).
+            if: c.lmx_graph_int_value(g, actual, @ number) != 0
+                return: 4
+            ---
+        ---
         return: lmx_graph_admit_int(g, number, out)
     if: kind = 8
         status := c.lmx_graph_reference_payload(g, 5, actual, @ target)
@@ -5558,24 +5589,46 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
         return: 0
     # L1.3 (Fable 18): a declared int is a leaf like every row. The frame record is the row's own
     # copy made at row open; each reach assigns the declaration's written value to it; a reach
-    # without a right side does not reset the frame variable.
-    if: kind = 10
+    # without a right side does not reset the frame variable. The Frame of a computed declaration
+    # `int: y x + 1` is the statement's record: the reach evaluates it and the number goes by the
+    # frame leaf store (mode 0) or into the binding leaf of the visible slot (mode 2).
+    if: kind = 10 || lmx_graph_deferred_kind(g, raw) = 1
         if: mode = 0
             status := lmx_graph_place_site(g, code, holder, index, @ token, @ required_kind)
-            if: status = 0 && required_kind != 10
+            if: status = 0 && kind = 10 && required_kind != 10
+                status := 4
+            if: status = 0 && kind != 10 && required_kind != 1
                 status := 4
             if: status = 0
                 lmx_graph_place_declared(g, code, token, declared)
                 supplied := lmx_graph_place_supplied(g, code, holder, index, token)
             if: status = 0 && supplied = 0
-                c.LmxWalkValue: leaf_value
-                status := c.lmx_graph_leaf_walk_value(g, raw, @ leaf_value)
-                if: status = 0
-                    # A reach without a right side (an absence leaf) does not reset the frame
-                    # variable (Fable 18); the written value is assigned to it.
-                    if: leaf_value\present = 0
-                        status := 0
-                    else:
+                if: kind = 10
+                    c.LmxWalkValue: leaf_value
+                    status := c.lmx_graph_leaf_walk_value(g, raw, @ leaf_value)
+                    if: status = 0
+                        # A reach without a right side (an absence leaf) does not reset the frame
+                        # variable (Fable 18); the written value is assigned to it.
+                        if: leaf_value\present = 0
+                            status := 0
+                        else:
+                            c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
+                            if: active = 0 || active\code != code || active\frame = 0 || token < active\width
+                                status := 4
+                            else:
+                                c.LmxGraphFrame@: aframe (cast: (c.LmxGraphFrame@) active\frame)
+                                c.LmxGraphWork@: drow lmx_graph_work_target(aframe\rows + token - active\width)
+                                if: drow = 0
+                                    status := 3
+                                else:
+                                    status := lmx_graph_frame_leaf_store(g, drow, @ leaf_value)
+                                ---
+                            ---
+                        ---
+                    ---
+                else:
+                    status := lmx_graph_eval(g, code, raw, 1U, c.lmx_graph_count(raw), @ number)
+                    if: status = 0
                         c.LmxActivation@: active (cast: (c.LmxActivation@) g\arena\activation)
                         if: active = 0 || active\code != code || active\frame = 0 || token < active\width
                             status := 4
@@ -5585,7 +5638,7 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
                             if: drow = 0
                                 status := 3
                             else:
-                                status := lmx_graph_frame_leaf_store(g, drow, @ leaf_value)
+                                status := lmx_graph_frame_leaf_store_int(g, drow, number)
                             ---
                         ---
                     ---
@@ -5595,10 +5648,19 @@ fn: lmx_graph_block_declaration (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: holder; s
             slot := lmx_graph_visible_slot(g, code, name)
             if: slot >= c.lmx_graph_count(code)
                 return: 3
-            c.LmxWalkValue: leaf_value
-            status := c.lmx_graph_leaf_walk_value(g, raw, @ leaf_value)
-            if: status = 0 && leaf_value\present != 0
-                status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_get_in(g, code, slot), leaf_value\number)
+            if: kind = 10
+                c.LmxWalkValue: leaf_value
+                status := c.lmx_graph_leaf_walk_value(g, raw, @ leaf_value)
+                if: status = 0 && leaf_value\present != 0
+                    # The visible slot may be a Frame or a wrapper; the record the write goes
+                    # into is its binding leaf, by the complete value (any row, not only int).
+                    status := c.lmx_graph_leaf_store(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, code, slot)), @ leaf_value)
+                ---
+            else:
+                status := lmx_graph_eval(g, code, raw, 1U, c.lmx_graph_count(raw), @ number)
+                if: status = 0
+                    status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, code, slot)), number)
+                ---
             ---
         return: status
     required_kind := kind
@@ -5928,8 +5990,13 @@ fn: lmx_graph_block_body (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; size_t: fr
             status := lmx_graph_eval_application(g, code, statement, 0, @ number)
             i := i + 1U
             continue
-        # L1.3: an `int:` statement is a leaf declaration; the declaration list above took it to
-        # lmx_graph_block_declaration (Fable 18: the frame copy, the written value on each reach).
+        # L1.3: an `int:` statement is a leaf declaration; a bare or literal one went to
+        # lmx_graph_block_declaration in the declaration list above (Fable 18: the frame
+        # copy, the written value on each reach). The Frame of a computed declaration
+        # `int: y x + 1` evaluates here and its number goes by the leaf store.
+        if: lmx_graph_deferred_kind(g, raw) != 0
+            status := lmx_graph_block_declaration(g, code, body, i, 0, mode)
+        ---
         i := i + 1U
     ---
     return: status
@@ -7200,7 +7267,12 @@ fn: lmx_graph_eval_number (c.LmxGraph@: g; c.Lmx@: scope; @: raw; int@: out) int
     if: kind = 2
         return: lmx_graph_named_int(g, scope, c.lmx_graph_word_text(g, raw), out)
     if: kind != 4
-        return: c.lmx_graph_value_int(g, value, out)
+        status := c.lmx_graph_value_int(g, value, out)
+        if: status != 0
+            # L1.3: an int field or path dereference is a leaf; its number reads by the
+            # target kind (an atom or a cell answers above).
+            status := c.lmx_graph_int_value(g, value, out)
+        return: status
     expression := (cast: (c.Lmx@) raw)
     count := c.lmx_graph_count(expression)
     word := c.lmx_graph_name_of(g, raw)
@@ -9195,13 +9267,32 @@ end: lmx_graph_merge_literal_open
 # A present record is stored in place. The declaration's leaf is never written. 0, 4, or convert.
 fn: lmx_graph_frame_leaf_store_int (c.LmxGraph@: g; c.LmxGraphWork@: row; int: number) int
     c.Lmx@: held 0
+    c.Lmx@: head 0
+    c.Lmx@: head_description 0
     size_t: held_size 0U
     c.VoidArray@: held_fields 0
     @@: held_slots void 0
     @: fresh void 0
     int: status 0
-    if: row = 0 || c.lmx_graph_kind(g, row\cell) != 10
+    if: row = 0
         return: 4
+    if: c.lmx_graph_kind(g, row\cell) != 10
+        # The cell of a computed declaration `int: y x + 1` is its Frame -- the builder makes
+        # leaves of bare and literal declarations only. The write takes a new leaf of the
+        # head's row and points the row's cell at it.
+        head := c.lmx_graph_binding_leaf(g, row\cell)
+        if: head = 0
+            return: 4
+        head_description := c.lmx_graph_row_description(g, c.lmx_graph_name_of(g, head))
+        if: head_description = 0
+            return: 4
+        fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), head_description)
+        if: fresh = 0
+            return: 4
+        status := c.lmx_graph_leaf_store_int(g, fresh, number)
+        if: status = 0
+            row\cell := fresh
+        return: status
     if: c.lmx_graph_leaf_read(g, row\cell, @ held, @ held_size) != 0
         return: 4
     if: c.lmx_graph_leaf_absent(held) = 0
@@ -9219,13 +9310,31 @@ fn: lmx_graph_frame_leaf_store_int (c.LmxGraph@: g; c.LmxGraphWork@: row; int: n
 # The same write of a number atom of the code into a frame variable.
 fn: lmx_graph_frame_leaf_store_atom (c.LmxGraph@: g; c.LmxGraphWork@: row; @: cell_atom) int
     c.Lmx@: held 0
+    c.Lmx@: head 0
+    c.Lmx@: head_description 0
     size_t: held_size 0U
     c.VoidArray@: held_fields 0
     @@: held_slots void 0
     @: fresh void 0
     int: status 0
-    if: row = 0 || c.lmx_graph_kind(g, row\cell) != 10
+    if: row = 0
         return: 4
+    if: c.lmx_graph_kind(g, row\cell) != 10
+        # The Frame cell of a computed declaration: the write takes a new leaf of the
+        # head's row and points the row's cell at it.
+        head := c.lmx_graph_binding_leaf(g, row\cell)
+        if: head = 0
+            return: 4
+        head_description := c.lmx_graph_row_description(g, c.lmx_graph_name_of(g, head))
+        if: head_description = 0
+            return: 4
+        fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), head_description)
+        if: fresh = 0
+            return: 4
+        status := c.lmx_graph_leaf_store_atom(g, fresh, cell_atom)
+        if: status = 0
+            row\cell := fresh
+        return: status
     if: c.lmx_graph_leaf_read(g, row\cell, @ held, @ held_size) != 0
         return: 4
     if: c.lmx_graph_leaf_absent(held) = 0
@@ -9243,13 +9352,31 @@ fn: lmx_graph_frame_leaf_store_atom (c.LmxGraph@: g; c.LmxGraphWork@: row; @: ce
 # The same write of a complete Value into a frame variable. 0, 4, or convert.
 fn: lmx_graph_frame_leaf_store (c.LmxGraph@: g; c.LmxGraphWork@: row; c.LmxWalkValue@: value) int
     c.Lmx@: held 0
+    c.Lmx@: head 0
+    c.Lmx@: head_description 0
     size_t: held_size 0U
     c.VoidArray@: held_fields 0
     @@: held_slots void 0
     @: fresh void 0
     int: status 0
-    if: row = 0 || c.lmx_graph_kind(g, row\cell) != 10
+    if: row = 0
         return: 4
+    if: c.lmx_graph_kind(g, row\cell) != 10
+        # The Frame cell of a computed declaration: the write takes a new leaf of the
+        # head's row and points the row's cell at it.
+        head := c.lmx_graph_binding_leaf(g, row\cell)
+        if: head = 0
+            return: 4
+        head_description := c.lmx_graph_row_description(g, c.lmx_graph_name_of(g, head))
+        if: head_description = 0
+            return: 4
+        fresh := c.lmx_arena_take_leaf((cast: (c.LmxArena@) g\arena), head_description)
+        if: fresh = 0
+            return: 4
+        status := c.lmx_graph_leaf_store(g, fresh, value)
+        if: status = 0
+            row\cell := fresh
+        return: status
     if: c.lmx_graph_leaf_read(g, row\cell, @ held, @ held_size) != 0
         return: 4
     if: c.lmx_graph_leaf_absent(held) = 0
@@ -9390,7 +9517,10 @@ fn: lmx_graph_merge_check (c.LmxGraph@: g; @@: values; size_t: n; int@: chain) i
                         context := saved
                         value := (cast: (@) saved\ref)
                         kind := c.lmx_graph_kind(g, current)
-                        if: ((kind = 3 || kind = 5) && c.lmx_graph_kind(g, value) != 1 && (kind = 3 || value != 0)) || (kind = 6 && value != 0 && c.lmx_graph_kind(g, value) != 4) || ((kind = 8 || kind = 9) && c.lmx_graph_kind(g, value) != kind - 3)
+                        # L1.3: an int reference also takes a kind 10 target whose canonical
+                        # description is the int row's (the target kind decides; a leaf of
+                        # another row refuses).
+                        if: ((kind = 3 || kind = 5) && c.lmx_graph_target_kind(g, value) != 1 && (kind = 3 || value != 0)) || (kind = 6 && value != 0 && c.lmx_graph_kind(g, value) != 4) || ((kind = 8 || kind = 9) && c.lmx_graph_kind(g, value) != kind - 3)
                             status := 5
                         else:
                             status := lmx_graph_merge_scan_owned(g, @ seen, @ count, @ cap, value)
@@ -9446,16 +9576,23 @@ fn: lmx_graph_merge_field_value (c.LmxGraph@: g; @: raw) @
 
 # The legacy int branch of assignment admission. Scalar and WORD branches
 # in replay likewise keep the receiving cell; structural parts use layout.
+# L1.3: the place may be a leaf or a reference to one -- the write goes through
+# the leaf store (an absence record refuses, as any graph absence write does);
+# the value of an int field is a leaf and reads by its target kind.
 fn: lmx_graph_merge_write (c.LmxGraph@: g; @: place; @: value) int
     @: cell void place
     int: kind c.lmx_graph_kind(g, place)
     int: number 0
-    if: kind != 1 && kind != 3
+    if: kind != 1 && kind != 3 && kind != 10
         return: 5
-    if: c.lmx_graph_value_int(g, value, @ number) != 0
-        return: 4
     if: kind = 3
         cell := c.lmx_arena_pointer_void_read(place)
+    if: c.lmx_graph_int_value(g, value, @ number) != 0
+        return: 4
+    if: c.lmx_graph_kind(g, cell) = 10
+        if: c.lmx_graph_target_kind(g, cell) != 1
+            return: 4
+        return: c.lmx_graph_leaf_store_int(g, cell, number)
     if: c.lmx_graph_kind(g, cell) != 1
         return: 4
     if: c.lmx_int_store_known(cell, number) != 0
@@ -9506,6 +9643,10 @@ fn: lmx_graph_field_value (c.LmxGraph@: g; @: value) @
     if: kind = 4 && c.lmx_graph_name_of(g, field) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) field), 0U)) = state\w_assign
         return: value
     if: kind = 2 || ((kind = 1 || kind = 4) && c.lmx_graph_name_of(g, field) = 0)
+        return: field
+    # L1.3: an unnamed leaf field projects the leaf itself -- its readers take the value by the
+    # restorer, exactly as a named leaf field's do.
+    if: kind = 10 && c.lmx_graph_name_of(g, field) = 0
         return: field
     return: value
 end: lmx_graph_field_value
@@ -12266,7 +12407,8 @@ fn: lmx_graph_form_record (c.LmxGraph@: g; @: cell; @@: out) int
     c.Lmx@: made c.lmx_graph_lmx(g, 0, 2U)
     @: copy void 0
     int: number 0
-    if: made = 0 || c.lmx_graph_value_int(g, cell, @ number) != 0
+    # L1.3: the cell of a literal form is a leaf; its number reads by the target kind.
+    if: made = 0 || c.lmx_graph_int_value(g, cell, @ number) != 0
         return: 4
     copy := c.lmx_graph_int(g, number)
     if: copy = 0 || c.lmx_graph_name_address(g, (cast: (@) made), state\w_int) != 0 || c.lmx_graph_put_in(g, made, 0U, c.lmx_graph_word_of(g, c.lmx_graph_name_of(g, cell))) != 0 || c.lmx_graph_put_in(g, made, 1U, copy) != 0

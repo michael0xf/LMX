@@ -4726,7 +4726,10 @@ fn: lmx_graph_source_fact (@: context; c.LmxArena@: arena; c.Lmx@: owner; size_t
     kind := c.lmx_graph_kind(g, raw)
     if: kind = 0
         return: c.LMX_WALK_OK
-    # L1.3: the declared int is a leaf; the declared type is its own description.
+    # L1.3: the declared int is a leaf; the declared type is its row's -- an absence record
+    # names it by its field 6, and the pair compares the row descriptions (an absence
+    # description against a row one would refuse every described block whose declared field
+    # the source holds with a value).
     if: kind = 10
         c.Lmx@: leaf_description 0
         size_t: leaf_size 0U
@@ -4735,6 +4738,11 @@ fn: lmx_graph_source_fact (@: context; c.LmxArena@: arena; c.Lmx@: owner; size_t
             out\declared := 2
             out_answer[0] := c.LMX_IMPLEMENTS_UNKNOWN
             return: c.LMX_WALK_OK
+        if: c.lmx_graph_leaf_absent(leaf_description) != 0
+            c.VoidArray@: leaf_fields @ leaf_description\array
+            @@: leaf_slots void (cast: (@@) leaf_fields\data)
+            leaf_description := (cast: (c.Lmx@) leaf_slots[6])
+        ---
         out\declared := 1
         out\declared_type := leaf_description
         out_answer[0] := c.LMX_IMPLEMENTS_YES
@@ -4761,12 +4769,18 @@ fn: lmx_graph_source_fact (@: context; c.LmxArena@: arena; c.Lmx@: owner; size_t
     if: name = 0 || known = 0
         return: c.LMX_WALK_OK
     kind := c.lmx_graph_kind(g, leaf)
-    # L1.3: the leaf of a declared int is a leaf record; its description is the declared type.
+    # L1.3: the leaf of a declared int is a leaf record; its description is the row's (an
+    # absence record names it by its field 6 -- the pair compares the row descriptions).
     if: kind = 10
         c.Lmx@: leaf_description 0
         size_t: leaf_size 0U
         if: c.lmx_graph_leaf_read(g, leaf, @ leaf_description, @ leaf_size) != 0
             return: c.LMX_WALK_OK
+        if: c.lmx_graph_leaf_absent(leaf_description) != 0
+            c.VoidArray@: leaf_fields @ leaf_description\array
+            @@: leaf_slots void (cast: (@@) leaf_fields\data)
+            leaf_description := (cast: (c.Lmx@) leaf_slots[6])
+        ---
         out\declared_type := leaf_description
     else:
         if: kind != 4 || c.lmx_graph_declaration_receiver(c.lmx_graph_name_of(g, leaf)) != 1

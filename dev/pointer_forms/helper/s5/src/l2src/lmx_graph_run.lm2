@@ -5506,6 +5506,7 @@ fn: lmx_graph_admit_value (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: data; size_t: i
         status := c.lmx_graph_pointer_new(g, (cast: (c.Lmx@) out\source_type), out\ref, @ cell)
         if: status != 0
             return: status
+        ---
     else:
         if: out\kind = c.LMX_WALK_VALUE_REFERENCE && c.lmx_graph_kind(g, (cast: (@) out\ref)) = 4
             cell := out\ref

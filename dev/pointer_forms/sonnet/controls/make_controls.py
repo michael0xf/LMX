@@ -198,6 +198,44 @@ case("E5_order", "[]([2 3])int: a", "order", [],
       "    data\\seen := 42"], "exit 0", "int: seen 42", EQ + " (the sizes are the axes in written order)",
      "other axis sizes are another type")
 
+# Generality at assignment (the author, 1 December 2026: a more general type admits a less general one, types do not
+# change, the reverse is not admitted; ARRAY_STORAGE #array-admission). Opus's control group.
+GEN = "TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission"
+MATRIX = "[2][3]int: m [[1 2 3] [4 5 6]]"
+THREE = "[3]Model: m [Model Model Model]"
+
+
+def admits(ident, data, code, form, purpose):
+    case(ident + "_admits", form, "admits", data, code, "exit 0", "int: seen 42", GEN, purpose)
+
+
+def refused(ident, data, code, form, purpose):
+    case(ident + "_refused", form, "refusal", data, code + ["data\\seen := 1"], "refusal", "", GEN, purpose)
+
+
+admits("G1", [], [MATRIX, "[][]int: a", "a := m", "data\\seen := length(a) + 36"], "[][]int: a",
+       "two unspecified axes admit [2][3]")
+case("G1_keeps", "[][]int: a", "same type", [],
+     [MATRIX, "[][]int: a", "a := m", "[][]int: other", "if: typeof(a) = typeof(other)", "    data\\seen := 42"],
+     "exit 0", "int: seen 42", GEN + " (the place keeps its type)", "admission does not change the place's type")
+refused("G2", [], ["[][]int: u [[1 2 3] [4 5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := u"], "b := u",
+        "two unspecified axes do not give [2][3]")
+admits("G3", MODEL, [THREE, "[]Model: a", "a := m", "data\\seen := length(a) + 39"], "[]Model: a",
+       "[]Model admits [3]Model")
+refused("G4", MODEL, ["[]Model: u [Model Model]", THREE.replace(" m ", " b "), "b := u"], "b := u",
+        "two elements are not [3]Model")
+admits("G5", MODEL, ["[]Model: u [Model Model Model]", THREE.replace(" m ", " b "), "b := u",
+                     "data\\seen := length(b) + 39"], "b := u",
+       "a one-axis value of current length 3 meets [3] (ARRAY_STORAGE.en.md:338-343)")
+admits("G6", [], [MATRIX, "[]int: a", "a := m", "data\\seen := length(a) + 36"], "[]int: a",
+       "one open axis admits a flat matrix")
+refused("G7", [], ["[3][2]int: m [[1 2] [3 4] [5 6]]", "[2][3]int: b [[0 0 0] [0 0 0]]", "b := m"], "b := m",
+        "the axis order is part of the requirement")
+admits("G8", [], ["[3]int: s [1 2 3]", "@[]int: p 0", "p := @s", "data\\seen := 42"], "p := @s",
+       "a reference to [] admits the address of [3]")
+refused("G9", [], ["[]int: t [1 2]", "@[3]int: q 0", "q := @t"], "q := @t",
+        "a reference to [3] refuses an Array of two")
+
 names = [r[0] for r in ROWS]
 assert len(names) == len(set(names)), "two controls share a name"
 head = "program\tform\tcheck\texpected\texpected printed line after the run\trule"

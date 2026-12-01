@@ -1,0 +1,12 @@
+# G4_refused: two elements are not [3]Model
+# Form: b := u
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    run:
+        []Model: u [Model Model]
+        [3]Model: b [Model Model Model]
+        b := u
+        data\seen := 1

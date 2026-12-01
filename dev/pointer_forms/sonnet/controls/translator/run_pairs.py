@@ -1,4 +1,5 @@
-"""Translate each pair of make_pairs.py with one L2 translator and compare the L1 texts.
+"""Translate each pair of make_pairs.py with one L2 translator and compare the L1 texts; translate each admission
+module and compare translates or refused with ADMISSION.tsv.
 
     python -I -B run_pairs.py L2TRANS STAGE_SRC LABEL
 
@@ -39,6 +40,14 @@ def main():
         else:
             verdict = "identical" if texts[0] == texts[1] else "differ"
         rows.append("| %s | %s | %s | %s |" % (name, verdict, answers[0][:160], answers[1][:160]))
+    rows += ["", "| admission | expected | answer |", "| --- | --- | --- |"]
+    for line in (HERE / "ADMISSION.tsv").read_text(encoding="utf-8").split("\n")[1:]:
+        if not line:
+            continue
+        name, _, _, expected = line.split("\t")
+        code, error = translate(tool, src, HERE / name / "probe.lm2", target / (name + ".lm1"))
+        answer = "translates" if code == 0 else "refused"
+        rows.append("| %s | %s | %s %s |" % (name, expected, answer, error[:200]))
     (target / "RESULTS.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(rows))
 

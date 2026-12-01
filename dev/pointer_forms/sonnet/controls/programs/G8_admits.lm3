@@ -1,0 +1,10 @@
+# G8_admits: a reference to [] admits the address of [3]
+# Form: p := @s
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+Case:
+    int: seen 0
+    run:
+        [3]int: s [1 2 3]
+        @[]int: p 0
+        p := @s
+        data\seen := 42

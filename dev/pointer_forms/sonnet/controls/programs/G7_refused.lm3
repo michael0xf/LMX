@@ -1,0 +1,10 @@
+# G7_refused: the axis order is part of the requirement
+# Form: b := m
+# Norm: TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+Case:
+    int: seen 0
+    run:
+        [3][2]int: m [[1 2] [3 4] [5 6]]
+        [2][3]int: b [[0 0 0] [0 0 0]]
+        b := m
+        data\seen := 1

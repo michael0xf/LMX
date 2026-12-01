@@ -1,0 +1,9 @@
+module	source requirement	place	expected
+A1_admits	@[2][3]int	@[][]int	translates
+A2_refused	@[][]int	@[2][3]int	refused
+A3_admits	@[3]c.Lmx	@[]c.Lmx	translates
+A4_refused	@[]c.Lmx	@[3]c.Lmx	refused
+A5_admits	@[3]int	@[]int	translates
+A6_refused	@[]int	@[3]int	refused
+A7_admits	@[2][3]int	@[]int	translates
+A8_refused	@[3][2]int	@[2][3]int	refused

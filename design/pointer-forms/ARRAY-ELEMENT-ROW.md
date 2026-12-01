@@ -55,3 +55,57 @@ Opus, 1 декабря 2026. Решение по вопросу Sonnet (пунк
 отдельным шагом сразу после переключения и собирается своей сборкой. Исполнитель — Sonnet: описания, выделитель
 памяти, печать, сборщик мусора. Обходчик — haiku, интерпретатор и копия — helper. Ожидания V8 и примеров
 `array_storage` записываются до прогона.
+
+## Описания, пул и выделитель (проект Sonnet, 1 декабря; на проверку Opus до кода)
+
+Прочитано: `lmx_types.lm2` (голова описания), `lmx_pool.lm2` (`lmx_pool_make_storage`, `lmx_pool_take_n`,
+`lmx_pool_take_array_record`), `lmx_arena.lm2` (`lmx_arena_take_leaf`), `lmx_gc_graph.lm2` (`lmx_gc_scalar`,
+`lmx_gc_cells`), `lmx_array_owned.lm2` (физический выделитель).
+
+**Описания (`lmx_types`).** Одно чтение числа поля головы под воротами таблицы: `lmx_types_head_number(description, поле)`,
+-1 для значения, не являющегося описанием. Поверх него `lmx_types_size` (поле 1), `lmx_types_align` (поле 2),
+`lmx_types_payload_kind` (поле 4, поведение прежнее). `lmx_types_array_element(description)` — описание элемента
+составного Array как записано (`row\element` строки таблицы; не каноническое `lmx_types_element_of`), 0 для другого
+значения. Ворота — спин-замок без повторного входа: вызывать из кода вне `lmx_types`, внутри держащих ворота функций
+остаётся внутреннее чтение. Прямые чтения полей 1, 2, 4 вне `lmx_types` переходят на эти функции:
+`lmx_graph.lm2:1619` и `:1958`, `lmx_arena.lm2:624-625`, `lmx_gc_graph.lm2:43`.
+
+**Пул плотного хранилища.** Ключ — не код, а описание элемента: два новых кода, `LMX_TYPE_DENSE` (ячейки хранилища)
+и `LMX_TYPE_ARRAY_OF_DENSE` (запись Array над ним; `lmx_type_element` даёт `DENSE`), и поле пула `element` (`@: Lmx`,
+в тексте заголовка `LmxPool` рядом с `type_ref`; 0 у прочих пулов), роль `LMX_POOL_ROLE_DENSE`. Поле `type_ref` у такого
+пула нуль: у ячейки нет префикса (в отличие от пула записей, где `lmx_pool_take_n` берёт одну запись). Шаг — размер
+описания, округлённый вверх до выравнивания, не меньше 1; выравнивание не больше 16 (`calloc` даёт 16), больше —
+INVALID. Пулы различаются описанием элемента, профилем и шагом.
+
+**`lmx_array_new_described (arena, element_desc, count, profile, @ out)`.**
+1. INVALID: нет арены или `out`; `element_desc` не описание (`lmx_types_is_description`); вид полезной части не 1, 2, 3;
+   размер меньше 0 или выравнивание вне 1..16; `count * шаг` не помещается в `size_t`; профиль — не Structure арены.
+2. Строка с физическим кодом (`char`, `unsigned char`, `int`, `size_t`, `ulong`) — путь `lmx_array_new_physical_profiled`
+   с кодом, выведенным из описания (там же `lmx_chars_init` при `profile = 0`); запись Array получает TypeRef
+   (`lmx_array_new_int_with_reference` и его двойник для `char`). Остальные строки — пункты 3-5.
+3. TypeRef Array: `lmx_types_array_of(arena, element_desc, 0, 1)`.
+4. Запись Array: `lmx_pool_take_array_record(arena, LMX_TYPE_ARRAY_OF_DENSE, profile, TypeRef)`.
+5. Хранилище: `lmx_arena_take_dense(arena, element_desc, шаг, profile, count)` (новая, рядом с `take_leaf`): пул ищется по
+   `kind, type = DENSE, profile, element`, иначе `lmx_pool_make_storage` и `pool\element := element_desc`; `size` и
+   `data` записи Array заполняются, как у физической. Нулевые байты до записи (как у `int`-Array).
+6. Отказ на любом шаге возвращает арену к метке, взятой до первого (`lmx_arena_mark`/`revert`): NOMEM; готовый Array
+   возвращается через `out`, ответ 0. `LMX_ARRAY_NOMEM` = 1, `LMX_ARRAY_INVALID` = 2.
+
+**Сборщик мусора (`lmx_gc_graph`).** `lmx_gc_scalar`: пул `DENSE` — значение, если вид полезной части описания пула (поле
+`element`) равен 1; вид 2 — каждая ячейка один адрес (как указательный лист, `lmx_gc_word`); вид 3 — каждая ячейка
+плоский `Lmx` (родитель и физическое хранилище, как у записи Structure). Проверка цельности шага: `pool\stride` равен
+размеру описания, округлённому до выравнивания, иначе `LMX_GC_INVALID`.
+
+**Печать и `typeof`.** Тип элемента — `lmx_types_array_element` от TypeRef записи Array (`lmx_types_record_reference`); код
+пула не читается. Строка с физическим кодом читается так же: её Array уже несёт TypeRef.
+
+**Не в этом шаге.** Чтение и запись по индексу, обходчик, копия, интерпретатор — у haiku и helper против этих имён. Мои
+контроли: размер, выравнивание и вид (1, 2, 3) для `double` и `char`; одна запись описанием `double` и `Structure`;
+отказы INVALID по пунктам 1; GC не освобождает достижимое хранилище вида 2 и 3 (ожидания до прогона, в
+`dev/pointer_forms/sonnet/s5/controls`).
+
+**Вопросы к Opus.** (a) Строки с физическим кодом остаются на физическом пути этого шага (потребители берут описание из
+TypeRef, код пула не читают) — верно ли это для шага или физический выделитель тоже уходит? (b) Два кода и поле пула
+`element` — приемлемо ли расширение заголовка `LmxPool` в `s5/tools/build.lm2`, где haiku добавляет своё поле в
+`LmxWalkValue` и `LmxWalkPlace`? (c) Нулевые байты до записи — достаточно для вида 1, или `double` без записи
+значения должен быть «без значения»?

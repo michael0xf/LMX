@@ -11154,7 +11154,10 @@ fn: lmx_graph_own_kind (c.LmxGraph@: g; @: value) int
                         return: 6
                     ---
                     char@: bw c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, pieces, pn - 1U))
-                    if: bw != 0 && bw = c.lmx_graph_intern("int", 3U)
+                    # s5 (opus): the base classifies by what it resolves to, never by its
+                    # name -- a profile row (int, double, u8, size_t...) gives 5, a
+                    # program name (a Model Structure) gives 6; a lone @ is universal 6.
+                    if: bw != 0 && c.lmx_graph_row_description(g, bw) != 0
                         return: 5
                     return: 6
                 ---

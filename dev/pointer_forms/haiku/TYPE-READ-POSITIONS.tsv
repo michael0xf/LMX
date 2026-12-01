@@ -1,0 +1,452 @@
+source	ref	file	line	function	reads	position	callers	basis
+FRAME	1	l2_frontend_context.lm2	1557	lm_compiler_letter_value_own	head	address operator		single-operand address frame: its head is the address mark
+FRAME	2	l2_frontend_context.lm2	1558	lm_compiler_letter_value_own	value	address operator		operand of the address frame
+FRAME	3	l2_frontend_core.lm2	8477	lm_compiler_ns_array_field	head	Structure field		namespace field of Array kind: its head is the Array mark
+FRAME	4	l2_frontend_core.lm2	8482	lm_compiler_ns_array_field	head	Structure field		namespace field of Array kind: Array head in the error branch
+FRAME	5	l2_frontend_core.lm2	9293	lm_compiler_take_ns_body	head	Structure field		namespace body field with the size_t word
+FRAME	6	l2_frontend_core.lm2	9315	lm_compiler_take_ns_body	head	Structure field		namespace body field with the int word
+FRAME	7	l2_frontend_core.lm2	9336	lm_compiler_take_ns_body	head	Structure field		namespace body field with the unsigned word
+FRAME	8	l2_frontend_core.lm2	9350	lm_compiler_take_ns_body	head	Structure field		namespace body field with the ulong word
+FRAME	9	l2_frontend_core.lm2	9364	lm_compiler_take_ns_body	head	Structure field		namespace body field with the char word
+FRAME	10	l2_frontend_core.lm2	10000	lm_compiler_take_eternal	head	const group		independent branch: the qualified construction must have the const head
+FRAME	11	l2_frontend_core.lm2	10002	lm_compiler_take_eternal	value	const group		operand after the const head (the next qualifier)
+FRAME	12	l2_frontend_core.lm2	10005	lm_compiler_take_eternal	value	const group		operand after the immutable qualifier (the call head)
+FRAME	13	l2_frontend_core.lm2	10010	lm_compiler_take_eternal	name	const group		name of the eternal qualified construction
+FRAME	14	l2_frontend_core.lm2	10693	lm_compiler_place_write_lower	head	address operator		place write whose head is the address mark
+FRAME	15	l2_frontend_core.lm2	10747	lm_compiler_receiver_literal_lower	head	cast		primitive word applied to a literal: int (assertion of the literal)
+FRAME	16	l2_frontend_core.lm2	10749	lm_compiler_receiver_literal_lower	head	cast		primitive word applied to a literal: char (assertion)
+FRAME	17	l2_frontend_core.lm2	10751	lm_compiler_receiver_literal_lower	head	cast		primitive word applied to a literal: size_t (assertion)
+FRAME	18	l2_frontend_core.lm2	10753	lm_compiler_receiver_literal_lower	head	cast		primitive word applied to a literal: unsigned (assertion)
+FRAME	19	l2_frontend_core.lm2	10755	lm_compiler_receiver_literal_lower	head	cast		primitive word applied to a literal: ulong (assertion)
+FRAME	20	l2_frontend_core.lm2	13434	lm_compiler_rw_span_ty	head	address operator		value span whose node has the address head
+FRAME	21	l2_frontend_emit.lm2	2344	lm_compiler_collect_decls	head	declaration		body statement with the own Array head
+FRAME	22	l2_frontend_emit.lm2	5014	lm_compiler_check_primary	head	address operator		source node with the address head
+FRAME	23	l2_frontend_emit.lm2	5021	lm_compiler_check_primary	value	value		operand fields of a prefix operator
+FRAME	24	l2_frontend_emit.lm2	5506	lm_compiler_check_value_span	head	address operator		value span with the address head
+FRAME	25	l2_frontend_emit.lm2	6125	lm_compiler_check_body	head	declaration		own Array declaration statement
+FRAME	26	l2_frontend_emit.lm2	11338	lm_compiler_rw_span	head	address operator		span with the address head
+FRAME	27	l2_frontend_helpers.lm2	722	lm_compiler_tree_branch_root	head	const group		tree branch qualifier head (independent, const or immutable)
+FRAME	28	l2_frontend_helpers.lm2	1187	lm_compiler_chain_levels	head	declaration		array chain: the Array head of a declaration level
+FRAME	29	l2_frontend_helpers.lm2	1191	lm_compiler_chain_levels	type	declaration		array chain: the element TYPE of the level
+FRAME	30	l2_frontend_helpers.lm2	1663	lm_compiler_lit_field_kind	head	by caller	cast: core 4430 (receiver check); Structure field: core 9238, 9278, 9279, 9288 and helpers 1679; declaration: emit 16914 and 16935, lower 21601 and 21618, resolve 5149, values 3074	literal field kind: size_t word; position from each caller
+FRAME	31	l2_frontend_helpers.lm2	1665	lm_compiler_lit_field_kind	head	by caller	cast: core 4430 (receiver check); Structure field: core 9238, 9278, 9279, 9288 and helpers 1679; declaration: emit 16914 and 16935, lower 21601 and 21618, resolve 5149, values 3074	literal field kind: char word; position from each caller
+FRAME	32	l2_frontend_helpers.lm2	1667	lm_compiler_lit_field_kind	head	by caller	cast: core 4430 (receiver check); Structure field: core 9238, 9278, 9279, 9288 and helpers 1679; declaration: emit 16914 and 16935, lower 21601 and 21618, resolve 5149, values 3074	literal field kind: int word; position from each caller
+FRAME	33	l2_frontend_helpers.lm2	1669	lm_compiler_lit_field_kind	head	by caller	cast: core 4430 (receiver check); Structure field: core 9238, 9278, 9279, 9288 and helpers 1679; declaration: emit 16914 and 16935, lower 21601 and 21618, resolve 5149, values 3074	literal field kind: unsigned word; position from each caller
+FRAME	34	l2_frontend_helpers.lm2	1671	lm_compiler_lit_field_kind	head	by caller	cast: core 4430 (receiver check); Structure field: core 9238, 9278, 9279, 9288 and helpers 1679; declaration: emit 16914 and 16935, lower 21601 and 21618, resolve 5149, values 3074	literal field kind: ulong word; position from each caller
+FRAME	35	l2_frontend_helpers.lm2	1951	lm_compiler_unimpl_numeric	head	declaration		local declaration with the float word (not implemented)
+FRAME	36	l2_frontend_helpers.lm2	1953	lm_compiler_unimpl_numeric	head	declaration		local declaration with the short word (not implemented)
+FRAME	37	l2_frontend_helpers.lm2	1959	lm_compiler_unimpl_numeric	head	declaration		local declaration with the double word (not implemented)
+FRAME	38	l2_frontend_helpers.lm2	1961	lm_compiler_unimpl_numeric	head	declaration		local declaration with the long word (not implemented)
+FRAME	39	l2_frontend_helpers.lm2	1965	lm_compiler_unimpl_numeric	head	declaration		local declaration with the ullong word (not implemented)
+FRAME	40	l2_frontend_helpers.lm2	1967	lm_compiler_unimpl_numeric	head	declaration		local declaration with the uint word (not implemented)
+FRAME	41	l2_frontend_helpers.lm2	1973	lm_compiler_unimpl_numeric	head	declaration		local declaration with the wchar_t word (not implemented)
+FRAME	42	l2_frontend_helpers.lm2	2866	lm_compiler_address_operand_span	head	address operator		address operand span with the address head
+FRAME	43	l2_frontend_helpers.lm2	3304	lm_compiler_receiver_frame	head	declaration		reference frame with the address head declares its name (receiver form; the name is compared in each caller)
+FRAME	44	l2_frontend_helpers.lm2	3306	lm_compiler_receiver_frame	name	declaration		reference frame: its declared name (first field)
+FRAME	45	l2_frontend_lower.lm2	3121	lm_compiler_scan_node_value	head	address operator		source node with the address head (value scan)
+FRAME	46	l2_frontend_lower.lm2	3124	lm_compiler_scan_node_value	value	address operator		operand of the address (value scan)
+FRAME	47	l2_frontend_lower.lm2	3288	lm_compiler_scan_value_span	head	address operator		value span child with the address head
+FRAME	48	l2_frontend_lower.lm2	4820	lm_compiler_slot_decl_ty	head	declaration		slot declaration with a pointer mark on its declared TYPE
+FRAME	49	l2_frontend_lower.lm2	5890	lm_compiler_value_letter_span	head	address operator		value letter span with the address head
+FRAME	50	l2_frontend_lower.lm2	9470	lm_compiler_cproto_type_ft	head	const group		written TYPE of a formal or result with a const head
+FRAME	51	l2_frontend_lower.lm2	9472	lm_compiler_cproto_type_ft	type	const group		operand of the const in the written TYPE
+FRAME	52	l2_frontend_lower.lm2	9484	lm_compiler_cproto_type_ft	count	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	written TYPE mark count (formal or result); position from each caller
+FRAME	53	l2_frontend_lower.lm2	9488	lm_compiler_cproto_type_ft	type	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	written TYPE word after the marks (formal or result); position from each caller
+FRAME	54	l2_frontend_lower.lm2	9851	lm_compiler_emit_dyn_span_full	head	address operator		dynamic span node with the address head
+FRAME	55	l2_frontend_lower.lm2	11533	lm_compiler_prep_context_full	head	address operator		context source with the address head
+FRAME	56	l2_frontend_lower.lm2	11540	lm_compiler_prep_context_full	value	value		operand fields of a prefix operator (context)
+FRAME	57	l2_frontend_lower.lm2	11544	lm_compiler_prep_context_full	value	value		operand fields of a prefix operator (call test)
+FRAME	58	l2_frontend_lower.lm2	11545	lm_compiler_prep_context_full	value	value		operand fields of a prefix operator (evaluation)
+FRAME	59	l2_frontend_lower.lm2	13316	lm_compiler_emit_native_span_full	head	address operator		native span node with the address head
+FRAME	60	l2_frontend_lower.lm2	17106	lm_compiler_emit_unevaluated_span	head	address operator		unevaluated span node with the address head
+FRAME	61	l2_frontend_lower.lm2	21459	lm_compiler_whole_candidate	head	address operator		whole-candidate operand with the address head
+FRAME	62	l2_frontend_resolve.lm2	904	lm_compiler_declaration	head	declaration		declaration kind test: the Array head is excluded here
+FRAME	63	l2_frontend_resolve.lm2	904	lm_compiler_declaration	head	const group		declaration kind test: the const head is excluded here
+FRAME	64	l2_frontend_resolve.lm2	944	lm_compiler_declaration	head	declaration		declaration kind: Array head
+FRAME	65	l2_frontend_resolve.lm2	946	lm_compiler_declaration	head	const group		declaration kind: const head
+FRAME	66	l2_frontend_resolve.lm2	1645	lm_compiler_own_is_slot	head	declaration		own declaration with a pointer mark (slot test)
+FRAME	67	l2_frontend_resolve.lm2	4202	lm_compiler_address_node	head	address operator		address node with the address head
+FRAME	68	l2_frontend_resolve.lm2	4204	lm_compiler_address_node	value	address operator		address target: operand of the address
+FRAME	69	l2_frontend_resolve.lm2	4313	lm_compiler_address_value_span	head	address operator		address value span with the address head
+FRAME	70	l2_frontend_resolve.lm2	4534	lm_compiler_value_source_children	head	address operator		value children: node with the address head
+FRAME	71	l2_frontend_resolve.lm2	4635	lm_compiler_value_span_prepare	head	address operator		value span prepare: value with the address head
+FRAME	72	l2_frontend_resolve.lm2	4884	lm_compiler_value_span_type	head	address operator		value span type: node with the address head
+FRAME	73	l2_frontend_types.lm2	1543	lm_compiler_value_type_operand	count	sizeof		sizeof operand: mark depth of a TYPE operand
+FRAME	74	l2_frontend_values.lm2	929	lm_compiler_contract_type	count	by caller	declaration: resolve 1044 and 1074, core 13025; result: emit 4812, types 601; cast: types 1473; value: core 10307; operand recursion: values 925 and 943	contract source: mark depth; position from each caller
+FRAME	75	l2_frontend_values.lm2	932	lm_compiler_contract_type	head	by caller	declaration: resolve 1044 and 1074, core 13025; result: emit 4812, types 601; cast: types 1473; value: core 10307; operand recursion: values 925 and 943	contract source: Array head; position from each caller
+FRAME	76	l2_frontend_values.lm2	934	lm_compiler_contract_type	head	const group		contract source: const head
+FRAME	77	l2_frontend_values.lm2	942	lm_compiler_contract_type	type	by caller	operand recursion: values 925 and 943; the callers of row 74 for the kind that is read	operand of a contract source (Array, pointer or const); position from each caller
+SITES	1	l2_frontend_resolve.lm2	803	lm_compiler_declaration	type	declaration		declaration reader: the declared TYPE, name and tail of a declaration
+SITES	2	l2_frontend_resolve.lm2	84	lm_compiler_consumed_type_value	type	by caller	SITES 18 cast l2_frontend_core.lm2:4432; SITES 36 cast l2_frontend_core.lm2:9238; SITES 48 cast l2_frontend_emit.lm2:1817; SITES 141 cast l2_frontend_resolve.lm2:214; SITES 156 declaration l2_frontend_resolve.lm2:883; SITES 159 cast l2_frontend_resolve.lm2:905; SITES 163 declaration l2_frontend_resolve.lm2:1047; SITES 170 cast l2_frontend_resolve.lm2:4368; SITES 179 cast l2_frontend_useplan.lm2:502	consumed-value reader: a TYPE written where a type is written; position from each caller
+SITES	3	l2_frontend_resolve.lm2	790	lm_compiler_declaration_known_tail	name	declaration		tail atom of a declaration names a known Structure
+SITES	4	l2_frontend_resolve.lm2	736	lm_compiler_declaration_meets_call	head	declaration		call-binding test of a declaration frame
+SITES	5	l2_frontend_types.lm2	906	lm_compiler_declaration_initial_word	type	declaration		initial TYPE word of a declaration
+SITES	6	l2_frontend_types.lm2	1512	lm_compiler_cast_type	type	cast		cast type reader: its TYPE is the cast's TYPE (no call row in main)
+SITES	7	l2_frontend_helpers.lm2	1168	lm_compiler_declaration_carry	value	declaration		carried fields of a declaration
+SITES	8	l2_frontend_lower.lm2	7636	lm_compiler_declaration_model	type	by caller	SITES 15 declaration l2_frontend_core.lm2:1940; SITES 40 formal l2_frontend_core.lm2:10144; SITES 42 declaration l2_frontend_core.lm2:14831; SITES 52 declaration l2_frontend_emit.lm2:2039; SITES 53 declaration l2_frontend_emit.lm2:2049; SITES 54 declaration l2_frontend_emit.lm2:2058; SITES 84 declaration l2_frontend_lower.lm2:508; SITES 85 declaration l2_frontend_lower.lm2:562; SITES 90 declaration l2_frontend_lower.lm2:656; SITES 114 formal l2_frontend_lower.lm2:7624; SITES 121 declaration l2_frontend_lower.lm2:17632	declaration model: signature of a formal (signature 1) or of a declaration (signature 0); position from each caller
+SITES	9	l2_frontend_types.lm2	466	lm_compiler_head_word	head	by caller	SITES 29 Structure field l2_frontend_core.lm2:8569; SITES 30 receiver word (not a TYPE) l2_frontend_core.lm2:8708; SITES 75 receiver word (not a TYPE) l2_frontend_emit.lm2:15983; SITES 76 receiver word (not a TYPE) l2_frontend_emit.lm2:16010; SITES 83 receiver word (not a TYPE) l2_frontend_emit.lm2:19742; SITES 86 declaration l2_frontend_lower.lm2:589; SITES 87 declaration l2_frontend_lower.lm2:593; SITES 88 receiver word (not a TYPE) l2_frontend_lower.lm2:610; SITES 95 receiver word (not a TYPE) l2_frontend_lower.lm2:763; SITES 100 receiver word (not a TYPE) l2_frontend_lower.lm2:1905; SITES 101 receiver word (not a TYPE) l2_frontend_lower.lm2:2067; SITES 104 receiver word (not a TYPE) l2_frontend_lower.lm2:2923; SITES 132 receiver word (not a TYPE) l2_frontend_resolve.lm2:55; SITES 135 receiver word (not a TYPE) l2_frontend_resolve.lm2:78; SITES 148 receiver word (not a TYPE) l2_frontend_resolve.lm2:578; SITES 153 receiver word (not a TYPE) l2_frontend_resolve.lm2:841; SITES 157 declaration l2_frontend_resolve.lm2:904; SITES 172 receiver word (not a TYPE) l2_frontend_types.lm2:96; SITES 173 declaration l2_frontend_types.lm2:151	keyword or receiver word test on a head; position from each caller
+SITES	10	l2_frontend_helpers.lm2	1035	lm_compiler_address_depth	count	by caller	SITES 14 Structure field l2_frontend_core.lm2:1702; SITES 37 Structure field l2_frontend_core.lm2:9238; SITES 38 Structure field l2_frontend_core.lm2:9414; SITES 116 by caller l2_frontend_lower.lm2:9484; SITES 137 by caller l2_frontend_resolve.lm2:132; SITES 143 declaration l2_frontend_resolve.lm2:316; SITES 144 declaration l2_frontend_resolve.lm2:450; SITES 145 declaration l2_frontend_resolve.lm2:454; SITES 149 declaration l2_frontend_resolve.lm2:760; SITES 155 declaration l2_frontend_resolve.lm2:847; SITES 174 declaration l2_frontend_types.lm2:932; SITES 177 sizeof l2_frontend_types.lm2:1543; SITES 180 by caller l2_frontend_values.lm2:929	mark count of a head; position from each caller
+SITES	11	l2_frontend_types.lm2	338	lm_compiler_predef_receiver	head	receiver word (not a TYPE)		predefined receiver name: a receiver word, not a TYPE
+SITES	12	l2_frontend_types.lm2	1295	lm_compiler_prim_type_word	type	by caller	SITES 49 cast l2_frontend_emit.lm2:1817; SITES 58 declaration l2_frontend_emit.lm2:3682; SITES 72 declaration l2_frontend_emit.lm2:13422; SITES 102 declaration l2_frontend_lower.lm2:2067; SITES 103 by caller l2_frontend_lower.lm2:2913; SITES 134 declaration l2_frontend_resolve.lm2:55; SITES 136 by caller l2_frontend_resolve.lm2:108; SITES 138 by caller l2_frontend_resolve.lm2:157; SITES 147 declaration l2_frontend_resolve.lm2:454; SITES 150 declaration l2_frontend_resolve.lm2:762; SITES 158 declaration l2_frontend_resolve.lm2:904; SITES 176 sizeof l2_frontend_types.lm2:1532	primitive TYPE word test; position from each caller
+SITES	13	l2_frontend_core.lm2	1699	lm_compiler_ns_decl_first	type	Structure field		namespace body item: its declaration
+SITES	14	l2_frontend_core.lm2	1702	lm_compiler_ns_decl_first	count	Structure field		namespace field head: its mark count
+SITES	15	l2_frontend_core.lm2	1940	lm_compiler_ml_add	type	declaration		module list entry: model of the declaration
+SITES	16	l2_frontend_core.lm2	3299	lm_compiler_table_call	name	declaration		table column declared by a typed frame argument: its declared name
+SITES	17	l2_frontend_core.lm2	4432	lm_compiler_receiver_check_lower	head	declaration		receiver check: a declaration is excluded (the statement is tested as a declaration)
+SITES	18	l2_frontend_core.lm2	4432	lm_compiler_receiver_check_lower	type	cast		receiver check: a TYPE applied to a value (assertion)
+SITES	19	l2_frontend_core.lm2	4770	lm_compiler_bind_own	type	declaration		bound own declaration
+SITES	20	l2_frontend_core.lm2	4786	lm_compiler_ab_collect	type	declaration		alias statement: its declaration
+SITES	21	l2_frontend_core.lm2	5551	lm_compiler_own_computed	type	declaration		own computed slot: its declaration
+SITES	22	l2_frontend_core.lm2	6666	lm_compiler_nsf_array_own	type	Structure field		namespace array field source: its declaration
+SITES	23	l2_frontend_core.lm2	7002	lm_compiler_source_literal_seed	type	declaration		own declaration of a literal seed
+SITES	24	l2_frontend_core.lm2	7066	lm_compiler_reference_seed_target	type	declaration		own declaration of a reference seed site
+SITES	25	l2_frontend_core.lm2	7069	lm_compiler_reference_seed_target	type	declaration		initial TYPE word of the reference seed declaration
+SITES	26	l2_frontend_core.lm2	7883	lm_compiler_numeric_decl_actions	type	declaration		numeric declaration statement: its declaration
+SITES	27	l2_frontend_core.lm2	8231	lm_compiler_nsf_levels	type	Structure field		namespace array field levels: its declaration
+SITES	28	l2_frontend_core.lm2	8480	lm_compiler_ns_array_field	type	Structure field		namespace array field declaration
+SITES	29	l2_frontend_core.lm2	8569	lm_compiler_ns_bind_target	name	Structure field		namespace bind target: the field name is not a language word
+SITES	30	l2_frontend_core.lm2	8708	lm_compiler_retained_atom	name	receiver word (not a TYPE)		retained atom: a language word is not a retained value atom
+SITES	31	l2_frontend_core.lm2	8830	lm_compiler_ns_body_stmt_here	type	Structure field		namespace body statement: its declaration
+SITES	32	l2_frontend_core.lm2	8882	lm_compiler_ns_take_reference_here	type	Structure field		namespace reference: its declaration
+SITES	33	l2_frontend_core.lm2	8921	lm_compiler_ns_take_reference_here	type	Structure field		namespace reference: initial TYPE word
+SITES	34	l2_frontend_core.lm2	8971	lm_compiler_ns_primitive_field	type	Structure field		namespace primitive field: its declaration
+SITES	35	l2_frontend_core.lm2	9238	lm_compiler_take_ns_body	type	Structure field		namespace body field: its declaration (type group)
+SITES	36	l2_frontend_core.lm2	9238	lm_compiler_take_ns_body	type	cast		namespace body item: a TYPE applied to a value (assertion; the item declares no place)
+SITES	37	l2_frontend_core.lm2	9238	lm_compiler_take_ns_body	count	Structure field		namespace body field with a pointer mark on its head
+SITES	38	l2_frontend_core.lm2	9414	lm_compiler_take_ns_body	count	Structure field		namespace reference field: mark count (error check)
+SITES	39	l2_frontend_core.lm2	10136	lm_compiler_binding_contract	type	declaration		binding contract: own declaration branch (the formal branch is row 39b)
+SITES	39b	l2_frontend_core.lm2	10136	lm_compiler_binding_contract	type	formal		binding contract: formal branch (the name is a formal; its formal declaration is the source)
+SITES	40	l2_frontend_core.lm2	10144	lm_compiler_ref_formal_ns	type	formal		reference formal in a namespace: its signature (signature 1)
+SITES	41	l2_frontend_core.lm2	13020	lm_compiler_rw_declared_source	type	declaration		declared source of a read: its declaration
+SITES	42	l2_frontend_core.lm2	14831	lm_compiler_root_ref_ns	type	declaration		root reference: its model (signature 0)
+SITES	43	l2_frontend_core.lm2	14834	lm_compiler_root_ref_ns	type	declaration		root reference: its declaration
+SITES	44	l2_frontend_core.lm2	14856	lm_compiler_root_ref_row	head	declaration		root reference row: a declaration exists for the statement
+SITES	45	l2_frontend_core.lm2	14857	lm_compiler_root_ref_row	name	declaration		root reference row: the declared name
+SITES	46	l2_frontend_core.lm2	14941	lm_compiler_rw_elem_ty	type	declaration		element TYPE of an own Array: its declaration
+SITES	47	l2_frontend_emit.lm2	1760	lm_compiler_check_init_convert	type	declaration		initialising statement: its declaration
+SITES	48	l2_frontend_emit.lm2	1817	lm_compiler_check_receiving_value_at	type	cast		receiving value: a TYPE applied to a value (assertion)
+SITES	49	l2_frontend_emit.lm2	1817	lm_compiler_check_receiving_value_at	head	cast		receiving value: the primitive TYPE word of the operand
+SITES	50	l2_frontend_emit.lm2	1864	lm_compiler_check_receiving_value_at	type	sizeof		sizeof operand: a user TYPE checked as the operand of sizeof
+SITES	51	l2_frontend_emit.lm2	1998	lm_compiler_check_reference_init	type	declaration		reference initialisation: its declaration
+SITES	52	l2_frontend_emit.lm2	2039	lm_compiler_check_reference_init	type	declaration		reference initialisation: its declared model
+SITES	53	l2_frontend_emit.lm2	2049	lm_compiler_check_reference_init	type	declaration		reference initialisation: its declared model (payload)
+SITES	54	l2_frontend_emit.lm2	2058	lm_compiler_check_reference_init	type	declaration		reference initialisation: its declared model (receiving check)
+SITES	55	l2_frontend_emit.lm2	2379	lm_compiler_collect_decls	type	declaration		collected body declaration
+SITES	56	l2_frontend_emit.lm2	2471	lm_compiler_check_decl_candidate	type	declaration		declaration candidate: its declaration
+SITES	57	l2_frontend_emit.lm2	2495	lm_compiler_check_decl_candidate	value	declaration		carried fields of a declaration candidate
+SITES	58	l2_frontend_emit.lm2	3682	lm_compiler_src_one	head	declaration		own declaration with a primitive TYPE head
+SITES	59	l2_frontend_emit.lm2	6225	lm_compiler_check_body	type	declaration		loop body: declaration of the last value
+SITES	60	l2_frontend_emit.lm2	6414	lm_compiler_check_body	type	declaration		body statement: its declaration
+SITES	61	l2_frontend_emit.lm2	6591	lm_compiler_argument_expression	type	formal		a declared actual is a named formal and not an expression
+SITES	62	l2_frontend_emit.lm2	7731	lm_compiler_rw_carry_work	type	declaration		own declaration carrying its fields
+SITES	63	l2_frontend_emit.lm2	7731	lm_compiler_rw_carry_work	value	declaration		carried fields of an own declaration
+SITES	64	l2_frontend_emit.lm2	9205	lm_compiler_stmt_declares_place	type	declaration		statement that declares a place: its declaration
+SITES	65	l2_frontend_emit.lm2	9500	lm_compiler_rw_merge_typed_operand	type	declaration		typed merge operand: its declaration
+SITES	66	l2_frontend_emit.lm2	12800	lm_compiler_rw_stmt	type	declaration		statement field: its declaration
+SITES	67	l2_frontend_emit.lm2	13023	lm_compiler_rw_stmt_content	name	declaration		write form: the declaration reader applied to the receiver form, compared with the head name
+SITES	68	l2_frontend_emit.lm2	13122	lm_compiler_rw_stmt_content	type	declaration		statement content: its declaration (own reference)
+SITES	69	l2_frontend_emit.lm2	13161	lm_compiler_rw_stmt_content	type	declaration		reference implicit model: the declaration's initial TYPE
+SITES	70	l2_frontend_emit.lm2	13170	lm_compiler_rw_stmt_content	type	declaration		reference implicit method: the declaration
+SITES	71	l2_frontend_emit.lm2	13420	lm_compiler_rw_stmt_content	type	declaration		diagnostic route: the statement's declaration
+SITES	72	l2_frontend_emit.lm2	13422	lm_compiler_rw_stmt_content	head	declaration		primitive head of a statement (numeric declaration)
+SITES	73	l2_frontend_emit.lm2	15956	lm_compiler_construction_repeat	type	declaration		repeat construction: typed merge declaration of an actual
+SITES	74	l2_frontend_emit.lm2	15963	lm_compiler_construction_repeat	type	declaration		repeat construction: typed merge declaration of an actual (second)
+SITES	75	l2_frontend_emit.lm2	15983	lm_compiler_check_qualified_existing	head	receiver word (not a TYPE)		qualifier chain head word: a language word
+SITES	76	l2_frontend_emit.lm2	16010	lm_compiler_check_qualified_existing	head	receiver word (not a TYPE)		qualifier application head word
+SITES	77	l2_frontend_emit.lm2	16039	lm_compiler_check_merge_typed	type	declaration		typed merge check: the operand's declaration
+SITES	78	l2_frontend_emit.lm2	16736	lm_compiler_own_ref_candidate	type	declaration		own reference candidate: its declaration
+SITES	79	l2_frontend_emit.lm2	16816	lm_compiler_merge_body_entry	type	Structure field		merge body namespace field: its declaration
+SITES	80	l2_frontend_emit.lm2	16907	lm_compiler_mrs_build	type	declaration		typed merge declaration of the merge form
+SITES	81	l2_frontend_emit.lm2	19397	lm_compiler_repeat_single_field	type	declaration		single repeat field: its own declaration
+SITES	82	l2_frontend_emit.lm2	19415	lm_compiler_check_repeat_type	type	declaration		repeat type check: its declaration
+SITES	83	l2_frontend_emit.lm2	19742	lm_compiler_lift_call_head	head	receiver word (not a TYPE)		call head word of the statement
+SITES	84	l2_frontend_lower.lm2	508	lm_compiler_own_add	type	declaration		own row: model of its declaration
+SITES	85	l2_frontend_lower.lm2	562	lm_compiler_own_add	type	declaration		own row: model of its declaration (second)
+SITES	86	l2_frontend_lower.lm2	589	lm_compiler_bind_admit	name	declaration		binding name: a language word does not bind
+SITES	87	l2_frontend_lower.lm2	593	lm_compiler_bind_admit	name	declaration		binding name: identifier of the declared name
+SITES	88	l2_frontend_lower.lm2	610	lm_compiler_stmt_word_head	head	receiver word (not a TYPE)		statement head word
+SITES	89	l2_frontend_lower.lm2	653	lm_compiler_reference_implicit_model	head	declaration		implicit model: initial TYPE word of the declaration
+SITES	90	l2_frontend_lower.lm2	656	lm_compiler_reference_implicit_model	type	declaration		implicit model: model of the declaration source
+SITES	91	l2_frontend_lower.lm2	697	lm_compiler_receiver_method_candidate	type	declaration		receiver method candidate: the statement's declaration
+SITES	92	l2_frontend_lower.lm2	710	lm_compiler_array_binding_stmt	type	declaration		Array binding statement: its declaration
+SITES	93	l2_frontend_lower.lm2	718	lm_compiler_ptr_local_ty	type	declaration		pointer local: its declaration
+SITES	94	l2_frontend_lower.lm2	731	lm_compiler_const_local_ty	type	declaration		const local: its declaration
+SITES	95	l2_frontend_lower.lm2	763	lm_compiler_is_asgn	head	receiver word (not a TYPE)		assignment test: the head word is a language word
+SITES	96	l2_frontend_lower.lm2	769	lm_compiler_is_asgn	head	receiver word (not a TYPE)		assignment test: the head is a predefined receiver
+SITES	97	l2_frontend_lower.lm2	788	lm_compiler_is_asgn	head	receiver word (not a TYPE)		assignment test: the head is a predefined receiver (second)
+SITES	98	l2_frontend_lower.lm2	1562	lm_compiler_decl_ft	type	declaration		declaration form: its declaration
+SITES	99	l2_frontend_lower.lm2	1577	lm_compiler_emit_init_convert_full	type	declaration		initialising convert: the statement's declaration
+SITES	100	l2_frontend_lower.lm2	1905	lm_compiler_empty_struct_decl_shape	head	receiver word (not a TYPE)		empty Structure shape: a language head is not a declaration
+SITES	101	l2_frontend_lower.lm2	2067	lm_compiler_local_absent_def	head	receiver word (not a TYPE)		absent local: a language word heads its own application
+SITES	102	l2_frontend_lower.lm2	2067	lm_compiler_local_absent_def	type	declaration		absent local: a primitive TYPE head declares a local
+SITES	103	l2_frontend_lower.lm2	2913	lm_compiler_scan_ident	head	by caller	value scans that call the free-name scan: lower 2860, 2884, 3098, 3148, 3171, 3228, 15503, 15509	free-name scan: a primitive TYPE word is not a free name; position from the operand's use in each caller
+SITES	104	l2_frontend_lower.lm2	2923	lm_compiler_scan_ident	head	receiver word (not a TYPE)		free-name scan: a language word heads its own application
+SITES	105	l2_frontend_lower.lm2	3355	lm_compiler_scan_reference_init	type	declaration		reference initialisation scan: its declaration
+SITES	106	l2_frontend_lower.lm2	3661	lm_compiler_scan_body	type	declaration		loop body scan: declaration of the last value
+SITES	107	l2_frontend_lower.lm2	3736	lm_compiler_scan_body	type	declaration		body scan: its declaration (array declaration fields)
+SITES	108	l2_frontend_lower.lm2	4111	lm_compiler_own_array_count	type	declaration		own array count: its element TYPE, name and count
+SITES	109	l2_frontend_lower.lm2	4123	lm_compiler_own_decl_name	name	declaration		own declaration name
+SITES	110	l2_frontend_lower.lm2	4134	lm_compiler_own_decl_ty	type	declaration		own declaration TYPE
+SITES	111	l2_frontend_lower.lm2	4822	lm_compiler_slot_decl_ty	type	declaration		pointer slot declaration: its declaration
+SITES	112	l2_frontend_lower.lm2	6383	lm_compiler_own_is_reference_decl	type	declaration		own reference declaration: its declaration
+SITES	113	l2_frontend_lower.lm2	7610	lm_compiler_typed_formal	type	formal		typed formal: its declaration
+SITES	114	l2_frontend_lower.lm2	7624	lm_compiler_typed_formal	type	formal		typed formal: its signature (signature 1)
+SITES	115	l2_frontend_lower.lm2	7637	lm_compiler_declaration_model	type	by caller	SITES 15 declaration l2_frontend_core.lm2:1940; SITES 40 formal l2_frontend_core.lm2:10144; SITES 42 declaration l2_frontend_core.lm2:14831; SITES 52 declaration l2_frontend_emit.lm2:2039; SITES 53 declaration l2_frontend_emit.lm2:2049; SITES 54 declaration l2_frontend_emit.lm2:2058; SITES 84 declaration l2_frontend_lower.lm2:508; SITES 85 declaration l2_frontend_lower.lm2:562; SITES 90 declaration l2_frontend_lower.lm2:656; SITES 114 formal l2_frontend_lower.lm2:7624; SITES 121 declaration l2_frontend_lower.lm2:17632	declaration model: the declaration read here is the one the callers of declaration model read
+SITES	116	l2_frontend_lower.lm2	9484	lm_compiler_cproto_type_ft	count	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547 (as FRAME row 52)	written TYPE of a formal or result: mark count; position from each caller
+SITES	117	l2_frontend_lower.lm2	14063	lm_compiler_value_storage_extent	type	declaration		value storage: the declaration of the value's source
+SITES	118	l2_frontend_lower.lm2	14859	lm_compiler_own_ref_decl	type	declaration		own reference declaration of a statement
+SITES	119	l2_frontend_lower.lm2	15693	lm_compiler_mad_held_arg_name	type	formal		held method argument: its declaration
+SITES	120	l2_frontend_lower.lm2	17603	lm_compiler_emit_reference_declaration	type	declaration		reference declaration emission: its declaration
+SITES	121	l2_frontend_lower.lm2	17632	lm_compiler_emit_reference_declaration	type	declaration		reference declaration emission: its model
+SITES	122	l2_frontend_lower.lm2	17758	lm_compiler_emit_loc_stmt	type	declaration		location statement: its declaration
+SITES	123	l2_frontend_lower.lm2	18029	lm_compiler_emit_merge_typed_operand	type	declaration		merge typed operand emission: its declaration
+SITES	124	l2_frontend_lower.lm2	19486	lm_compiler_emit_stmts_with_position	type	declaration		positional statement: its declaration
+SITES	125	l2_frontend_lower.lm2	20088	lm_compiler_emit_stmts_with_position	type	declaration		positional statement: declaration of the last value
+SITES	126	l2_frontend_lower.lm2	20335	lm_compiler_emit_stmts_with_position	type	declaration		positional statement: its declaration (own)
+SITES	127	l2_frontend_lower.lm2	20381	lm_compiler_emit_stmts_with_position	value	declaration		positional statement: carried fields of its declaration
+SITES	128	l2_frontend_lower.lm2	20914	lm_compiler_formal_default_kind	type	formal		formal default: the declaration of the formal
+SITES	129	l2_frontend_lower.lm2	21087	lm_compiler_repeat_plan	type	declaration		repeat plan: the statement's declaration
+SITES	130	l2_frontend_lower.lm2	21264	lm_compiler_single_repeat_unavailable	type	declaration		repeat unavailable: the statement's declaration
+SITES	131	l2_frontend_lower.lm2	21598	lm_compiler_whole_merge_shape	type	declaration		whole merge shape: the typed declaration
+SITES	132	l2_frontend_resolve.lm2	55	lm_compiler_head_absent	head	receiver word (not a TYPE)		absent-head test: a language word
+SITES	133	l2_frontend_resolve.lm2	55	lm_compiler_head_absent	head	receiver word (not a TYPE)		absent-head test: a predefined receiver
+SITES	134	l2_frontend_resolve.lm2	55	lm_compiler_head_absent	type	declaration		absent-head test: a primitive TYPE head declares a field
+SITES	135	l2_frontend_resolve.lm2	78	lm_compiler_value_receiver	head	receiver word (not a TYPE)		value receiver: a language word heads a receiver
+SITES	136	l2_frontend_resolve.lm2	108	lm_compiler_consumed_type_value	head	by caller	SITES 18 cast l2_frontend_core.lm2:4432; SITES 36 cast l2_frontend_core.lm2:9238; SITES 48 cast l2_frontend_emit.lm2:1817; SITES 141 cast l2_frontend_resolve.lm2:214; SITES 156 declaration l2_frontend_resolve.lm2:883; SITES 159 cast l2_frontend_resolve.lm2:905; SITES 163 declaration l2_frontend_resolve.lm2:1047; SITES 170 cast l2_frontend_resolve.lm2:4368; SITES 179 cast l2_frontend_useplan.lm2:502	consumed-value reader: a primitive TYPE word where a type is written; position from each caller
+SITES	137	l2_frontend_resolve.lm2	132	lm_compiler_consumed_type_value	count	by caller	SITES 18 cast l2_frontend_core.lm2:4432; SITES 36 cast l2_frontend_core.lm2:9238; SITES 48 cast l2_frontend_emit.lm2:1817; SITES 141 cast l2_frontend_resolve.lm2:214; SITES 156 declaration l2_frontend_resolve.lm2:883; SITES 159 cast l2_frontend_resolve.lm2:905; SITES 163 declaration l2_frontend_resolve.lm2:1047; SITES 170 cast l2_frontend_resolve.lm2:4368; SITES 179 cast l2_frontend_useplan.lm2:502	consumed-value reader: mark count of the head; position from each caller
+SITES	138	l2_frontend_resolve.lm2	157	lm_compiler_consumed_type_value	head	by caller	SITES 18 cast l2_frontend_core.lm2:4432; SITES 36 cast l2_frontend_core.lm2:9238; SITES 48 cast l2_frontend_emit.lm2:1817; SITES 141 cast l2_frontend_resolve.lm2:214; SITES 156 declaration l2_frontend_resolve.lm2:883; SITES 159 cast l2_frontend_resolve.lm2:905; SITES 163 declaration l2_frontend_resolve.lm2:1047; SITES 170 cast l2_frontend_resolve.lm2:4368; SITES 179 cast l2_frontend_useplan.lm2:502	consumed-value reader: primitive TYPE word of the first atom; position from each caller
+SITES	139	l2_frontend_resolve.lm2	176	lm_compiler_consumed_type_value	type	by caller	SITES 18 cast l2_frontend_core.lm2:4432; SITES 36 cast l2_frontend_core.lm2:9238; SITES 48 cast l2_frontend_emit.lm2:1817; SITES 141 cast l2_frontend_resolve.lm2:214; SITES 156 declaration l2_frontend_resolve.lm2:883; SITES 159 cast l2_frontend_resolve.lm2:905; SITES 163 declaration l2_frontend_resolve.lm2:1047; SITES 170 cast l2_frontend_resolve.lm2:4368; SITES 179 cast l2_frontend_useplan.lm2:502	consumed-value reader: recursion on the first value; position from each caller
+SITES	140	l2_frontend_resolve.lm2	177	lm_compiler_consumed_type_value	type	by caller	SITES 18 cast l2_frontend_core.lm2:4432; SITES 36 cast l2_frontend_core.lm2:9238; SITES 48 cast l2_frontend_emit.lm2:1817; SITES 141 cast l2_frontend_resolve.lm2:214; SITES 156 declaration l2_frontend_resolve.lm2:883; SITES 159 cast l2_frontend_resolve.lm2:905; SITES 163 declaration l2_frontend_resolve.lm2:1047; SITES 170 cast l2_frontend_resolve.lm2:4368; SITES 179 cast l2_frontend_useplan.lm2:502	consumed-value reader: recursion on the first value (second); position from each caller
+SITES	141	l2_frontend_resolve.lm2	214	lm_compiler_decl_content_core	type	cast		colon form whose tail is a TYPE applied to a value (assertion)
+SITES	142	l2_frontend_resolve.lm2	215	lm_compiler_decl_content_core	type	declaration		declaration content: nested declaration of the tail
+SITES	143	l2_frontend_resolve.lm2	316	lm_compiler_unit_value_above	count	declaration		unit item above: a pointer mark on a declared item
+SITES	144	l2_frontend_resolve.lm2	450	lm_compiler_unit_declares	count	declaration		unit item declares a name: mark count of its head
+SITES	145	l2_frontend_resolve.lm2	454	lm_compiler_unit_declares	head	declaration		unit item with a primitive TYPE head declares the name
+SITES	146	l2_frontend_resolve.lm2	454	lm_compiler_unit_declares	head	declaration		unit item with a predefined receiver head declares the name
+SITES	147	l2_frontend_resolve.lm2	454	lm_compiler_unit_declares	head	declaration		unit item with a primitive TYPE head (second)
+SITES	148	l2_frontend_resolve.lm2	578	lm_compiler_head_resolve	head	receiver word (not a TYPE)		head resolution: a receiver's name is the language's, never a TYPE
+SITES	149	l2_frontend_resolve.lm2	760	lm_compiler_binding_frame	count	declaration		binding frame: a pointer mark on the head makes it a declaration, not a binding
+SITES	150	l2_frontend_resolve.lm2	762	lm_compiler_binding_frame	head	declaration		binding frame: a primitive TYPE head is a declaration
+SITES	151	l2_frontend_resolve.lm2	781	lm_compiler_previous_reference_contract	type	declaration		previous reference: the declaration of the earlier own row
+SITES	152	l2_frontend_resolve.lm2	831	lm_compiler_declaration	head	declaration		declaration frame tested for a call meeting
+SITES	153	l2_frontend_resolve.lm2	841	lm_compiler_declaration	head	receiver word (not a TYPE)		declaration excluded: the head is a language word
+SITES	154	l2_frontend_resolve.lm2	841	lm_compiler_declaration	head	receiver word (not a TYPE)		declaration excluded: the head is a predefined receiver
+SITES	155	l2_frontend_resolve.lm2	847	lm_compiler_declaration	count	declaration		declaration frame: mark depth of its declared TYPE
+SITES	156	l2_frontend_resolve.lm2	883	lm_compiler_declaration	type	declaration		declared result candidate: the TYPE applied to its value sets the declared contract
+SITES	157	l2_frontend_resolve.lm2	904	lm_compiler_declaration	head	declaration		colon form: the outer head is not a language word
+SITES	158	l2_frontend_resolve.lm2	904	lm_compiler_declaration	head	declaration		colon form: the outer head is not a primitive TYPE word
+SITES	159	l2_frontend_resolve.lm2	905	lm_compiler_declaration	type	cast		colon form tail: a TYPE applied to a value (assertion)
+SITES	160	l2_frontend_resolve.lm2	937	lm_compiler_declaration	name	declaration		declaration with a known tail
+SITES	161	l2_frontend_resolve.lm2	956	lm_compiler_declaration	name	declaration		declaration with an absent tail (a fresh declared name)
+SITES	162	l2_frontend_resolve.lm2	974	lm_compiler_declaration	type	declaration		nested declaration of the first value
+SITES	163	l2_frontend_resolve.lm2	1047	lm_compiler_declaration	type	declaration		declaration type field: its consumed TYPE
+SITES	164	l2_frontend_resolve.lm2	1160	lm_compiler_own_method_requirement	type	formal		method requirement: the own declaration of a formal requirement
+SITES	165	l2_frontend_resolve.lm2	1642	lm_compiler_own_is_slot	type	declaration		own slot: its declaration
+SITES	166	l2_frontend_resolve.lm2	2672	lm_compiler_path_leaf_contract	type	declaration		path leaf contract: the own declaration of the step
+SITES	167	l2_frontend_resolve.lm2	2674	lm_compiler_path_leaf_contract	type	Structure field		path leaf contract of a namespace field source
+SITES	168	l2_frontend_resolve.lm2	3014	lm_compiler_decl_contract	type	declaration		declaration contract of a statement
+SITES	169	l2_frontend_resolve.lm2	3067	lm_compiler_root_head_text	head	declaration		root head text: the head of a declared value
+SITES	170	l2_frontend_resolve.lm2	4368	lm_compiler_place_write_value	type	cast		place write: a TYPE applied to the written value (assertion)
+SITES	171	l2_frontend_resolve.lm2	5144	lm_compiler_merge_typed_decl	type	declaration		typed merge declaration of an operand
+SITES	172	l2_frontend_types.lm2	96	lm_compiler_colon_write	head	receiver word (not a TYPE)		colon write: a language word heads no assignment
+SITES	173	l2_frontend_types.lm2	151	lm_compiler_ref_tail_atom	name	declaration		reference tail atom: the declared name
+SITES	174	l2_frontend_types.lm2	932	lm_compiler_declaration_initial_word	count	declaration		declaration outer frame: mark count of its head
+SITES	175	l2_frontend_types.lm2	964	lm_compiler_reference_implicit_method	head	declaration		implicit method: initial TYPE word of the declaration
+SITES	176	l2_frontend_types.lm2	1532	lm_compiler_value_type_operand	head	sizeof		sizeof operand: a primitive TYPE word
+SITES	177	l2_frontend_types.lm2	1543	lm_compiler_value_type_operand	count	sizeof		sizeof operand: a TYPE with a pointer mark
+SITES	178	l2_frontend_types.lm2	1670	lm_compiler_parse_text	type	by caller	root call from lm_compiler_parse_text (types 1670); node dispatch in rows 181 to 190	root lowering call: every TYPE in the document is lowered by node kind (rows 181 to 190)
+SITES	179	l2_frontend_useplan.lm2	502	lm_compiler_typed_null_value	type	cast		typed null: a TYPE applied to a null value (assertion)
+SITES	180	l2_frontend_values.lm2	929	lm_compiler_contract_type	count	by caller	as FRAME row 74	contract source: mark depth; callers as FRAME row 74
+SITES	181	p0_parser.lm2	7996	lm_p0_lower_types_bare	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	bare TYPE lowering: slot of the node; position from the node dispatch
+SITES	182	p0_parser.lm2	8194	lm_p0_lower_types_structure	type	Structure field		Structure lowering: the group's fields
+SITES	183	p0_parser.lm2	8268	lm_p0_lower_types_node	type	Structure field		Structure lowering: the group's fields (second)
+SITES	184	p0_parser.lm2	8272	lm_p0_lower_types_node	type	Structure field		Structure lowering: the trailer body's fields
+SITES	185	p0_parser.lm2	8302	lm_p0_lower_types_node	type	Structure field		Structure lowering: the frame body's fields
+SITES	186	p0_parser.lm2	8306	lm_p0_lower_types_node	type	Structure field		Structure lowering: the frame trailer body's fields
+SITES	187	p0_parser.lm2	8309	lm_p0_lower_types_node	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	bare TYPE lowering from the node dispatch
+SITES	188	p0_parser.lm2	8313	lm_p0_lower_types_node	type	cast		cast pointer lowering from the node dispatch
+SITES	189	p0_parser.lm2	8316	lm_p0_lower_types_node	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	frame TYPE lowering from the node dispatch
+SITES	190	p0_parser.lm2	8326	lm_p0_lower_types	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	root dispatch of every TYPE node in the document
+SITES	191	p0_parser.lm2	7777	lm_p0_lower_types_live	none	none		liveness of a node: flags only; no TYPE head is read
+SITES	192	p0_parser.lm2	7783	lm_p0_lower_types_field_live	none	none		liveness of a field: flags only; no TYPE head is read
+SITES	193	p0_parser.lm2	7791	lm_p0_lower_types_first_live	none	none		first live field: no TYPE head is read
+SITES	194	p0_parser.lm2	7799	lm_p0_lower_types_head	head	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	TYPE head lowering: mark run and base kind (P0 dispatch)
+SITES	195	p0_parser.lm2	7823	lm_p0_lower_types_part	name	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	TYPE part lowering: the lead character of an atom (P0 dispatch)
+SITES	196	p0_parser.lm2	7835	lm_p0_lower_types_atom	name	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	TYPE atom lowering (P0 dispatch)
+SITES	197	p0_parser.lm2	7856	lm_p0_lower_types_reference	count	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	reference TYPE lowering: its mark (P0 dispatch)
+SITES	198	p0_parser.lm2	7882	lm_p0_lower_types_insert	value	Structure field		lowered field inserted into a Structure
+SITES	199	p0_parser.lm2	7901	lm_p0_lower_types_splice	value	Structure field		lowered fields spliced into a Structure
+SITES	200	p0_parser.lm2	7923	lm_p0_lower_types_base	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	TYPE base lowering (P0 dispatch)
+SITES	201	p0_parser.lm2	7951	lm_p0_lower_types_slot	value	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	TYPE group slot lowering (P0 dispatch)
+SITES	202	p0_parser.lm2	7988	lm_p0_lower_types_bare	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	bare TYPE lowering (P0 dispatch)
+SITES	203	p0_parser.lm2	8021	lm_p0_lower_cast_pointer	type	cast		cast pointer TYPE lowering
+SITES	204	p0_parser.lm2	8077	lm_p0_lower_types_frame	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	frame TYPE lowering (P0 dispatch)
+SITES	205	p0_parser.lm2	8172	lm_p0_lower_types_structure	value	Structure field		Structure lowering: its fields
+SITES	206	p0_parser.lm2	8260	lm_p0_lower_types_node	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	TYPE node dispatch by node kind (P0 dispatch)
+SITES	207	p0_parser.lm2	8319	lm_p0_lower_types	type	by caller	P0 dispatch (rows 178 and 181 to 190): the node kind decides the branch; the position is the TYPE node's own position	root lowering: every TYPE in the document (P0 dispatch)
+SITES	208	l2_frontend_graph.lm2	153	lm_compiler_graph_operator	head	value		graph operator word (comparison)
+SITES	209	l2_frontend_graph.lm2	155	lm_compiler_graph_operator	head	value		graph operator word (arithmetic)
+SITES	210	l2_frontend_graph.lm2	157	lm_compiler_graph_operator	head	value		graph operator word (logical)
+SITES	211	l2_frontend_graph.lm2	179	lm_compiler_graph_formal_type	type	formal		emitted formal of a graph function (kind 8: int)
+SITES	212	l2_frontend_graph.lm2	184	lm_compiler_graph_formal_type	head	formal		graph formal: its head word
+SITES	213	l2_frontend_graph.lm2	185	lm_compiler_graph_formal_type	head	formal		graph formal: its reference mark
+SITES	214	l2_frontend_graph.lm2	186	lm_compiler_graph_formal_type	count	formal		emitted reference formal
+SITES	215	l2_frontend_graph.lm2	187	lm_compiler_graph_formal_type	type	formal		emitted TYPE word of a reference formal
+SITES	216	l2_frontend_graph.lm2	190	lm_compiler_graph_formal_type	head	formal		graph formal with a numeric head and one count
+SITES	217	l2_frontend_graph.lm2	213	lm_compiler_graph_sig	type	result		graph signature: the method's return TYPE word
+SITES	218	l2_frontend_graph.lm2	282	lm_compiler_graph_declaration	type	declaration		graph declaration kind 8: int TYPE
+SITES	219	l2_frontend_graph.lm2	286	lm_compiler_graph_declaration	type	declaration		graph declaration kinds 3 and 1: int TYPE
+SITES	220	l2_frontend_graph.lm2	298	lm_compiler_graph_declaration	head	declaration		graph declaration: its head word
+SITES	221	l2_frontend_graph.lm2	309	lm_compiler_graph_declaration	name	declaration		graph declaration: its name
+SITES	222	l2_frontend_graph.lm2	316	lm_compiler_graph_declaration	head	declaration		graph declaration: reference mark head
+SITES	223	l2_frontend_graph.lm2	317	lm_compiler_graph_declaration	name	declaration		graph reference declaration: its name
+SITES	224	l2_frontend_graph.lm2	318	lm_compiler_graph_declaration	type	declaration		graph reference declaration: its TYPE word
+SITES	225	l2_frontend_graph.lm2	321	lm_compiler_graph_declaration	name	declaration		graph scalar declaration: its name
+SITES	226	l2_frontend_graph.lm2	337	lm_compiler_graph_count_tree	head	receiver word (not a TYPE)		block count: statement keyword if
+SITES	227	l2_frontend_graph.lm2	338	lm_compiler_graph_count_tree	head	receiver word (not a TYPE)		block count: statement keyword if (second)
+SITES	228	l2_frontend_graph.lm2	341	lm_compiler_graph_count_tree	head	receiver word (not a TYPE)		block count: statement keyword else
+SITES	229	l2_frontend_graph.lm2	383	lm_compiler_graph_collect	head	declaration		collected declaration: statement head word
+SITES	230	l2_frontend_graph.lm2	384	lm_compiler_graph_collect	head	receiver word (not a TYPE)		collected block item: keyword if
+SITES	231	l2_frontend_graph.lm2	387	lm_compiler_graph_collect	head	receiver word (not a TYPE)		collected block item: keyword else
+SITES	232	l2_frontend_graph.lm2	416	lm_compiler_graph_door_collect	head	declaration		door declaration head
+SITES	233	l2_frontend_graph.lm2	460	lm_compiler_graph_import	head	declaration		import: predefined declaration head
+SITES	234	l2_frontend_graph.lm2	471	lm_compiler_graph_import	head	declaration		import: predefined declaration head (second)
+SITES	235	l2_frontend_graph.lm2	475	lm_compiler_graph_import	name	declaration		import: the words of the declaration
+SITES	236	l2_frontend_graph.lm2	554	lm_compiler_graph_calls	head	receiver word (not a TYPE)		call expression head word
+SITES	237	l2_frontend_graph.lm2	582	lm_compiler_graph_reads	head	receiver word (not a TYPE)		read expression head word
+SITES	238	l2_frontend_graph.lm2	588	lm_compiler_graph_reads	head	value		read expression: deref operator word
+SITES	239	l2_frontend_graph.lm2	642	lm_compiler_graph_own_type	type	declaration		own TYPE word
+SITES	240	l2_frontend_graph.lm2	650	lm_compiler_graph_own_type	type	declaration		own pointer declaration (emitted)
+SITES	241	l2_frontend_graph.lm2	661	lm_compiler_graph_own_type	head	declaration		own type head word
+SITES	242	l2_frontend_graph.lm2	669	lm_compiler_graph_own_type	count	declaration		own type: numeric word (array extent)
+SITES	243	l2_frontend_graph.lm2	670	lm_compiler_graph_own_type	type	declaration		own numeric TYPE (emitted)
+SITES	244	l2_frontend_graph.lm2	673	lm_compiler_graph_own_type	head	declaration		own reference TYPE check: mark on the TYPE
+SITES	245	l2_frontend_graph.lm2	677	lm_compiler_graph_own_type	type	declaration		own pointer TYPE (emitted)
+SITES	246	l2_frontend_graph.lm2	678	lm_compiler_graph_own_type	type	declaration		own referent TYPE word (emitted)
+SITES	247	l2_frontend_graph.lm2	685	lm_compiler_graph_own_type	type	result		own type of a method: its return TYPE word
+SITES	248	l2_frontend_graph.lm2	692	lm_compiler_graph_own_type	head	value		own expression operator word
+SITES	249	l2_frontend_graph.lm2	693	lm_compiler_graph_own_type	head	value		comparison operator word: int result
+SITES	250	l2_frontend_graph.lm2	696	lm_compiler_graph_own_type	head	value		arithmetic operator word
+SITES	251	l2_frontend_graph.lm2	746	lm_compiler_graph_keep	head	receiver word (not a TYPE)		keep expression head word
+SITES	252	l2_frontend_graph.lm2	782	lm_compiler_graph_keep	head	value		keep expression operator word
+SITES	253	l2_frontend_graph.lm2	784	lm_compiler_graph_keep	head	value		keep expression deref operator word
+SITES	254	l2_frontend_graph.lm2	786	lm_compiler_graph_keep	head	value		keep expression logical operator word
+SITES	255	l2_frontend_graph.lm2	820	lm_compiler_graph_reference	head	formal		reference argument: its mark
+SITES	256	l2_frontend_graph.lm2	833	lm_compiler_graph_callee	head	receiver word (not a TYPE)		callee head word
+SITES	257	l2_frontend_graph.lm2	912	lm_compiler_graph_expr	name	value		graph expression word: a value word
+SITES	258	l2_frontend_graph.lm2	928	lm_compiler_graph_expr	head	receiver word (not a TYPE)		graph expression head word
+SITES	259	l2_frontend_graph.lm2	935	lm_compiler_graph_expr	head	cast		cast head of a graph expression
+SITES	260	l2_frontend_graph.lm2	939	lm_compiler_graph_expr	type	cast		cast: numeric TYPE word
+SITES	261	l2_frontend_graph.lm2	940	lm_compiler_graph_expr	type	cast		cast: numeric TYPE word (emitted)
+SITES	262	l2_frontend_graph.lm2	942	lm_compiler_graph_expr	head	cast		cast: reference TYPE check
+SITES	263	l2_frontend_graph.lm2	944	lm_compiler_graph_expr	head	cast		cast: reference mark (emitted)
+SITES	264	l2_frontend_graph.lm2	945	lm_compiler_graph_expr	type	cast		cast: referent TYPE word (emitted)
+SITES	265	l2_frontend_graph.lm2	976	lm_compiler_graph_expr	head	value		binary operation check: operator word
+SITES	266	l2_frontend_graph.lm2	977	lm_compiler_graph_expr	head	value		deref operator word
+SITES	267	l2_frontend_graph.lm2	982	lm_compiler_graph_expr	name	value		path owner word
+SITES	268	l2_frontend_graph.lm2	989	lm_compiler_graph_expr	name	value		path field name (emitted)
+SITES	269	l2_frontend_graph.lm2	1070	lm_compiler_graph_block	head	receiver word (not a TYPE)		block statement head word
+SITES	270	l2_frontend_graph.lm2	1073	lm_compiler_graph_block	head	receiver word (not a TYPE)		application head of a block statement
+SITES	271	l2_frontend_graph.lm2	1083	lm_compiler_graph_block	head	receiver word (not a TYPE)		statement keyword if
+SITES	272	l2_frontend_graph.lm2	1098	lm_compiler_graph_block	head	receiver word (not a TYPE)		statement keyword else
+SITES	273	l2_frontend_graph.lm2	1114	lm_compiler_graph_block	head	value		assignment operator word
+SITES	274	l2_frontend_graph.lm2	1117	lm_compiler_graph_block	value	value		assigned value
+SITES	275	l2_frontend_graph.lm2	1121	lm_compiler_graph_block	name	value		assigned place word
+SITES	276	l2_frontend_graph.lm2	1188	lm_compiler_graph_door	head	declaration		door declaration head
+SITES	277	l2_frontend_graph.lm2	1197	lm_compiler_graph_door	name	declaration		door declaration words (emitted)
+SITES	278	l2_frontend_graph.lm2	1246	lm_compiler_graph_function	type	formal		emitted pointer formal of a graph function (loop over the formals)
+SITES	279	l2_frontend_graph.lm2	1303	lm_compiler_graph_module	head	declaration		module root item head
+SITES	280	l2_frontend_graph.lm2	1306	lm_compiler_graph_module	head	declaration		module root fn head
+SITES	281	l2_frontend_graph.lm2	1320	lm_compiler_graph_module	head	declaration		module root item head other than predef or include
+SITES	282	l2_frontend_graph.lm2	1371	lm_compiler_graph_module	head	declaration		module root door text (emitted)
+SITES	283	l2_frontend_emit.lm2	17895	lm_compiler_emit_unit	none	none		emitter writes fixed text; no frame is read
+SITES	284	l2_frontend_emit.lm2	17900	lm_compiler_emit_unit	none	none		emitter writes fixed text; no frame is read
+SITES	285	l2_frontend_values.lm2	3533	lm_compiler_emit_unit_ids_declare	none	none		emitter writes fixed text; no frame is read
+SITES	286	l2_frontend_context.lm2	2020	lm_compiler_mad_has_return	type	result		result TYPE written at the function header (named-result row)
+SITES	287	l2_frontend_coords.lm2	349	lm_compiler_own_after_factory_return	type	result		result TYPE written at the function header (named-result row)
+SITES	288	l2_frontend_coords.lm2	1768	lm_compiler_mad_return_point	type	result		result TYPE written at the function header (named-result row)
+SITES	289	l2_frontend_coords.lm2	1845	lm_compiler_t7_return_stmt	type	result		result TYPE written at the function header (named-result row)
+SITES	290	l2_frontend_core.lm2	1498	lm_compiler_check_return_literal	type	result		result TYPE written at the function header (named-result row)
+SITES	291	l2_frontend_core.lm2	1514	lm_compiler_emit_ret_tr	type	result		result TYPE written at the function header (named-result row)
+SITES	292	l2_frontend_core.lm2	3595	lm_compiler_check_ret_kind	type	result		result TYPE written at the function header (named-result row)
+SITES	293	l2_frontend_core.lm2	8701	lm_compiler_retained_atom	type	result		result TYPE written at the function header (named-result row)
+SITES	294	l2_frontend_core.lm2	9556	lm_compiler_mrs_retire_code	type	result		result TYPE written at the function header (named-result row)
+SITES	295	l2_frontend_core.lm2	10325	lm_compiler_admit_return	type	result		result TYPE written at the function header (named-result row)
+SITES	296	l2_frontend_core.lm2	15642	lm_compiler_mad_return_confirmed	type	result		result TYPE written at the function header (named-result row)
+SITES	297	l2_frontend_core.lm2	15699	lm_compiler_held_result_site	type	result		result TYPE written at the function header (named-result row)
+SITES	298	l2_frontend_core.lm2	15712	lm_compiler_held_result_operands	type	result		result TYPE written at the function header (named-result row)
+SITES	299	l2_frontend_core.lm2	16179	lm_compiler_t7_take_sig	type	result		result TYPE written at the function header (named-result row)
+SITES	300	l2_frontend_core.lm2	16223	lm_compiler_t7_take_contract	type	result		result TYPE written at the function header (named-result row)
+SITES	301	l2_frontend_emit.lm2	252	lm_compiler_check_ret_tr	type	result		result TYPE written at the function header (named-result row)
+SITES	302	l2_frontend_emit.lm2	1741	lm_compiler_check_ret_convert	type	result		result TYPE written at the function header (named-result row)
+SITES	303	l2_frontend_emit.lm2	9549	lm_compiler_rw_ret_own	type	result		result TYPE written at the function header (named-result row)
+SITES	304	l2_frontend_emit.lm2	11882	lm_compiler_rw_ret	type	result		result TYPE written at the function header (named-result row)
+SITES	305	l2_frontend_emit.lm2	14039	lm_compiler_rw_mad_ret	type	result		result TYPE written at the function header (named-result row)
+SITES	306	l2_frontend_emit.lm2	14749	lm_compiler_t7_from_return	type	result		result TYPE written at the function header (named-result row)
+SITES	307	l2_frontend_emit.lm2	16129	lm_compiler_check_return_merge	type	result		result TYPE written at the function header (named-result row)
+SITES	308	l2_frontend_helpers.lm2	369	lm_compiler_lit_kind_from_ret	type	result		result TYPE written at the function header (named-result row)
+SITES	309	l2_frontend_helpers.lm2	516	lm_compiler_source_ret_tr	type	result		result TYPE written at the function header (named-result row)
+SITES	310	l2_frontend_helpers.lm2	711	lm_compiler_retained_body	type	result		result TYPE written at the function header (named-result row)
+SITES	311	l2_frontend_helpers.lm2	3323	lm_compiler_ret_own	type	result		result TYPE written at the function header (named-result row)
+SITES	312	l2_frontend_helpers.lm2	3329	lm_compiler_held_result_receive	type	result		result TYPE written at the function header (named-result row)
+SITES	313	l2_frontend_helpers.lm2	3335	lm_compiler_held_result_span	type	result		result TYPE written at the function header (named-result row)
+SITES	314	l2_frontend_lower.lm2	1552	lm_compiler_emit_ret_convert	type	result		result TYPE written at the function header (named-result row)
+SITES	315	l2_frontend_lower.lm2	7735	lm_compiler_return_opaque	type	result		result TYPE written at the function header (named-result row)
+SITES	316	l2_frontend_lower.lm2	7750	lm_compiler_emit_normal_return_full	type	result		result TYPE written at the function header (named-result row)
+SITES	317	l2_frontend_lower.lm2	7856	lm_compiler_emit_return_path	type	result		result TYPE written at the function header (named-result row)
+SITES	318	l2_frontend_lower.lm2	9462	lm_compiler_cproto_type_ft	type	result		result TYPE written at the function header (named-result row)
+SITES	319	l2_frontend_lower.lm2	9515	lm_compiler_cproto_decl_read	type	result		result TYPE written at the function header (named-result row)
+SITES	320	l2_frontend_lower.lm2	9556	lm_compiler_cproto_param_file	type	result		result TYPE written at the function header (named-result row)
+SITES	321	l2_frontend_lower.lm2	9607	lm_compiler_cproto_param_ft	type	result		result TYPE written at the function header (named-result row)
+SITES	322	l2_frontend_lower.lm2	15300	lm_compiler_mad_ret_body_number	type	result		result TYPE written at the function header (named-result row)
+SITES	323	l2_frontend_lower.lm2	15312	lm_compiler_mad_returns_number	type	result		result TYPE written at the function header (named-result row)
+SITES	324	l2_frontend_lower.lm2	15654	lm_compiler_mad_held_ret_ty	type	result		result TYPE written at the function header (named-result row)
+SITES	325	l2_frontend_lower.lm2	17876	lm_compiler_return_merge	type	result		result TYPE written at the function header (named-result row)
+SITES	326	l2_frontend_lower.lm2	18131	lm_compiler_emit_return_merge	type	result		result TYPE written at the function header (named-result row)
+SITES	327	l2_frontend_types.lm2	545	lm_compiler_ret_type_word	type	result		result TYPE written at the function header (named-result row)
+SITES	328	l2_frontend_types.lm2	594	lm_compiler_ret_type_node	type	result		result TYPE written at the function header (named-result row)
+SITES	329	l2_frontend_useplan.lm2	2681	lm_compiler_d105_note_return	type	result		result TYPE written at the function header (named-result row)
+SITES	330	l2_frontend_values.lm2	46	lm_compiler_emit_empty_return	type	result		result TYPE written at the function header (named-result row)
+SITES	331	l2_frontend_values.lm2	235	lm_compiler_ret_code_of_formal	type	result		result TYPE written at the function header (named-result row)
+SITES	332	l2_frontend_values.lm2	811	lm_compiler_emit_foreign_return	type	result		result TYPE written at the function header (named-result row)
+SITES	333	l2_frontend_values.lm2	972	lm_compiler_ret_uns	type	result		result TYPE written at the function header (named-result row)
+SITES	334	l2_frontend_values.lm2	1065	lm_compiler_colon_ret_ty	type	result		result TYPE written at the function header (named-result row)
+SITES	335	l2_frontend_values.lm2	1192	lm_compiler_ret_ft	type	result		result TYPE written at the function header (named-result row)
+SITES	336	l2_frontend_values.lm2	2400	lm_compiler_sig_ret	type	result		result TYPE written at the function header (named-result row)
+SITES	337	l2_frontend_values.lm2	2858	lm_compiler_mad_is_return	type	result		result TYPE written at the function header (named-result row)
+SITES	338	l2_frontend_values.lm2	2878	lm_compiler_mad_trailer_return	type	result		result TYPE written at the function header (named-result row)
+SITES	339	l2_frontend_values.lm2	3108	lm_compiler_ret_cell_ty	type	result		result TYPE written at the function header (named-result row)
+SITES	340	l2_frontend_views.lm2	77	lm_compiler_ret_tr	type	result		result TYPE written at the function header (named-result row)
+SITES	341	p0_parser.lm2	608	lm_p0_return_closes_declaration	type	result		result TYPE written at the function header (named-result row)
+SITES	342	p0_parser.lm2	7367	lm_p0_probe_returned_open	type	result		result TYPE written at the function header (named-result row)
+FIELD	NR14	l2_frontend_core.lm2	16193	lm_compiler_t7_take_sig	value	formal		args field: the formal list of the signature
+FIELD	NR14	l2_frontend_core.lm2	16194	lm_compiler_t7_take_sig	type	result		result field of the signature (the field after the args)
+FIELD	NR14	l2_frontend_core.lm2	16195	lm_compiler_t7_take_sig	value	result		result field has a value and an atom
+FIELD	NR14	l2_frontend_core.lm2	16197	lm_compiler_t7_take_sig	type	result		result atom passed to the result word reader
+FIELD	NR33	l2_frontend_lower.lm2	9470	lm_compiler_cproto_type_ft	head	const group		written TYPE has the const head
+FIELD	NR33	l2_frontend_lower.lm2	9472	lm_compiler_cproto_type_ft	type	const group		operand of the const group in the written TYPE
+FIELD	NR33	l2_frontend_lower.lm2	9477	lm_compiler_cproto_type_ft	value	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	written node is not null (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9480	lm_compiler_cproto_type_ft	name	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	written TYPE is an atom: its word (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9482	lm_compiler_cproto_type_ft	head	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	written TYPE is a frame with a head and a body (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9484	lm_compiler_cproto_type_ft	count	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	mark depth of the written TYPE (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9486	lm_compiler_cproto_type_ft	type	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	head word of a depth-0 written TYPE (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9488	lm_compiler_cproto_type_ft	type	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	first field after the marks: the TYPE word (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9489	lm_compiler_cproto_type_ft	type	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	first field is an atom (formal or result)
+FIELD	NR33	l2_frontend_lower.lm2	9491	lm_compiler_cproto_type_ft	name	by caller	result: lower 9535 (cproto_decl_read); formal: lower 9547	atom word of the written TYPE (formal or result)
+FIELD	NR34	l2_frontend_lower.lm2	9534	lm_compiler_cproto_decl_read	type	result		result node after the parameter group
+FIELD	NR34	l2_frontend_lower.lm2	9535	lm_compiler_cproto_decl_read	type	result		result node passed to the written-type reader
+FIELD	NR39	l2_frontend_lower.lm2	15659	lm_compiler_mad_held_ret_ty	type	result		held header's result atom passed to the result word reader
+FIELD	NR42	l2_frontend_types.lm2	546	lm_compiler_ret_type_word	value	result		result word and output are present (not null)
+FIELD	NR42	l2_frontend_types.lm2	549	lm_compiler_ret_type_word	head	result		result word is int at depth 0
+FIELD	NR42	l2_frontend_types.lm2	552	lm_compiler_ret_type_word	head	result		result word is char at depth 0
+FIELD	NR42	l2_frontend_types.lm2	555	lm_compiler_ret_type_word	head	result		result word is size_t at depth 0
+FIELD	NR42	l2_frontend_types.lm2	558	lm_compiler_ret_type_word	head	result		result word is unsigned at depth 0
+FIELD	NR42	l2_frontend_types.lm2	561	lm_compiler_ret_type_word	head	result		result word is ulong at depth 0
+FIELD	NR42	l2_frontend_types.lm2	564	lm_compiler_ret_type_word	head	result		result word is void at depth 0
+FIELD	NR42	l2_frontend_types.lm2	567	lm_compiler_ret_type_word	name	result		result word names a declared Structure
+FIELD	NR42	l2_frontend_types.lm2	573	lm_compiler_ret_type_word	type	result		result word is a by-value foreign TYPE
+FIELD	NR42	l2_frontend_types.lm2	577	lm_compiler_ret_type_word	head	result		result word is char with one mark
+FIELD	NR42	l2_frontend_types.lm2	580	lm_compiler_ret_type_word	head	result		result word is char with one mark and const
+FIELD	NR42	l2_frontend_types.lm2	583	lm_compiler_ret_type_word	head	result		result word is void with one mark
+FIELD	NR42	l2_frontend_types.lm2	586	lm_compiler_ret_type_word	head	result		result word is char with two marks
+FIELD	NR42	l2_frontend_types.lm2	589	lm_compiler_ret_type_word	type	result		result word resolved as a TYPE atom

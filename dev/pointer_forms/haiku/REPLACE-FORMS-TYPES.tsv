@@ -8,19 +8,14 @@ Bare	declaration head T: name in the L2 sources (capitalised or c.X)
 BatchBPoint	declaration head T: name in the L2 sources (capitalised or c.X)
 Boolean	primitive.lm2 profile row
 Box	declaration head T: name in the L2 sources (capitalised or c.X)
-CPoint	declaration head T: name in the L2 sources (capitalised or c.X)
 Copied	declaration head T: name in the L2 sources (capitalised or c.X)
 Copy	declaration head T: name in the L2 sources (capitalised or c.X)
 CopyNear	declaration head T: name in the L2 sources (capitalised or c.X)
 D	declaration head T: name in the L2 sources (capitalised or c.X)
-DeepRead	declaration head T: name in the L2 sources (capitalised or c.X)
 E	declaration head T: name in the L2 sources (capitalised or c.X)
-ECallback	declaration head T: name in the L2 sources (capitalised or c.X)
 Equatable	declaration head T: name in the L2 sources (capitalised or c.X)
 Extra	declaration head T: name in the L2 sources (capitalised or c.X)
-FCallback	declaration head T: name in the L2 sources (capitalised or c.X)
 FILE	primitive.lm2 profile row
-First	declaration head T: name in the L2 sources (capitalised or c.X)
 HelloConfig	declaration head T: name in the L2 sources (capitalised or c.X)
 Holder	declaration head T: name in the L2 sources (capitalised or c.X)
 Inner	declaration head T: name in the L2 sources (capitalised or c.X)
@@ -30,7 +25,6 @@ L2TestAllocFn	declaration head T: name in the L2 sources (capitalised or c.X)
 L2TestPair	declaration head T: name in the L2 sources (capitalised or c.X)
 L2TestTickFn	declaration head T: name in the L2 sources (capitalised or c.X)
 Lacks	declaration head T: name in the L2 sources (capitalised or c.X)
-Leaf	declaration head T: name in the L2 sources (capitalised or c.X)
 Left	declaration head T: name in the L2 sources (capitalised or c.X)
 LmBranch	declaration head T: name in the L2 sources (capitalised or c.X)
 LmMessageThread	declaration head T: name in the L2 sources (capitalised or c.X)
@@ -114,12 +108,9 @@ LmxWalkFrame	kernel header struct: l2src/lmx_walk.h.lm1
 LmxWalkValue	postfix type in the kernel L2 sources
 LmxWalkWork	kernel header struct: l2src/lmx_walk.h.lm1
 LongLetter	declaration head T: name in the L2 sources (capitalised or c.X)
-M	declaration head T: name in the L2 sources (capitalised or c.X)
 MainLetter	declaration head T: name in the L2 sources (capitalised or c.X)
 Mid	declaration head T: name in the L2 sources (capitalised or c.X)
 Middle	declaration head T: name in the L2 sources (capitalised or c.X)
-Near	declaration head T: name in the L2 sources (capitalised or c.X)
-Need	declaration head T: name in the L2 sources (capitalised or c.X)
 NoSuchModel	declaration head T: name in the L2 sources (capitalised or c.X)
 Nope	declaration head T: name in the L2 sources (capitalised or c.X)
 OccCopy	declaration head T: name in the L2 sources (capitalised or c.X)
@@ -128,33 +119,25 @@ Outer	declaration head T: name in the L2 sources (capitalised or c.X)
 P	declaration head T: name in the L2 sources (capitalised or c.X)
 Pair	declaration head T: name in the L2 sources (capitalised or c.X)
 Part	declaration head T: name in the L2 sources (capitalised or c.X)
-Places	declaration head T: name in the L2 sources (capitalised or c.X)
 Plain	declaration head T: name in the L2 sources (capitalised or c.X)
 Point	declaration head T: name in the L2 sources (capitalised or c.X)
 ProbeReal	declaration head T: name in the L2 sources (capitalised or c.X)
 Pt	declaration head T: name in the L2 sources (capitalised or c.X)
 Q	declaration head T: name in the L2 sources (capitalised or c.X)
 R	declaration head T: name in the L2 sources (capitalised or c.X)
-R1	declaration head T: name in the L2 sources (capitalised or c.X)
-R2	declaration head T: name in the L2 sources (capitalised or c.X)
-R3	declaration head T: name in the L2 sources (capitalised or c.X)
 Req	declaration head T: name in the L2 sources (capitalised or c.X)
 Rich	declaration head T: name in the L2 sources (capitalised or c.X)
 Right	declaration head T: name in the L2 sources (capitalised or c.X)
 S	declaration head T: name in the L2 sources (capitalised or c.X)
 Shape	declaration head T: name in the L2 sources (capitalised or c.X)
 Size	declaration head T: name in the L2 sources (capitalised or c.X)
-Struct	declaration head T: name in the L2 sources (capitalised or c.X)
 Struct1	declaration head T: name in the L2 sources (capitalised or c.X)
 Struct2	declaration head T: name in the L2 sources (capitalised or c.X)
 T	declaration head T: name in the L2 sources (capitalised or c.X)
 Thin	declaration head T: name in the L2 sources (capitalised or c.X)
-TopModel	declaration head T: name in the L2 sources (capitalised or c.X)
-UsedRoot	declaration head T: name in the L2 sources (capitalised or c.X)
 User	declaration head T: name in the L2 sources (capitalised or c.X)
 VoidArray	postfix type in the kernel L2 sources
 VoidDynamicArray	postfix type in the kernel L2 sources
-WholeUse	declaration head T: name in the L2 sources (capitalised or c.X)
 Wide	declaration head T: name in the L2 sources (capitalised or c.X)
 Z	declaration head T: name in the L2 sources (capitalised or c.X)
 Z2	declaration head T: name in the L2 sources (capitalised or c.X)
@@ -167,13 +150,14 @@ c.DWORD	declaration head T: name in the L2 sources (capitalised or c.X)
 c.DevEffective	declaration head T: name in the L2 sources (capitalised or c.X)
 c.DevHeap	declaration head T: name in the L2 sources (capitalised or c.X)
 c.DevIndex	declaration head T: name in the L2 sources (capitalised or c.X)
-c.DevJson	declaration head T: name in the L2 sources (capitalised or c.X)
-c.DevMember	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevJson	c.X word in a type position in the L2 sources (Opus (8))
+c.DevMember	c.X word in a type position in the L2 sources (Opus (8))
 c.DevMemory	declaration head T: name in the L2 sources (capitalised or c.X)
 c.DevRun	declaration head T: name in the L2 sources (capitalised or c.X)
-c.DevSection	declaration head T: name in the L2 sources (capitalised or c.X)
+c.DevSection	c.X word in a type position in the L2 sources (Opus (8))
 c.FILE	postfix type in the kernel L2 sources
 c.Foo	declaration head T: name in the L2 sources (capitalised or c.X)
+c.INVALID_HANDLE_VALUE	c.X word in a type position in the L2 sources (Opus (8))
 c.JOBOBJECT_BASIC_ACCOUNTING_INFORMATION	declaration head T: name in the L2 sources (capitalised or c.X)
 c.L2Address	declaration head c.X in the kernel L2 sources
 c.L2AdmissionPlan	declaration head c.X in the kernel L2 sources
@@ -182,6 +166,7 @@ c.L2ApplicationActuals	postfix type in the kernel L2 sources
 c.L2ApplicationSite	postfix type in the kernel L2 sources
 c.L2ArrayPlace	postfix type in the kernel L2 sources
 c.L2CallBodySite	postfix type in the kernel L2 sources
+c.L2CallOp	c.X word in a type position in the L2 sources (Opus (8))
 c.L2ConstructionTemp	postfix type in the kernel L2 sources
 c.L2ConsumerCallUse	postfix type in the kernel L2 sources
 c.L2D105Catalog	postfix type in the kernel L2 sources
@@ -190,8 +175,8 @@ c.L2D105Plan	postfix type in the kernel L2 sources
 c.L2D105Step	postfix type in the kernel L2 sources
 c.L2D105StepDynamicArray	postfix type in the kernel L2 sources
 c.L2Declaration	postfix type in the kernel L2 sources
-c.L2DispatchPair	declaration head T: name in the L2 sources (capitalised or c.X)
 c.L2ExpressionSite	postfix type in the kernel L2 sources
+c.L2ForeignPair	c.X word in a type position in the L2 sources (Opus (8))
 c.L2FrontendScratchChar1024	declaration head c.X in the kernel L2 sources
 c.L2FrontendScratchChar1100	declaration head c.X in the kernel L2 sources
 c.L2FrontendScratchChar128	declaration head c.X in the kernel L2 sources
@@ -230,6 +215,9 @@ c.L2SourceField	postfix type in the kernel L2 sources
 c.L2SourcePlanState	postfix type in the kernel L2 sources
 c.L2SourceSite	postfix type in the kernel L2 sources
 c.L2StructCallPlan	postfix type in the kernel L2 sources
+c.L2TestAllocVTable	c.X word in a type position in the L2 sources (Opus (8))
+c.L2TestOp	c.X word in a type position in the L2 sources (Opus (8))
+c.L2Tm	c.X word in a type position in the L2 sources (Opus (8))
 c.L2Tx	postfix type in the kernel L2 sources
 c.L2TypeContract	postfix type in the kernel L2 sources
 c.L2UsePlanEdge	postfix type in the kernel L2 sources
@@ -250,6 +238,7 @@ c.LmOwnDestroyFields	declaration head c.X in the kernel L2 sources
 c.LmOwnPtrStack	postfix type in the kernel L2 sources
 c.LmP0BoundaryProbe	postfix type in the kernel L2 sources
 c.LmP0BoundaryRow	declaration head c.X in the kernel L2 sources
+c.LmP0DashFenceStatus	c.X word in a type position in the L2 sources (Opus (8))
 c.LmP0Diagnostic	postfix type in the kernel L2 sources
 c.LmP0DisabledScan	postfix type in the kernel L2 sources
 c.LmP0DisabledState	postfix type in the kernel L2 sources
@@ -297,6 +286,7 @@ c.LmxCopyMap	postfix type in the kernel L2 sources
 c.LmxCopyStack	postfix type in the kernel L2 sources
 c.LmxDec	c.X door type of a kernel header struct
 c.LmxDecCtx	c.X door type of a kernel header struct
+c.LmxEntry	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxExecutionRoots	postfix type in the kernel L2 sources
 c.LmxFsDirent	declaration head T: name in the L2 sources (capitalised or c.X)
 c.LmxFsStat	declaration head T: name in the L2 sources (capitalised or c.X)
@@ -325,8 +315,14 @@ c.LmxImplTemplate	postfix type in the kernel L2 sources
 c.LmxImplUses	postfix type in the kernel L2 sources
 c.LmxImplementsFrame	declaration head c.X in the kernel L2 sources
 c.LmxManager	postfix type in the kernel L2 sources
+c.LmxManagerAdd	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxManagerApi	postfix type in the kernel L2 sources
+c.LmxManagerCount	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxManagerInit	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxManagerRemove	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxManagerRound	declaration head c.X in the kernel L2 sources
+c.LmxManagerStep	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxManagerTake	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxManagerThread	c.X door type of a kernel header struct
 c.LmxManagerWork	declaration head c.X in the kernel L2 sources
 c.LmxMergePair	postfix type in the kernel L2 sources
@@ -343,12 +339,16 @@ c.LmxPool	postfix type in the kernel L2 sources
 c.LmxPosixDeadline	c.X door type of a kernel header struct
 c.LmxPosixLane	c.X door type of a kernel header struct
 c.LmxPost	postfix type in the kernel L2 sources
+c.LmxPostAccept	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxPostApi	postfix type in the kernel L2 sources
+c.LmxPostClose	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxPostCount	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxPostCursor	postfix type in the kernel L2 sources
 c.LmxPostInboxSlot	postfix type in the kernel L2 sources
 c.LmxPostInboxSlotArray	postfix type in the kernel L2 sources
 c.LmxPostInboxSlotDynamicArray	postfix type in the kernel L2 sources
 c.LmxPostLink	postfix type in the kernel L2 sources
+c.LmxPostTake	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxPrimitive	postfix type in the kernel L2 sources
 c.LmxPrimitiveEntry	declaration head c.X in the kernel L2 sources
 c.LmxProcessDeadline	declaration head c.X in the kernel L2 sources
@@ -372,6 +372,11 @@ c.LmxRootSettings	declaration head c.X in the kernel L2 sources
 c.LmxScalarABI	postfix type in the kernel L2 sources
 c.LmxScalarIntegerMagnitude	declaration head c.X in the kernel L2 sources
 c.LmxScalarMagnitude	postfix type in the kernel L2 sources
+c.LmxScalarType10	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxScalarType26	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxScalarType31	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxScalarType8	c.X word in a type position in the L2 sources (Opus (8))
+c.LmxScalarType9	c.X word in a type position in the L2 sources (Opus (8))
 c.LmxSchedule	postfix type in the kernel L2 sources
 c.LmxScratch	postfix type in the kernel L2 sources
 c.LmxScratchMark	postfix type in the kernel L2 sources
@@ -396,21 +401,24 @@ c.LmxWalkPlace	postfix type in the kernel L2 sources
 c.LmxWalkReceiving	postfix type in the kernel L2 sources
 c.LmxWalkValue	postfix type in the kernel L2 sources
 c.LmxWalkWork	declaration head c.X in the kernel L2 sources
-c.LmxWin32ThreadStart	declaration head T: name in the L2 sources (capitalised or c.X)
-c.Member139Table	declaration head T: name in the L2 sources (capitalised or c.X)
-c.PInner	declaration head T: name in the L2 sources (capitalised or c.X)
-c.PNode	declaration head T: name in the L2 sources (capitalised or c.X)
+c.LmxWin32ThreadStart	c.X word in a type position in the L2 sources (Opus (8))
 c.PROCESS_INFORMATION	declaration head T: name in the L2 sources (capitalised or c.X)
-c.PText	declaration head T: name in the L2 sources (capitalised or c.X)
-c.Root136Record	declaration head T: name in the L2 sources (capitalised or c.X)
 c.SECURITY_ATTRIBUTES	declaration head T: name in the L2 sources (capitalised or c.X)
 c.STARTUPINFOW	declaration head T: name in the L2 sources (capitalised or c.X)
 c.VoidArray	postfix type in the kernel L2 sources
 c.VoidDynamicArray	postfix type in the kernel L2 sources
 c.WCHAR	declaration head T: name in the L2 sources (capitalised or c.X)
 c.WIN32_FIND_DATAW	declaration head T: name in the L2 sources (capitalised or c.X)
+c._Bool	c.X word in a type position in the L2 sources (Opus (8))
 c.char	sizeof type in the kernel L2 sources
+c.double	c.X word in a type position in the L2 sources (Opus (8))
 c.int	sizeof type in the kernel L2 sources
+c.int8_t	c.X word in a type position in the L2 sources (Opus (8))
+c.l2_out	c.X word in a type position in the L2 sources (Opus (8))
+c.lmx_primitive_profile_c_names	c.X word in a type position in the L2 sources (Opus (8))
+c.lmx_primitive_profile_cells	c.X word in a type position in the L2 sources (Opus (8))
+c.lmx_primitive_profile_column_names	c.X word in a type position in the L2 sources (Opus (8))
+c.lmx_primitive_profile_names	c.X word in a type position in the L2 sources (Opus (8))
 c.long	declaration head c.X in the kernel L2 sources
 c.size_t	sizeof type in the kernel L2 sources
 c.uchar	postfix type in the kernel L2 sources
@@ -449,7 +457,8 @@ ushort	primitive.lm2 profile row
 Model	role: TYPE_DECLARATION_FORMS section 3: "@: model Model", Model supplies the target
 Resource	role: TYPE_DECLARATION_FORMS section 3: "@: resource Resource", Resource supplies the target
 value	role: design section 3: "@: name value" is kept
-c.CloseHandle	REMOVED: the in-scope sources call it as a function, so it is not a type (Opus (d))
+InA	per-file decision (Opus (c)) in l2src/tests/unit_walk_d105_nested.lm2
+InB	per-file decision (Opus (c)) in l2src/tests/unit_walk_d105_nested.lm2
 Callables	per-file decision (Opus (c)) in selfbuild/tests/dyn/callable_place_fields.lm2
 S1	per-file decision (Opus (c)) in selfbuild/tests/dyn/code_write_words.lm2
 LinkCode	per-file decision (Opus (c)) in selfbuild/tests/dyn/held_structure_places.lm2
@@ -461,14 +470,20 @@ WritesC	per-file decision (Opus (c)) in selfbuild/tests/dyn/immutable_reached_wr
 WritesSlot	per-file decision (Opus (c)) in selfbuild/tests/dyn/immutable_reached_write.lm2
 Far	per-file decision (Opus (c)) in selfbuild/tests/dyn/map_chain.lm2
 I	per-file decision (Opus (c)) in selfbuild/tests/dyn/map_chain.lm2
+Near	per-file decision (Opus (c)) in selfbuild/tests/dyn/map_chain.lm2
+First	per-file decision (Opus (c)) in selfbuild/tests/dyn/place_map.lm2
+Near	per-file decision (Opus (c)) in selfbuild/tests/dyn/place_map.lm2
 Branch	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 Empty	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 HeldTwo	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
+M	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 N	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 Note1	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 Note2	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
 ReqNested	per-file decision (Opus (c)) in selfbuild/tests/dyn/source_occurrences.lm2
+First	per-file decision (Opus (c)) in selfbuild/tests/dyn/split_selected_code.lm2
 Second	per-file decision (Opus (c)) in selfbuild/tests/dyn/split_selected_code.lm2
+First	per-file decision (Opus (c)) in selfbuild/tests/dyn/struct_call_selected.lm2
 Second	per-file decision (Opus (c)) in selfbuild/tests/dyn/struct_call_selected.lm2
 BoxFormal	per-file decision (Opus (c)) in selfbuild/tests/dyn/structure_path_write.lm2
 Empty	per-file decision (Opus (c)) in selfbuild/tests/dyn/structure_path_write.lm2
@@ -511,83 +526,24 @@ Any	per-file decision (Opus (c)) in selfbuild/tests/graph/declarg_same_name_then
 Any	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_both_readings.lm2
 C	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_c02.lm3
 C	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_c03.lm3
+M	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_g04.lm3
+M	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t02.lm3
+M	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t04.lm3
 M1	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t05.lm3
 M1	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t06.lm3
+M	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t08.lm3
+M	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t09.lm3
+M	per-file decision (Opus (c)) in selfbuild/tests/graph/declsel_t10.lm3
 Target	per-file decision (Opus (c)) in selfbuild/tests/graph/deferred_numeric_type_refused.lm3
-Missing	per-file decision (Opus (c)) in selfbuild/tests/graph/deferred_reference_places.lm3
 Target	per-file decision (Opus (c)) in selfbuild/tests/graph/deferred_reference_places.lm3
-Missing	per-file decision (Opus (c)) in selfbuild/tests/graph/deferred_reference_read_refused.lm3
 Observed	per-file decision (Opus (c)) in selfbuild/tests/graph/frame_computed_description.lm3
 Flat	per-file decision (Opus (c)) in selfbuild/tests/graph/nested_expressions.lm3
-Missing	per-file decision (Opus (c)) in selfbuild/tests/graph/physical_reference_int_refused.lm3
 Add	per-file decision (Opus (c)) in selfbuild/tests/graph/place_reference_launch.lm3
-Missing	per-file decision (Opus (c)) in selfbuild/tests/graph/received_structure_values.lm3
 Any	per-file decision (Opus (c)) in selfbuild/tests/graph/receiving_group_roles.lm2
 Fielded	per-file decision (Opus (c)) in selfbuild/tests/graph/receiving_group_roles.lm2
 Node	per-file decision (Opus (c)) in selfbuild/tests/lib/lib_m.lm2
+Leaf	per-file decision (Opus (c)) in selfbuild/tests/lib/lib_owner.lm2
 LibA	per-file decision (Opus (c)) in selfbuild/tests/lib/lib_owner.lm2
 LibB	per-file decision (Opus (c)) in selfbuild/tests/lib/lib_owner.lm2
 LibC	per-file decision (Opus (c)) in selfbuild/tests/lib/lib_owner.lm2
 LibM	per-file decision (Opus (c)) in selfbuild/tests/lib/lib_owner.lm2
-AltRead	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-FullRead	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-Inner2	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-NullBox	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-RefHolder	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-TwoRead	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-structure_slot_write.lm2
-Formed	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2
-Has	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2
-OccModel	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2
-OccNothing	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2
-OccRead	per-file decision (Opus (c)) in steps/witnesses/colon-migrate-fixtures-20261111/records/probes/m8m-written_form.lm2
-LibA	per-file decision (Opus (c)) in steps/witnesses/fix175-20261023/probes/bad_provider.lm2
-LibD	per-file decision (Opus (c)) in steps/witnesses/fix175-20261023/probes/probe_owner.lm2
-LibR	per-file decision (Opus (c)) in steps/witnesses/fix175-20261023/probes/probe_owner.lm2
-LibD	per-file decision (Opus (c)) in steps/witnesses/fix175-20261023/probes/probe_owner_d.lm2
-Node	per-file decision (Opus (c)) in steps/witnesses/fix177-20261023/callable-neg-01/lib_m_calls_f.lm2
-Second	per-file decision (Opus (c)) in steps/witnesses/fix264-20261103/records/probe-split_selected_code.lm2
-Inner2	per-file decision (Opus (c)) in steps/witnesses/fix275-20261103/records/cold-tp137/tests/dyn/probe275_f7.lm2
-Far	per-file decision (Opus (c)) in steps/witnesses/fix276-20261104/records/cold-tp138/tests/dyn/p276j_chain.lm2
-I	per-file decision (Opus (c)) in steps/witnesses/fix276-20261104/records/cold-tp138/tests/dyn/p276j_chain.lm2
-Empty	per-file decision (Opus (c)) in steps/witnesses/fix278-20261104/records/cold-tp140/tests/dyn/p278k_s_index2.lm2
-Has	per-file decision (Opus (c)) in steps/witnesses/fix278-20261104/records/cold-tp140/tests/dyn/p278n_nested_bodies.lm2
-Two	per-file decision (Opus (c)) in steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279b_free2.lm2
-Two	per-file decision (Opus (c)) in steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279k_model2.lm2
-Two	per-file decision (Opus (c)) in steps/witnesses/fix279-20261104/records/cold-tp140/tests/dyn/p279k_model_full.lm2
-AltRead	per-file decision (Opus (c)) in steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280b_nested.lm2
-FullRead	per-file decision (Opus (c)) in steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280d_full.lm2
-NullBox	per-file decision (Opus (c)) in steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280f_nullcall.lm2
-BelowD	per-file decision (Opus (c)) in steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280h_below.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280i_refstatic.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix280-20261104/records/cold-tp140/tests/dyn/p280j_reffree.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281a_letter.lm2
-OnlyQ	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281b_forms.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281b_forms.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281d_stages.lm2
-RefHolder	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281d_stages.lm2
-Alt	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281e_local.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281f_ref_local.lm2
-RefHolder	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281f_ref_local.lm2
-RefBox	per-file decision (Opus (c)) in steps/witnesses/fix281-20261104/records/cold-tp140/tests/dyn/p281g_refstatic.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ak_im_own.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283am_im_own_slot.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ap_own_slot_plain.lm2
-Data	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ar_im_own_char.lm2
-WritesChar	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ar_im_own_char.lm2
-Data	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283as_im_own_catch.lm2
-WritesCatch	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283as_im_own_catch.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283at_im_own_slot_var.lm2
-Takes	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283au_im_catch_param.lm2
-Takes	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283av_catch_param_plain.lm2
-Takes	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283aw_im_catch_free.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ax_own_slot_var_plain.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283ay_im_own_slot_top.lm2
-Code	per-file decision (Opus (c)) in steps/witnesses/fix283-20261105/records/cold-tp140/tests/dyn/p283az_own_slot_top_plain.lm2
-Empty	per-file decision (Opus (c)) in steps/witnesses/m8-structure-values-20261113/structure-fields-program.lm2
-Reader	per-file decision (Opus (c)) in steps/witnesses/m8-structure-values-20261113/structure-fields-program.lm2
-F	per-file decision (Opus (c)) in steps/witnesses/used-scope-20261020/declared-result-model98.lm2
-ModelA	per-file decision (Opus (c)) in steps/witnesses/used-scope-20261020/hidden-order.lm2
-ModelB	per-file decision (Opus (c)) in steps/witnesses/used-scope-20261020/hidden-order.lm2
-Short	per-file decision (Opus (c)) in steps/witnesses/used-scope-20261020/receiving-hidden-synthetic-used-views.lm2
-Long	per-file decision (Opus (c)) in steps/witnesses/used-scope-20261020/receiving165-letter-asserted.lm2

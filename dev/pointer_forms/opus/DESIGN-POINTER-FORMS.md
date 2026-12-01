@@ -12,6 +12,37 @@ Evidence:
 - the inventories: `dev/pointer_forms/helper/INVENTORY-A.*` for documents, plan, tools and dev, and haiku's
   `INVENTORY-B.*` for sources and tests.
 
+## 0. Anchor: plan section 29.9 (an open item, not new work)
+
+This step continues next_core_tasks_v3.md section 29.9, "Перенос объявлений на префиксные типы"
+(:1499-1539, the author's clarification of 26 Nov).
+- On 26 Nov it was the plan's first task (b734d0bda): prefixes in every TYPE position, then a mechanical migration of
+  sources, examples and tests.
+- 84e8b80bf (29 Nov, [codex]) replaced that text with the structural-call task and moved the mass migration after it.
+  Nobody came back to it.
+- So the calls, the physical write and the leaf writer were written in the old forms.
+
+The record of this step goes into the plan at 29.9, not into a new section.
+
+Built on what is in main (Fable, 1 Dec). The coder's prefix work stays in place. A second reader of the prefix chain
+beside it would be a defect: one parser everywhere.
+- P0: `lm_p0_append_prefix_group`, `lm_p0_type_base_follows` (9989b84b7, 93c219aba).
+- The type table: `lmx_types_composed_row` (c4908699e).
+- Prefix operands as expressions: a37c99a03.
+- Sonnet's design (dev/pointer_forms/sonnet/DESIGN-TYPE-CONSUMER.md) names, for each of these, what it lacks.
+- haiku is checking whether the build2 cleanup of 29 Nov removed unpublished parts of the coder's work. If an
+  implementation of a refused form is found, phase A reuses it.
+
+Item by item, what is recorded against what is observed today (programs in `forms/`, controls in
+dev/pointer_forms/sonnet/controls/):
+
+| 29.9 item | Recorded | Today |
+|---|---|---|
+| P0: boundaries `[E]T`, `[](N)T`, `@(N)T`, base group, compact declaration; `@T` in TYPE vs VALUE; parse → print → parse | P0 accepted in 93c219aba: six forms, `[][]@@@`, 477 parser checks | the graph route reads `[N]T` (C08 accepted). The module route reads `[4]int: a` as a name glued to an index (M06, M07, M09): its per-place lowering, `lm_p0_lower_types_slot` (p0_parser.lm2:7951-7984, steps 23.6-23.7, made for the postfix notation), not P0 |
+| Builder, normalizer, L2 lowering, print: prefix composition | the graph accepts the six forms. `[](2)@(3)` = `[][]@@@` is one TypeRef. `@(N)int` = `@@int` is one TypeRef (standalone TYPE and a declaration without an initializer). The old L2 path, sizeof included, "remains a separate task" | the graph refuses `@[`… heads (C04, C12, C14, D07: build 2), `[]@[]int` (C10), a typed reference with a value (C15, L07, `@int: p @i`), `@size_t:` (L05), `@@:` (L06), `@Model:` and `[]Model:` (T01, T03, T05, T06, C09, L03, L04). The module route refuses `@T` as a result, in sizeof and in a type group. Root cause: the type table keys (base, depth, axes) with base NONE/INT/CHAR only |
+| Controls `[]@T`, `@[]T`, `Lib\T` in both chains, dynamic counter, zero axis, `[]@`, universal `@: name` / `[]: name` | `address_array_type_refs.lm3`, `pointer_type_expression.lm3` | `[]@int`, `[]@` and the dynamic counters are accepted. `@[]T` is refused. `Lib\T` and a zero axis have no control yet: Sonnet adds them to A4 |
+| Migration of sources by stages P0/L3, L2, L1; derived examples regenerated | not marked done | not done. Inventory B: 78,673 withdrawn pointer occurrences in L2 sources and tests, 45 in L1. Inventory A: 9,733 document rows, 5,515 of them in a HISTORY catalogue |
+
 ## 1. What is accepted today
 
 L2 module translator (p0 lowering, `lm_p0_lower_types`):

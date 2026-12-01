@@ -193,11 +193,11 @@ fn: gv_native (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: ou
         return: 154
     scalar_input := inputs + 4U
     collected := c.lmx_graph_get(c.lmx_graph_method_data(g, collect), 0U)
-    if: c.lmx_graph_kind(g, collected) != 1
+    if: c.lmx_graph_kind(g, collected) != 10
         return: 154
-    collected_before := c.lmx_int_value_known(collected)
+    collected_before := gv_read(g, collected)
     status := c.lmx_graph_eval_record(g, code, immutable_word, @ direct)
-    if: status != 0 || gv_check_metadata(arena, @ direct, 4U) != 0 || c.memcmp((cast: (const: @: void) (@ direct)), (cast: (const: @: void) scalar_input), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_int_value_known(collected) != collected_before
+    if: status != 0 || gv_check_metadata(arena, @ direct, 4U) != 0 || c.memcmp((cast: (const: @: void) (@ direct)), (cast: (const: @: void) scalar_input), c.sizeof(c.LmxWalkValue)) != 0 || gv_read(g, collected) != collected_before
         return: 155
     # The child receives no actuals. Its body calls Collect (the physical companions lose their edges, then a sweep
     # runs) and reads the free name immutable for the first time after it. A free name is resolved at its first
@@ -210,7 +210,7 @@ fn: gv_native (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: ou
     c.lmx_execution_roots_push(arena, @ saved_roots, (cast: (@: void) (@ direct)), 1U, 0, 0U, 0, 0)
     status := c.lmx_graph_invoke_values(g, free_echo, 0, 0U, 0, @ captured)
     c.lmx_execution_roots_restore(arena, roots_before)
-    if: status != 0 || gv_check_metadata(arena, @ captured, 4U) != 0 || c.memcmp((cast: (const: @: void) (@ captured)), (cast: (const: @: void) (@ direct)), c.sizeof(c.LmxWalkValue)) != 0 || gv_check_inputs(arena, inputs, refs, nargs) != 0 || c.lmx_int_value_known(collected) != collected_before + 1 || arena\activation != (cast: (@: void) active) || active\frame != 0
+    if: status != 0 || gv_check_metadata(arena, @ captured, 4U) != 0 || c.memcmp((cast: (const: @: void) (@ captured)), (cast: (const: @: void) (@ direct)), c.sizeof(c.LmxWalkValue)) != 0 || gv_check_inputs(arena, inputs, refs, nargs) != 0 || gv_read(g, collected) != collected_before + 1 || arena\activation != (cast: (@: void) active) || active\frame != 0
         return: 156
     c.free(projected_refs)
     c.free(projected)
@@ -306,10 +306,9 @@ fn: gv_pending_value (@: g c.LmxGraph; @: root c.Lmx) int
     roots_before := c.lmx_execution_roots_mark(g\arena)
     c.lmx_execution_roots_push(g\arena, @ code_roots, 0, 0U, codes, 4U, (cast: (@: void) root), 0)
     status := c.lmx_graph_invoke_values(g, caller, 0, 0U, 0, value)
-    # Use runs `data\used := data\used + 1`. An explicit path write replaces the graph fragment of the field (the book,
-    # #frame-and-graph-assignment): a new int cell stands in slot 2 of use_data, and the C variable used keeps the old
-    # cell. The count is read from the current slot; the old cell stays 0, so the write was not made in place.
-    if: status != 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_FOREIGN || value\type != c.LMX_TYPE_FOREIGN || value\scalar_abi != abi || gv_check_metadata(arena, value, 9U) != 0 || c.lmx_walk_value_scalar_storage(g\arena, value, c.LMX_TYPE_FOREIGN, abi) != c.LMX_WALK_OK || c.memcmp((cast: (const: @: void) value\ref), @ precise, abi\size) != 0 || gv_read(g, made) != 1 || gv_read(g, collected) != 1 || gv_read(g, c.lmx_graph_get(use_data, 2U)) != 1 || c.lmx_graph_get(use_data, 2U) = used || gv_read(g, used) != 0 || arena\activation != 0 || arena\execution_roots != @ code_roots
+    # Use runs `data\used := data\used + 1` in place: the leaf of the field takes the write, so slot 2 of use_data is
+    # still used, and its value is 1 (the book, #frame-and-graph-assignment: the write goes into the leaf).
+    if: status != 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_FOREIGN || value\type != c.LMX_TYPE_FOREIGN || value\scalar_abi != abi || gv_check_metadata(arena, value, 9U) != 0 || c.lmx_walk_value_scalar_storage(g\arena, value, c.LMX_TYPE_FOREIGN, abi) != c.LMX_WALK_OK || c.memcmp((cast: (const: @: void) value\ref), @ precise, abi\size) != 0 || gv_read(g, made) != 1 || gv_read(g, collected) != 1 || gv_read(g, c.lmx_graph_get(use_data, 2U)) != 1 || c.lmx_graph_get(use_data, 2U) != used || gv_read(g, used) != 1 || arena\activation != 0 || arena\execution_roots != @ code_roots
         c.fprintf(c.stderr, "graph call pending Value status=%d made=%d collected=%d used=%d old=%d\n", status, (cast: (int) gv_read(g, made)), (cast: (int) gv_read(g, collected)), (cast: (int) gv_read(g, c.lmx_graph_get(use_data, 2U))), (cast: (int) gv_read(g, used)))
         return: 174
     c.lmx_execution_roots_restore(g\arena, roots_before)

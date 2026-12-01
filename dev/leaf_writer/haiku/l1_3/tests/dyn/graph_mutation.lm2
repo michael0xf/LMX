@@ -242,15 +242,15 @@ fn: gm_mutation () int
         return: 1
     same_cell := c.lmx_graph_place_cell(g, fresh, 0U)
     status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, fresh, 0U)), 5)
-    fails := fails + gm_report("first-write-preserves-slot-pointer-cell-and-entry", (cast: (int) (status = 4 && c.lmx_graph_get_in(g, fresh, 0U) = uninit && gm_absent(g, uninit) != 0 && c.lmx_arena_pointer_void_read(uninit) = same_cell && c.lmx_graph_kind(g, same_cell) = 1 && (cast: (c.LmxEntry) c.lmx_native_entry(arena, fresh)) != 0 && c.lmx_native_descriptor(arena, fresh) = fresh_descriptor && c.lmx_graph_read_int(g, fresh, 0U, @ value) = 2)))
+    fails := fails + gm_report("first-write-preserves-slot-pointer-cell-and-entry", (cast: (int) (status = 4 && c.lmx_graph_get_in(g, fresh, 0U) = uninit && gm_absent(g, uninit) != 0 && same_cell = uninit && c.lmx_graph_kind(g, same_cell) = 10 && (cast: (c.LmxEntry) c.lmx_native_entry(arena, fresh)) != 0 && c.lmx_native_descriptor(arena, fresh) = fresh_descriptor && c.lmx_graph_read_int(g, fresh, 0U, @ value) = 2)))
     status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, fresh, 0U)), 7)
-    fails := fails + gm_report("later-write-preserves-slot-pointer-cell-and-entry", (cast: (int) (status = 4 && c.lmx_graph_get_in(g, fresh, 0U) = uninit && c.lmx_arena_pointer_void_read(uninit) = same_cell && (cast: (c.LmxEntry) c.lmx_native_entry(arena, fresh)) != 0 && c.lmx_native_descriptor(arena, fresh) = fresh_descriptor && c.lmx_graph_int_value(g, same_cell, @ value) != 0)))
+    fails := fails + gm_report("later-write-preserves-slot-pointer-cell-and-entry", (cast: (int) (status = 4 && c.lmx_graph_get_in(g, fresh, 0U) = uninit && same_cell = uninit && c.lmx_graph_kind(g, same_cell) = 10 && gm_absent(g, uninit) != 0 && (cast: (c.LmxEntry) c.lmx_native_entry(arena, fresh)) != 0 && c.lmx_native_descriptor(arena, fresh) = fresh_descriptor && c.lmx_graph_int_value(g, same_cell, @ value) != 0)))
     status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, a, 0U)), 9)
     fails := fails + gm_report("ordinary-data-write-preserves-both-entries", (cast: (int) (status = 0 && (cast: (c.LmxEntry) c.lmx_native_entry(arena, a)) != 0 && c.lmx_native_descriptor(arena, a) = a_descriptor && (cast: (c.LmxEntry) c.lmx_native_entry(arena, b)) != 0 && c.lmx_native_descriptor(arena, b) = b_descriptor && c.lmx_graph_read_int(g, b, 0U, @ value) = 0 && value = 9)))
     fails := fails + gm_report("preserved-entry-is-dispatched", (cast: (int) (c.lmx_graph_call(g, a) = 77)))
     status := c.lmx_graph_write_slot(g, expression, 1U, (cast: (@) (@ value)))
     fails := fails + gm_report("checked-slot-store-takes-a-foreign-address-and-keeps-entries", (cast: (int) (status = 0 && c.lmx_graph_get_in(g, expression, 1U) = (cast: (@) (@ value)) && (cast: (c.LmxEntry) c.lmx_native_entry(arena, a)) != 0 && c.lmx_native_descriptor(arena, a) = a_descriptor && (cast: (c.LmxEntry) c.lmx_native_entry(arena, b)) != 0 && c.lmx_native_descriptor(arena, b) = b_descriptor)))
-    status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, data, 0U)), 7)
+    status := c.lmx_int_store_known(c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, data, 0U)), 7)
     fails := fails + gm_report("literal-written-through-data-alias-keeps-native", (cast: (int) (status = 0 && (cast: (c.LmxEntry) c.lmx_native_entry(arena, a)) != 0 && c.lmx_native_descriptor(arena, a) = a_descriptor && (cast: (c.LmxEntry) c.lmx_native_entry(arena, b)) != 0 && c.lmx_native_descriptor(arena, b) = b_descriptor && (cast: (c.LmxEntry) c.lmx_native_entry(arena, fresh)) != 0 && c.lmx_native_descriptor(arena, fresh) = fresh_descriptor)))
     status := c.lmx_graph_call(g, a)
     fails := fails + gm_report("preserved-entry-is-dispatched-after-a-literal-write", (cast: (int) (status = 77 && c.lmx_graph_read_int(g, a, 0U, @ value) = 0 && value = 9)))
@@ -340,7 +340,7 @@ fn: gm_method () int
     if: status = 0
         status := c.lmx_graph_invoke(g, method, values, 2U, @ answer)
     fails := fails + gm_report("method-preserved-native-is-dispatched", (cast: (int) (status = 77)))
-    status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, product, 2U)), 20)
+    status := c.lmx_int_store_known(c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, product, 2U)), 20)
     fails := fails + gm_report("method-body-literal-keeps-entry", (cast: (int) (status = 0 && (cast: (c.LmxEntry) c.lmx_native_entry(arena, method)) != 0 && c.lmx_native_descriptor(arena, method) = method_descriptor)))
     status := c.lmx_graph_invoke(g, method, values, 2U, @ answer)
     fails := fails + gm_report("method-preserved-entry-is-dispatched-after-a-body-write", (cast: (int) (status = 77)))
@@ -363,7 +363,7 @@ fn: gm_method () int
     status := c.lmx_graph_admit(g, walker, 0U, (cast: (@) point), @ values[0])
     status := status + c.lmx_graph_admit(g, walker, 1U, c.lmx_graph_int(g, 1), @ values[1])
     if: status = 0
-        status := c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, product, 2U)), 20)
+        status := c.lmx_int_store_known(c.lmx_graph_binding_leaf(g, c.lmx_graph_get_in(g, product, 2U)), 20)
     if: status = 0
         status := c.lmx_graph_invoke(g, walker, values, 2U, @ answer)
     fails := fails + gm_report("walker-reads-the-written-literal", (cast: (int) (status = 0 && answer = 61)))
@@ -379,9 +379,9 @@ fn: gm_method () int
     return: (cast: (int) (fails != 0))
 end: gm_method
 
-# A path write replaces the fragment of the field and leaves another holder of the former fragment as it was (the
+# A reference path write replaces the fragment of the field and leaves another holder of the former fragment as it was (the
 # book, #frame-and-graph-assignment: «Replacing one cell's fragment does not implicitly replace the other cell's
-# fragment»): the int and the reference route, through the kernel's two path entries; Source and Holder hold the
+# fragment»): the int route writes the shared leaf in place (store_path_int: the leaf stays, and its other holder reads the new value), the reference route replaces the fragment, through the kernel's two path entries; Source and Holder hold the
 # same int cell x and the same reference cell p; Source's third field is an int place without a value.
 fn: gm_path_replace () int
     c.LmxArena@: arena (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
@@ -428,15 +428,15 @@ fn: gm_path_replace () int
     status := c.lmx_graph_store_path_int(g, source, 0U, 9)
     now := c.lmx_graph_get_in(g, source, 0U)
     value := 0
-    fails := fails + gm_report("int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != x && c.lmx_graph_int_value(g, now, @ value) = 0 && value = 9 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x))))
-    fails := fails + gm_report("int-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 0U) = x && c.lmx_graph_int_value(g, x, @ value) = 0 && value = 1)))
+    fails := fails + gm_report("int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now = x && c.lmx_graph_int_value(g, now, @ value) = 0 && value = 9 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x))))
+    fails := fails + gm_report("int-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 0U) = x && c.lmx_graph_int_value(g, x, @ value) = 0 && value = 9)))
     status := c.lmx_graph_store_path_reference(g, source, 1U, (cast: (@) second))
     now := c.lmx_graph_get_in(g, source, 1U)
     fails := fails + gm_report("reference-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != p && c.lmx_graph_target(g, now) = (cast: (@) second) && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
     fails := fails + gm_report("reference-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 1U) = p && c.lmx_graph_target(g, p) = (cast: (@) first))))
     status := c.lmx_graph_store_path_int(g, source, 2U, 4)
     now := c.lmx_graph_get_in(g, source, 2U)
-    fails := fails + gm_report("place-without-value-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != u && c.lmx_graph_kind(g, now) = 1 && c.lmx_graph_int_value(g, now, @ value) = 0 && value = 4 && c.lmx_graph_name_of(g, now) = c.lmx_graph_intern("u", 1U))))
+    fails := fails + gm_report("place-without-value-path-write-replaces-the-fragment", (cast: (int) (status = 4 && now = u && gm_absent(g, now) != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_intern("u", 1U))))
     # A field whose element is a profile-scalar value cell (the named cells of a merge result): a fresh cell of the
     # old cell's pool replaces the fragment; the other holder keeps the old cell and its value 3.
     if: c.lmx_graph_number(g, "3U", 2U, @ sc, @ n) != 2 || c.lmx_graph_number(g, "4U", 2U, @ four, @ n) != 2
@@ -450,11 +450,11 @@ fn: gm_path_replace () int
     fails := fails + gm_report("profile-scalar-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != sc && now != four && now != 0 && \pu = 4U && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, sc))))
     fails := fails + gm_report("profile-scalar-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 2U) = sc && \pv = 3U)))
     # The unchecked named path writes of native L2 take the receiving context the translator prepared: the int field
-    # takes a new int cell; the reference field (kind 6) written 0 takes the typed null reference of that kind. The
+    # is written in place (the leaf x keeps its entry and its value is 11); the reference field (kind 6) written 0 takes the typed null reference of that kind. The
     # other holder keeps x.
     status := c.lmx_graph_path_int_store(g, source, 0U, 11)
     now := c.lmx_graph_get_in(g, source, 0U)
-    fails := fails + gm_report("unchecked-int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 1 && c.lmx_graph_int_value(g, now, @ value) = 0 && value = 11 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x) && c.lmx_graph_get_in(g, holder, 0U) = x)))
+    fails := fails + gm_report("unchecked-int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now = x && c.lmx_graph_kind(g, now) = 10 && c.lmx_graph_int_value(g, now, @ value) = 0 && value = 11 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x) && c.lmx_graph_get_in(g, holder, 0U) = x)))
     status := c.lmx_graph_path_reference_store(g, source, 1U, 6, c.lmx_graph_int(g, 0))
     now := c.lmx_graph_get_in(g, source, 1U)
     fails := fails + gm_report("unchecked-reference-path-write-takes-the-typed-null", (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 6 && c.lmx_arena_pointer_void_read(now) = 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))

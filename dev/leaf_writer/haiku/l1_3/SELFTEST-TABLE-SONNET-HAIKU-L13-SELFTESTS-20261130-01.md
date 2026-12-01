@@ -17,6 +17,8 @@ Suites: `dev/leaf_writer/haiku/l1_3/tests/dyn/` (13 files). Base copies: commit 
 
 Translator constraint (not a semantic choice): a store whose first actual is a call (`binding_leaf`) must not be followed by an actual that runs a call. Where it was, the binding leaf is taken into a local first (`calls_leaf`, `loops_leaf`, `entered_leaf`, `cell_leaf`, `counter_value`).
 
+**Follow-up (Sonnet, decided by the core and the L1.2 rule).** A write into a leaf keeps the record and its TypeRef: a path store into a declared leaf writes it in place, and its other holder reads the new value. A path store into an absent leaf answers 4 and changes nothing. A write into a code atom goes through `c.lmx_int_store_known` on the binding leaf and answers 0. `collected` in `graph_call_values` is a leaf (kind 10).
+
 ## Judgment calls the rule does not state
 
 - **J1** An int put into a record slot without a name (`lmx_graph_put_in(..., lmx_graph_int(n))`) is not converted: the rule does not say whether a hand-built record slot is a declared place. Its checks are UNDECIDED.
@@ -44,23 +46,14 @@ Each row keeps the old expectation text in the suite; the suite does not state a
 | native_descriptor_storage | nd_selected_merge:248-249 (marker = 1234 read from merged parent slot 1) | lmx_graph_value_int(slot 1) = 0 and number = 1234 | unchanged | UNDECIDED: the marker is a lexical field in the test's comment but unnamed in the graph | UNDECIDED (left unchanged) |
 | native_descriptor_storage | nd_changed_leaf:282-295 (number = 3 put into the variant slot 1 as replacement data) | number = lmx_graph_int(3) put into the variant slot 1 | unchanged | UNDECIDED: replacement data of a typed leaf slot; kept as a cell | UNDECIDED (left unchanged) |
 | native_descriptor_storage | nd_qualified_preflight:335 and nd_qualified_alias:388 (unnamed 19, 23 put into code and root) | lmx_graph_put_in(..., lmx_graph_int(19 or 23)) = 0 | unchanged | UNDECIDED: as above | UNDECIDED (left unchanged) |
-| graph_call_values | gv_native:174 (kind of collected = 1) | lmx_graph_kind(collected) != 1 fails | unchanged | UNDECIDED: collected is the unnamed data slot 0 of Collect in the gv_values program; the rule does not say whether it is a leaf (kind 10) or a cell (kind 1) | UNDECIDED (left unchanged) |
-| graph_call_values | gv_native:176, 178, 191 (collected reads before and after the call) | lmx_int_value_known(collected) | unchanged | UNDECIDED: as above | UNDECIDED (left unchanged) |
-| graph_call_values | gv_pending_value:174 (identity: slot 2 of use_data is not used; the old used cell stays 0 after the path write) | lmx_graph_get(use_data, 2) != used; lmx_int_value_known(used) = 0 | unchanged | UNDECIDED: after a path write of a leaf the rule does not say whether the slot holds a new leaf or a new cell, or whether the old leaf is written in place | UNDECIDED (left unchanged) |
 | graph_call_values | gv_values_check:142 (witness = lmx_graph_int(0) put into data slot i for i = 1, 3, 5) | lmx_graph_put_in(data, i, lmx_graph_int(0)) = 0 | unchanged | UNDECIDED: an unnamed int put into a record slot, as above | UNDECIDED (left unchanged) |
 | graph_scalar_working | gs_pending_collect:217-219 and gs_pending_actuals:268-283 (reference chunk pools GRAPH_INT_REF, anchor chunk, pending reference) | pool type and chunk checks of int references to number | unchanged | UNDECIDED: the references now point to a declared leaf; the rule does not say whether the reference chunk shape is unchanged | UNDECIDED (left unchanged) |
-| graph_mutation | gm_mutation:184 (literal: the code atom of the expression and the data alias of data slot 0) | lmx_graph_int(1) as a code atom and as the data alias | unchanged: kept as a cell (code atom) | R1 (code atom) with the data alias undecided | UNDECIDED (left unchanged, see literal rows) |
-| graph_mutation | gm_mutation:213 (identity: pointer_void_read(uninit) = same_cell; kind(same_cell) = 1) | pointer read of the uninit cell is same_cell; kind(same_cell) = 1 | unchanged | UNDECIDED: the uninit place is a leaf now; the rule does not say what the pointer read of a leaf is, nor the kind of the place cell after a refused write | UNDECIDED (left unchanged) |
-| graph_mutation | gm_mutation:215 (identity: pointer_void_read(uninit) = same_cell) | pointer read identity | unchanged | UNDECIDED: as in gm_mutation:213 | UNDECIDED (left unchanged) |
-| graph_mutation | gm_mutation:221-222 (literal write through the data alias keeps native) | status = 0 for lmx_graph_assign_int(data, 0, 7) | lmx_graph_leaf_store_int(binding_leaf(data slot 0), 7): the slot holds the literal code atom (a cell) | R6 call; expectation UNDECIDED (the rule does not say what the store answers for a cell that is not a leaf) | UNDECIDED (call changed, expectation left) |
-| graph_mutation | gm_method:311-312 (product literal 10 written to 20, status 0) | assign_int(product, 2, 20) = 0 | lmx_graph_leaf_store_int(binding_leaf(product slot 2), 20) (the slot holds the literal code atom, a cell) | R6 call; expectation UNDECIDED (as gm_mutation:221) | UNDECIDED (call changed, expectation left) |
-| graph_mutation | gm_method:334, 337, 341 (walker literal write; answer 61 and 59) | assign_int(product, 2, 20); answer = 61, answer = 59 | leaf store on the literal cell; expectations unchanged | UNDECIDED: the answers depend on the literal write, which the rule does not decide | UNDECIDED (left unchanged) |
 
 ## Counts
 
 - rows: 117
-- changed by the rule (call, kind or expectation): 77
-- unchanged: 17
-- undecided, listed above: 23
+- changed by the rule (call, kind or expectation): 85
+- unchanged: 18
+- undecided, listed above: 14
 
 `native_descriptor_storage` has no change: all its int sites are unnamed (J1) and are listed as undecided.

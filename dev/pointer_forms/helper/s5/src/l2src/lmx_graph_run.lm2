@@ -6294,6 +6294,15 @@ fn: lmx_graph_block_body (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: body; size_t: fr
             status := lmx_graph_block_marked(g, code, body, i, marked, mode)
             i := i + 1U
             continue
+        # s5: a type_form-3 carrier (computed head) or a declaration record is a
+        # declaration statement in its WRITTEN shape -- binding_leaf would transform it
+        # (D03_accept: the carrier reduced to a two-field record, the statement dispatched
+        # as an application and answered 3). The declaration arm takes the raw statement;
+        # block_declaration re-reads it by holder and index.
+        if: c.lmx_graph_type_form(g, raw) = 3 || c.lmx_graph_record_class(g, raw) = c.LMX_TYPE_CTOR_DECLARATION
+            status := lmx_graph_block_declaration(g, code, body, i, 0, mode)
+            i := i + 1U
+            continue
         raw := c.lmx_graph_binding_leaf(g, raw)
         kind := c.lmx_graph_kind(g, raw)
         int: type_form c.lmx_graph_type_form(g, raw)

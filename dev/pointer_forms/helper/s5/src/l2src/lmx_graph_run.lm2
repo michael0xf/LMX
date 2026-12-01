@@ -2461,16 +2461,26 @@ end: lmx_graph_path_int_store
 # the source by the leaf's requirement and writes the address. No fragment replacement:
 # the leaf stays the field's record. 0, or 4.
 fn: lmx_graph_store_path_reference (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot; @: value) int
+    c.Lmx@: source 0
     @: target void 0
     @: field void 0
     int: kind 0
+    int: status 0
     if: c.lmx_graph_kind(g, (cast: (@) owner)) != 4
         return: 4
     lmx_graph_place_type(g, owner, slot, @ kind)
     field := c.lmx_graph_get_in(g, owner, slot)
     if: field = 0 || c.lmx_graph_kind(g, field) != 10
         return: 4
-    return: c.lmx_graph_pointer_store(g, field, value, target)
+    # s5: the address comes as assign_reference takes it -- the description and address
+    # pointer_read gives for the value (no pointer: no source, the target by
+    # reference_target -- an int is its number as an address, the author 2026-11-23).
+    status := c.lmx_graph_pointer_read(g, value, @ source, @ target)
+    if: status != 0
+        source := 0
+        target := c.lmx_graph_reference_target(g, value)
+    ---
+    return: c.lmx_graph_pointer_store(g, field, source, target)
 end: lmx_graph_store_path_reference
 
 # The unchecked reference path write of native L2. kind is the field's receiving context
@@ -2486,8 +2496,17 @@ fn: lmx_graph_path_reference_store (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot;
     @: target void 0
     value := c.lmx_graph_binding_leaf(g, value)
     int: status c.lmx_graph_pointer_read(g, value, @ description, @ target)
-    if: status != 0 && status != 1
-        return: 1
+    if: status != 0
+        # s5 (11.3): the written 0 is every pointer place's null -- a non-pointer right
+        # side takes the field's own description and makes its typed null.
+        @: field_leaf void c.lmx_graph_get_in(g, owner, slot)
+        c.Lmx@: field_description 0
+        @: field_target void 0
+        if: field_leaf = 0 || c.lmx_graph_pointer_read(g, field_leaf, @ field_description, @ field_target) != 0
+            return: 1
+        description := field_description
+        target := 0
+    ---
     cell := c.lmx_graph_pointer_holding(g, description, target)
     if: cell = 0
         return: 1
@@ -6073,6 +6092,7 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
     int: presence 0
     int: known 0
     int: kind 0
+    int: required_kind 0
     int: status 0
     char@: name c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known)
     if: name = 0
@@ -6081,7 +6101,10 @@ fn: lmx_graph_block_declaration_record (c.LmxGraph@: g; c.Lmx@: code; c.Lmx@: ho
         # No written value: the builder's leaf stands; nothing runs.
         return: 0
     if: mode = 0
-        status := lmx_graph_place_name(g, code, name, @ token, @ kind)
+        # s5: a declaration OPENS its own place -- place_site by the statement's holder
+        # and index (the leaf arm's route); place_name would CAPTURE an existing name and
+        # answer 3 (graph_call_frames 106 and the primitive-from-a-name self-tests).
+        status := lmx_graph_place_site(g, code, holder, index, @ token, @ required_kind)
         if: status != 0
             return: status
         c.lmx_graph_place_declared(g, code, token, raw)

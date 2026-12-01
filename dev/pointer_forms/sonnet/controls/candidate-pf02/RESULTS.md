@@ -3,7 +3,7 @@
 Graph tool `C:/Nyasha_Planet/LMX/build2/opus-lw/stage-pf02/opus-pf02-graph02/graph_trans-prod.exe`, sha256 `dcaf781267fc1d511840ad37dcb78bc05f4008672318253f399b916122fd56dd`. Interp, sandbox slot.
 Command: `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py TOOL pf02`.
 
-**Result: 36 of 114 as expected, 78 differ.**
+**Result: 29 of 114 as expected, 78 differ, 7 VACUOUS** (refusal controls that stop for another cause, ANALYSIS.md; not counted as passing until it is fixed).
 
 | program | form | expected | actual | |
 | --- | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Command: `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py TOOL pf
 | L02_target | `@: p myModel` | exit 0, int: seen 42 | exit 0, int: seen 42 | ok |
 | L03_null | `@Model: p 0` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
 | L04_target | `@Model: ptr myModel` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
-| L04_refusal | `@Model: ptr Other` | refusal | run 3, int: seen 0 | ok |
+| L04_refusal | `@Model: ptr Other` | refusal | run 3, int: seen 0 | VACUOUS |
 | L09_method | `@: ptr method` | exit 0, int: seen 42 | exit 0, int: seen 42 | ok |
 | L10_address | `@int: p @i` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
 | L05_accept | `@size_t: count` | exit 0, int: seen 42 | exit 0, int: seen 42 | ok |
@@ -111,13 +111,13 @@ Command: `python -I -B dev/pointer_forms/sonnet/controls/run_controls.py TOOL pf
 | E5_order | `[]([2 3])int: a` | exit 0, int: seen 42 | run 5, int: seen 0 | **differs** |
 | G1_admits | `[][]int: a` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
 | G1_keeps | `[][]int: a` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
-| G2_refused | `b := u` | refusal | run 4, int: seen 0 | ok |
+| G2_refused | `b := u` | refusal | run 4, int: seen 0 | VACUOUS |
 | G3_admits | `[]Model: a` | exit 0, int: seen 42 | run 3, int: seen 0 | **differs** |
-| G4_refused | `b := u` | refusal | run 3, int: seen 0 | ok |
-| G5_refused | `b := u` | refusal | run 3, int: seen 0 | ok |
+| G4_refused | `b := u` | refusal | run 3, int: seen 0 | VACUOUS |
+| G5_refused | `b := u` | refusal | run 3, int: seen 0 | VACUOUS |
 | G10_admits | `u := b` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
-| G11_refused | `b := u` | refusal | run 4, int: seen 0 | ok |
+| G11_refused | `b := u` | refusal | run 4, int: seen 0 | VACUOUS |
 | G6_admits | `[]int: a` | exit 0, int: seen 42 | run 4, int: seen 0 | **differs** |
-| G7_refused | `b := m` | refusal | run 4, int: seen 0 | ok |
+| G7_refused | `b := m` | refusal | run 4, int: seen 0 | VACUOUS |
 | G8_admits | `p := @s` | exit 0, int: seen 42 | build answered 2 | **differs** |
-| G9_refused | `q := @t` | refusal | build answered 2 | ok |
+| G9_refused | `q := @t` | refusal | build answered 2 | VACUOUS |

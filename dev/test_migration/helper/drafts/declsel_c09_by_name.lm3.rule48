@@ -1,0 +1,32 @@
+# Witness: the same block C(foo(); bar()) launched by its name over the data D: C(D) is call(D, C) in the book, the records call foo (+1) and bar (+10), so seen is 11.
+# Norm: the book #data-code-roles, #declaration-selection item 2; the journal 2026-11-11 #self-launch-no-own-rules, #structure-head-call-refuses-in-code; R92, R93; fable R101.
+# Перевод (правило 48): D — пустая область данных; C — блок с записями-вызовами; запуск по имени — C(D).
+@: Observed (
+    int: seen 0
+)
+@: FooArea (
+    return: int
+    foo(
+        Observed\seen := Observed\seen + 1
+        return: 1
+    )
+)
+@: BarArea (
+    return: int
+    bar(
+        Observed\seen := Observed\seen + 10
+        return: 2
+    )
+)
+@: D ()
+@: C (
+    FooArea\foo()
+    BarArea\bar()
+)
+@: MainArea (
+    main(
+        int: k 0
+        C(D)
+    )
+)
+MainArea\main()

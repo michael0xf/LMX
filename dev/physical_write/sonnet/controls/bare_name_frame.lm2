@@ -1,0 +1,13 @@
+# bare_name_frame: a bare name is no physical write: Inner := 7 inside the frame of Call over D keeps the place contract (design section 1, last paragraph).
+# Expected after the change: a refusal by the place contract; the graph is not changed. The exit 40 would mean the assignment went through.
+# Native executor of the write: none: this is no path write.
+@: D (
+    Inner(return: 7)
+    Call(
+        Inner := 7
+    )
+)
+D\Call()
+int: a 40
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

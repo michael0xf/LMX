@@ -1,0 +1,51 @@
+# Source-known shape and inert DATA are checked without running dead operands.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна Observed (int: effects возвращён в запись — поправка -50); прежние записи sub main
+# восстановлены явными записями из корня (значения корневых мест — места кадра, правила 16/26).
+@: Observed (
+    int: positional 0
+    int: named 0
+    int: whole 0
+    int: effects 0
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 1
+    )
+)
+@: TakeArea (
+    int: value
+    int: other 2
+    return: int
+    take(
+        return: value + other
+    )
+)
+@: DeferredArea (
+    int: value TouchArea\touch()
+    return: int
+    deferred(
+        return: value
+    )
+)
+@: OpaqueArea (
+    return: c.FILE
+    opaque(
+        return: 0
+    )
+)
+
+int: effects 0
+(TakeArea\take(unknown := TouchArea\touch()))
+if: 0
+    DeferredArea\deferred()
+    OpaqueArea\opaque()
+int: positional TakeArea\take(5)
+int: named TakeArea\take(other := 4; value := 3)
+int: whole TakeArea\take((int: value 8; int: other 1))
+int: done 1
+Observed\positional := positional
+Observed\named := named
+Observed\whole := whole

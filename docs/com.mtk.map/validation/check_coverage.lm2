@@ -1,0 +1,666 @@
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
+
+# Port of docs/com.mtk.map/validation/check_coverage.py on L2, with existing operations only.
+# Record i of a set: fields[4*i] path, fields[4*i+1] class, fields[4*i+2] method, fields[4*i+3] status,
+# and lines[i] the line. Keys are compared field by field. The status is read only after the four checks,
+# as in Python. Every refusal exits 1, the code of an uncaught Python exception.
+
+# Python repr of one NUL-free C string, written to out.
+fn: cc_repr (c.FILE@: out; char@: s) int
+    size_t: n c.strlen(s)
+    int: has_single 0
+    int: has_double 0
+    size_t: i 0U
+    while: i < n
+        if: s[i] = 39
+            has_single := 1
+        ---
+        if: s[i] = 34
+            has_double := 1
+        ---
+        i := i + 1U
+    ---
+    int: quote 39
+    if: has_single != 0 && has_double = 0
+        quote := 34
+    ---
+    c.fputc(quote, out)
+    i := 0U
+    while: i < n
+        unsigned: b 0U
+        b := (cast: (unsigned) s[i]) & 255U
+        int: letter 0
+        if: b = 92U
+            letter := 92
+        ---
+        if: b = (cast: (unsigned) quote)
+            letter := quote
+        ---
+        if: b = 9U
+            letter := 116
+        ---
+        if: b = 10U
+            letter := 110
+        ---
+        if: b = 13U
+            letter := 114
+        ---
+        if: letter != 0
+            c.fputc(92, out)
+            c.fputc(letter, out)
+        else:
+            if: b < 32U || b = 127U
+                c.fputc(92, out)
+                c.fprintf(out, "x%02x", (cast: (unsigned) b))
+            else:
+                c.fputc((cast: (int) b), out)
+            ---
+        ---
+        i := i + 1U
+    ---
+    c.fputc(quote, out)
+    return: 0
+end: cc_repr
+
+# Decoded JSON string member of the object at object_at; 0 when absent, not a string, or containing NUL.
+fn: cc_string (char@: data; size_t: count; size_t: object_at; char@: key) char@
+    size_t: value_at 0U
+    size_t: value_after 0U
+    size_t: decoded 0U
+    char@: value 0
+    if: dj_property(data, count, object_at, key, @ value_at, @ value_after) != 1 || dj_string(data, count, value_at, @ value, @ decoded, @ value_after) != 0
+        return: 0
+    ---
+    if: value = 0 || c.strlen(value) != decoded
+        return: 0
+    ---
+    return: value
+end: cc_string
+
+# Plain decimal number member (digits only) of the object at object_at.
+fn: cc_number (char@: data; size_t: count; size_t: object_at; char@: key; size_t@: out) int
+    size_t: value_at 0U
+    size_t: value_after 0U
+    if: dj_property(data, count, object_at, key, @ value_at, @ value_after) != 1
+        return: 1
+    ---
+    if: dj_span(data, count, value_at, @ value_after) != 4
+        return: 1
+    ---
+    size_t: v 0U
+    size_t: i value_at
+    while: i < value_after
+        if: data[i] < '0' || data[i] > '9'
+            return: 1
+        ---
+        v := v * 10U + (cast: (size_t) (data[i] - '0'))
+        i := i + 1U
+    ---
+    out[0] := v
+    return: 0
+end: cc_number
+
+# Text after the first occurrence of marker, as Python split(marker, 1)[1]; 0 when marker is absent.
+fn: cc_after (char@: text; char@: marker) char@
+    char@: hit c.strstr(text, marker)
+    if: hit = 0
+        return: 0
+    ---
+    return: txt_dup(hit + c.strlen(marker))
+end: cc_after
+
+# Walks the rows of one input. kind 0 coverage_storage.json, 1 coverage_tags.json, 2 java_method_inventory.json.
+# With fields = 0 it only counts and validates; otherwise it fills fields, lines and the object offsets.
+fn: cc_scan (char@: data; size_t: count; int: kind; char@: file_name; char@@: fields; size_t@: lines; size_t@: objs; size_t@: found) int
+    char@: array_key "entries"
+    char@: path_key "source"
+    char@: marker "com.mtk.map/"
+    char@: method_key "method"
+    if: kind = 1
+        array_key := "methods"
+        path_key := "original_archive_path"
+        method_key := "name"
+    ---
+    if: kind = 2
+        array_key := "declarations"
+        path_key := "source_path"
+        marker := "java_original/"
+        method_key := "name"
+    ---
+    size_t: object_at 0U
+    size_t: end_at 0U
+    size_t: value_at 0U
+    size_t: value_after 0U
+    if: dj_document(data, count, @ object_at, @ end_at) != 2
+        c.fprintf(c.stderr, "%s: not one JSON value\n", file_name)
+        return: 1
+    ---
+    if: dj_property(data, count, object_at, array_key, @ value_at, @ value_after) != 1 || data[value_at] != '['
+        c.fprintf(c.stderr, "%s: no %s array\n", file_name, array_key)
+        return: 1
+    ---
+    size_t: row dj_ws(data, value_after, value_at + 1U)
+    size_t: n 0U
+    while: row < value_after && data[row] != ']'
+        if: dj_span(data, value_after, row, @ end_at) != 2
+            c.fprintf(c.stderr, "%s: row %zu is not a JSON object\n", file_name, n)
+            return: 1
+        ---
+        char@: path_raw cc_string(data, value_after, row, path_key)
+        char@: cls cc_string(data, value_after, row, "class")
+        char@: mname cc_string(data, value_after, row, method_key)
+        size_t: lno 0U
+        if: path_raw = 0 || cls = 0 || mname = 0 || cc_number(data, value_after, row, "line", @ lno) != 0
+            c.fprintf(c.stderr, "%s: row %zu lacks a valid %s, class, %s or a plain line number (NUL or bad text is refused)\n", file_name, n, path_key, method_key)
+            return: 1
+        ---
+        char@: path cc_after(path_raw, marker)
+        c.free(path_raw)
+        if: path = 0
+            c.fprintf(c.stderr, "%s: row %zu: %s has no %s\n", file_name, n, path_key, marker)
+            return: 1
+        ---
+        if: fields != 0
+            fields[4U * n] := path
+            fields[4U * n + 1U] := cls
+            fields[4U * n + 2U] := mname
+            fields[4U * n + 3U] := 0
+            lines[n] := lno
+            objs[n] := row
+        else:
+            c.free(path)
+            c.free(cls)
+            c.free(mname)
+        ---
+        n := n + 1U
+        if: dj_array_next(data, value_after, end_at, @ row) != 0
+            c.fprintf(c.stderr, "%s: array is not valid JSON after row %zu\n", file_name, n)
+            return: 1
+        ---
+    ---
+    found[0] := n
+    return: 0
+end: cc_scan
+
+# Record comparison on the key: path, class, method (byte order equals Python str order for UTF-8), then line.
+fn: rec_same (char@@: f; size_t@: l; size_t: i; char@@: g; size_t@: m; size_t: j) int
+    if: c.strcmp(f[4U * i], g[4U * j]) != 0 || c.strcmp(f[4U * i + 1U], g[4U * j + 1U]) != 0 || c.strcmp(f[4U * i + 2U], g[4U * j + 2U]) != 0 || l[i] != m[j]
+        return: 0
+    ---
+    return: 1
+end: rec_same
+
+fn: rec_cmp (char@@: f; size_t@: l; size_t: i; char@@: g; size_t@: m; size_t: j) int
+    int: r c.strcmp(f[4U * i], g[4U * j])
+    if: r != 0
+        return: r
+    ---
+    r := c.strcmp(f[4U * i + 1U], g[4U * j + 1U])
+    if: r != 0
+        return: r
+    ---
+    r := c.strcmp(f[4U * i + 2U], g[4U * j + 2U])
+    if: r != 0
+        return: r
+    ---
+    if: l[i] < m[j]
+        return: -1
+    ---
+    if: l[i] > m[j]
+        return: 1
+    ---
+    return: 0
+end: rec_cmp
+
+fn: rec_find (char@@: g; size_t@: m; size_t: n; char@@: f; size_t@: l; size_t: i) size_t
+    size_t: j 0U
+    while: j < n
+        if: rec_same(f, l, i, g, m, j) != 0
+            return: j
+        ---
+        j := j + 1U
+    ---
+    return: n
+end: rec_find
+
+fn: rec_has_dup (char@@: f; size_t@: l; size_t: n) int
+    size_t: i 0U
+    while: i < n
+        size_t: j i + 1U
+        while: j < n
+            if: rec_same(f, l, i, f, l, j) != 0
+                return: 1
+            ---
+            j := j + 1U
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: rec_has_dup
+
+fn: rec_copy (char@@: dst_f; size_t@: dst_l; size_t: d; char@@: src_f; size_t@: src_l; size_t: s) int
+    size_t: k 0U
+    while: k < 4U
+        dst_f[4U * d + k] := src_f[4U * s + k]
+        k := k + 1U
+    ---
+    dst_l[d] := src_l[s]
+    return: 0
+end: rec_copy
+
+fn: rec_swap (char@@: f; size_t@: l; size_t: i; size_t: j) int
+    size_t: k 0U
+    while: k < 4U
+        char@: t f[4U * i + k]
+        f[4U * i + k] := f[4U * j + k]
+        f[4U * j + k] := t
+        k := k + 1U
+    ---
+    size_t: tl l[i]
+    l[i] := l[j]
+    l[j] := tl
+    return: 0
+end: rec_swap
+
+fn: rec_sort (char@@: f; size_t@: l; size_t: n) int
+    size_t: i 0U
+    while: i < n
+        size_t: best i
+        size_t: j i + 1U
+        while: j < n
+            if: rec_cmp(f, l, j, f, l, best) < 0
+                best := j
+            ---
+            j := j + 1U
+        ---
+        if: best != i
+            rec_swap(f, l, i, best)
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: rec_sort
+
+# One record as the Python tuple repr: ('path', 'class', 'method', line).
+fn: cc_item (c.FILE@: out; char@@: f; size_t@: l; size_t: i) int
+    c.fputs("(", out)
+    cc_repr(out, f[4U * i])
+    c.fputs(", ", out)
+    cc_repr(out, f[4U * i + 1U])
+    c.fputs(", ", out)
+    cc_repr(out, f[4U * i + 2U])
+    c.fprintf(out, ", %zu)", l[i])
+    return: 0
+end: cc_item
+
+fn: cc_assert (char@: message) int
+    c.fprintf(c.stderr, "Traceback (most recent call last):\n")
+    c.fprintf(c.stderr, "AssertionError: %s\n", message)
+    return: 1
+end: cc_assert
+
+# Adds the status values of n records to the first-appearance table names/cnts.
+fn: cc_count (char@@: names; size_t@: cnts; size_t: nn; char@@: f; size_t: n) size_t
+    size_t: i 0U
+    while: i < n
+        char@: st f[4U * i + 3U]
+        size_t: k 0U
+        while: k < nn && c.strcmp(names[k], st) != 0
+            k := k + 1U
+        ---
+        if: k = nn
+            names[nn] := st
+            cnts[nn] := 0U
+            nn := nn + 1U
+        ---
+        cnts[k] := cnts[k] + 1U
+        i := i + 1U
+    ---
+    return: nn
+end: cc_count
+
+fn: cc_report (c.FILE@: out; size_t: na; size_t: nt; size_t: nc; char@@: names; size_t@: cnts; size_t: nn; char@: hc; char@: hs; char@: ht; int: full) int
+    c.fprintf(out, "{\n")
+    c.fprintf(out, "  \"status\": \"EXACT_AST_COVERAGE_PASS\",\n")
+    if: full != 0
+        c.fprintf(out, "  \"inventory\": \"java_method_inventory.json\",\n")
+    ---
+    c.fprintf(out, "  \"total_declarations\": %zu,\n", nc)
+    c.fprintf(out, "  \"storage_declarations\": %zu,\n", na)
+    c.fprintf(out, "  \"upper_declarations\": %zu,\n", nt)
+    c.fprintf(out, "  \"overlap\": 0,\n")
+    c.fprintf(out, "  \"missing\": 0,\n")
+    char@: close_tail ""
+    if: full != 0
+        close_tail := ","
+    ---
+    if: nn = 0U
+        c.fprintf(out, "  \"status_counts\": {}%s\n", close_tail)
+    ---
+    if: nn != 0U
+        c.fprintf(out, "  \"status_counts\": {\n")
+        size_t: i 0U
+        while: i < nn
+            char@: comma ""
+            if: i + 1U < nn
+                comma := ","
+            ---
+            c.fprintf(out, "    ")
+            dj_write_string(out, names[i], c.strlen(names[i]))
+            c.fprintf(out, ": %zu%s\n", cnts[i], comma)
+            i := i + 1U
+        ---
+        c.fprintf(out, "  }%s\n", close_tail)
+    ---
+    if: full != 0
+        c.fprintf(out, "  \"input_sha256\": {\n")
+        c.fprintf(out, "    \"java_method_inventory.json\": \"%s\",\n", hc)
+        c.fprintf(out, "    \"coverage_storage.json\": \"%s\",\n", hs)
+        c.fprintf(out, "    \"coverage_tags.json\": \"%s\"\n", ht)
+        c.fprintf(out, "  },\n")
+        c.fprintf(out, "  \"scope\": \"Source-to-draft mapping completeness; not LMX compilation or runtime acceptance\"\n")
+    ---
+    c.fprintf(out, "}\n")
+    return: 0
+end: cc_report
+
+fn: coverage_run (char@: base) int
+    char@: path_s txt_path(base, "coverage_storage.json")
+    char@: path_t txt_path(base, "coverage_tags.json")
+    char@: path_i txt_path(base, "java_method_inventory.json")
+    char@: path_out txt_path(base, "coverage_summary.json")
+    size_t: ls 0U
+    size_t: lt 0U
+    size_t: li 0U
+    char@: data_s file_read(path_s, @ ls)
+    if: data_s = 0
+        c.fprintf(c.stderr, "Cannot read coverage_storage.json\n")
+        return: 1
+    ---
+    char@: data_t file_read(path_t, @ lt)
+    if: data_t = 0
+        c.fprintf(c.stderr, "Cannot read coverage_tags.json\n")
+        return: 1
+    ---
+    char@: data_i file_read(path_i, @ li)
+    if: data_i = 0
+        c.fprintf(c.stderr, "Cannot read java_method_inventory.json\n")
+        return: 1
+    ---
+    # storage: count, then fill
+    size_t: na 0U
+    if: cc_scan(data_s, ls, 0, "coverage_storage.json", 0, 0, 0, @ na) != 0
+        return: 1
+    ---
+    char@@: fa c.calloc(4U * na + 4U, sizeof(char@))
+    size_t@: la c.calloc(na + 1U, c.sizeof(c.size_t))
+    size_t@: oa c.calloc(na + 1U, c.sizeof(c.size_t))
+    if: fa = 0 || la = 0 || oa = 0
+        return: 1
+    ---
+    size_t: na2 0U
+    if: cc_scan(data_s, ls, 0, "coverage_storage.json", fa, la, oa, @ na2) != 0 || na2 != na
+        return: 1
+    ---
+    # tags: count, then fill
+    size_t: nt 0U
+    if: cc_scan(data_t, lt, 1, "coverage_tags.json", 0, 0, 0, @ nt) != 0
+        return: 1
+    ---
+    char@@: ft c.calloc(4U * nt + 4U, sizeof(char@))
+    size_t@: lt_lines c.calloc(nt + 1U, c.sizeof(c.size_t))
+    size_t@: ot c.calloc(nt + 1U, c.sizeof(c.size_t))
+    if: ft = 0 || lt_lines = 0 || ot = 0
+        return: 1
+    ---
+    size_t: nt2 0U
+    if: cc_scan(data_t, lt, 1, "coverage_tags.json", ft, lt_lines, ot, @ nt2) != 0 || nt2 != nt
+        return: 1
+    ---
+    # inventory: count, then fill (no status)
+    size_t: nc 0U
+    if: cc_scan(data_i, li, 2, "java_method_inventory.json", 0, 0, 0, @ nc) != 0
+        return: 1
+    ---
+    char@@: fc c.calloc(4U * nc + 4U, sizeof(char@))
+    size_t@: lc c.calloc(nc + 1U, c.sizeof(c.size_t))
+    size_t@: oc c.calloc(nc + 1U, c.sizeof(c.size_t))
+    if: fc = 0 || lc = 0 || oc = 0
+        return: 1
+    ---
+    size_t: nc2 0U
+    if: cc_scan(data_i, li, 2, "java_method_inventory.json", fc, lc, oc, @ nc2) != 0 || nc2 != nc
+        return: 1
+    ---
+    # Assertion 1: duplicate mapping (storage or tags), 2: duplicate inventory item,
+    # 3: overlapping ownership, 4: a | b == c with sorted missing and extra lists.
+    if: rec_has_dup(fa, la, na) != 0 || rec_has_dup(ft, lt_lines, nt) != 0
+        return: cc_assert("duplicate mapping")
+    ---
+    if: rec_has_dup(fc, lc, nc) != 0
+        return: cc_assert("duplicate inventory item")
+    ---
+    size_t: q 0U
+    while: q < na
+        if: rec_find(ft, lt_lines, nt, fa, la, q) < nt
+            return: cc_assert("overlapping ownership")
+        ---
+        q := q + 1U
+    ---
+    char@@: mf c.calloc(4U * nc + 4U, sizeof(char@))
+    size_t@: ml c.calloc(nc + 1U, c.sizeof(c.size_t))
+    char@@: ef c.calloc(4U * (na + nt) + 4U, sizeof(char@))
+    size_t@: el c.calloc(na + nt + 1U, c.sizeof(c.size_t))
+    if: mf = 0 || ml = 0 || ef = 0 || el = 0
+        return: 1
+    ---
+    size_t: nm 0U
+    size_t: ne 0U
+    size_t: k 0U
+    while: k < nc
+        if: rec_find(fa, la, na, fc, lc, k) = na && rec_find(ft, lt_lines, nt, fc, lc, k) = nt
+            rec_copy(mf, ml, nm, fc, lc, k)
+            nm := nm + 1U
+        ---
+        k := k + 1U
+    ---
+    k := 0U
+    while: k < na
+        if: rec_find(fc, lc, nc, fa, la, k) = nc
+            rec_copy(ef, el, ne, fa, la, k)
+            ne := ne + 1U
+        ---
+        k := k + 1U
+    ---
+    k := 0U
+    while: k < nt
+        if: rec_find(fc, lc, nc, ft, lt_lines, k) = nc
+            rec_copy(ef, el, ne, ft, lt_lines, k)
+            ne := ne + 1U
+        ---
+        k := k + 1U
+    ---
+    if: nm != 0U || ne != 0U
+        rec_sort(mf, ml, nm)
+        rec_sort(ef, el, ne)
+        c.fprintf(c.stderr, "Traceback (most recent call last):\n")
+        c.fprintf(c.stderr, "AssertionError: {'missing': [")
+        k := 0U
+        while: k < nm
+            if: k > 0U
+                c.fputs(", ", c.stderr)
+            ---
+            cc_item(c.stderr, mf, ml, k)
+            k := k + 1U
+        ---
+        c.fprintf(c.stderr, "], 'extra': [")
+        k := 0U
+        while: k < ne
+            if: k > 0U
+                c.fputs(", ", c.stderr)
+            ---
+            cc_item(c.stderr, ef, el, k)
+            k := k + 1U
+        ---
+        c.fputs("]}\n", c.stderr)
+        return: 1
+    ---
+    # Checks passed: only now the status of each row is read, storage then tags, as in Python.
+    k := 0U
+    while: k < na
+        char@: st_a cc_string(data_s, ls, oa[k], "status")
+        if: st_a = 0
+            c.fprintf(c.stderr, "coverage_storage.json: row %zu has no string status\n", k)
+            return: 1
+        ---
+        fa[4U * k + 3U] := st_a
+        k := k + 1U
+    ---
+    k := 0U
+    while: k < nt
+        char@: st_t cc_string(data_t, lt, ot[k], "status")
+        if: st_t = 0
+            c.fprintf(c.stderr, "coverage_tags.json: row %zu has no string status\n", k)
+            return: 1
+        ---
+        ft[4U * k + 3U] := st_t
+        k := k + 1U
+    ---
+    char@@: names c.calloc(na + nt + 1U, sizeof(char@))
+    size_t@: cnts c.calloc(na + nt + 1U, c.sizeof(c.size_t))
+    if: names = 0 || cnts = 0
+        return: 1
+    ---
+    size_t: nn 0U
+    nn := cc_count(names, cnts, nn, fa, na)
+    nn := cc_count(names, cnts, nn, ft, nt)
+    char@: hc c.malloc(65U)
+    char@: hs c.malloc(65U)
+    char@: ht c.malloc(65U)
+    if: hc = 0 || hs = 0 || ht = 0
+        return: 1
+    ---
+    if: sha256_bytes(data_i, li, hc) != 0 || sha256_bytes(data_s, ls, hs) != 0 || sha256_bytes(data_t, lt, ht) != 0
+        return: 1
+    ---
+    c.FILE@: fout os_file_open(path_out, "w")
+    if: fout = 0
+        c.fprintf(c.stderr, "Cannot write coverage_summary.json\n")
+        return: 1
+    ---
+    cc_report(fout, na, nt, nc, names, cnts, nn, hc, hs, ht, 1)
+    int: bad c.ferror(fout) != 0
+    if: c.fclose(fout) != 0
+        bad := 1
+    ---
+    if: bad != 0
+        c.fprintf(c.stderr, "Cannot write coverage_summary.json\n")
+        return: 1
+    ---
+    cc_report(c.stdout, na, nt, nc, names, cnts, nn, hc, hs, ht, 0)
+    return: 0
+end: coverage_run
+
+fn: coverage_cli (int: argc; char@@: argv) int
+    char@: full os_self()
+    size_t: full_bytes 0U
+    if: full = 0 && argc > 0
+        if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+            full := 0
+        ---
+    ---
+    if: full = 0
+        c.fprintf(c.stderr, "Cannot resolve the executable path.\n")
+        return: 1
+    ---
+    char@: base os_path_dirname(full)
+    c.free(full)
+    int: rc coverage_run(base)
+    c.free(base)
+    return: rc
+end: coverage_cli
+
+os:
+    win:
+        include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: text 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                return: 0
+            return: text
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            if: wide = 0
+                return: 0
+            unsigned: got c.GetCurrentDirectoryW(count, wide)
+            char@: text 0
+            if: got != 0U && got < count
+                text := os_from_native((cast: (@) wide))
+            c.free(wide)
+            return: text
+        end: os_cwd
+        fn: os_self () char@
+            unsigned: cap 260U
+            unsigned: n 0U
+            c.WCHAR@: w 0
+            char@: s 0
+            while: cap < 65536U
+                w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
+                if: w = 0
+                    return: 0
+                ---
+                n := c.GetModuleFileNameW(0, w, cap)
+                if: n > 0U && n < cap
+                    s := os_from_native((cast: (@) w))
+                    c.free(w)
+                    return: s
+                ---
+                c.free(w)
+                if: n = 0U
+                    return: 0
+                ---
+                cap := 2U * cap
+            return: 0
+        end: os_self
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            int: argc 0
+            c.WCHAR@@: wide c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+            if: wide = 0 || argc < 1
+                return: 1
+            char@@: argv c.calloc((cast: (size_t) argc), sizeof(char@))
+            if: argv = 0
+                c.LocalFree(wide)
+                return: 1
+            int: i 0
+            while: i < argc
+                if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
+                    break
+                i := i + 1
+            ---
+            int: rc 1
+            if: i = argc
+                rc := coverage_cli(argc, argv)
+            while: i > 0
+                i := i - 1
+                c.free(argv[i])
+            ---
+            c.free(argv)
+            c.LocalFree(wide)
+            return: rc
+        end: main
+    default:
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: os_self () char@
+            return: 0
+        end: os_self
+        fn: main (int: argc; char@@: argv) int
+            return: coverage_cli(argc, argv)
+        end: main
+end: os

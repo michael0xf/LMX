@@ -1,0 +1,20 @@
+# OPUS-TYPED-BINDING-20260930-20, K03 NS-ROLES-CALL (docs :668): Model exists, so `Model: b o` is Model's call, refused by
+# its arity.  EXACT DEBT (steps/defects.md#typed-binding-purpose-debt): an Other refused by the uses of a Model-typed b.
+Model:
+    size_t: value 1U
+end: Model
+
+Other:
+    int: p 1
+    int: q 2
+end: Other
+
+fn: m () int
+    o: merge: Other
+    Model: b o
+    b\value: 9U
+    return: 7
+end: m
+
+sendMessage: exit(exit_code: m(); stdout: ""; stderr: "")
+return

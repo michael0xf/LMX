@@ -1,0 +1,17 @@
+# A written empty call of a structural callable without a result.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+fn: main () int
+    Step\add()
+    if: Counter\steps != 5
+        return: 1
+    ---
+    return: 0
+end: main

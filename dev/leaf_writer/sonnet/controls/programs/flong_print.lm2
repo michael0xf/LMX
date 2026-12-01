@@ -1,0 +1,9 @@
+# flong_print: the declarations are printed from type, value and name (flong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    flong: x 1.5L
+    flong: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

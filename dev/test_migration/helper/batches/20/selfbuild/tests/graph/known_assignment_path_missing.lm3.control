@@ -1,0 +1,19 @@
+# CONTROL for known_assignment_path_missing: the write goes to the existing field value; the same call passes: box_value 5.
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 5
+    )
+)
+@: main_case (
+    @: Box (
+        int: value 1
+    )
+    main:
+        Box\value := TickArea\tick()
+    end: main
+)
+main_case\main()
+int: box_value main_case\Box\value

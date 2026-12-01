@@ -1,0 +1,10 @@
+fn: leaf () int
+    quote: 1
+    char: quote
+    return: 0
+end: leaf
+fn: mid () int
+    size_t: quote
+    return: leaf()
+end: mid
+return: 0

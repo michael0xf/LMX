@@ -1,0 +1,21 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/selfbuild/tests/graph/select_group_receiver.lm3 
+---
+    Observed:
+        int: seen 2
+    end: Observed
+---
+fn: sink (int: value) int
+    return: value
+end: sink
+sub: main () (
+    Made:
+        int: a 1
+        int: b 2
+    end: Made
+)
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (sink ((length Made)))
+end: main
+main:
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-897

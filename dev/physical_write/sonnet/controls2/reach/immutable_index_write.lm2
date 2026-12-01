@@ -1,0 +1,14 @@
+# immutable_index_write: index write of a number over the int declared under immutable.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, index.
+# The expected outcome: ../EXPECTED.tsv.
+@: D (
+    immutable:
+        int: x 1
+    end: immutable
+)
+D[0][0] := 7
+@: p int D[0][0]
+int: a 0
+a := 40 + \p
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

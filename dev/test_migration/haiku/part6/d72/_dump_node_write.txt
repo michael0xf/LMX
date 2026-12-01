@@ -1,0 +1,25 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d72/node_write.v72.lm3 
+Observed:
+    int: hits 5
+    int: after_bare 5
+    int: after_put 9
+end: Observed
+int: hits 4
+bare_case:
+    int: v
+    bare: (:= hits v)
+end: bare_case
+put_case:
+    int: v
+    int: hits 9
+    put: (:= (node \ hits) v)
+end: put_case
+bare_case\bare(5)
+int: after_bare hits
+put_case\put(9)
+main_case:
+    main: (:= (Observed \ hits) hits) (:= (Observed \ after_bare) after_bare) (:= (Observed \ after_put) (put_case \ hits))
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3056

@@ -1,0 +1,23 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: first 0
+    int: second 0
+    int: literal 0
+)
+@: Calls (
+    Box(int: x; return: int; pick(return: x + 1))
+    Box(int: x; return: int; pick(return: x + 2))
+    `[0]Box`(int: x; return: int; pick(return: x + 3))
+)
+int: first Calls\[0]Box\pick(10)
+int: second Calls\[1]Box\pick(10)
+int: literal Calls\`[0]Box`\pick(10)
+
+@: main_case (
+    main:
+        Observed\first := first
+        Observed\second := second
+        Observed\literal := literal
+    end: main
+)
+main_case\main()

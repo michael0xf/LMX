@@ -1,0 +1,23 @@
+[coder] Narrow the line-ending exception of the docs check to the five .cmd of the C99 bundle
+
+The audit of Sol (CODER-C99-DONE-20261125-01-EOL-AUDIT) of 02e0aced0: the rule
+accepted i/lf + w/crlf + text eol=crlf for any path and did not require the
+triple of the five .cmd themselves when they became w/lf or fell into the
+general skip.
+
+- tools/check_docs.py check_eol and selfbuild/tools/docs_check_eol.lm2
+  (ce_five, ce_endings): the exception holds for the five exact paths only;
+  the triple is required of each of them before any skip (-text, text=false,
+  i/none, w/lf or a missing eol=crlf is a finding); no other path is exempt by
+  an attribute; the control-byte check is not changed and still reads the five.
+- selfbuild/inputs.sha256: one line (tools/docs_check_eol.lm2), 963bf8e7.
+
+Checks. The Python rule on nine synthetic listings passes, including the two
+negative controls of Sol. The rebuilt tool (chain CF/coder-gate-build-01: tool
+694a130e, frontend 7dedade3, runtime fe093e74, graph 88668fd2): docs check 287
+and 290 pass whole (50954 tracked files); control 288, an ordinary tracked path
+given text eol=crlf and a CRLF copy, is reported again; control 289, build.cmd
+with an LF copy, is refused. lmx-dev P0 of the module:
+20261125-075810-6ce9269ed0a5. A separate wide rebuild is not required (Sol).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

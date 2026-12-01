@@ -1,0 +1,29 @@
+# Autofill takes only the immediate caller (Р110 item 2): b has no x, so c's x has no value; the read refuses.
+@: Observed (int: seen 0)
+@: CArea (
+    int: x
+    return: int
+    c(
+        return: x
+    )
+)
+@: BArea (
+    return: int
+    b(
+        return: CArea\c()
+    )
+)
+@: AArea (
+    return: int
+    a(
+        int: x 1
+        return: BArea\b()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := AArea\a()
+    )
+)
+MainArea\main()

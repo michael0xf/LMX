@@ -1,0 +1,21 @@
+[coder] Correct the record of the alias control: the refusal is lmx_qualify_edge, not the protective branch
+
+In 2740a59ab the refusal of nd_qualified_alias was attributed to the
+protective branch of lmx_qualify_tree_preflight (lmx_graph_copy_owned.lm2
+:1260-1265). Sol and Astra traced the path (CODER-D7-DONE-20261125-01-ALIAS-ANSWER):
+the installed descriptor has parent = 0, the copy keeps it;
+lmx_qualify_saved_child -> lmx_qualify_parent_path passes it and leaves it
+outside the closure; the DATA edge of the root to it gets INVALID in
+lmx_qualify_edge (:838-844): a Structure neither in the closure nor in a prior
+(sealed) profile is an outside data reference (the book, #qualification). The
+full preflight stops before the coverage check. A conclusion from the code; no
+new runs were needed.
+
+The comment of nd_qualified_alias names parent = 0 and the empty prior, and
+says the case does not extend to an already sealed target or to a branch of
+the tree. A comment-only change of the test; the built components do not
+change. inputs.sha256: one line (the test), 1788 inputs.
+
+Records: the d7 witness and plan 29.3.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

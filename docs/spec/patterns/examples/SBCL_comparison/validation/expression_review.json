@@ -1,0 +1,1046 @@
+{
+  "lmx_runtime": "NOT_RUN",
+  "principle": "Both procedural and functional styles remain complete primary comparisons. One OPERANDS_TEMPLATE supports either operand position. No per-client adapter or size-based style selection is required.",
+  "cases": [
+    {
+      "id": "S01",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S01.lm3",
+          "metrics": {
+            "characters": 260,
+            "characters_with_whitespace": 430,
+            "nonblank_lines": 17,
+            "utf8_bytes": 430,
+            "sha256": "3e6f47b4292a656fe39ef6c50dad7b9ec9e18b6d92467bf77f1d3b871a77ff07"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S01.lm3",
+          "metrics": {
+            "characters": 122,
+            "characters_with_whitespace": 180,
+            "nonblank_lines": 8,
+            "utf8_bytes": 180,
+            "sha256": "99b7250775eb7987c2e8ab69993f906cfdaad654208573b58cc38d82a45cf55f"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурная форма выполняет один цикл и одновременно накапливает итог. Функциональная строит откалиброванный массив элементным Expression и затем вычисляет сумму общего потока.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S02",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S02.lm3",
+          "metrics": {
+            "characters": 318,
+            "characters_with_whitespace": 549,
+            "nonblank_lines": 20,
+            "utf8_bytes": 549,
+            "sha256": "fe3a7e437c37379b46daa9caea0871399066133ca97698fa28fc4101445458c2"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S02.lm3",
+          "metrics": {
+            "characters": 294,
+            "characters_with_whitespace": 400,
+            "nonblank_lines": 14,
+            "utf8_bytes": 400,
+            "sha256": "ee41e639267989882ad58986c1da33d817a0e44b805d75a4048225a39eff183d"
+          },
+          "core_functions": [
+            "filter",
+            "sum",
+            "partial"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурный проход явно отбирает, сохраняет и суммирует. Функциональный объединяет filter и sum, сохраняя порядок и повторные подходящие заявки.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S03",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S03.lm3",
+          "metrics": {
+            "characters": 223,
+            "characters_with_whitespace": 416,
+            "nonblank_lines": 17,
+            "utf8_bytes": 416,
+            "sha256": "137561e8f6470a71548cff3a901c77b68d5c4caf02bdd4963f33e90c9bba8fff"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S03.lm3",
+          "metrics": {
+            "characters": 314,
+            "characters_with_whitespace": 467,
+            "nonblank_lines": 18,
+            "utf8_bytes": 467,
+            "sha256": "1a690e5c4968cdf5a55657f699dd3c96e6a114ec55181f7785cf7c7fcb86ef5e"
+          },
+          "core_functions": [
+            "foldl"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурный вариант изменяет три локальных значения; функциональный foldl передаёт структуру состояния между шагами и возвращает новую структуру на каждом шаге.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S04",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S04.lm3",
+          "metrics": {
+            "characters": 347,
+            "characters_with_whitespace": 553,
+            "nonblank_lines": 19,
+            "utf8_bytes": 553,
+            "sha256": "c55f446f82624f985a276d296a1380c5e1c414d0282e8ec13ac04de107bdc554"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S04.lm3",
+          "metrics": {
+            "characters": 224,
+            "characters_with_whitespace": 302,
+            "nonblank_lines": 9,
+            "utf8_bytes": 302,
+            "sha256": "eab3fb5ab09b11a63eb15812adc477dd618ee65559ddbd01fc556a6ee90c5afc"
+          },
+          "core_functions": [
+            "zipWith",
+            "sum"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Оба стиля возвращают строки счёта и сверку длины входов; процедурный вычисляет общий итог в том же цикле, функциональный применяет zipWith и sum.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S05",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S05.lm3",
+          "metrics": {
+            "characters": 218,
+            "characters_with_whitespace": 364,
+            "nonblank_lines": 16,
+            "utf8_bytes": 364,
+            "sha256": "abf9dd4421829db765736dd0627fe427c3f737c3d028bbd4c0f622a797276cfe"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S05.lm3",
+          "metrics": {
+            "characters": 272,
+            "characters_with_whitespace": 447,
+            "nonblank_lines": 19,
+            "utf8_bytes": 447,
+            "sha256": "464bab98cfdc047c85227c4c0500e1e3783c0cf3a0610a5d73d67eaaaa2bb561"
+          },
+          "core_functions": [
+            "any",
+            "all"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S06",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S06.lm3",
+          "metrics": {
+            "characters": 297,
+            "characters_with_whitespace": 510,
+            "nonblank_lines": 19,
+            "utf8_bytes": 510,
+            "sha256": "94216e8b64af05ec0821854c981a256defb0dc2bc1a5b32758fe7dc21c8193eb"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S06.lm3",
+          "metrics": {
+            "characters": 313,
+            "characters_with_whitespace": 477,
+            "nonblank_lines": 18,
+            "utf8_bytes": 477,
+            "sha256": "16eb2d064c3d7d3512b7a0aa98af5aa236d9f91b1a9008ff2f5cfaf2a2b3b812"
+          },
+          "core_functions": [
+            "index",
+            "take",
+            "sum"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурная форма останавливает один цикл; функциональная находит границу через index, выделяет take и суммирует выбранную часть.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S07",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S07.lm3",
+          "metrics": {
+            "characters": 376,
+            "characters_with_whitespace": 691,
+            "nonblank_lines": 25,
+            "utf8_bytes": 691,
+            "sha256": "e0afcf15e50671a48c2236e8265b21fd019a2e70df3de52b0157e88e15d8d622"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S07.lm3",
+          "metrics": {
+            "characters": 256,
+            "characters_with_whitespace": 382,
+            "nonblank_lines": 16,
+            "utf8_bytes": 382,
+            "sha256": "40ac3708632e8ad88664017e6b0fd095ce422ceeac294067f4d66aac76b00b9e"
+          },
+          "core_functions": [
+            "sort",
+            "take"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурный вариант раскрывает стабильную сортировку вставками и ограничение длины; функциональный соединяет стабильный sort и take. Оба сохраняют ссылки на исходные пары.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S08",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S08.lm3",
+          "metrics": {
+            "characters": 506,
+            "characters_with_whitespace": 940,
+            "nonblank_lines": 31,
+            "utf8_bytes": 940,
+            "sha256": "e1f13faeb39975db9df8d73752fdc0487b9d94ab27b9b00e907326689347e831"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S08.lm3",
+          "metrics": {
+            "characters": 236,
+            "characters_with_whitespace": 312,
+            "nonblank_lines": 9,
+            "utf8_bytes": 312,
+            "sha256": "899e6af144059527edbed8c71b18de24245e886b3e53dd3f7f354b5a2f58f6fe"
+          },
+          "core_functions": [
+            "unique",
+            "difference"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурный код явно ведёт seen и проверяет completed. Функциональный использует обобщённые unique и difference, а не вводит новый int-only уникализатор.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S09",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S09.lm3",
+          "metrics": {
+            "characters": 347,
+            "characters_with_whitespace": 591,
+            "nonblank_lines": 22,
+            "utf8_bytes": 591,
+            "sha256": "1f28dce6b1ac21d3fdc7595ecccdb4b28a5df6689112fe46e9e63b55d58d4f1c"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S09.lm3",
+          "metrics": {
+            "characters": 237,
+            "characters_with_whitespace": 325,
+            "nonblank_lines": 11,
+            "utf8_bytes": 325,
+            "sha256": "1a064e27e7089b1f63e7b94823d716bd4612af33cffe8a582119b47ffe3ce41d"
+          },
+          "core_functions": [
+            "replaceRange",
+            "sum"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурный цикл одновременно создаёт копию и отчёт. Функциональный вариант применяет replaceRange к независимой копии и строит сводку элементными выражениями и sum.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S10",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S10.lm3",
+          "metrics": {
+            "characters": 260,
+            "characters_with_whitespace": 431,
+            "nonblank_lines": 21,
+            "utf8_bytes": 431,
+            "sha256": "c6b1e32435e02709c9095c12c0539ff567ffd114a72d054acdad955b1f908772"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S10.lm3",
+          "metrics": {
+            "characters": 167,
+            "characters_with_whitespace": 255,
+            "nonblank_lines": 13,
+            "utf8_bytes": 255,
+            "sha256": "0014b53a7626b18e197ee4b0eff29cf3730d874f514990c4440e2b3c206ff547"
+          },
+          "core_functions": [
+            "partial"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S11",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S11.lm3",
+          "metrics": {
+            "characters": 268,
+            "characters_with_whitespace": 429,
+            "nonblank_lines": 19,
+            "utf8_bytes": 429,
+            "sha256": "e897881c51020b593a01436ea788208cedf4483723e1896e8765cfd6c0cf758a"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S11.lm3",
+          "metrics": {
+            "characters": 164,
+            "characters_with_whitespace": 236,
+            "nonblank_lines": 9,
+            "utf8_bytes": 236,
+            "sha256": "6306c417add9209d8c928d4d7603d03ba2b1818057b3dc8ed7602f45eb699b47"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурный стиль использует один локальный цикл суммирования повторно. Функциональный записывает обе вариадические суммы через общий Expression, затем строит финансовую сводку без повторного вычисления сумм.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S12",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/S12.lm3",
+          "metrics": {
+            "characters": 170,
+            "characters_with_whitespace": 251,
+            "nonblank_lines": 12,
+            "utf8_bytes": 251,
+            "sha256": "3cf8c5f0852dd092ee8b4df30307bcfbd006ac73bb088534583c10116abbcfc8"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S12.lm3",
+          "metrics": {
+            "characters": 170,
+            "characters_with_whitespace": 251,
+            "nonblank_lines": 12,
+            "utf8_bytes": 251,
+            "sha256": "3cf8c5f0852dd092ee8b4df30307bcfbd006ac73bb088534583c10116abbcfc8"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "same_minimal_form",
+      "reason": "Оба стиля сохраняют непосредственные именованные actuals, их обратный порядок и отсутствие height во втором вызове. Это уже минимальная форма проверки default/omission; позиционный адаптер изменил бы демонстрируемый договор.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S13",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/S13.lm3",
+          "metrics": {
+            "characters": 219,
+            "characters_with_whitespace": 339,
+            "nonblank_lines": 18,
+            "utf8_bytes": 339,
+            "sha256": "86fbd319976d872d215c4d831bdd83a79e93c7a9b3cdddb497e168c700e681be"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S13.lm3",
+          "metrics": {
+            "characters": 219,
+            "characters_with_whitespace": 339,
+            "nonblank_lines": 18,
+            "utf8_bytes": 339,
+            "sha256": "86fbd319976d872d215c4d831bdd83a79e93c7a9b3cdddb497e168c700e681be"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "same_minimal_form",
+      "reason": "Оба стиля используют те же реальные свободные имена и forwarding-call для наблюдения динамического связывания и восстановления внешнего scale. Отдельный context object или передача scale аргументом изменили бы этот договор.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S14",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/S14.lm3",
+          "metrics": {
+            "characters": 146,
+            "characters_with_whitespace": 280,
+            "nonblank_lines": 14,
+            "utf8_bytes": 280,
+            "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S14.lm3",
+          "metrics": {
+            "characters": 146,
+            "characters_with_whitespace": 280,
+            "nonblank_lines": 14,
+            "utf8_bytes": 280,
+            "sha256": "10aff5a831d019e524444a85c10a0e7f60abf3a154c9f95dfd0120d24338c804"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "same_minimal_form",
+      "reason": "Обе формы используют helper в DATA Example\\Factorial и CODE-local factor перед рекурсией; вычисление не захватывает локальное поле чужого CODE. Замена рекурсии product/range означала бы другой механизм.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S15",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S15.lm3",
+          "metrics": {
+            "characters": 199,
+            "characters_with_whitespace": 330,
+            "nonblank_lines": 13,
+            "utf8_bytes": 330,
+            "sha256": "32319624b0430c41b9ad08b1eb0d6d1c990738e88b6c990c91930a026668f1fd"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S15.lm3",
+          "metrics": {
+            "characters": 163,
+            "characters_with_whitespace": 236,
+            "nonblank_lines": 8,
+            "utf8_bytes": 236,
+            "sha256": "5dff03c5970a73ecf34af1b836b97d42791224c115007130b3cb82d623729ff9"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Процедурная форма явно добавляет неполную коробку ветвлением. Функциональная выражает дополнительную коробку и свободные места скалярными выражениями. Обе формы теперь различаются и решают завершённую прикладную задачу.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S16",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/S16.lm3",
+          "metrics": {
+            "characters": 75,
+            "characters_with_whitespace": 118,
+            "nonblank_lines": 6,
+            "utf8_bytes": 118,
+            "sha256": "083d4027b41a65d400583964581ba82125621a8f4abc84959ad8a131123faa58"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S16.lm3",
+          "metrics": {
+            "characters": 75,
+            "characters_with_whitespace": 118,
+            "nonblank_lines": 6,
+            "utf8_bytes": 118,
+            "sha256": "083d4027b41a65d400583964581ba82125621a8f4abc84959ad8a131123faa58"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "same_minimal_form",
+      "reason": "Обычные пути полей сохраняют точную форму [a,[b,c]] без автоматического рекурсивного раскрытия. Один скалярный Expression является минимальной формой обоих стилей.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S17",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S17.lm3",
+          "metrics": {
+            "characters": 134,
+            "characters_with_whitespace": 265,
+            "nonblank_lines": 12,
+            "utf8_bytes": 265,
+            "sha256": "9016bb4dae126e44394d4d6f700954d2ff9cd072d191057982ce8e78d9c90a5f"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S17.lm3",
+          "metrics": {
+            "characters": 120,
+            "characters_with_whitespace": 178,
+            "nonblank_lines": 7,
+            "utf8_bytes": 178,
+            "sha256": "243b84a3d9b67e6e7ac3c45fe570f4c6951f29ed47f6fd41845711f2aeafe686"
+          },
+          "core_functions": [
+            "compress"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S18",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/S18.lm3",
+          "metrics": {
+            "characters": 371,
+            "characters_with_whitespace": 560,
+            "nonblank_lines": 25,
+            "utf8_bytes": 560,
+            "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S18.lm3",
+          "metrics": {
+            "characters": 371,
+            "characters_with_whitespace": 560,
+            "nonblank_lines": 25,
+            "utf8_bytes": 560,
+            "sha256": "776d613feb5b5ef1a11cad03f79dbb4473025894dd921fb02e42410575a7e5ef"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "same_minimal_form",
+      "reason": "Объекты с полями и реальными methods создаются и вызываются полностью. Функциональная свёртка по двум заранее известным объектам добавила бы обход, не сокращая object/dispatch договор; обе формы оставлены минимальными.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S19",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/S19.lm3",
+          "metrics": {
+            "characters": 306,
+            "characters_with_whitespace": 442,
+            "nonblank_lines": 18,
+            "utf8_bytes": 442,
+            "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S19.lm3",
+          "metrics": {
+            "characters": 306,
+            "characters_with_whitespace": 442,
+            "nonblank_lines": 18,
+            "utf8_bytes": 442,
+            "sha256": "23ebb35d3663d61d50561f673384e97596cc8d5bb195451278aac0e5ae4cd79a"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "same_minimal_form",
+      "reason": "Обновление настоящего width в скопированном владельце и чтение height/area входят в договор. Последовательность этих stateful операций уже минимальна, поэтому обе формы совпадают.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S20",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S20.lm3",
+          "metrics": {
+            "characters": 218,
+            "characters_with_whitespace": 327,
+            "nonblank_lines": 16,
+            "utf8_bytes": 327,
+            "sha256": "8d60e23778331030934866a3497b3580c446690d5a43de719528f3514d8e06ca"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S20.lm3",
+          "metrics": {
+            "characters": 200,
+            "characters_with_whitespace": 298,
+            "nonblank_lines": 15,
+            "utf8_bytes": 298,
+            "sha256": "952b84fe606d198e605212677aca1af2d3a1b6d6af26e4ca2cfb8bc5bd56b436"
+          },
+          "core_functions": []
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Один сохранённый результат, использованный дважды, и одно вычисление producer с умножением на 2 дают одинаковый int-результат и число вызовов на заявленном домене; произвольный macroexpand не сравнивается.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S21",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S21.lm3",
+          "metrics": {
+            "characters": 187,
+            "characters_with_whitespace": 307,
+            "nonblank_lines": 15,
+            "utf8_bytes": 307,
+            "sha256": "5c1ee938c906f2fbc17bd9633bf4e99a528884305565b759d29ae388af5becdd"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S21.lm3",
+          "metrics": {
+            "characters": 352,
+            "characters_with_whitespace": 521,
+            "nonblank_lines": 24,
+            "utf8_bytes": 521,
+            "sha256": "320193555e1bfea3c2a66a4422c22a2b8d604605fa8d7d220ebd398260ef1cd0"
+          },
+          "core_functions": [
+            "attempt",
+            "foldResult"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S22",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S22.lm3",
+          "metrics": {
+            "characters": 501,
+            "characters_with_whitespace": 779,
+            "nonblank_lines": 32,
+            "utf8_bytes": 779,
+            "sha256": "69b0418b0ed6e499d391f710b4fb9adbc0a5529980112536da02c3a6d878d458"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S22.lm3",
+          "metrics": {
+            "characters": 793,
+            "characters_with_whitespace": 1159,
+            "nonblank_lines": 45,
+            "utf8_bytes": 1159,
+            "sha256": "c68229c03bf67e7dabb5897851362821989b5432298667fce4a4a00b7fef18ea"
+          },
+          "core_functions": [
+            "bracket",
+            "partial"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S23",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S23.lm3",
+          "metrics": {
+            "characters": 532,
+            "characters_with_whitespace": 854,
+            "nonblank_lines": 33,
+            "utf8_bytes": 854,
+            "sha256": "962300bf0e771fd1ba1ffac90329b2c7fddaab67826d594324f454202bb6bf6a"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S23.lm3",
+          "metrics": {
+            "characters": 230,
+            "characters_with_whitespace": 346,
+            "nonblank_lines": 16,
+            "utf8_bytes": 346,
+            "sha256": "1169e8e1efdfaaae4b2a3ab531d45512b26d29438d3a42c8843236220f436ed8"
+          },
+          "core_functions": [
+            "memoize",
+            "map"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "runtime_execution": "NOT_RUN"
+    },
+    {
+      "id": "S24",
+      "variants": {
+        "procedural": {
+          "source": "source/lmx/procedural/S24.lm3",
+          "metrics": {
+            "characters": 435,
+            "characters_with_whitespace": 828,
+            "nonblank_lines": 39,
+            "utf8_bytes": 828,
+            "sha256": "48987844bc8227348e33de2c544c90365fb55d26433dc28faa52d92a2e4e87f6"
+          },
+          "core_functions": []
+        },
+        "functional": {
+          "source": "source/lmx/S24.lm3",
+          "metrics": {
+            "characters": 576,
+            "characters_with_whitespace": 1029,
+            "nonblank_lines": 46,
+            "utf8_bytes": 1029,
+            "sha256": "7649616d15752b140a8d895ddb20691b9119a53dde6da5511050d27d0ba40ec7"
+          },
+          "core_functions": [
+            "foldl",
+            "record",
+            "partial"
+          ]
+        }
+      },
+      "style_relation": "distinct",
+      "reason": "Оба стиля используют один owning Message и тот же FIFO post/reply. Функциональный foldl только обходит конечный вход, каждый Send посылает один Add; Finish идёт после него. S24 остаётся протокольной аналогией, runtime NOT_RUN.",
+      "runtime_execution": "NOT_RUN"
+    }
+  ],
+  "example": {
+    "source": "source/lmx/Expression_examples.lm3",
+    "metrics": {
+      "characters_nonwhitespace": 189,
+      "characters_all": 302,
+      "nonblank_lines": 15,
+      "utf8_bytes": 302,
+      "sha256": "213a5bb9e63609e21d13c4a9c0496951aaaaa3f63aead2a75dbb99ac9d73f694"
+    },
+    "expected": [
+      15,
+      15
+    ]
+  },
+  "asOperand": {
+    "source": "../../LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+    "primary": {
+      "characters_nonwhitespace": 853,
+      "characters_all": 1144,
+      "nonblank_lines": 27,
+      "utf8_bytes": 1144,
+      "sha256": "defc972ffa80f89c37559c4d3f3bf70b5ab2b389f2b59f4ea8405e45338eedbf"
+    },
+    "unique_dependency_count": 40,
+    "unique_dependency_metrics": {
+      "characters_nonwhitespace": 14030,
+      "characters_all": 21084,
+      "nonblank_lines": 729,
+      "utf8_bytes": 21137,
+      "sha256": "a0d267800db14d42ddffd74aba42ce42c6f91cc39d13e9ac2c4e06edeef436a2"
+    },
+    "dependencies": [
+      {
+        "name": "FxAppend",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "d26b1dc7fb5064b03ba5b94b5da5aac831c1fabe4a573afbc268c986857b417b"
+      },
+      {
+        "name": "FxApply",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "ca501436901701d2b7f38372e4b878124dd6e1cd42a9cdda850d51c923fca83f"
+      },
+      {
+        "name": "FxArrayBuild",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "cd55d41769a9c9477b98d26e2354d9de3790c527ebd3d53e952135a966fddd7a"
+      },
+      {
+        "name": "FxArrayDepth",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "cd1cda49e037d5a761a02945337eeba3570809bb4b60e8afc589fb9e3953dc22"
+      },
+      {
+        "name": "FxArrayDepthBase",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "3ec667c296a79eb1fcb09a5fe69ec1929176dc1f9aa20f27bf9794d680b548d1"
+      },
+      {
+        "name": "FxArrayDepthCell",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "3d2d3f7b514d94d9c7e7b66eb9e6f5e21da5016e7a85331ca359221588e0eea6"
+      },
+      {
+        "name": "FxArrayExpressionFill",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "16b3d51956e9c063e9b07ec1a3cd1bb6d61ea364ba21c9f092edd71a0f3bfc5c"
+      },
+      {
+        "name": "FxArrayInputsAt",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "cf6c1dff6d4e0d7645fd0fed7cf5f1b15db414d9202c28f79777ed0a2b9954aa"
+      },
+      {
+        "name": "FxArrayResultTree",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
+        "file_sha256": "86231285227aeb0c9714d7abc38cd5302e502110044488477a603cc75b231b40",
+        "sha256": "090ee9aa28430ff2203116025b0511f93dee9c4ba2ea9984fdffba2d42d8045b"
+      },
+      {
+        "name": "FxAsOperand",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "file_sha256": "1c6a3dfd0746ba36c86fda0aed8afd80ba25ca3099e3266386ff88f1fd92dca3",
+        "sha256": "defc972ffa80f89c37559c4d3f3bf70b5ab2b389f2b59f4ea8405e45338eedbf"
+      },
+      {
+        "name": "FxBuild",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+        "sha256": "5e7f65004ce1091e0d4c33bafed648ca8c360163c1361d0f070a3f3e3809b2f9"
+      },
+      {
+        "name": "FxConcat",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+        "sha256": "ee0ec58ca8f9d96420bfe5cba5c0d960ed992cf068666b637d242040e005828f"
+      },
+      {
+        "name": "FxEngineState",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "02a4c880d133439b1f51b47f5060f90990d4e56fd37dd9afc3de9524ec9e9850"
+      },
+      {
+        "name": "FxEqualFields",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx",
+        "file_sha256": "bd47caa11ee96d7e0b2edd85fa20669e81f3aeb51a0dfeda0f4d7e8bd7372c7a",
+        "sha256": "8b3271c443146bc9458c3f537d49cb9bf4e481e87fb5f35c36518625c55df775"
+      },
+      {
+        "name": "FxEqualityTypes",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "4d6b7e87f79682351c59ea769be92f8772c83867d98fa57492f59304945f252f"
+      },
+      {
+        "name": "FxFailureFilter",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "aaaf6f3a179b6ea71963e8cdaff78ec33644acab436d37fa422b6c5ea573117a"
+      },
+      {
+        "name": "FxFailures",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "e67e577f19fe86e2a812b0753a2e2a414bf4db60c2ed87846ac217a75baa7877"
+      },
+      {
+        "name": "FxFormat",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "file_sha256": "c17a2679c0a9182d9f5fa00d1bd2c40b0915d24ebbe429273ac2274cfe506bca",
+        "sha256": "865c0a82f5667d38965f37f63a5cb5b28034277dcfb4473d80c6ff91822dca72"
+      },
+      {
+        "name": "FxFrameRead",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+        "sha256": "d349b76d5593755f75d9880a297c2cc8f622f5386e8fc5e207ab436446839b10"
+      },
+      {
+        "name": "FxIndices",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+        "sha256": "5992df9c27d39c983b088f7c21edcaf88f9160cb7e1b6f98ee95786dba2b2318"
+      },
+      {
+        "name": "FxInputPolicy",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+        "sha256": "446281bd60ad1c4247c4d99bbdeab94b595e7932095ca1279e2fbca4f68da1f0"
+      },
+      {
+        "name": "FxOperandValueEngine",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "file_sha256": "1c6a3dfd0746ba36c86fda0aed8afd80ba25ca3099e3266386ff88f1fd92dca3",
+        "sha256": "f2fb119ae183d8b431c1c97638ee91c3ea7e644c3fd8bd5db4e14fcd0435eb78"
+      },
+      {
+        "name": "FxOwnPolicy",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
+        "file_sha256": "4ddbc3bf3317442816ba48a6bf9690779d247909d5767c05a6df31870903de5f",
+        "sha256": "af68345c2c264bdb437b207a59be3aba8fff6a01044eb1556486598b0c3221fe"
+      },
+      {
+        "name": "FxSeqAdmit",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "77e2a07bbc253702a3a7ba62fec965334c403df31428b32ef8f1756f6db1d1a9"
+      },
+      {
+        "name": "FxSeqAllocate",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "1082b89ffa03c0f5f7c9742d1cad48d6e6d93069824bd3f8a2c884540ea97329"
+      },
+      {
+        "name": "FxSeqConcat",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "file_sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9",
+        "sha256": "5513cf4d68e4454c506089378fcc56f34607675286b9cd85692b9f6d6453fe85"
+      },
+      {
+        "name": "FxSeqInfo",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "a1ac097e5ca9162c1ecc3484385a00843a967d09d5147c65e7fa85d2305a7976"
+      },
+      {
+        "name": "FxSeqPredicate",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "b508b4ebf16ad462f6dbc32b79ee15695c7a3b4361a4acbe818257fc66b22736"
+      },
+      {
+        "name": "FxSeqRead",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "3a254b93dbbb368710512ad7fa190840fa4a4ca75a69cfc4c25304c82fbfec6e"
+      },
+      {
+        "name": "FxSeqReverse",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "file_sha256": "6b9dc49d923ee00062279f0befa62217f9afd1b76a7b9baa852f55925e7e73d9",
+        "sha256": "00e1b4f33dd94d156722d524c744164fed55674cc2d1c2d1d2d92b859b44c949"
+      },
+      {
+        "name": "FxSeqSize",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "dd472a768435a38f6cbeceaadfb445a5494dace2d0e89d6d4e8a9253a788427c"
+      },
+      {
+        "name": "FxSeqStore",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
+        "file_sha256": "274cacbcf2f9de42f6b913a6da63177eaf19d57ddf3b1286ed376d14e73bece7",
+        "sha256": "27a95d9f6527bb4ab4584c977cd4d5a84423f07e62d44508bae3b52bd7eedeb6"
+      },
+      {
+        "name": "FxSequenceDifference",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
+        "file_sha256": "1c6a3dfd0746ba36c86fda0aed8afd80ba25ca3099e3266386ff88f1fd92dca3",
+        "sha256": "d7d25106c2262cb68ff7911151c116361a0338b4ccb094546c4aeb6b26d83a6c"
+      },
+      {
+        "name": "FxStageFailures",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "file_sha256": "450bda44c7ecefb261c245803f8b1435c635788727c38529278e703c5db39b81",
+        "sha256": "f18869063f1c1af7bfd6cac96699506a750a585d7a4f243f32ffeba6af9cd843"
+      },
+      {
+        "name": "FxThrows",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/failures.lmx",
+        "file_sha256": "d72418dac5c8ec5d6bfd30713ce538323d0c0b6e1e9d5bd75bc5db7aed5baee3",
+        "sha256": "8bcce66b740f85e341721f0e2875981dcc4ee29ff131d8d54b78fef2e55bee3a"
+      },
+      {
+        "name": "FxTry",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "3c2e637b51d57e5340f45f1d144cc0ee6b0b99e406f18fb044a9e8c19652c163"
+      },
+      {
+        "name": "FxTwo",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "ff9b679b8755d2443fec0a85546698918465273e4264d5c12e58326f6dc16dab"
+      },
+      {
+        "name": "FxValueSame",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "d78dd3cdfd711b7888feb8e405ef40cb660bbc36bcbc9190e188558504660178"
+      },
+      {
+        "name": "FxWrap",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
+        "file_sha256": "d81a949b9ceb70a6bf666d9d0e967d006e029391ccaa450c22ce47dfd4f54200",
+        "sha256": "32ebe1edd6bc3051e954cb8b21053a466919ae6a26038b7a26ca31bd881f2f54"
+      },
+      {
+        "name": "RxLogicalArguments",
+        "source_spec_relative": "patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
+        "file_sha256": "491f6be8220aedbd8bb91e9ac594bc0fc1eced8bde3961fc7407bb95c891fcaa",
+        "sha256": "bf994dac4a70e11ecd4fca9d901aebef6a44f47578b94e7f0862a3057f4805f1"
+      }
+    ],
+    "existing_external_boundaries": [
+      "FxKernel"
+    ]
+  },
+  "accounting": "Core implementation and common adapters are counted once in their own boundary. Every client includes its entire source and full Throws; no supplementary Throws metric."
+}

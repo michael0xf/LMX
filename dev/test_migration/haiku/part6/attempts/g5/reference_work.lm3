@@ -1,0 +1,39 @@
+# Own references keep working values distinct from published data.
+@: reset_case (
+    reset:
+        main\data\pending := main\data\A
+    end: reset
+)
+@: main_case (
+    A(int: x 1)
+    B(int: x 2)
+    @A: p
+    @: own merge(A; B)
+    int: seen 0
+    int: published 0
+    int: merged 0
+    int: pending_work 0
+    int: pending_pub 0
+    main:
+        @: body merge(A; B)
+        p := B
+        seen := p\x
+        published := data\p\x
+        merged := own\x + body\x
+        @A: pending
+        pending := B
+        reset_case\reset()
+        pending_work := pending\x
+        pending_pub := data\pending\x
+    end: main
+)
+main_case\main()
+int: seen main\data\seen
+int: published main\data\published
+int: merged main\data\merged
+int: target main\data\p\x
+int: held main\data\body\x
+int: pending_work main\data\pending_work
+int: pending_pub main\data\pending_pub
+int: pending_target main\data\pending\x
+

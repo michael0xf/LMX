@@ -1,0 +1,31 @@
+# A place with its own initializer is initialized by its declaration: `required: x` passes and does not compute
+# it: a computed initializer is not absent only because it has not run yet (the book, #binding-autofill).
+@: Observed (int: ticks 0; int: seen 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\ticks := Observed\ticks + 1
+        return: 40
+    )
+)
+@: CalleeArea (
+    return: int
+    callee(
+        required: x
+        return: 1
+    )
+)
+@: CallerArea (
+    int: x TickArea\tick()
+    return: int
+    caller(
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

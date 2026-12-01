@@ -1,0 +1,17 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g5/requirement_at_use_refused.lm3 l2_eternal_driver: exit 4, expected 0 | graph: run answered 4
+int: ticks 0
+tick_case:
+    return: int
+    tick:
+        :=: (node \ ticks) ((node \ ticks) + 1)
+        return: 7
+    end: tick
+end: tick_case
+D:
+    int: entered 1
+    @: x 0
+    C: (:= (data \ entered) 1) (int x tick_case\tick()) (:= (data \ x) x)
+end: D
+D\C()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2127

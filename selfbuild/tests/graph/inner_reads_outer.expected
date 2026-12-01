@@ -1,0 +1,19 @@
+---
+    Observed:
+        int: seen 7
+    end: Observed
+---
+fn: outer () int (
+    int: v 7
+)
+    fn: inner () int
+        return: v
+    end: inner
+    return: (inner)
+end: outer
+int: seen (outer)
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) seen
+end: main
+main:

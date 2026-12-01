@@ -1,0 +1,181 @@
+{
+  "format": "LMX_EXAMPLES_V6_SOURCE_REVISION_V1",
+  "edition": "2026-11-30",
+  "status": "SOURCE_AND_PUBLICATION_CHECKS_PASS",
+  "base_archive": "LMX-30-Nov-2026-6.tar.gz",
+  "base_archive_sha256": "4be8e7b77529df3569f5dc115308db91b4645a771b8d91d587ad1627d4cdbc51",
+  "rules": [
+    "Initialize persistent graph fields directly in the existing declaration; no duplicate Storage models.",
+    "Keep genuine frame-only formals and intentional absence or rejection cases uninitialized.",
+    "Permitted binding supplies an omitted explicit argument; dynamic receiver eligibility remains explicit.",
+    "Frame assignment and argument passing do not initialize the original uninitialized graph leaf.",
+    "Keep callable declarations in DATA and save needed CODE-local values across shared-DATA reentry."
+  ],
+  "library_help": {
+    "topics": 181,
+    "direct_examples": 28,
+    "prepared_request_examples": 153,
+    "typed_observer_topics": 51
+  },
+  "adapter_sources": {
+    "components": 181,
+    "typed_facades": 32155,
+    "plans": 54970,
+    "plans_unchanged": true
+  },
+  "spec_example_mirrors": {
+    "canonical_sources": 87,
+    "exact_mirrors": 87,
+    "registration_groups": 7
+  },
+  "publications": {
+    "expected_workbooks": 21,
+    "verified_workbooks": 21,
+    "passed_workbooks": 21,
+    "expected_pdfs": 21,
+    "verified_pdfs": 21,
+    "passed_pdfs": 21,
+    "data_cells": 3662,
+    "numeric_count_cells": 1921,
+    "formula_totals": 71,
+    "green_xlsx_winner_cells": 582,
+    "tied_xlsx_groups": 38,
+    "failed_files": []
+  },
+  "regenerated_publications": {
+    "pdf_files_including_mirrors": 12,
+    "xlsx_files_including_mirrors": 12
+  },
+  "trampoline_083": {
+    "case": "083 Trampoline",
+    "counts": [
+      {
+        "style": "procedural",
+        "file": "09_functional_computation/examples/lmx/procedural/083_trampoline.lm3",
+        "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec",
+        "nonwhitespace_characters": 82,
+        "nonempty_lines": 10,
+        "markdown_source_identical": true
+      },
+      {
+        "style": "functional",
+        "file": "09_functional_computation/examples/lmx/083_trampoline.lm3",
+        "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432",
+        "nonwhitespace_characters": 347,
+        "nonempty_lines": 25,
+        "markdown_source_identical": true
+      },
+      {
+        "style": "Haskell",
+        "file": "09_functional_computation/examples/haskell/083_trampoline.hs",
+        "nonwhitespace_characters": 307,
+        "nonempty_lines": 10
+      },
+      {
+        "style": "Scala",
+        "file": "09_functional_computation/examples/scala/083_trampoline.scala",
+        "nonwhitespace_characters": 265,
+        "nonempty_lines": 8
+      }
+    ],
+    "model_row": [
+      "083",
+      "Trampoline",
+      82,
+      347,
+      307,
+      265
+    ],
+    "published_artifacts": [
+      {
+        "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+        "status": "PASS",
+        "sha256": "db1d4f9120e8f20878e3dd0f71dfdc8c360809edd85f1eda8fce9be49ad106f7"
+      },
+      {
+        "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+        "status": "PASS",
+        "sha256": "747629c7de464f9f6ed3324dde0084d013604919fe8724b037c65fda5e80fce8"
+      }
+    ],
+    "parser_execution": "NOT_RUN",
+    "runtime_execution": "NOT_RUN"
+  },
+  "map_sources": {
+    "files": 26,
+    "java_originals_verified": 67,
+    "mapped_java_declarations": 1323,
+    "lmX_locations_checked": 1624
+  },
+  "runtime_server_sources": {
+    "files": 13,
+    "bounded_source_errors": 0
+  },
+  "evidence": [
+    {
+      "path": "docs/spec/validation/current_spec_examples_20261130.json",
+      "sha256": "8f3223c4fefd543d742d2b091095cae869c8657fc133341af2ccd3cc2ac1fbe5",
+      "status": "SOURCE_REVIEW_AND_MIRROR_CHECKS_COMPLETE"
+    },
+    {
+      "path": "docs/spec/patterns/validation/graph_storage_update_20261130.json",
+      "sha256": "ac5f7a56bd9c9767b91bf2d1680bd7ecacb449f2fc1ec0d03fb61aad0d415ee1",
+      "status": "initialized-graph-storage-v6"
+    },
+    {
+      "path": "docs/spec/patterns/validation/publication_checks.json",
+      "sha256": "dd52d3f1a7f121238199544a2ea4845d5e3bc37186d2ad132fa56f6e7d725190",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/core_catalog/validation/library_help_checks_20261130.json",
+      "sha256": "8180f6955921ecb384c03a657d7e8e4bcbc8d89a448e3c44786c1a73def05f0a",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/core_catalog/validation/library_help_reproduction_20261130.json",
+      "sha256": "31047b99078f622729b19659dbb899d1ce2922838466452ed826b630cf46d4c2",
+      "status": "LMX_HELP_SOURCE_GENERATION_NOT_EXECUTION"
+    },
+    {
+      "path": "docs/core_catalog/validation/adapter_consistency_graph_v6_20261130.json",
+      "sha256": "99e87d08ea37ea7cb83d9796c7c834975929aa45a47b3aed85b7d2832bb0e51a",
+      "status": "ADAPTER_CONSISTENCY_PASS"
+    },
+    {
+      "path": "docs/core_catalog/validation/signatures_graph_v6_20261130.json",
+      "sha256": "3b6f4b5ab6ca5fcc4765904cb1924913425660dc61b977283ea50a6ccbd6d48a",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/core_catalog/validation/core_inventory_graph_v6_20261130.json",
+      "sha256": "0075b5312bcfa641ae7f8e29e3897f53b067a91a2e737c4307de8e39f896289a",
+      "status": "STATIC_SOURCE_CHECKS_NOT_P0_NOT_RUNTIME"
+    },
+    {
+      "path": "docs/com.mtk.map/validation/static_report.json",
+      "sha256": "5415aa0f8af8ab38096c3765072be02e56bbfaafc3cf31619389b94d05013b4c",
+      "status": "STATIC_CHECKS_PASS"
+    },
+    {
+      "path": "docs/com.mtk.map/validation/coverage_summary.json",
+      "sha256": "aed81f1fb1fb3bcd06181b639b634d3b1ee12d83ad060f24515bdd73c19398b5",
+      "status": "EXACT_AST_COVERAGE_PASS"
+    },
+    {
+      "path": "docs/com.mtk.map/validation/source_locations_20261130.json",
+      "sha256": "35c37103c8f9e291c160d8bbe45d6e7f617d8eb705ec50b9ab4082699c2795c4",
+      "status": "SOURCE_LOCATIONS_PASS"
+    },
+    {
+      "path": "docs/runtime_server/validation/source_checks_20261130.json",
+      "sha256": "a488b737623826db96d59b187706fac63997f5d37e8b546aa6a3221fee41332b",
+      "status": "STATIC_SOURCE_CHECKS_NOT_P0_NOT_RUNTIME"
+    }
+  ],
+  "historical_exclusions": "Dated legacy lm2/exe maintenance pairs and historical execution receipts retain their identity and explicit historical status.",
+  "production_p0": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "scope_limit": "Source, mirror, generator, exported-publication and provenance checks are not LMX execution or proof of C ABI admission."
+}

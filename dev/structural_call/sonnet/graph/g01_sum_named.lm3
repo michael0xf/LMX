@@ -1,0 +1,14 @@
+# Norm #fn-signature: direct call of SumContext\sum by its own names.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    end: sum
+end: SumContext
+Main:
+    Observed\seen := SumContext\sum(a := 2; b := 3)

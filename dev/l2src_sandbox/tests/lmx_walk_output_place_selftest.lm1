@@ -1,0 +1,370 @@
+predef: "l2src/lmx_walk.lm1"
+predef: "l2src/lmx_thread.lm1"
+predef: "l2src/lmx_schedule.lm1"
+predef: "l2src/lmx_pool.lm1"
+predef: "l2src/lmx_arena.lm1"
+predef: "l2src/lmx_arena_blocks.lm1"
+predef: "l2src/lmx_implements.lm1"
+predef: "l2src/lmx_chars.lm1"
+predef: "l2src/lmx_chars_owned.lm1"
+predef: "l2src/lmx_array_owned.lm1"
+predef: "l2src/lmx_array_ref_owned.lm1"
+predef: "l2src/lmx_value_owned.lm1"
+predef: "l2src/lmx_graph_copy_owned.lm1"
+predef: "l1src/libc_abi.lm1"
+include: "<stdio.h>" "<string.h>"
+
+int: checks 0
+int: failures 0
+
+sub: check (int: ok; const: @(char label))
+    checks: checks + 1
+    if: ok = 0
+        failures: failures + 1
+        c.printf("FAIL %s\n", label)
+    ---
+end: check
+
+fn: frame (@: LmxArena arena; @: Lmx roles; @: Lmx parent; size_t: at; int: op; size_t: width) @: Lmx
+    @: Lmx out lmx_walk_frame(arena, roles, parent, op, width)
+    if: out = 0 || lmx_arena_ref_store(parent, at, (cast: (@: void) out)) != 0
+        return: 0
+return: out
+
+fn: root_new (@: LmxArena arena; size_t: width) @: Lmx
+    @: Lmx out lmx_node_new_owned(arena)
+    if: out = 0
+        return: 0
+    if: width != 0U && lmx_arena_refs_open_owned(arena, out, width) != 0
+        return: 0
+return: out
+
+fn: main () int
+    LmxArena: arena
+    LmxScratch: scratch
+    LmxPool: pool
+    LmxWalkContext: context
+    LmxWalkFrame: activation
+    LmxWalkValue: result
+    @: Lmx roles 0
+    @: Lmx root 0
+    @: Lmx copy 0
+    @: Lmx bad 0
+    @: Lmx one 0
+    @: Lmx two 0
+    @: Lmx first 0
+    @: Lmx second 0
+    @: Lmx held_first 0
+    @: Lmx held_second 0
+    @: Lmx copied_first 0
+    @: Lmx copied_second 0
+    @: Lmx ret 0
+    @: Lmx literal 0
+    @: Lmx physical 0
+    @: Lmx physical_copy 0
+    @: Lmx copied_direct 0
+    @: Lmx profile 0
+    @: Lmx immutable_direct 0
+    @: Lmx store 0
+    @: Lmx direct 0
+    @: Lmx read 0
+    @: Lmx foreign 0
+    @: Lmx foreign_own 0
+    @: Lmx mapped_code 0
+    @: Lmx mapped_data 0
+    @: Lmx unadmitted_data 0
+    @: Lmx mapped_ret 0
+    @: Lmx mapped_own 0
+    @: Lmx mapped_data_ret 0
+    @: Lmx mapped_data_own 0
+    @: Lmx mapped_lit 0
+    @: Lmx mapped_data_lit 0
+    @: Lmx edge_ret 0
+    @: Lmx edge_of 0
+    @: Lmx edge_node 0
+    @: Lmx edge_self 0
+    @: Lmx edge_put 0
+    @: Lmx edge_lit 0
+    @: Lmx edge_addr 0
+    @: Lmx edge_deref 0
+    @: Lmx plain_data 0
+    @: Lmx plain_ret 0
+    @: Lmx plain_of 0
+    @: Lmx plain_node 0
+    @: Lmx mapped_copy 0
+    []: size_t mapped_edges 4
+    @: Lmx holder 0
+    @@: void slot 0
+    size_t: index 0U
+    int: status
+    memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    memset((cast: (@: void) (@ scratch)), 0, c.sizeof(c.LmxScratch))
+    memset((cast: (@: void) (@ pool)), 0, c.sizeof(c.LmxPool))
+    memset((cast: (@: void) (@ context)), 0, c.sizeof(c.LmxWalkContext))
+    if: lmx_arena_open(@ arena) != 0 || lmx_scratch_open(@ scratch, @ arena, @ pool, 64U) != c.LMX_SCRATCH_OK
+        return: 2
+    roles: lmx_walk_roles_open(@ arena)
+    if: roles = 0
+        return: 2
+    context.arena: @ arena
+    context.scratch: @ scratch
+    context.roles: roles
+    one: root_new(@ arena, 0U)
+    two: root_new(@ arena, 0U)
+    root: root_new(@ arena, 3U)
+    if: one = 0 || two = 0 || root = 0
+        return: 2
+
+    first: frame(@ arena, roles, root, 0U, c.LMX_WALK_OP_SET, 3U)
+    second: frame(@ arena, roles, root, 1U, c.LMX_WALK_OP_SET, 3U)
+    ret: frame(@ arena, roles, root, 2U, c.LMX_WALK_OP_RET, 2U)
+    if: first = 0 || second = 0 || ret = 0
+        return: 2
+    held_first: frame(@ arena, roles, first, 1U, c.LMX_WALK_OP_OWN, 2U)
+    held_second: frame(@ arena, roles, second, 1U, c.LMX_WALK_OP_OWN, 2U)
+    literal: frame(@ arena, roles, first, 2U, c.LMX_WALK_OP_LIT, 2U)
+    if: held_first = 0 || held_second = 0 || literal = 0 || lmx_arena_ref_store(literal, 1U, (cast: (@: void) one)) != 0
+        return: 2
+    literal: frame(@ arena, roles, second, 2U, c.LMX_WALK_OP_LIT, 2U)
+    if: literal = 0 || lmx_arena_ref_store(literal, 1U, (cast: (@: void) two)) != 0 || lmx_arena_ref_store(ret, 1U, (cast: (@: void) held_first)) != 0
+        return: 2
+    status: lmx_walk_run(@ context, root, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.ref = (cast: (@: void) one)), "cached read borrows the first output after a second output")
+    check((root\array.size = 3U && held_first\parent = first && held_second\parent = second), "only written operations occupy the body; output operands keep their owners")
+    check(lmx_arena_ref_value(held_first, 1U) = (cast: (@: void) one) && lmx_arena_ref_value(held_second, 1U) = (cast: (@: void) two), "dirty publication reaches two distinct compact descriptor places")
+
+    status: lmx_graph_copy_owned(root, @ arena, @ arena, @ copy)
+    check(status = 0 && copy != 0 && copy != root, "copy produces a separate output-bearing occurrence")
+    if: status != 0 || copy = 0
+        return: 2
+    copied_first: lmx_arena_ref_struct(lmx_arena_ref_struct(copy, 0U), 1U)
+    copied_second: lmx_arena_ref_struct(lmx_arena_ref_struct(copy, 1U), 1U)
+    check(copied_first != held_first && copied_second != held_second && lmx_arena_ref_value(lmx_arena_ref_struct(copy, 2U), 1U) = (cast: (@: void) copied_first), "copy preserves the borrowed operand alias without sharing its storage")
+    lmx_arena_ref_store(held_first, 1U, (cast: (@: void) two))
+    lmx_arena_ref_store(held_second, 1U, 0)
+    lmx_arena_ref_store(copied_first, 1U, 0)
+    lmx_arena_ref_store(copied_second, 1U, 0)
+    status: lmx_walk_activate(@ context, root, copy, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.ref = (cast: (@: void) one)), "existing unequal-occurrence ABI reads the selected copied output")
+    check(lmx_arena_ref_value(copied_first, 1U) = (cast: (@: void) one) && lmx_arena_ref_value(copied_second, 1U) = (cast: (@: void) two), "publication follows the accessed owned edge chain")
+    check(lmx_arena_ref_value(held_first, 1U) = (cast: (@: void) two) && lmx_arena_ref_value(held_second, 1U) = 0, "selected-copy execution never writes original output places")
+    bad: root_new(@ arena, 0U)
+    status: lmx_walk_activate(@ context, root, bad, 0, 0U, @ result)
+    check(status = c.LMX_WALK_INVALID && lmx_arena_ref_value(held_first, 1U) = (cast: (@: void) two), "missing replay edge refuses instead of falling back to the original")
+
+    foreign: root_new(@ arena, 1U)
+    foreign_own: lmx_walk_frame(@ arena, roles, foreign, c.LMX_WALK_OP_OWN, 3U)
+    if: foreign = 0 || foreign_own = 0 || lmx_arena_ref_store(foreign_own, 1U, (cast: (@: void) foreign)) != 0 || lmx_walk_store_size(@ arena, foreign_own, 2U, 0U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_enter(@ activation, @ context, root, copy, 0, 0U)
+    check(status = c.LMX_WALK_OK && lmx_walk_work_cell(@ activation, (cast: (@: void) foreign_own), 1, @ holder, @ index, @ slot) = c.LMX_WALK_OK && holder = foreign && slot = lmx_arena_ref_cell(foreign, 0U), "foreign fixed holder stays its actual external place")
+
+    physical: root_new(@ arena, 2U)
+    store: frame(@ arena, roles, physical, 0U, c.LMX_WALK_OP_PUT_REF, 4U)
+    ret: frame(@ arena, roles, physical, 1U, c.LMX_WALK_OP_RET, 2U)
+    if: physical = 0 || store = 0 || ret = 0
+        return: 2
+    direct: frame(@ arena, roles, store, 1U, c.LMX_WALK_OP_AT, 2U)
+    read: frame(@ arena, roles, ret, 1U, c.LMX_WALK_OP_AT, 3U)
+    if: direct = 0 || read = 0 || lmx_walk_store_size(@ arena, store, 2U, 1U) != c.LMX_WALK_OK || lmx_arena_ref_store(store, 3U, (cast: (@: void) one)) != 0 || lmx_arena_ref_store(read, 1U, (cast: (@: void) direct)) != 0 || lmx_walk_store_size(@ arena, read, 2U, 1U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, physical, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.ref = (cast: (@: void) one) && lmx_arena_ref_value(direct, 1U) = (cast: (@: void) one)), "uncached store/read target the same intrinsic descriptor edge")
+    status: lmx_graph_copy_owned(physical, @ arena, @ arena, @ physical_copy)
+    if: status != 0 || physical_copy = 0
+        return: 2
+    copied_direct: lmx_arena_ref_struct(lmx_arena_ref_struct(physical_copy, 0U), 1U)
+    check(copied_direct != direct && lmx_arena_ref_value(lmx_arena_ref_struct(lmx_arena_ref_struct(physical_copy, 1U), 1U), 1U) = (cast: (@: void) copied_direct), "physical copy preserves the read alias to its own output operand")
+    lmx_arena_ref_store(direct, 1U, (cast: (@: void) two))
+    lmx_arena_ref_store(copied_direct, 1U, 0)
+    status: lmx_walk_activate(@ context, physical, physical_copy, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.ref = (cast: (@: void) one) && lmx_arena_ref_value(copied_direct, 1U) = (cast: (@: void) one)), "uncached write and read follow the selected copied operand")
+    check(lmx_arena_ref_value(direct, 1U) = (cast: (@: void) two), "copied physical write never changes the original operand")
+
+    # An ordinary arena Structure is the exact immutable-profile identity.
+    # The attempted physical write must classify the selected holder before
+    # evaluating/storing the RHS, not a different wrapper or original holder.
+    profile: root_new(@ arena, 0U)
+    immutable_direct: lmx_node_new_profiled(@ arena, profile)
+    if: profile = 0 || immutable_direct = 0 || lmx_arena_refs_open_owned(@ arena, immutable_direct, 2U) != 0
+        return: 2
+    immutable_direct\parent: store
+    if: lmx_arena_ref_store(immutable_direct, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_AT))) != 0 || lmx_arena_ref_store(immutable_direct, 1U, (cast: (@: void) two)) != 0 || lmx_arena_ref_store(store, 1U, (cast: (@: void) immutable_direct)) != 0
+        return: 2
+    context.immutable_profile: profile
+    status: lmx_walk_run(@ context, physical, 0, 0U, @ result)
+    check(status = c.LMX_WALK_INVALID && lmx_arena_ref_value(immutable_direct, 1U) = (cast: (@: void) two), "compact immutable target refuses before overwriting its descriptor edge")
+    context.immutable_profile: 0
+    lmx_arena_ref_store(store, 1U, (cast: (@: void) direct))
+    lmx_arena_ref_store(direct, 1U, (cast: (@: void) one))
+    lmx_arena_ref_store(direct, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_DEREF)))
+    status: lmx_walk_run(@ context, physical, 0, 0U, @ result)
+    check(status = c.LMX_WALK_INVALID && lmx_arena_ref_value(direct, 1U) = (cast: (@: void) one), "arbitrary executable holder is still refused, not treated as output storage")
+
+    # A selected code occurrence and its admitted data may place the same
+    # field at different physical slots. OWN carries the code's ordinal 0;
+    # the implements record maps it to data slot 1, including the working read.
+    mapped_code: root_new(@ arena, 2U)
+    mapped_data: root_new(@ arena, 2U)
+    if: mapped_code = 0 || mapped_data = 0 || lmx_walk_store_int(@ arena, mapped_code, 0U, 5) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, mapped_data, 1U, 9) != c.LMX_WALK_OK
+        return: 2
+    mapped_ret: frame(@ arena, roles, mapped_code, 1U, c.LMX_WALK_OP_RET, 2U)
+    mapped_data_ret: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_RET, 2U)
+    if: mapped_ret = 0 || mapped_data_ret = 0
+        return: 2
+    mapped_own: frame(@ arena, roles, mapped_ret, 1U, c.LMX_WALK_OP_OWN, 3U)
+    mapped_data_own: frame(@ arena, roles, mapped_data_ret, 1U, c.LMX_WALK_OP_OWN, 3U)
+    if: mapped_own = 0 || mapped_data_own = 0 || lmx_arena_ref_store(mapped_own, 1U, (cast: (@: void) mapped_code)) != 0 || lmx_arena_ref_store(mapped_data_own, 1U, (cast: (@: void) mapped_data)) != 0 || lmx_walk_store_size(@ arena, mapped_own, 2U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, mapped_data_own, 2U, 0U) != c.LMX_WALK_OK
+        return: 2
+    # Without an implements record, the code's slot 0 must not be read as
+    # data's unrelated slot 0. This data has two valid int cells, so a bare
+    # positional fallback would appear to succeed with the wrong value 88.
+    unadmitted_data: root_new(@ arena, 2U)
+    if: unadmitted_data = 0 || lmx_walk_store_int(@ arena, unadmitted_data, 0U, 88) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, unadmitted_data, 1U, 9) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_activate(@ context, mapped_code, unadmitted_data, 0, 0U, @ result)
+    check(status = c.LMX_WALK_INVALID, "a code/data split without admission cannot silently read the code ordinal")
+    mapped_edges[0]: 1U
+    mapped_edges[1]: 0U
+    mapped_edges[2]: 1U
+    mapped_edges[3]: 0U
+    check(lmx_implements_register_map(@ arena, mapped_data, mapped_code, mapped_edges, 2U, 0) = c.LMX_IMPLEMENTS_YES, "permuted code/data fields are admitted with an address map")
+    status: lmx_walk_activate(@ context, mapped_code, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.number = 9U && lmx_int_value_known(lmx_arena_ref_value(mapped_code, 0U)) = 5), "OWN executes through the admitted code-to-data slot map")
+    # A composition places the selected code inside the result itself. Its
+    # saved OWN ordinal is still the selected source's 0, while result's value
+    # is physically at 1. The proved execution projection is distinct from
+    # the ordinary identity view of the result over itself.
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status != c.LMX_WALK_OK || result.present = 0 || result.type != c.LMX_TYPE_INT || result.number != 9U), "unprojected selected code cannot read the value in its new slot")
+    check(lmx_implements_exec_register(@ arena, mapped_data, mapped_code, mapped_edges, 2U) = c.LMX_IMPLEMENTS_YES, "selected code was not admitted to its merged value")
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.number = 9U), "the selected body executes through its proved result-slot projection")
+
+    # The walked chain root of a code-rooted method (U7 D4; lmx_walk.h OF_EDGE): OF_EDGE(NODE(0), edge) projects a
+    # SOURCE-CODE EDGE of the code occurrence through its value's execution map, as the native root does
+    # (lmx_implements_exec_index) -- the selected source's edge 0 is the value's slot 1; OF keeps its index
+    # physical; an edge the map has no slot for is INVALID, never a positional read.
+    edge_ret: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_RET, 2U)
+    edge_of: frame(@ arena, roles, edge_ret, 1U, c.LMX_WALK_OP_OF_EDGE, 3U)
+    edge_node: frame(@ arena, roles, edge_of, 1U, c.LMX_WALK_OP_NODE, 2U)
+    if: edge_ret = 0 || edge_of = 0 || edge_node = 0 || lmx_walk_store_size(@ arena, edge_node, 1U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, edge_of, 2U, 0U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 9U), "OF_EDGE reads the selected source's edge through the value's execution map")
+    lmx_arena_ref_store(edge_of, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_OF)))
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status != c.LMX_WALK_OK || result.present = 0 || result.type != c.LMX_TYPE_INT || result.number != 9U), "OF keeps its index physical: the selected source's edge 0 is not the value's slot 1")
+    lmx_arena_ref_store(edge_of, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_OF_EDGE)))
+    if: lmx_walk_store_size(@ arena, edge_of, 2U, 4U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check(status = c.LMX_WALK_INVALID, "an edge the execution map has no slot for is INVALID, not a positional read")
+
+    # Against double mapping (the author, CODEX-AUTHOR-OF-EDGE-GENERAL-20261019T064748Z): on the SAME holder with a non-identity
+    # map, an ALREADY PHYSICAL index is consumed as it is -- OF(NODE(0), 1) positively reads the cell OF_EDGE(NODE(0), 0) projected to.
+    lmx_arena_ref_store(edge_of, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_OF)))
+    if: lmx_walk_store_size(@ arena, edge_of, 2U, 1U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 9U), "a physical index on the mapped holder reads its cell as it is: OF(NODE(0), 1) is 9, no second projection")
+    # The own-data form of the same coordinate: the holder is SELF (the data of the activation; here code = data).
+    lmx_arena_ref_store(edge_of, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_OF_EDGE)))
+    edge_self: frame(@ arena, roles, edge_of, 1U, c.LMX_WALK_OP_SELF, 1U)
+    if: edge_self = 0 || lmx_walk_store_size(@ arena, edge_of, 2U, 0U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 9U), "OF_EDGE over SELF (the data occurrence) projects the source edge once: 9")
+    # A write through the projected place: PUT(OF_EDGE(NODE(0), 0), 13) changes slot 1 only; slot 0 (the program) is untouched.
+    edge_put: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_PUT, 3U)
+    edge_of: frame(@ arena, roles, edge_put, 1U, c.LMX_WALK_OP_OF_EDGE, 3U)
+    edge_node: frame(@ arena, roles, edge_of, 1U, c.LMX_WALK_OP_NODE, 2U)
+    edge_lit: frame(@ arena, roles, edge_put, 2U, c.LMX_WALK_OP_LIT, 2U)
+    if: edge_put = 0 || edge_of = 0 || edge_node = 0 || edge_lit = 0 || lmx_walk_store_size(@ arena, edge_node, 1U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, edge_of, 2U, 0U) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, edge_lit, 1U, 13) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && lmx_int_value_known(lmx_arena_ref_value(mapped_data, 1U)) = 13 && lmx_arena_ref_value(mapped_data, 0U) = (cast: (@: void) edge_put)), "a write through OF_EDGE reaches the projected cell once (slot 1 = 13) and leaves its neighbour slot 0 as it was")
+    # The ADDRESS of the projected place is the cell of slot 1 itself -- then a read and a write through that address, and the
+    # physical read of the same cell after it: one projection, taken when the address was formed, none when it is used.
+    edge_ret: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_RET, 2U)
+    edge_addr: frame(@ arena, roles, edge_ret, 1U, c.LMX_WALK_OP_ADDRESS, 3U)
+    edge_of: frame(@ arena, roles, edge_addr, 1U, c.LMX_WALK_OP_OF_EDGE, 3U)
+    edge_node: frame(@ arena, roles, edge_of, 1U, c.LMX_WALK_OP_NODE, 2U)
+    if: edge_ret = 0 || edge_addr = 0 || edge_of = 0 || edge_node = 0 || lmx_walk_store_size(@ arena, edge_node, 1U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, edge_of, 2U, 0U) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, edge_addr, 2U, 0) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.kind = c.LMX_WALK_VALUE_REFERENCE && result.ref = lmx_arena_ref_value(mapped_data, 1U)), "the ADDRESS of OF_EDGE(NODE(0), 0) is exactly the cell of slot 1")
+    edge_deref: frame(@ arena, roles, edge_ret, 1U, c.LMX_WALK_OP_DEREF, 3U)
+    if: edge_deref = 0 || lmx_arena_ref_store(edge_deref, 1U, (cast: (@: void) edge_addr)) != 0 || lmx_walk_store_int(@ arena, edge_deref, 2U, 0) != c.LMX_WALK_OK
+        return: 2
+    edge_addr\parent: edge_deref
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 13U), "a read through the obtained address gives the written value 13")
+    edge_put: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_PUT, 3U)
+    edge_lit: frame(@ arena, roles, edge_put, 2U, c.LMX_WALK_OP_LIT, 2U)
+    if: edge_put = 0 || edge_lit = 0 || lmx_arena_ref_store(edge_put, 1U, (cast: (@: void) edge_deref)) != 0 || lmx_walk_store_int(@ arena, edge_lit, 1U, 21) != c.LMX_WALK_OK
+        return: 2
+    edge_deref\parent: edge_put
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && lmx_int_value_known(lmx_arena_ref_value(mapped_data, 1U)) = 21), "a write through the obtained address reaches the same cell (21), not a re-projected one")
+    edge_ret: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_RET, 2U)
+    edge_of: frame(@ arena, roles, edge_ret, 1U, c.LMX_WALK_OP_OF, 3U)
+    edge_node: frame(@ arena, roles, edge_of, 1U, c.LMX_WALK_OP_NODE, 2U)
+    if: edge_ret = 0 || edge_of = 0 || edge_node = 0 || lmx_walk_store_size(@ arena, edge_node, 1U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, edge_of, 2U, 1U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 21U), "the physical OF(NODE(0), 1) reads back what the address write stored: 21")
+    # The identity control: a holder with no execution record -- OF_EDGE and OF with the same index read the same cell.
+    plain_data: root_new(@ arena, 2U)
+    if: plain_data = 0 || lmx_walk_store_int(@ arena, plain_data, 1U, 9) != c.LMX_WALK_OK
+        return: 2
+    plain_ret: frame(@ arena, roles, plain_data, 0U, c.LMX_WALK_OP_RET, 2U)
+    plain_of: frame(@ arena, roles, plain_ret, 1U, c.LMX_WALK_OP_OF_EDGE, 3U)
+    plain_node: frame(@ arena, roles, plain_of, 1U, c.LMX_WALK_OP_NODE, 2U)
+    if: plain_ret = 0 || plain_of = 0 || plain_node = 0 || lmx_walk_store_size(@ arena, plain_node, 1U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, plain_of, 2U, 1U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, plain_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 9U && lmx_implements_find(@ arena, plain_data, plain_data) = 0), "a holder with no execution record: OF_EDGE(NODE(0), 1) is the identity, 9")
+    lmx_arena_ref_store(plain_of, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_OF)))
+    status: lmx_walk_run(@ context, plain_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 9U), "and OF(NODE(0), 1) reads the same cell, 9")
+    # A copy keeps the same native/source-edge coordinates. Its independent
+    # execution projection survives even though root reception evidence does
+    # not. Already physical OF indices still bypass that projection.
+    status: lmx_graph_copy_owned(mapped_data, @ arena, @ arena, @ mapped_copy)
+    check((status = 0 && mapped_copy != 0 && mapped_copy != mapped_data && lmx_implements_exec_index(@ arena, mapped_copy, 0U) = 1U), "a graph copy retains its source-edge projection without renumbering its slots")
+    if: status != 0 || mapped_copy = 0
+        return: 2
+    status: lmx_walk_run(@ context, mapped_copy, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 21U), "the copied physical OF(NODE(0), 1) reads21 without a second projection")
+    copied_direct: lmx_arena_ref_struct(lmx_arena_ref_struct(mapped_copy, 0U), 1U)
+    lmx_arena_ref_store(copied_direct, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_OF_EDGE)))
+    if: lmx_walk_store_size(@ arena, copied_direct, 2U, 0U) != c.LMX_WALK_OK
+        return: 2
+    status: lmx_walk_run(@ context, mapped_copy, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && result.present != 0 && result.type = c.LMX_TYPE_INT && result.number = 21U), "the copied source OF_EDGE(NODE(0), 0) projects once to the same cell21")
+
+    mapped_code: root_new(@ arena, 2U)
+    mapped_data: root_new(@ arena, 2U)
+    if: mapped_code = 0 || mapped_data = 0 || lmx_walk_store_int(@ arena, mapped_code, 0U, 5) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, mapped_data, 1U, 9) != c.LMX_WALK_OK
+        return: 2
+    mapped_ret: frame(@ arena, roles, mapped_code, 1U, c.LMX_WALK_OP_SET, 3U)
+    mapped_data_ret: frame(@ arena, roles, mapped_data, 0U, c.LMX_WALK_OP_SET, 3U)
+    if: mapped_ret = 0 || mapped_data_ret = 0
+        return: 2
+    mapped_own: frame(@ arena, roles, mapped_ret, 1U, c.LMX_WALK_OP_OWN, 3U)
+    mapped_data_own: frame(@ arena, roles, mapped_data_ret, 1U, c.LMX_WALK_OP_OWN, 3U)
+    mapped_lit: frame(@ arena, roles, mapped_ret, 2U, c.LMX_WALK_OP_LIT, 2U)
+    mapped_data_lit: frame(@ arena, roles, mapped_data_ret, 2U, c.LMX_WALK_OP_LIT, 2U)
+    if: mapped_own = 0 || mapped_data_own = 0 || mapped_lit = 0 || mapped_data_lit = 0 || lmx_arena_ref_store(mapped_own, 1U, (cast: (@: void) mapped_code)) != 0 || lmx_arena_ref_store(mapped_data_own, 1U, (cast: (@: void) mapped_data)) != 0 || lmx_walk_store_size(@ arena, mapped_own, 2U, 0U) != c.LMX_WALK_OK || lmx_walk_store_size(@ arena, mapped_data_own, 2U, 1U) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, mapped_lit, 1U, 13) != c.LMX_WALK_OK || lmx_walk_store_int(@ arena, mapped_data_lit, 1U, 13) != c.LMX_WALK_OK
+        return: 2
+    check(lmx_implements_register_map(@ arena, mapped_data, mapped_code, mapped_edges, 2U, 0) = c.LMX_IMPLEMENTS_YES, "permuted writable code/data fields are admitted")
+    status: lmx_walk_activate(@ context, mapped_code, mapped_data, 0, 0U, @ result)
+    check((status = c.LMX_WALK_OK && lmx_int_value_known(lmx_arena_ref_value(mapped_data, 1U)) = 13 && lmx_int_value_known(lmx_arena_ref_value(mapped_code, 0U)) = 5), "SET writes the admitted data field, not its code-model slot")
+
+    c.printf("output places: %d checks, %d failures\n", checks, failures)
+    lmx_scratch_close(@ scratch)
+    lmx_arena_release(@ arena)
+    if: failures != 0
+        return: 1
+return: 0

@@ -1,0 +1,141 @@
+# Counter of the run: keys in the order of their first update (Python's Counter keeps insertion order).
+fn: p10_count_add (char@@: ck; size_t@: cv; size_t@: nk; char@: name; size_t: delta) int
+    size_t: j 0U
+    while: j < nk[0]
+        if: c.strcmp(ck[j], name) = 0
+            cv[j] := cv[j] + delta
+            return: 0
+        ---
+        j := j + 1U
+    ---
+    ck[nk[0]] := name
+    cv[nk[0]] := delta
+    nk[0] := nk[0] + 1U
+    return: 0
+end: p10_count_add
+
+# The counts object at indentation 2 (keys at 4): "{}" when there are no counts.
+fn: p10_counts_json (char@@: out; size_t@: ol; size_t@: oc; char@@: ck; size_t@: cv; size_t: nk) int
+    if: nk = 0U
+        p4_puts(out, ol, oc, "{}")
+        return: 0
+    ---
+    p4_puts(out, ol, oc, "{\n")
+    size_t: j 0U
+    while: j < nk
+        p10_put_sp(out, ol, oc, 4U)
+        p4_put_json(out, ol, oc, ck[j])
+        p4_puts(out, ol, oc, ": ")
+        p4_put_size(out, ol, oc, cv[j])
+        if: j + 1U < nk
+            p4_puts(out, ol, oc, ",")
+        ---
+        p4_puts(out, ol, oc, "\n")
+        j := j + 1U
+    ---
+    p10_put_sp(out, ol, oc, 2U)
+    p4_puts(out, ol, oc, "}")
+    return: 0
+end: p10_counts_json
+
+# Protected file entry (file and the key that preserved it) at indentation 4.
+fn: p10_put_protected (char@@: fb; size_t@: fl; size_t@: fc; char@: display; char@: key) int
+    p10_sep(fb, fl, fc)
+    p10_put_sp(fb, fl, fc, 4U)
+    p4_puts(fb, fl, fc, "{\n")
+    p10_put_sp(fb, fl, fc, 6U)
+    p4_puts(fb, fl, fc, "\"file\": ")
+    p4_put_json(fb, fl, fc, display)
+    p4_puts(fb, fl, fc, ",\n")
+    p10_put_sp(fb, fl, fc, 6U)
+    p4_put_json(fb, fl, fc, key)
+    p4_puts(fb, fl, fc, ": true\n")
+    p10_put_sp(fb, fl, fc, 4U)
+    p4_puts(fb, fl, fc, "}")
+    return: 0
+end: p10_put_protected
+
+# The files entry of one normalized file: file, [units], removed, then the flags in the detail's own order, then the
+# hashes when the file changed.
+fn: p10_put_entry (char@@: fb; size_t@: fl; size_t@: fc; char@: display; int: markdown; char@: ub; size_t: ubl; char@: tr; size_t: trl; char@: tp; size_t: tpl; int: early; int: proj; int: changed; char@: sha_before; char@: sha_after) int
+    p10_sep(fb, fl, fc)
+    p10_put_sp(fb, fl, fc, 4U)
+    p4_puts(fb, fl, fc, "{\n")
+    p10_put_sp(fb, fl, fc, 6U)
+    p4_puts(fb, fl, fc, "\"file\": ")
+    p4_put_json(fb, fl, fc, display)
+    p4_puts(fb, fl, fc, ",\n")
+    if: markdown != 0
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"units\": ")
+        p10_finish_list(fb, fl, fc, ub, ubl, 6U)
+        p4_puts(fb, fl, fc, ",\n")
+    ---
+    p10_put_sp(fb, fl, fc, 6U)
+    p4_puts(fb, fl, fc, "\"removed\": ")
+    p10_finish_list(fb, fl, fc, tr, trl, 6U)
+    p4_puts(fb, fl, fc, ",\n")
+    if: markdown != 0 || early = 0
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"projection_equal\": ")
+        p4_puts(fb, fl, fc, p10_bool_text(proj))
+        p4_puts(fb, fl, fc, ",\n")
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"preserved_code_unit\": ")
+        p10_finish_list(fb, fl, fc, tp, tpl, 6U)
+    else:
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"preserved_code_unit\": ")
+        p10_finish_list(fb, fl, fc, tp, tpl, 6U)
+        p4_puts(fb, fl, fc, ",\n")
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"projection_equal\": ")
+        p4_puts(fb, fl, fc, p10_bool_text(proj))
+    ---
+    if: changed != 0
+        p4_puts(fb, fl, fc, ",\n")
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"sha256_before\": ")
+        p4_put_json(fb, fl, fc, sha_before)
+        p4_puts(fb, fl, fc, ",\n")
+        p10_put_sp(fb, fl, fc, 6U)
+        p4_puts(fb, fl, fc, "\"sha256_after\": ")
+        p4_put_json(fb, fl, fc, sha_after)
+    ---
+    p4_puts(fb, fl, fc, "\n")
+    p10_put_sp(fb, fl, fc, 4U)
+    p4_puts(fb, fl, fc, "}")
+    return: 0
+end: p10_put_entry
+
+# The report text: header, counts, the files list (already as items), and the static rules and limitations.
+fn: p10_report_text (char@@: out; size_t@: ol; size_t@: oc; int: write_mode; char@@: ck; size_t@: cv; size_t: nk; char@: items; size_t: il; size_t: nfiles) int
+    p4_puts(out, ol, oc, "{\n  \"mode\": \"BOUNDED_LEXICAL_LAYOUT_NORMALIZATION_NOT_P0_NOT_RUNTIME\",\n  \"write\": ")
+    p4_puts(out, ol, oc, p10_bool_text(write_mode))
+    p4_puts(out, ol, oc, ",\n  \"counts\": ")
+    p10_counts_json(out, ol, oc, ck, cv, nk)
+    p4_puts(out, ol, oc, ",\n  \"files\": ")
+    p10_finish_list(out, ol, oc, items, il, 2U)
+    p4_puts(out, ol, oc, ",\n  \"rules\": [\n    \"Keep multi-level cuts unless a blank boundary or EOF follows\",\n    \"Keep anonymous-group markers before deeper children\",\n    \"Keep protected literals, raw comments and syntax fixtures\",\n    \"No blank lines inserted; no executable terminal removed\",\n    \"Retained field/layout projection must stay equal\"\n  ],\n  \"limitations\": [\n    \"Not the production parser\",\n    \"No receiver/type/runtime verification\",\n    \"Mix, tabs and unsupported layout are preserved for manual/P0 review\"\n  ]\n}\n")
+    return: 0
+end: p10_report_text
+
+# The one-line stdout text of the run (json.dumps with the default separators).
+fn: p10_stdout_text (char@@: ck; size_t@: cv; size_t: nk) char@
+    char@: sb2 0
+    size_t: sbl 0U
+    size_t: sbc 0U
+    p4_puts(@ sb2, @ sbl, @ sbc, "{\"mode\": \"BOUNDED_LEXICAL_LAYOUT_NORMALIZATION_NOT_P0_NOT_RUNTIME\", \"counts\": {")
+    size_t: j 0U
+    while: j < nk
+        p4_put_json(@ sb2, @ sbl, @ sbc, ck[j])
+        p4_puts(@ sb2, @ sbl, @ sbc, ": ")
+        p4_put_size(@ sb2, @ sbl, @ sbc, cv[j])
+        if: j + 1U < nk
+            p4_puts(@ sb2, @ sbl, @ sbc, ", ")
+        ---
+        j := j + 1U
+    ---
+    p4_puts(@ sb2, @ sbl, @ sbc, "}}\n")
+    return: sb2
+end: p10_stdout_text

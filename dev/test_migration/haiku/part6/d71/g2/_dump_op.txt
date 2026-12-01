@@ -1,0 +1,33 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2/own_publication.v71.lm3 
+Observed:
+    int: first 21
+    int: published 1
+    int: second 21
+end: Observed
+pair_case:
+    int: a
+    int: b
+    return: int
+    pair:
+        return: ((a * 10) + b)
+    end: pair
+end: pair_case
+work_case:
+    int: x 1
+    int: seen 0
+    return: int
+    work:
+        :=: x 2
+        :=: seen pair_case\pair(x; (work_case \ x))
+        return: seen
+    end: work
+end: work_case
+int: first work_case\work()
+int: published (work_case \ x)
+int: second work_case\work()
+main_case:
+    main: (:= (Observed \ first) first) (:= (Observed \ published) published) (:= (Observed \ second) second)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3011

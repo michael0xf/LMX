@@ -1,0 +1,30 @@
+# CONTROL for declaration_site_overlap: the duplicate input removed (one declaration of x in the data);
+# the call passes, the body declaration assigns the existing place: declared_result 2.
+@: Observed (
+    int: declared_result 0
+    int: declared_data 0
+    int: bare_result 0
+    int: bare_data 0
+)
+@: DeclarationArea (
+    int: x
+    return: int
+    declaration(
+        int: x 2
+        return: x
+    )
+)
+@: BareArea (
+    int: x
+    return: int
+    bare(
+        x := 2
+        return: x
+    )
+)
+
+int: caller 7
+int: declared_result DeclarationArea\declaration(caller)
+int: bare_result BareArea\bare(caller)
+Observed\declared_result := declared_result
+Observed\bare_result := bare_result

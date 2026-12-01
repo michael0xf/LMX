@@ -1,0 +1,4 @@
+@: Observed (double: r 0.0; double: s 0.0)
+double: x -2.5
+Observed\r := x
+Observed\s := 0.0 - x

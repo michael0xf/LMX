@@ -1,0 +1,8 @@
+# Index reception needs the selected int -> size_t converter, absent here.
+# A silent cast must not replace the missing ordinary receiver.
+[]: int buf 4
+int: i
+i: 2
+buf[i]: 7
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

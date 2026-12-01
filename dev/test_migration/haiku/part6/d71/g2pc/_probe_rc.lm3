@@ -1,0 +1,17 @@
+@: Counter (
+    int: n 0
+)
+@: Observed (
+    int: seen 0
+)
+@: bump_case (
+    bump(
+        Counter\n := Counter\n + 1
+        return: Counter\n + 14
+    )
+)
+@: main_case (
+    main(
+        Observed\seen := bump_case\bump()
+    )
+)

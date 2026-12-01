@@ -1,0 +1,7 @@
+fn: wrap (int: a; int: b) int
+    return: add(a, b)
+end: wrap
+fn: add (int: a; int: b) int
+    return: a + b
+end: add
+return: wrap(4, 5) != 9

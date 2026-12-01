@@ -1,0 +1,7 @@
+@: node_case (
+    return: int
+    node:
+        return: 1
+    end: node
+)
+int: r 1

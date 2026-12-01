@@ -1,0 +1,31 @@
+# HG2-B (ROOT5V, data(D)): data(D) is call(D data). D's n keeps its declared value (1); the explicit
+# write data\n := 9 is f's own data; observed seen 1 (values-changed). Правило 48: одна Observed.
+@: Observed (
+    int: r 0
+    int: seen 0
+)
+@: main_case (
+    @: D (
+        int: n 1
+    )
+    @: data (
+        int: n 5
+        data(
+            D\n := D\n
+            data\n := 9
+        )
+    )
+    @: f_area (
+        return: int
+        f(
+            call(D data)
+            return: D\n
+        )
+    )
+    main(
+        Observed\r := f_area\f()
+        Observed\seen := D\n
+    )
+)
+
+main_case\main()

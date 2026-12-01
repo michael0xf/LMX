@@ -1,0 +1,12 @@
+# q10_const_no_actuals
+const:
+    D:
+        int: x 5
+        return: int
+        f:
+            return: x
+        end: f
+    end: D
+int: r D\f()
+send: exit(exit_code: r; stdout: ""; stderr: "")
+return

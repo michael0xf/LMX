@@ -1,0 +1,11 @@
+# OPUS-TYPED-BINDING-20260930-20, K03 NS-ROLES-CALL (docs :668): MainLetter exists, so `MainLetter: b raw` is MainLetter's
+# call, refused by its arity at translation.  EXACT DEBT (steps/defects.md#typed-binding-purpose-debt): b typed MainLetter,
+# bound to the letter's payload after its run-time admission, a path through b reading the arguments (was Entry 2).
+MainLetter:
+    char: []: []: mainArgs
+end: MainLetter
+
+receiveMessage: raw
+MainLetter: b raw
+sendMessage: exit(exit_code: length(b\mainArgs); stdout: ""; stderr: "")
+return

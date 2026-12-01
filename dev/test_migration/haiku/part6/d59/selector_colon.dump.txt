@@ -1,0 +1,26 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g7/selector_colon.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+Observed:
+    int: effects 0
+    int: after 0
+    int: called 0
+end: Observed
+@: shared (data [] 0)
+int: effects 0
+fn: f\g (int: value) int
+    :=: (node \ effects) ((node \ effects) + value)
+    return: value
+end: f\g
+S:
+    int: a\b 7
+    f\g
+end: S
+:=: (S \ `a\b`) 9
+S\`f\g`(3)
+int: after (S \ `a\b`)
+int: called (data \ effects)
+main_case:
+    main: (:= (Observed \ effects) (node \ effects)) (:= (Observed \ after) after) (:= (Observed \ called) called)
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2134

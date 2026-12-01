@@ -1,0 +1,13 @@
+@: Source (
+    int: x 1
+    @int: p 0
+)
+@: Target (
+    int: y 7
+)
+@: main_case (
+    main:
+        Source\p := @(Target\y)
+    end: main
+)
+main_case\main()

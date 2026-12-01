@@ -1,0 +1,63 @@
+# A Structure receiver keeps every written field, including a single call.
+# Numeric/address expressions and the explicit merge producer still execute.
+int: calls 0
+@: touch_case (
+    return: int
+    touch:
+        node\calls := node\calls + 1
+        return: 7
+    end: touch
+)
+@: Root (int: p touch_case\touch())
+int: root_n length(Root)
+int: direct_n length((int: p touch_case\touch()))
+int: missing_n length((missing))
+int: group_type typeof((missing))
+@: Own_case (
+    @: held (int: p touch_case\touch())
+    int: seen 0
+    int: replaced 0
+    int: path_seen 0
+    Own:
+        seen := length(held)
+        held := (int: q touch_case\touch())
+        replaced := length(held)
+        data\held := (missing_path)
+        path_seen := length(data\held)
+    end: Own
+)
+Own_case\Own()
+int: own_n Own\data\seen
+int: replaced_n Own\data\replaced
+int: path_n Own\data\path_seen
+@: D (@: held Missing; int: seen 0)
+@: Code (@: held (int: p touch_case\touch()); seen := length(held))
+call(D; Code)
+int: given_n D\seen
+@: Groups_case (
+    return: int
+    Groups:
+        @: one (int: p touch_case\touch())
+        @: many (unbound_a unbound_b unbound_c)
+        @: empty ()
+        @: invocation (fncall(int; touch))
+        return: length(one) * 1000 + length(many) * 100 + length(empty) * 10 + length(invocation)
+    end: Groups
+)
+int: method_counts Groups_case\Groups()
+int: method_fields length(Groups\data)
+@: Slots (Cell())
+Slots[0] := (int: p touch_case\touch())
+int: indexed_n length(Slots[0])
+int: literal_calls data\calls
+@: merged merge((int: p touch_case\touch()); (int: q 2))
+int: merged_n length(merged)
+int: merged_p merged\p
+int: merge_calls data\calls
+@: Numbers (int: x 40; int: y 41)
+@int: pointer Numbers[touch() - 6]
+int: address_value \pointer
+@int: twin pointer
+int: reference_value \twin
+int: final_calls data\calls
+

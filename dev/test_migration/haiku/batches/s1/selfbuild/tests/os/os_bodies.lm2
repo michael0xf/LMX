@@ -1,0 +1,86 @@
+# Two os branches with full method bodies (L2 section 20; OPUS-CODEX-20261022-OSBRANCH). Each branch has its
+# own locals and its own include; the default branch declares the same methods in another order; a common
+# method calls an os method and an os method calls another. The entry exits 6 + os_marker(): 7 when the C
+# translation unit compiled the win branch, 8 for the default one.
+os:
+    win:
+        include: "<windows.h>"
+        @: os_add_case (
+            int: a
+            int: b
+            return: int
+            os_add:
+                int: sum a
+                sum := sum + b
+                return: sum
+            end: os_add
+        )
+        @: os_twice_case (
+            int: x
+            return: int
+            os_twice:
+                return: os_add_case\os_add(x, x)
+            end: os_twice
+        )
+        @: os_marker_case (
+            return: int
+            os_marker:
+                unsigned: pid c.GetCurrentProcessId()
+                if: pid = 0U
+                    return: 0
+                return: 1
+            end: os_marker
+        )
+    default:
+        include: "<unistd.h>"
+        @: os_marker_case (
+            return: int
+            os_marker:
+                int: pid c.getpid()
+                if: pid <= 0
+                    return: 0
+                return: 2
+            end: os_marker
+        )
+        @: os_twice_case (
+            int: x
+            return: int
+            os_twice:
+                int: doubled os_add_case\os_add(x, 0)
+                doubled := doubled + x
+                return: doubled
+            end: os_twice
+        )
+        @: os_add_case (
+            int: a
+            int: b
+            return: int
+            os_add:
+                return: a + b
+            end: os_add
+        )
+end: os
+
+@: common_case (
+    int: v
+    return: int
+    common:
+        return: os_twice_case\os_twice(v) + os_add_case\os_add(1, 0)
+    end: common
+)
+
+@: run_case (
+    return: int
+    run:
+        int: m os_marker_case\os_marker()
+        if: m = 0
+            return: 80
+        if: common_case\common(3) != 7
+            return: 81
+        if: os_add_case\os_add(40, 2) != 42
+            return: 82
+        return: 6 + m
+    end: run
+)
+send: exit(exit_code: run_case\run(); stdout: ""; stderr: "")
+return

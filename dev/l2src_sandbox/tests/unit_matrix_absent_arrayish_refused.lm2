@@ -1,0 +1,10 @@
+# Historical filename retained. Unknown buf defines a named Structure with
+# an int3 body. Parentheses imply neither Array construction nor a call.
+fn: probe () int
+    buf(3)
+    return: 0
+end: probe
+
+int: r probe()
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

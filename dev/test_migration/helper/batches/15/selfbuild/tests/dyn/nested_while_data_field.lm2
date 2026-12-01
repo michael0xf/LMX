@@ -1,0 +1,25 @@
+# The own DATA field is read only in a while body (one turn). 5 + 2 = 7.
+@: OnlyWhileArea (
+    int: k 5
+    return: int
+    only_while(
+        int: r 0
+        int: i 0
+        while: i < 1
+            r := k + 2
+            i := i + 1
+        return: r
+    )
+)
+@: ProbeD3wArea (
+    return: int
+    probe_d3w(
+        int: got OnlyWhileArea\only_while()
+        if: got != 7
+            return: 83
+        return: 7
+    )
+)
+
+send: exit(exit_code: ProbeD3wArea\probe_d3w(); stdout: ""; stderr: "")
+return

@@ -1,0 +1,11 @@
+# observed values
+runs	v0_no_call.lm2	20	nf0
+runs	v1_empty.lm2	25	nf0
+runs	v2_call.lm2	25	nf0
+runs	v3_sub_control.lm2	25	nf0
+runs	v4_empty_no_data.lm2	25	nf0
+runs	v5_call_no_data.lm2	25	nf0
+runs	v6_twice.lm2	30	nf0
+runs	v7_unit_structure.lm2	25	nf0
+runs	v8_in_fn.lm2	25	nf0
+runs	v9_unit_call.lm2	25	nf0

@@ -1,0 +1,21 @@
+# Entry Main. Code launched over its data by the structural link reads a Structure of that data by reference (plan M11
+# 5b): Inner is found in the registry of D, the parent of Code, with no row of its own, and keeps its declared x 4. The
+# body over other data is given as Code written inside D and launched by the path `D\Code()`, over parent(Code) = D
+# (step 21.7 K2, S3: no form of call substitutes a data; the former tail record `call: D Code` still has the two
+# positionals of [args, code] and answers 5 here). The write
+# `data\y := Inner\x` reaches the place y of D: Observed\seen 4, D\y 4.
+# Norm: the book #structural-call («The selected Structure C is executed in CODE; its actual parent supplies DATA»).
+Observed:
+    int: seen 0
+end: Observed
+D:
+    Inner(int: x 4)
+    int: y 0
+    Code:
+        int: y
+        data\y := Inner\x
+    end: Code
+end: D
+Main:
+    D\Code()
+    Observed\seen := D\y

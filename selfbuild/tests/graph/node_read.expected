@@ -1,0 +1,15 @@
+---
+    Observed:
+        int: seen 4
+    end: Observed
+---
+int: hits 4
+fn: read () int
+    return: (node \ hits)
+end: read
+int: seen (read)
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) seen
+end: main
+main:

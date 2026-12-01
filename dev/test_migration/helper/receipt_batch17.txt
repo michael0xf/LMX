@@ -1,0 +1,35 @@
+batch 17 receipt v2 - helper - 18 файлов dyn (поправки -45 применены: порядок корневых объявлений
+until_outer_local_control восстановлен — int: t 100 перед PeekArea, повторный прогон run-1202 --exit 7 PASS;
+16 «очередных» строк классифицированы только после попыток — 8 попыток сделано, 8 остались «НЕ ПРОБОВАНО»)
+
+CLASSES batch 17 (итог): A 2 / B 8 / НЕ ПРОБОВАНО 8.
+
+A (2):
+- until_outer_local_control: --exit 7 PASS (run-1137, повтор с порядком -45: run-1202); база жива (7).
+- walk_private_header: ПОПЫТКА — снятая обёртка private у формала удалена (правила 13/20, поправка -35), формал
+  int: x; RUN (run-1206) --exit 7 PASS: 2510 = прежнему золотому (read читает лексический x своей Library —
+  private-атрибут не меняет результат в мире областей).
+
+B (8) — все после попыток, причины названы:
+- walk_public_header_control: база 3 -> черновик 83 (run-1209): программа дошла до проверки — got = 2510, read
+  видит ЛЕКСИЧЕСКИЙ x; прежнее 2525 (динамический x вызывающего) недостижимо. Пара к walk_private (A): закрытый
+  случай совпадает с лексикой, открытый требует динамической видимости (правило 17/29). drafts/.
+- unary_data_selection: база 3 -> черновик 5 (run-1208); правило 30 (call: held / call(S held) — унарный запуск). drafts/.
+- var_ordinary_child: база 3 -> черновик 5 (run-1203); правило 30 (call(D held)) + перезапись data := E\var. drafts/.
+- whole_unsupplied_formal: база 3 -> черновик exit 0 (run-1203/1204) — ни 7, ни 9; правило 32 (whole-вызов). drafts/.
+- whole_field_refused: база 3 -> черновик 4 (run-1203); правило 32 (whole-вызов + satisfies по полям). drafts/.
+- until_body_locals: база 83 = черновик 83 (run-1143) — интерпретатор не держит привязку локали блока; норма шапки
+  (n=1) расходится с поведением — наблюдение. drafts/.
+- var_own_repeat_receive: база 3 = черновик 3 (run-1207) — не расходится. drafts/.
+- write_through_address: база 3 = черновик 3 (run-1203) — не расходится. drafts/.
+
+НЕ ПРОБОВАНО (8, по -45 — класс после попытки): unary_complement (13 форм), var_own_fields (12), var_own_nested (8),
+var_own_repeat_unavailable (5), whole_arguments (24), whole_direct_fields (4), written_form (33), written_path_form (8).
+Базы прогоны: 3 у семи, 5 у одного.
+
+Самопроверка: fn:/sub: — 0, CR/TAB — 0, значения/коды из логов тех же файлов (run-1137…1209).
+
+Хэши (по буквам, после последней записи):
+cards.tsv 57d40ad1c50cc5d25830c4cd28bf0ee06feea6923c0b34c79df45932c2302103
+receipt_batch17.txt (после записи — в письме)
+questions.md f26dea49…, batch16 b8119793….

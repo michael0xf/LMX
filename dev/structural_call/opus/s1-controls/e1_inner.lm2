@@ -1,0 +1,7 @@
+# e1: Inner under const: before int: x in the DATA of D. One positional actual goes to x; Inner takes no input
+# position and keeps its field. Expected x * 10 + Inner\w = 6 * 10 + 4 = 64.
+@: D (const: Inner(int: w 4); int: x 0; return: int; C(return: x * 10 + Inner\w))
+int: a 0
+a := D\C(6)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,113 @@
+@: Observed (
+    int: named_literal 0
+    int: named_call 0
+    int: paren_call 0
+    int: colon_call 0
+    int: calls 0
+    int: defaulted 0
+    int: reordered 0
+    int: mixed 0
+    int: no_dynamic_label 0
+    int: written_order 0
+    int: trace 0
+    int: structural 0
+    int: structural_default 0
+    int: procedure 0
+    int: later_default 0
+    int: data_len 0
+)
+@: a_case (
+    int: n
+    int: calls 0
+    return: int
+    a(
+        a_case\calls := a_case\calls + 1
+        return: n + 1
+    )
+)
+@: tst_case (
+    int: c 3
+    int: a 2
+    return: int
+    tst(
+        return: c * 10 + a
+    )
+)
+@: tick_case (
+    int: n
+    int: trace 0
+    return: int
+    tick(
+        tick_case\trace := tick_case\trace * 10 + n
+        return: n
+    )
+)
+@: inside_case (
+    return: int
+    inside(
+        return: tst_case\tst(a := 8)
+    )
+)
+@: set_case (
+    int: x 1
+    int: y 2
+    int: value 0
+    set(
+        set_case\value := x * 10 + y
+    )
+)
+@: main_case (
+    @: Point (
+        int: y 0
+        int: unused 0
+    )
+    @: Data (
+        int: y 4
+    )
+    int: structural 0
+    int: structural_default 0
+    @: take_case (
+        @: p Point
+        int: q 2
+        return: int
+        take(
+            return: p\y * 10 + q
+        )
+    )
+    main(
+        main_case\structural := take_case\take(q := 7; p := Data)
+        main_case\structural_default := take_case\take(p := Data)
+    )
+)
+main_case\main()
+int: named_literal tst_case\tst(a := 5)
+int: named_call tst_case\tst(a := a_case\a(5))
+int: paren_call tst_case\tst(a_case\a(5))
+int: colon_call tst_case\tst(a_case\a(5))
+int: calls a_case\calls
+int: defaulted tst_case\tst()
+int: reordered tst_case\tst(a := 1; c := 2)
+int: mixed tst_case\tst(6; a := 1)
+int: no_dynamic_label inside_case\inside()
+int: written_order tst_case\tst(a := tick_case\tick(1); c := tick_case\tick(2))
+int: trace tick_case\trace
+set_case\set(y := 9)
+int: procedure set_case\value
+int: later_default tst_case\tst()
+int: data_len length(main_case\Data)
+Observed\named_literal := named_literal
+Observed\named_call := named_call
+Observed\paren_call := paren_call
+Observed\colon_call := colon_call
+Observed\calls := calls
+Observed\defaulted := defaulted
+Observed\reordered := reordered
+Observed\mixed := mixed
+Observed\no_dynamic_label := no_dynamic_label
+Observed\written_order := written_order
+Observed\trace := trace
+Observed\structural := main_case\structural
+Observed\structural_default := main_case\structural_default
+Observed\procedure := procedure
+Observed\later_default := later_default
+Observed\data_len := data_len

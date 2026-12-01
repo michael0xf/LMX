@@ -1,0 +1,18 @@
+---
+    Observed:
+        int: seen 4
+    end: Observed
+---
+fn: f () int (
+    Point:
+        int: x 4
+    end: Point
+)
+    return: (Point \ x)
+end: f
+int: seen (f)
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) seen
+end: main
+main:

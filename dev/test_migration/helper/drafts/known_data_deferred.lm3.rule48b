@@ -1,0 +1,31 @@
+# A computed field read through a path executes its written declaration once (#call-frame-20261115); locals are not published, so before and after are observed by explicit writes.
+# Перевод (правило 48, попытка 2): Box в DATA main_case; отложенное поле читается в main.
+@: Observed (
+    int: before 0
+    int: after 0
+    int: observed_result 0
+)
+int: calls 0
+@: FactoryArea (
+    return: int
+    factory(
+        node\calls := node\calls + 1
+        return: 7
+    )
+)
+@: main_case (
+    @: Box (
+        @: pick FactoryArea\factory()
+    )
+    main:
+        int: k 0
+        Observed\before := before
+        Observed\observed_result := Box\pick
+        Observed\after := after
+    end: main
+)
+int: before 0
+int: after 0
+before := 1
+after := 2
+main_case\main()

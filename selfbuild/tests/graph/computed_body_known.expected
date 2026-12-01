@@ -1,0 +1,21 @@
+---
+    Observed:
+        int: result 9
+    end: Observed
+---
+fn: outer () int (
+    prepared:
+        args: ((int a 2))
+        return: int
+        code: ((return (a * 3)))
+    end: prepared
+)
+    fn: local prepared
+    return: (local (:= a 3))
+end: outer
+int: result (outer)
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ result) result
+end: main
+main:

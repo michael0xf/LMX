@@ -1,0 +1,27 @@
+# @x addresses the selected place (#binding-caller-place, B05): for an own place filled by autofill it is the callee's cell --
+# the read through it after the write gives 9, the caller keeps 5.
+@: Observed (int: seen 0)
+@: OwnArea (
+    int: x
+    return: int
+    own(
+        @: p int @x
+        x := 9
+        return: \p
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r OwnArea\own()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

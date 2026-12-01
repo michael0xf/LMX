@@ -1,0 +1,20 @@
+# book #selection-examples: only f(required int b) without a default, the caller has b: f() has no candidate (the book #required-receiver) --
+# refused, the body does not run.
+@: Observed (
+    int: seen 0
+)
+@: f_case (
+    required: int: b
+    return: int
+    f:
+        return: b
+    end: f
+)
+@: main_case (
+    int: b 6
+    main:
+        Observed\seen := f_case\f()
+    end: main
+)
+main_case\main()
+

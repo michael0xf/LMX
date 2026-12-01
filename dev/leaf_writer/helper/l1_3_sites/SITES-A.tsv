@@ -1,0 +1,172 @@
+file	line	function	test	action	class	sibling	note
+lmx_graph_run.lm2	315	lmx_graph_work_snapshot	reqkind	frame fill	L	work_snapshot leaf branch :336	expected kind of the row leaf; own_kind learns 10
+lmx_graph_run.lm2	361	lmx_graph_work_snapshot	kind13+kind13list	frame fill	L	work_snapshot leaf branch :336	the int branch of the frame record list joins kind 10
+lmx_graph_run.lm2	365	lmx_graph_work_snapshot	kind13	frame fill	L	work_snapshot leaf branch :336	int place without value becomes the leaf absence record
+lmx_graph_run.lm2	366	lmx_graph_work_snapshot	uninit_int	frame fill	L	leaf_write absence route (core)	frame record of an int place without a value
+lmx_graph_run.lm2	435	lmx_graph_work_value	value_int	read	L	work_load leaf branch :516	row number refresh; the row cell becomes a leaf
+lmx_graph_run.lm2	483	lmx_graph_work_load	kind13	deferral	L	work_load kind-10 branch :489	int deferral branch; PLAN names the int branches of deferral
+lmx_graph_run.lm2	486	lmx_graph_work_load	graph_int	deferral	L	leaf_write (core)	computed int declaration value becomes a leaf
+lmx_graph_run.lm2	489	lmx_graph_work_load	defkind	deferral	L	itself (L1.2)	the leaf deferral branch; int joins kind 10
+lmx_graph_run.lm2	497	lmx_graph_work_load	int_ref_of	deferral	L	none (int references move in L1.3)	int reference of a deferred declaration
+lmx_graph_run.lm2	527	lmx_graph_work_load	reqkind	frame fill	L	work_snapshot leaf branch :336	expected-kind contract of the row leaf
+lmx_graph_run.lm2	529	lmx_graph_work_load	kind13	read	L	work_load leaf branch :516	row cell kind test; int joins kind 10
+lmx_graph_run.lm2	530	lmx_graph_work_load	value_int	read	L	work_load leaf branch :516	row number through the restorer
+lmx_graph_run.lm2	581	lmx_graph_data_twice	kind13+kind13list	scan	L	data_twice leaf clause :566 (L1.2)	place recognition in data; int joins kind 10
+lmx_graph_run.lm2	683	lmx_graph_work_local_declared	kind13+kind13list+defkind	scan	L	work_local_declared leaf clause :668 (L1.2)	local declaration recognition; int joins kind 10
+lmx_graph_run.lm2	1141	lmx_graph_work_site	reqkind	contract	L	place_site leaf clause :1842 (L1.2)	row expected kind from required
+lmx_graph_run.lm2	1167	lmx_graph_work_site	reqkind	contract	L	place_site leaf clause :1842 (L1.2)	row kind contract
+lmx_graph_run.lm2	1417	lmx_graph_work_open_row	reqkind	frame fill	L	known_place leaf clause :2071 (L1.2)	row expected kind
+lmx_graph_run.lm2	1702	lmx_graph_named_int	value_int	read	L	named_int leaf route :1683 (L1.2)	working-row int read
+lmx_graph_run.lm2	1709	lmx_graph_named_int	value_int	read	L	named_int leaf route :1683 (L1.2)	value int read
+lmx_graph_run.lm2	1748	lmx_graph_operand_read	kind13+kind13list	read	L	operand_read leaf branch :1740 (L1.2)	kind 1/3 operand branch joins the pass-through
+lmx_graph_run.lm2	1749	lmx_graph_operand_read	named_int	read	L	named_int leaf route :1683 (L1.2)	named int read
+lmx_graph_run.lm2	1752	lmx_graph_operand_read	graph_int	evaluation	E		expression int cell rebuilt from the number; stays int until L2
+lmx_graph_run.lm2	1757	lmx_graph_operand_read	defkind	read	L	itself (L1.2)	the leaf pass-through; int joins kind 10
+lmx_graph_run.lm2	1775	lmx_graph_local_int	known_int	contract	L	known_place leaf clause :2071 (L1.2)	local int contract
+lmx_graph_run.lm2	1826	lmx_graph_place_name	reqkind	contract	L	place_name leaf clause :1811 (L1.2)	destination kind contract
+lmx_graph_run.lm2	1862	lmx_graph_place_site	reqkind	contract	L	place_site leaf clause :1842 (L1.2)	site kind contract
+lmx_graph_run.lm2	1915	lmx_graph_place_store_int	graph_int	path write	L	scalar_store_place leaf branch :1994 (L1.2)	frame cell absent: the leaf copy route replaces the fresh int cell
+lmx_graph_run.lm2	1921	lmx_graph_place_store_int	int_store	path write	L	scalar_store_place leaf branch :1994 (L1.2)	frame store behind the pointer
+lmx_graph_run.lm2	1925	lmx_graph_place_store_int	int_store	path write	L	scalar_store_place leaf branch :1994 (L1.2)	frame store into the row cell
+lmx_graph_run.lm2	1979	lmx_graph_place_store_reference	ref_int	path write	L	none (int references move in L1.3)	int reference cell of the target
+lmx_graph_run.lm2	2095	lmx_graph_known_int	kind13	contract	L	known_place leaf clause :2071 (L1.2)	kind != 1 strict numeric contract
+lmx_graph_run.lm2	2165	lmx_graph_int_typed	graph_int	build	L	leaf_write (core)	typed int cell of the place becomes a leaf
+lmx_graph_run.lm2	2167	lmx_graph_int_typed	int_store	build	L	leaf_write (core)	int store into the typed place cell
+lmx_graph_run.lm2	2219	lmx_graph_store_path_int	kind13	path write	L	store_path_scalar leaf branch :2270 (L1.2)	int path write contract
+lmx_graph_run.lm2	2221	lmx_graph_store_path_int	int_typed+replace_leaf	path write	L	leaf_store_atom / store_path_scalar :2270 (L1.2)	int typed cell replaces the fragment
+lmx_graph_run.lm2	2231	lmx_graph_path_int_store	kind13	path write	L	leaf_store_atom / store_path_scalar :2270 (L1.2)	unchecked native int path write
+lmx_graph_run.lm2	2233	lmx_graph_path_int_store	int_typed	path write	L	leaf_store_atom / store_path_scalar :2270 (L1.2)	typed int cell of the fragment
+lmx_graph_run.lm2	2253	lmx_graph_store_path_reference	replace_leaf	path write	B	store_path_scalar :2270 (L1.2)	replace_leaf is shared; the int-reference side (5) moves, the LMX side (6) stays
+lmx_graph_run.lm2	2309	lmx_graph_store_path_scalar	replace_leaf	path write	L	itself (L1.2)	the scalar path write already carries the leaf branch; int joins
+lmx_graph_run.lm2	2340	lmx_graph_store_field	assign_int	path write	L	leaf_store / store_path_scalar :2270 (L1.2)	assign_int path write
+lmx_graph_run.lm2	2432	lmx_graph_eval_assignment	kind13	path write	L	eval_assignment leaf clause :2410 (L1.2)	scalar branch contracts; int joins kind 10
+lmx_graph_run.lm2	2498	lmx_graph_eval_assignment	store_path_int	path write	L	leaf_store_atom :2424 (L1.2)	int path write of the assignment
+lmx_graph_run.lm2	2499	lmx_graph_eval_assignment	store_field	path write	L	leaf_store_atom :2424 (L1.2)	int field write of the assignment
+lmx_graph_run.lm2	2509	lmx_graph_store_name	kind13	path write	L	known_place leaf clause :2071 (L1.2)	bare named int write contract
+lmx_graph_run.lm2	2568	lmx_graph_binding_name	kind13+kind13list	contract	L	binding_name leaf clause :2515 (L1.2)	place name of an int place without a value
+lmx_graph_run.lm2	2573	lmx_graph_binding_name	kind13+kind13list	contract	L	binding_name leaf clause :2515 (L1.2)	place recognition; int joins kind 10
+lmx_graph_run.lm2	2863	lmx_graph_declared_value	graph_int	deferral	L	leaf_write (core)	computed declaration value becomes a leaf
+lmx_graph_run.lm2	3516	lmx_graph_written_whole	kind13+contract	selection	L	admit_value leaf branch :4958 (L1.2)	int contract of written whole-argument fields
+lmx_graph_run.lm2	3520	lmx_graph_written_whole	contract	selection	L	none (int references move in L1.3)	contract 3: kinds 5/7/8, the int-reference side
+lmx_graph_run.lm2	4072	lmx_graph_preflight_numeric_place	kind13+kind13list	contract	L	known_place leaf clause :2071 (L1.2)	numeric place preflight
+lmx_graph_run.lm2	4285	lmx_graph_construct_slot	kind13+kind13list	build	L	work_snapshot leaf branch :336 (frame analog)	construction projection of int places
+lmx_graph_run.lm2	4423	lmx_graph_construct_value	int_known	evaluation	E		construction index number; not a declaration leaf
+lmx_graph_run.lm2	4504	lmx_graph_source_fact	kind13+kind13list	contract	L	source_fact leaf clauses :4419-4425 (L1.2)	declared int type of the field
+lmx_graph_run.lm2	4534	lmx_graph_source_fact	kind13+kind13list	contract	L	source_fact leaf clauses :4419-4425 (L1.2)	declared int type of the leaf
+lmx_graph_run.lm2	4891	lmx_graph_admit_path	kind13	contract	L	admit_path leaf clauses :4776-4781 (L1.2)	kind 3 place without value normalizes to the int read
+lmx_graph_run.lm2	4941	lmx_graph_admit_int	graph_int	frame fill	L	admit_value leaf branch :4958 (L1.2)	int actual gets its cell
+lmx_graph_run.lm2	4958	lmx_graph_admit_field	value_int	frame fill	L	admit_value leaf branch :4958 (L1.2)	int actual read
+lmx_graph_run.lm2	4965	lmx_graph_admit_field	ref_int	frame fill	L	none (int references move in L1.3)	int reference of the actual
+lmx_graph_run.lm2	5027	lmx_graph_admit_value	contract	frame fill	L	admit_value leaf branch :4958 (L1.2)	branch 2 is the own int place; joins the leaf branch
+lmx_graph_run.lm2	5085	lmx_graph_read_formal_value	kind13	frame fill	L	form_record leaf route (pending)	named int literal form
+lmx_graph_run.lm2	5121	lmx_graph_result_int	value_int	evaluation	E		call result int for the numeric consumer; expression side
+lmx_graph_run.lm2	5379	lmx_graph_tail_place	contract	frame fill	L	none (tail leaf route open, ROWS-A note)	own int place of the tail field
+lmx_graph_run.lm2	5500	lmx_graph_block_declaration	kind13+kind13list	declaration	L	block_body leaf clause :5624 (L1.2)	reached int declaration; PLAN: the lists take kind 10
+lmx_graph_run.lm2	5503	lmx_graph_block_declaration	reqkind	contract	L	place_site leaf clause :1842 (L1.2)	required kind of the reached declaration
+lmx_graph_run.lm2	5508	lmx_graph_block_declaration	kind13	declaration	L	leaf_store_literal (core)	int declaration writes its literal at the reached line
+lmx_graph_run.lm2	5509	lmx_graph_block_declaration	int_known	declaration	L	leaf_store_literal (core)	the literal value of the declaration
+lmx_graph_run.lm2	5515	lmx_graph_block_declaration	kind13	declaration	L	leaf_store (core)	mode 2 int declaration write
+lmx_graph_run.lm2	5516	lmx_graph_block_declaration	assign_int+int_known	declaration	L	leaf_store (core)	assign_int of the reached declaration
+lmx_graph_run.lm2	5624	lmx_graph_block_body	kind13+kind13list	declaration	L	itself (L1.2 leaf clause; int joins kind 10)	PLAN names this list
+lmx_graph_run.lm2	5850	lmx_graph_block_body	reqkind	contract	L	place_site leaf clause :1842 (L1.2)	int statement contract
+lmx_graph_run.lm2	5867	lmx_graph_block_body	assign_int	declaration	L	leaf_store (core)	int statement write
+lmx_graph_run.lm2	5913	lmx_graph_send_field	int_new	evaluation	E		message payload cell; not a declaration
+lmx_graph_run.lm2	5914	lmx_graph_send_field	int_store	evaluation	E		message payload store
+lmx_graph_run.lm2	6486	lmx_graph_normalize_array_type	value_int	evaluation	E		array type recipe base; type metadata stays int
+lmx_graph_run.lm2	6528	lmx_graph_use_type_entry	int_known	evaluation	E		type extent
+lmx_graph_run.lm2	6531	lmx_graph_use_type_entry	value_int	evaluation	E		type entry mode
+lmx_graph_run.lm2	6546	lmx_graph_use_type_entry	value_int	evaluation	E		type entry extent
+lmx_graph_run.lm2	6764	lmx_graph_literal_cells	kind13	evaluation	E		array payload cells stay int until L2
+lmx_graph_run.lm2	6789	lmx_graph_literal_cells	int_known	evaluation	E		array payload value
+lmx_graph_run.lm2	6891	lmx_graph_eval_value	defkind	evaluation	L	itself (L1.2)	the leaf pass-through; int joins kind 10
+lmx_graph_run.lm2	6961	lmx_graph_eval_value	graph_int	evaluation	E		typeof/length result int cell
+lmx_graph_run.lm2	7019	lmx_graph_eval_value	ref_int	evaluation	B	none (int references move in L1.3)	@ operand: the reference moves, the expression cell stays
+lmx_graph_run.lm2	7029	lmx_graph_eval_value	graph_int	evaluation	E		numeric result int cell
+lmx_graph_run.lm2	7139	lmx_graph_eval_number	named_int	evaluation	L	named_int leaf route :1683 (L1.2)	named numeric read of a leaf
+lmx_graph_run.lm2	7141	lmx_graph_eval_number	value_int	evaluation	B	leaf_read/leaf_walk_value (core)	value_int moves (core learns 10); this call serves expression cells
+lmx_graph_run.lm2	7152	lmx_graph_eval_number	int_known	evaluation	L	array_typeof leaf route :6781 (L1.2)	the written zero of typeof is an int atom leaf
+lmx_graph_run.lm2	7211	lmx_graph_eval_number	value_int	evaluation	B	leaf_read/leaf_walk_value (core)	value_int moves; the call serves expression values
+lmx_graph_run.lm2	7226	lmx_graph_eval_number	value_int	evaluation	B	none (int references move in L1.3)	deref read: the reference moves, the cell stays
+lmx_graph_run.lm2	8994	lmx_graph_literal_field	kind13+kind13list	build	L	literal_field leaf clauses :8853-8858 (L1.2)	int fields of structure literals
+lmx_graph_run.lm2	8995	lmx_graph_literal_field	kind13	build	L	literal_field leaf clauses :8853-8858 (L1.2)	int place without value in literals
+lmx_graph_run.lm2	9150	lmx_graph_merge_literal_put	uninit_int	build	L	leaf_write absence route (core)	int place without value in a literal
+lmx_graph_run.lm2	9157	lmx_graph_merge_literal_put	ref_int	build	L	none (int references move in L1.3)	int reference place in a literal
+lmx_graph_run.lm2	9159	lmx_graph_merge_literal_put	int_ref_of	build	L	none (int references move in L1.3)	int reference from the value
+lmx_graph_run.lm2	9163	lmx_graph_merge_literal_put	value_int	build	L	leaf_walk_value sites (L1.2)	int value of the literal field
+lmx_graph_run.lm2	9165	lmx_graph_merge_literal_put	graph_int	build	L	leaf_write (core)	int leaf of the literal field
+lmx_graph_run.lm2	9245	lmx_graph_merge_check	kind13+kind13list	build	L	none (int references move in L1.3)	merge integrity over int references and targets
+lmx_graph_run.lm2	9305	lmx_graph_merge_write	kind13	path write	L	leaf_store / merge_replay leaf branch :9862 (L1.2)	merge late int write contract
+lmx_graph_run.lm2	9307	lmx_graph_merge_write	value_int	path write	L	merge_replay leaf branch :9862 (L1.2)	int value of the late write
+lmx_graph_run.lm2	9309	lmx_graph_merge_write	kind13	path write	L	merge_replay leaf branch :9862 (L1.2)	int place without value
+lmx_graph_run.lm2	9313	lmx_graph_merge_write	int_store	path write	L	merge_replay leaf branch :9862 (L1.2)	int store of the late write
+lmx_graph_run.lm2	9360	lmx_graph_field_value	kind13+kind13list	read	B	field_value projection	unnamed int field feeds admission; the leaf field changes the projection
+lmx_graph_run.lm2	9677	lmx_graph_merge_seed_group	kind13+kind13list	build	L	merge_seed_group leaf clause :9593 (L1.2)	first-map recognition; int joins kind 10
+lmx_graph_run.lm2	9678	lmx_graph_merge_seed_group	kind13	build	L	merge_seed_group leaf clause :9593 (L1.2)	int place without value
+lmx_graph_run.lm2	9688	lmx_graph_merge_seed_group	kind13	build	L	merge_seed_group leaf clause :9593 (L1.2)	write behind the copied pointer
+lmx_graph_run.lm2	9704	lmx_graph_merge_seed_group	tkind	build	L	merge_seed_group leaf pair :9713 (L1.2)	target kind of the place
+lmx_graph_run.lm2	9713	lmx_graph_merge_seed_group	kind13+kind13list+tkind	build	L	itself (L1.2 leaf pair; int joins)	alias pair of int places
+lmx_graph_run.lm2	9963	lmx_graph_merge_replay	merge_write	path write	L	merge_write leaf route (this catalog)	the late write call
+lmx_graph_run.lm2	10202	lmx_graph_place_slot	kind13+kind13list	scan	L	binding_name leaf clause :2515 (L1.2)	place slot recognition; int joins kind 10
+lmx_graph_run.lm2	10222	lmx_graph_own_kind	kind13+kind13list	contract	L	own_kind leaf clause :10052 (L1.2)	place without a value through own_kind
+lmx_graph_run.lm2	11597	lmx_graph_place_without_value	kind13+kind13list	contract	L	leaf_write absence route (core)	int place without value
+lmx_graph_run.lm2	12113	lmx_graph_form_record	value_int	frame fill	L	leaf_store_literal (core)	literal form value read
+lmx_graph_run.lm2	12115	lmx_graph_form_record	graph_int	frame fill	L	leaf_write (core)	literal form value cell
+lmx_graph.lm2	403	lmx_graph_int	int_new	build	B	leaf_write (core)	the int cell constructor serves declaration leaves and expression cells
+lmx_graph.lm2	406	lmx_graph_int	int_store	build	B	leaf_write (core)	same
+lmx_graph.lm2	419	lmx_graph_uninit_int	int_new	build	L	leaf_write absence route (core)	the uninit int place of declarations
+lmx_graph.lm2	864	lmx_graph_place_cell	kind13	read	L	leaf_read (core)	int cell of the place
+lmx_graph.lm2	866	lmx_graph_place_cell	kind13	read	L	leaf_read (core)	int cell behind the place pointer
+lmx_graph.lm2	1835	lmx_graph_leaf_store_atom_in	kind13	path write	L	itself (L1.2, Sonnet)	the atom entry; the int atom joins kinds 0
+lmx_graph.lm2	2591	lmx_graph_declaration_parts	kind13+kind13list	contract	L	none	declaration atom kinds; int joins the leaf kinds
+lmx_graph.lm2	2593	lmx_graph_declaration_parts	kind13+kind13list	contract	L	none	int place without value in declarations
+lmx_graph.lm2	2597	lmx_graph_declaration_parts	defkind	contract	L	itself (L1.2)	the leaf clause; int joins kind 10
+lmx_graph.lm2	2676	lmx_graph_declaration_view	int_known	contract	L	none	int default candidate of the declaration
+lmx_graph.lm2	2767	lmx_graph_value_int	kind13	read	L	leaf_read (core)	int behind the place pointer
+lmx_graph.lm2	2777	lmx_graph_value_int	int_known	read	L	leaf_read (core)	immutable int cell read
+lmx_graph.lm2	2788	lmx_graph_value_int	kind13	read	L	leaf_read (core)	int contract of value_int
+lmx_graph.lm2	2790	lmx_graph_value_int	int_known	read	L	leaf_read (core)	int read
+lmx_graph.lm2	2819	lmx_graph_read_int	value_int	read	L	leaf_read (core)	int place read
+lmx_graph.lm2	2834	lmx_graph_deref_int	int_known	read	L	none (int references move in L1.3)	int reference dereference
+lmx_graph.lm2	2844	lmx_graph_assign_int	kind13	path write	L	leaf_store (core)	assign_int place contract
+lmx_graph.lm2	2847	lmx_graph_assign_int	kind13	path write	L	leaf_store (core)	int place without value
+lmx_graph.lm2	2851	lmx_graph_assign_int	int_store	path write	L	leaf_store (core)	int store into the place
+lmx_graph.lm2	2905	lmx_graph_reference_target	int_known	read	B	none	int value as an address; the convention moves with int leaves but serves references
+lmx_graph.lm2	2939	lmx_graph_reference_payload	int_known	read	B	none	int zero as the null address
+lmx_graph.lm2	3538	lmx_graph_dump_token	kind13	print	L	dump_leaf :3575 region (L1.2)	int leaf print
+lmx_graph.lm2	3541	lmx_graph_dump_token	int_known	print	L	dump_leaf (L1.2)	named int print
+lmx_graph.lm2	3543	lmx_graph_dump_token	int_known	print	L	dump_leaf (L1.2)	int print
+lmx_graph.lm2	3555	lmx_graph_dump_token	kind13	print	L	dump_leaf (L1.2)	int place without value
+lmx_graph.lm2	3575	lmx_graph_dump_token	defkind	print	L	itself (L1.2)	the dump_leaf clause; int joins kind 10
+lmx_graph.lm2	3679	lmx_graph_dump_formal	kind13+kind13list	print	L	dump_formal leaf clause :3693 (L1.2)	int formal print
+lmx_graph.lm2	3681	lmx_graph_dump_formal	kind13	print	L	dump_formal leaf clause :3693 (L1.2)	int formal value
+lmx_graph.lm2	3682	lmx_graph_dump_formal	int_known	print	L	dump_formal leaf clause :3693 (L1.2)	int formal number
+lmx_graph.lm2	3693	lmx_graph_dump_formal	defkind	print	L	itself (L1.2)	the leaf clause; int joins kind 10
+lmx_graph.lm2	3822	lmx_graph_dump_block	kind13+kind13list+defkind	print	L	itself (L1.2)	the block list already has kind 10; int joins
+lmx_graph.lm2	4034	lmx_graph_dump_at	defkind	print	L	itself (L1.2)	the dump_at leaf clause; int joins kind 10
+lmx_graph.lm2	4049	lmx_graph_dump_at	kind13	print	L	dump_leaf (L1.2)	int leaf print
+lmx_graph.lm2	4052	lmx_graph_dump_at	int_known	print	L	dump_leaf (L1.2)	named int print
+lmx_graph.lm2	4054	lmx_graph_dump_at	int_known	print	L	dump_leaf (L1.2)	int print
+lmx_graph.lm2	4057	lmx_graph_dump_at	kind13	print	L	dump_leaf (L1.2)	int place without value
+lmx_graph.lm2	4496	lmx_graph_int_ref_of	ref_int	read	L	none (int references move in L1.3)	int reference of the place
+lmx_graph.lm2	4502	lmx_graph_int_ref_of	ref_int	read	L	none (int references move in L1.3)	int reference of the held cell
+l2_graph_build.lm2	717	lm_graph_build_assignment	kind13	build	B	none	the unnamed int single as the assignment operand; the leaf atom changes the test
+l2_graph_build.lm2	782	lm_graph_build_place	uninit_int	build	L	lm_graph_build_leaf / leaf_write absence (PLAN)	int place without value; PLAN: the int branch goes to build_leaf
+l2_graph_build.lm2	792	lm_graph_build_place	graph_int	build	L	lm_graph_build_leaf / leaf_write (PLAN)	int place with a literal
+l2_graph_build.lm2	1063	lm_graph_type_operation	graph_int	build	E		type recipe mode; type metadata stays int
+l2_graph_build.lm2	1117	lm_graph_build_type_reference	graph_int	build	E		type recipe open axis
+l2_graph_build.lm2	1174	lm_graph_build_type_reference	graph_int	build	E		type recipe depth
+l2_graph_build.lm2	1182	lm_graph_build_type_reference	graph_int	build	E		type recipe depth
+l2_graph_build.lm2	1205	lm_graph_make_type	graph_int	build	E		type recipe base
+l2_graph_build.lm2	1387	lm_graph_build_node	graph_int	build	B	leaf_write (declaration side)	the int atom cell: declaration value and expression operand
+l2_graph_build.lm2	1394	lm_graph_build_node	graph_int	build	B	leaf_write (declaration side)	same
+l2_graph_build.lm2	1444	lm_graph_build_node	build_leaf_sel	build	L	itself (L1.2 selection)	THE c.* site: int/@/c.* heads go the former path (Fable 16)
+l2_graph_build.lm2	1445	lm_graph_build_node	build_leaf_sel	build	L	itself (L1.2)	build_leaf call for row heads
+l2_graph_build.lm2	1450	lm_graph_build_node	build_place	build	L	lm_graph_build_leaf (PLAN)	typed_place: the int branch moves; c.* stays
+l2_graph_build.lm2	1454	lm_graph_build_node	build_place	build	L	lm_graph_build_leaf (PLAN)	build_place: the int branch moves; c.* stays
+l2_graph_build.lm2	1477	lm_graph_build_node	graph_int	build	B	leaf_write (declaration side)	int literal fallback: declaration value and expression operand
+l2_graph_build.lm2	1566	lm_graph_own_field	kind13	build	L	none	own field projection: int place without value
+l2_graph_build.lm2	1568	lm_graph_own_field	kind13+kind13list	build	L	none	own field projection: int and reference places
+lmx_graph_copy_owned.lm2	2575	lmx_copy_value	int_known+int_store	copy	L	none (leaf copy pending, Sonnet NOTES)	int leaf copy
+lmx_value_owned.lm2	149	lmx_int_new_owned	int_new	build	E		int cell for walker value storage; expression side
+lmx_value_owned.lm2	150	lmx_int_new_owned	int_new	build	E		same
+lmx_value_owned.lm2	154	lmx_int_new_profiled	int_new	build	E		same

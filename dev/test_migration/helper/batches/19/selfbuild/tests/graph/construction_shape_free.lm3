@@ -1,0 +1,23 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна запись Observed, релея main больше нет (он был обходом публикации).
+@: Observed (
+    int: result 0
+)
+@: TakeArea (
+    int: value
+    int: other 2
+    return: int
+    take(
+        return: value + other
+    )
+)
+@: HolderArea (
+    return: int
+    holder(
+        if: 0
+            TakeArea\take()
+        return: 7
+    )
+)
+
+Observed\result := HolderArea\holder()

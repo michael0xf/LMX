@@ -1,0 +1,747 @@
+{
+  "schema": "lmx-spec-revision-example-mirrors-v1",
+  "revision": "2026-11-29",
+  "scope": "The 26 changed LMX fences outside the historical patterns/ARROW catalogue in this revision; explicit source list only. Implementation listings and complete examples remain distinct.",
+  "baseline_manifest_sha256": "eb3635ef042d1c1774cd1695e73d6a97c3a22b06cfda9cd87bdd567b70d04885",
+  "normalization": "Existing audit_merged_catalogue.fenced_blocks: CRLF/CR to LF, exactly one final LF, all other bytes including indentation retained.",
+  "extractor": "tests/doc_examples/tools/author/audit_merged_catalogue.py#fenced_blocks",
+  "extractor_sha256": "e7156d474d9b445fa5ab3df016620b34b14de6ec0379f7c88ff46070f2f84f62",
+  "source_places": 26,
+  "distinct_fixtures": 23,
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "fixtures": [
+    {
+      "id": "GENERIC_EQUALITY.b01",
+      "source": "tests/spec_revision_examples/src/GENERIC_EQUALITY.b01.lm3",
+      "sha256": "44f50ee7d546c24011abb75cb018ad74c22198f4fe6b3f6040ca00fe6421a829",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_EQUALITY.md",
+          "block": 1,
+          "line": 41,
+          "open_line": 40,
+          "close_line": 68,
+          "source_sha256": "07ec948d1c3978cbbacacf5011b9ed3426436921ea43b2a04f0240f005400adc",
+          "normalized_code_sha256": "44f50ee7d546c24011abb75cb018ad74c22198f4fe6b3f6040ca00fe6421a829"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_EQUALITY.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_EQUALITY.b02",
+      "source": "tests/spec_revision_examples/src/GENERIC_EQUALITY.b02.lm3",
+      "sha256": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_EQUALITY.md",
+          "block": 2,
+          "line": 91,
+          "open_line": 90,
+          "close_line": 119,
+          "source_sha256": "07ec948d1c3978cbbacacf5011b9ed3426436921ea43b2a04f0240f005400adc",
+          "normalized_code_sha256": "08f4dd84690ad6c711cf8b6b39324abb09d66f565040d2265cbb7998ae281398"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_EQUALITY.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b01",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b01.lm3",
+      "sha256": "254b302257e73710084a814765f557331b9bd4c77f79c5bdb0498d884c73ce46",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 1,
+          "line": 92,
+          "open_line": 91,
+          "close_line": 107,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "254b302257e73710084a814765f557331b9bd4c77f79c5bdb0498d884c73ce46"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b03",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b03.lm3",
+      "sha256": "0cb9b96576cc061be7fe782f7689cee400b82a09db662cc2925fd78cd2fb64ed",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 3,
+          "line": 177,
+          "open_line": 176,
+          "close_line": 194,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "0cb9b96576cc061be7fe782f7689cee400b82a09db662cc2925fd78cd2fb64ed"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b04",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b04.lm3",
+      "sha256": "b083825ef7f9ddf7b4f45a88980f54981776ce2bdc32e76f0d66d0a37ca2d2de",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 4,
+          "line": 209,
+          "open_line": 208,
+          "close_line": 243,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "b083825ef7f9ddf7b4f45a88980f54981776ce2bdc32e76f0d66d0a37ca2d2de"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b05",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b05.lm3",
+      "sha256": "bdb739c88778ba9157fd584de7429ac561c4a7bb34f9dbd0c7dbd30663f83e92",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 5,
+          "line": 292,
+          "open_line": 291,
+          "close_line": 340,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "bdb739c88778ba9157fd584de7429ac561c4a7bb34f9dbd0c7dbd30663f83e92"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b06",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b06.lm3",
+      "sha256": "82fecb4cc62a032789b73ea38b25a035b8c901fdb88f3d824b151697796105fc",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 6,
+          "line": 351,
+          "open_line": 350,
+          "close_line": 379,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "82fecb4cc62a032789b73ea38b25a035b8c901fdb88f3d824b151697796105fc"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b07",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b07.lm3",
+      "sha256": "801d8c0974f90059bb82b11303fa0812cf5d7e8fd78ad52378de3096014f11c8",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 7,
+          "line": 400,
+          "open_line": 399,
+          "close_line": 491,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "801d8c0974f90059bb82b11303fa0812cf5d7e8fd78ad52378de3096014f11c8"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b08",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b08.lm3",
+      "sha256": "eb1697d1fd9b8b809eb755ce2651f45fd1c4d6bffeef706dd480886112c3b2ea",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 8,
+          "line": 504,
+          "open_line": 503,
+          "close_line": 527,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "eb1697d1fd9b8b809eb755ce2651f45fd1c4d6bffeef706dd480886112c3b2ea"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b09",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b09.lm3",
+      "sha256": "248ba201e6abbe61af5ebe74bc837e20e20be54235a38d6e528d7b57c5105317",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 9,
+          "line": 534,
+          "open_line": 533,
+          "close_line": 554,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "248ba201e6abbe61af5ebe74bc837e20e20be54235a38d6e528d7b57c5105317"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b10",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b10.lm3",
+      "sha256": "d736c5270cafb146bcc62c0bc00be4f444aea6ddb936de88aa456208e3e1ef37",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 10,
+          "line": 565,
+          "open_line": 564,
+          "close_line": 609,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "d736c5270cafb146bcc62c0bc00be4f444aea6ddb936de88aa456208e3e1ef37"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b11",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b11.lm3",
+      "sha256": "0017b7de81d80245ee341ba2c4ce007781c65e5e1c0e7aaaabb81f89d0fc535c",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 11,
+          "line": 618,
+          "open_line": 617,
+          "close_line": 659,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "0017b7de81d80245ee341ba2c4ce007781c65e5e1c0e7aaaabb81f89d0fc535c"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b12",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b12.lm3",
+      "sha256": "a31ce8ed399169c126d9a348ce60c712d4118b15121175bbce5ab427b0d1084d",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 12,
+          "line": 668,
+          "open_line": 667,
+          "close_line": 695,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "a31ce8ed399169c126d9a348ce60c712d4118b15121175bbce5ab427b0d1084d"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "GENERIC_OPERATIONS.b13",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.b13.lm3",
+      "sha256": "3e5bb2cddaa0ec36e5d8d74530da8bef0dfe4d6649d19bd04546eec6e78e9003",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 13,
+          "line": 749,
+          "open_line": 748,
+          "close_line": 765,
+          "source_sha256": "4f4df22b015aa8d2c5da4dbaf2d1ce886e0f57d867194e9e42e28b3ed2a4fba8",
+          "normalized_code_sha256": "3e5bb2cddaa0ec36e5d8d74530da8bef0dfe4d6649d19bd04546eec6e78e9003"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "LMX_semantics_en.b20",
+      "source": "tests/spec_revision_examples/src/LMX_semantics_en.b20.lm3",
+      "sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b",
+      "fixture_kind": "complete_example",
+      "origins": [
+        {
+          "doc": "docs/spec/LMX_semantics.en.md",
+          "block": 20,
+          "line": 2353,
+          "open_line": 2352,
+          "close_line": 2362,
+          "source_sha256": "2d8f93b289a94f06845b5fb5549d0e1c663bc521f3188b477a7b8cb9d21ee3d7",
+          "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
+        },
+        {
+          "doc": "docs/spec/LMX_semantics.ru.md",
+          "block": 20,
+          "line": 2177,
+          "open_line": 2176,
+          "close_line": 2186,
+          "source_sha256": "4f0ac69ff32727d4770c5b80136e1c15561838f6c2eb6d4036324af2503783f3",
+          "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
+        }
+      ],
+      "ordinary_call": "Caller\\run()",
+      "normative_observations": [
+        {
+          "expected": {
+            "callee_own_x": 9,
+            "caller_x": 5
+          },
+          "observation": "The dynamic formal is autofilled into its own place and then assigned; caller retains 5. No normal result is declared.",
+          "authority": "docs/spec/LMX_semantics.en.md#binding-autofill",
+          "observation_setup": "Inspect the two live places in a real kernel harness; do not add a return value or infer success from the void result."
+        }
+      ],
+      "authority": [
+        "docs/spec/LMX_semantics.en.md"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "The ordinary R0/kernel harness prepares these definitions and explicitly calls the listed method; this is not an alternative program-start rule.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "LMX_semantics_en.b21",
+      "source": "tests/spec_revision_examples/src/LMX_semantics_en.b21.lm3",
+      "sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf",
+      "fixture_kind": "complete_example",
+      "origins": [
+        {
+          "doc": "docs/spec/LMX_semantics.en.md",
+          "block": 21,
+          "line": 2372,
+          "open_line": 2371,
+          "close_line": 2382,
+          "source_sha256": "2d8f93b289a94f06845b5fb5549d0e1c663bc521f3188b477a7b8cb9d21ee3d7",
+          "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
+        },
+        {
+          "doc": "docs/spec/LMX_semantics.ru.md",
+          "block": 21,
+          "line": 2196,
+          "open_line": 2195,
+          "close_line": 2206,
+          "source_sha256": "4f0ac69ff32727d4770c5b80136e1c15561838f6c2eb6d4036324af2503783f3",
+          "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
+        }
+      ],
+      "ordinary_call": "Caller\\run()",
+      "normative_observations": [
+        {
+          "expected": {
+            "caller_x": 9,
+            "write_target": "same selected caller place"
+          },
+          "observation": "The receiving declaration is above immediate DATA and the selected source is dynamic, so ordinary permitted external writing changes the caller place immediately. No copy-back.",
+          "authority": "docs/spec/LMX_semantics.en.md#binding-caller-place",
+          "observation_setup": "Inspect the caller place while its activation is alive; no lifetime extension or invented result."
+        }
+      ],
+      "authority": [
+        "docs/spec/LMX_semantics.en.md"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "The ordinary R0/kernel harness prepares these definitions and explicitly calls the listed method; this is not an alternative program-start rule.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "LMX_semantics_en.b22",
+      "source": "tests/spec_revision_examples/src/LMX_semantics_en.b22.lm3",
+      "sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5",
+      "fixture_kind": "complete_example",
+      "origins": [
+        {
+          "doc": "docs/spec/LMX_semantics.en.md",
+          "block": 22,
+          "line": 2427,
+          "open_line": 2426,
+          "close_line": 2442,
+          "source_sha256": "2d8f93b289a94f06845b5fb5549d0e1c663bc521f3188b477a7b8cb9d21ee3d7",
+          "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
+        },
+        {
+          "doc": "docs/spec/LMX_semantics.ru.md",
+          "block": 22,
+          "line": 2251,
+          "open_line": 2250,
+          "close_line": 2266,
+          "source_sha256": "4f0ac69ff32727d4770c5b80136e1c15561838f6c2eb6d4036324af2503783f3",
+          "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
+        }
+      ],
+      "ordinary_call": "Run\\run()",
+      "normative_observations": [
+        {
+          "expected": {
+            "value": 31,
+            "lexical_read": 10,
+            "caller_read": 21
+          },
+          "observation": "The ordinary receiving name reads lexical 10; reached dynamic local reads the ordinary caller 21.",
+          "authority": "docs/spec/LMX_semantics.en.md#dynamic-binding"
+        }
+      ],
+      "authority": [
+        "docs/spec/LMX_semantics.en.md"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "The ordinary R0/kernel harness prepares these definitions and explicitly calls the listed method; this is not an alternative program-start rule.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "MONADIC_OPERATIONS.b02",
+      "source": "tests/spec_revision_examples/src/MONADIC_OPERATIONS.b02.lm3",
+      "sha256": "111ca56fda167eefc2257d1bfce958e77f892d7ee84db5ca302ff56b2a21d955",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/MONADIC_OPERATIONS.md",
+          "block": 2,
+          "line": 60,
+          "open_line": 59,
+          "close_line": 107,
+          "source_sha256": "624fb07d88c8536f0bb8b2a822e9612818cf90ee64251327d48f0c2dbd470d4e",
+          "normalized_code_sha256": "111ca56fda167eefc2257d1bfce958e77f892d7ee84db5ca302ff56b2a21d955"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/MONADIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "MONADIC_OPERATIONS.b03",
+      "source": "tests/spec_revision_examples/src/MONADIC_OPERATIONS.b03.lm3",
+      "sha256": "21053c2d4e275c7659d7bde6f7951ba8348037c37b65bd2de7052ac1e37742d8",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/MONADIC_OPERATIONS.md",
+          "block": 3,
+          "line": 160,
+          "open_line": 159,
+          "close_line": 219,
+          "source_sha256": "624fb07d88c8536f0bb8b2a822e9612818cf90ee64251327d48f0c2dbd470d4e",
+          "normalized_code_sha256": "21053c2d4e275c7659d7bde6f7951ba8348037c37b65bd2de7052ac1e37742d8"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/MONADIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "MONADIC_OPERATIONS.b04",
+      "source": "tests/spec_revision_examples/src/MONADIC_OPERATIONS.b04.lm3",
+      "sha256": "155868a2bbc32e5aba3ec261ea251ce9ab46be94c2b453ad2e296b8db4ae340b",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/MONADIC_OPERATIONS.md",
+          "block": 4,
+          "line": 259,
+          "open_line": 258,
+          "close_line": 271,
+          "source_sha256": "624fb07d88c8536f0bb8b2a822e9612818cf90ee64251327d48f0c2dbd470d4e",
+          "normalized_code_sha256": "155868a2bbc32e5aba3ec261ea251ce9ab46be94c2b453ad2e296b8db4ae340b"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/MONADIC_OPERATIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "TENSOR_EXPRESSIONS.b32",
+      "source": "tests/spec_revision_examples/src/TENSOR_EXPRESSIONS.b32.lm3",
+      "sha256": "7c471727b06cee3c81e7e7e8bf44805dc15c4852d887748ed1b6fd6c9c27798e",
+      "fixture_kind": "implementation_listing",
+      "origins": [
+        {
+          "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
+          "block": 32,
+          "line": 1540,
+          "open_line": 1539,
+          "close_line": 1575,
+          "source_sha256": "56588d20319b7ea75becefb8fb9d91baf313aa6a8c1ec86f02af179c19062b0d",
+          "normalized_code_sha256": "7c471727b06cee3c81e7e7e8bf44805dc15c4852d887748ed1b6fd6c9c27798e"
+        }
+      ],
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/TENSOR_EXPRESSIONS.md",
+        "docs/spec/patterns/LMX_Fn_Receivers/tests/uploaded_spec_acceptance.json"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "TYPE_DECLARATION_FORMS.b01",
+      "source": "tests/spec_revision_examples/src/TYPE_DECLARATION_FORMS.b01.lm3",
+      "sha256": "bda336557dad033c4d2dd23cc6218f77e44bcfbe25ca531b5e4db32d4e720121",
+      "fixture_kind": "fragment",
+      "origins": [
+        {
+          "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
+          "block": 1,
+          "line": 54,
+          "open_line": 53,
+          "close_line": 59,
+          "source_sha256": "caf2a28d02301da9f0f41ab2a71b24765955866a9f084d9d94372180866cac49",
+          "normalized_code_sha256": "bda336557dad033c4d2dd23cc6218f77e44bcfbe25ca531b5e4db32d4e720121"
+        }
+      ],
+      "ordinary_call": "ComputedInput\\read(7)",
+      "normative_observations": [
+        {
+          "expected": {
+            "value": 8,
+            "formal_positions": 1,
+            "computed_type": "int"
+          },
+          "observation": "The explicit int actual fills a full computed-type formal. No @ substitution, erased formal or separate non-dynamic computed-type declaration.",
+          "authority": "docs/spec/TYPE_DECLARATION_FORMS.md#dynamic-computed-type"
+        }
+      ],
+      "authority": [
+        "docs/spec/TYPE_DECLARATION_FORMS.md"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    },
+    {
+      "id": "LMX_dynamic_binding_revision_2026-11-29.b01",
+      "source": "tests/spec_revision_examples/src/LMX_dynamic_binding_revision_2026-11-29.b01.lm3",
+      "sha256": "fe2f965e7b12eb08e2f652657810f77a66ff0ab22eae5e5a58daacd7551fad82",
+      "fixture_kind": "complete_example",
+      "origins": [
+        {
+          "doc": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
+          "block": 1,
+          "line": 49,
+          "open_line": 48,
+          "close_line": 61,
+          "source_sha256": "645509b0715edff6f206567099b1c3e58366fd9a06b52183ed07194a52980d38",
+          "normalized_code_sha256": "fe2f965e7b12eb08e2f652657810f77a66ff0ab22eae5e5a58daacd7551fad82"
+        }
+      ],
+      "ordinary_call": "Example\\run()",
+      "normative_observations": [
+        {
+          "expected": {
+            "value": 11
+          },
+          "observation": "The distant receiving dynamic declaration and dynamic caller source admit the existing external-place increment.",
+          "authority": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md"
+        }
+      ],
+      "authority": [
+        "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md"
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "required_context": "The ordinary R0/kernel harness prepares these definitions and explicitly calls the listed method; this is not an alternative program-start rule.",
+      "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+    }
+  ]
+}

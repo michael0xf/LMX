@@ -1,0 +1,18 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d72/occurrence_index.v72.lm3 
+Observed:
+    int: seen 3
+    int: seen_in_code 3
+end: Observed
+main_case:
+    Holder:
+        Model: a b
+        Model: c d e
+    end: Holder
+    int: in_code 0
+    main: (:= in_code (length (Holder \ [1]Model))) (:= (Observed \ seen_in_code) in_code)
+end: main_case
+main_case\main()
+int: seen (length ((main_case \ Holder) \ [1]Model))
+:=: (Observed \ seen) seen
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3060

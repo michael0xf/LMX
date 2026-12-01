@@ -1,0 +1,9 @@
+os:
+    win:
+        fn: pick () @: char
+        return: "win32"
+    default:
+        fn: pick () @: char
+        return: "pthread"
+end: os
+return: pick() = 0

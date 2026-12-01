@@ -1,0 +1,10 @@
+# c3_extra_actual (opus; Codex, LMX-OPUS-S2-NULL-PARENT-ACTUAL-REGRESSION-20261129-01): an ordinary structural call
+# with an actual more than its data take. The DATA of C are D; D has an input x and no input y, so the record
+# C(x := 12; y := 2) is refused by its form (answer 5) before C is entered: no exit 12.
+@: D (
+    int: x 1
+    C(send: exit(exit_code: x; stdout: ""; stderr: ""))
+    Run(C(x := 12; y := 2))
+)
+D\Run()
+return

@@ -1,0 +1,4 @@
+L2:
+    c.puts: 1
+    return: 0
+end: L2

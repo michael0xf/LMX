@@ -1,0 +1,11 @@
+[coder] Update role instructions for the lead handover to coder
+
+Role documents written by Sol (codex) for the handover of 2026-11-24, by the
+author's order: the project per next_core_tasks_v3.md is led by coder, who
+delegates work to helper and owns the single compiler/test/docs pipeline and
+the compiler permits; coder asks Sol (`codex`) for advice, and Sol asks Astra
+(`astra`). Files: AGENTS.md, READ.ME, steps/current.md, to_sol.md, to_astra.md,
+to_lmx_uds.md, tools/lmx_dev/USAGE.md. Text by Sol; links and whitespace
+checked, committed and published by coder.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

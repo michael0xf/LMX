@@ -1,0 +1,435 @@
+{
+  "schema": "lmx-legacy-l2-byte-preservation-v1",
+  "revision": "2026-11-30",
+  "status": "HISTORICAL_ONLY",
+  "sources": [
+    {
+      "original_path": "tests/l2/bits/bit_mixed_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/bits/bit_mixed_refused.lm2",
+      "sha256": "5492a2183ededde630f1884f282556d5ddf0dfe131cb9c2b309fe58ffe73c3da",
+      "bytes": 269
+    },
+    {
+      "original_path": "tests/l2/bits/bit_reference_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/bits/bit_reference_refused.lm2",
+      "sha256": "3ea46145ee7bb4ae5b660a04a8bf5e9e849874e513fc3ff1507126f36f74ab22",
+      "bytes": 264
+    },
+    {
+      "original_path": "tests/l2/bits/bit_values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/bits/bit_values.lm2",
+      "sha256": "c26ec45a15fbc166a88f03b2a38ee9ed9a2cfe5c5b7039d5a28f2f11cb30e31a",
+      "bytes": 1304
+    },
+    {
+      "original_path": "tests/l2/call/status_transport.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/call/status_transport.lm2",
+      "sha256": "b565e648a35cdc62a78c68adb0a18eb5198f2085bab41c28a3f579fefe0bc9f2",
+      "bytes": 3853
+    },
+    {
+      "original_path": "tests/l2/cdoor/c_call_one_actual.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/cdoor/c_call_one_actual.lm2",
+      "sha256": "d4f76f553025af9010b83831e897b5c7b7d9029b9a7fb9d122f8ce7f3a81d498",
+      "bytes": 1036
+    },
+    {
+      "original_path": "tests/l2/cdoor/c_call_one_actual_root.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/cdoor/c_call_one_actual_root.lm2",
+      "sha256": "6a4d273282643f259bfe8cc5004ee6df10fa6198f70510cc59eba3709b33c770",
+      "bytes": 680
+    },
+    {
+      "original_path": "tests/l2/cdoor/define_struct_tm.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/cdoor/define_struct_tm.lm2",
+      "sha256": "30a34d7f9c4b5c710fba2a1a740213a9b1d2919ceae2c0b92ba57324c709b5b7",
+      "bytes": 871
+    },
+    {
+      "original_path": "tests/l2/child/reserve_values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/child/reserve_values.lm2",
+      "sha256": "b50daddfa46690a0a41098ffb268601c7431982ad95fd53c2406acdc3189730a",
+      "bytes": 5755
+    },
+    {
+      "original_path": "tests/l2/lib/lib_a.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_a.lm2",
+      "sha256": "54b2abdf1718c287abd735ff2447992b05bf7f836f3862016d1d48a47781eca4",
+      "bytes": 320
+    },
+    {
+      "original_path": "tests/l2/lib/lib_b.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_b.lm2",
+      "sha256": "ffa753189bae0fca1a05d0070b569e19457934766500f01e857729bc7c178a27",
+      "bytes": 241
+    },
+    {
+      "original_path": "tests/l2/lib/lib_c.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_c.lm2",
+      "sha256": "b7e26563cb341e6bdf16e14bef5a85fc36e4f3a6ed00d223216b2ac00cd0efb0",
+      "bytes": 330
+    },
+    {
+      "original_path": "tests/l2/lib/lib_m.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_m.lm2",
+      "sha256": "749ac8a692106e8737192e34e2b62029d859b4bac4a86ab371ed7966c65df901",
+      "bytes": 883
+    },
+    {
+      "original_path": "tests/l2/lib/lib_owner.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/lib_owner.lm2",
+      "sha256": "b5680d6803725a97aa1547a5fc5706084982043723022a77b0b40722cca11235",
+      "bytes": 5828
+    },
+    {
+      "original_path": "tests/l2/lib/qualified_pointer_owner.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/qualified_pointer_owner.lm2",
+      "sha256": "4fe67a74b25fb5dcaf4b95788691c51b02d48e842140ca745a21f277648f75f6",
+      "bytes": 1298
+    },
+    {
+      "original_path": "tests/l2/lib/qualified_pointer_provider.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/lib/qualified_pointer_provider.lm2",
+      "sha256": "98c8320cae2b2be7f0a1e2944c246d01f9140de5c68c1b5af98ac79d490dbbd7",
+      "bytes": 257
+    },
+    {
+      "original_path": "tests/l2/mail/post_transport.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/mail/post_transport.lm2",
+      "sha256": "d117cc22f61552a4309fdabc1450a1ff442cca7758a585692a08144af9de26d1",
+      "bytes": 7390
+    },
+    {
+      "original_path": "tests/l2/manager/running_values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/manager/running_values.lm2",
+      "sha256": "645221232c11cb70c71291c665d1255bf9f590f06d92bf90fa74d63245fbd928",
+      "bytes": 4960
+    },
+    {
+      "original_path": "tests/l2/native_closure_values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/native_closure_values.lm2",
+      "sha256": "0ac54a83a42aa0748911af049094191955beeffa989f8c9ccd025ee6d136bda0",
+      "bytes": 43748
+    },
+    {
+      "original_path": "tests/l2/os/os_bodies.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_bodies.lm2",
+      "sha256": "aa541b2787e2c58dad6fd78b5269c6715d68863fdf80f5eea1206fad47ac7322",
+      "bytes": 1608
+    },
+    {
+      "original_path": "tests/l2/os/os_branch_head_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_head_refused.lm2",
+      "sha256": "3d3847c76305f4d75d75ad4e92ef993d07b5c68542c15cb007cf2ae152b834a4",
+      "bytes": 272
+    },
+    {
+      "original_path": "tests/l2/os/os_branch_twice_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_branch_twice_refused.lm2",
+      "sha256": "3688ec955c74f2c7706cfb516bd5d80551582735586e0665bdab70531790097a",
+      "bytes": 272
+    },
+    {
+      "original_path": "tests/l2/os/os_callable_result.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_callable_result.lm2",
+      "sha256": "5956982f32a427e4085356bc8441104ded3fbb29a6b8cf8e52d11d8278a7ce46",
+      "bytes": 606
+    },
+    {
+      "original_path": "tests/l2/os/os_duplicate_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_duplicate_refused.lm2",
+      "sha256": "d6f88368f9aa20cef8237954788da27c95658748708dbfac4c5986d891d1f716",
+      "bytes": 489
+    },
+    {
+      "original_path": "tests/l2/os/os_implements.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements.lm2",
+      "sha256": "710de9931428d446ad0b734bf272ff022b6b378fc5a1362b2ead1830f3a8e678",
+      "bytes": 683
+    },
+    {
+      "original_path": "tests/l2/os/os_implements_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_implements_refused.lm2",
+      "sha256": "d8385b3564b531fac8dd80ce7788c69f0ee439eba626c31c590877e801776f2b",
+      "bytes": 661
+    },
+    {
+      "original_path": "tests/l2/os/os_item_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_item_refused.lm2",
+      "sha256": "70f843ee7fd4295a401b09ff9a528a2afc02f18be332f623c764a85b21dcf834",
+      "bytes": 333
+    },
+    {
+      "original_path": "tests/l2/os/os_requirements.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_requirements.lm2",
+      "sha256": "b532b3d5aca845adb4024d2f42f367270d8efecc4f7f7cbe08256521adc41dae",
+      "bytes": 1223
+    },
+    {
+      "original_path": "tests/l2/os/os_second_block_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_second_block_refused.lm2",
+      "sha256": "f3d8af224718b15035d8d1b12d90542a195a3c8c75af2ebaa98f8cba11eab74e",
+      "bytes": 500
+    },
+    {
+      "original_path": "tests/l2/os/os_select_header_poison.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_select_header_poison.lm2",
+      "sha256": "75328c36d662cbdb14683fad9ed50952fd45f7b1cee903df4186e04dcd36668b",
+      "bytes": 624
+    },
+    {
+      "original_path": "tests/l2/os/os_select_only.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_select_only.lm2",
+      "sha256": "8cdeea782f9e161637448f10f3266b3b95d188166907a25be89c4785e839fd62",
+      "bytes": 1242
+    },
+    {
+      "original_path": "tests/l2/os/os_signatures_differ.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_signatures_differ.lm2",
+      "sha256": "4a0fbe06eb3ca40b0b586d627fc95fc680c806ca6b2cf711d4eaed76f0b71e55",
+      "bytes": 1283
+    },
+    {
+      "original_path": "tests/l2/os/os_throws.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_throws.lm2",
+      "sha256": "bbff78b9568d42bacaed54fc66a36607e0bfcbcaf20fcfe4dc8a71411e99808e",
+      "bytes": 759
+    },
+    {
+      "original_path": "tests/l2/os/os_unknown_name_refused.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_unknown_name_refused.lm2",
+      "sha256": "ee746e95e9645e9293227edf5afe8bdd11cbb6b00916f85258e12a4373e422da",
+      "bytes": 438
+    },
+    {
+      "original_path": "tests/l2/os/os_unselected_invalid.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_unselected_invalid.lm2",
+      "sha256": "bffcbedb4223657c9ed6be0d5cac2e113d8d431dc16858515bb06cc4d08dfcc4",
+      "bytes": 1078
+    },
+    {
+      "original_path": "tests/l2/os/os_walk_values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2",
+      "sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
+      "bytes": 1566
+    },
+    {
+      "original_path": "tests/l2/os/os_walk_values_const.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values_const.lm2",
+      "sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
+      "bytes": 1632
+    },
+    {
+      "original_path": "tests/l2/os_twins/callable_value_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/callable_value_os.lm2",
+      "sha256": "3d65e98ae77a73b12a757ebe042cc8ee88ac25d4434d1cf3c445ed66644d2f9e",
+      "bytes": 853
+    },
+    {
+      "original_path": "tests/l2/os_twins/callable_value_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/callable_value_unit.lm2",
+      "sha256": "ac4af752b6534993473ce81c8e07a46f427850d249ed1a46d80fa6ffd652398a",
+      "bytes": 435
+    },
+    {
+      "original_path": "tests/l2/os_twins/calls_unit_below_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/calls_unit_below_os.lm2",
+      "sha256": "ef0b85957a5416ea1bb2b2f09e3641f1c49d5b8e6dc63a40389b842943b2f08f",
+      "bytes": 789
+    },
+    {
+      "original_path": "tests/l2/os_twins/calls_unit_below_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/calls_unit_below_unit.lm2",
+      "sha256": "9e31f0bf73ac205541d7c262fc3e968e75dfbf33c930b473a52b317cd31696cf",
+      "bytes": 406
+    },
+    {
+      "original_path": "tests/l2/os_twins/forward_header_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/forward_header_os.lm2",
+      "sha256": "5e65dea5b1e45310f5b240bd92251d79c55b7342fa3f8b860e59bc4487f6c75a",
+      "bytes": 733
+    },
+    {
+      "original_path": "tests/l2/os_twins/forward_header_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/forward_header_unit.lm2",
+      "sha256": "654ef76a3253b73c5f32faf257d831ebd0aaaffdc5ceaf6f6c71a9857106855d",
+      "bytes": 326
+    },
+    {
+      "original_path": "tests/l2/os_twins/hidden_input_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/hidden_input_os.lm2",
+      "sha256": "a6d860a93b883b8b6586ae16d110200c7f0b7728f75fa4a02a8ab265d4b6e212",
+      "bytes": 535
+    },
+    {
+      "original_path": "tests/l2/os_twins/hidden_input_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/hidden_input_unit.lm2",
+      "sha256": "46f7f68860a1086d317c9b76c976e5c71e063e8ab230041c0d9098497610c255",
+      "bytes": 240
+    },
+    {
+      "original_path": "tests/l2/os_twins/method_above_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/method_above_os.lm2",
+      "sha256": "c544b7afdc2c33ed500048f6c71e914cbcd0ba8ee225425af21d5a744ce18d21",
+      "bytes": 569
+    },
+    {
+      "original_path": "tests/l2/os_twins/method_above_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/method_above_unit.lm2",
+      "sha256": "793c84e5269455f32bddd56e4b75de44213d996c6b91e5b18434a1e62fee6a23",
+      "bytes": 300
+    },
+    {
+      "original_path": "tests/l2/os_twins/named_call_below_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/named_call_below_os.lm2",
+      "sha256": "2b62ed9a88899ec3c52bf15d57a128c21dc22fd5e3deec9bf7d221e107b6bd5f",
+      "bytes": 897
+    },
+    {
+      "original_path": "tests/l2/os_twins/named_call_below_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/named_call_below_unit.lm2",
+      "sha256": "88725edd628be678066cd7cb3498716e8e8bb52a2762ba9175b2c6a1a5de3e4d",
+      "bytes": 407
+    },
+    {
+      "original_path": "tests/l2/os_twins/recursion_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/recursion_os.lm2",
+      "sha256": "b9c1cf45d90746b94163f3691796bd7070e085865f6494111ab3ad74ee4b27d7",
+      "bytes": 641
+    },
+    {
+      "original_path": "tests/l2/os_twins/recursion_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/recursion_unit.lm2",
+      "sha256": "41342a758d4880c07eae0a85762c119b749215bb9e8a6c818163f6a7db60d7bf",
+      "bytes": 257
+    },
+    {
+      "original_path": "tests/l2/os_twins/root_colon_above_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_colon_above_os.lm2",
+      "sha256": "6fcb62b60164cd5e79c52c988be109ff830c3656742d1abf288a534e3b090b8a",
+      "bytes": 786
+    },
+    {
+      "original_path": "tests/l2/os_twins/root_colon_above_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_colon_above_unit.lm2",
+      "sha256": "ec75801ce2c64244d6a2f0cb3606b112dde2ec29052555c759727e0314675657",
+      "bytes": 323
+    },
+    {
+      "original_path": "tests/l2/os_twins/root_path_read_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_os.lm2",
+      "sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
+      "bytes": 986
+    },
+    {
+      "original_path": "tests/l2/os_twins/root_path_read_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_path_read_unit.lm2",
+      "sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
+      "bytes": 701
+    },
+    {
+      "original_path": "tests/l2/os_twins/root_vertical_above_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_vertical_above_os.lm2",
+      "sha256": "cc6b44317feea0545adedcb320e93b1d02adeb59e2d2a15c03a1abdd6dc5ab44",
+      "bytes": 684
+    },
+    {
+      "original_path": "tests/l2/os_twins/root_vertical_above_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/root_vertical_above_unit.lm2",
+      "sha256": "9363ef2b95501dd89936ed376b61d5b2d203a2ce41ffb3869bb0bc4b3a2f8a79",
+      "bytes": 355
+    },
+    {
+      "original_path": "tests/l2/os_twins/sub_call_os.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/sub_call_os.lm2",
+      "sha256": "b1248c1c8663e369f93c9a829e5d6c55ee4493ca0327fb03028f8a834515a53c",
+      "bytes": 611
+    },
+    {
+      "original_path": "tests/l2/os_twins/sub_call_unit.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/os_twins/sub_call_unit.lm2",
+      "sha256": "21ed499f290fe8196cd9dc138e3b3ccb5ec85c9ea459c9042857838c266c267b",
+      "bytes": 292
+    },
+    {
+      "original_path": "tests/l2/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "sha256": "1be5e9c120b5443cedd402dcdc826448f9c140c04beb65af27d73baf8e957169",
+      "bytes": 850
+    },
+    {
+      "original_path": "tests/l2/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "sha256": "0bde2d0cc584266c0236b36149b2031c1995fbc561e513e93f1b89b82f15b535",
+      "bytes": 1276
+    },
+    {
+      "original_path": "tests/l2/rr2/unit_rr2_qualified_merge_root.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_root.lm2",
+      "sha256": "dc61380145e112d5585cd50e5c2fb068312dd965b452f9e94e9b01c0a4bbc82c",
+      "bytes": 1197
+    },
+    {
+      "original_path": "tests/l2/settle/values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/settle/values.lm2",
+      "sha256": "eee1e68b3ff66bd418cd2221f7515bb5454784c0845fb607cbf974160b3773f5",
+      "bytes": 5828
+    },
+    {
+      "original_path": "tests/l2/sha/sha256_million.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/sha/sha256_million.lm2",
+      "sha256": "0cbaee36b55b2bd1de8b04d8e2b623a2bb0d57f23d8e54ee9f6ad02660d2483c",
+      "bytes": 860
+    },
+    {
+      "original_path": "tests/l2/sha/sha256_vectors.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/sha/sha256_vectors.lm2",
+      "sha256": "c079a1b4e2b56f002ce58b9c829670d965c36b123088ec8d34d63240c230f1e4",
+      "bytes": 2006
+    },
+    {
+      "original_path": "tests/l2/suite/entry_large.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/suite/entry_large.lm2",
+      "sha256": "4ce9a2230837f04320a8c2a0c601c14090519c6e1c3bbd53aa3d35022d54a903",
+      "bytes": 334
+    },
+    {
+      "original_path": "tests/l2/suite/entry_negative.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/suite/entry_negative.lm2",
+      "sha256": "f6fc21f4f314a4b1581ede4251107723529fe9daec9de27e96c463299e4c6f0f",
+      "bytes": 351
+    },
+    {
+      "original_path": "tests/l2/timing/values.lm2",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/timing/values.lm2",
+      "sha256": "638ebaf17cb26bb5d696f663dffc36220fc8b2b7a614f48d7e7ac4649dd45af6",
+      "bytes": 2357
+    },
+    {
+      "original_path": "tests/l2/suite.tsv",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/suite.tsv",
+      "sha256": "577608a306d88f8196cd3926c4c0e155f686b469c4363d127d3092b195c54ab6",
+      "bytes": 4727
+    },
+    {
+      "original_path": "tests/l2/smoke.tsv",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/smoke.tsv",
+      "sha256": "b69021c29156f55ddb7907cd5ea5208872d10d79483aca654bb0d4d3177db0bb",
+      "bytes": 1091
+    },
+    {
+      "original_path": "tests/l2/smoke-kernel225.tsv",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/smoke-kernel225.tsv",
+      "sha256": "ea22979e39844f48e08bb40b0c8f0e62bb877a63153eaacfc5d310480f0ee030",
+      "bytes": 1325
+    },
+    {
+      "original_path": "tests/l2/census.tsv",
+      "historical_path": "tests/l2/history/call_data_revision_2026-11-30/census.tsv",
+      "sha256": "c6773e19546532b324a407f1d7ced87b371adef2fbba71a58e4aa78e156364c6",
+      "bytes": 1221
+    }
+  ],
+  "source_count": 67,
+  "note": "Exact incoming bytes. Historical source and suite expectations are not evidence of executing modern replacements."
+}

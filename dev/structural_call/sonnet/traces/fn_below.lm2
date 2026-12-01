@@ -1,0 +1,8 @@
+# fn_below: the root code calls f above the record that declares it; the program exits with 5.
+int: out 0
+out := f()
+fn: f () int
+    return: 5
+end: f
+send: exit(exit_code: out; stdout: ""; stderr: "")
+return

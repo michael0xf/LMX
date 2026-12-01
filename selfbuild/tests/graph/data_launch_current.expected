@@ -1,0 +1,27 @@
+---
+    Observed:
+        int: r 1
+        int: seen 1
+    end: Observed
+---
+fn: f () int (
+    int: n 5
+)
+    :=: (data \ n) 9
+    data: D
+    return: 1
+end: f
+sub: main () (
+    D:
+        int: n 1
+    end: D
+    int: r 0
+    int: seen 0
+)
+    @: shared (node [] 0)
+    :=: (data \ r) (f)
+    :=: (data \ seen) (D \ n)
+    :=: ((shared \ Observed) \ r) (data \ r)
+    :=: ((shared \ Observed) \ seen) (data \ seen)
+end: main
+main:

@@ -1,0 +1,37 @@
+---
+    Observed:
+        int: k 8
+        int: result 10550
+        int: outside 8
+    end: Observed
+---
+int: k 8
+fn: local (int: value) int
+    return: (value + 100)
+end: local
+fn: change () int
+    :=: (node \ k) 8
+    return: 1
+end: change
+fn: outer () int (
+    prepared:
+        args: ((int value))
+        return: int
+        code: ((return (value * 10)))
+    end: prepared
+    int: seeded (change)
+    int: before 0
+)
+    int: used seeded
+    :=: before (local (k))
+    fn: local prepared
+    return: ((before * 100) + (local (k)))
+end: outer
+int: result (outer)
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ k) (node \ k)
+    :=: ((shared \ Observed) \ result) result
+    :=: ((shared \ Observed) \ outside) (node \ k)
+end: main
+main:

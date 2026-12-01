@@ -1,0 +1,21 @@
+@: Observed (
+    int: seen 0
+)
+@: Model ()
+@: f_case (
+    @Model: s
+    int: n 0
+    return: int
+    f:
+        Observed\seen := 1
+        return: 1
+    end: f
+)
+@: main_case (
+    A(int: x 1)
+    S(A)
+    main:
+        f_case\f(S)
+    end: main
+)
+main_case\main()

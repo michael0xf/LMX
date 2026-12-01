@@ -1,0 +1,10 @@
+[coder] Write down the lead's working order: questions through Sol, no waiting
+
+By the author's instruction of 2026-11-24: every project question the lead would raise
+with the author goes to Sol (`codex`); Sol passes what he cannot resolve to Astra, and only
+Astra asks the author. The lead does not wait for a new message to continue: after a
+finished slice the next step of the plan is taken at once, and a question sent to Sol does
+not stop the work that does not depend on its answer. Written into AGENTS.md, the plan's
+top paragraph, steps/current.md and tools/lmx_dev/USAGE.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

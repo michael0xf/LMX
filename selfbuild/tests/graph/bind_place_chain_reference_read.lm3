@@ -1,0 +1,27 @@
+# B uses A's reference variable only by reading through it; C retargets it by its bare name: through B's
+# transparent place the write reaches A (the book, #binding-chain: any use of the name in B, not only an int read).
+(
+    Observed:
+        int: seen 0
+    First:
+        int: marker 4
+    Second:
+        int: marker 9
+)
+fn: c () int
+    @: shared node[0]
+    selected := shared\Second
+    return: selected\marker
+fn: b () int
+    int: before selected\marker
+    int: r c()
+    return: before * 100 + r
+fn: a () int
+    @: shared node[0]
+    @: selected shared\First
+    int: rb b()
+    return: selected\marker * 10000 + rb
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := a()
+main()

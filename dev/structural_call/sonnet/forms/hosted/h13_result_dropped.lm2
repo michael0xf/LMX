@@ -1,0 +1,20 @@
+# h13_result_dropped: Observed\seen is 1 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumContext:
+    int: first
+    int: second
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumContext
+SumContext\sum(2 3)
+Observed\seen := 1
+int: code 7
+if: Observed\seen != 1
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

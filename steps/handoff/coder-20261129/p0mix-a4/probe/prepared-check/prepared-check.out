@@ -1,0 +1,20 @@
+graph | graph_mix_nested.lmx           | lines                  | print: 6 lines; graph part 57 bytes | check of the base: exit 0, BEFORE dump 57 bytes | EQUAL
+graph | graph_mix_nested.lmx           | bytes                  | print: 6 lines; graph part 57 bytes | check of the base: exit 0, BEFORE dump 57 bytes | EQUAL
+graph | graph_nested_l2.lm2            | lines                  | print: 8 lines; graph part 97 bytes | check of the base: exit 0, BEFORE dump 97 bytes | EQUAL
+graph | graph_nested_l2.lm2            | bytes                  | print: 8 lines; graph part 97 bytes | check of the base: exit 0, BEFORE dump 97 bytes | EQUAL
+graph | graph_nested_square_call.lmx   | lines                  | print: 6 lines; graph part 73 bytes | check of the base: exit 0, BEFORE dump 73 bytes | EQUAL
+graph | graph_nested_square_call.lmx   | bytes                  | print: 6 lines; graph part 73 bytes | check of the base: exit 0, BEFORE dump 73 bytes | EQUAL
+graph | graph_nested_square_call.lmx   | chunk                  | print: 6 lines; graph part 73 bytes | check of the base: exit 0, BEFORE dump 73 bytes | EQUAL
+graph | graph_nested_square_call.lmx   | each:offsets:14,28     | print: 6 lines; graph part 73 bytes | check of the base: exit 0, BEFORE dump 73 bytes | EQUAL
+graph | graph_refused_unclosed.lmx     | lines                  | print: 1 lines; graph part 0 bytes | check of the base: exit 1, BEFORE dump 0 bytes | EQUAL
+graph | graph_refused_unclosed.lmx     | chunk                  | print: 1 lines; graph part 0 bytes | check of the base: exit 1, BEFORE dump 0 bytes | EQUAL
+graph | graph_square_lines.lmx         | lines                  | print: 6 lines; graph part 69 bytes | check of the base: exit 0, BEFORE dump 69 bytes | EQUAL
+graph | graph_square_lines.lmx         | bytes                  | print: 6 lines; graph part 69 bytes | check of the base: exit 0, BEFORE dump 69 bytes | EQUAL
+graph | graph_square_lines.lmx         | chunk                  | print: 6 lines; graph part 69 bytes | check of the base: exit 0, BEFORE dump 69 bytes | EQUAL
+parts | mix_mark_plain.lmx             | lines boundaries       | print: 4 lines, 178 bytes | reading in parts of the base: exit 0, 178 bytes | EQUAL
+parts | mix_mark_plain.lmx             | chunk boundaries       | print: 4 lines, 178 bytes | reading in parts of the base: exit 0, 178 bytes | EQUAL
+parts | mix_marks_chars.lmx            | lines boundaries       | print: 5 lines, 229 bytes | reading in parts of the base: exit 0, 229 bytes | EQUAL
+parts | mix_marks_chars.lmx            | bytes boundaries       | print: 5 lines, 231 bytes | reading in parts of the base: exit 0, 231 bytes | EQUAL
+parts | mix_marks_chars.lmx            | each:offsets:11 boundaries | print: 5 lines, 229 bytes | reading in parts of the base: exit 0, 229 bytes | EQUAL
+A4-PREPARED-CHECK: prints of the property graph 13, of the property parts 5 | equal 18 | different 0
+A4-PREPARED-CHECK-END

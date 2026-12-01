@@ -1,0 +1,14 @@
+# book #selection-examples: only f(required int b) without a default, the caller has b: f() has no candidate (the book #required-receiver) --
+# refused, the body does not run.
+(
+    Observed:
+        int: seen 0
+)
+fn: f (required: int: b) int
+    return: b
+sub: main () (
+    int: b 6
+)
+    @: shared node[0]
+    shared\Observed\seen := f()
+main()

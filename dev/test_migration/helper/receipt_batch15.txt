@@ -1,0 +1,31 @@
+batch 15 receipt - helper - 21 файл dyn: nested_while/until (2), p0_groups, own_graph_reference_place,
+public_* (4), map_chain, place_map, numeric_unavailable_* (2), occurrence_node_refused, part_root_hidden (+part),
+place_write_form + 2 refuses, quoted_colon_head_limit, place_struct_root_input
+
+A (3):
+- nested_while_data_field: --exit 7 PASS (run-1027); база жива (прежний текст даёт 7).
+- nested_until_data_field: --exit 7 PASS (run-1027); база жива (секция ---/until сохранена).
+- p0_groups: --exit 7 PASS (run-1027); база жива (группы (2 3) / (operand) как один фактический).
+
+B (18):
+- own_graph_reference_place — перевод в drafts/; база 3 -> черновик 5 (расхождение, run-1032; активационная
+  Graph-ссылка, @/\deref, формал int@:).
+- quoted_colon_head_limit — перевод в drafts/; ответ 8: цитированная голова с двоеточием ведёт себя как colon-форма
+  (не нормализуется в := — в отличие от `x` := 5, партия 14); нативная игла 227 недоступна; история лимита по п.5.
+- occurrence_node_refused — база 3 (run-1076); механизм заменён: две головы -> затенение (правило 29) и явный
+  индекс [0]/[1] (правило 31); текст не готовился.
+- part_root_hidden + part — PARTS (прецедент declaration_site); тексты не готовились.
+- map_chain, place_map — маршрут Model-композиции (срезы 276/277) не определён; базы 3.
+- numeric_unavailable_norow/route — числовой приём недоступным маршрутом; базы 3; тексты в очереди
+  (родственники index_numeric_* — base-equal).
+- place_write_form — 26 форм записи мест; база 3; очередь.
+- place_write_signature/struct_refused — правило 32 (запись в слот-вызываемый Holder\f); нативные иглы 154/155.
+- place_struct_root_input — правило 32 (Places4\f) + правило 30; база 3.
+- public_pointer_names — правило 33 (@@@: triple, база 5); public_scalar_calls — правило 33 (include + c.*, база 4);
+  public_scalar_active (machine + PART), public_scalar_resolver (machine), native_descriptor_storage (machine).
+
+Самопроверка: fn:/sub: — 0, CR/TAB — 0, значения/коды из логов тех же файлов (run-1027, 1032, 1075, 1076).
+
+CLASSES batch 15: A 3 / B 18 (21 файл).
+Хэши (по буквам, после последней записи):
+cards.tsv, receipt_batch15.txt — в письме; questions.md f26dea49…; ранние партии без изменений.

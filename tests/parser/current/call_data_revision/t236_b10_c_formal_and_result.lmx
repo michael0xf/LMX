@@ -1,0 +1,6 @@
+Owner:
+    @c.LmP0Node: n
+    @@c.FILE: out
+    return: @c.LmP0Text
+    run:
+        return: 0

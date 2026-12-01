@@ -1,0 +1,28 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/sc_nested.v71.lm3 l2_eternal_driver: exit 5, expected 0 | graph: run answered 5
+Observed:
+    int: r 0
+    @: result (D_case \ Box)
+end: Observed
+D_case:
+    Box:
+        int: first 7
+        int: second 9
+    end: Box
+    C:
+        return: (D_case \ Box)
+    end: C
+end: D_case
+bridge_case:
+    return: int
+    Bridge:
+        :=: (Observed \ result) D_case\C()
+        :=: ((Observed \ result) \ second) 11
+        return: 7
+    end: Bridge
+end: bridge_case
+main_case:
+    main: (:= (Observed \ r) bridge_case\Bridge())
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2952

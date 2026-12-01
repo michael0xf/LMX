@@ -1,0 +1,43 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Правило 48 (-49): одна Observed, релея main нет. Пути к частям fn (data/args/code, code[0]) сохранены как написано.
+@: Observed (
+    int: body_raw 0
+    int: descriptor_raw 0
+    int: body_fields 0
+    int: descriptor_fields 0
+)
+@: AArea (
+    return: int
+    A(
+        return: 7
+    )
+)
+@: OuterArea (
+    return: int
+    outer(
+        fn: prepared;
+        fn: inner () int
+            @: p (AArea)\A
+            return: 0
+        return: 0
+    )
+)
+@: descriptor (
+    args: ()
+    return: int
+    data: (fn: prepared; fn: inner () int (@: p (AArea)\A; return: 0))
+)
+@: Hold (
+    @: held OuterArea\outer
+    @: held_descriptor descriptor
+)
+
+int: body_raw length(Hold\held\data\inner\code[0])
+int: descriptor_raw length(Hold\held_descriptor\data\inner\code[0])
+int: body_fields length(Hold\held\data)
+int: descriptor_fields length(Hold\held_descriptor\data)
+
+Observed\body_raw := body_raw
+Observed\descriptor_raw := descriptor_raw
+Observed\body_fields := body_fields
+Observed\descriptor_fields := descriptor_fields

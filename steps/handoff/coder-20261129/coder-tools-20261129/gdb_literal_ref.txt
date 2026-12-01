@@ -1,0 +1,48 @@
+set pagination off
+set confirm off
+break lmx_graph_array_literal
+commands
+silent
+set $g = $rcx
+set $ref = $r8
+set $init = $r9
+set $fields = *(long*)((char*)$ref + 8)
+set $slots = *(void***)((char*)$ref + 16)
+printf "ARRAY_LITERAL ref=%p fields=%d init_kind=%d\n", $ref, $fields, ((int(*)(void*,void*))lmx_graph_kind)($g, $init)
+set $i = 0
+while $i < $fields && $i < 8
+    set $s = $slots[$i]
+    set $k = ((int(*)(void*,void*))lmx_graph_kind)($g, $s)
+    printf "  slot %d ptr=%p kind=%d", $i, $s, $k
+    if $k = 1
+        printf " int=%d", ((int(*)(void*))lmx_int_value_known)($s)
+    end
+    if $k = 2
+        set $t = *(char**)((char*)$s + 16)
+        set $len = (int)*(long*)((char*)$s + 8)
+        if $len > 12
+            set $len = 12
+        end
+        printf " word[%d]=", $len
+        set $j = 0
+        while $j < $len
+            printf "%c", $t[$j]
+            set $j = $j + 1
+        end
+    end
+    if $k = 4
+        printf " fields=%d", *(long*)((char*)$s + 8)
+    end
+    printf "\n"
+    set $i = $i + 1
+end
+continue
+end
+break lmx_graph_length
+commands
+silent
+printf "LENGTH\n"
+continue
+end
+run
+quit

@@ -1,0 +1,6 @@
+Root:
+    Inner:
+        int: x 1
+--- # keep comment
+
+Next:

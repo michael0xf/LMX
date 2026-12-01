@@ -1,0 +1,13 @@
+# s0 row 13b: call(Pair) is ambiguous and refused before effects: Counter b 0.
+Counter:
+    int: a 0
+    int: b 0
+end: Counter
+Pair:
+    Args:
+        int: x 2
+    end: Args
+    Counter\b := 1
+end: Pair
+Main:
+    call(Pair)

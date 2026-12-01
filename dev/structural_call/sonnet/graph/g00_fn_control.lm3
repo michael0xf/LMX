@@ -1,0 +1,8 @@
+# Control: the historical form of the same sum.
+Observed:
+    int: seen 0
+end: Observed
+fn: add (int: a; int: b) int
+    return: a + b
+Main:
+    Observed\seen := add(2 3)

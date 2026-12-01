@@ -1,0 +1,29 @@
+# f1: two written declarations of K under const: in the DATA of D, and readers at the three positions (Astra, B11:
+# a bare K takes the last declaration already passed and visible on its lexical level). Mid, between the two, reads
+# the first (1); After, below the second, reads the second (2). Expected 12. The reader above the first K is
+# f1_before (refusal) and f1_outer (an outer source).
+@: D (
+    return: int
+    const:
+        K:
+            int: v 1
+        end: K
+    end: const
+    Mid(
+        return: K\v
+    )
+    const:
+        K:
+            int: v 2
+        end: K
+    end: const
+    After(
+        return: K\v
+    )
+)
+int: a 0
+int: b 0
+a := D\Mid()
+b := D\After()
+send: exit(exit_code: a * 10 + b; stdout: ""; stderr: "")
+return

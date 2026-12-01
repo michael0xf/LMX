@@ -1,0 +1,18 @@
+[coder] Record the applied C99 packets: plan step 29.7, witness, edits log, current slice
+
+Records of the packets of 2026-11-25 (2) and (3) (Sol and Astra,
+CODER-DOCS26-20261125-01-ASTRA-ANSWER, Q3.4):
+
+- next_core_tasks_v3.md: step 29.7 - the packets are applied; three tasks of
+  integration (29.7.1 ABI and profile, 29.7.2 real lowering and publication of
+  packages, 29.7.3 models, converters, numeric primitives), each anchored in the
+  author's catalogue; the queue of the lead names them after K2 and the debt of 21.9 (a).
+- steps/docs-edits-log.md: the snapshot of 2026-11-25 (2), (3) and rows 28-33.
+- steps/current.md, next_core_tasks_v3_checklist.md: the applied packets and the new step.
+- steps/witnesses/c99-packets-applied-20261125: notes and tables - both SHA-256 of the
+  335 normalized files, the 71 paths added by force, the P0 result of the 281 catalogue
+  texts, the 51 plan anchors (reading of helper, each quote verified against its file).
+
+No code changes. Docs check 305 after staging.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

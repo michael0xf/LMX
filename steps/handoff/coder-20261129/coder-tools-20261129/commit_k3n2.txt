@@ -1,0 +1,69 @@
+[coder] Carry a return tail as the Structure the block of the launch describes
+
+Step 21.7 K3n, part 2. A body whose launch carries a block of places as its
+result description (`return:` with `int: x`, `int: y`) may return a tail,
+`return: 7 9`: the common runtime return of the kernel builds one new
+Structure whose places are declared as the fields of that block and named as
+they are, and takes the items of the tail as their values, in order (the book,
+#structure-result). Before this slice such a call answered 5.
+
+Design by Sol (CODER-K3N-TAIL-DESIGN-20261124-01-ANSWER):
+- the branch is taken only while the live launch carries a description block
+  (frame\result_description of part 1); with no block, or with a number of
+  items other than the number of the block's fields, the answer is 5 before
+  any item is evaluated;
+- each item is evaluated once, left to right, in the scope of the body, and
+  received into a new place declared as its field is: as the field's own
+  declared scalar type (the reception of a supplied formal), materialized and
+  named at its cell by the name of the field; a value the place does not
+  admit is the unsuitable type (4); a refusal of a later item keeps the
+  effects of the items before it and answers with the answer of the item;
+- the Structure under construction and the temporary Value are execution
+  roots while a later item may still collect; the root of the Value stays by
+  the second decision of Sol (CODER-K3N-TAIL-VALUE-ROOT-20261125-01-ANSWER),
+  and the comment separates the two roles;
+- the emitter, the exports and the frame record are not changed; a single
+  operand stays an ordinary expression.
+
+Verification (steps/witnesses/graph-structure-result-tail-20261125/notes.md):
+- 13 fixtures sc_tail_* in three modes (the values of the expectations were
+  derived by hand; on the set accepted before, the nine rows of the slice
+  answered 5);
+- the kernel self-test graph_structure_result, case D4: the second item runs a
+  native Swap (an edge replacement and a sweep) while the first place and the
+  Structure under construction exist;
+- seven mutants, each on its own runtime: six are caught (no roots; no root
+  for the Structure; no count check; items still evaluated after a failure;
+  no typed reception; an unnamed place); the one without the root for the
+  Value survives, as explained in the witness;
+- regression of 138 rows (the 125 of part 1 and the 13 new): 104 green on both
+  sets, 25 red on both with the same answers (the known debts), 9 rows of the
+  slice, 0 different. One row of the list was mis-pinned
+  (checks_data_read_not_reference: 1 1 2 and the root entry, as in every
+  recorded witness): it is green on both sets, and the known reds are 25;
+- the review of helper before the publication: three findings, each
+  reproduced and explained (none is a defect of the tail); two of its
+  corrected programs became rows of the slice;
+- the fourteen kernel self-tests: as on the accepted runtime;
+- P0 of the accepted parser through lmx-dev for the final kernel
+  (20261125-025215-79ef0fa0ae11), the self-test and the thirteen fixtures;
+- the component chain was built twice from the final sources (the second time
+  after a comment): the driver of the second runtime equals the first by
+  bytes, and the other products of the second chain equal those of the first
+  except the time of the PE;
+- speed: the paths that did not change cost the same on both sets. The new
+  path grows with the number of calls made before it (86 to 570 us over
+  20 000 calls). The counters of an instrumented build name the cause, and it
+  is a general mechanism of the kernel, not of the tail: every Structure made
+  at run time gets an array of its own, and the pool lookup walks the whole
+  list of arrays at each allocation. The slice K5a removes it by the decision
+  of Astra relayed by Sol (an ordered subsequence of the arrays of the arena
+  for the hot kinds; plan 29.2), and one wide check G1/G2 follows it.
+
+The plan gets 29.1 (this slice), 29.2 (the cost of a call: the diagnosis by
+counters and the project of K5a) and 29.3 (the 25 known red rows of the
+regression list by cause: 20 are norms not yet working and 5 are kernel
+defects with their places in the sources; the analyses of helper, verified by
+the lead).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,16 @@
+# The result described by a nested block (PairData).
+Observed:
+    int: seen 0
+end: Observed
+PairData:
+    int: count 7
+    return:
+        int: x
+        int: y
+    make:
+        return: (int: x count; int: y 2)
+    end: make
+end: PairData
+Main:
+    @: p PairData\make()
+    Observed\seen := p\x * 10 + p\y

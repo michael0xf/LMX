@@ -1,0 +1,25 @@
+batch 13 receipt v2 - helper - 20 файлов dyn: graph_* machine (9), head_index_* (2), held_structure_places,
+immutable_* (3), index_checked_access, index_numeric_* (2), head_index_array_refused
+(очередь -40/-41 в партии закрыта; у каждой строки колонка «база»)
+
+Базы всех очередных файлов прогоны (base-first, -41):
+- head_index_old: база 3; head_index_typed: база build 2 (построитель графа без прохода типовой записи, шаг 23.4 T4).
+- held_structure_places, immutable_formal, immutable_formal_cell, immutable_reached_write, index_checked_access,
+  index_numeric_receive, index_numeric_unavailable: база 3 у всех.
+
+CLASSES batch 13: A 0 / B 20.
+- B настоящие причины (без текстов, карточки исправлены): head_index_old/typed — правило 33 (include/c.calloc) +
+  нативный проход индекса головы (шаг 23.4); held_structure_places — правило 30 (call(D chosen));
+  immutable_formal/cell — правила 27/35 (immutable: merge; cell NATIVE-ONLY, IMMUTABLE-REFERENCE-CELL-WALKED);
+  immutable_reached_write — 27/35 + неявный `interpreter`; index_checked_access — форсированный маршрут;
+  9 machine-строк graph_* — самопроверки ядра (wd/gs/gn/gp/go/gcn/gm/gsr/gt/gi-ч cheek — настоящие machine);
+  head_index_array_refused — отказ воспроизведён на сборке: build answered 2 (--exit 2 PASS, run-390; drafts/).
+- B «интерпретатор не исполняет прежний текст» (перевод = базе, дословные тексты в batches/13):
+  index_numeric_unavailable — 3 = 3 (run-838); index_numeric_receive — 3 = 3 (run-869).
+
+Самопроверка: тексты партий — CR/TAB 0; значения/коды из логов тех же файлов (run-603 базы, 390, 838, 869).
+
+Хэши (по буквам, после последней записи):
+cards.tsv 0974568be4cd07e5d69f6f0a40e293d616ea4a7368f7fd9df125193756392c48
+receipt_batch13.txt (после записи — в письме)
+questions.md f26dea49…, sprint40 961a7059…, ранние партии без изменений.

@@ -1,0 +1,14 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2pc/path_context_alias_reassigned.v71.lm3 
+First:
+    int: x 1
+end: First
+Second:
+    int: x 9
+end: Second
+main_case:
+    @: w First
+    main: (:= w Second) (:= (w \ x) 9)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3021

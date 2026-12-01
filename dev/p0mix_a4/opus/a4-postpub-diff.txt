@@ -1,0 +1,193 @@
+--- /c/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/a4_closure.py	2026-11-29 02:25:05.543306300 -0300
++++ a4_closure2.py	2026-11-29 09:35:29.252944300 -0300
+@@ -3,7 +3,9 @@
+ # .lm1/.lm2 under the stage's src; the pins manifest holds the four producers by absolute path. The configuration is
+ # copied before the entry is added; an entry of that name is never replaced. The numbers of the description come from
+ # the receipts of the slice.
+-#   python -I a4_closure.py REPO COMMIT
++# Copy for the accepted candidate 02 (sonnet, OPUS-SONNET-A4-POSTPUB-SCRIPTS-20261129-03): the sweeps are read from the
++# bounded receipts graph2.out, print-refused-base.out and mix2.out.
++#   python -I a4_closure2.py REPO COMMIT
+ import hashlib
+ import io
+ import json
+@@ -13,13 +15,13 @@
+ 
+ repo, commit = sys.argv[1:3]
+ B = repo + "/build2/coder-grammar-20261127/"
+-NEW = B + "closure-p0a401/"
+-S = B + "stage-p0a4-01/"
+-A = B + "p0mix-a4/a4-01/"
++NEW = B + "closure-p0a402/"
++S = B + "stage-p0a4-02/"
++A = B + "p0mix-a4/a4-02/"
+ CONFIG = repo + "/build2/lmx_dev/config.json"
+-BACKUP = A + "config-before-p0a401.json"
+-NAME = "graph-parts-p0a401"
+-TAG = "coder-p0a401"
++BACKUP = A + "config-before-p0a402.json"
++NAME = "graph-parts-p0a402"
++TAG = "coder-p0a402"
+ 
+ 
+ def sha(path):
+@@ -66,15 +68,33 @@
+ suite = [item for item in text_of(A + "checks.out").split("\n") if item.startswith("parser-suite candidate: ")]
+ if suite != ["parser-suite candidate: exit 0 | PARSER-SUITE 715 cases, 0 failed"]:
+     refuse("the suite of the candidate: %r" % suite)
+-graph = text_of(A + "graph.out")
+-gm = re.search(r"^A4-GRAPH files (\d+) \| accepted by the builder whole (\d+) \| refused (\d+)$", graph, re.M)
+-gl = re.findall(r"^A4-GRAPH (?:by lines|as one chunk): readings (\d+) equal (\d+) differing (\d+)$", graph, re.M)
+-if not gm or len(gl) != 2 or any(r[0] != r[1] or r[2] != "0" for r in gl) or "A4-GRAPH-END" not in graph:
++graph = text_of(A + "graph2.out")
++gm = re.search(r"^A4-GRAPH2 files (\d+) \| above (\d+) lines (\d+) \| bound: lines up to (\d+) lines; above, chunk and"
++               r" an even sample of line starts \S+ up to (\d+), a step within \d+ s$", graph, re.M)
++gx = re.search(r"^A4-GRAPH2 cuts read in parts \(lines and offsets\): (\d+)$", graph, re.M)
++gr = re.search(r"^A4-GRAPH2 resumed: sources read before this start (\d+) \| sources that left the tree before their"
++               r" reading (\d+)$", graph, re.M)
++modes = {}
++for mode in ("lines", "chunk", "offsets"):
++    hit = re.search(r"^A4-GRAPH2 %s: readings (\d+) \| equal (\d+) \| differing (\d+) \| print-refused (\d+) \| timeout"
++                    r" (\d+)$" % mode, graph, re.M)
++    if not hit:
++        refuse("the sweep of the graph: no line for %s" % mode)
++    modes[mode] = [int(x) for x in hit.groups()]
++if not (gm and gx and gr) or any(modes[m][2] or modes[m][4] for m in modes) or "A4-GRAPH2-END" not in graph:
+     refuse("the sweep of the graph")
+-mix = text_of(A + "mix.out")
++base_print = text_of(A + "print-refused-base.out")
++pr = re.search(r"^BASE-PRINT-END sources (\d+) \| refused by both (\d+)$", base_print, re.M)
++if not pr or pr.group(1) != pr.group(2):
++    refuse("the print refusals: not every source is refused by the base too")
++mix = text_of(A + "mix2.out")
+ mm = re.search(r"^A4-MIX files read whole (\d+) \| sources with a mark (\d+) \| marks (\d+)$", mix, re.M)
+-ml = re.findall(r"^A4-MIX (?:by lines|each cut of the classes): readings (\d+) equal (\d+) differing (\d+)$", mix, re.M)
+-if not mm or len(ml) != 2 or any(r[0] != r[1] or r[2] != "0" for r in ml) or "A4-MIX-END" not in mix:
++ml = re.search(r"^A4-MIX by lines: readings (-?\d+) equal (-?\d+) differing (\d+)$", mix, re.M)
++me = re.search(r"^A4-MIX each cut of the classes: readings (-?\d+) equal (-?\d+) differing (\d+)$", mix, re.M)
++mb = re.search(r"^A4-MIX bounds: line starts up to (\d+) a source \(an even sample above\), cuts of the classes up to"
++               r" (\d+), (\d+) s a run$", mix, re.M)
++mc = re.search(r"^A4-MIX cuts read in parts: (\d+) \| runs that did not end in (\d+) s: (\d+)$", mix, re.M)
++if not (mm and ml and me and mb and mc) or ml.group(3) != "0" or me.group(3) != "0" or "A4-MIX-END" not in mix:
+     refuse("the receipt of MIX")
+ py = text_of(A + "py/py-outcomes.out")
+ pm = re.search(r"^The py form against the c form with the prefix replaced \(pairs where both sides have the answer\): "
+@@ -120,6 +140,22 @@
+     for key in ("fe", "graph", "runtime", "tool"):
+         handle.write("%s  %s\n" % (sha(variables[key]), variables[key]))
+ 
++GRAPH_TEXT = ("The graph of a full parse and of a resumed one: %s sources of the five roots; the readings in parts, "
++              "each compared with the reading whole, are by lines %d (runs equal %d, print refused %d), as one chunk "
++              "%d (runs equal %d, print refused %d) and by offsets %d (runs equal %d, print refused %d); no run differs "
++              "and none timed out; cuts read in parts by lines and offsets: %s; sources that left the tree before their "
++              "reading: %s. The bound: lines up to %s lines; above, chunk and an even sample of up to %s line starts. "
++              "The sources whose graph the candidate does not print on the whole reading (%s) are refused by the base "
++              "too." % (gm.group(1), modes["lines"][0], modes["lines"][1], modes["lines"][3], modes["chunk"][0],
++                        modes["chunk"][1], modes["chunk"][3], modes["offsets"][0], modes["offsets"][1],
++                        modes["offsets"][3], gx.group(1), gr.group(2), gm.group(4), gm.group(5), pr.group(1)))
++MIX_TEXT = ("The receipt of the marks of MIX: %s sources read whole, %s with a mark, %s marks with their ranges in the "
++            "bytes of the root; read by lines (%s of %s readings equal) and by the cuts of the classes of the review "
++            "(%s of %s readings equal), no reading differs; cuts read in parts: %s; runs that did not end in %s s: %s. "
++            "Its bounds: line starts up to %s a source (an even sample above), cuts of the classes up to %s." % (
++                mm.group(1), mm.group(2), mm.group(3), ml.group(2), ml.group(1), me.group(2), me.group(1), mc.group(1),
++                mc.group(2), mc.group(3), mb.group(1), mb.group(2)))
++
+ DESCRIPTION = (
+     "Base set left by the slice P0/MIX A4 (published 2026-11-29, commit %s): the controls at the graph and the ranges of "
+     "MIX. One tool mode was added, `check FILE parts [each:]lines|bytes|offsets:k1,k2,...|chunk`: the file is built "
+@@ -129,16 +165,13 @@
+     "graph compared word for word) and a failure of the file, of the cuts, of the reader or of the print (no reading "
+     "counted). The last line is `GRAPH-PARTS parts N need-more M readings R equal E`; the exit is 0 when every reading "
+     "equals the reading whole. The parser suite knows the property `graph` of a case. The builder and the P0 are not "
+-    "changed. Candidate coder-p0a401 of the stage coder-grammar-20261127/stage-p0a4-01 with its tool "
+-    "coder-p0a401-tool01, hosted frontend coder-p0a401-feh01, runtime coder-p0a401-rt02 and Graph "
+-    "coder-p0a401-graph02, built from the set coder-p0a2f02 (whose code it contains). Receipts of that set: the component "
++    "changed. Candidate coder-p0a402 of the stage coder-grammar-20261127/stage-p0a4-02 with its tool "
++    "coder-p0a402-tool01, hosted frontend coder-p0a402-feh01, runtime coder-p0a402-rt02 and Graph "
++    "coder-p0a402-graph02, built from the set coder-p0a2f02 (whose code it contains). Receipts of that set: the component "
+     "chain passes with rt02 equal to rt01 byte for byte; VERIFIED 1936 files, 0 failed; PARSER-SUITE 715 cases, 0 "
+     "failed (the base: 697 cases, 0 failed); PARSER-BOUNDS 507 cases, 545 rows, 0 failed both; the corpus whole by its "
+     "sources (642 sources, three ways, 1926 readings) and every own source and every source under docs read whole give "
+-    "the answers of the base. The graph of a full parse and of a resumed one: %s sources of the five roots read by lines "
+-    "and as one chunk (%s accepted by the builder whole), every reading equal to the reading whole. The receipt of the "
+-    "marks of MIX: %s sources read whole, %s with a mark, %s marks with their ranges in the bytes of the root; read by "
+-    "lines and by every cut of the classes of the review, every reading equal. The LIMIT reported with it: "
++    "the answers of the base. %s %s The LIMIT reported with it: "
+     "lm_graph_active leaves the nodes flagged LM_P0_NODE_MIX out of the active fields, so a matching print does not "
+     "show that the source Expression of a MIX child was copied into the runtime graph; that boundary is recorded as "
+     "open, not as a passed test. The outcomes of the heads `py.` are recorded apart (P0 admission, type lowering, Graph "
+@@ -148,8 +181,8 @@
+     "set run on a copy of the stage after the publication; their record is the witness "
+     "steps/witnesses/p0-graph-parts-20261129/notes.md, made by a separate commit after the registration. The earlier "
+     "closures stay registered. Phases not run on this closure are not claimed."
+-) % (commit, gm.group(1), gm.group(2), mm.group(1), mm.group(2), mm.group(3), pm.group(1), pm.group(2), pm.group(3),
+-     pm.group(4), pm.group(5), pm.group(6), fixtures)
++) % (commit, GRAPH_TEXT, MIX_TEXT, pm.group(1), pm.group(2), pm.group(3), pm.group(4), pm.group(5), pm.group(6),
++     fixtures)
+ 
+ entry = {
+     "role": "accepted",
+--- /c/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/a4_wide.sh	2026-11-29 02:19:17.894100100 -0300
++++ a4_wide2.sh	2026-11-29 09:35:10.658235800 -0300
+@@ -11,10 +11,10 @@
+ T=C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble
+ R=C:/Nyasha_Planet/LMX
+ B=$R/build2/coder-grammar-20261127
+-S=$B/stage-p0a4-01
+-W=$B/stage-p0a4-01-wide
+-P=$B/stage-p0a4-01-pure
+-A=$B/p0mix-a4/a4-01/accept
++S=$B/stage-p0a4-02
++W=$B/stage-p0a4-02-wide
++P=$B/stage-p0a4-02-pure
++A=$B/p0mix-a4/a4-02/accept
+ SMOKE=$B/stage-g12-1j/tests/service-smoke.tsv
+ FILES="src/l2src/l2_graph_tool.lm2 tools/suite.lm2 inputs.sha256"
+ [ -d "$S/src" ] || { echo "A4-WIDE-REFUSED: no stage $S"; exit 5; }
+@@ -39,7 +39,7 @@
+     [ -d "$P/src" ] || { echo "A4-WIDE-REFUSED: the pure stage is not pinned $P"; exit 5; }
+     [ -e "$A/full.log" ] && { echo "A4-WIDE-REFUSED: receipts of an earlier run are in $A"; exit 5; }
+     mkdir -p "$A"
+-    bash "$T/seq05.sh" "$W" coder-p0a401 "$A" "$B/stage-p0a2-fu-02/coder-p0a2f02-graph02" "$P" "$P/tests/service-smoke.tsv"
++    bash "$T/seq05.sh" "$W" coder-p0a402 "$A" "$B/stage-p0a2-fu-02/coder-p0a2f02-graph02" "$P" "$P/tests/service-smoke.tsv"
+     echo "SEQ05-EXIT $?"
+     date '+SP %H:%M:%S A4 wide end'
+     echo "A4-WIDE-DONE"
+--- /c/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/a4_witness_wide.py	2026-11-29 02:19:06.262749600 -0300
++++ a4_witness_wide2.py	2026-11-29 09:35:10.658235800 -0300
+@@ -1,4 +1,4 @@
+-# Working tool of coder: the section of the wide checks of the set coder-p0a401 inserted into the published witness of
++# Working tool of coder: the section of the wide checks of the set coder-p0a402 inserted into the published witness of
+ # the slice P0/MIX A4, every number read from the receipts. The generator refuses to write when a receipt is not the
+ # one expected before the run.   python -I a3_witness_wide.py REPO
+ import io
+@@ -9,7 +9,7 @@
+ repo = sys.argv[1]
+ T = "C:/Users/mtkra/AppData/Local/Temp/lmx_coder_assemble/"
+ B = repo + "/build2/coder-grammar-20261127/"
+-A = B + "p0mix-a4/a4-01/"
++A = B + "p0mix-a4/a4-02/"
+ ACC = A + "accept/"
+ BASE_ACC = B + "p0mix-a2/fu-02/accept/"
+ W = repo + "/steps/witnesses/p0-graph-parts-20261129/notes.md"
+@@ -83,16 +83,16 @@
+ SECTION = u"""## Широкие проверки набора
+ 
+ Последовательность `seq05` того же набора после публикации, по [политике компонентной сборки](../../../to_fable2_fast_build.md):
+-на копии стадии (`stage-p0a4-01-wide`) и на чистой стадии `stage-p0a4-01-pure`, сделанной из неё, %s–%s; стадия
+-зарегистрированной связки `graph-parts-p0a401` осталась нетронутой. Ожидание каждой строки: равно базе
++на копии стадии (`stage-p0a4-02-wide`) и на чистой стадии `stage-p0a4-02-pure`, сделанной из неё, %s–%s; стадия
++зарегистрированной связки `graph-parts-p0a402` осталась нетронутой. Ожидание каждой строки: равно базе
+ `coder-p0a2f02` (расписки базы — `p0mix-a2/fu-02/accept/`). Все части равны базе.
+ 
+-| Проверка | Результат | Расписка (`p0mix-a4/a4-01/accept/`) |
++| Проверка | Результат | Расписка (`p0mix-a4/a4-02/accept/`) |
+ | --- | --- | --- |
+ | Полный список (`tests/full-suite.tsv`) | SUITE 237 rows, 48 failures (EXIT 30, L2 16, RUN 2); 1643 строки вердиктов равны базе как мультимножество; 48 строк отказов равны как мультимножество после свёртки пути каталога приёмки | `full/failures.tsv`, `full-compare.out` |
+ | Самопроверки ядра | SUITE 17 rows, 0 failures | `selftests/` |
+ | Набор графа | 665 вердиктов; сравнение с вердиктами базы: equal %d, changed %d, missing 0 (зелёные с обеих сторон %d, красные %d) | `graph-verdicts-vs-p0a2f02.tsv`, `graph/graph-compare.tsv` |
+-| Самосборка: `bootstrap quick` на чистой стадии `stage-p0a4-01-pure` | BOOTSTRAP quick 0 failures%s; два поколения целиком | `g12/bootstrap-quick.log` |
++| Самосборка: `bootstrap quick` на чистой стадии `stage-p0a4-02-pure` | BOOTSTRAP quick 0 failures%s; два поколения целиком | `g12/bootstrap-quick.log` |
+ | Фиксированная точка G1 = G2 | SAME ×5, EXE-SAME ×3 (PE без двух меток времени: 0 различающихся байт); потреблённые входы %s = %s, манифесты равны | `g12-compare.out` |
+ 
+ """ % (starts[0][:5], ends[0][:5], len(equal), len(changed), len(green), len(equal) - len(green), smoke_text, inputs[0], inputs[1])

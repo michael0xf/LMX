@@ -1,0 +1,382 @@
+fn: dev_load_json (c.DevHeap@: heap; char@: path; char@@: bytes; size_t@: count) c.DevJson@
+    bytes[0] := dev_file(heap, path, count)
+    return: dev_json(heap, bytes[0], count[0])
+end: dev_load_json
+
+fn: dev_valid_name (char@: label) int
+    size_t: count c.strlen(label)
+    size_t: i 0U
+    if: count = 0U || count > 64U
+        return: 0
+    while: i < count
+        int: byte (cast: (int) label[i])
+        if: (byte >= 48 && byte <= 57) || (byte >= 65 && byte <= 90) || (byte >= 97 && byte <= 122)
+            i := i + 1U
+            continue
+        if: i = 0U || (byte != 46 && byte != 45 && byte != 95)
+            return: 0
+        i := i + 1U
+    ---
+    return: 1
+end: dev_valid_name
+
+fn: dev_validate_config (c.DevHeap@: heap; c.DevJson@: config) char@
+    c.DevJson@: version dev_get(config, "version")
+    if: dev_kind(version) != 4 || c.strtod((cast: (char@) version\bytes), 0) != (cast: (double) 1)
+        return: "Unsupported configuration version"
+    c.DevJson@: static_value dev_get(config, "static")
+    if: static_value != 0 && dev_kind(static_value) != 5 && dev_kind(static_value) != 6
+        return: "static must be true or false: it declares that the accepted fe producer offers --check-only"
+    c.DevJson@: reg dev_get(config, "closures")
+    if: dev_kind(reg) = 7
+        return: 0
+    if: dev_kind(reg) != 2
+        return: "closures must be an object of named producer closures"
+    c.DevMember@: member (cast: (c.DevMember@) reg\first)
+    while: member != 0
+        char@: label (cast: (char@) member\key)
+        char@: prefix dev_cat(heap, "closures.", label)
+        if: dev_valid_name(label) = 0
+            return: dev_cat(heap, dev_cat(heap, "closures: '", label), "' is not a closure name (letters, digits, . _ -)")
+        if: txt_eq(label, "accepted")
+            return: "closures: 'accepted' names the flat accepted bundle and is not registered"
+        if: dev_kind((cast: (c.DevJson@) member\item)) != 2
+            return: dev_cat(heap, prefix, ": a closure is an object")
+        static_value := dev_get((cast: (c.DevJson@) member\item), "static")
+        if: static_value != 0 && dev_kind(static_value) != 5 && dev_kind(static_value) != 6
+            return: dev_cat(heap, prefix, ": static must be true or false")
+        member := (cast: (c.DevMember@) member\next)
+    ---
+    return: 0
+end: dev_validate_config
+
+fn: dev_checks (c.DevHeap@: heap; c.DevJson@: operations) c.DevJson@
+    c.DevJson@: selected dev_new(heap, 2)
+    if: dev_kind(operations) = 2
+        c.DevMember@: cell (cast: (c.DevMember@) operations\first)
+        while: cell != 0
+            if: txt_starts((cast: (char@) cell\key), "check:")
+                dev_add(heap, selected, (cast: (char@) cell\key), (cast: (c.DevJson@) cell\item))
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    return: selected
+end: dev_checks
+
+fn: dev_override (c.DevJson@: config; c.DevJson@: closure; char@: field) c.DevJson@
+    c.DevJson@: overridden dev_get(closure, field)
+    if: overridden != 0
+        return: overridden
+    return: dev_get(config, field)
+end: dev_override
+
+fn: dev_pin_key (c.DevHeap@: heap; char@: path) char@
+    char@: full c.devp_path_key(path)
+    if: full = 0
+        return: path
+    char@: kept dev_copy(heap, full, c.strlen(full))
+    c.free(full)
+    return: kept
+end: dev_pin_key
+
+fn: dev_merge_manifest (c.DevHeap@: heap; c.DevJson@: pins; c.DevJson@: by_path; char@: manifest; char@: relative_base; char@@: content_hash) char@
+    size_t: count 0U
+    char@: raw dev_file(heap, manifest, @ count)
+    size_t: pos 0U
+    size_t: line 0U
+    char@: base 0
+    if: relative_base = 0
+        base := os_path_dirname(manifest)
+    else:
+        base := txt_dup(relative_base)
+    ---
+    if: raw = 0 || os_path_kind(manifest) != 1
+        c.free(base)
+        return: dev_cat(heap, "Manifest is missing: ", dev_path_spelling(heap, manifest))
+    ---
+    if: dj_utf8(raw, count) != 0
+        c.free(base)
+        return: dev_cat(heap, "Manifest is not UTF-8: ", dev_path_spelling(heap, manifest))
+    ---
+    if: content_hash != 0
+        content_hash[0] := dev_hash(heap, raw, count)
+    if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
+        pos := 3U
+    while: pos < count
+        size_t: here pos
+        size_t: last 0U
+        size_t: low 0U
+        size_t: high 0U
+        size_t: at 0U
+        line := line + 1U
+        pos := dev_line_end(raw, count, here, @ last)
+        dt_trim(raw + here, last - here, 1, 1, @ low, @ high)
+        if: low >= high || raw[here] = '#'
+            continue
+        while: here + at < last && at < 64U && dj_hex((cast: (unsigned) raw[here + at]) & 255U) >= 0
+            at := at + 1U
+        ---
+        if: at != 64U || here + at >= last || dt_space((cast: (unsigned) raw[here + at])) = 0
+            c.free(base)
+            c.DevJson@: row dev_int(heap, line)
+            return: dev_cat(heap, dev_cat(heap, dev_cat(heap, dev_path_spelling(heap, manifest), ":"), (cast: (char@) row\bytes)), ": not a sha256sum line")
+        ---
+        while: at < high && dt_space((cast: (unsigned) raw[here + at]))
+            at := at + 1U
+        ---
+        if: at < high && raw[here + at] = '*' && at + 1U < high
+            at := at + 1U
+        char@: spelling dev_copy(heap, raw + here + at, high - at)
+        char@: joined os_path_join(base, spelling)
+        char@: path dev_path_spelling(heap, dev_copy(heap, joined, c.strlen(joined)))
+        c.free(joined)
+        char@: canonical dev_pin_key(heap, path)
+        char@: digest dev_fold(heap, raw + here, 64U)
+        c.DevJson@: old dev_get(by_path, canonical)
+        if: old != 0
+            char@: kept dev_string(old, "")
+            if: txt_eq(dev_prop(pins, kept, ""), digest) = 0
+                c.free(base)
+                return: dev_cat(heap, dev_cat(heap, dev_cat(heap, dev_path_spelling(heap, manifest), ": "), kept), " is listed twice with different hashes")
+            ---
+        else:
+            dev_pair(heap, pins, path, digest)
+            dev_pair(heap, by_path, canonical, path)
+        ---
+    ---
+    c.free(base)
+    return: 0
+end: dev_merge_manifest
+
+fn: dev_problem (c.DevHeap@: heap; c.DevJson@: item; char@: reason) c.DevJson@
+    dev_add(heap, item, "admitted", dev_bool(heap, 0))
+    dev_pair(heap, item, "problem", reason)
+    return: item
+end: dev_problem
+
+fn: dev_admission (c.DevHeap@: heap; c.DevJson@: permit_json; char@: label; char@: digest) char@
+    if: permit_json = 0
+        return: "No permit file."
+    c.DevJson@: admitted dev_get(permit_json, "closures")
+    int: listed 0
+    char@: names ""
+    if: dev_kind(admitted) = 7
+        listed := txt_eq(label, "accepted")
+        names := "accepted"
+    else:
+        c.DevMember@: cell (cast: (c.DevMember@) admitted\first)
+        while: cell != 0
+            char@: row dev_string((cast: (c.DevJson@) cell\item), "")
+            if: names[0] != '\0'
+                names := dev_cat(heap, names, ", ")
+            names := dev_cat(heap, names, row)
+            if: txt_eq(label, row)
+                listed := 1
+            cell := (cast: (c.DevMember@) cell\next)
+        ---
+    ---
+    if: listed = 0
+        return: dev_cat(heap, dev_cat(heap, dev_cat(heap, dev_cat(heap, "Compiler permit does not admit closure '", label), "' (admitted: "), names), ").")
+    if: txt_eq(label, "accepted") = 0 && txt_eq(dev_prop(dev_get(permit_json, "effectiveHashes"), label, ""), digest) = 0
+        return: dev_cat(heap, dev_cat(heap, "Compiler permit belongs to a different content of closure '", label), "'.")
+    return: 0
+end: dev_admission
+
+fn: dev_closure (c.DevHeap@: heap; c.DevJson@: config; c.DevJson@: checks; c.DevJson@: permit_json; char@: label; c.DevJson@: closure; c.DevEffective@: effective) c.DevJson@
+    int: default_bundle txt_eq(label, "accepted")
+    c.DevJson@: item dev_new(heap, 2)
+    c.DevJson@: material dev_new(heap, 2)
+    c.DevJson@: key_names dev_constant(heap, "[\"acceptedRevision\",\"description\",\"variables\",\"stage\",\"environment\"]")
+    c.DevMember@: field (cast: (c.DevMember@) key_names\first)
+    c.DevJson@: variables dev_override(config, closure, "variables")
+    c.DevJson@: pins dev_get(config, "pins")
+    c.DevJson@: stage_manifest dev_get(config, "stageManifest")
+    c.DevJson@: pins_manifest dev_get(config, "pinsManifest")
+    c.DevJson@: static_value dev_get(config, "static")
+    char@: role "accepted"
+    char@: stage dev_string(dev_override(config, closure, "stage"), "")
+    char@: prefix dev_cat(heap, dev_cat(heap, "Closure '", label), "': ")
+    char@: problem 0
+    char@: pins_manifest_digest 0
+    size_t: count 0U
+    dev_add(heap, item, "default", dev_bool(heap, default_bundle))
+    if: default_bundle = 0
+        role := dev_prop(closure, "role", "candidate")
+        if: txt_eq(role, "accepted") = 0 && txt_eq(role, "candidate") = 0
+            problem := dev_cat(heap, dev_cat(heap, dev_cat(heap, prefix, "role is '"), role), "', not one of accepted, candidate")
+            return: dev_problem(heap, item, problem)
+        char@: graph dev_prop(variables, "graph", "")
+        char@: frontend dev_prop(variables, "fe", "")
+        if: graph[0] = '\0' || frontend[0] = '\0'
+            return: dev_problem(heap, item, dev_cat(heap, prefix, "variables must name its own graph and fe producers"))
+        if: stage[0] = '\0' || os_path_kind(stage) != 2
+            return: dev_problem(heap, item, dev_cat(heap, prefix, "stage is not a directory"))
+        stage_manifest := dev_get(closure, "stageManifest")
+        if: dev_truth(stage_manifest) = 0
+            return: dev_problem(heap, item, dev_cat(heap, prefix, "stageManifest is required; a stage is a hashed set, not a path"))
+        pins_manifest := dev_get(closure, "pinsManifest")
+        static_value := dev_get(closure, "static")
+        if: dev_kind(static_value) != 5
+            static_value := 0
+        pins := dev_new(heap, 2)
+        c.DevJson@: by_path dev_new(heap, 2)
+        c.DevJson@: specified dev_get(closure, "pins")
+        if: dev_kind(specified) = 2
+            c.DevMember@: entry (cast: (c.DevMember@) specified\first)
+            while: entry != 0
+                dev_add(heap, pins, (cast: (char@) entry\key), (cast: (c.DevJson@) entry\item))
+                dev_pair(heap, by_path, dev_pin_key(heap, (cast: (char@) entry\key)), (cast: (char@) entry\key))
+                entry := (cast: (c.DevMember@) entry\next)
+            ---
+        if: dev_truth(pins_manifest)
+            problem := dev_merge_manifest(heap, pins, by_path, dev_string(pins_manifest, ""), 0, @ pins_manifest_digest)
+        if: problem != 0
+            return: dev_problem(heap, item, problem)
+        char@: stage_pin dev_string(stage_manifest, "")
+        char@: manifest_pin dev_string(pins_manifest, "")
+        if: dev_member(by_path, dev_pin_key(heap, stage_pin)) = 0
+            return: dev_problem(heap, item, dev_cat(heap, dev_cat(heap, prefix, "stageManifest is not pinned: "), stage_pin))
+        if: manifest_pin[0] != '\0' && dev_member(by_path, dev_pin_key(heap, manifest_pin)) = 0
+            return: dev_problem(heap, item, dev_cat(heap, dev_cat(heap, prefix, "pinsManifest is not pinned: "), manifest_pin))
+        c.DevJson@: producers dev_new(heap, 2)
+        c.DevJson@: info dev_new(heap, 2)
+        dev_add(heap, producers, "graph", dev_get(variables, "graph"))
+        dev_add(heap, producers, "fe", dev_get(variables, "fe"))
+        dev_pair(heap, info, "root", stage)
+        dev_add(heap, info, "manifest", stage_manifest)
+        dev_add(heap, item, "producers", producers)
+        dev_add(heap, item, "stage", info)
+        dev_add(heap, item, "pins", dev_int(heap, (cast: (size_t) pins\count)))
+    ---
+    while: field != 0
+        char@: key dev_string((cast: (c.DevJson@) field\item), "")
+        dev_add(heap, material, key, dev_override(config, closure, key))
+        field := (cast: (c.DevMember@) field\next)
+    ---
+    dev_pair(heap, material, "closureName", label)
+    dev_pair(heap, material, "closureRole", role)
+    dev_add(heap, material, "pins", pins)
+    dev_add(heap, material, "stageManifest", stage_manifest)
+    dev_add(heap, material, "pinsManifest", pins_manifest)
+    dev_add(heap, material, "operations", checks)
+    if: dev_kind(static_value) != 7
+        dev_add(heap, material, "static", static_value)
+    char@: serialized dev_serialize(heap, material, 1, @ count)
+    if: serialized = 0
+        return: dev_problem(heap, item, "Cannot serialize closure configuration.")
+    char@: digest dev_hash(heap, serialized, count)
+    if: effective != 0
+        effective\label := label
+        effective\role := role
+        effective\digest := digest
+        effective\revision := dev_override(config, closure, "acceptedRevision")
+        effective\variables := variables
+        effective\pins := pins
+        effective\stage := stage
+        effective\stage_manifest := dev_string(stage_manifest, "")
+        effective\pins_manifest := dev_string(pins_manifest, "")
+        effective\pins_manifest_digest := pins_manifest_digest
+        effective\static_check := (cast: (int) (dev_kind(static_value) = 5))
+    ---
+    c.DevJson@: names dev_new(heap, 3)
+    field := (cast: (c.DevMember@) checks\first)
+    while: field != 0
+        dev_add(heap, names, 0, dev_text(heap, (cast: (char@) field\key)))
+        field := (cast: (c.DevMember@) field\next)
+    ---
+    problem := dev_admission(heap, permit_json, label, digest)
+    c.DevJson@: details item
+    item := dev_new(heap, 2)
+    dev_pair(heap, item, "role", role)
+    dev_add(heap, item, "default", dev_bool(heap, default_bundle))
+    dev_pair(heap, item, "effectiveHash", digest)
+    dev_add(heap, item, "operations", names)
+    dev_add(heap, item, "static", dev_bool(heap, dev_kind(static_value) = 5))
+    if: default_bundle = 0
+        dev_add(heap, item, "producers", dev_get(details, "producers"))
+        dev_add(heap, item, "stage", dev_get(details, "stage"))
+        dev_add(heap, item, "pins", dev_get(details, "pins"))
+    dev_add(heap, item, "admitted", dev_bool(heap, problem = 0))
+    if: problem != 0
+        dev_pair(heap, item, "admission", problem)
+    return: item
+end: dev_closure
+
+fn: dev_select_closure (c.DevHeap@: heap; c.DevJson@: settings; char@: label; c.DevEffective@: effective) char@
+    c.DevJson@: registered dev_get(settings, "closures")
+    c.DevJson@: closure 0
+    if: txt_eq(label, "accepted") = 0
+        closure := dev_get(registered, label)
+        if: closure = 0
+            char@: choices "accepted"
+            if: dev_kind(registered) = 2
+                c.DevMember@: cell (cast: (c.DevMember@) registered\first)
+                while: cell != 0
+                    choices := dev_cat(heap, dev_cat(heap, choices, ", "), (cast: (char@) cell\key))
+                    cell := (cast: (c.DevMember@) cell\next)
+                ---
+            return: dev_cat(heap, dev_cat(heap, dev_cat(heap, "Unknown producer closure: ", dev_quote(heap, label)), ". Registered: "), choices)
+        ---
+    c.DevJson@: checks dev_checks(heap, dev_get(settings, "operations"))
+    c.DevJson@: selection dev_closure(heap, settings, checks, 0, label, closure, effective)
+    return: dev_prop(selection, "problem", 0)
+end: dev_select_closure
+
+fn: dev_status (c.DevHeap@: heap; char@: config_path) c.DevJson@
+    c.DevJson@: result dev_new(heap, 2)
+    c.DevJson@: operations dev_new(heap, 2)
+    c.DevJson@: closures dev_new(heap, 2)
+    size_t: count 0U
+    char@: raw 0
+    c.DevJson@: config dev_load_json(heap, config_path, @ raw, @ count)
+    c.DevJson@: permit_json 0
+    char@: reason 0
+    if: raw = 0
+        reason := dev_cat(heap, "Configure accepted producers first: ", config_path)
+    else:
+        if: dev_kind(config) != 2
+            reason := "Cannot read the service configuration JSON."
+        else:
+            reason := dev_validate_config(heap, config)
+        ---
+    ---
+    if: reason = 0
+        reason := dev_window(heap, config, config_path, dev_hash(heap, raw, count), @ permit_json)
+    else:
+        config := 0
+    ---
+    c.DevJson@: configured dev_get(config, "operations")
+    if: dev_kind(configured) = 2
+        c.DevMember@: operation (cast: (c.DevMember@) configured\first)
+        while: operation != 0
+            c.DevJson@: row dev_new(heap, 2)
+            c.DevJson@: unavailable dev_get((cast: (c.DevJson@) operation\item), "unavailable")
+            dev_add(heap, row, "description", dev_get((cast: (c.DevJson@) operation\item), "description"))
+            dev_add(heap, row, "configured", dev_bool(heap, dev_truth(unavailable) = 0))
+            dev_add(heap, row, "reason", unavailable)
+            dev_add(heap, operations, (cast: (char@) operation\key), row)
+            operation := (cast: (c.DevMember@) operation\next)
+        ---
+    c.DevJson@: checks dev_checks(heap, configured)
+    dev_add(heap, closures, "accepted", dev_closure(heap, config, checks, permit_json, "accepted", 0, 0))
+    c.DevJson@: registered dev_get(config, "closures")
+    if: dev_kind(registered) = 2
+        c.DevMember@: entry (cast: (c.DevMember@) registered\first)
+        while: entry != 0
+            dev_add(heap, closures, (cast: (char@) entry\key), dev_closure(heap, config, checks, permit_json, (cast: (char@) entry\key), (cast: (c.DevJson@) entry\item), 0))
+            entry := (cast: (c.DevMember@) entry\next)
+        ---
+    char@: window "permitted"
+    if: reason != 0
+        window := "closed"
+    dev_pair(heap, result, "compilerWindow", window)
+    if: reason != 0
+        dev_pair(heap, result, "reason", reason)
+    else:
+        dev_add(heap, result, "reason", 0)
+    ---
+    dev_add(heap, result, "pipelineBusy", dev_bool(heap, os_path_kind(dev_prop(config, "lock", "")) > 0))
+    dev_pair(heap, result, "config", config_path)
+    dev_add(heap, result, "operations", operations)
+    dev_add(heap, result, "closures", closures)
+    return: result
+end: dev_status

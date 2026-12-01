@@ -1,0 +1,11 @@
+# flong_write: a write into the clean graph stores a second literal (flong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    flong: x 1.5L
+)
+S\x := 2.5L
+int: a 41
+if: S\x = 2.5L
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

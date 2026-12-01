@@ -1,0 +1,47 @@
+# early writes its free x before its own declaration: the first use resolves by the ordinary outer path (B26); the
+# immediate caller is the root, so the write goes to the root's x (the book, #binding-caller-place). The later `int: x` starts
+# an own place (book #binding-fallback: a shadowing event, not a repeat), filled by autofill from the root's x, now 7 (Р114):
+# before_declaration 7 and outside 7. Until step 21.4 the row pinned outside 90 (the copy reading of 2026-11-18).
+# Правило 44 (пересмотр -37): корневые объявления со значениями-вызовами переводятся. Значения корневых мест —
+# места кадра и в граф не публикуются (правила 16/26), поэтому каждое проверяемое значение пишется явно в Observed;
+# счётчик tick накапливается явным путём (правило 16), значение value local пишется явно (правило 23).
+@: Observed (int: before_declaration 0; int: first 0; int: second 0; int: calls 0; int: stored 0; int: outside 0)
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        TickArea\calls := TickArea\calls + 1
+        return: TickArea\calls
+    )
+)
+@: EarlyArea (
+    return: int
+    early(
+        x := 7
+        int: x
+        return: x
+    )
+)
+@: LocalArea (
+    int: a
+    return: int
+    local(
+        int: value TickArea\tick()
+        int: a
+        a := a + 10
+        Observed\stored := value
+        return: value + a
+    )
+)
+
+int: x 90
+int: before_declaration EarlyArea\early()
+Observed\before_declaration := before_declaration
+int: first LocalArea\local(5)
+Observed\first := first
+int: second LocalArea\local(5)
+Observed\second := second
+int: calls TickArea\calls
+Observed\calls := calls
+int: outside x
+Observed\outside := outside

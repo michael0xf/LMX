@@ -1,0 +1,24 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/slot_atom_replace.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+main_case:
+    A:
+        int: value 1
+    end: A
+    B:
+        int: value 7
+    end: B
+    C:
+        int: value 9
+    end: C
+    Slots: 41
+    int: j 41
+    int: first 0
+    int: second 0
+    int: third 0
+    main: (:= (Slots [] 0) B) (:= first ((Slots [] 0) \ value)) (:= (Slots [] 0) (@ j)) (:= second (Slots \ j)) (:= (Slots [] 0) C) (:= third ((Slots [] 0) \ value))
+end: main_case
+main_case\main()
+int: first ((main \ data) \ first)
+int: second ((main \ data) \ second)
+int: third ((main \ data) \ third)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2138

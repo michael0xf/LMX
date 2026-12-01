@@ -1,0 +1,14 @@
+# Witness expr_c23: seen := 1 < 2 < 3
+# (1 < 2) < 3 = 1
+# Перевод (правило 48): локал seen в данных main, запись наблюдением; выражение сохранено как написано.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    int: seen 0
+    main:
+        seen := 1 < 2 < 3
+        Observed\seen := seen
+    end: main
+)
+main_case\main()

@@ -1,0 +1,162 @@
+# Slice 295 (VAR-OWN-NESTED-AND-REFERENCE): within one activation an inline statement opens no binding area: a declaration it
+# holds writes the activation's one place of that name, at any depth, and shadows nothing.  A catch's handler is the catch's reception.
+# The former var-part reads are kept as written against the area names.  Entry 7; 81.. name the failing check.
+@: ReadSeenArea (
+    return: int
+    read_seen(
+        return: node\seen
+    )
+)
+@: OneArea (
+    return: int
+    one(
+        int: r 0
+        if: r = 0
+            int: b 3
+            r := b
+        ---
+        return: r
+    )
+)
+@: PassesArea (
+    return: int
+    passes(
+        int: i 0
+        int: s 0
+        while: i < 3
+            int: b i * 10
+            s := s + b
+            i := i + 1
+        ---
+        return: s
+    )
+)
+@: AgainArea (
+    return: int
+    again(
+        int: y 1
+        if: y = 1
+            int: y 2
+        ---
+        return: y
+    )
+)
+@: BranchArea (
+    int: c
+    return: int
+    branch(
+        int: r 0
+        if: c = 1
+            int: z 5
+            r := z
+        else:
+            int: z 6
+            r := z
+        ---
+        return: r
+    )
+)
+@: AnonArea (
+    return: int
+    anon(
+        int: r 0
+        ---
+            int: q 4
+            r := q
+        ---
+        return: r
+    )
+)
+@: NoteArea (
+    int: c
+    note(
+        if: c > 0
+            int: w c + 1
+            node\seen := w
+        ---
+    )
+)
+@: DriveArea (
+    return: int
+    drive(
+        int: k 1
+        int: t 0
+        while: k < 4
+            if: k = 2
+                int: k 7
+            ---
+            t := t + k * 10
+            k := k + 1
+        ---
+        return: t
+    )
+)
+@: D (
+    int: r 0
+    int: b 0
+)
+@: E (
+    int: r 0
+)
+@: LackingArea (
+    return: int
+    lacking(
+        int: r 0
+        ---
+            call: OneArea\one E
+            r := 1
+            catch: call ()
+                int: w 9
+                r := w
+        ---
+        return: r
+    )
+)
+
+int: code 7
+int: seen 0
+if: OneArea\one() != 3
+    code := 81
+---
+if: code = 7 && OneArea\var\b != 3
+    code := 82
+---
+if: code = 7 && PassesArea\passes() != 30
+    code := 83
+---
+if: code = 7 && PassesArea\var\b != 20
+    code := 84
+---
+if: code = 7 && AgainArea\again() != 2
+    code := 85
+---
+if: code = 7 && AgainArea\var\y != 2
+    code := 86
+---
+if: code = 7 && (BranchArea\branch(1) != 5 || BranchArea\var\z != 5)
+    code := 87
+---
+if: code = 7 && (BranchArea\branch(0) != 6 || BranchArea\var\z != 6)
+    code := 88
+---
+if: code = 7 && (AnonArea\anon() != 4 || AnonArea\var\q != 4)
+    code := 89
+---
+if: code = 7
+    NoteArea\note(5)
+    if: ReadSeenArea\read_seen() != 6 || NoteArea\var\w != 6
+        code := 90
+    ---
+---
+if: code = 7 && (DriveArea\drive() != 80 || DriveArea\var\k != 8)
+    code := 91
+---
+call: OneArea\one D
+if: code = 7 && D\b != 3
+    code := 92
+---
+if: code = 7 && LackingArea\lacking() != 9
+    code := 93
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

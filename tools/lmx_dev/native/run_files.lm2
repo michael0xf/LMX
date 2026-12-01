@@ -1,0 +1,348 @@
+fn: dev_join_path (c.DevHeap@: heap; char@: base; char@: tail) char@
+    char@: raw os_path_join(base, tail)
+    if: raw = 0
+        return: dev_cat(heap, dev_cat(heap, base, "/"), tail)
+    char@: native dev_path_spelling(heap, dev_copy(heap, raw, c.strlen(raw)))
+    c.free(raw)
+    return: native
+end: dev_join_path
+
+fn: dev_parent_path (c.DevHeap@: heap; char@: path) char@
+    char@: raw os_path_dirname(path)
+    if: raw = 0
+        return: ""
+    char@: dir dev_copy(heap, raw, c.strlen(raw))
+    c.free(raw)
+    return: dir
+end: dev_parent_path
+
+fn: dev_inside (c.DevHeap@: heap; char@: path; char@: directory) int
+    char@: full dev_pin_key(heap, path)
+    char@: parent dev_pin_key(heap, directory)
+    size_t: count c.strlen(parent)
+    if: txt_starts(full, parent) = 0
+        return: 0
+    if: count != 0U && (parent[count - 1U] = '/' || parent[count - 1U] = '\x5c')
+        return: 1
+    return: (cast: (int) (full[count] = '\0' || full[count] = '/' || full[count] = '\x5c'))
+end: dev_inside
+
+fn: dev_file_digest (c.DevHeap@: heap; char@: path) char@
+    c.FILE@: input os_file_open(path, "rb")
+    if: input = 0
+        return: 0
+    char@: digest dev_alloc(heap, 65U)
+    int: rc sha256_stream(input, 65536U, digest)
+    c.fclose(input)
+    if: rc != 0
+        return: 0
+    return: digest
+end: dev_file_digest
+
+fn: dev_save (c.DevHeap@: heap; char@: path; c.DevJson@: obj) int
+    size_t: count 0U
+    char@: encoded dev_serialize(heap, obj, 0, @ count)
+    if: encoded = 0
+        return: 1
+    return: c.devp_write_atomic(path, encoded, count)
+end: dev_save
+
+fn: dev_number (c.DevJson@: item; double: fallback) double
+    if: dev_kind(item) = 4
+        return: c.strtod((cast: (char@) item\bytes), 0)
+    return: fallback
+end: dev_number
+
+fn: dev_signed (c.DevHeap@: heap; int: number) c.DevJson@
+    char@: digits dev_alloc(heap, 32U)
+    c.snprintf(digits, 32U, "%d", number)
+    return: dev_constant(heap, digits)
+end: dev_signed
+
+fn: dev_elapsed (c.DevHeap@: heap; double: start) c.DevJson@
+    char@: digits dev_alloc(heap, 64U)
+    c.snprintf(digits, 64U, "%.3f", c.devp_clock() - start)
+    return: dev_constant(heap, digits)
+end: dev_elapsed
+
+fn: dev_keys (c.DevHeap@: heap; c.DevJson@: obj) char@@
+    size_t: count 0U
+    if: dev_kind(obj) = 2
+        count := (cast: (size_t) obj\count)
+    char@@: keys dev_alloc(heap, (count + 1U) * sizeof(char@))
+    size_t: i 0U
+    if: count != 0U
+        c.DevMember@: cell (cast: (c.DevMember@) obj\first)
+        while: cell != 0
+            keys[i] := (cast: (char@) cell\key)
+            cell := (cast: (c.DevMember@) cell\next)
+            i := i + 1U
+        ---
+        c.devp_sort_strings(keys, count)
+    ---
+    return: keys
+end: dev_keys
+
+fn: dev_contains (c.DevJson@: vector; char@: text) int
+    if: dev_kind(vector) != 3
+        return: 0
+    c.DevMember@: cell (cast: (c.DevMember@) vector\first)
+    while: cell != 0
+        if: txt_eq(dev_string((cast: (c.DevJson@) cell\item), ""), text)
+            return: 1
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: 0
+end: dev_contains
+
+fn: dev_equal_json (c.DevJson@: left; c.DevJson@: right) int
+    int: kind dev_kind(left)
+    if: kind != dev_kind(right)
+        return: 0
+    if: kind = 7 || kind = 5 || kind = 6
+        return: 1
+    if: (cast: (size_t) left\count) != (cast: (size_t) right\count)
+        return: 0
+    if: kind = 1 || kind = 4
+        return: (cast: (int) (c.memcmp((cast: (char@) left\bytes), (cast: (char@) right\bytes), (cast: (size_t) left\count)) = 0))
+    c.DevMember@: a (cast: (c.DevMember@) left\first)
+    c.DevMember@: b (cast: (c.DevMember@) right\first)
+    while: a != 0
+        c.DevJson@: value 0
+        if: kind = 2
+            value := dev_get(right, (cast: (char@) a\key))
+            if: dev_member(right, (cast: (char@) a\key)) = 0
+                return: 0
+            ---
+        else:
+            value := (cast: (c.DevJson@) b\item)
+        ---
+        if: dev_equal_json((cast: (c.DevJson@) a\item), value) = 0
+            return: 0
+        a := (cast: (c.DevMember@) a\next)
+        b := (cast: (c.DevMember@) b\next)
+    ---
+    return: 1
+end: dev_equal_json
+
+fn: dev_join_text (c.DevHeap@: heap; c.DevJson@: list; char@: separator; size_t: limit) char@
+    char@: result ""
+    if: dev_kind(list) != 3
+        return: result
+    c.DevMember@: cell (cast: (c.DevMember@) list\first)
+    size_t: i 0U
+    while: cell != 0 && i < limit
+        if: i != 0U
+            result := dev_cat(heap, result, separator)
+        result := dev_cat(heap, result, dev_string((cast: (c.DevJson@) cell\item), ""))
+        cell := (cast: (c.DevMember@) cell\next)
+        i := i + 1U
+    ---
+    return: result
+end: dev_join_text
+
+fn: dev_prefix_items (c.DevHeap@: heap; c.DevJson@: list; size_t: limit) c.DevJson@
+    c.DevJson@: result dev_new(heap, 3)
+    c.DevMember@: cell (cast: (c.DevMember@) list\first)
+    size_t: i 0U
+    while: cell != 0 && i < limit
+        dev_add(heap, result, 0, (cast: (c.DevJson@) cell\item))
+        cell := (cast: (c.DevMember@) cell\next)
+        i := i + 1U
+    ---
+    return: result
+end: dev_prefix_items
+
+fn: dev_quote (c.DevHeap@: heap; char@: text) char@
+    size_t: count c.strlen(text)
+    char@: rendered dev_alloc(heap, count * 4U + 3U)
+    size_t: i 0U
+    size_t: pos 1U
+    int: quote 39
+    if: c.strchr(text, 39) != 0 && c.strchr(text, 34) = 0
+        quote := 34
+    rendered[0] := (cast: (char) quote)
+    while: i < count
+        int: byte (cast: (int) text[i])
+        if: byte = quote || byte = 92
+            rendered[pos] := (cast: (char) 92)
+            pos := pos + 1U
+        ---
+        rendered[pos] := text[i]
+        i := i + 1U
+        pos := pos + 1U
+    ---
+    rendered[pos] := (cast: (char) quote)
+    return: rendered
+end: dev_quote
+
+fn: dev_repr_list (c.DevHeap@: heap; c.DevJson@: list) char@
+    c.DevJson@: quoted dev_new(heap, 3)
+    c.DevMember@: cell (cast: (c.DevMember@) list\first)
+    while: cell != 0
+        dev_add(heap, quoted, 0, dev_text(heap, dev_quote(heap, dev_string((cast: (c.DevJson@) cell\item), ""))))
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: dev_cat(heap, dev_cat(heap, "[", dev_join_text(heap, quoted, ", ", (cast: (size_t) -1))), "]")
+end: dev_repr_list
+
+# Walk once into a relative-name -> full-path map. The strict form reports
+# any symlink/junction before following it. Snapshots skip directory symlinks.
+fn: dev_walk (c.DevHeap@: heap; char@: dir; char@: relative; int: deep; int: strict; c.DevJson@: files) char@
+    char@@: names 0
+    unsigned@: kinds 0
+    size_t: count 0U
+    size_t: i 0U
+    char@: error_text 0
+    if: os_path_kind(dir) != 2
+        return: 0
+    if: os_directory_entries(dir, @ names, @ kinds, @ count) != 0
+        return: dev_cat(heap, "Cannot read directory: ", dir)
+    while: i < count
+        char@: full dev_join_path(heap, dir, names[i])
+        char@: rel dev_join_path(heap, relative, names[i])
+        int: link c.devp_is_link(full)
+        if: link && strict
+            error_text := full
+            break
+        ---
+        int: kind os_path_kind(full)
+        if: kind = 2 && deep && link = 0
+            error_text := dev_walk(heap, full, rel, deep, strict, files)
+            if: error_text != 0
+                break
+            ---
+        if: kind = 1
+            dev_pair(heap, files, rel, full)
+        i := i + 1U
+    ---
+    fs_entries_free(names, kinds, count)
+    return: error_text
+end: dev_walk
+
+fn: dev_snapshot (c.DevHeap@: heap; c.DevJson@: watched) c.DevJson@
+    c.DevJson@: result dev_new(heap, 2)
+    c.DevMember@: cell (cast: (c.DevMember@) watched\first)
+    while: cell != 0
+        char@: path dev_string((cast: (c.DevJson@) cell\item), "")
+        int: kind os_path_kind(path)
+        if: kind = 2
+            c.DevJson@: files dev_new(heap, 2)
+            if: dev_walk(heap, path, "", 1, 0, files) != 0
+                return: 0
+            char@@: keys dev_keys(heap, files)
+            size_t: i 0U
+            while: keys[i] != 0
+                char@: child_path dev_prop(files, keys[i], "")
+                char@: digest dev_file_digest(heap, child_path)
+                if: digest = 0
+                    return: 0
+                dev_pair(heap, result, child_path, digest)
+                i := i + 1U
+            ---
+        else:
+            if: kind = 1
+                char@: digest dev_file_digest(heap, path)
+                if: digest = 0
+                    return: 0
+                dev_pair(heap, result, path, digest)
+            else:
+                dev_add(heap, result, path, 0)
+            ---
+        ---
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: result
+end: dev_snapshot
+
+fn: dev_tree_state (c.DevHeap@: heap; char@: path; int: deep) c.DevJson@
+    c.DevJson@: files dev_new(heap, 2)
+    c.DevJson@: result dev_new(heap, 2)
+    if: dev_walk(heap, path, "", deep, 0, files) != 0
+        return: 0
+    char@@: keys dev_keys(heap, files)
+    size_t: i 0U
+    while: keys[i] != 0
+        size_t: count 0U
+        size_t: mtime 0U
+        if: c.devp_file_state(dev_prop(files, keys[i], ""), @ count, @ mtime) != 0
+            return: 0
+        c.DevJson@: row dev_new(heap, 3)
+        dev_add(heap, row, 0, dev_int(heap, count))
+        dev_add(heap, row, 0, dev_int(heap, mtime))
+        dev_add(heap, result, keys[i], row)
+        i := i + 1U
+    ---
+    return: result
+end: dev_tree_state
+
+fn: dev_guard (c.DevHeap@: heap; char@: stage; char@: file) c.DevJson@
+    c.DevJson@: guard dev_new(heap, 2)
+    char@: src dev_join_path(heap, dev_path_spelling(heap, stage), "src")
+    char@: parent dev_parent_path(heap, file)
+    c.DevJson@: deep_state dev_tree_state(heap, src, 1)
+    if: deep_state = 0
+        return: 0
+    c.DevJson@: row dev_new(heap, 2)
+    dev_add(heap, row, "deep", dev_bool(heap, 1))
+    dev_add(heap, row, "state", deep_state)
+    dev_add(heap, guard, src, row)
+    if: txt_eq(dev_pin_key(heap, src), dev_pin_key(heap, parent)) = 0
+        c.DevJson@: near_state dev_tree_state(heap, parent, 0)
+        if: near_state = 0
+            return: 0
+        row := dev_new(heap, 2)
+        dev_add(heap, row, "deep", dev_bool(heap, 0))
+        dev_add(heap, row, "state", near_state)
+        dev_add(heap, guard, parent, row)
+    ---
+    return: guard
+end: dev_guard
+
+fn: dev_written (c.DevHeap@: heap; char@: run_dir; c.DevJson@: guard) c.DevJson@
+    c.DevJson@: changes dev_new(heap, 3)
+    c.DevJson@: owned dev_constant(heap, "[\"receipt.json\",\"inputs-before.json\",\"inputs-after.json\",\"output.log\",\"output-guard-before.json\"]")
+    c.DevJson@: state dev_tree_state(heap, run_dir, 1)
+    if: state = 0
+        return: 0
+    char@@: keys dev_keys(heap, state)
+    size_t: i 0U
+    while: keys[i] != 0
+        if: dev_contains(owned, keys[i]) = 0
+            dev_add(heap, changes, 0, dev_text(heap, dev_cat(heap, "run: ", keys[i])))
+        i := i + 1U
+    ---
+    c.DevMember@: cell (cast: (c.DevMember@) guard\first)
+    while: cell != 0
+        char@: folder (cast: (char@) cell\key)
+        char@: prefix dev_cat(heap, folder, ": ")
+        c.DevJson@: entry (cast: (c.DevJson@) cell\item)
+        c.DevJson@: before dev_get(entry, "state")
+        c.DevJson@: after dev_tree_state(heap, folder, dev_truth(dev_get(entry, "deep")))
+        if: after = 0
+            return: 0
+        keys := dev_keys(heap, before)
+        i := 0U
+        while: keys[i] != 0
+            if: dev_member(after, keys[i]) = 0
+                dev_add(heap, changes, 0, dev_text(heap, dev_cat(heap, dev_cat(heap, prefix, keys[i]), " (removed)")))
+            i := i + 1U
+        ---
+        keys := dev_keys(heap, after)
+        i := 0U
+        while: keys[i] != 0
+            if: dev_member(before, keys[i]) = 0
+                dev_add(heap, changes, 0, dev_text(heap, dev_cat(heap, prefix, keys[i])))
+            i := i + 1U
+        ---
+        i := 0U
+        while: keys[i] != 0
+            c.DevJson@: prior dev_get(before, keys[i])
+            if: prior != 0 && dev_equal_json(prior, dev_get(after, keys[i])) = 0
+                dev_add(heap, changes, 0, dev_text(heap, dev_cat(heap, dev_cat(heap, prefix, keys[i]), " (changed)")))
+            i := i + 1U
+        ---
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: changes
+end: dev_written

@@ -1,0 +1,41 @@
+set pagination off
+set confirm off
+set print address on
+break driver.c:33947
+commands
+  silent
+  printf "PARTS application %p: name '%s' head %p args %p (count %lu) want_result %d\n", l2_p216_2_application, l2_q984_name, l2_q985_head, l2_q986_args, l2_q986_args ? l2_q986_args->array.size : 0, l2_p216_3_want_result
+  continue
+end
+break driver.c:33957
+commands
+  silent
+  printf "SELECTED status %d\n", l2_q988_status
+  continue
+end
+break driver.c:33970
+commands
+  silent
+  printf "HEAD status %d target %p\n", l2_q988_status, l2_q987_target
+  continue
+end
+break driver.c:33992
+commands
+  silent
+  printf "NO ARGS -> launch_structure_value\n"
+  continue
+end
+break driver.c:34004
+commands
+  silent
+  printf "LAUNCH RECORD: args %p target %p\n", l2_q986_args, l2_q987_target
+  continue
+end
+break driver.c:34011
+commands
+  silent
+  printf "LAUNCH RECORD status %d\n", l2_q988_status
+  continue
+end
+run
+quit

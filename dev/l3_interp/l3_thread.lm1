@@ -1,0 +1,388 @@
+predef: "l3_interp/l3_thread.h.lm1"
+predef: "l2src/lmx_interp.lm1"
+predef: "l2src/lmx_walk.lm1"
+predef: "l2src/lmx_scratch.lm1"
+predef: "l2src/lmx_pool.lm1"
+predef: "l2src/lmx_arena.lm1"
+predef: "l2src/lmx_primitive.lm1"
+include: "<string.h>"
+
+# Thread interpreted path: lmx_interp_apply -> lmx_walk_run.
+# Dispatch receives only the Thread. Per-turn L2 scratch/context are automatic.
+# A turn activates its one complete Thread graph with no source arguments.
+# Its returned value is discarded; the exit letter/success and walk status remain
+# the existing Thread turn protocol. There is no persistent data companion.
+#
+# Role records and mail primitives live in ordinary sealed typed ranges of the
+# bound Thread's own arena. Every such range carries the same exact physical
+# receiver-expression profile: an ordinary Lmx graph value allocated in that arena.
+# Another arena may explicitly import those sealed ranges as owner-preserving views;
+# no store, numeric identity, wrapper, merge or copy participates. Owner is the
+# bound Thread. A second bound Thread is refused before assignment. Slot 2 is
+# success: write bound Thread message.success = 1. Registry capacity is 3.
+
+@: LmxThread l3_bound_t 0
+@: LmxArena l3_bound_owner 0
+@: Lmx l3_bound_profile 0
+@: Lmx l3_bound_roles 0
+@: Lmx l3_bound_prim_reg 0
+@: Lmx l3_bound_mail_count 0
+@: Lmx l3_bound_mail_take 0
+@: Lmx l3_bound_success 0
+
+# The physical profile itself is an ordinary one-cell Structure range in the owner
+# arena. Its pool is distinct from the mutable graph's Structure pool and is sealed
+# immediately, so collection cannot retire the identity and later graph construction
+# remains possible.
+fn: l3_profile_open (@: LmxArena arena) @: Lmx
+    @: LmxPool pool 0
+    @: Lmx profile 0
+    if: arena = 0
+        return: 0
+    pool: lmx_pool_make(arena, c.sizeof(c.Lmx), c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT)
+    if: pool = 0 || pool\head = 0 || lmx_chunk_data(pool\head) = 0
+        return: 0
+    profile: (cast: (@: Lmx) lmx_chunk_data(pool\head))
+    profile\parent: 0
+    profile\array.size: 0U
+    profile\array.data: 0
+    # Bootstrap without a wrapper: before publication the one-cell pool can name the
+    # very graph value it contains. From this store onward even the profile identity's
+    # own range carries that exact physical identity, and the ordinary profile=0
+    # Structure allocator remains available for later mutable graph construction.
+    pool\profile: profile
+    if: lmx_pool_seal(pool) != 0
+        return: 0
+return: profile
+
+# A profiled Structure family may have the same representation/profile as the
+# self-profiled identity pool above.  It therefore opens its own exact one-cell array
+# directly instead of asking the arena's representation lookup, which would correctly
+# find the already sealed identity array first.
+fn: l3_profile_node_new (@: LmxArena arena; @: Lmx profile) @: Lmx
+    @: LmxPool pool 0
+    @: Lmx value 0
+    if: arena = 0 || profile = 0
+        return: 0
+    pool: lmx_pool_make_profiled(arena, c.sizeof(c.Lmx), c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, profile)
+    if: pool = 0 || pool\head = 0 || lmx_chunk_data(pool\head) = 0
+        return: 0
+    value: (cast: (@: Lmx) lmx_chunk_data(pool\head))
+    value\parent: 0
+    value\array.size: 0U
+    value\array.data: 0
+return: value
+
+# Child slots are storage too. Keeping them in the exact profile avoids an
+# unprofiled back door through a profiled table.
+fn: l3_profile_refs_open (@: LmxArena arena; @: Lmx parent; size_t: children; @: Lmx profile) int
+    @: LmxPool refs 0
+    size_t: slot c.sizeof(@: void)
+    size_t: bytes 0U
+    if: arena = 0 || parent = 0 || profile = 0 || children = 0U
+        return: 1
+    if: parent\array.data != 0 || parent\array.size != 0U
+        return: 1
+    if: children > ((cast: (size_t) -1) / slot)
+        return: 1
+    bytes: children * slot
+    refs: lmx_pool_make_profiled(arena, bytes, slot, c.LMX_KIND_CHILDREN, c.LMX_TYPE_REFS, profile)
+    if: refs = 0 || refs\head = 0 || lmx_chunk_data(refs\head) = 0
+        return: 1
+    parent\array.data: lmx_chunk_data(refs\head)
+    parent\array.size: children
+return: 0
+
+fn: l3_walk_roles_open_profiled (@: LmxArena arena; @: Lmx profile) @: Lmx
+    @: Lmx roles 0
+    @: LmxOp role 0
+    int: k 1
+    roles: l3_profile_node_new(arena, profile)
+    if: roles = 0 || l3_profile_refs_open(arena, roles, (cast: (size_t) c.LMX_WALK_OP_COUNT), profile) != 0
+        return: 0
+    while: k < c.LMX_WALK_OP_COUNT
+        role: (cast: (@: LmxOp) lmx_arena_take_profiled(arena, c.sizeof(c.LmxOp), c.LMX_DOMAIN_KIND_OP, c.LMX_DOMAIN_OP, profile))
+        if: role = 0
+            return: 0
+        role\code: k
+        if: lmx_arena_ref_store(roles, (cast: (size_t) k), (cast: (@: void) role)) != 0
+            return: 0
+        k: k + 1
+    ---
+return: roles
+
+fn: l3_primitive_registry_open_profiled (@: LmxArena arena; size_t: count; @: Lmx profile) @: Lmx
+    @: Lmx registry l3_profile_node_new(arena, profile)
+    if: registry = 0 || count = 0U || l3_profile_refs_open(arena, registry, count, profile) != 0
+        return: 0
+return: registry
+
+# The ordinary physical args/return parts, complete before the profile is sealed.
+# Witnesses are supplied from declared callback contracts, never inferred from a
+# callback address, operand payload or the set of inputs its body happens to use.
+fn: l3_primitive_contract_profiled (@: LmxArena arena; @: Lmx profile; size_t: count; @@: void witnesses; @: void result) @: Lmx
+    @: Lmx contract l3_profile_node_new(arena, profile)
+    @: Lmx inputs l3_profile_node_new(arena, profile)
+    @: Lmx returns l3_profile_node_new(arena, profile)
+    size_t: k 0U
+    if: contract = 0 || inputs = 0 || returns = 0 || l3_profile_refs_open(arena, contract, 2U, profile) != 0
+        return: 0
+    if: count != 0U && (witnesses = 0 || l3_profile_refs_open(arena, inputs, count, profile) != 0)
+        return: 0
+    if: result != 0 && l3_profile_refs_open(arena, returns, 1U, profile) != 0
+        return: 0
+    while: k < count
+        if: lmx_arena_ref_store(inputs, k, witnesses[k]) != 0
+            return: 0
+        k: k + 1U
+    ---
+    if: result != 0 && lmx_arena_ref_store(returns, 0U, result) != 0
+        return: 0
+    if: lmx_arena_ref_store(contract, 0U, (cast: (@: void) inputs)) != 0 || lmx_arena_ref_store(contract, 1U, (cast: (@: void) returns)) != 0
+        return: 0
+return: contract
+
+fn: l3_primitive_register_profiled (@: LmxArena arena; @: Lmx registry; size_t: slot; LmxPrimitiveEntry: fn; @: Lmx signature; @: Lmx owner; @: Lmx profile) @: Lmx
+    @: LmxPrimitive record 0
+    if: arena = 0 || registry = 0 || fn = 0 || signature = 0 || profile = 0 || slot >= registry\array.size
+        return: 0
+    record: (cast: (@: LmxPrimitive) lmx_arena_take_profiled(arena, c.sizeof(c.LmxPrimitive), c.LMX_DOMAIN_KIND_PRIMITIVE, c.LMX_DOMAIN_PRIMITIVE, profile))
+    if: record = 0
+        return: 0
+    record\fn: fn
+    record\signature: signature
+    record\owner: owner
+    if: lmx_arena_ref_store(registry, slot, (cast: (@: void) record)) != 0
+        return: 0
+return: (cast: (@: Lmx) record)
+
+# Construction is complete before sharing. Seal every local storage array carrying
+# this exact profile; representation kind/type are deliberately irrelevant here.
+fn: l3_profile_seal (@: LmxArena arena; @: Lmx profile) int
+    @: LmxPool pool 0
+    if: arena = 0 || profile = 0
+        return: 1
+    pool: arena\arrays
+    while: pool != 0
+        if: pool\profile = profile && lmx_pool_seal(pool) != 0
+            return: 1
+        ---
+        pool: pool\next
+    ---
+return: 0
+
+fn: l3_thread_roles (@: LmxThread t) @: Lmx
+    if: t = 0 || t != l3_bound_t
+        return: 0
+return: l3_bound_roles
+
+fn: l3_thread_mail_count_prim (@: LmxThread t) @: Lmx
+    if: t = 0 || t != l3_bound_t
+        return: 0
+return: l3_bound_mail_count
+
+fn: l3_thread_mail_take_prim (@: LmxThread t) @: Lmx
+    if: t = 0 || t != l3_bound_t
+        return: 0
+return: l3_bound_mail_take
+
+fn: l3_thread_success_prim (@: LmxThread t) @: Lmx
+    if: t = 0 || t != l3_bound_t
+        return: 0
+return: l3_bound_success
+
+# Lane is declared INT value storage, possibly caller/scratch-owned. INBOX is 0,
+# so an invalid owner or lane value is reported as -1.
+fn: l3_prim_lane (@: void owner; @@: void refs; size_t: nargs) int
+    @: LmxThread t 0
+    @: LmxArena arena 0
+    int: lane 0
+    if: owner = 0 || nargs = 0U || refs = 0 || refs[0] = 0
+        return: -1
+    t: (cast: (@: LmxThread) owner)
+    if: t != l3_bound_t
+        return: -1
+    if: t\slot != 0
+        arena: t\slot\arena
+    ---
+    if: arena = 0
+        return: -1
+    lane: lmx_int_value_known(refs[0])
+    if: lane != c.LMX_POST_INBOX && lane != c.LMX_POST_OUTBOX && lane != c.LMX_POST_STAGED
+        return: -1
+return: lane
+
+fn: l3_prim_mail_count (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
+    @: LmxThread t 0
+    int: lane 0
+    size_t: n 0U
+    \out: 0
+    if: nargs != 1U || dest = 0
+        return: c.LMX_PRIMITIVE_FAIL
+    lane: l3_prim_lane(owner, refs, nargs)
+    if: lane < 0
+        return: c.LMX_PRIMITIVE_FAIL
+    t: (cast: (@: LmxThread) owner)
+    n: lmx_thread_mail_count(t, lane)
+    if: lmx_int_store_known(dest, (cast: (int) n)) != 0
+        return: c.LMX_PRIMITIVE_FAIL
+    \out: dest
+return: c.LMX_PRIMITIVE_OK
+
+# One operand: int lane. The letter's address is the primitive's out.
+# Destructive: a later failure does not put the letter back.
+fn: l3_prim_mail_take (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
+    @: LmxThread t 0
+    @: void letter 0
+    int: lane 0
+    \out: 0
+    if: nargs != 1U
+        return: c.LMX_PRIMITIVE_FAIL
+    lane: l3_prim_lane(owner, refs, nargs)
+    if: lane < 0
+        return: c.LMX_PRIMITIVE_FAIL
+    t: (cast: (@: LmxThread) owner)
+    letter: lmx_thread_mail_take(t, lane)
+    \out: letter
+return: c.LMX_PRIMITIVE_OK
+
+# No operands. The act is t.message.success = 1. A zero VALUE is not this primitive:
+# success is the Message flag, not dest.
+fn: l3_prim_success (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
+    @: LmxThread t 0
+    @: LmxMsg message 0
+    \out: 0
+    if: nargs != 0U || owner = 0
+        return: c.LMX_PRIMITIVE_FAIL
+    t: (cast: (@: LmxThread) owner)
+    if: t != l3_bound_t
+        return: c.LMX_PRIMITIVE_FAIL
+    message: lmx_thread_message(t)
+    if: message = 0
+        return: c.LMX_PRIMITIVE_FAIL
+    message\success: 1
+return: c.LMX_PRIMITIVE_OK
+
+# call0 walk hook installed by l3_thread_bind: one turn shape (no Thread mode).
+fn: l3_thread_call0_walk (@: LmxArena arena; @: Lmx callable) int
+    @: LmxThread t l3_bound_t
+    if: t = 0 || arena = 0
+        return: c.LMX_INTERP_INVALID
+    ---
+    # callable is the Message graph tip (may be non-CALLABLE L3 IR).
+return: l3_thread_dispatch(t)
+
+fn: l3_thread_dispatch (@: LmxThread t) int
+    @: LmxMsg message 0
+    @: Lmx graph
+    @: LmxArena arena
+    LmxArena: sa
+    LmxPool: cells
+    LmxScratch: scratch
+    LmxWalkContext: ctx
+    int: st
+    if: t = 0 || t != l3_bound_t
+        return: c.LMX_INTERP_INVALID
+    message: lmx_thread_message(t)
+    if: message = 0
+        return: c.LMX_INTERP_INVALID
+    graph: message\graph
+    if: graph = 0 || l3_bound_roles = 0
+        return: c.LMX_INTERP_INVALID
+    arena: 0
+    if: t\slot != 0
+        arena: t\slot\arena
+    ---
+    if: arena = 0
+        return: c.LMX_INTERP_INVALID
+    memset((cast: (@: void) (@ sa)), 0, c.sizeof(c.LmxArena))
+    memset((cast: (@: void) (@ cells)), 0, c.sizeof(c.LmxPool))
+    memset((cast: (@: void) (@ scratch)), 0, c.sizeof(c.LmxScratch))
+    memset((cast: (@: void) (@ ctx)), 0, c.sizeof(c.LmxWalkContext))
+    if: lmx_arena_open(@ sa) != 0
+        return: c.LMX_INTERP_INVALID
+    if: lmx_scratch_open(@ scratch, @ sa, @ cells, 64U) != c.LMX_SCRATCH_OK
+        lmx_arena_release(@ sa)
+        return: c.LMX_INTERP_INVALID
+    ---
+    ctx.arena: arena
+    ctx.scratch: @ scratch
+    ctx.roles: l3_bound_roles
+    ctx.classified: 0U
+    # The complete Thread graph is activated with no arguments.
+    st: lmx_interp_apply(@ ctx, graph, 0, 0U)
+    lmx_scratch_close(@ scratch)
+    lmx_arena_release(@ sa)
+return: st
+
+fn: l3_thread_bind (@: LmxArena arena; @: LmxThread t) int
+    @: LmxArenaBlock mark 0
+    @: Lmx profile 0
+    @: Lmx roles 0
+    @: Lmx registry 0
+    @: Lmx mail_count 0
+    @: Lmx mail_take 0
+    @: Lmx success 0
+    @: void lane_witness 0
+    @: void message_witness 0
+    @: Lmx count_contract 0
+    @: Lmx take_contract 0
+    @: Lmx success_contract 0
+    if: arena = 0 || t = 0
+        return: c.LMX_THREAD_INVALID
+    # Thread and its embedded Message prefix have one address, but the reverse
+    # cast is not valid: a standalone Message has no Thread tail. Prove the
+    # complete exact range before the first `t\...` read.
+    if: lmx_range_classify(arena, (cast: (@: void) t)) != c.LMX_DOMAIN_KIND_MSG_RECORD || lmx_range_type_of(arena, (cast: (@: void) t)) != c.LMX_DOMAIN_THREAD || lmx_range_stride(arena, (cast: (@: void) t)) != c.sizeof(c.LmxThread) || lmx_range_home(arena, (cast: (@: void) t)) != arena
+        return: c.LMX_THREAD_INVALID
+    ---
+    if: t\slot = 0 || t\slot\arena != arena
+        return: c.LMX_THREAD_INVALID
+    if: l3_bound_t != 0
+        if: l3_bound_t = t && l3_bound_owner = arena && l3_bound_profile != 0 && l3_bound_roles != 0 && l3_bound_mail_count != 0 && l3_bound_mail_take != 0 && l3_bound_success != 0
+            lmx_call_install_walk_status((cast: (LmxCallWalkFn) l3_thread_call0_walk))
+            return: c.LMX_THREAD_OK
+        ---
+        return: c.LMX_THREAD_INVALID
+    mark: lmx_arena_mark(arena)
+    profile: l3_profile_open(arena)
+    if: profile != 0
+        roles: l3_walk_roles_open_profiled(arena, profile)
+    ---
+    if: roles != 0
+        registry: l3_primitive_registry_open_profiled(arena, 3U, profile)
+    ---
+    if: registry != 0
+        lane_witness: lmx_arena_take_profiled(arena, c.sizeof(int), c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_INT, profile)
+        message_witness: lmx_pointer_new_profiled(c.LMX_TYPE_MSG_REF, arena, profile)
+    ---
+    if: lane_witness != 0 && message_witness != 0
+        count_contract: l3_primitive_contract_profiled(arena, profile, 1U, @ lane_witness, lane_witness)
+        take_contract: l3_primitive_contract_profiled(arena, profile, 1U, @ lane_witness, message_witness)
+        success_contract: l3_primitive_contract_profiled(arena, profile, 0U, 0, 0)
+    ---
+    if: count_contract != 0 && take_contract != 0 && success_contract != 0
+        mail_count: l3_primitive_register_profiled(arena, registry, 0U, l3_prim_mail_count, count_contract, (cast: (@: Lmx) t), profile)
+    ---
+    if: mail_count != 0
+        mail_take: l3_primitive_register_profiled(arena, registry, 1U, l3_prim_mail_take, take_contract, (cast: (@: Lmx) t), profile)
+    ---
+    if: mail_take != 0
+        success: l3_primitive_register_profiled(arena, registry, 2U, l3_prim_success, success_contract, (cast: (@: Lmx) t), profile)
+    ---
+    if: profile = 0 || roles = 0 || registry = 0 || mail_count = 0 || mail_take = 0 || success = 0 || l3_profile_seal(arena, profile) != 0
+        lmx_arena_revert(arena, mark)
+        return: c.LMX_THREAD_INVALID
+    ---
+    # Publish only the complete sealed family. Before these stores no dispatch or other
+    # arena can observe a partial role/primitive table.
+    l3_bound_t: t
+    l3_bound_owner: arena
+    l3_bound_profile: profile
+    l3_bound_roles: roles
+    l3_bound_prim_reg: registry
+    l3_bound_mail_count: mail_count
+    l3_bound_mail_take: mail_take
+    l3_bound_success: success
+    lmx_call_install_walk_status((cast: (LmxCallWalkFn) l3_thread_call0_walk))
+return: c.LMX_THREAD_OK

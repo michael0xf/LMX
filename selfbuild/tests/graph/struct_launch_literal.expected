@@ -1,0 +1,17 @@
+Observed:
+    int: seen 8
+    int: after 12
+end: Observed
+Total:
+    int: sum 12
+end: Total
+Host:
+    int: v 0
+    Add: (:= (Total \ sum) ((Total \ sum) + v))
+end: Host
+fn: f () int
+    Host\Add(((int v 5)))
+    Host\Add(((int v 3)))
+    return: (Total \ sum)
+end: f
+Main: (:= (Observed \ seen) (f)) Host\Add(((int v 4))) (:= (Observed \ after) (Total \ sum))

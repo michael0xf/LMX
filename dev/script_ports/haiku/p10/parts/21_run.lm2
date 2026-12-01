@@ -1,0 +1,138 @@
+# Option table of this command, in argparse order: 1 help (-h, --help), 2 --write, 3 --check, 4 --markdown,
+# 5 --report (value), 6 --relative-to (value). Returns 0 when the string is not one of the options.
+fn: p10_id_of (char@: s) int
+    if: c.strcmp(s, "-h") = 0 || c.strcmp(s, "--help") = 0
+        return: 1
+    ---
+    if: c.strcmp(s, "--write") = 0
+        return: 2
+    ---
+    if: c.strcmp(s, "--check") = 0
+        return: 3
+    ---
+    if: c.strcmp(s, "--markdown") = 0
+        return: 4
+    ---
+    if: c.strcmp(s, "--report") = 0
+        return: 5
+    ---
+    if: c.strcmp(s, "--relative-to") = 0
+        return: 6
+    ---
+    return: 0
+end: p10_id_of
+
+fn: p10_id_name (int: id) char@
+    if: id = 1
+        return: "--help"
+    ---
+    if: id = 2
+        return: "--write"
+    ---
+    if: id = 3
+        return: "--check"
+    ---
+    if: id = 4
+        return: "--markdown"
+    ---
+    if: id = 5
+        return: "--report"
+    ---
+    return: "--relative-to"
+end: p10_id_name
+
+# The action of an option with its explicit argument (has = 1 when "=value" follows the name).
+fn: p10_handle (int: id; int: has; char@: value; int@: optid; char@@: explicit; char@@: msg) int
+    if: id = 1
+        if: has != 0
+            msg[0] := p4_ignored_msg(value)
+            return: 5
+        ---
+        return: 1
+    ---
+    if: id = 5 || id = 6
+        optid[0] := id
+        if: has != 0
+            explicit[0] := txt_dup(value)
+        ---
+        return: 3
+    ---
+    if: has != 0
+        msg[0] := txt_cat(txt_cat("argument ", p10_id_name(id)), txt_cat(": ignored explicit argument ", p4_repr(value)))
+        return: 5
+    ---
+    optid[0] := id
+    return: 2
+end: p10_handle
+
+# The classification of one token (argparse _parse_optional, then the explicit argument rules of consume_optional).
+# Returns 0 for a value; 1 help; 2 flag (optid); 3 value option (optid; explicit when given); 4 unknown option;
+# 5 argparse error (msg).
+fn: p10_option_action (char@: tok; int@: optid; char@@: explicit; char@@: msg) int
+    size_t: n c.strlen(tok)
+    if: n < 2U || tok[0] != 45
+        return: 0
+    ---
+    size_t: eqp 0U
+    while: eqp < n && tok[eqp] != 61
+        eqp := eqp + 1U
+    ---
+    char@: head txt_ndup(tok, eqp)
+    int: whole p10_id_of(tok)
+    if: whole != 0
+        return: p10_handle(whole, 0, "", optid, explicit, msg)
+    ---
+    if: eqp < n
+        int: idh p10_id_of(head)
+        if: idh != 0
+            return: p10_handle(idh, 1, tok + eqp + 1U, optid, explicit, msg)
+        ---
+    ---
+    if: tok[1] = 45
+        int: cnt 0
+        int: only 0
+        int: id 1
+        while: id <= 6
+            if: p4_prefix_of(head, p10_id_name(id)) != 0
+                cnt := cnt + 1
+                only := id
+            ---
+            id := id + 1
+        ---
+        if: cnt > 1
+            char@: joined 0
+            size_t: jl 0U
+            size_t: jc 0U
+            int: k 1
+            while: k <= 6
+                if: p4_prefix_of(head, p10_id_name(k)) != 0
+                    if: jl > 0U
+                        p4_puts(@ joined, @ jl, @ jc, ", ")
+                    ---
+                    p4_puts(@ joined, @ jl, @ jc, p10_id_name(k))
+                ---
+                k := k + 1
+            ---
+            msg[0] := txt_cat(txt_cat("ambiguous option: ", tok), txt_cat(" could match ", joined))
+            return: 5
+        ---
+        if: cnt = 1
+            int: has 0
+            if: eqp < n
+                has := 1
+            ---
+            return: p10_handle(only, has, tok + eqp + 1U, optid, explicit, msg)
+        ---
+    else:
+        if: tok[1] = 104
+            return: p4_short_help(tok, msg)
+        ---
+    ---
+    if: (tok[1] >= 48 && tok[1] <= 57) || (tok[1] = 46 && tok[2] >= 48 && tok[2] <= 57)
+        return: 0
+    ---
+    if: c.strchr(tok, 32) != 0
+        return: 0
+    ---
+    return: 4
+end: p10_option_action

@@ -1,0 +1,27 @@
+# CONTROL for head_result_refused: step возвращает значение; тот же вызов проходит.
+@: Observed (
+    int: effects 0
+    int: result 0
+)
+@: Holder (
+    int: value
+    return: int
+    step(
+        Observed\effects := Observed\effects + value
+        return: value
+    )
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 7
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\result := Holder\step(TouchArea\touch())
+    end: main
+)
+main_case\main()

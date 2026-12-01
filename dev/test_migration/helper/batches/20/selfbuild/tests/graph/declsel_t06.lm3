@@ -1,0 +1,30 @@
+# Witness: one declaration with two formals; the argument is given whole under the name of the first formal
+# Перевод (правило 48, форма batch-20): f(a := Pair) — целым под именем первого формала (пин: seen 45).
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    @: a M1
+    int: b 5
+    return: int
+    f(
+        return: a\b * 10 + b
+    )
+)
+@: main_case (
+    @: M1 (
+        int: b 0
+    )
+    @: Inner (
+        int: b 7
+    )
+    @: Pair (
+        @: a Inner
+        int: b 4
+    )
+    main:
+        int: k 0
+        Observed\seen := FArea\f(a := Pair)
+    end: main
+)
+main_case\main()

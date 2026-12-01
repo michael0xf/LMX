@@ -1,0 +1,21 @@
+# M11.5e: An anonymous written code group stays inert while the method is created.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: after 0
+    int: fields 0
+)
+@: f_case (
+    return: int
+    f(
+        missing_code()
+    )
+)
+int: after 2
+@: main_case (
+    main(
+        Observed\after := after
+        Observed\fields := length(f_case\f)
+    )
+)
+main_case\main()
+int: after_observed Observed\after

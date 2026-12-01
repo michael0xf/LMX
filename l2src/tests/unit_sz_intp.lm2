@@ -1,0 +1,5 @@
+fn: add (@: int p) int
+    p[0]: 7
+    return: p[0]
+end: add
+return: 0

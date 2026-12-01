@@ -1,0 +1,2 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/typeof.lm3 l2_eternal_driver: exit 2, expected 0 | graph: C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/typeof.lm3:31:1: unmatched closing parenthesis | graph: build answered 2
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2168

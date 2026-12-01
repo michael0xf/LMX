@@ -1,0 +1,32 @@
+{
+  "canonical_names": 215,
+  "semantic_variants": 227,
+  "noncallable_symbols": 24,
+  "internal_kernel_interfaces": 20,
+  "system_and_language_receiver_entries": 32,
+  "historical_selfbuild_declarations": 5762,
+  "language_form_families": 35,
+  "planned_profile_role_groups": 33,
+  "packages": {
+    "call": 36,
+    "graph": 26,
+    "math": 15,
+    "maybe": 10,
+    "message": 1,
+    "pattern": 41,
+    "result": 8,
+    "seq": 69,
+    "text": 15
+  },
+  "computed_type_input_declarations": 0,
+  "runtime_executed": false,
+  "source_catalog_sha256": "0eb8eade8169e7dcba271d35d0099e7ff46c87bc3d0a915ff59951b1b5ba59a3",
+  "governing_inputs_sha256": {
+    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "0eb8eade8169e7dcba271d35d0099e7ff46c87bc3d0a915ff59951b1b5ba59a3",
+    "docs/spec/patterns/LMX_Fn_Receivers/value_symbols.json": "6588ca89e3d01644dd905afc93c8b1f00e9118d642aa9fceda2cee4ba093a8b8",
+    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "b77d5c1da013f88fbe484c05646c0ccb6e38f674a12a7ee1c0e1ce6fee2ee8dc",
+    "docs/spec/LMX_semantics.en.md": "eabf660dbadbf7b24ad245ceecbb617d339d2ce79b71b8335f9f953222b6d6c5",
+    "docs/spec/OPERATION_FORMS.md": "464b8427f1af3b8e453ce14ca3c745d630b54a8b75e7a19ef62a0458d24f14b5",
+    "docs/spec/L2_spec_en.md": "918d062bf6052391ba50b9960a0dd9e811e213095853f95a0bce15410aef891a"
+  }
+}

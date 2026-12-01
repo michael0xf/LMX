@@ -1,0 +1,6 @@
+Owner:
+    @int: p
+    return: int
+    run:
+        @int: q p
+        return: \q

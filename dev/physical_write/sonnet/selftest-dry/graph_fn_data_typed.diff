@@ -1,0 +1,15 @@
+--- a/selfbuild/tests/dyn/graph_fn_data_typed.lm2
++++ b/selfbuild/tests/dyn/graph_fn_data_typed.lm2
+@@ -377,6 +377,12 @@
+         return: 1
+     if: fd_index_value(g, (cast: (@: c.Lmx) array), (cast: (@: void) target), (cast: (@: void) target)) != 0 || (cast: (c.LmxEntry) c.lmx_native_entry(arena, array)) != (cast: (c.LmxEntry) c.fd_callback)
+         return: 168
++    # The bound of an index write is one line for both holders (lmx_graph_index_write_parts compares with the count of
++    # the node): a write at the length answers 7, for the Array<@> and for the Structure of one element.
++    if: c.lmx_graph_index_write(g, (cast: (@: void) array), 1, (cast: (@: void) target)) != 7
++        return: 180
++    if: c.lmx_graph_index_write(g, (cast: (@: void) holder), 1, (cast: (@: void) target)) != 7
++        return: 181
+     if: c.lmx_graph_index_write(g, (cast: (@: void) holder), 0, scalar) = 0 || c.lmx_graph_get_in(g, holder, 0U) != (cast: (@: void) target)
+         return: 169
+     cell := c.lmx_graph_cell_in(arena, (cast: (@: c.Lmx) numeric), 0U)

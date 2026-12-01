@@ -1,0 +1,18 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_graph_read_received_value
+run
+echo \n=== HIT 1\n
+bt 5
+finish
+continue
+echo \n=== HIT 2\n
+bt 5
+finish
+continue
+echo \n=== HIT 3\n
+bt 5
+finish
+continue
+quit

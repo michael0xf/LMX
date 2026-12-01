@@ -1,0 +1,19 @@
+# h12_value_empty: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+SumDef:
+    int: first 2
+    int: second 3
+    return: int
+    sum:
+        return: first + second
+    end: sum
+end: SumDef
+Observed\seen := SumDef\sum()
+int: code 7
+if: Observed\seen != 5
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

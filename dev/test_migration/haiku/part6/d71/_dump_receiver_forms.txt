@@ -1,0 +1,29 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/receiver_forms.v71.lm3 
+Observed:
+    int: direct_result 12
+    int: wrapped_result 12
+end: Observed
+direct_case:
+    int: x
+    int: bias 7
+    return: int
+    direct:
+        return: (x + bias)
+    end: direct
+end: direct_case
+wrapped_case:
+    int: x
+    int: bias 7
+    return: int
+    wrapped:
+        return: (x + bias)
+    end: wrapped
+end: wrapped_case
+int: direct_result direct_case\direct(5)
+int: wrapped_result wrapped_case\wrapped(5)
+main_case:
+    main: (:= (Observed \ direct_result) direct_result) (:= (Observed \ wrapped_result) wrapped_result)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2946

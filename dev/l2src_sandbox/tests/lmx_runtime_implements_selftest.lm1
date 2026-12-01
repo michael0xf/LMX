@@ -1,0 +1,532 @@
+predef: "l2src/lmx_implements.lm1"
+predef: "l2src/lmx_arena.lm1"
+predef: "l2src/lmx_pool.lm1"
+predef: "l2src/lmx_arena_blocks.lm1"
+predef: "l2src/lmx_range.lm1"
+predef: "l2src/lmx_value_owned.lm1"
+predef: "l2src/lmx_arena_refs.lm1"
+predef: "l2src/lmx_chars.lm1"
+predef: "l2src/lmx_chars_owned.lm1"
+predef: "l1src/libc_abi.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+# RuntimeImplements(varA, varB, Consumer) -- the second predicate of spec 2.1.  What this file
+# pins:
+#
+#   * the Consumer IS the used tree: its shape gives the used paths (names are absent at runtime),
+#     and a child it leaves UNSET is not a used path -- "An empty `uses` is true: there is nothing
+#     to use";
+#   * every used path must be PRESENT on both operands and its leaf ADMITTED (one domain kind and
+#     one type on all three);
+#   * k.4 (next_core_tasks.md §3 item 8): a callable is an ordinary Structure with no descriptor
+#     and no separate signature word -- its signature (args/return) is just more lexical fields, so
+#     a callable on a used path is covered by the SAME recursive Structure walk as anything else: a
+#     used field of a different domain/type anywhere in a callable's own shape is a known mismatch;
+#   * anything the walk cannot inspect is UNKNOWN -- never YES: "Unavailable information is not
+#     invented and is not certified by success" (2.5.1).  A known mismatch is NO.
+
+sub: ri_check (@: int counts; int: ok; const: @(char label))
+    counts[0]: counts[0] + 1
+    if: ok = 0
+        counts[1]: counts[1] + 1
+        c.printf("FAIL %s\n", label)
+    ---
+end: ri_check
+
+# A lexical-root Structure with `slots` children, in this arena.
+fn: ri_struct (@: LmxArena arena; size_t: slots) @: Lmx
+    @: Lmx structure
+    structure: lmx_node_new_owned(arena)
+    if: structure = 0
+        return: 0
+    ---
+    if: slots != 0U && lmx_arena_refs_open_owned(arena, structure, slots) != 0
+        return: 0
+    ---
+return: structure
+
+fn: ri_entry (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
+    @: Lmx self (cast: (@: Lmx) owner)
+    @: Lmx node 0
+    if: self != 0
+        node: self\parent
+    ---
+    if: node = 0
+        return: 0
+    ---
+return: 0
+
+# k.4: a callable occurrence with `native` set directly and one own field standing in for
+# its signature -- an INT arg cell when `char_arg = 0`, a CHAR arg cell when it is not.  Two
+# occurrences of the same arg type are the "same signature"; different arg types are a known
+# domain/type mismatch the generic Structure walk already catches, with no descriptor and no
+# separate signature comparison needed.
+fn: ri_callable (@: LmxArena arena; int: char_arg) @: Lmx
+    @: Lmx callable
+    @: void arg
+    callable: ri_struct(arena, 1U)
+    if: callable = 0
+        return: 0
+    ---
+    callable\native: (cast: (LmxEntry) ri_entry)
+    if: char_arg = 0
+        arg: lmx_int_new_owned(arena)
+    else:
+        if: lmx_chars_init(arena) != 0 && lmx_arena_find(arena, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR) = 0
+            return: 0
+        ---
+        arg: lmx_char_cell(arena, 0)
+    ---
+    if: arg = 0 || lmx_arena_ref_store(callable, 0U, arg) != 0
+        return: 0
+    ---
+return: callable
+
+# Each link is a distinct ordinary Structure. The final leaf remains observable to admission.
+fn: ri_chain (@: LmxArena arena; @: void leaf; size_t: levels) @: Lmx
+    @: Lmx node 0
+    @: void value leaf
+    size_t: i 0U
+    while: i < levels
+        node: ri_struct(arena, 1U)
+        if: node = 0 || lmx_arena_ref_store(node, 0U, value) != 0
+            return: 0
+        value: (cast: (@: void) node)
+        i: i + 1U
+    ---
+return: node
+
+fn: ri_unbounded_graphs (@: LmxArena arena; @: void int_cell; @: void char_cell; @: void raw; @: int counts) int
+    @: Lmx da ri_chain(arena, int_cell, 1024U)
+    @: Lmx db ri_chain(arena, int_cell, 1024U)
+    @: Lmx dc ri_chain(arena, int_cell, 1024U)
+    @: Lmx bad ri_chain(arena, char_cell, 1024U)
+    @: Lmx a 0
+    @: Lmx b 0
+    @: Lmx c 0
+    @: Lmx na 0
+    @: Lmx nb 0
+    @: Lmx nc 0
+    @: Lmx wrong 0
+    size_t: before
+    size_t: admitted
+    LmxImplEntry: view
+    @: LmxImplEntry v (@ view)
+    []: size_t map 2
+    if: da = 0 || db = 0 || dc = 0 || bad = 0
+        return: 2
+    before: lmx_arena_index_len(arena)
+    admitted: arena\impl_len
+    ri_check(counts, lmx_runtime_implements(arena, da, db, dc) = c.LMX_IMPLEMENTS_YES, "1024 distinct levels were refused")
+    ri_check(counts, lmx_runtime_implements(arena, bad, db, dc) = c.LMX_IMPLEMENTS_NO, "a mismatch after 1024 levels was not NO")
+    ri_check(counts, lmx_arena_index_len(arena) = before && arena\impl_len = admitted, "temporary traversal entered the graph arena or admission cache")
+
+    a: ri_struct(arena, 2U)
+    b: ri_struct(arena, 2U)
+    c: ri_struct(arena, 2U)
+    na: ri_struct(arena, 2U)
+    nb: ri_struct(arena, 2U)
+    nc: ri_struct(arena, 2U)
+    wrong: ri_chain(arena, char_cell, 1U)
+    if: a = 0 || b = 0 || c = 0 || na = 0 || nb = 0 || nc = 0 || wrong = 0
+        return: 2
+    lmx_arena_ref_store(a, 0U, a)
+    lmx_arena_ref_store(b, 0U, b)
+    lmx_arena_ref_store(c, 0U, c)
+    lmx_arena_ref_store(a, 1U, int_cell)
+    lmx_arena_ref_store(b, 1U, int_cell)
+    lmx_arena_ref_store(c, 1U, int_cell)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_YES, "matching self-cycles were refused")
+    lmx_arena_ref_store(a, 1U, char_cell)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_NO, "a back-edge hid its mismatching sibling")
+    lmx_arena_ref_store(a, 1U, raw)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_UNKNOWN, "a back-edge certified an unknown sibling")
+    lmx_arena_ref_store(a, 1U, int_cell)
+
+    lmx_arena_ref_store(a, 0U, na)
+    lmx_arena_ref_store(b, 0U, nb)
+    lmx_arena_ref_store(c, 0U, nc)
+    lmx_arena_ref_store(na, 0U, a)
+    lmx_arena_ref_store(nb, 0U, b)
+    lmx_arena_ref_store(nc, 0U, c)
+    lmx_arena_ref_store(na, 1U, int_cell)
+    lmx_arena_ref_store(nb, 1U, int_cell)
+    lmx_arena_ref_store(nc, 1U, int_cell)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_YES, "matching two-node cycles were refused")
+    lmx_arena_ref_store(nb, 1U, char_cell)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_NO, "varB's mismatch after a two-node back-edge was lost")
+
+    # The memo key is the WHOLE triple, not a provider, a pair, or Consumer alone.
+    lmx_arena_ref_store(a, 0U, da)
+    lmx_arena_ref_store(a, 1U, da)
+    lmx_arena_ref_store(b, 0U, db)
+    lmx_arena_ref_store(b, 1U, db)
+    lmx_arena_ref_store(c, 0U, dc)
+    lmx_arena_ref_store(c, 1U, dc)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_YES, "a shared deep subgraph was refused")
+    lmx_arena_ref_store(c, 1U, bad)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_NO, "memo ignored a different Consumer for shared providers")
+    lmx_arena_ref_store(c, 1U, dc)
+    lmx_arena_ref_store(b, 1U, bad)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_NO, "memo ignored a different varB")
+    lmx_arena_ref_store(b, 1U, db)
+    lmx_arena_ref_store(a, 1U, bad)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_NO, "memo ignored a different varA")
+
+    # Depth first: finish slot 0 before inspecting slot 1, including NO versus UNKNOWN.
+    lmx_arena_ref_store(a, 0U, wrong)
+    lmx_arena_ref_store(a, 1U, raw)
+    lmx_arena_ref_store(b, 0U, nc)
+    lmx_arena_ref_store(b, 1U, int_cell)
+    lmx_arena_ref_store(c, 0U, nc)
+    lmx_arena_ref_store(c, 1U, int_cell)
+    lmx_arena_ref_store(nc, 0U, int_cell)
+    lmx_arena_ref_store(nc, 1U, 0)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_NO, "later UNKNOWN replaced depth-first NO")
+    lmx_arena_ref_store(wrong, 0U, raw)
+    lmx_arena_ref_store(a, 1U, char_cell)
+    ri_check(counts, lmx_runtime_implements(arena, a, b, c) = c.LMX_IMPLEMENTS_UNKNOWN, "later NO replaced depth-first UNKNOWN")
+
+    # A mapped first admission still descends into the same unbounded graph walk.
+    map[0]: 1U
+    map[1]: 0U
+    memset((cast: (@: void) v), 0, c.sizeof(c.LmxImplEntry))
+    v\map: map
+    v\n: 2U
+    lmx_arena_ref_store(a, 0U, int_cell)
+    lmx_arena_ref_store(a, 1U, da)
+    lmx_arena_ref_store(c, 0U, dc)
+    lmx_arena_ref_store(c, 1U, int_cell)
+    ri_check(counts, lmx_implements_through(arena, a, c, v) = c.LMX_IMPLEMENTS_YES, "mapped deep admission was refused")
+    lmx_arena_ref_store(a, 1U, bad)
+    ri_check(counts, lmx_implements_through(arena, a, c, v) = c.LMX_IMPLEMENTS_NO, "mapped deep mismatch was not NO")
+return: 0
+
+# Maps live in main through arena release: successful admission records retain their addresses.
+fn: ri_mapped_cycles (@: LmxArena arena; @: void int_cell; @: void char_cell; @: void raw; @: size_t map; @: size_t unused; @: int counts) int
+    @: Lmx value ri_struct(arena, 2U)
+    @: Lmx other ri_struct(arena, 2U)
+    @: Lmx req ri_struct(arena, 2U)
+    @: Lmx bad ri_struct(arena, 2U)
+    @: Lmx outer_value ri_struct(arena, 1U)
+    @: Lmx outer_req ri_struct(arena, 1U)
+    @: Lmx partial ri_struct(arena, 1U)
+    @: Lmx full ri_struct(arena, 2U)
+    @: Lmx outer_partial ri_struct(arena, 1U)
+    @: Lmx outer_full ri_struct(arena, 1U)
+    LmxImplEntry: view
+    @: LmxImplEntry v (@ view)
+    size_t: admitted
+    size_t: indexed
+    size_t: slot
+    if: value = 0 || other = 0 || req = 0 || bad = 0 || outer_value = 0 || outer_req = 0 || partial = 0 || full = 0 || outer_partial = 0 || outer_full = 0
+        return: 2
+    map[0]: 1U
+    map[1]: 0U
+    unused[0]: 0U
+    unused[1]: (cast: (size_t) -1)
+    memset((cast: (@: void) v), 0, c.sizeof(c.LmxImplEntry))
+    v\map: map
+    v\n: 2U
+    lmx_arena_ref_store(value, 0U, int_cell)
+    lmx_arena_ref_store(value, 1U, value)
+    lmx_arena_ref_store(other, 0U, int_cell)
+    lmx_arena_ref_store(other, 1U, other)
+    lmx_arena_ref_store(req, 0U, req)
+    lmx_arena_ref_store(req, 1U, int_cell)
+    admitted: arena\impl_len
+    indexed: lmx_arena_index_len(arena)
+    ri_check(counts, lmx_implements_through(arena, value, req, v) = c.LMX_IMPLEMENTS_YES, "pending correspondence was lost on a mapped self-cycle")
+    ri_check(counts, arena\impl_len = admitted && lmx_arena_index_len(arena) = indexed, "mapped DFS published its pending view or scratch in the checked arena")
+    ri_check(counts, lmx_implements_register_map(arena, value, req, map, 2U, 0) = c.LMX_IMPLEMENTS_YES, "mapped self-cycle registration was refused")
+    ri_check(counts, arena\impl_len = admitted + 1U, "successful mapped cycle did not publish exactly one admission")
+    ri_check(counts, lmx_implements_slot(arena, value, req, 0U, @ slot) = 0 && slot = 1U, "mapped cycle's recursive slot was lost")
+    ri_check(counts, lmx_implements_slot(arena, value, req, 1U, @ slot) = 0 && slot = 0U, "mapped cycle's leaf slot was lost")
+    ri_check(counts, lmx_implements_register_map(arena, other, req, map, 2U, 0) = c.LMX_IMPLEMENTS_YES, "second mapped provider was refused")
+    ri_check(counts, lmx_runtime_implements(arena, value, other, req) = c.LMX_IMPLEMENTS_YES, "runtime walk lost one provider's cached correspondence")
+    ri_check(counts, lmx_runtime_implements(arena, req, value, req) = c.LMX_IMPLEMENTS_YES, "varB's mapped layout was mistaken for varA's identity layout")
+    lmx_arena_ref_store(outer_value, 0U, value)
+    lmx_arena_ref_store(outer_req, 0U, req)
+    ri_check(counts, lmx_implements_register_map(arena, outer_value, outer_req, 0, 0U, 0) = c.LMX_IMPLEMENTS_YES, "identity outer admission lost a cached nested permutation")
+    ri_check(counts, lmx_runtime_implements(arena, outer_value, outer_value, outer_req) = c.LMX_IMPLEMENTS_YES, "runtime nested mapped cycle was refused")
+
+    # The cycle is visited before its sibling; neither NO nor UNKNOWN may become cached success.
+    lmx_arena_ref_store(bad, 0U, char_cell)
+    lmx_arena_ref_store(bad, 1U, bad)
+    admitted: arena\impl_len
+    ri_check(counts, lmx_implements_through(arena, bad, req, v) = c.LMX_IMPLEMENTS_NO, "mapped back-edge hid a mismatching sibling")
+    ri_check(counts, lmx_implements_register(arena, bad, req, v) = c.LMX_IMPLEMENTS_NO, "mapped mismatch was admitted")
+    ri_check(counts, arena\impl_len = admitted && lmx_implements_find(arena, bad, req) = 0, "failed mapped admission entered the cache")
+    lmx_arena_ref_store(bad, 0U, 0)
+    ri_check(counts, lmx_implements_through(arena, bad, req, v) = c.LMX_IMPLEMENTS_NO, "mapped back-edge hid a missing sibling")
+    lmx_arena_ref_store(bad, 0U, raw)
+    ri_check(counts, lmx_implements_through(arena, bad, req, v) = c.LMX_IMPLEMENTS_UNKNOWN, "mapped back-edge certified an unknown sibling")
+    ri_check(counts, lmx_implements_register(arena, bad, req, v) = c.LMX_IMPLEMENTS_UNKNOWN, "unknown mapped admission became success")
+    ri_check(counts, arena\impl_len = admitted && lmx_implements_find(arena, bad, req) = 0, "unknown mapped admission entered the cache")
+    lmx_arena_ref_store(bad, 0U, int_cell)
+    ri_check(counts, lmx_implements_register(arena, bad, req, v) = c.LMX_IMPLEMENTS_YES, "repaired mapped cycle retained a failed pending admission")
+    ri_check(counts, arena\impl_len = admitted + 1U && lmx_implements_find(arena, bad, req) != 0, "repaired mapped cycle did not publish exactly one admission")
+
+    # A correspondence's proved-unused field is not permission to omit a runtime Consumer use.
+    lmx_arena_ref_store(partial, 0U, int_cell)
+    lmx_arena_ref_store(full, 0U, int_cell)
+    lmx_arena_ref_store(full, 1U, int_cell)
+    ri_check(counts, lmx_implements_register_map(arena, partial, full, unused, 2U, 0) = c.LMX_IMPLEMENTS_YES, "proved-unused mapped field was required by admission")
+    ri_check(counts, lmx_implements_slot(arena, partial, full, 1U, @ slot) != 0, "proved-unused mapped field became readable")
+    ri_check(counts, lmx_runtime_implements(arena, partial, partial, full) = c.LMX_IMPLEMENTS_NO, "cached hole hid an explicit runtime Consumer use")
+    lmx_arena_ref_store(outer_partial, 0U, partial)
+    lmx_arena_ref_store(outer_full, 0U, full)
+    ri_check(counts, lmx_implements_through(arena, outer_partial, outer_full, 0) = c.LMX_IMPLEMENTS_YES, "nested admission ignored cached proved-unused fields")
+    ri_check(counts, lmx_runtime_implements(arena, outer_partial, outer_partial, outer_full) = c.LMX_IMPLEMENTS_NO, "nested cached hole hid an explicit runtime Consumer use")
+return: 0
+
+# Declaration reception projects fields, not the algorithm between them. The
+# same physical used-tree API still requires an explicitly requested OP subtree.
+fn: ri_source_fields (@: LmxArena arena; @: void int_cell; @: void char_cell; @: void raw; @: int counts) int
+    @: Lmx model ri_struct(arena, 4U)
+    @: Lmx value ri_struct(arena, 2U)
+    @: Lmx operation ri_struct(arena, 2U)
+    @: Lmx nested ri_struct(arena, 1U)
+    @: Lmx wrong ri_struct(arena, 1U)
+    @: LmxOp role lmx_op_new_owned(arena, 8)
+    LmxImplEntry: view
+    @: LmxImplEntry pending (@ view)
+    []: size_t map 8
+    size_t: i 0U
+    if: model = 0 || value = 0 || operation = 0 || nested = 0 || wrong = 0 || role = 0
+        return: 2
+    ---
+    lmx_arena_ref_store(model, 0U, int_cell)
+    lmx_arena_ref_store(model, 1U, operation)
+    lmx_arena_ref_store(model, 2U, char_cell)
+    lmx_arena_ref_store(model, 3U, operation)
+    lmx_arena_ref_store(operation, 0U, role)
+    lmx_arena_ref_store(operation, 1U, raw)
+    lmx_arena_ref_store(value, 0U, char_cell)
+    lmx_arena_ref_store(value, 1U, int_cell)
+    while: i < 8U
+        map[i]: (cast: (size_t) -1)
+        i: i + 1U
+    ---
+    map[0]: 1U
+    map[2]: 0U
+    map[4]: 1U
+    map[6]: 0U
+    memset((cast: (@: void) pending), 0, c.sizeof(c.LmxImplEntry))
+    pending\value: value
+    pending\req: model
+    pending\map: map
+    pending\n: 4U
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_YES, "source operations became receiver fields")
+    ri_check(counts, lmx_implements_through(arena, value, model, pending) = c.LMX_IMPLEMENTS_YES, "registration compared source algorithms")
+    ri_check(counts, lmx_implements_receiver_view(arena, model, model, model, 0) = c.LMX_IMPLEMENTS_YES, "positional receiver inspected source operands")
+    ri_check(counts, lmx_implements_walk_view(arena, value, model, model, pending, 0) = c.LMX_IMPLEMENTS_NO, "interface projection changed the explicit used-tree predicate")
+    map[0]: (cast: (size_t) -1)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_NO, "ignoring source operations admitted a missing int field")
+    map[0]: 1U
+    map[2]: (cast: (size_t) -1)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_NO, "ignoring source operations admitted a missing char field")
+    map[2]: 0U
+    lmx_arena_ref_store(value, 1U, char_cell)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_NO, "interface projection ignored a mismatching real cell")
+    lmx_arena_ref_store(value, 1U, raw)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_UNKNOWN, "interface projection certified an unknown real cell")
+    lmx_arena_ref_store(value, 1U, 0)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_NO, "interface projection admitted an unset real cell")
+    lmx_arena_ref_store(value, 1U, int_cell)
+    lmx_arena_ref_store(nested, 0U, int_cell)
+    lmx_arena_ref_store(wrong, 0U, char_cell)
+    lmx_arena_ref_store(model, 2U, nested)
+    lmx_arena_ref_store(value, 0U, nested)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_YES, "plain nested field was refused with source operations")
+    lmx_arena_ref_store(value, 0U, wrong)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_NO, "interface projection skipped a plain nested mismatch")
+    map[2]: (cast: (size_t) -1)
+    ri_check(counts, lmx_implements_receiver_view(arena, value, model, model, pending) = c.LMX_IMPLEMENTS_NO, "interface projection skipped a plain nested field hole")
+return: 0
+
+fn: main () int
+    @: int counts (cast: (@: int) calloc(2U, c.sizeof(int)))
+    LmxArena: arena
+    @: LmxArena arena_at 0
+    @: Lmx int_cell 0
+    @: Lmx char_cell 0
+    @: Lmx char_cell_b 0
+    @: Lmx metro 0
+    @: Lmx metro_ok 0
+    @: Lmx metro_wrong_leaf 0
+    @: Lmx metro_missing 0
+    @: Lmx consumer 0
+    @: Lmx consumer_spare 0
+    @: Lmx consumer_empty 0
+    @: Lmx consumer_call 0
+    @: Lmx consumer_other 0
+    @: Lmx provider_a 0
+    @: Lmx provider_b 0
+    @: Lmx provider_c 0
+    @: Lmx call_a 0
+    @: Lmx call_b 0
+    @: Lmx call_c 0
+    @: Lmx nested_a 0
+    @: Lmx nested_b 0
+    @: Lmx nested_c 0
+    @: Lmx raw 0
+    @: char table 0
+    int: raw_value 7
+    int: failures
+    []: size_t mapped_slots 2
+    []: size_t unused_slots 2
+    if: counts = 0
+        return: 2
+    memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: lmx_arena_open(@ arena) != 0
+        fputs("lmx_runtime_implements: the arena did not open\n", l1_stdout())
+        free(counts)
+        return: 2
+    ---
+    arena_at: @ arena
+    table: lmx_chars_new_owned(@ arena)
+    int_cell: lmx_int_new_owned(@ arena)
+    char_cell: lmx_char_cell_known(table, 33)
+    raw: (cast: (@: Lmx) (@ raw_value))
+    if: table = 0 || int_cell = 0 || char_cell = 0
+        free(counts)
+        return: 2
+    ---
+
+    # The used tree the Consumer is: two used paths -- the leaf at [0] (an int, the "meter") and
+    # the nested path at [1], whose own child [0] is a char leaf.
+    consumer: ri_struct(@ arena, 2U)
+    nested_c: ri_struct(@ arena, 1U)
+    if: consumer = 0 || nested_c = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(consumer, 0U, int_cell)
+    lmx_arena_ref_store(consumer, 1U, (cast: (@: void) nested_c))
+    lmx_arena_ref_store(nested_c, 0U, char_cell)
+
+    # A var that provides the used tree ...
+    metro_ok: ri_struct(@ arena, 2U)
+    nested_a: ri_struct(@ arena, 1U)
+    if: metro_ok = 0 || nested_a = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(metro_ok, 0U, int_cell)
+    lmx_arena_ref_store(metro_ok, 1U, (cast: (@: void) nested_a))
+    lmx_arena_ref_store(nested_a, 0U, char_cell)
+    # ... and a second var that provides it too (the predicate compares SHAPES, not values).
+    metro: ri_struct(@ arena, 2U)
+    nested_b: ri_struct(@ arena, 1U)
+    char_cell_b: lmx_char_cell_known(table, 34)
+    if: metro = 0 || nested_b = 0 || char_cell_b = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(metro, 0U, int_cell)
+    lmx_arena_ref_store(metro, 1U, (cast: (@: void) nested_b))
+    lmx_arena_ref_store(nested_b, 0U, char_cell_b)
+
+    ri_check(counts, lmx_runtime_implements(arena_at, metro_ok, metro, consumer) = c.LMX_IMPLEMENTS_YES, "a var that provides the used tree was refused")
+    ri_check(counts, lmx_runtime_implements(arena_at, metro, metro_ok, consumer) = c.LMX_IMPLEMENTS_YES, "the predicate is not symmetric over two providers")
+
+    # The leaf of the wrong domain: same SHAPE, a char where the used path names an int.
+    metro_wrong_leaf: ri_struct(@ arena, 2U)
+    nested_a: ri_struct(@ arena, 1U)
+    if: metro_wrong_leaf = 0 || nested_a = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(metro_wrong_leaf, 0U, char_cell)
+    lmx_arena_ref_store(metro_wrong_leaf, 1U, (cast: (@: void) nested_a))
+    lmx_arena_ref_store(nested_a, 0U, char_cell)
+    ri_check(counts, lmx_runtime_implements(arena_at, metro_wrong_leaf, metro, consumer) = c.LMX_IMPLEMENTS_NO, "a leaf of another type was admitted")
+
+    # The used path is not present on varA at all.
+    metro_missing: ri_struct(@ arena, 2U)
+    if: metro_missing = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(metro_missing, 0U, int_cell)
+    ri_check(counts, lmx_runtime_implements(arena_at, metro_missing, metro, consumer) = c.LMX_IMPLEMENTS_NO, "a missing used path was accepted")
+
+    # A child the Consumer leaves UNSET is not a used path: the same var passes a smaller tree.
+    consumer_spare: ri_struct(@ arena, 2U)
+    if: consumer_spare = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(consumer_spare, 0U, int_cell)
+    ri_check(counts, lmx_runtime_implements(arena_at, metro_missing, metro, consumer_spare) = c.LMX_IMPLEMENTS_YES, "an unset child of the consumer was taken for a used path")
+
+    # "An empty `uses` is true: there is nothing to use."
+    consumer_empty: ri_struct(@ arena, 2U)
+    if: consumer_empty = 0
+        free(counts)
+        return: 2
+    ---
+    ri_check(counts, lmx_runtime_implements(arena_at, metro_missing, metro_missing, consumer_empty) = c.LMX_IMPLEMENTS_YES, "an empty used tree was not satisfied")
+    ri_check(counts, lmx_runtime_implements(arena_at, metro_missing, metro_missing, 0) = c.LMX_IMPLEMENTS_YES, "no consumer at all was not satisfied")
+
+    # A callable on a used path: the Consumer's own value at that path IS the callable it invokes,
+    # and another callable is an ordinary Structure (k.4: no descriptor, no separate signature
+    # word) -- so the walk descends into it exactly as it would any nested Structure, and a
+    # used own field of a different domain/type anywhere inside it is a known mismatch.
+    consumer_call: ri_struct(@ arena, 1U)
+    provider_a: ri_struct(@ arena, 1U)
+    provider_b: ri_struct(@ arena, 1U)
+    provider_c: ri_struct(@ arena, 1U)
+    call_a: ri_callable(@ arena, 0)
+    call_b: ri_callable(@ arena, 0)
+    call_c: ri_callable(@ arena, 1)
+    if: consumer_call = 0 || provider_a = 0 || provider_b = 0 || provider_c = 0 || call_a = 0 || call_b = 0 || call_c = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(consumer_call, 0U, (cast: (@: void) call_a))
+    lmx_arena_ref_store(provider_a, 0U, (cast: (@: void) call_a))
+    lmx_arena_ref_store(provider_b, 0U, (cast: (@: void) call_b))
+    lmx_arena_ref_store(provider_c, 0U, (cast: (@: void) call_c))
+    ri_check(counts, lmx_runtime_implements(arena_at, provider_a, provider_b, consumer_call) = c.LMX_IMPLEMENTS_YES, "two callables of one arg shape were refused")
+    ri_check(counts, lmx_runtime_implements(arena_at, provider_c, provider_b, consumer_call) = c.LMX_IMPLEMENTS_NO, "a callable of another arg shape was admitted")
+    # The expected shape is the CONSUMER's own: two providers that agree with each other are
+    # still refused when the consumer expects another shape ("== ExpectedSig(Consumer, p)").
+    consumer_other: ri_struct(@ arena, 1U)
+    if: consumer_other = 0
+        free(counts)
+        return: 2
+    ---
+    lmx_arena_ref_store(consumer_other, 0U, (cast: (@: void) call_c))
+    ri_check(counts, lmx_runtime_implements(arena_at, provider_a, provider_b, consumer_other) = c.LMX_IMPLEMENTS_NO, "two providers were admitted against a consumer that expects another arg shape")
+
+    # What cannot be inspected is UNKNOWN, never YES -- and a known mismatch is still NO.
+    ri_check(counts, lmx_runtime_implements(arena_at, raw, metro, consumer) = c.LMX_IMPLEMENTS_UNKNOWN, "an address of no known domain was certified")
+    ri_check(counts, lmx_runtime_implements(arena_at, int_cell, metro, consumer) = c.LMX_IMPLEMENTS_NO, "a var that is not a Structure was admitted")
+    ri_check(counts, lmx_runtime_implements(arena_at, metro, metro, int_cell) = c.LMX_IMPLEMENTS_UNKNOWN, "a consumer that is not a used tree was certified")
+    ri_check(counts, lmx_runtime_implements(0, metro, metro, consumer) = c.LMX_IMPLEMENTS_UNKNOWN, "a walk without an arena was certified")
+
+    if: ri_unbounded_graphs(arena_at, int_cell, char_cell, raw, counts) != 0
+        fputs("lmx_runtime_implements: unbounded graph witnesses could not be built\n", l1_stdout())
+        free(counts)
+        return: 2
+    ---
+
+    if: ri_mapped_cycles(arena_at, int_cell, char_cell, raw, mapped_slots, unused_slots, counts) != 0
+        fputs("lmx_runtime_implements: mapped graph witnesses could not be built\n", l1_stdout())
+        free(counts)
+        return: 2
+    ---
+
+    if: ri_source_fields(arena_at, int_cell, char_cell, raw, counts) != 0
+        fputs("lmx_runtime_implements: source-field witnesses could not be built\n", l1_stdout())
+        free(counts)
+        return: 2
+    ---
+
+    failures: counts[1]
+    c.printf("lmx_runtime_implements checks=%d failures=%d\n", counts[0], failures)
+    free(counts)
+    lmx_arena_release(@ arena)
+return: failures

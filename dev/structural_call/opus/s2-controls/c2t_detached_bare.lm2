@@ -1,0 +1,10 @@
+# c2t_detached_bare (Fable, section 25): the twin of c2_detached_actual with Run(C()): C runs over DATA 0 and sends
+# the exit 12.
+@: D (
+    independent:
+        C(send: exit(exit_code: 12; stdout: ""; stderr: ""))
+    end: independent
+    Run(C())
+)
+D\Run()
+return

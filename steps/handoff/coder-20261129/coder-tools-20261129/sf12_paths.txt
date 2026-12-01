@@ -1,0 +1,14 @@
+selfbuild/src/l2src/lmx_graph.lm2
+selfbuild/src/l2src/lmx_graph_run.lm2
+selfbuild/tests/graph/checks_pointer_nulled_path.expected
+selfbuild/tests/graph/launch_extra_field_refused.lm3
+selfbuild/tests/graph/launch_extra_field_refused.expected
+selfbuild/tests/graph/launch_twice_field_refused.lm3
+selfbuild/tests/graph/launch_twice_field_refused.expected
+selfbuild/tests/graph/launch_required_missing_refused.lm3
+selfbuild/tests/graph/launch_required_missing_refused.expected
+selfbuild/inputs.sha256
+steps/witnesses/null-data-reference-and-named-field-20261125/notes.md
+next_core_tasks_v3.md
+next_core_tasks_v3_checklist.md
+steps/current.md

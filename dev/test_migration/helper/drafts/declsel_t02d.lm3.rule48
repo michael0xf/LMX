@@ -1,0 +1,25 @@
+# Witness: the erroneous record One: (int: x 9): One with ONE anonymous Structure inside, so h(One) is refused (R89)
+# Перевод (правило 48, форма batch-20): One с одной безымянной Structure внутри — группой.
+# Негативный; контроль — поле без обёртки.
+@: Observed (
+    int: seen 0
+)
+@: HArea (
+    int: x
+    return: int
+    h(
+        return: x
+    )
+)
+@: main_case (
+    @: One (
+        (
+            int: x 9
+        )
+    )
+    main:
+        int: k 0
+        Observed\seen := HArea\h(One)
+    end: main
+)
+main_case\main()

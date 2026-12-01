@@ -1,0 +1,20 @@
+# HG2-A (CALLFORM, Р36 п.2): the body of f over D is `call(D; f\code)` (data first, #call-receivers); the write of y is
+# explicit into the given data (rule Б: `data\y`), so the value reaches D as the comment says.
+# Step 21.7 K2, S3: the structural link carries the scene — the record f is written inside D and launched by the chosen
+# entry `D\f()` over parent(f) = D, where the bare `x` reads D's 5 and the explicit write `data\y` reaches D's y: the
+# pins are kept (D\x 5, D\y 6). The former record `call: D (f \ code)` supplied the data; no form of call supplies it.
+# Norm: the book #structural-call («The selected Structure C is executed in CODE; its actual parent supplies DATA»),
+# #call-frame-20261115 (no write-back of a bare write; explicit paths write the graph).
+Observed:
+    int: seen 0
+end: Observed
+D:
+    int: x 5
+    int: y 0
+    f:
+        data\y := x + 1
+    end: f
+end: D
+Main:
+    D\f()
+    Observed\seen := D\y

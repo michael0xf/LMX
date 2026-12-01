@@ -1,0 +1,73 @@
+# Slice 254 (design 4.5 B1; Codex's review P1-B1-1, P1-B1-2): a free name resolves through the chain of activation
+# records, the nearest current binding first, and a data field the activation does not use is no binding.
+# outer binds quote 65 and calls mid; mid binds its own quote 3 and calls leaf: leaf reads 3, mid's binding being nearer.
+# outer2 binds quote 65 and calls mid2, which only forwards: leaf reads 65.
+# outer3 binds quote 65 and calls holder, whose body does not use the unit's field quote (11): leaf reads 65 -- the unused
+# field of holder's data is no binding, and outer3's is the nearest one.
+# Entry 7; 81..83 name the failing read.
+@: LeafArea (
+    return: int
+    leaf(
+        return: quote
+    )
+)
+@: MidArea (
+    return: int
+    mid(
+        int: quote
+        quote := 3
+        return: LeafArea\leaf()
+    )
+)
+@: OuterArea (
+    return: int
+    outer(
+        int: quote
+        quote := 65
+        return: MidArea\mid()
+    )
+)
+@: Mid2Area (
+    return: int
+    mid2(
+        return: LeafArea\leaf()
+    )
+)
+@: Outer2Area (
+    return: int
+    outer2(
+        int: quote
+        quote := 65
+        return: Mid2Area\mid2()
+    )
+)
+@: HolderArea (
+    return: int
+    holder(
+        return: LeafArea\leaf()
+    )
+)
+@: Outer3Area (
+    return: int
+    outer3(
+        int: quote
+        quote := 65
+        return: HolderArea\holder()
+    )
+)
+@: MArea (
+    return: int
+    m(
+        if: OuterArea\outer() != 3
+            return: 81
+        if: Outer2Area\outer2() != 65
+            return: 82
+        if: Outer3Area\outer3() != 65
+            return: 83
+        return: 7
+    )
+)
+
+int: quote 11
+send: exit(exit_code: MArea\m(); stdout: ""; stderr: "")
+return

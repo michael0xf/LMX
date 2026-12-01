@@ -1,0 +1,51 @@
+# NNabla C Runtime DATA contracts. Ordinary LMX structures, not C layouts.
+# The adapter plans preserve exact C types separately; publication is NOT_RUN.
+# Existing Buffer, Tensor, Resource, Callback and integer ABI models are reused.
+NNablaData:
+    Model:
+        @BridgeData\Resource: native
+        @BridgeData\Buffer: encoded
+        int: nnbVersion
+        int: apiLevel
+#
+    Session:
+        @BridgeData\Resource: native
+        @NNablaData\Model: model
+        @: inputs
+        @: outputs
+#
+    Variable:
+        @BridgeData\Tensor: values
+        int: nativeType
+        int: fractionalBits
+        @BridgeData\Resource: owner
+        int: writable
+#
+    Function:
+        int: nativeType
+        int: implementation
+        @: parameters
+        @: inputs
+        @: outputs
+        @BridgeData\Resource: context
+#
+    Allocator:
+        @BridgeData\Callback: allocate
+        @BridgeData\Callback: release
+        @BridgeData\Resource: owner
+#
+    Callback:
+        @BridgeData\Callback: allocateLocalContext
+        @BridgeData\Resource: session
+        int: nativeFunctionType
+#
+    Policy:
+        []char: model "A validated, aligned NNB buffer remains retained for the entire context lifetime; it is not an LMX Structure cast to nn_network_t."
+        []char: validation "Bounded NNB admission validates container records, storage and indices; exact operator shape and parameter validity remain the model producer responsibility. It is not a sandbox for arbitrary untrusted models."
+        []char: tensors "Input/output dtype, shape, fixed-point scale and extent come from the exact native variable descriptor. A float pointer is not a universal buffer type."
+        []char: borrowing "Runtime buffer/variable pointers are borrowed from their owning model/context. Copy results or retain the owner and prohibit mutation/free while a view is live."
+        []char: callbacks "Every native callback obeys its synchronous C return contract. Message is used only outside that callback for independent asynchronous requests."
+        []char: allocators "Allocator hooks are process-global native state; install a matching pair before contexts exist and keep callbacks alive until every related allocation is released."
+        []char: operations "Only implemented selected-profile native functions receive call drafts. Exported unimplemented stubs are metadata, not supported operations."
+        []char: memory "Reusing parent DATA does not duplicate or transfer a native resource; owner, generation and exact release policy remain explicit."
+        []char: status "DESIGN_REQUIRES_PER_API_REVIEW; production LMX runtime NOT_RUN"

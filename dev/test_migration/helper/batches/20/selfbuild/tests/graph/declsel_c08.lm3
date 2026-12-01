@@ -1,0 +1,16 @@
+# Witness: a block of two unnamed assignments called by a named argument: the argument is not opened, so the block runs
+# Перевод (правило 48): блок C в DATA main_case; форма call(code := C) сохранена (пин: seen 11).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: C (
+        Observed\seen := Observed\seen + 1
+        Observed\seen := Observed\seen + 10
+    )
+    main:
+        int: k 0
+        call(code := C)
+    end: main
+)
+main_case\main()

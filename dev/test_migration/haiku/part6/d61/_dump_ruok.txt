@@ -1,0 +1,19 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d61/requirement_at_use_ok.v61.lm3 
+Observed:
+    int: ticks 1
+end: Observed
+tick_case:
+    return: int
+    tick:
+        :=: (Observed \ ticks) ((Observed \ ticks) + 1)
+        return: 7
+    end: tick
+end: tick_case
+D:
+    int: entered 1
+    int: x 7
+    C: (:= (D \ entered) 1) (int x tick_case\tick()) (:= (D \ x) x)
+end: D
+D\C()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2186

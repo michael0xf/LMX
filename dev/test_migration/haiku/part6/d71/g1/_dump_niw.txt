@@ -1,0 +1,24 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/node_inner_write.v71.lm3 
+Observed:
+    int: first 4
+    int: second 9
+    int: cell 14
+end: Observed
+outer_case:
+    int: total 14
+    return: int
+    inner: (:= (outer_case \ total) ((outer_case \ total) + 5))
+    outer:
+        inner:
+        return: total
+    end: outer
+end: outer_case
+int: first outer_case\outer()
+int: second outer_case\outer()
+int: cell (outer_case \ total)
+main_case:
+    main: (:= (Observed \ first) first) (:= (Observed \ second) second) (:= (Observed \ cell) cell)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2975

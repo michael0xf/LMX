@@ -1,0 +1,13 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_graph_copy_native_mapped
+run
+echo \n=== native_mapped call 1\n
+info args
+finish
+continue
+echo \n=== native_mapped call 2 (if any)\n
+info args
+finish
+kill

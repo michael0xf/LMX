@@ -1,0 +1,26 @@
+@: Observed (
+    int: r 0
+    @: result D_case\Box
+)
+@: D_case (
+    @: Box (
+        int: first 7
+        int: second 9
+    )
+    C(
+        return: D_case\Box
+    )
+)
+@: bridge_case (
+    return: int
+    Bridge(
+        Observed\result := D_case\C()
+        return: 7
+    )
+)
+@: main_case (
+    main(
+        Observed\r := bridge_case\Bridge()
+    )
+)
+main_case\main()

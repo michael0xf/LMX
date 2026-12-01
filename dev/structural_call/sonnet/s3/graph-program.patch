@@ -1,0 +1,187 @@
+diff --git a/selfbuild/inputs.sha256 b/selfbuild/inputs.sha256
+index 34959a897..bc15e9229 100644
+--- a/selfbuild/inputs.sha256
++++ b/selfbuild/inputs.sha256
+@@ -151,7 +151,7 @@ bd86c1f35200ffc08bf24170c164d24bb623653645e6977a226fd08251ec6c9b  tests/sha/sha2
+ f8042c05b9f867481f5cb8d49efa944738ac3aeda640136ba456c202629afe20  tests/smoke.tsv
+ 233d3a896145d113ed2ff54c9ef28e8794bdaa761d41c1d417cd3d940227d24c  tests/suite/entry_large.lm2
+ b4d34693e147ca5fe41ee07daeb08a800c7a9aeb788ad1c1819cede5fd84c49a  tests/suite/entry_negative.lm2
+-6ff1d449ab88fdf1eedb067cfc85838a1923d6a8bcf88c53f0b13e127715c8b1  tools/build.lm2
++5cf3c719eeaa3749fd0fd949235d6aec15dfffbc8230d2db8bbeb4302289fc12  tools/build.lm2
+ 6418e8d600046500c784de746ddbe62c3077118123a681e804bdfcd4d980b33c  tools/docs_body.lm2
+ ddd92ba0232ee5bc9ba984f756fef1c0b073b2b23cb51571c937205a137a02a4  tools/docs_check.lm2
+ b5dcbf89f341d4f9c7af611acebdc183c4531a0dc452f1e69a02532f174bd42d  tools/docs_check_eol.lm2
+@@ -173,7 +173,7 @@ b607940a4134232ceb85fd32760a193e26c0fce03cb6729bc8334f9f5d73ee7a  tools/docs_tex
+ 9b66490075af4e5f17c8127344bce7fc27cdc125a89311e08e99f6baa6127ed0  tools/docs_unicode.lm2
+ 0cb0bd200285806022a114a1b88448ace0f40411adef7d89a02dfc09e4976635  tools/lmxchild.lm2
+ 1163918de9f51ec7413274b6845901d53ec60b2169ba5b5367621d42509a65c3  tools/lmxtool.lm2
+-2f7ef050e78519317654d584f5a159bc66cad50b06b8877bd089b62fde302a7b  tools/lmxtool_methods.lm2
++11721d040c401ce4eb0ec9bb6510882c33f6d78a5d25115030d1dc73d6943219  tools/lmxtool_methods.lm2
+ fc5e259a4b4816141a49f99528f223260698c3c0adf28b228cfa5cc508adb23b  tools/migrate.lm2
+ 0291e29b6a4ff2e41c46e86ac076059c67136313ad665af52f76edc858498c0b  tools/os_file_open.lm2
+ 55d4918744af6297af310c301c2fac5b32fdbaddfcd2c2a4042daf0588da9e92  tools/os_filesystem.lm2
+diff --git a/selfbuild/tools/build.lm2 b/selfbuild/tools/build.lm2
+index 4037c32d8..a30d1dbb9 100644
+--- a/selfbuild/tools/build.lm2
++++ b/selfbuild/tools/build.lm2
+@@ -4086,6 +4086,119 @@ fn: bld_graph_check (char@: repo; char@: stage; char@: base; char@: fe; char@: r
+     return: 0
+ end: bld_graph_check
+ 
++# The runnable program of one source of the new path (slice S3 of the structural-call design): `graph_trans emit
++# SOURCE OUT/p.lm1 native` by graph_exe, the L1 by the l1trans of the frontend bundle of fe (cwd stage/src), gcc with
++# the strict flags of a suite `runs` row (-O2 -fstrict-aliasing) and the driver hooks, and the link of OUT/p.o with
++# rt/driver.o and the bundle's l2_libc.o as OUT/p-prod.exe. Every step and the hashes of the inputs and outputs go to
++# OUT/record.txt; a record that exists refuses (a new directory for every attempt). Nothing is run: the program is run
++# apart as `OUT/p-prod.exe 0 entry N -- ARGS`. 0 built, else 1 with the failing step on stderr.
++fn: bld_graph_program (char@: repo; char@: stage; char@: base; char@: fe; char@: rt; char@: graph_exe; char@: source; char@: out) int
++    char@@: a c.calloc(70U, sizeof(char@))
++    int@: res c.calloc(2U, c.sizeof(c.int))
++    c.FILE@: rec 0
++    char@: backend bld_bundle_backend(fe)
++    char@: libc_dir suite_dir_of(fe)
++    char@: libc 0
++    char@: driver 0
++    char@: gcc "C:/Qt/Tools/mingw1310_64/bin/gcc.exe"
++    char@: src txt_path(stage, "src")
++    char@: lm1 0
++    char@: cfile 0
++    char@: obj 0
++    char@: exe 0
++    char@: log 0
++    char@: phase "emit"
++    int: n 0
++    int: ok 0
++    if: a = 0 || res = 0 || backend = 0 || libc_dir = 0 || src = 0 || graph_exe = 0 || source = 0 || out = 0
++        return: 1
++    libc := txt_path(libc_dir, "l2_libc.o")
++    driver := txt_path(rt, "driver.o")
++    lm1 := txt_path(out, "p.lm1")
++    cfile := txt_path(out, "p.c")
++    obj := txt_path(out, "p.o")
++    exe := txt_path(out, "p-prod.exe")
++    if: libc = 0 || driver = 0 || lm1 = 0 || cfile = 0 || obj = 0 || exe = 0
++        return: 1
++    if: file_exists(backend) = 0 || file_exists(libc) = 0 || file_exists(driver) = 0 || file_exists(graph_exe) = 0 || file_exists(source) = 0
++        c.fprintf(c.stderr, "GRAPH-PROGRAM needs the frontend bundle %s, the runtime %s, the graph tool %s and the source %s\n", fe, rt, graph_exe, source)
++        return: 1
++    if: file_exists(txt_path(out, "record.txt")) != 0
++        c.fprintf(c.stderr, "GRAPH-PROGRAM %s exists: a new directory for every attempt\n", out)
++        return: 1
++    dir_make(out)
++    rec := os_file_open(txt_path(out, "record.txt"), "wb")
++    if: rec = 0
++        c.fprintf(c.stderr, "GRAPH-PROGRAM cannot write the record in %s\n", out)
++        return: 1
++    log := txt_path(out, "record.txt")
++    ok := (cast: (int) (bld_hash_note(rec, source) = 0 && bld_hash_note(rec, graph_exe) = 0 && bld_hash_note(rec, driver) = 0 && bld_hash_note(rec, libc) = 0))
++    if: ok = 0
++        phase := "input hashes"
++    ---
++    # The graph tool is a driver program: the protocol `exe 0 entry 0`, the tool's own arguments after `--`.
++    if: ok != 0
++        a[0] := graph_exe
++        a[1] := "0"
++        a[2] := "entry"
++        a[3] := "0"
++        a[4] := "--"
++        a[5] := "emit"
++        a[6] := source
++        a[7] := lm1
++        a[8] := "native"
++        log := txt_path(out, "emit.log")
++        ok := (cast: (int) (bld_step(rec, a, 9, out, log, res) = 0))
++    ---
++    if: ok != 0
++        phase := "L1"
++        a[0] := backend
++        a[1] := lm1
++        a[2] := cfile
++        log := txt_path(out, "L1.log")
++        # L1 imports are rooted in the stage's generated src, as in bld_program_k. Output files stay in out.
++        ok := (cast: (int) (bld_step(rec, a, 3, src, log, res) = 0))
++    ---
++    if: ok != 0
++        phase := "CC"
++        log := txt_path(out, "CC.log")
++        a[0] := gcc
++        n := bld_cflags(a, 1, repo, stage, base, "-O2 -fstrict-aliasing", 1, 1, 0)
++        if: n < 0
++            ok := 0
++        else:
++            a[n] := "-c"
++            a[n + 1] := cfile
++            a[n + 2] := "-o"
++            a[n + 3] := obj
++            ok := (cast: (int) (bld_step_t(rec, a, n + 4, out, log, res, 3600000U) = 0))
++        ---
++    ---
++    if: ok != 0
++        phase := "LD"
++        a[0] := gcc
++        a[1] := obj
++        a[2] := driver
++        a[3] := libc
++        a[4] := "-Wl,--strip-debug"
++        a[5] := "-o"
++        a[6] := exe
++        log := txt_path(out, "LD.log")
++        ok := (cast: (int) (bld_step(rec, a, 7, out, log, res) = 0))
++    ---
++    if: ok != 0
++        phase := "output hashes"
++        log := txt_path(out, "record.txt")
++        ok := (cast: (int) (bld_hash_note(rec, lm1) = 0 && bld_hash_note(rec, cfile) = 0 && bld_hash_note(rec, exe) = 0))
++    ---
++    c.fclose(rec)
++    if: ok = 0
++        c.fprintf(c.stderr, "GRAPH-PROGRAM step %s FAIL (%s)\n", phase, log)
++        return: 1
++    c.printf("GRAPH-PROGRAM built %s\n", exe)
++    return: 0
++end: bld_graph_program
++
+ # This tool built by the frontend fe from the stage's tools sources as stage/label/lmxtool.exe, linked with the
+ # runtime object rt (the parts: text, winargs, sha256, replay, build, suite, the os and docs parts, migrate).
+ # Its grown source gets one hour for L2 translation, not the ordinary fifteen minutes.
+diff --git a/selfbuild/tools/lmxtool_methods.lm2 b/selfbuild/tools/lmxtool_methods.lm2
+index 5b09aca5a..3a6378245 100644
+--- a/selfbuild/tools/lmxtool_methods.lm2
++++ b/selfbuild/tools/lmxtool_methods.lm2
+@@ -1623,9 +1623,15 @@ fn: tool_main (char@@: args; int: n) int
+         if: bld_graph_check(args[2], args[3], args[4], args[5], args[6], args[7], args[8], args[9], args[10], expected_exit, runs, interp_exit, entry) != 0
+             return: 1
+         return: 0
++    # A runnable program from one source of the new path: emit native, l1trans, gcc and the link (bld_graph_program).
++    # It runs nothing.
++    if: n >= 10 && c.strcmp(args[1], "graph-program") = 0
++        if: bld_graph_program(args[2], args[3], args[4], args[5], args[6], args[7], args[8], args[9]) != 0
++            return: 1
++        return: 0
+     r := child(args, n)
+     if: r >= 0
+         return: r
+-    c.fprintf(c.stderr, "lmxtool: usage: selftest DIR [CHILD] | build-child REPO STAGE BASE FRONTEND RUNTIME OUT | sha256 FILE | rows PS1 OUT | stage-copy MANIFEST FROM TO | manifest LIST ROOT OUT | verify MANIFEST ROOT | deps RECORD | group-migrate ROOT SITES | checks LIST | steps LIST | same A B | exe-same A B | gate REPO STAGE BASE FRONTEND CENSUS-FRONTEND MUTANT-FRONTEND BOTH-FRONTEND RUNTIME OBSERVED LIST CENSUS-LIST OUT | replay ROWS SANDBOX WORK FRONTEND-A FRONTEND-B OUT FIRST COUNT | suite LIST REPO STAGE BASE FRONTEND RUNTIME OUT [OBSERVED] | os-walk-witness REPO STAGE BASE FRONTEND PROD OBS SOURCE OUT ENTRY SPEC | build-frontend REPO STAGE BASE PREVIOUS-FRONTEND LABEL | build-frontend-part REPO STAGE BASE PREVIOUS-FRONTEND LABEL MODULE REUSE-MANIFEST ABI-MANIFEST [REUSE-BUNDLE] | build-runtime REPO STAGE BASE HOSTED-FRONTEND LABEL | build-self REPO STAGE BASE FRONTEND RUNTIME LABEL | build-generation quick|full REPO STAGE BASE PREVIOUS-HOSTED-FRONTEND LABEL SMOKE-LIST [FULL-LIST] | bootstrap quick|full REPO STAGE BASE PREVIOUS-HOSTED-FRONTEND LABEL SMOKE-LIST [FULL-LIST] | rebuild frontend|runtime|tool|none REPO STAGE BASE HOSTED-FRONTEND RUNTIME-DIR LABEL SMOKE-LIST | build-frontend-host REPO STAGE BASE FRONTEND RUNTIME-DIR LABEL | build-frontend-link REPO STAGE BASE FRONTEND RUNTIME-DIR LABEL | build-graph REPO STAGE BASE FRONTEND RUNTIME-DIR LABEL | graph-same LOG EXPECTED | graph-check REPO STAGE BASE FRONTEND RUNTIME-DIR GRAPH-EXE OUT SOURCE EXPECTED [EXPECTED-EXIT=0|1|2 [RUNS [ANSWER]]]\n")
++    c.fprintf(c.stderr, "lmxtool: usage: selftest DIR [CHILD] | build-child REPO STAGE BASE FRONTEND RUNTIME OUT | sha256 FILE | rows PS1 OUT | stage-copy MANIFEST FROM TO | manifest LIST ROOT OUT | verify MANIFEST ROOT | deps RECORD | group-migrate ROOT SITES | checks LIST | steps LIST | same A B | exe-same A B | gate REPO STAGE BASE FRONTEND CENSUS-FRONTEND MUTANT-FRONTEND BOTH-FRONTEND RUNTIME OBSERVED LIST CENSUS-LIST OUT | replay ROWS SANDBOX WORK FRONTEND-A FRONTEND-B OUT FIRST COUNT | suite LIST REPO STAGE BASE FRONTEND RUNTIME OUT [OBSERVED] | os-walk-witness REPO STAGE BASE FRONTEND PROD OBS SOURCE OUT ENTRY SPEC | build-frontend REPO STAGE BASE PREVIOUS-FRONTEND LABEL | build-frontend-part REPO STAGE BASE PREVIOUS-FRONTEND LABEL MODULE REUSE-MANIFEST ABI-MANIFEST [REUSE-BUNDLE] | build-runtime REPO STAGE BASE HOSTED-FRONTEND LABEL | build-self REPO STAGE BASE FRONTEND RUNTIME LABEL | build-generation quick|full REPO STAGE BASE PREVIOUS-HOSTED-FRONTEND LABEL SMOKE-LIST [FULL-LIST] | bootstrap quick|full REPO STAGE BASE PREVIOUS-HOSTED-FRONTEND LABEL SMOKE-LIST [FULL-LIST] | rebuild frontend|runtime|tool|none REPO STAGE BASE HOSTED-FRONTEND RUNTIME-DIR LABEL SMOKE-LIST | build-frontend-host REPO STAGE BASE FRONTEND RUNTIME-DIR LABEL | build-frontend-link REPO STAGE BASE FRONTEND RUNTIME-DIR LABEL | build-graph REPO STAGE BASE FRONTEND RUNTIME-DIR LABEL | graph-same LOG EXPECTED | graph-check REPO STAGE BASE FRONTEND RUNTIME-DIR GRAPH-EXE OUT SOURCE EXPECTED [EXPECTED-EXIT=0|1|2 [RUNS [ANSWER]]] | graph-program REPO STAGE BASE FRONTEND RUNTIME-DIR GRAPH-EXE SOURCE OUT\n")
+     return: 2
+ end: tool_main
+diff --git a/to_fable2_fast_build.md b/to_fable2_fast_build.md
+index f15b44467..20e904f26 100644
+--- a/to_fable2_fast_build.md
++++ b/to_fable2_fast_build.md
+@@ -75,10 +75,14 @@ TOOL 0 entry 0 -- build-self R S B FE RT/driver.o LABEL
+ TOOL 0 entry 0 -- build-frontend-part R S B FE LABEL MODULE REUSE-MANIFEST ABI-MANIFEST [REUSE-BUNDLE]
+ 
+ TOOL 0 entry 0 -- graph-check R S B FE RT GRAPH-EXE OUT SOURCE EXPECTED [EXPECTED-EXIT [RUNS [ANSWER]]]
++TOOL 0 entry 0 -- graph-program R S B FE RT GRAPH-EXE SOURCE OUT
+ TOOL 0 entry 0 -- suite TARGETED-LIST R S B FE RT/driver.o OUT [RT/driver-observe.o]
+ ~~~
+ 
+-build-self и suite принимают файл driver.o; build-graph/build-frontend-host и graph-check — каталог RT.
++build-self и suite принимают файл driver.o; build-graph/build-frontend-host, graph-check и graph-program —
++каталог RT. graph-program строит из одного исходника `OUT/p-prod.exe` (emit native, l1trans, gcc, компоновка с
++driver.o и l2_libc.o) и ничего не запускает: запуск отдельный, `OUT/p-prod.exe 0 entry N -- ARGS`; SOURCE и OUT
++задавайте абсолютными путями, OUT новый на каждую попытку.
+ У graph-check EXPECTED-EXIT=2 означает отказ построения; не переносить старые ожидания отказа,
+ которые отменены текущей нормой.
+ 

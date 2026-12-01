@@ -1,0 +1,21 @@
+# K03 NS-ROLES-1b (Codex K03-NS-ROLES-NEXT-20261007-09; v3 M2; docs/LMX_semantics.en.md:304, :307, :398): after
+# `box: Model` the held reference box selects Model, and `call: box` executes Model's body as `call: Model` does;
+# bare `box` only reads the reference and `box()` is a structural form, not a call; nothing runs at the binding.
+# In a method.  Exit 7; 81 if the binding ran Model, 82 if the two `call: box` did not each run it once.
+int: hits 0
+Model:
+    int: v 1
+    node\hits: node\hits + 1
+end: Model
+fn: m () int
+    box: Model
+    if: node\hits != 0
+        return: 81
+    call: box
+    call: box
+    if: node\hits != 2
+        return: 82
+    return: 7
+end: m
+sendMessage: exit(exit_code: m(); stdout: ""; stderr: "")
+return

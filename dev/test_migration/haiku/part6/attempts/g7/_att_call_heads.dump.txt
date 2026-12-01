@@ -1,0 +1,38 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g7/selector_call_heads.lm3 
+Observed:
+    int: first 11
+    int: second 12
+    int: literal 13
+end: Observed
+Calls:
+    Box:
+        int: x
+        return: int
+        pick:
+            return: (x + 1)
+        end: pick
+    end: Box
+    Box:
+        int: x
+        return: int
+        pick:
+            return: (x + 2)
+        end: pick
+    end: Box
+    [0]Box:
+        int: x
+        return: int
+        pick:
+            return: (x + 3)
+        end: pick
+    end: [0]Box
+end: Calls
+int: first Calls\[0]Box\pick(10)
+int: second Calls\[1]Box\pick(10)
+int: literal Calls\`[0]Box`\pick(10)
+main_case:
+    main: (:= (Observed \ first) first) (:= (Observed \ second) second) (:= (Observed \ literal) literal)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1127

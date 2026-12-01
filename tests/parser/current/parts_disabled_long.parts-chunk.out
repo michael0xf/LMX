@@ -1,0 +1,5 @@
+structure fields=2
+  Inactive disabled "x: f(a, [b])"
+  frame head="z" body=structure fields=1
+    atom "1"
+PARTS parts 1 need-more 1 readings 1 equal 1 moves 1

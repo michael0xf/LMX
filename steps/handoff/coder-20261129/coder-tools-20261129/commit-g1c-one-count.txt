@@ -1,0 +1,31 @@
+[coder] Count the line breaks of a bounded body once in the common P0
+
+A bounded form whose closing delimiter is looked for first (an ordinary round
+group, a square group at a field start, the old path of a call) counted the line
+breaks of its body twice: the observation counted them for its row, then the
+choice between a context of the loop of fields and a nested document counted
+the same bytes again (slice 1c of the grammar stage; the boundary by Sol and
+Astra, Request ID CODER-SOL-DESIGN-G1C-20261128-01). Now lm_p0_body_spans_lines
+answers at once from the sign of a single-line text, or counts the bytes inside
+the found pair once; the one answer goes to the choice and to the observation
+(lm_p0_probe_body); lm_p0_probe_group is removed. The ordinary start of a round
+group and a start `[` keep their look for the delimiter: their classification is
+the next slice.
+
+No answer, tree or ledger row changes. Checks on the candidate coder-g1c01,
+built from the coder-g1b01 set: the component chain passes with the runtime
+objects equal to the base byte for byte; PARSER-SUITE 517 cases, 0 failed (6
+new, their prints taken from the base before the run); PARSER-BOUNDS 452 cases,
+494 rows, 0 failed; the corpus, the 1931 own sources of the project, the 2603
+sources under docs and the sweep of 1705 bracket-only bodies give the same
+answers as the base; under gdb the calls of the line-break counter fell on
+every control (both counts of a single-line body, the count of the observer of
+a multi-line body) while the searches for a pair stayed the same; `bootstrap
+quick` from the candidate set builds two whole generations with 0 failures that
+are a fixed point (5 files byte-equal, 3 images equal apart from the linker
+stamps, 363 consumed inputs on both sides); lmx-dev check:syntax passed. The
+full list and the graph set were not run for this slice (a parse-only change
+without one changed answer). The witness:
+steps/witnesses/p0-one-count-20261128/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

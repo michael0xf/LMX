@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "date_utc": "2026-11-30",
+  "scope": "Verification index for the 181-component source patch applied to the uploaded LMX tree.",
+  "components": 181,
+  "final_composition_report": "VERIFICATION_HEADLESS_2026-11-30.json",
+  "authoritative_count_rule": "The 30 November result is 147/147 for the actual headless post-prune run. The 26 November graphics-enabled 180-component result and separate NNabla sanitizer checks retain their original scopes.",
+  "previous_verified_phase": {
+    "components": 176,
+    "ctest_passed": 129,
+    "ctest_failed": 0,
+    "scope": "Complete merged composition immediately before the HDF5/PnetCDF/netCDF/libxml2 expansion and MAT73 follow-up.",
+    "not_final_180_result": true
+  },
+  "platform": "Linux x86_64",
+  "compiler": "GCC 14.2.0",
+  "production_dialect": "C99 with -pedantic-errors for the selected profiles; individual adapters record exact changes and exclusions.",
+  "source_downloads_during_build": false,
+  "group_reports": [
+    "../../third_party/lmx_c99_compact/extensions/numeric_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/storage_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/control_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/knowledge_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/science_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/pdf_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/platform_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/bundles_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/netsurf_extra/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/scientific_hdf5/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/scientific_netcdf/libxml2_VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/knowledge_extra/MAT73_INTEGRATION.json",
+    "../../third_party/lmx_c99_compact/extensions/scientific_pnetcdf/CROSSREAD_VERIFICATION.json",
+    "../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/VERIFICATION.json"
+  ],
+  "symbol_audit": "SYMBOL_AUDIT_2026-11-26.json",
+  "catalog_validation": "../core_catalog/validation/README.ru.md",
+  "mpi_execution": {
+    "single_rank_mpi_io": "PASS in HDF5 and PnetCDF focused tests; netCDF dispatch and independent CDF5 cross-reading have separate reports.",
+    "multi_rank": "NOT_RUN: host environment blocks multi-rank MPI initialization; retained test code supports later execution on a suitable platform.",
+    "environment": "Current headless run uses matching Open MPI 5.0.7 headers/runtime; UCX_VFS_ENABLE=n is a host setting. Earlier MPICH environment details remain in the dated 26 November report."
+  },
+  "known_failures": [
+    {
+      "component": "pdf_extra:pdfio",
+      "feature": "Encrypted CreationDate getter",
+      "status": "KNOWN_FAIL",
+      "expected": 1700000000,
+      "observed": 0,
+      "details": "../../third_party/lmx_c99_compact/extensions/pdf_extra/KNOWN_LIMITATIONS.md",
+      "included_in_pass_count": false
+    }
+  ],
+  "not_claimed": [
+    "Every upstream API/format extension correct",
+    "Hardware flash/power-loss tests",
+    "Full Windows/macOS/embedded validation of additions",
+    "Target CPU performance or peak RAM",
+    "Final linked LMX kernel or L3 wrapper execution",
+    "Full multi-rank MPI validation",
+    "Complete XML/DAP or scientific-format conformance corpora"
+  ],
+  "source_license_limits": [
+    "Inherited Mint/afan NOASSERTION records stay explicit and are not relicensed by this patch."
+  ],
+  "data_rescue_previous_phase": {
+    "result": "PASS",
+    "raw_csv_bytes": 3731,
+    "zlib_bytes": 1513,
+    "rs_blocks": 7,
+    "intentionally_damaged_bytes": 56,
+    "verification": "Re-read damaged file, RS correction, header bounds, decompression, CRC and full byte equality"
+  },
+  "symbol_audit_tool": "tools/audit_symbols.py",
+  "previous_full_composition_summary": {
+    "components": 180,
+    "build": "PASS",
+    "ctest_passed": 138,
+    "ctest_failed": 0,
+    "evidence": "VERIFICATION_2026-11-26.json"
+  },
+  "current_composition_status": {
+    "date": "2026-11-30",
+    "source_component_count": 181,
+    "default_graphics_profile": {
+      "configure": "BLOCKED_MISSING_SYSTEM_OPENGL_SDK",
+      "build": "NOT_RUN",
+      "ctest": "NOT_RUN",
+      "scope": "Current graphics-enabled composition; not covered by the headless result"
+    },
+    "headless_profile": {
+      "option": "LMX_HEADLESS=ON",
+      "configure": "PASS",
+      "build": "PASS",
+      "ctest": {
+        "passed": 147,
+        "failed": 0
+      },
+      "after_source_pruning": true,
+      "report": "../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json"
+    },
+    "previous_full_composition_report": "../../docs/c99_archive/VERIFICATION_2026-11-26.json",
+    "addition_reports": [
+      "extensions/nnabla_c_runtime/VERIFICATION.json"
+    ],
+    "addition_native_validation": {
+      "component": "nnabla_c_runtime:nnabla_c_runtime",
+      "strict_c99_build": "PASS",
+      "release_ctest": {
+        "passed": 8,
+        "failed": 0
+      },
+      "asan_ubsan_ctest": {
+        "passed": 8,
+        "failed": 0
+      },
+      "scope": "Only the new NNabla profile; historical whole-composition counts remain separate."
+    },
+    "lmx_runtime": "NOT_RUN: adapter drafts/catalog only"
+  },
+  "retention_audit": "THIRD_PARTY_RETENTION_2026-11-30.json"
+}

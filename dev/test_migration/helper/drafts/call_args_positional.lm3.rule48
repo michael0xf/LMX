@@ -1,0 +1,25 @@
+# Witness: call(Args Sum\add) по позиции: поля Args (7, 3) идут во входы a и b; Counter\steps 73.
+# Перевод (правило 48): области как написаны; запуск двухместной формы call(Args Sum\add) сохранён — попытка.
+@: Counter (
+    int: steps 0
+)
+@: Sum (
+    int: a 1
+    int: b 2
+    return: int
+    add(
+        Counter\steps := Counter\steps + a * 10 + b
+    )
+)
+@: Args (
+    int: a 7
+    int: b 3
+)
+@: main_case (
+    main:
+        int: k 0
+        call(Args Sum\add)
+    end: main
+)
+main_case\main()
+int: steps Counter\steps

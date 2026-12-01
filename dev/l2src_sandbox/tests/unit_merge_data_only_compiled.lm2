@@ -1,0 +1,17 @@
+Model:
+    int: x
+    x: x + 1
+    x: x + 1
+end: Model
+
+Data:
+    int: pad
+    int: x
+end: Data
+
+Data\pad: 2
+Data\x: 3
+R: merge: Model Data
+call: R
+sendMessage: exit(exit_code: R\x * 10 + R\pad; stdout: ""; stderr: "")
+return

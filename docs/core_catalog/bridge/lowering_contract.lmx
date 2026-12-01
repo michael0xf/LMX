@@ -1,0 +1,24 @@
+# Required integration surface. These are ordinary named signature requirements,
+# not existing methods, and not a new language receiver or runtime dispatcher.
+# The implementation must bind real methods to these contracts before use.
+BridgeLowerError:
+    int: code
+    []char: message
+
+BridgeLowerRequirements:
+    Open :: (@: request; @: catalog; @: entry; return: @)
+    Finish :: (@: frame; int: status; return: @BridgeData\CallResult)
+    Release :: (@: frame)
+    []char: openStatus "REQUIRES_KERNEL_IMPLEMENTATION"
+    []char: finishStatus "REQUIRES_KERNEL_IMPLEMENTATION"
+    []char: releaseStatus "REQUIRES_KERNEL_IMPLEMENTATION"
+    []char: openContract "Read the explicit component catalog and entry; resolve the typed adapter plan bound to this request.context and catalog by the same component identity and capi_id. Check source declaration, ordered arity, return, selected profile, native gate and all plan requirements before materialisation. Use that plan's parameter/result ABI, conversion and callback_shape evidence; validate actual arguments and owner, materialize/pin, create a temporary C frame and return its raw address inside L2 only. Missing, stale or incompatible plans fail before entry into C."
+    []char: typedPlanContract "Provider assembly explicitly associates request.context and its component catalog with references to the loaded C99AdapterPlans_<component> Structure and its Entries. Lookup uses the supplied entry's canonical capi_id, never a guessed symbol or filename. Decode Types, Parameters, Returns and Profiles from that same plan. Census Parameters.model and the callback flag are descriptive source hints, not lowering authority: they cannot select a trampoline or override a proved callback_pointer_cell/callback_array. Admit callback_shape where recorded against the exact selected C declarator; absent evidence is not supplied by a model hint or a matching :: signature. Retain this call's admitted plan/profile identity and conversion contract through finish/release, including reentry."
+    []char: finishContract "Read status and exact native result using the same admitted typed adapter plan and this call's saved output destinations; create ordinary LMX values and transfer authorized outputs under that operation's publication contract. Never publish the raw C frame. The enclosing finally releases remaining leases on every exit."
+    []char: releaseContract "Idempotent, nonthrowing cleanup of temporary frame, leases and untransferred outputs; valid after success or failure of the C gate and finish. Registered immediately after a successful open."
+    []char: callbackContract "Retain target/context for the documented interval; invoke the ordinary LMX callable through the common engine and convert its actual result back to the exact C callback type. Admit the execution context and native-thread entry explicitly; never invent Message delivery, hidden waiting or a continuation protocol. Message remains explicit program code."
+    []char: failureContract "LMXC_REVIEW_REQUIRED becomes an explicit failed CallResult, not a successful zero/null result. Open rolls back partial allocation; finish is finally-safe."
+    []char: graphContract "The frame is per-call host ABI, not graph storage, not an arena descriptor, not a shared singleton and not a persistent mirror of DATA."
+    []char: reentryContract "An ordinary C-to-LMX callback can reuse active DATA and overwrite its formals by normal argument passing. Snapshot the current call's owner, selected entry, argument values, output destinations and cleanup identity into this activation's CODE locals or its own temporary native frame before invoking foreign code. Never reread a shared DATA formal to recover an outstanding call's arguments or frame after a callback. Preserve normal DATA updates for subsequent LMX calls."
+    []char: argumentLifetimeContract "A fresh argument vector preserves object identity; it is not a deep copy or a lifetime guarantee. The frame must retain the exact admitted Resource/Callback and backing storage until return. A callback cannot invalidate an outstanding borrow: pin/materialize it or refuse that mutation under the operation's existing lifetime contract."
+    []char: destinationContract "An out/inout argument names an actual admitted destination. A clean-graph destination must already have initialized storage; an uninitialized source declaration has no payload to fill. An explicitly supplied frame place remains frame state under normal admission and lifetime rules, without publication into its source declaration. Out may skip reading the destination's old value; it does not invent storage, ownership or a place reference."

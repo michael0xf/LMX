@@ -1,0 +1,22 @@
+@: Observed (
+    int: hits 0
+    int: r 0
+)
+@: f_case (
+    int: hits 4
+    return: int
+    f(
+        if: 1
+            node\hits := 6
+        end: if
+        return: node\hits
+    )
+)
+int: r f_case\f()
+@: main_case (
+    main(
+        Observed\hits := f_case\hits
+        Observed\r := r
+    )
+)
+main_case\main()

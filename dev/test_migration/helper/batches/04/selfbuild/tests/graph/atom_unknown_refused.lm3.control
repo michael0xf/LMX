@@ -1,0 +1,7 @@
+# An atom that names nothing stays a word: a path through it reads no field -- answer 3 (plan M11 5a).
+# The former main held Struct1 in its data part and had no code: there is no call; the root reads through
+# the area's recorded fields.
+@: MainArea (
+    Struct1(Nothing(int: v 9))
+)
+int: seen MainArea\Struct1\Nothing\v

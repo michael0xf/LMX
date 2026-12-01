@@ -1,0 +1,29 @@
+# CODEX-AUTHOR-OS-COMMON-PIPELINE-20261023T013324Z: a sub of the selected os branch, called twice from the root
+# as sub_call_unit.lm2 calls the unit's: each call adds 1 (win) or 2 (default) to the unit's hits.
+# Entry count() + 5: 7 for win, 9 for default.
+# Rule 16: the state is the named record Observed, written and read by its explicit path Observed\hits.
+@: Observed (int: hits 0)
+os:
+    win:
+        @: os_tick_case (
+            os_tick:
+                Observed\hits := Observed\hits + 1
+            end: os_tick
+        )
+    default:
+        @: os_tick_case (
+            os_tick:
+                Observed\hits := Observed\hits + 2
+            end: os_tick
+        )
+end: os
+@: count_case (
+    return: int
+    count:
+        return: Observed\hits
+    end: count
+)
+os_tick_case\os_tick()
+os_tick_case\os_tick()
+send: exit(exit_code: count_case\count() + 5; stdout: ""; stderr: "")
+return

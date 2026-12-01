@@ -1,0 +1,16 @@
+Producer:
+    int: calls 0
+    return: int
+    make:
+        node\calls += 1
+        return: 7
+
+Receiver:
+    @: first
+    int: second
+    return: int
+    ignore:
+        return: 4
+    runFirst:
+        first()
+        return: 4

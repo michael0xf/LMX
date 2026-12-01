@@ -1,0 +1,11 @@
+# q3_independent_lone
+independent:
+    Lone:
+        int: a 2
+        int: b 3
+        out := a + b
+    end: Lone
+int: out 0
+Lone()
+send: exit(exit_code: out; stdout: ""; stderr: "")
+return

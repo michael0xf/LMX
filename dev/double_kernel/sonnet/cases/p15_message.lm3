@@ -1,0 +1,2 @@
+send: exit(exit_code: 0; stdout: "d")
+double: x 1.5

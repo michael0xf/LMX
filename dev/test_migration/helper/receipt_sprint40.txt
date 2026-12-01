@@ -1,0 +1,40 @@
+receipt sprint -40/-41 (итоговая) + партия 13 - helper
+
+СПРИНТ -40 ЗАВЕРШЁН: все 34 отложенных файла классифицированы. Метод -41 (сначала база) применён ко всем
+переводам; у каждой строки в карточке колонка «база».
+
+ИТОГ СПРИНТА (34 файла):
+A (2, опубликованы 19a661c93): formal_default_none_refused (--exit 7, run-393), data_field_top_and_nested_control (run-440).
+B «интерпретатор не исполняет прежний текст» (перевод не расходится; у трёх верные тексты оставлены в batches):
+- free_value_types: база 81 = черновик 81 (run-723), текст batches/12;
+- free_field_places: база 3 = черновик 3 (run-745), текст batches/12;
+- free_index_places: база 3 = черновик 3 (run-746), текст batches/12;
+- absent_head_return_refused: 3 = 3 (run-416, drafts/); common_numeric_array: 3 = 3 (run-440, drafts/);
+  free_name_chain: 5 = 5 (run-472, drafts/); assign_typed_known: 4 = 4 (run-505, drafts/); address_of_local: 3 = 3 (run-521, drafts/).
+B «перевод расходится с базой» (черновики drafts/, причины не установлены):
+- comma_boundary: база 3 -> 5 (run-471); free_result_convert: 5 -> 82 (run-476); free_graph_address: 3 -> 5 (run-498);
+  call_throws_obligation: 81 -> 3 (run-520; повтор с корневой @: target — тоже 3, run-644); free_slot_rebind: 3 -> 5 (run-693);
+  free_model_admit: 3 -> 5 (run-742).
+B настоящие причины (карточки исправлены, тексты не готовились):
+- правило 38 (callable результат fn: () T): free_held_model, free_held_receive, free_entry_binding;
+- правило 32 (слоты-вызываемые/сигнатуры): assign_known (формал cb), callable_place_signature, bound_order_axby,
+  bound_typed_reception, copy_name_codes (32/35 merge-копия тел);
+- правило 32 смешанный: formal_defaults (умолчания по правилу 3 + callable place), entry_admission_order (правило 45 + слоты);
+- правило 30: call_launch_throws_obligation (call(D target));
+- правило 33: free_c_abi, free_value_consumers (predef + c.lmx_type_base);
+- machine-профиль: free_machine_ops;
+- absent-head норма + PARTS: absent_head_definition (suite:141 с частью);
+- PARTS: declaration_site + declaration_site_part (run_texts исполняет файлы отдельно, run-651; переводы в drafts/*.dyn-parts);
+- пути к частям fn (правила 18/19/23): construction_private_ref (карточка 02).
+
+ПАРТИЯ 13 (20 файлов, карточки готовы): graph_* machine (9, настоящие причины), head_index_array_refused — отказ
+воспроизведён на сборке: build answered 2 (run-390, --exit 2 PASS; черновик в drafts/), head_index_old/typed,
+held_structure_places, immutable_* (3), index_checked_access, index_numeric_* (2) — причина «машинный вход» снята,
+файлы в очереди переноса base-first после спринта. A 0 / B 20 в текущем состоянии; 9 файлов очереди могут дать A.
+
+CLASSES партия 13: A 0 / B 20. CLASSES спринт: 2 A (опубликованы) + 32 B с колонкой «база».
+Хэши (по буквам, после последней записи):
+cards.tsv c9a280661f97aeb1b70ee920774a9612e7579a3a4c9ee753b2065c559f870c33
+receipt_sprint40.txt (после записи — в письме), receipt_batch13.txt (после записи — в письме)
+Прогоны спринта: run-393…396, 416, 440, 450, 471, 472, 476, 498, 505, 520, 521, 603 (базы), 644, 651, 693, 723, 742, 745, 746, 390.
+Значения/коды — из логов тех же файлов.

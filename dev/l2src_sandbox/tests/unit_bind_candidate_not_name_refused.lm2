@@ -1,0 +1,23 @@
+# OPUS-TYPED-BINDING-20260930-20 (next_core_tasks.md §3 item 207), K03 NS-ROLES-CALL (docs :668): Model exists, so
+# `Model: b mk()` is Model's call -- refused by its arity; the removed typed receiving route's limit went with it.
+Model:
+    size_t: value 1U
+end: Model
+
+Other:
+    int: p 1
+    int: q 2
+end: Other
+
+fn: mk () Model
+    t: merge: Model
+    return: t
+end: mk
+
+fn: m () int
+    Model: b mk()
+    return: 7
+end: m
+
+sendMessage: exit(exit_code: m(); stdout: ""; stderr: "")
+return

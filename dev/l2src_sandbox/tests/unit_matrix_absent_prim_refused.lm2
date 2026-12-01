@@ -1,0 +1,10 @@
+# Historical filename retained. Unknown x is a named Structure with int5
+# in its body, not a primitive variable; reaching its declaration is legal.
+fn: probe () int
+    x: 5
+    return: 0
+end: probe
+
+int: r probe()
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

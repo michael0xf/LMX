@@ -1,0 +1,100 @@
+fn: dev_note_kind (c.DevJson@: payload) char@
+    char@: status dev_prop(payload, "status", "")
+    char@: outcome dev_prop(payload, "result", "")
+    char@: execution dev_prop(payload, "execution", "")
+    char@: why dev_prop(payload, "message", "")
+    if: txt_eq(status, "indexError")
+        return: "serverError"
+    if: txt_eq(dev_prop(payload, "compilerWindow", ""), "closed")
+        char@: reason dev_prop(payload, "reason", "")
+        if: reason[0] != '\0' && txt_starts(reason, "Compiler window is closed.") = 0 && txt_starts(reason, "Compiler permit expired") = 0
+            return: "serverError"
+        ---
+    if: txt_eq(status, "invalidRequest") || txt_eq(why, "file must be an existing file inside the project") || txt_eq(why, "This accepted producer does not support that file extension")
+        return: "requestError"
+    if: txt_eq(outcome, "rejected")
+        return: "sourceRejected"
+    if: txt_eq(execution, "unavailable")
+        return: "notRun"
+    if: txt_eq(execution, "protocolError")
+        return: "serverError"
+    if: txt_eq(execution, "crash")
+        return: "producerError"
+    if: txt_eq(execution, "cancelled")
+        return: "cancelled"
+    if: txt_eq(execution, "timeout") || txt_eq(execution, "resourceLimit")
+        return: "resourceLimit"
+    if: dev_truth(dev_get(payload, "stale"))
+        return: "stale"
+    return: 0
+end: dev_note_kind
+
+fn: dev_incident (c.DevHeap@: heap; char@: config_path; char@: operation; c.DevJson@: id; c.DevJson@: payload; char@: kind) c.DevJson@
+    c.DevJson@: note dev_new(heap, 2)
+    char@: generated c.devp_run_suffix()
+    char@: incident "unavailable"
+    if: generated != 0
+        incident := dev_copy(heap, generated, c.strlen(generated))
+        c.free(generated)
+    ---
+    char@: title "LMX-DEV REQUEST ERROR"
+    char@: hint "Correct the request using the diagnostic."
+    if: txt_eq(kind, "serverError")
+        title := "LMX-DEV L2 SERVER ERROR"
+        hint := "The new L2 server could not establish a verdict. Fix the L2 server or its integration, or send this incident and its receipt to the maintainer before retrying."
+    if: txt_eq(kind, "producerError")
+        title := "LMX-DEV PRODUCER CRASH"
+        hint := "Inspect the producer log and repair or replace the pinned producer. This is not a verdict on the source."
+    if: txt_eq(kind, "notRun")
+        title := "LMX-DEV NOT RUN"
+        hint := "Read the reason and resolve the permission, pipeline, or producer condition before retrying."
+    if: txt_eq(kind, "sourceRejected")
+        title := "LMX-DEV PRODUCER REJECTION"
+        hint := "Read the diagnostic or build log and correct the checked input."
+    if: txt_eq(kind, "resourceLimit")
+        title := "LMX-DEV RESOURCE LIMIT"
+        hint := "Check the time and memory limits and the producer log before retrying."
+    if: txt_eq(kind, "cancelled")
+        title := "LMX-DEV CANCELLED"
+        hint := "The owned job was cancelled. The receipt records the operation's last state."
+    if: txt_eq(kind, "stale")
+        title := "LMX-DEV INPUTS CHANGED"
+        hint := "Repeat the check once on the intended inputs after the changes are settled."
+    char@: why dev_prop(payload, "message", "")
+    char@: headline dev_cat(heap, dev_cat(heap, title, " ["), dev_cat(heap, incident, "]. "))
+    char@: display dev_cat(heap, headline, hint)
+    if: why[0] != '\0'
+        display := dev_cat(heap, dev_cat(heap, display, " Detail: "), why)
+    char@: receipt dev_prop(payload, "receipt", 0)
+    if: receipt != 0
+        display := dev_cat(heap, dev_cat(heap, display, " Receipt: "), receipt)
+    dev_pair(heap, note, "server", "lmx-dev-l2")
+    dev_pair(heap, note, "incidentId", incident)
+    dev_pair(heap, note, "kind", kind)
+    dev_pair(heap, note, "operation", operation)
+    dev_add(heap, note, "requestId", id)
+    dev_add(heap, note, "receipt", dev_get(payload, "receipt"))
+    dev_add(heap, note, "log", dev_get(payload, "log"))
+    dev_pair(heap, note, "message", display)
+    size_t: count 0U
+    char@: line dev_serialize(heap, note, 0, @ count)
+    if: line != 0
+        char@: journal dev_join_path(heap, dev_parent_path(heap, config_path), "lmx-dev-errors.jsonl")
+        c.devp_log_error(journal, line, count)
+    else:
+        c.devp_log_error(0, display, c.strlen(display))
+    ---
+    return: note
+end: dev_incident
+
+fn: dev_fault_data (c.DevHeap@: heap; char@: error_code; char@: reason; char@: config_path; char@: method; c.DevJson@: id) c.DevJson@
+    c.DevJson@: error_data dev_error(heap, error_code, reason)
+    char@: kind "requestError"
+    if: txt_eq(error_code, "-32603")
+        kind := "serverError"
+    c.DevJson@: note dev_incident(heap, config_path, method, id, error_data, kind)
+    dev_add(heap, error_data, "data", note)
+    if: txt_eq(kind, "serverError")
+        dev_add(heap, error_data, "message", dev_get(note, "message"))
+    return: error_data
+end: dev_fault_data

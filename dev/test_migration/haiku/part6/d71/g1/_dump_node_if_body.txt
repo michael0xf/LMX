@@ -1,0 +1,19 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g1/node_if_body.v71.lm3 
+Observed:
+    int: hits 6
+    int: r 6
+end: Observed
+f_case:
+    return: int
+    f:
+        if: 1 ((:= (Observed \ hits) 6))
+        return: (Observed \ hits)
+    end: f
+end: f_case
+int: r f_case\f()
+main_case:
+    main: (:= (Observed \ r) r)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2968

@@ -1,0 +1,15 @@
+# CONTROL for declarg_a07: the unnamed actual removed (only the named y := 4); the call passes: y 4, seen 34.
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: HArea (
+    int: x 3
+    int: y 6
+    return: int
+    h(
+        return: x * 10 + y
+    )
+)
+
+Observed\seen := HArea\h(y := 4)

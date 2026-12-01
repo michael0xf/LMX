@@ -1,0 +1,6 @@
+[coder] Name the full-list log by its real path in the generator witness
+
+The receipt of the full list is `gen-05/accept/full.log` (the tool writes its
+per-row files under `full/`); the witness named a file that does not exist.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

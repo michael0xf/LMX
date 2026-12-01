@@ -1,0 +1,14 @@
+set pagination off
+set confirm off
+set print address off
+break lmx_call_note_walk_fail
+run
+echo \n=== FIRST STOP\n
+bt 20
+info args
+info locals
+continue
+echo \n=== SECOND STOP\n
+bt 20
+info args
+kill

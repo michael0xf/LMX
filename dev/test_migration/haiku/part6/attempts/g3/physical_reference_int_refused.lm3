@@ -1,0 +1,34 @@
+# The first check accepts raw int-reference data without executing it.
+@: Observed (
+    int: before 0
+    int: after 0
+    int: calls 0
+)
+int: calls 0
+@: touch_case (
+    return: int
+    touch:
+        calls := calls + 1
+        return: 0
+    end: touch
+)
+@: Bad (
+    int: p 99
+    @: A (
+        int: v 7
+    )
+    @Missing: s
+    Types(
+        @int: p
+        @A: s
+    )
+)
+@: main_case (
+    main:
+        Observed\before := 1
+        Bad\Types()
+        Observed\after := 1
+        Observed\calls := calls
+    end: main
+)
+main_case\main()

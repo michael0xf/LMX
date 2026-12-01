@@ -1,0 +1,32 @@
+# Witness c6_sub_argument -- f(s()) with the sub s (seen + 1) given as an actual: a sub has no result, refused 5, seen 0
+# Norm: fable R102/R103; step C6 (PLAN §17)
+# The two pairs stay two declarations of one name: the repeat takes the former place.
+# The sub keeps no return field (rule 2): the refusal 5 stays on the missing result.
+@: Observed (int: seen 0; int: r 0)
+@: SSArea (
+    s(
+        Observed\seen := Observed\seen + 1
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+@: FArea (
+    u8: a
+    return: int
+    f(
+        return: 2
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(SSArea\s())
+    )
+)
+MainArea\main()

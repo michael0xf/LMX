@@ -1,0 +1,19 @@
+# Slice C2 (пин: отказ 4) — путь A[0] в int-ссылку (попытка 3: ссылка в DATA main_case).
+@: Observed (
+    int: seen 0
+    @: q int
+)
+@: main_case (
+    @: A (
+        @: B (
+            int: w 2
+        )
+    )
+    int: x 5
+    main:
+        int: kk 0
+        Observed\q := @(Observed\seen)
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

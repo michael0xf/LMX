@@ -1,0 +1,678 @@
+
+# ---------- JSON: decode, encode, numbers, json.dumps(indent=2) emit ----------
+
+# One hexadecimal digit as its value, or -1.
+fn: rs_hexval (unsigned: b) int
+    if: b >= 48U && b <= 57U
+        return: (cast: (int) b) - 48
+    ---
+    if: b >= 97U && b <= 102U
+        return: (cast: (int) b) - 87
+    ---
+    if: b >= 65U && b <= 70U
+        return: (cast: (int) b) - 55
+    ---
+    return: 0 - 1
+end: rs_hexval
+
+# Decode the JSON string at `at`: escapes and surrogate pairs become UTF-8
+# bytes; the decoded bytes may contain NUL. 0 ok; 1 invalid or a lone
+# surrogate (the reference cannot write one either).
+fn: rs_jstr_decode (char@: d; size_t: n; size_t: at; char@@: out; size_t@: out_len; size_t@: after) int
+    char@: buf 0
+    size_t: used 0U
+    size_t: pos at
+    unsigned: byte 0U
+    unsigned: point 0U
+    unsigned: low 0U
+    int: done 0
+    if: out = 0 || out_len = 0 || after = 0 || at >= n || d[at] != 34
+        return: 1
+    ---
+    buf := c.malloc(n - at + 1U)
+    if: buf = 0
+        return: 1
+    ---
+    pos := pos + 1U
+    while: pos < n && done = 0
+        byte := rs_b(d, pos)
+        pos := pos + 1U
+        if: byte = 34U
+            done := 1
+        else:
+            if: byte != 92U
+                buf[used] := (cast: (char) byte)
+                used := used + 1U
+            else:
+                if: pos >= n
+                    c.free(buf)
+                    return: 1
+                ---
+                unsigned: esc rs_b(d, pos)
+                pos := pos + 1U
+                int: simple 0
+                if: esc = 34U || esc = 92U || esc = 47U
+                    buf[used] := (cast: (char) esc)
+                    used := used + 1U
+                    simple := 1
+                ---
+                if: simple = 0 && esc = 98U
+                    buf[used] := (cast: (char) 8)
+                    used := used + 1U
+                    simple := 1
+                ---
+                if: simple = 0 && esc = 102U
+                    buf[used] := (cast: (char) 12)
+                    used := used + 1U
+                    simple := 1
+                ---
+                if: simple = 0 && esc = 110U
+                    buf[used] := (cast: (char) 10)
+                    used := used + 1U
+                    simple := 1
+                ---
+                if: simple = 0 && esc = 114U
+                    buf[used] := (cast: (char) 13)
+                    used := used + 1U
+                    simple := 1
+                ---
+                if: simple = 0 && esc = 116U
+                    buf[used] := (cast: (char) 9)
+                    used := used + 1U
+                    simple := 1
+                ---
+                if: simple = 0 && esc != 117U
+                    c.free(buf)
+                    return: 1
+                ---
+                if: simple = 0
+                    point := 0U
+                    int: hi 0
+                    while: hi < 4
+                        if: pos >= n
+                            c.free(buf)
+                            return: 1
+                        ---
+                        int: hv rs_hexval(rs_b(d, pos))
+                        if: hv < 0
+                            c.free(buf)
+                            return: 1
+                        ---
+                        point := point * 16U + (cast: (unsigned) hv)
+                        pos := pos + 1U
+                        hi := hi + 1
+                    ---
+                    if: point >= 0xD800U && point <= 0xDBFFU
+                        if: pos + 1U >= n || rs_b(d, pos) != 92U || rs_b(d, pos + 1U) != 117U
+                            c.free(buf)
+                            return: 1
+                        ---
+                        pos := pos + 2U
+                        low := 0U
+                        int: lo 0
+                        while: lo < 4
+                            if: pos >= n
+                                c.free(buf)
+                                return: 1
+                            ---
+                            int: hv2 rs_hexval(rs_b(d, pos))
+                            if: hv2 < 0
+                                c.free(buf)
+                                return: 1
+                            ---
+                            low := low * 16U + (cast: (unsigned) hv2)
+                            pos := pos + 1U
+                            lo := lo + 1
+                        ---
+                        if: low < 0xDC00U || low > 0xDFFFU
+                            c.free(buf)
+                            return: 1
+                        ---
+                        point := 0x10000U + ((point - 0xD800U) * 0x400U) + (low - 0xDC00U)
+                    ---
+                    if: point >= 0xD800U && point <= 0xDFFFU
+                        c.free(buf)
+                        return: 1
+                    ---
+                    if: point < 0x80U
+                        buf[used] := (cast: (char) point)
+                        used := used + 1U
+                    ---
+                    if: point >= 0x80U && point < 0x800U
+                        buf[used] := (cast: (char) (0xC0U + (point / 64U)))
+                        buf[used + 1U] := (cast: (char) (0x80U + (point % 64U)))
+                        used := used + 2U
+                    ---
+                    if: point >= 0x800U && point < 0x10000U
+                        buf[used] := (cast: (char) (0xE0U + (point / 4096U)))
+                        buf[used + 1U] := (cast: (char) (0x80U + ((point / 64U) % 64U)))
+                        buf[used + 2U] := (cast: (char) (0x80U + (point % 64U)))
+                        used := used + 3U
+                    ---
+                    if: point >= 0x10000U
+                        buf[used] := (cast: (char) (0xF0U + (point / 262144U)))
+                        buf[used + 1U] := (cast: (char) (0x80U + ((point / 4096U) % 64U)))
+                        buf[used + 2U] := (cast: (char) (0x80U + ((point / 64U) % 64U)))
+                        buf[used + 3U] := (cast: (char) (0x80U + (point % 64U)))
+                        used := used + 4U
+                    ---
+                ---
+            ---
+        ---
+    ---
+    if: done = 0
+        c.free(buf)
+        return: 1
+    ---
+    if: rs_utf8_valid(buf, used) = 0
+        c.free(buf)
+        return: 1
+    ---
+    out[0] := buf
+    out_len[0] := used
+    after[0] := pos
+    return: 0
+end: rs_jstr_decode
+
+# Encode bytes the way json.dumps(ensure_ascii=False) escapes a string.
+fn: rs_jstr_encode (char@@: out; size_t@: len; size_t@: cap; char@: s; size_t: slen) int
+    size_t: i 0U
+    while: i < slen
+        unsigned: b rs_b(s, i)
+        int: plain 0
+        if: b = 34U
+            if: rs_buf_str(out, len, cap, "\\\"") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b = 92U
+            if: rs_buf_str(out, len, cap, "\\\\") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b = 8U
+            if: rs_buf_str(out, len, cap, "\\b") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b = 9U
+            if: rs_buf_str(out, len, cap, "\\t") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b = 10U
+            if: rs_buf_str(out, len, cap, "\\n") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b = 12U
+            if: rs_buf_str(out, len, cap, "\\f") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b = 13U
+            if: rs_buf_str(out, len, cap, "\\r") != 0
+                return: 1
+            ---
+            plain := 1
+        ---
+        if: plain = 0 && b < 32U
+            char@: tmp c.malloc(8U)
+            if: tmp = 0
+                return: 1
+            ---
+            c.snprintf(tmp, 8U, "\\u%04x", (cast: (int) b))
+            if: rs_buf_str(out, len, cap, tmp) != 0
+                c.free(tmp)
+                return: 1
+            ---
+            c.free(tmp)
+            plain := 1
+        ---
+        if: plain = 0
+            if: rs_buf_put(out, len, cap, s + i, 1U) != 0
+                return: 1
+            ---
+        ---
+        i := i + 1U
+    ---
+    return: 0
+end: rs_jstr_encode
+
+# Render a JSON number token the way json.dumps writes the parsed value:
+# integers exactly (minus zero as 0), floats as repr(float).
+fn: rs_jnum (char@: d; size_t: from; size_t: to; char@@: out; size_t@: len; size_t@: cap) int
+    size_t: n to - from
+    size_t: i from
+    int: isfloat 0
+    char@: z 0
+    char@: endp 0
+    double: v 0.0
+    double: a 0.0
+    double: back 0.0
+    int: neg 0
+    int: prec 0
+    int: found 0
+    char@: tmp 0
+    char@: digs 0
+    int: nd 0
+    int: exp10 0
+    int: k 0
+    char@: rend 0
+    while: i < to
+        char: x d[i]
+        if: x = 46 || x = 101 || x = 69
+            isfloat := 1
+        ---
+        i := i + 1U
+    ---
+    if: isfloat = 0
+        if: n = 2U && d[from] = 45 && d[from + 1U] = 48
+            return: rs_buf_str(out, len, cap, "0")
+        ---
+        return: rs_buf_put(out, len, cap, d + from, n)
+    ---
+    char: first d[from]
+    if: first = 78
+        return: rs_buf_str(out, len, cap, "NaN")
+    ---
+    if: first = 73
+        return: rs_buf_str(out, len, cap, "Infinity")
+    ---
+    if: first = 45 && n > 1U && d[from + 1U] = 73
+        return: rs_buf_str(out, len, cap, "-Infinity")
+    ---
+    z := c.malloc(n + 1U)
+    if: z = 0
+        return: 1
+    ---
+    c.memcpy(z, d + from, n)
+    z[n] := (cast: (char) 0)
+    v := c.strtod(z, @ endp)
+    c.free(z)
+    a := v
+    if: a < 0.0
+        neg := 1
+        a := 0.0 - a
+    ---
+    if: a != a
+        if: neg != 0
+            return: rs_buf_str(out, len, cap, "-NaN")
+        ---
+        return: rs_buf_str(out, len, cap, "NaN")
+    ---
+    if: a + a = a && a != 0.0
+        if: neg != 0
+            return: rs_buf_str(out, len, cap, "-Infinity")
+        ---
+        return: rs_buf_str(out, len, cap, "Infinity")
+    ---
+    tmp := c.malloc(64U)
+    digs := c.malloc(32U)
+    rend := c.malloc(64U)
+    if: tmp = 0 || digs = 0 || rend = 0
+        c.free(tmp)
+        c.free(digs)
+        c.free(rend)
+        return: 1
+    ---
+    prec := 1
+    found := 0
+    while: prec <= 17 && found = 0
+        c.snprintf(tmp, 64U, "%.*e", prec - 1, a)
+        back := c.strtod(tmp, @ endp)
+        if: back = a
+            found := 1
+        else:
+            prec := prec + 1
+        ---
+    ---
+    if: found = 0
+        prec := 17
+        c.snprintf(tmp, 64U, "%.16e", a)
+    ---
+    # parse tmp: D[.DDDD]e±XX
+    nd := 0
+    k := 0
+    int: seen_dot 0
+    int: in_exp 0
+    int: esign 1
+    while: tmp[k] != 0
+        char: y tmp[k]
+        if: y = 101
+            in_exp := 1
+        else:
+            if: in_exp = 0
+                if: y = 46
+                    seen_dot := 1
+                else:
+                    digs[nd] := y
+                    nd := nd + 1
+                ---
+            else:
+                if: y = 43
+                    esign := 1
+                ---
+                if: y = 45
+                    esign := 0 - 1
+                ---
+                if: y >= 48 && y <= 57
+                    exp10 := exp10 * 10 + (cast: (int) y) - 48
+                ---
+            ---
+        ---
+        k := k + 1
+    ---
+    exp10 := exp10 * esign
+    # strip trailing zero digits beyond the first
+    while: nd > 1 && digs[nd - 1] = 48
+        nd := nd - 1
+    ---
+    digs[nd] := (cast: (char) 0)
+    int: rp 0
+    if: neg != 0
+        rend[0] := (cast: (char) 45)
+        rp := 1
+    ---
+    if: exp10 < -4 || exp10 >= 16
+        rend[rp] := digs[0]
+        rp := rp + 1
+        if: nd > 1
+            rend[rp] := (cast: (char) 46)
+            rp := rp + 1
+            k := 1
+            while: k < nd
+                rend[rp] := digs[k]
+                rp := rp + 1
+                k := k + 1
+            ---
+        ---
+        rend[rp] := (cast: (char) 101)
+        rp := rp + 1
+        if: exp10 < 0
+            rend[rp] := (cast: (char) 45)
+        else:
+            rend[rp] := (cast: (char) 43)
+        ---
+        rp := rp + 1
+        int: ea 0 - exp10
+        if: exp10 < 0
+            ea := 0 - exp10
+        else:
+            ea := exp10
+        ---
+        if: ea >= 100
+            c.snprintf(rend + rp, 8U, "%d", ea)
+            rp := rp + c.strlen(rend + rp)
+        else:
+            c.snprintf(rend + rp, 8U, "%02d", ea)
+            rp := rp + 2
+        ---
+    else:
+        if: exp10 >= 0
+            if: nd > exp10 + 1
+                k := 0
+                while: k <= exp10
+                    rend[rp] := digs[k]
+                    rp := rp + 1
+                    k := k + 1
+                ---
+                rend[rp] := (cast: (char) 46)
+                rp := rp + 1
+                k := exp10 + 1
+                while: k < nd
+                    rend[rp] := digs[k]
+                    rp := rp + 1
+                    k := k + 1
+                ---
+            else:
+                k := 0
+                while: k < nd
+                    rend[rp] := digs[k]
+                    rp := rp + 1
+                    k := k + 1
+                ---
+                k := nd
+                while: k <= exp10
+                    rend[rp] := (cast: (char) 48)
+                    rp := rp + 1
+                    k := k + 1
+                ---
+                rend[rp] := (cast: (char) 46)
+                rp := rp + 1
+                rend[rp] := (cast: (char) 48)
+                rp := rp + 1
+            ---
+        else:
+            rend[rp] := (cast: (char) 48)
+            rp := rp + 1
+            rend[rp] := (cast: (char) 46)
+            rp := rp + 1
+            k := 0
+            while: k < 0 - exp10 - 1
+                rend[rp] := (cast: (char) 48)
+                rp := rp + 1
+                k := k + 1
+            ---
+            k := 0
+            while: k < nd
+                rend[rp] := digs[k]
+                rp := rp + 1
+                k := k + 1
+            ---
+        ---
+    ---
+    rend[rp] := (cast: (char) 0)
+    int: rc rs_buf_str(out, len, cap, rend)
+    c.free(tmp)
+    c.free(digs)
+    c.free(rend)
+    return: rc
+end: rs_jnum
+
+# Collect the deduped members of an object: keys decoded (caller frees each
+# pointer), first-position order, last-value content. count_out receives the
+# kept count; the arrays hold count_out entries.
+fn: rs_jobj_members (char@: d; size_t: n; size_t: obj_at; char@@: keys; size_t@: key_lens; size_t@: val_from; size_t@: val_to; size_t@: count_out) int
+    size_t: kf 0U
+    size_t: kt 0U
+    size_t: vf 0U
+    size_t: vt 0U
+    size_t: ma 0U
+    int: st 0
+    size_t: total 0U
+    size_t: kept 0U
+    size_t: i 0U
+    size_t: j 0U
+    int: dup 0
+    st := rs_obj_next(d, n, obj_at + 1U, @ kf, @ kt, @ vf, @ vt, @ ma)
+    while: st = 0
+        total := total + 1U
+        st := rs_obj_next(d, n, ma, @ kf, @ kt, @ vf, @ vt, @ ma)
+    ---
+    if: st != 1
+        return: 1
+    ---
+    if: total = 0U
+        count_out[0] := 0U
+        return: 0
+    ---
+    keys := c.calloc(total, sizeof(char@))
+    key_lens := c.calloc(total, c.sizeof(c.size_t))
+    val_from := c.calloc(total, c.sizeof(c.size_t))
+    val_to := c.calloc(total, c.sizeof(c.size_t))
+    if: keys = 0 || key_lens = 0 || val_from = 0 || val_to = 0
+        return: 1
+    ---
+    st := rs_obj_next(d, n, obj_at + 1U, @ kf, @ kt, @ vf, @ vt, @ ma)
+    while: st = 0
+        char@: dec 0
+        size_t: dlen 0U
+        if: rs_jstr_decode(d, n, kf, @ dec, @ dlen, @ kt) != 0
+            return: 1
+        ---
+        dup := 0
+        j := 0U
+        while: j < kept
+            if: key_lens[j] = dlen && c.memcmp(keys[j], dec, dlen) = 0
+                dup := 1
+                val_from[j] := vf
+                val_to[j] := vt
+            ---
+            j := j + 1U
+        ---
+        if: dup = 0
+            keys[kept] := dec
+            key_lens[kept] := dlen
+            val_from[kept] := vf
+            val_to[kept] := vt
+            kept := kept + 1U
+        else:
+            c.free(dec)
+        ---
+        st := rs_obj_next(d, n, ma, @ kf, @ kt, @ vf, @ vt, @ ma)
+    ---
+    if: st != 1
+        return: 1
+    ---
+    count_out[0] := kept
+    return: 0
+end: rs_jobj_members
+
+# Emit a value the way json.dumps(indent=2, ensure_ascii=False) renders the
+# parsed value: strings decoded then re-escaped, numbers normalized, object
+# keys deduped (first position, last value), empty containers inline.
+fn: rs_jemit (char@: d; size_t: n; size_t: at; int: depth; char@@: out; size_t@: len; size_t@: cap) int
+    size_t: p dj_ws(d, n, at)
+    size_t: kf 0U
+    size_t: kt 0U
+    size_t: vf 0U
+    size_t: vt 0U
+    size_t: ma 0U
+    size_t: pos 0U
+    int: first 1
+    int: st 0
+    size_t: i 0U
+    if: p >= n
+        return: 1
+    ---
+    if: d[p] = 34
+        char@: dec 0
+        size_t: dlen 0U
+        size_t: aft 0U
+        if: rs_jstr_decode(d, n, p, @ dec, @ dlen, @ aft) != 0
+            return: 1
+        ---
+        int: rc rs_jstr_encode(out, len, cap, dec, dlen)
+        c.free(dec)
+        return: rc
+    ---
+    if: d[p] = 123
+        char@@: keys 0
+        size_t@: klens 0
+        size_t@: vfs 0
+        size_t@: vts 0
+        size_t: kept 0U
+        if: rs_jobj_members(d, n, p, @ keys, @ klens, @ vfs, @ vts, @ kept) != 0
+            return: 1
+        ---
+        if: rs_buf_str(out, len, cap, "{") != 0
+            return: 1
+        ---
+        i := 0U
+        while: i < kept
+            if: first != 0
+                if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                    return: 1
+                ---
+                first := 0
+            else:
+                if: rs_buf_str(out, len, cap, ",\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                    return: 1
+                ---
+            ---
+            if: rs_jstr_encode(out, len, cap, keys[i], klens[i]) != 0
+                return: 1
+            ---
+            if: rs_buf_str(out, len, cap, ": ") != 0
+                return: 1
+            ---
+            if: rs_jemit(d, n, vfs[i], depth + 1, out, len, cap) != 0
+                return: 1
+            ---
+            i := i + 1U
+        ---
+        if: first = 0
+            if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth) != 0
+                return: 1
+            ---
+        ---
+        int: k2 0
+        while: k2 < (cast: (int) kept)
+            c.free(keys[k2])
+            k2 := k2 + 1
+        ---
+        c.free(keys)
+        c.free(klens)
+        c.free(vfs)
+        c.free(vts)
+        return: rs_buf_str(out, len, cap, "}")
+    ---
+    if: d[p] = 91
+        if: rs_buf_str(out, len, cap, "[") != 0
+            return: 1
+        ---
+        pos := dj_ws(d, n, p + 1U)
+        if: pos < n && d[pos] = 93
+            return: rs_buf_str(out, len, cap, "]")
+        ---
+        while: 1
+            if: first != 0
+                if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                    return: 1
+                ---
+                first := 0
+            else:
+                if: rs_buf_str(out, len, cap, ",\n") != 0 || rs_ind(out, len, cap, depth + 1) != 0
+                    return: 1
+                ---
+            ---
+            if: rs_jemit(d, n, pos, depth + 1, out, len, cap) != 0
+                return: 1
+            ---
+            if: dj_span(d, n, pos, @ vt) = 0
+                return: 1
+            ---
+            if: dj_array_next(d, n, vt, @ pos) != 0
+                return: 1
+            ---
+            if: d[pos] = 93
+                if: rs_buf_str(out, len, cap, "\n") != 0 || rs_ind(out, len, cap, depth) != 0
+                    return: 1
+                ---
+                return: rs_buf_str(out, len, cap, "]")
+            ---
+        ---
+    ---
+    # literals and numbers
+    if: dj_span(d, n, p, @ vt) = 0
+        return: 1
+    ---
+    char: c0 d[p]
+    if: c0 = 116
+        return: rs_buf_str(out, len, cap, "true")
+    ---
+    if: c0 = 102
+        return: rs_buf_str(out, len, cap, "false")
+    ---
+    if: c0 = 110
+        return: rs_buf_str(out, len, cap, "null")
+    ---
+    return: rs_jnum(d, p, vt, out, len, cap)
+end: rs_jemit

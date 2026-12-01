@@ -1,0 +1,41 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_profile_coverage
+run
+set $root = l2_p50_1_root
+set $prof = lmx_range_profile(l2_p50_0_arena, $root)
+printf "ROOT %p parent %p slots %lu profile %p\n", $root, $root->parent, $root->array.size, $prof
+set $rd = (void **) $root->array.data
+set $i = 0
+while $i < $root->array.size
+  printf "  root slot %d -> %p\n", $i, $rd[$i]
+  set $i = $i + 1
+end
+echo \n=== every header in the arena with the root's profile: header, parent, slots, children\n
+set $p = l2_p50_0_arena->arrays
+while $p != 0
+  if $p->kind == 6 && $p->profile == $prof
+    set $c = $p->head
+    while $c != 0
+      set $k = 0
+      set $u = lmx_chunk_cells($c, $p->stride)
+      set $h = (Lmx *) lmx_chunk_data($c)
+      while $k < $u
+        printf "HEADER %p parent %p slots %lu data %p:", &$h[$k], $h[$k].parent, $h[$k].array.size, $h[$k].array.data
+        set $d = (void **) $h[$k].array.data
+        set $s = 0
+        while $s < $h[$k].array.size
+          printf " [%d]%p", $s, $d[$s]
+          set $s = $s + 1
+        end
+        printf "\n"
+        set $k = $k + 1
+      end
+      set $c = $c->next
+    end
+  end
+  set $p = $p->next
+end
+echo \n=== who points to the headers (CHILDREN cells equal to a header of the profile)\n
+kill

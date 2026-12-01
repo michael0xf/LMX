@@ -1,0 +1,192 @@
+{
+  "revision": "initialized-graph-storage-v6",
+  "edition": "2026-11-30",
+  "scope": "Current LMX pattern sources, their documentation/test mirrors, comparison statistics and affected publications. Historical runtime receipts are not regenerated.",
+  "source_rules": [
+    "Initialize actual persistent mutable graph fields directly in their declarations.",
+    "Leave genuine formals and intentional absent-value/negative fixtures uninitialized.",
+    "Resize prepared array/string destinations to the admitted source shape before assignment.",
+    "Physical Structure Array<@> slots contain references; materialize scalar values through the existing FxRecordOperands record receiver.",
+    "Use explicit arguments for ordinary helper inputs; actual dynamic binding keeps explicit dynamic declarations. Callable methods remain DATA children; executable CODE leaves contain no new callable declarations."
+  ],
+  "source_check": {
+    "file": "LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+    "sha256": "3e94ff36c48cd83b6cc9f42f5d8acd18ccfed1f88e4f591ee228e34b41576cac",
+    "source_parts": 52,
+    "source_lines": 11462,
+    "public_operations": 215,
+    "prepared_assertions": 222,
+    "errors": []
+  },
+  "publication_check": {
+    "file": "validation/publication_checks.json",
+    "sha256": "dd52d3f1a7f121238199544a2ea4845d5e3bc37186d2ad132fa56f6e7d725190",
+    "status": "PASS",
+    "summary": {
+      "expected_workbooks": 21,
+      "verified_workbooks": 21,
+      "passed_workbooks": 21,
+      "expected_pdfs": 21,
+      "verified_pdfs": 21,
+      "passed_pdfs": 21,
+      "data_cells": 3662,
+      "numeric_count_cells": 1921,
+      "formula_totals": 71,
+      "green_xlsx_winner_cells": 582,
+      "tied_xlsx_groups": 38,
+      "failed_files": []
+    }
+  },
+  "workbook_update": {
+    "engine": "@oai/artifact-tool",
+    "primary_files": 11,
+    "literal_numeric_cells_updated": 60,
+    "affected_sheet_renders_before_and_after": 19,
+    "formula_caches_recalculated": true,
+    "exported_zip_xml_verified": true,
+    "layout_preserved": true,
+    "native_excel_execution": "NOT_RUN"
+  },
+  "visual_review": {
+    "status": "PASS",
+    "pdf_pages_rendered_and_reviewed": 23,
+    "pdf_files": [
+      {
+        "file": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "10_algorithms/LMX_Comparison_10_algorithms.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "LMX_Comparison_2026-11-20.pdf",
+        "pages": 1,
+        "out_of_bounds": []
+      },
+      {
+        "file": "examples/STATISTICS.pdf",
+        "pages": 6,
+        "out_of_bounds": []
+      },
+      {
+        "file": "examples/haskell_comparision/LMX_Comparison_Haskell.pdf",
+        "pages": 2,
+        "out_of_bounds": []
+      },
+      {
+        "file": "examples/perl_comparison/LMX_Comparison_Perl.pdf",
+        "pages": 2,
+        "out_of_bounds": []
+      },
+      {
+        "file": "STATISTICS_2026-11-22.pdf",
+        "pages": 6,
+        "out_of_bounds": []
+      }
+    ],
+    "workbook_affected_views_reviewed_before_and_after": 19,
+    "checks": [
+      "No PDF text outside page bounds.",
+      "Every regenerated PDF page visually inspected.",
+      "Existing and edited workbook views visually inspected; changed cells remain visible and original table layout is preserved."
+    ],
+    "renders_sha256": {
+      "edit_contact_0.png": "1c2eeb150e02cddd861f576addc947b9c46f176e77a717b8110eeefde633c7b6",
+      "edit_contact_1.png": "12dd398763a87bdf308f60d618317f82f0410ed7f520f275e69ed650bbec030c",
+      "edit_contact_2.png": "224ba300f6356f519010c397ed3da8166a328b2fc8f17c70895d98b9997fee70",
+      "edit_contact_3.png": "981ba57bd3f125d8fc7c86a44f0d2d4a93f10a7de1948fc15c28b832955112f8",
+      "edit_contact_4.png": "8eae29c6fc24ee1f7f9ec41fa879d3a184a59f5863ad6ed48745b0f492e082c7",
+      "pdf_contact_0.png": "5363ba4e90801add67670e89ba67f0ea4bb9d2a7aaf86852036abe4745532e08",
+      "pdf_contact_1.png": "137e8c1b16034b9587b71f57b586c92bc53c9457b21ab650be7b3a274aa97c4a",
+      "pdf_contact_2.png": "f3ca36df519ad5bbc57e6ddba837032e465ded9ea5380de419b5ec64e2935741",
+      "pdf_contact_3.png": "a7616d3fe238c203aa10699cff62d844533dc1cf7055ffe214150106d41f38d8",
+      "pdf_contact_4.png": "1d33b6bc7a24c44f36d4cf094acd90ec2500e6c8925da8229a120055ff92a644",
+      "pdf_contact_5.png": "509fa78a3967bdf8c1296077102d76d58651cd51cf2e0058f93d51c0c630e1b3",
+      "preview_contact_0.png": "4cfb19aaac4648ad2287a9f98e0060602127bf8170bc7043a2c2d91865f7401e",
+      "preview_contact_1.png": "00dec325a88d48fe582cfa58c92d636019a34f75651b03f733f7be1beb8288f2",
+      "preview_contact_2.png": "751e1d774129b16926752a5164542c8b9a08b8be4968ace61759590aa75960c0",
+      "preview_contact_3.png": "df5c551c7fbcf60b7a516bd555a28f1de4eeaeb12b643354645a640ef49c1415",
+      "preview_contact_4.png": "a694321f59b17c4e5e76b9570f16f118a00a077d6aa870e9d2cc4f0b6f34a2a5"
+    }
+  },
+  "trampoline_083": {
+    "case": "083 Trampoline",
+    "counts": [
+      {
+        "style": "procedural",
+        "file": "09_functional_computation/examples/lmx/procedural/083_trampoline.lm3",
+        "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec",
+        "nonwhitespace_characters": 82,
+        "nonempty_lines": 10,
+        "markdown_source_identical": true
+      },
+      {
+        "style": "functional",
+        "file": "09_functional_computation/examples/lmx/083_trampoline.lm3",
+        "sha256": "fd303492de028ac7bc10b84048c59d7ac0d1022cac0122f027976a0952779432",
+        "nonwhitespace_characters": 347,
+        "nonempty_lines": 25,
+        "markdown_source_identical": true
+      },
+      {
+        "style": "Haskell",
+        "file": "09_functional_computation/examples/haskell/083_trampoline.hs",
+        "nonwhitespace_characters": 307,
+        "nonempty_lines": 10
+      },
+      {
+        "style": "Scala",
+        "file": "09_functional_computation/examples/scala/083_trampoline.scala",
+        "nonwhitespace_characters": 265,
+        "nonempty_lines": 8
+      }
+    ],
+    "model_row": [
+      "083",
+      "Trampoline",
+      82,
+      347,
+      307,
+      265
+    ],
+    "published_artifacts": [
+      {
+        "file": "09_functional_computation/LMX_Comparison_09_functional_computation.xlsx",
+        "status": "PASS",
+        "sha256": "db1d4f9120e8f20878e3dd0f71dfdc8c360809edd85f1eda8fce9be49ad106f7"
+      },
+      {
+        "file": "09_functional_computation/LMX_Comparison_09_functional_computation.pdf",
+        "status": "PASS",
+        "sha256": "747629c7de464f9f6ed3324dde0084d013604919fe8724b037c65fda5e80fce8"
+      }
+    ],
+    "parser_execution": "NOT_RUN",
+    "runtime_execution": "NOT_RUN"
+  },
+  "lmx_parser_execution": "NOT_RUN",
+  "lmx_runtime_execution": "NOT_RUN"
+}

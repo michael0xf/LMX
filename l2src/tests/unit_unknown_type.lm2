@@ -1,0 +1,4 @@
+fn: m (const: @(Foo x)) int
+    return: 0
+end: m
+return: 0

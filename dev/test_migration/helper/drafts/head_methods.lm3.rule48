@@ -1,0 +1,29 @@
+# Witness: Holder держит calc (формал value 0, данные calls); (Holder\calc) — ссылка, (Holder\calc()) — вызов; quiet — только ссылка (0 вызовов), first/empty/named — вызовы; calls 3.
+# Перевод (правило 48, форма batch-20): формал и данные в DATA Holder; написания ссылок/вызовов сохранены.
+@: Observed (
+    int: quiet 0
+    int: first 0
+    int: empty 0
+    int: named 0
+    int: calls 0
+)
+@: Holder (
+    int: value 0
+    int: calls 0
+    return: int
+    calc(
+        calls := calls + 1
+        return: value + calls
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\quiet := length(Holder\calc\data)
+        Observed\first := Holder\calc(4)
+        Observed\empty := Holder\calc()
+        Observed\named := Holder\calc(value := 7)
+        Observed\calls := Holder\calc\data\calls
+    end: main
+)
+main_case\main()

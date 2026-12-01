@@ -1,0 +1,87 @@
+diff --git a/selfbuild/src/l2src/l2_graph_build.lm2 b/selfbuild/src/l2src/l2_graph_build.lm2
+index 1a3583d7b..038f65170 100644
+--- a/selfbuild/src/l2src/l2_graph_build.lm2
++++ b/selfbuild/src/l2src/l2_graph_build.lm2
+@@ -150,6 +150,51 @@ fn: lm_graph_build_put (c.LmxGraph@: g; c.Lmx@: parent; size_t: index; @: value)
+     return: 0
+ end: lm_graph_build_put
+ 
++# The receiver `independent` gives its written Structure no parent: the Structure given to the record directly or
++# through a chain of modifiers, a nameless group of one declaration being the same argument (R57). A declared place, a
++# `return`, a computed operand (a word of the language such as merge, and `copy`) and any value without a name are no
++# written Structure and stay as they are; the modifier records and the Structure's own fields keep their parents. Called
++# once the fields and the name of the record stand: construction is bottom-up, so nothing puts the Structure again. A
++# declared place is told by lmx_graph_declaration_parts, as lmx_graph_declaration_place_name tells it (that function is
++# no export of the machine header).
++fn: lm_graph_build_detach (c.LmxGraph@: g; c.Lmx@: record) int
++    c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
++    c.Lmx@: written 0
++    @: raw void 0
++    @: leaf void 0
++    @: model void 0
++    @: candidate void 0
++    char@: head 0
++    char@: place 0
++    size_t: i 0U
++    int: presence 0
++    int: known 0
++    int: status 0
++    while: i < c.lmx_graph_count(record) && status = 0
++        raw := c.lmx_graph_get_in(g, record, i)
++        if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_count((cast: (c.Lmx@) raw)) = 1U
++            raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)
++        if: c.lmx_graph_kind(g, raw) = 4
++            head := c.lmx_graph_name_of(g, raw)
++            if: head != 0
++                if: c.lmx_graph_declaration_receiver(head) = 3
++                    status := lm_graph_build_detach(g, (cast: (c.Lmx@) raw))
++                else:
++                    if: head != state\w_return && head != c.lmx_graph_intern("copy", 4U) && c.lmx_graph_language_receiver(head) = 0
++                        presence := 0 - 1
++                        known := 0
++                        place := c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known)
++                        if: known = 0 || place = 0
++                            written := (cast: (c.Lmx@) raw)
++                            written\parent := 0
++                        ---
++                    ---
++            ---
++        i := i + 1U
++    ---
++    return: status
++end: lm_graph_build_detach
++
+ # Precedence belongs to the builder. Consumers see a binary Lmx [left, operator-word, right], never a token stream.
+ fn: lm_graph_build_power (char@: word) int
+     c.LmxGraphState@: state (cast: (c.LmxGraphState@) c.lmx_graph_state())
+@@ -522,6 +567,8 @@ fn: lm_graph_build_sequence (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.Lm
+         ---
+         if: own != 0U
+             status := lm_graph_put_return(g, result, count, tail, described, status)
++        if: status = 0 && head = c.lmx_graph_intern("independent", 11U)
++            status := lm_graph_build_detach(g, result)
+     ---
+     c.free((cast: (@) items))
+     out[0] := (cast: (@) result)
+@@ -1344,6 +1391,8 @@ fn: lm_graph_build_node (c.LmxGraph@: g; c.Lmx@: parent; c.Lmx@: scope; c.LmP0No
+                 return: status
+             if: c.lmx_graph_name_address(g, (cast: (@) block), head) != 0
+                 return: 1
++            if: head = c.lmx_graph_intern("independent", 11U) && lm_graph_build_detach(g, block) != 0
++                return: 1
+             out[0] := (cast: (@) block)
+             return: 0
+         # A literal primitive value has the same physical form everywhere, including a typed RHS.
+diff --git a/selfbuild/inputs.sha256 b/selfbuild/inputs.sha256
+index bc15e9229..272405abd 100644
+--- a/selfbuild/inputs.sha256
++++ b/selfbuild/inputs.sha256
+@@ -275,7 +275,7 @@ eefe079d906a7c2b90c97e500bb83421beea3ad7436d1f40f498136daec40abe  tests/dyn/entr
+ 32f61528bdf926171622804783ca9b919d3851d6a68c99cdc54bd5b65f9827d0  src/l2src/lmx_language_words.lm2
+ 54ffb46159bf1d09a2775939512d6b03e97fbb939fbbe27d6ce882ba55099642  src/l2src/lmx_graph.lm2
+ 5553b922d3918bd29a493569a631cf9d8876aa7d58c4fd4e98ec706925bc379b  src/l2src/lmx_graph_run.lm2
+-7fff1071972fb6c2f93e2b95875d3dda55e67b021ea7b10c49056f4d93aba5c3  src/l2src/l2_graph_build.lm2
++cacc5edbb855b8199740d653cae451e8f5cc2d2e464f8a8dde302bdd95912eee  src/l2src/l2_graph_build.lm2
+ ccc4e6d8c56e3d6ef440ad7cc37d24135dafd4ffc612b53f272de88728235dbf  src/l2src/l2_graph_retype.lm2
+ b28d83857260013877f3350e5121bd1bc52aae863db295801579350aeee3eb83  src/l2src/l2_graph_tool.lm2
+ 5102dde04900b51e76538276a21511d403884af091e8248106fd55af5d5b26b5  tools/graph_trans.lm2

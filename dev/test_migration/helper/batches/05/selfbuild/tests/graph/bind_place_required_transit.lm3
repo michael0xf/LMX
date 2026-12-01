@@ -1,0 +1,38 @@
+# The author's case B-04, transit: an intermediary that does not consume value; change gets its own copy by the
+# former binding (B19), and a nested read inside transit after change sees 5.
+@: Observed (int: seen 0)
+@: ChangeArea (
+    return: int
+    change(
+        value := value + 3
+        return: 0
+    )
+)
+@: ProbeArea (
+    return: int
+    probe(
+        return: value
+    )
+)
+@: TransitArea (
+    return: int
+    transit(
+        int: r ChangeArea\change()
+        return: ProbeArea\probe()
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: value 5
+        int: inside TransitArea\transit()
+        return: value * 100 + inside
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

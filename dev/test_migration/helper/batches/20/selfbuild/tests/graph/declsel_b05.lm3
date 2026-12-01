@@ -1,0 +1,19 @@
+# Witness: a named argument sitting on its own position counts as a positional one.
+@: Observed (
+    int: seen 0
+)
+@: GArea (
+    int: b
+    int: a
+    return: int
+    g(
+        return: b * 10 + a
+    )
+)
+@: MainArea (
+    main(
+        int: k 0
+        Observed\seen := GArea\g(b := 2; 5)
+    )
+)
+MainArea\main()

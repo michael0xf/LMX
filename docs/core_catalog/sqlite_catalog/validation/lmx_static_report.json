@@ -1,0 +1,36 @@
+{
+  "status": "STATIC_SUBSET_PASS",
+  "lmx_runtime": "NOT_RUN",
+  "file_count": 4,
+  "c_calls": 6,
+  "files": [
+    {
+      "file": "docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0,
+      "sha256": "88ed35e7a6f09e80321339e36e358ebb24cccb3c072bfd6f83407ab21efd7cdc"
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/src/catalogue.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0,
+      "sha256": "dd40f2a8657aa9222b50862aa1642208e4d6ef89167f036b0468ce1bef842817"
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/src/models.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0,
+      "sha256": "5a98f21e5cecb33bc5e56f9052561a7d5f15ec6122bd1bc9905b436b35d8650d"
+    },
+    {
+      "file": "docs/core_catalog/sqlite_catalog/src/native.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 6,
+      "sha256": "f86b51b11e9699ede197a7e015b4744d18221d3a2bc06e9b35aa5d4d2fd11751"
+    }
+  ]
+}

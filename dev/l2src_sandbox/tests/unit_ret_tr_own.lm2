@@ -1,0 +1,5 @@
+fn: m () int
+    char: quote
+    quote: 65
+return: quote
+return: 0

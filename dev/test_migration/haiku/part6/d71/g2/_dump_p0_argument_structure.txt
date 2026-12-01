@@ -1,0 +1,32 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2/p0_argument_structure.v71.lm3 
+Observed:
+    int: retained 7
+    int: unpacked 7
+end: Observed
+main_case:
+    Q:
+        int: x 0
+    end: Q
+    int: retained 7
+    int: unpacked 7
+    take_value_case:
+        @: value Q
+        return: int
+        take_value:
+            return: (value \ x)
+        end: take_value
+    end: take_value_case
+    take_field_case:
+        int: x
+        return: int
+        take_field:
+            return: x
+        end: take_field
+    end: take_field_case
+    main: (:= (main_case \ retained) take_value_case\take_value(((int x 7)))) (:= (main_case \ unpacked) take_field_case\take_field(((int x 7))))
+end: main_case
+main_case\main()
+:=: (Observed \ retained) (main_case \ retained)
+:=: (Observed \ unpacked) (main_case \ unpacked)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3018

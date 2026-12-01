@@ -1,0 +1,14 @@
+# ptr_positive: the pointer p is declared in R0, another context than D, and holds D\Run, a child of D. The author: the
+# data of a call through a pointer variable is «parent того кого вызываем» -- p() runs Run over its parent D, which
+# describes the result (return: int) and holds k 6: Run returns k + 1 = 7. The place, the name and the scope of p give
+# no data.
+@: D (
+    int: k 6
+    return: int
+    Run(return: k + 1)
+)
+@: p D\Run
+int: a 0
+a := p()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

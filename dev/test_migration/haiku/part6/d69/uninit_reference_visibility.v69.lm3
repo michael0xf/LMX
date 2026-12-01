@@ -1,0 +1,44 @@
+# typeof of the declared reference `@: p int` of D is read in the executed body of build at three states, each read
+# written to a data place by its path: before any write (the uninit record: its type code alone), after a non-null
+# reference is set (a ready int reference), and after a typed null (the same ready form). The target's value (7) is
+# read before the null. Norm: P01 (docs/spec/kernel-implementation.en.md, #primitive-storage): uninit:T is its type
+# code alone; an explicit assignment replaces the graph material at the addressed structural place
+# (#frame-and-graph-assignment).
+@: Observed (
+    int: before_write 0
+    int: after_set 0
+    int: after_null 0
+    int: seen 0
+)
+@: build_case (
+    @: D (
+        @: p int
+    )
+    int: i 7
+    int: before_write 0
+    int: after_set 0
+    int: after_null 0
+    int: seen 0
+    build:
+        build_case\before_write := typeof(D[0])
+        D\p := @(build_case\i)
+        build_case\after_set := typeof(D[0])
+        build_case\seen := \(D\p)
+        D\p := 0
+        build_case\after_null := typeof(D[0])
+    end: build
+)
+build_case\build()
+@: main_case (
+    main:
+        Observed\before_write := build_case\before_write
+        Observed\after_set := build_case\after_set
+        Observed\after_null := build_case\after_null
+        Observed\seen := build_case\seen
+    end: main
+)
+main_case\main()
+int: before_write Observed\before_write
+int: after_set Observed\after_set
+int: after_null Observed\after_null
+int: seen Observed\seen

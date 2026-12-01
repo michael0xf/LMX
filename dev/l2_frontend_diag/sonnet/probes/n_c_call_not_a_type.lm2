@@ -1,0 +1,8 @@
+include: "<stdio.h>"
+fn: probe_value (int: v) int
+    c.printf: missing_name v
+    return: v
+end: probe_value
+fn: main () int
+    return: probe_value(0)
+end: main

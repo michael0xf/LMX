@@ -1,0 +1,4 @@
+L2:
+    c.fputs: "hi\n" c.stdout
+    return: 0
+end: L2

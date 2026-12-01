@@ -1,0 +1,6 @@
+top:
+    call: f(a
+        b
+    square: [x
+        y]
+a: 1

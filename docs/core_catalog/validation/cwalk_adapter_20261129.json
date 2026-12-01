@@ -1,0 +1,106 @@
+{
+  "scope": "native C99 cwk_path_normalize adapter, not LMX execution",
+  "status": "NATIVE_C99_ADAPTER_PASS",
+  "source_entry": "capi_1470bbef0221734d",
+  "sanitized": true,
+  "lmx_runtime": "NOT_RUN",
+  "other_platforms": "NOT_RUN",
+  "commands": [
+    {
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/docs/core_catalog/tools/build_c_catalog.py",
+        "--catalog-root",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/docs/core_catalog",
+        "--component",
+        "text_paths:cwalk",
+        "--emit-shim",
+        "capi_1470bbef0221734d",
+        "--shim-output",
+        "/tmp/lmx-cwalk-adapter-nsi9_mhe/generated_cwalk_normalize.c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-DLMX_CWALK_NORMALIZE_TEST",
+        "-I",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/docs/core_catalog/bridge",
+        "-I",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/third_party/lmx_c99_compact/vendor/cwalk/include",
+        "-I",
+        "/tmp/lmx-cwalk-adapter-nsi9_mhe",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/docs/core_catalog/bridge/cwalk_normalize_example.c",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/docs/core_catalog/bridge/lmx_catalog_bridge.c",
+        "/workspace/scratch/02b3e20a97bf/lmx_adapters_catalog_20261129/tree/LMX/third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c",
+        "-o",
+        "/tmp/lmx-cwalk-adapter-nsi9_mhe/probe",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/lmx-cwalk-adapter-nsi9_mhe/probe"
+      ],
+      "returncode": 0,
+      "stdout": "{\"checks\":55,\"failures\":0,\"native_calls\":4}\n",
+      "stderr": ""
+    }
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "leak_sanitizer": "DISABLED_BY_HOST_ENVIRONMENT",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "result": {
+    "checks": 55,
+    "failures": 0,
+    "native_calls": 4
+  },
+  "inputs": [
+    {
+      "path": "docs/core_catalog/bridge/cwalk_normalize_example.c",
+      "sha256": "3af89c2e97e17b1637e1cec8580e212b66371d6a51e72cc955af5c4d06279dcd"
+    },
+    {
+      "path": "docs/core_catalog/bridge/lmx_catalog_bridge.c",
+      "sha256": "50c0d9cae50c36ecd05a6a6bf9f2ecd34d98a0405b492ba3900eea69300f97d2"
+    },
+    {
+      "path": "docs/core_catalog/bridge/lmx_catalog_bridge.h",
+      "sha256": "34174e8dbfbd8046f1807d1a9b3e218b29c728baa36526ab727daff2d0de4d09"
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h",
+      "sha256": "27bd306a2ec3cb0a21baa92cd9b6daea7b14073b0ba4e705894ac97cc553d71f"
+    },
+    {
+      "path": "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c",
+      "sha256": "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f"
+    }
+  ],
+  "generated_shim_sha256": "56ebc23513313f761c3ce08a1747c52899f1a3f22caa96076738e49bc7ec7324"
+}

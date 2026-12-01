@@ -1,0 +1,17 @@
+# NODE-PATH-ANON-STRUCT is the historical defect name; h is a named source body.
+# Model's code reads the lexical parent's h\p. Its copied parent must retain
+# the used field, without replacing it by a global prototype. Success: 7.
+h:
+    int: p 3
+    int: q 4
+Model:
+    int: k 0
+    k: node\h\p
+end: Model
+b: merge: Model
+call: b
+int: ok 7
+if: b\k != 3
+    ok: 81
+sendMessage: exit(exit_code: ok; stdout: ""; stderr: "")
+return

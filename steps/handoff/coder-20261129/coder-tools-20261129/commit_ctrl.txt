@@ -1,0 +1,30 @@
+[coder] Allow three control bytes of the compact C99 bundle's vendored sources by path and byte
+
+With the four binaries of the author's third_party/lmx_c99_compact marked -text
+(73ba211e3) the line-ending rule of the docs check was green, but its
+control-byte rule reported 145 lines in 70 vendored sources of the bundle: 131
+form feeds (0x0C, the pagination of Cephes) in the .c and .h files under
+vendor/cephes/, 14 escapes (0x1B, ANSI decoration) in
+vendor/libsodium/build-aux/ltmain.sh and vendor/libsodium/test/default/Makefile.in,
+and 3 bells (0x07, a literal FS in awk) in vendor/libsodium/configure and
+vendor/postgresql/configure. The authors of these libraries issued them so.
+
+check_ctrl (tools/check_docs.py) and ce_controls (selfbuild/tools/docs_check_eol.lm2,
+a new function ce_allowed_byte) skip exactly that byte on that path. Any other
+control byte further in the same line is still a finding. The line endings of
+these files stay under check_eol; no new attribute, no -text for Cephes and the
+scripts, no normalisation of the sources.
+
+Only the tool was rebuilt (stage CF/coder-ctrl-build-01, tool 88275b97); the
+kernel, the frontend and the graph producer stay those of coder-c99x. Checks:
+python tools/check_docs.py OK; the tool's docs check OK (index 296, 297). Four
+negative controls in a private clone are findings in both checkers: a form
+feed on a neighbouring path; byte 0x1B right after the allowed form feed of
+the same line; a form feed on a path that allows only 0x1B; CRLF in an
+affected Cephes file. inputs.sha256: one line, 1788 inputs.
+
+Records: plan 29.5, checklist, current, the C99 witness (a new section).
+
+Decision of Sol: CODER-THIRDPARTY-COMPACT-20261125-02-ASTRA-ANSWER.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

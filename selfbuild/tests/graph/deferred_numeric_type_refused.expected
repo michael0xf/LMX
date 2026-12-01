@@ -1,0 +1,16 @@
+Observed:
+    int: touches 1
+end: Observed
+fn: touch () int
+    :=: (Observed \ touches) ((Observed \ touches) + 1)
+    return: 7
+end: touch
+D:
+    Target:
+        int: n 30
+    end: Target
+    @: p Target
+    int: reached 0
+    Code: (int p (touch)) (:= reached 1)
+end: D
+Main: (int control (touch)) D\Code()

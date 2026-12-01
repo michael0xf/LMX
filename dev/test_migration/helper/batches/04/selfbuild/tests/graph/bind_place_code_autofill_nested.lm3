@@ -1,0 +1,28 @@
+# Autofill of a nested code place takes the immediate caller of the activation, never an enclosing level of
+# the same activation (the book, #inline-declaration-control, Р114): the inner x gets 7, the outer x stays 5.
+@: Observed (int: seen 0)
+@: WorkArea (
+    return: int
+    work(
+        int: x 5
+        int: inner 0
+        if: 1
+            int: x
+            inner := x
+        return: inner * 10 + x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 7
+        return: WorkArea\work()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

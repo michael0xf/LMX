@@ -1,0 +1,11 @@
+GRAPH-BEFORE-BEGIN
+z: 0
+y: ((f 1 2) 3)
+x: (f a (g 2 3))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+z: 0
+y: ((f 1 2) 3)
+x: (f a (g 2 3))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

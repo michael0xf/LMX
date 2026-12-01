@@ -1,0 +1,5 @@
+# Historical filename retained. An unknown head defines a named Structure;
+# its body holds a real int cell with value 7, not an inferred int variable x.
+x: 7
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

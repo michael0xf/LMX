@@ -1,0 +1,13 @@
+# immutable_path_write: int path write over a field declared under immutable.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1 and 2.2.
+# The expected outcome: ../EXPECTED.tsv.
+@: D (
+    immutable:
+        int: x 1
+    end: immutable
+)
+D\x := 7
+int: a 0
+a := 40 + D\x
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

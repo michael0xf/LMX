@@ -1,0 +1,19 @@
+# CONTROL for head_signature_refused: missing получает своё значение; тот же вызов с одним фактическим проходит.
+@: Observed (
+    int: effects 0
+    int: out 0
+)
+@: Holder (
+    int: value
+    return: int
+    missing(
+        return: value
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\out := Holder\missing(3)
+    end: main
+)
+main_case\main()

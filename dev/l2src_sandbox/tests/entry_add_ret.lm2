@@ -1,0 +1,4 @@
+fn: add (int: a; int: b) int
+    return: a + b
+end: add
+return: add(2, 3)

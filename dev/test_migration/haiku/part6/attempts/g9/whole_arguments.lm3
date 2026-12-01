@@ -1,0 +1,102 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: Observed (
+    int: whole_both 0
+    int: whole_one 0
+    int: whole_required 0
+    int: whole_path 0
+    int: qz 0
+    int: qz_named 0
+    int: positional 0
+    int: number 0
+    int: plain_int 0
+    int: whole_unnamed 0
+    int: whole_mixed 0
+    int: only_fields 0
+    int: extra_fields 0
+)
+@: tst_case (
+    int: c 3
+    int: a 2
+    return: int
+    tst(
+        return: c * 10 + a
+    )
+)
+@: mytest_case (
+    int: c 3
+    int: a
+    return: int
+    mytest(
+        return: c * 10 + a
+    )
+)
+@: main_case (
+    @: Pack (
+        int: c 4
+        int: a 7
+    )
+    @: Only (
+        int: a 5
+    )
+    @: Holder (
+        Inner(int: c 6; int: a 1)
+    )
+    @: Q (
+        int: z 0
+    )
+    @: s (
+        int: z 5
+        q(int: z 1)
+    )
+    @: Extra (
+        int: a 1
+        int: z 9
+    )
+    Unnamed(2 3)
+    Mixed(4; int: a 6)
+    @: k_case (
+        @: q Q
+        int: z 0
+        return: int
+        k(
+            return: q\z * 10 + z
+        )
+    )
+    @: first_case (
+        @: e Extra
+        int: q 2
+        return: int
+        first(
+            return: e\a * 10 + q
+        )
+    )
+    main:
+        Observed\whole_both := tst_case\tst(Pack)
+        Observed\whole_one := tst_case\tst(Only)
+        Observed\whole_required := mytest_case\mytest(Only)
+        Observed\whole_path := tst_case\tst(Holder\Inner)
+        Observed\qz := k_case\k(s)
+        Observed\qz_named := k_case\k(q := s)
+        Observed\positional := first_case\first(Extra)
+        Observed\number := tst_case\tst(5)
+        Observed\plain_int := tst_case\tst(Observed\whole_both)
+        Observed\whole_unnamed := tst_case\tst(Unnamed)
+        Observed\whole_mixed := tst_case\tst(Mixed)
+        Observed\only_fields := length(Only)
+        Observed\extra_fields := length(Extra)
+    end: main
+)
+main_case\main()
+int: whole_both Observed\whole_both
+int: whole_one Observed\whole_one
+int: whole_required Observed\whole_required
+int: whole_path Observed\whole_path
+int: qz Observed\qz
+int: qz_named Observed\qz_named
+int: positional Observed\positional
+int: number Observed\number
+int: plain_int Observed\plain_int
+int: whole_unnamed Observed\whole_unnamed
+int: whole_mixed Observed\whole_mixed
+int: only_fields Observed\only_fields
+int: extra_fields Observed\extra_fields

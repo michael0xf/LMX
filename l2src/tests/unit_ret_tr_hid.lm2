@@ -1,0 +1,8 @@
+fn: leaf () int
+return: quote
+fn: outer () int
+    char: quote
+    quote: 65
+    return: leaf()
+end: outer
+return: 0

@@ -1,0 +1,32 @@
+# Slice 307 (CALL-WHOLE-ARGUMENTS-STRUCTURE): a Structure field of a whole call is admitted at its formal by the first
+# part of satisfies.  g (Point: p; int: q) reads p\x and p\y; BArgs (Bad: p; int: q 7) names g's formals, but Bad (int: x 1)
+# has no y: the translation refuses the call, "satisfies is false in function argument".
+@: Point (
+    int: x 1
+    int: y 2
+)
+@: Bad (
+    int: x 1
+)
+@: BArgs (
+    Bad: p
+    int: q 7
+)
+@: GArea (
+    Point: p
+    int: q
+    return: int
+    g(
+        return: p\x + p\y + q
+    )
+)
+@: RunArea (
+    return: int
+    run(
+        return: GArea\g(BArgs)
+    )
+)
+
+int: code RunArea\run()
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

@@ -1,0 +1,33 @@
+# CONTROL 2 for c6_decl_folded (cause proof): the declaration argument kept, the int pair made visible
+# (swapped order, rule 29); the call still refuses 4 - the refusal is about the declaration form itself
+# (a Structure at position 0 that neither primitive input admits), not about the u8 pair.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    u8: a
+    return: int
+    f(
+        return: 2
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(int: a 5)
+    )
+)
+MainArea\main()

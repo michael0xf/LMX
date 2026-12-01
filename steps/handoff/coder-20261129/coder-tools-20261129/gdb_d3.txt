@@ -1,0 +1,35 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_graph_work_open_parts
+commands
+  silent
+  printf "OPEN work_open_parts: code %p data %p body %p\n", l2_p57_1_code, l2_p57_2_data, l2_p57_3_body
+  continue
+end
+break lmx_graph_eval_assignment
+commands
+  silent
+  printf "ASSIGN eval_assignment: code %p statement %p mode %d\n", l2_p88_1_code, l2_p88_2_statement, l2_p88_3_mode
+  continue
+end
+break lmx_graph_read_received_value
+commands
+  silent
+  printf "RHS read_received_value: scope %p raw %p contract %d\n", l2_p117_1_scope, l2_p117_2_raw, l2_p117_3_contract
+  continue
+end
+break lmx_graph_place_name
+commands
+  silent
+  printf "PLACE place_name: name %s\n", l2_p65_2_name
+  continue
+end
+break lmx_graph_place_site
+commands
+  silent
+  printf "PLACE place_site: holder %p index %lu\n", l2_p66_2_holder, l2_p66_3_index
+  continue
+end
+run
+quit

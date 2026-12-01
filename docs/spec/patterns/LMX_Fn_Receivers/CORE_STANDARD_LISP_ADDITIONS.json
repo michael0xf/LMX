@@ -1,0 +1,550 @@
+{
+  "date": "2026-11-23",
+  "scope": "Common Lisp-derived Array/property conveniences and one ordinary callable-to-operand adapter.",
+  "source": "src/coreStandardLisp.lmx",
+  "public_count_added": 10,
+  "entries": [
+    {
+      "name": "assoc",
+      "api": "FxAssoc\\assoc",
+      "source": "coreStandardLisp",
+      "arguments": "rows; key; same=0; keyIndex=0",
+      "scope": "First matching row as Maybe; keyIndex=1 covers reverse association with the same search; empty rows skipped.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxAssoc",
+      "characters": 267,
+      "sha256": "61be8f5cde9f3bcfcd2b7480f85f9ad7eb524c992bfff2139b829e3e03c23fbc",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxAssoc\\assoc",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\assoc",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: rows",
+          "@: key",
+          "@: same 0",
+          "int: keyIndex 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "rows key "
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxAssoc:\n    @: rows\n    @: key\n    @: same 0\n    int: keyIndex 0\n    required: rows key \n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "pairlis",
+      "api": "FxPairlis\\pairlis",
+      "source": "coreStandardLisp",
+      "arguments": "keys; values; tail=()",
+      "scope": "Fresh forward-ordered key/value rows then shallow tail rows; equal lengths required.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxPairlis",
+      "characters": 259,
+      "sha256": "37b025a47f844eae26c78b2558e7d2d7f23691ae3fc257c1c7c58783403cf255",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxPairlis\\pairlis",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\pairlis",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: keys",
+          "@: values",
+          "@: tail ()"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "keys values"
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxKernelFailure",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxPairlis:\n    @: keys\n    @: values\n    @: tail ()\n    required: keys values\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "getProperty",
+      "api": "FxGetProperty\\getProperty",
+      "source": "coreStandardLisp",
+      "arguments": "properties; key; same=0",
+      "scope": "Maybe of the first matching flat property value; present zero/null differs from absent.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxGetProperty",
+      "characters": 252,
+      "sha256": "30115f5b9c3152668e553ba23f686c9fc13a82a00b1b38b120d03f585f4a2448",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxGetProperty\\getProperty",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\getProperty",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: properties",
+          "@: key",
+          "@: same 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "properties key "
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxGetProperty:\n    @: properties\n    @: key\n    @: same 0\n    required: properties key \n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "setProperty",
+      "api": "FxSetProperty\\setProperty",
+      "source": "coreStandardLisp",
+      "arguments": "properties; key; value; same=0",
+      "scope": "Update first matching value, otherwise append a key/value pair; return same target Array.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxSetProperty",
+      "characters": 393,
+      "sha256": "0a395d3ee239eb853e05b99580cf3ec39a41c31ad55317b8c128cde9e79d5c92",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxSetProperty\\setProperty",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\setProperty",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: properties",
+          "@: key",
+          "@: value",
+          "@: same 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "properties key value "
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxSetProperty:\n    @: properties\n    @: key\n    @: value\n    @: same 0\n    required: properties key value \n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "removeProperty",
+      "api": "FxRemoveProperty\\removeProperty",
+      "source": "coreStandardLisp",
+      "arguments": "properties; key; same=0",
+      "scope": "Remove first matching key/value pair; return int 1 if found, otherwise 0.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxRemoveProperty",
+      "characters": 277,
+      "sha256": "5b6be7df320906e0c2b28163aec3e48a178a9cf89164de3fcf0acbaf4160fb44",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxRemoveProperty\\removeProperty",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\removeProperty",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: properties",
+          "@: key",
+          "@: same 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "properties key "
+        ],
+        "result_declaration": "int",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxRemoveProperty:\n    @: properties\n    @: key\n    @: same 0\n    required: properties key \n    return: int"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "getProperties",
+      "api": "FxGetProperties\\getProperties",
+      "source": "coreStandardLisp",
+      "arguments": "properties; indicators; same=0",
+      "scope": "First property whose key matches any indicator; Maybe of key/value/index; Array index is explicit, not a Lisp cons tail.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxGetProperties",
+      "characters": 449,
+      "sha256": "d2b9055a465105e47fb35bb802abd6422924fdeba58cefbc870af520b9143d0a",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxGetProperties\\getProperties",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\getProperties",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: properties",
+          "@: indicators",
+          "@: same 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "properties indicators "
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxShape",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxGetProperties:\n    @: properties\n    @: indicators\n    @: same 0\n    required: properties indicators \n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "asOperand",
+      "api": "FxAsOperand\\asOperand",
+      "source": "coreStandardLisp",
+      "arguments": "operation; priority",
+      "scope": "Construct one ordinary OPERANDS_TEMPLATE-compatible prepared operand; present left then right actuals, exact source R/void and named failures. No new syntax mode.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxAsOperand",
+      "characters": 853,
+      "sha256": "defc972ffa80f89c37559c4d3f3bf70b5ab2b389f2b59f4ea8405e45338eedbf",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxAsOperand\\asOperand",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\asOperand",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: operation",
+          "int: priority"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "operation priority"
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxIndex",
+          "FxKernelFailure",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxAsOperand:\n    @: operation\n    int: priority\n    required: operation priority\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "mismatch",
+      "api": "FxMismatch\\mismatch",
+      "source": "coreStandardLisp",
+      "arguments": "first; second; same=0",
+      "scope": "Maybe of first differing index, or shared-prefix length when only lengths differ; no difference yields none.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxMismatch",
+      "characters": 402,
+      "sha256": "17809a692ae003c95cc2ccb67ba694a42cc4b619173226802d165515480587ba",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxMismatch\\mismatch",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\mismatch",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: first",
+          "@: second",
+          "@: same 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "first second "
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxMismatch:\n    @: first\n    @: second\n    @: same 0\n    required: first second \n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "searchSequence",
+      "api": "FxSearchSequence\\searchSequence",
+      "source": "coreStandardLisp",
+      "arguments": "items; pattern; same=0; start=0",
+      "scope": "Maybe of first full subsequence start at or after start; empty pattern matches start; explicit equality.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxSearchSequence",
+      "characters": 357,
+      "sha256": "6bffe2a4789456e38b34e3aa7fb0c24761fb3a2e48e8dd0a77b803d0214df02c",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxSearchSequence\\searchSequence",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\searchSequence",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: pattern",
+          "@: same 0",
+          "int: start 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "items pattern"
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxRecordArity",
+          "FxTypeToken",
+          "ReceiverIndex"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxSearchSequence:\n    @: items\n    @: pattern\n    @: same 0\n    int: start 0\n    required: items pattern\n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "name": "substitute",
+      "api": "FxSubstitute\\substitute",
+      "source": "coreStandardLisp",
+      "arguments": "items; oldValue; newValue; same=0",
+      "scope": "Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared.",
+      "status": "BODY_WITH_BRIDGE",
+      "definition": "FxSubstitute",
+      "characters": 524,
+      "sha256": "9e3773584c45e65d4423faf19824dd4fd984b17a0cf1d4a2fd91b202cd3fb413",
+      "source_file": "src/coreStandardLisp.lmx",
+      "family": "default",
+      "call": {
+        "target": "FxSubstitute\\substitute",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\substitute",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      },
+      "implementation_contract": {
+        "source": "src/coreStandardLisp.lmx",
+        "declared_inputs": [
+          "@: items",
+          "@: oldValue",
+          "@: newValue",
+          "@: same 0"
+        ],
+        "computed_type_inputs": [],
+        "declaration_copies": [],
+        "required": [
+          "items oldValue newValue "
+        ],
+        "result_declaration": "@",
+        "declared_throws": [
+          "FxCallFailure",
+          "FxKernelFailure",
+          "FxPredicate",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceElement",
+          "SequenceSize"
+        ],
+        "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+        "source_declaration": "FxSubstitute:\n    @: items\n    @: oldValue\n    @: newValue\n    @: same 0\n    required: items oldValue newValue \n    return: @"
+      },
+      "runtime_status": "NOT_RUN"
+    }
+  ],
+  "new_kernel_primitives": [],
+  "lmx_runtime_executed": false,
+  "source_sha256": "0a7fb49e4de15d3e6f50b387cbde3bd7598de2e8fee193e794550b756d50fb72",
+  "canonical_inventory": "catalog.json",
+  "canonical_migration": "CANONICAL_MIGRATION.json",
+  "runtime_executed": false
+}

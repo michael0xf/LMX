@@ -1,0 +1,14 @@
+# Private-формал явно получает 20 — явный фактический действует по обычному контракту: seen 20.
+# Норма: книга, #private-binding, наблюдение B14.
+(
+    Observed:
+        int: seen 0
+)
+fn: callee (private: int: x) int
+    return: x
+fn: f () int
+    return: callee(20)
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := f()
+main()

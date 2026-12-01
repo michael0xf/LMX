@@ -1,0 +1,31 @@
+batch 19 receipt v3 - helper - ЗАВЕРШЕНА: все 25 файлов graph a-m первой части
+(construction_shape_* 11, construction_paths/paths_fn_data/paths_owned_data, construction_path_ambiguous,
+control_missing, copy_* 9, copy_ambiguous_refused)
+
+CLASSES batch 19 ФИНАЛ: A 6 / B 19.
+
+A (6, базы живы и переводы совпадают): shape_free (result 7), shape_missing/order/presence (effects 0 —
+мёртвые вызовы), shape_controls (ИСПРАВЛЕН по -50: positional 7, named 7, whole 9, effects 0 — run-2102),
+shape_zero_word (формал @: p `0` сохранён).
+
+B (19):
+- ИСТОРИЯ по -50: construction_path_ambiguous (5=5), copy_ambiguous_refused (3=3) — прежний вердикт
+  о неоднозначности не переносится (правило 45/29: затенение); тексты в drafts/.
+- Отказы НЕ воспроизведены (наблюдения маршрутов): shape_duplicate/unknown/nested/for_body (build 5 → 0),
+  copy_declaration_refused (5→3), copy_descriptor_refused (5→3), copy_pending_refused (3→0). drafts/.
+- Ссылки на части fn из внешнего места (3 против живых баз 0; две орфографии проверены на paths_fn_data):
+  paths_fn_data, copy_binding_walk, copy_callable_current, copy_held_state, copy_named_parts,
+  construction_paths_owned_data. drafts/.
+- Правило 30/32/35 маршруты: shape_path_group (0→5), shape_runtime_guard (5→3, правило 30/33), control_missing
+  (текст не готовился), construction_paths (файл уже в @:-форме; база 3 — изоляция отказавшего кейса следующая).
+
+-51 учтено: при переносе счётчиков старое корневое место убирается, сравнивается новое (Observed).
+
+Правила 47/48 применены во всех переводах. Самопроверка: fn:/sub: — 0, CR/TAB — 0, байты <32 — нет (guard -48),
+значения по ВСЕМ записям конечного графа (-50). Инцидент с заглушками перехвачен guard'ом, переделан.
+
+CLASSES: A 6 / B 19 (25 файлов).
+Хэши (по буквам, после последней записи):
+cards.tsv 97ec38eb1f1b2e9c2596073a39e1824652cb36f0ea45c665f4a99e8978a7949c
+receipt_batch19.txt (после записи — в письме)
+questions.md f26dea49…, batch18 9d9e810c….

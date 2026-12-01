@@ -1,0 +1,14 @@
+# name_group: a bare name of a reference place receives a written group of one name.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: 2.3, bare name (interp :2276, emitter :1744).
+# The expected outcome: ../EXPECTED.tsv.
+@: R (
+    int: v 7
+    int: w 8
+)
+@: held ()
+@: k R
+held := (k)
+int: a 0
+a := 40 + length(held)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

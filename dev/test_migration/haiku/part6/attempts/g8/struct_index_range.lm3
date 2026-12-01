@@ -1,0 +1,17 @@
+# An index outside the fields of a Structure is an execution error (the book, structure-index): the index counts the
+# immediate fields from zero.
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: Observed (
+    int: t 0
+)
+@: main_case (
+    @: S (
+        int: a 1
+        int: b 2
+    )
+    main:
+        Observed\t := typeof(S[2])
+    end: main
+)
+main_case\main()
+int: t Observed\t

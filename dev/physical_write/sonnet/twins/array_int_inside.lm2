@@ -1,0 +1,8 @@
+# The same int Array written inside its length.
+@: D (
+    [1]int: arr [0]
+)
+D\arr[0] := 7
+int: a 40
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

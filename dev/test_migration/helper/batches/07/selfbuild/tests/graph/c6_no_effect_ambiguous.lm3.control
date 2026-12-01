@@ -1,0 +1,35 @@
+# CONTROL for c6_no_effect_ambiguous (rule 45): a genuinely inadmissible written mapping - three actuals
+# to the visible two-formal pair; the refusal happens at selection, before any actual runs: answer 5,
+# seen 0 (tick has no effects).
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        Observed\r := a * 10 + b
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick(); 4; 5)
+    )
+)
+MainArea\main()

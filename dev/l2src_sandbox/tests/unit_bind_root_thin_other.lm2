@@ -1,0 +1,18 @@
+# OPUS-TYPED-BINDING-20260930-20, K03 NS-ROLES-CALL (docs :668): Model exists, so `Model: b o` at the root is Model's call,
+# refused by its arity.  EXACT DEBT (steps/defects.md#typed-binding-purpose-debt): a THIN Consumer -- an Other admitted to
+# a Model-typed b that nothing uses a field of (was Entry 7); the formal's side stays (unit_formal_thin_other).
+Model:
+    size_t: value 1U
+end: Model
+
+Other:
+    int: p 1
+    int: q 2
+end: Other
+
+int: out 0
+o: merge: Other
+Model: b o
+out: 7
+sendMessage: exit(exit_code: out; stdout: ""; stderr: "")
+return

@@ -1,0 +1,6 @@
+# e8_c_printf
+include: "<stdio.h>"
+Observed:
+    int: seen 7
+end: Observed
+c.printf("seen %d\n", Observed\seen)

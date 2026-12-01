@@ -1,0 +1,2 @@
+@: O (unsigned: x 1U; unsigned: r 1U; int: k 0)
+O\r := O\x + 2U

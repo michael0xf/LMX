@@ -1,0 +1,12 @@
+done struct_launch_method.lm3 run answered 3 0
+done struct_launch_operand_root.lm3 run answered 3 0
+done sub_calls.lm3 run answered 3 0
+done sub_error.lm3 run answered 3 0
+done trailer_return_fn_data.lm3 run answered 5 0
+done typeof.lm3 build answered 2 0
+done uninit_reference_merge.lm3 run answered 3 0
+done uninit_reference_places.lm3 build answered 2 0
+done uninit_reference_visibility.lm3 run answered 4 0
+done var_copy_nesting.lm3 run answered 3 0
+done whole_arguments.lm3 run answered 4 0
+ALL

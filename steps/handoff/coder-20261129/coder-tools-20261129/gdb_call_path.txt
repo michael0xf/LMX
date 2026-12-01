@@ -1,0 +1,124 @@
+set pagination off
+set confirm off
+break lmx_graph_read_formal_value
+commands
+silent
+printf "ENTER lmx_graph_read_formal_value\n"
+continue
+end
+break lmx_graph_admit_value
+commands
+silent
+printf "ENTER lmx_graph_admit_value\n"
+continue
+end
+break lmx_graph_admit_field
+commands
+silent
+printf "ENTER lmx_graph_admit_field\n"
+continue
+end
+break lmx_graph_formal_model
+commands
+silent
+printf "ENTER lmx_graph_formal_model\n"
+continue
+end
+break lmx_graph_admit_paths
+commands
+silent
+printf "ENTER lmx_graph_admit_paths\n"
+continue
+end
+break lmx_graph_invoke_data_value
+commands
+silent
+printf "ENTER lmx_graph_invoke_data_value\n"
+continue
+end
+break lmx_graph_work_open_parts
+commands
+silent
+printf "ENTER lmx_graph_work_open_parts\n"
+continue
+end
+break lmx_graph_formal_place
+commands
+silent
+printf "ENTER lmx_graph_formal_place\n"
+continue
+end
+break lmx_graph_block_declaration
+commands
+silent
+printf "ENTER lmx_graph_block_declaration\n"
+continue
+end
+break lmx_graph_reach_array_place
+commands
+silent
+printf "ENTER lmx_graph_reach_array_place\n"
+continue
+end
+break lmx_graph_array_place
+commands
+silent
+printf "ENTER lmx_graph_array_place\n"
+continue
+end
+break lmx_graph_array_literal
+commands
+silent
+printf "ENTER lmx_graph_array_literal\n"
+continue
+end
+break lmx_graph_length
+commands
+silent
+printf "ENTER lmx_graph_length\n"
+continue
+end
+break lmx_graph_eval_record
+commands
+silent
+printf "ENTER lmx_graph_eval_record\n"
+continue
+end
+break lmx_graph_eval_value
+commands
+silent
+printf "ENTER lmx_graph_eval_value\n"
+continue
+end
+break lmx_call_prim_values
+commands
+silent
+printf "ENTER lmx_call_prim_values\n"
+continue
+end
+break lmx_activation_push
+commands
+silent
+printf "ENTER lmx_activation_push\n"
+continue
+end
+break lmx_graph_work_finish
+commands
+silent
+printf "ENTER lmx_graph_work_finish\n"
+continue
+end
+break lmx_graph_method_run_value
+commands
+silent
+printf "ENTER lmx_graph_method_run_value\n"
+continue
+end
+break lmx_graph_block
+commands
+silent
+printf "ENTER lmx_graph_block\n"
+continue
+end
+run
+quit

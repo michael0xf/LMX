@@ -1,0 +1,9 @@
+# Point is closed by the dedent to after. The later end remains a stray record under the common parser.
+fn: main () int (
+    Point:
+        int: x 4
+    int: after 1
+    end: Point
+)
+return: 0
+main()

@@ -1,0 +1,2 @@
+@: O (double: x 1.5; double: r 0.0; int: n 2; int: k 0)
+O\k := 1

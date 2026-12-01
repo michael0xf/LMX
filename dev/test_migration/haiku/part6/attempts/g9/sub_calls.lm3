@@ -1,0 +1,87 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: add_case (
+    int: delta 2
+    int: sum 0
+    add:
+        finally:
+            sum := sum + 10
+        end: finally
+        sum := sum + delta
+    end: add
+)
+add_case\add()
+add
+int: first add\data\sum
+add: 3
+int: second add\data\sum
+call: add
+int: third add\data\sum
+@: main_case (
+    @: Other (
+        int: sum 100
+    )
+    main:
+        call: Other add
+    end: main
+)
+main_case\main()
+int: other_sum main\data\Other\sum
+int: own_sum add\data\sum
+@: early_case (
+    int: x
+    int: value 0
+    early:
+        finally:
+            value := value + 10
+        end: finally
+        value := x
+        if: x > 0
+            return:
+        end: if
+        value := 99
+    end: early
+)
+early_case\early(5)
+int: early_value early\data\value
+@: normal_case (
+    normal:
+        late := 7
+        int: late
+        finally:
+            late := late + 1
+        end: finally
+    end: normal
+)
+normal_case\normal()
+int: normal_value normal\data\late
+@: wrapper_case (
+    int: total 4
+    return: int
+    wrapper:
+        capture_case\capture()
+        @: capture_case (
+            int: seen 0
+            capture:
+                seen := total
+                total := total + 1
+            end: capture
+        )
+        return: capture\data\seen * 10 + total
+    end: wrapper
+)
+int: nested_value wrapper_case\wrapper()
+@: outer_case (
+    int: trace 0
+    outer:
+        finally:
+            trace := trace + 1
+        end: finally
+        finally:
+            return()
+        end: finally
+        trace := 2
+    end: outer
+)
+outer_case\outer()
+int: outer_trace outer\data\trace
+

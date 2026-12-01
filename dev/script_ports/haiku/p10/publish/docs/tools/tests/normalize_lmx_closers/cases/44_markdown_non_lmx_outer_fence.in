@@ -1,0 +1,7 @@
+````markdown
+```lmx
+Root:
+    int: x 1
+---
+```
+````

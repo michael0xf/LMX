@@ -1,0 +1,17 @@
+# Slice C1 (пин: seen 1) — физическая запись в слот по индексу принимает адрес (без проверок содержимого).
+# Перевод (правило 48): A — область.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: A (
+        int: v 1
+    )
+    int: x 5
+    main:
+        int: kk 0
+        A[0] := @x
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

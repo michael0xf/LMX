@@ -1,0 +1,17 @@
+@: touch_case (
+    int: calls 0
+    return: int
+    touch:
+        calls := calls + 1
+        return: 5
+    end: touch
+)
+@: tst_case (
+    int: c 3
+    int: a 2
+    return: int
+    tst:
+        return: c * 10 + a
+    end: tst
+)
+int: result tst_case\tst(a := touch_case\touch(); touch_case\touch())

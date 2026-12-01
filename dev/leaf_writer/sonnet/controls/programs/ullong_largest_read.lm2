@@ -1,0 +1,10 @@
+# ullong_largest_read: a path reads the largest value (ullong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ullong: x 18446744073709551615ULL
+)
+int: a 41
+if: S\x = 18446744073709551615ULL
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

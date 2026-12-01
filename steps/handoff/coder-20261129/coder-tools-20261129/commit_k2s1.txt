@@ -1,0 +1,7 @@
+[coder] Open the frame of a structural launch by one pass over the inputs (K2, S1)
+
+The frame of a structural launch opens its rows by one generator, lmx_graph_input_next, which keeps apart the ordinal of an input among the inputs, the physical slot of the data and the position of its declaration, and gives the number the formals of the data give it; the supplied Value is read by that formal number. Before, the row read by its own ordinal and the actual was lost when a Structure, `return` or a callable stood before the input. lmx_graph_launch_value sizes `from` and limits its search by the formal width. Legacy fn/sub, the receiver catalog and C9 keep their layout.
+
+Four graph rows launch_input_* pin the seam by the old triple; the self-test dyn/graph_input_pass.lm2 (a new row of the full list) pins the numbers of the pass and two launches; two kernel names are exported for it. The expectations were written from the norm before the runs. The manifest input list is completed with 45 fixture files that stood outside it (1834).
+
+Co-Authored-By: Claude Code 2 <noreply@anthropic.com>

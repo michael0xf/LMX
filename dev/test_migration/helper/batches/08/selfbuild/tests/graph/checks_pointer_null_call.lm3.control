@@ -1,0 +1,19 @@
+# CONTROL for checks_pointer_null_call (positive): the pointer is not nulled; the call through it passes:
+# exit 0, k 2, seen 1.
+@: Observed (int: seen 0)
+@: TwoArea (
+    return: int
+    two(
+        return: 2
+    )
+)
+
+@: MainArea (
+    @: m TwoArea\two
+    int: k 0
+    main(
+        k := m()
+        Observed\seen := 1
+    )
+)
+MainArea\main()

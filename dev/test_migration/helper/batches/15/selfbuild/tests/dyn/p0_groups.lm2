@@ -1,0 +1,22 @@
+# M8: a retained argument Structure supplies its fields through the call binder.
+# An expression group remains one ordinary actual; the written return is grouped too.
+@: AddFieldsArea (
+    int: a
+    int: b
+    return: int
+    add_fields(
+        return: (a + b)
+    )
+)
+@: RunArea (
+    return: int
+    run(
+        int: operand 2
+        int: first AddFieldsArea\add_fields((2 3))
+        int: second AddFieldsArea\add_fields((operand) 3)
+        return: (first + second - 3)
+    )
+)
+
+send: exit(exit_code: RunArea\run(); stdout: ""; stderr: "")
+return

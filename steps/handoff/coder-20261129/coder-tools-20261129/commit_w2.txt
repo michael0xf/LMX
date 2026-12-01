@@ -1,0 +1,20 @@
+[coder] Close the finding W2: a caller place is written by its bare name from the body of an ordinary Structure (no defect)
+
+A probe with three assignments in the body of an ordinary Structure gave one answer 3 and
+was first read as "a caller place is not visible from a structural body". By the
+coordinates of Sol and Astra (CODER-K2-S2-WIDE-20261125-01-W2-ASTRA-ANSWER) four probes
+separate the three things in it; their expectations were written before the runs:
+
+- the file DATA of the entry Main: `b := 1` in Add\add changes the live place; Main reads
+  1 after the return; the file DATA keeps 0;
+- a local the caller has reached (`int: b 5` in Main): changed; the same on S1;
+- `node\c` inside Add\add addresses Add: with `c` declared in Add the write lands in
+  Add\c and the root place c is not touched; without it the refusal 3 is lawful;
+- the real R0 without an entry (records `@: Name (...)`, a written call after the
+  declarations): the root place is changed; the same on S1.
+
+The answer 3 of the first probe came from its third line `node\c := 1`. No defect; the
+kernel is not changed (the products of the set coder-k2s2g are the same). Four rows
+struct_body_* pass in interp, native and forced. Manifest of 1876 files. Docs check 308.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

@@ -1,0 +1,5 @@
+fn: add (size_t: p) int
+    p[0]: 1U
+    return: 0
+end: add
+return: 0

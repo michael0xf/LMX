@@ -1,0 +1,23 @@
+# Calling an unknown computed name before its producer refuses before actuals.
+@: Observed (
+    int: touches 0
+)
+int: before 0
+int: after 0
+@: touch_case (
+    return: int
+    touch(
+        Observed\touches := Observed\touches + 1
+        return: 1
+    )
+)
+@: Prepared_case (
+    int: a
+    return: int
+    future(
+        return: a
+    )
+)
+before := 1
+int: early Prepared_case\future(touch_case\touch())
+after := 1

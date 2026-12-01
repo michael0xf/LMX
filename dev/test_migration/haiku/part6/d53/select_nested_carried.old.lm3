@@ -1,0 +1,26 @@
+(
+    Observed:
+        int: seen 0
+        int: r 0
+)
+fn: tick () int
+    @: shared node[0]
+    shared\Observed\seen := shared\Observed\seen + 1
+    return: 3
+@: Model ()
+fn: k (int: c) int
+    return: c + 1
+fn: k (@: s Model) int
+    return: 90
+fn: h (int: a) int
+    return: a * 10
+fn: h (@: s Model) int
+    return: 80
+fn: g (int: x) int
+    return: x + 1
+fn: g (@: s Model) int
+    return: 70
+sub: main ()
+    @: shared node[0]
+    shared\Observed\r := g(h(k(tick())))
+main()

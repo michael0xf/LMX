@@ -1,0 +1,22 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/selfbuild/tests/graph/scan_free_name_written.lm3 
+---
+    Observed:
+        int: r 5
+        int: rx 5
+    end: Observed
+---
+int: x 10
+fn: w () int
+    :=: x 5
+    return: x
+end: w
+int: r (w)
+int: rx x
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ r) r
+    :=: ((shared \ Observed) \ rx) rx
+end: main
+main:
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-893

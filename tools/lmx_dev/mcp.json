@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lmx-dev": {
+      "type": "stdio",
+      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe",
+      "args": ["--root", "C:/Nyasha_Planet/LMX", "serve"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: ProducerArea (
+    return: int
+    producer(
+        Observed\calls := Observed\calls + 1
+        return: 7
+    )
+)
+@: Any (
+)
+@: HArea (
+    @: it Any
+    int: y 6
+    return: int
+    h(
+        return: y
+    )
+)
+
+Observed\seen := HArea\h(int: item ProducerArea\producer())
+

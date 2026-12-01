@@ -1,0 +1,16 @@
+Observed:
+    int: seen 11
+end: Observed
+sub: foo ()
+    :=: (Observed \ seen) ((Observed \ seen) + 1)
+end: foo
+sub: bar ()
+    :=: (Observed \ seen) ((Observed \ seen) + 10)
+end: bar
+C:
+    foo:
+    bar:
+end: C
+Main:
+    call: C
+end: Main

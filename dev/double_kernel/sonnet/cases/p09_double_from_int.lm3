@@ -1,0 +1,3 @@
+@: Observed (double: y 0.0)
+int: n 3
+Observed\y := n

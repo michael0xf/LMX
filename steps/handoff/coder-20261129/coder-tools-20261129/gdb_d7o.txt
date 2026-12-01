@@ -1,0 +1,24 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_profile_coverage
+run
+break driver.c:58754
+break driver.c:58768
+break driver.c:58829
+break driver.c:58838
+watch l2_q173_status
+set $i = 0
+while $i < 8
+  continue
+  echo --- stop:\n
+  info line
+  print l2_q173_status
+  print l2_q165_i
+  print l2_q162_graph_node
+  print l2_q170_frame_role
+  print l2_q87_covered
+  print l2_q88_used
+  set $i = $i + 1
+end
+kill

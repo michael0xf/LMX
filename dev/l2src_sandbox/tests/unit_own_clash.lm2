@@ -1,0 +1,6 @@
+fn: m () int
+    size_t: x
+    char: x
+    return: 0
+end: m
+return: 0

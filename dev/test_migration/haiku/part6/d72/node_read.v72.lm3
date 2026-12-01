@@ -1,0 +1,17 @@
+@: Observed (
+    int: seen 0
+)
+@: read_case (
+    int: hits 4
+    return: int
+    read(
+        return: node\hits
+    )
+)
+int: seen read_case\read()
+@: main_case (
+    main(
+        Observed\seen := seen
+    )
+)
+main_case\main()

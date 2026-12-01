@@ -1,0 +1,14 @@
+# immutable_record: a path write passes the modifier record immutable; the physical write does not check immutable (design section 3.2; book #qualification).
+# Expected after the change: D[0][0] holds {int 7}; the exit is 47.
+# Native executor of the write: walker (the path passes a modifier record, which translation cannot know: lm_graph_context_structure).
+@: D (
+    immutable:
+        Inner(return: 7)
+    end: immutable
+)
+D\immutable\Inner := 7
+@: p int D[0][0]
+int: a 0
+a := 40 + \p
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

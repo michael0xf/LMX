@@ -1,0 +1,11 @@
+# Formerly: missing := tick() -- write into a name with no place: refusal 3.
+# Перевод (правило 48). Негативный; контроль — имя объявлено.
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 5
+    )
+)
+missing := TickArea\tick()

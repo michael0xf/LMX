@@ -1,0 +1,24 @@
+# A transparent read of a computed caller place runs the caller's initializer by the caller's rule (Р110 item
+# 4): y is the caller's 3, not the callee's 100.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: y 100
+    return: int
+    callee(
+        return: x
+    )
+)
+@: CallerArea (
+    int: y 3; int: x y + 1
+    return: int
+    caller(
+        return: CalleeArea\callee()
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

@@ -1,0 +1,11 @@
+fn: left () int
+    size_t: i
+    i: 1U
+    return: 0
+end: left
+fn: right () int
+    size_t: i
+    i: 2U
+    return: 0
+end: right
+return: 0

@@ -1,0 +1,30 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g5/root_computed_namespace.lm3 
+Prepared:
+    name: make
+    args: ((int a 2))
+    return: int
+    data:
+        int: calls 0
+    end: data
+    code: ((:= calls (calls + 1)) (return ((a * 10) + calls)))
+end: Prepared
+fn: Prepared
+int: first (make)
+int: second (make (:= a 3))
+PreparedSub:
+    name: step
+    args: ()
+    data:
+        int: n 0
+    end: data
+    code: ((:= n (n + 1)))
+end: PreparedSub
+sub: PreparedSub
+step:
+step:
+int: made_calls ((make \ data) \ calls)
+int: made_steps ((step \ data) \ n)
+int: source_calls ((Prepared \ data) \ calls)
+int: source_steps ((PreparedSub \ data) \ n)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2128

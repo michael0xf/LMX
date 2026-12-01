@@ -1,0 +1,20 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/selfbuild/tests/graph/select_opened_one.lm3 
+---
+    Observed:
+        int: seen 9
+    end: Observed
+---
+fn: h (int: x) int
+    return: x
+end: h
+sub: main () (
+    Arg:
+        int: x 9
+    end: Arg
+)
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ seen) (h Arg)
+end: main
+main:
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-899

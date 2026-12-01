@@ -1,0 +1,8 @@
+int: hits 0
+@: put_case (
+    int: node
+    put:
+        hits := 1
+    end: put
+)
+put_case\put(1)

@@ -1,0 +1,17 @@
+# A CODE declaration of a visible formal name assigns the existing place (#call-frame-20261115); it creates no own DATA.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+(
+    Observed:
+        int: result 0
+)
+fn: auto (int: x) int
+    int: x 2
+    return: x
+end: auto
+int: caller 7
+int: result auto(caller)
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\result := result
+main()

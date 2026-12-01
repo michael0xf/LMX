@@ -1,0 +1,3 @@
+@: O (long: x 1L; long: r 1L; int: k 0)
+[3]long: m [1L 2L 1L]
+O\r := m[1]

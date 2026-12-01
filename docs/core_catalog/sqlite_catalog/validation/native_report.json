@@ -1,0 +1,22 @@
+{
+  "status": "NATIVE_SQLITE_C99_PASS",
+  "assertions": 104,
+  "failures": 0,
+  "sqlite_version": "3.54.1",
+  "lmx_execution": "NOT_RUN",
+  "compiler": "C99 -Wall -Wextra -Werror (gate/probe)",
+  "sqlite_source_sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+  "gate_sha256": "6474c84da59ec179a9c767ee4a1b43e9a695a04ea5c24bcb1de44b703314e46e",
+  "schema_sha256": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440",
+  "inputs_sha256": {
+    "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+    "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+    "docs/core_catalog/bridge/lmx_catalog_bridge.c": "50c0d9cae50c36ecd05a6a6bf9f2ecd34d98a0405b492ba3900eea69300f97d2",
+    "docs/core_catalog/bridge/lmx_catalog_bridge.h": "34174e8dbfbd8046f1807d1a9b3e218b29c728baa36526ab727daff2d0de4d09",
+    "docs/core_catalog/sqlite_catalog/native/sqlite_catalog.c": "6474c84da59ec179a9c767ee4a1b43e9a695a04ea5c24bcb1de44b703314e46e",
+    "docs/core_catalog/sqlite_catalog/native/sqlite_catalog.h": "8491ce99e9191ac078d615378307dc4b48f17ec61f2346713d31db85958085dc",
+    "docs/core_catalog/sqlite_catalog/native/schema_generated.inc": "5306f37cbbe12192f5235d762fb05559d39e02bd6ce944cd6a449c6badf92c7b",
+    "docs/core_catalog/sqlite_catalog/schema.sql": "e9c18b7d64533a66fc0df969c1666cf59b212d9116e5843e5ed1616d77970440",
+    "docs/core_catalog/sqlite_catalog/validation/native_probe.c": "85bc08a8c7e4e418f34a95a8e192c76e7130e1f5f67624d91da02bef8fc8147c"
+  }
+}

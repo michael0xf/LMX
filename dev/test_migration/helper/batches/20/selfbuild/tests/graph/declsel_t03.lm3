@@ -1,0 +1,24 @@
+# Witness: one declaration with two formals; the Structure argument is passed whole and does not fit the first formal, while its fields do
+# Перевод (правило 48, форма batch-20): поля S подходят формалам (пин: seen 34).
+@: Observed (
+    int: seen 0
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        return: a * 10 + b
+    )
+)
+@: main_case (
+    @: S (
+        int: a 3
+        int: b 4
+    )
+    main:
+        int: k 0
+        Observed\seen := FArea\f(S)
+    end: main
+)
+main_case\main()

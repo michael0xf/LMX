@@ -1,0 +1,10 @@
+# i8_from_u8_write: a i8 place receives the value 1 of u8.
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    i8: b 0
+)
+u8: v 1
+S\b := v
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

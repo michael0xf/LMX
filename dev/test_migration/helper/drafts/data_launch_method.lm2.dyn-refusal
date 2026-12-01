@@ -1,0 +1,30 @@
+# HG2-B (ROOT5V, data(D)): data(D) runs f's data record (int: n 5) over D; D's n stays 1 and seen is 1.
+# Правило 48: одна Observed, кейс main_case; формы data(D) сохранены как написаны.
+@: Observed (
+    int: r 0
+    int: seen 0
+)
+@: main_case (
+    @: D (
+        int: n 1
+    )
+    @: f_case (
+        @: data (
+            int: n 5
+            data(
+                data\n := data\n
+            )
+        )
+        return: int
+        f(
+            data(D)
+            return: 1
+        )
+    )
+    main(
+        Observed\r := f_case\f()
+        Observed\seen := D\n
+    )
+)
+
+main_case\main()

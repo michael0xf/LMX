@@ -1,0 +1,28 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d60/reference_state_in_frame.v60.lm3 l2_eternal_driver: exit 4, expected 0 | graph: run answered 4
+Observed:
+    (@int: typed)
+    @: untouched
+    (@int: untouched_int)
+    @: zero 0
+    int: seen_first 0
+    int: seen_after 0
+    int: type_untouched 0
+    int: type_untouched_int 0
+    int: type_set 0
+    int: seen_zero 0
+end: Observed
+int: n 5
+build_case:
+    Box:
+        int: value 1
+    end: Box
+    @Box: h
+    build:
+end: build_case
+build_case\build()
+main_case:
+    main: (:= (Observed \ typed) (@ n)) (:= (Observed \ seen_first) (\ (Observed \ typed))) (:= n 6) (:= (Observed \ seen_after) (\ (Observed \ typed))) (:= (Observed \ type_untouched) (typeof (Observed [] 1))) (:= (Observed \ type_untouched_int) (typeof (Observed [] 2))) (:= (Observed \ type_set) (typeof (Observed [] 0))) (:= (Observed \ zero) (build_case \ h)) (:= (Observed \ seen_zero) ((Observed \ zero) \ value)) (:= (Observed \ typed) 0)
+end: main_case
+main_case\main()
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2179

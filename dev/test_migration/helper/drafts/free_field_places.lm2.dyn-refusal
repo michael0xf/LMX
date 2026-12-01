@@ -1,0 +1,197 @@
+# Slice 272: a field selected by name from a runtime-typed holder, the same store in native and walker.  A path with a tail passes
+# the value to the existing field after the ordinary admission: a Structure is admitted to the model the slot declares, so that a
+# typed reader finds it; `satisfies` at the write when it does not fit, the slot keeping its value; a number at a reference field
+# is `convert`, the literal 0 the present null.  The address of an Array field's descriptor slot and `length` of a runtime-typed
+# value read the actual value.  No write here changes code: free_slot_rebind.lm2 rebinds direct slots.
+# Entry 7; 81.. name the failing check.
+@: Inner (
+    int: y 3
+)
+@: Other (
+    int: y 7
+)
+@: Wrong (
+    int: z 1
+)
+@: Box (
+    Inner: ref
+    []: int items 7
+)
+@: PutRefArea (
+    put_ref(
+        quote\ref := Other
+    )
+)
+@: PutRefWrongArea (
+    put_ref_wrong(
+        quote\ref := Wrong
+    )
+)
+@: PutRefNumberArea (
+    put_ref_number(
+        quote\ref := 5
+    )
+)
+@: PutRefNullArea (
+    put_ref_null(
+        quote\ref := 0
+    )
+)
+@: ReadRefArea (
+    return: int
+    read_ref(
+        return: quote\ref\y
+    )
+)
+@: RefAddressArea (
+    return: int
+    ref_address(
+        @@: pp Inner 0
+        pp := @ (quote\ref)
+        @: p Inner, \pp
+        return: p\y
+    )
+)
+@: SizeItemsArea (
+    return: size_t
+    size_items(
+        return: length(quote\items)
+    )
+)
+@: SizeSelfArea (
+    return: size_t
+    size_self(
+        return: length(quote)
+    )
+)
+@: SlotElementArea (
+    return: int
+    slot_element(
+        return: slot[0U][1U]
+    )
+)
+@: SlotSizeArea (
+    return: size_t
+    slot_size(
+        return: length(\slot)
+    )
+)
+@: ThroughSlotArea (
+    return: int
+    through_slot(
+        @: slot void (cast: (@: void) (@ (quote\items)))
+        if: SlotElementArea\slot_element() != 7
+            return: 81
+        if: SlotSizeArea\slot_size() != 7U
+            return: 82
+        return: 0
+    )
+)
+@: OuterAddressArea (
+    return: int
+    outer_address(
+        Box\items[1U] := 7
+        @: quote Box Box
+        return: ThroughSlotArea\through_slot()
+    )
+)
+@: OuterRefArea (
+    return: int
+    outer_ref(
+        @: quote Box Box
+        int: caught 0
+        PutRefArea\put_ref()
+        if: Box\ref\y != 7 || ReadRefArea\read_ref() != 7 || RefAddressArea\ref_address() != 7
+            return: 83
+        ---
+            PutRefWrongArea\put_ref_wrong()
+            catch: satisfies ()
+                caught := 1
+        ---
+        if: caught != 1 || Box\ref\y != 7
+            return: 84
+        ---
+            PutRefNumberArea\put_ref_number()
+            catch: convert ()
+                caught := 2
+        ---
+        if: caught != 2 || ReadRefArea\read_ref() != 7
+            return: 85
+        PutRefNullArea\put_ref_null()
+        ---
+            caught := ReadRefArea\read_ref()
+            catch: interpreter ()
+                caught := 3
+        ---
+        if: caught != 3
+            return: 86
+        if: SizeItemsArea\size_items() != 7U
+            return: 87
+        return: 0
+    )
+)
+@: OuterArrayArea (
+    return: int
+    outer_array(
+        []: int quote 5
+        if: SizeSelfArea\size_self() != 5U
+            return: 88
+        return: 0
+    )
+)
+@: OuterNumberArea (
+    return: int
+    outer_number(
+        int: quote 5
+        size_t: caught 0U
+        ---
+            caught := SizeSelfArea\size_self()
+            catch: convert ()
+                caught := 1U
+        ---
+        if: caught != 1U
+            return: 89
+        return: 0
+    )
+)
+@: OuterStructureArea (
+    return: int
+    outer_structure(
+        @: quote Inner Inner
+        size_t: caught 0U
+        ---
+            caught := SizeSelfArea\size_self()
+            catch: convert ()
+                caught := 1U
+        ---
+        if: caught != 1U
+            return: 90
+        return: 0
+    )
+)
+@: MArea (
+    return: int
+    m(
+        int: status OuterAddressArea\outer_address()
+        if: status != 0
+            return: status
+        status := OuterRefArea\outer_ref()
+        if: status != 0
+            return: status
+        status := OuterArrayArea\outer_array()
+        if: status != 0
+            return: status
+        status := OuterNumberArea\outer_number()
+        if: status != 0
+            return: status
+        status := OuterStructureArea\outer_structure()
+        if: status != 0
+            return: status
+        return: 7
+    )
+)
+
+int: quote 11
+int: slot 0
+send: exit(exit_code: MArea\m(); stdout: ""; stderr: "")
+return

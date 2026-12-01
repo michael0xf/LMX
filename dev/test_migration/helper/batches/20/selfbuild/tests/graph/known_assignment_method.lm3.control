@@ -1,0 +1,11 @@
+# CONTROL for known_assignment_method: the call result goes to a fresh data name (not into the function's own name); the same call passes.
+@: TickArea (
+    int: calls 0
+    return: int
+    tick(
+        calls := calls + 1
+        return: 5
+    )
+)
+int: r 0
+r := TickArea\tick()

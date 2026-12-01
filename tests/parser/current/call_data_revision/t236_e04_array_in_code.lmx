@@ -1,0 +1,6 @@
+Owner:
+    return: int
+    run:
+        int: a 1
+        []char: buf [0 0 0 0 0 0 0 0]
+        return: a

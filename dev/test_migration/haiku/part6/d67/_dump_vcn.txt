@@ -1,0 +1,25 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d67/var_copy_nesting.v68.lm3 
+Observed:
+    int: seen 0
+end: Observed
+probe_case:
+    return: int
+    Box:
+        int: kk 9
+        Code:
+            int: r 0
+            :=: r kk
+        end: Code
+    end: Box
+    probe:
+        Box\Code()
+        return: ((Box \ Code) \ r)
+    end: probe
+end: probe_case
+main_case:
+    main: (:= (Observed \ seen) probe_case\probe())
+end: main_case
+main_case\main()
+int: seen (Observed \ seen)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2921

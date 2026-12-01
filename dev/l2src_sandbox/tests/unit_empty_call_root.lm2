@@ -1,0 +1,10 @@
+# The first E() declares an empty Structure; later E() and E: () assign a new
+# empty Structure after admission. Bare E only reads; call: E executes the
+# current (empty) Structure. Entry 7.
+E()
+E()
+E: ()
+E
+call: E
+sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
+return

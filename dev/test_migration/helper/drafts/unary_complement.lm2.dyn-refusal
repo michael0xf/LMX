@@ -1,0 +1,153 @@
+# Prefix/group, typed/free operands and actual named refusal use one unary kernel.
+@: InvertArea (
+    unsigned: value
+    return: unsigned
+    invert(
+        return: ~value
+    )
+)
+@: GroupedArea (
+    unsigned: value
+    return: unsigned
+    grouped(
+        return: ~(value | 1U)
+    )
+)
+@: SignedInvertArea (
+    int: value
+    return: int
+    signed_invert(
+        return: ~ value
+    )
+)
+@: WideInvertArea (
+    size_t: value
+    return: size_t
+    wide_invert(
+        return: ~value
+    )
+)
+@: CharInvertArea (
+    char: value
+    return: int
+    char_invert(
+        return: ~value
+    )
+)
+@: FreeInvertArea (
+    return: int
+    free_invert(
+        return: ~quote
+    )
+)
+@: FreeUnsignedArea (
+    return: unsigned
+    free_unsigned(
+        return: ~quote
+    )
+)
+@: FreeLocalCatchArea (
+    return: int
+    free_local_catch(
+        int: result 0
+        ---
+            result := ~quote
+            catch: convert ()
+                result := 99
+        ---
+        return: result
+    )
+)
+@: FreeGroupCatchArea (
+    return: int
+    free_group_catch(
+        int: result 0
+        ---
+            result := ~(quote)
+            catch: convert ()
+                result := 99
+        ---
+        return: result
+    )
+)
+@: OuterUnsignedArea (
+    return: int
+    outer_unsigned(
+        unsigned: quote 15U
+        if: FreeUnsignedArea\free_unsigned() != 0xFFFFFFF0U
+            return: 91
+        return: 0
+    )
+)
+@: OuterRefArea (
+    return: int
+    outer_ref(
+        int: target 5
+        @: quote int @target
+        int: result 0
+        ---
+            result := FreeInvertArea\free_invert()
+            catch: convert ()
+                result := 99
+        ---
+        if: result != 99
+            return: 92
+        if: FreeLocalCatchArea\free_local_catch() != 99
+            return: 93
+        if: FreeGroupCatchArea\free_group_catch() != 99
+            return: 97
+        return: 0
+    )
+)
+@: OnceArea (
+    @: count int
+    return: unsigned
+    once(
+        \count := \count + 1
+        return: 15U
+    )
+)
+@: RunArea (
+    return: int
+    run(
+        size_t: wide 15U
+        unsigned: a 15U
+        int: count 0
+        unsigned: got 0U
+        if: InvertArea\invert(a) != 0xFFFFFFF0U
+            return: 81
+        if: GroupedArea\grouped(14U) != 0xFFFFFFF0U
+            return: 82
+        if: SignedInvertArea\signed_invert(15) != 0 - 16 || SignedInvertArea\signed_invert(0 - 1) != 0
+            return: 83
+        if: WideInvertArea\wide_invert(wide) != 18446744073709551600U
+            return: 84
+        if: CharInvertArea\char_invert('a') != 0 - 98
+            return: 85
+        if: ~(~a) != a || (~a & 0xFFU) != 0xF0U
+            return: 86
+        got := ~OnceArea\once(@count)
+        if: got != 0xFFFFFFF0U || \(@count) != 1
+            return: 87
+        got := ~ OnceArea\once(@count)
+        if: got != 0xFFFFFFF0U || \(@count) != 2
+            return: 94
+        got := 1U+OnceArea\once(@count)
+        if: got != 16U || \(@count) != 3
+            return: 95
+        got := +OnceArea\once(@count)
+        if: got != 15U || \(@count) != 4
+            return: 96
+        if: FreeInvertArea\free_invert() != 0 - 12
+            return: 88
+        if: OuterUnsignedArea\outer_unsigned() != 0 || OuterRefArea\outer_ref() != 0
+            return: 89
+        if: ~0 != 0 - 1 || ~0U != 0xFFFFFFFFU
+            return: 90
+        return: 7
+    )
+)
+
+int: quote 11
+send: exit(exit_code: RunArea\run(); stdout: ""; stderr: "")
+return

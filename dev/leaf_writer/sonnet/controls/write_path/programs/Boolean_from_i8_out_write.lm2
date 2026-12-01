@@ -1,0 +1,10 @@
+# Boolean_from_i8_out_write: a Boolean place receives the value 5 of i8.
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    Boolean: b 0
+)
+i8: v 5
+S\b := v
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

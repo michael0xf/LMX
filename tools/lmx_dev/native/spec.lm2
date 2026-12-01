@@ -1,0 +1,678 @@
+os:
+    win:
+        include: "<windows.h>" "<wchar.h>"
+        fn: dev_env_key (c.DevHeap@: heap; char@: key) char@
+            return: dev_case_map(heap, key, c.strlen(key), dev_upper_table(), 1)
+        end: dev_env_key
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: result 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ result) != 0
+                return: 0
+            return: result
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            char@: result 0
+            if: wide != 0
+                unsigned: got c.GetCurrentDirectoryW(count, wide)
+                if: got != 0U && got < count
+                    result := os_from_native((cast: (@) wide))
+                c.free(wide)
+            ---
+            return: result
+        end: os_cwd
+        fn: dev_path_spelling (c.DevHeap@: heap; char@: path) char@
+            size_t: count c.strlen(path)
+            size_t: i 0U
+            char@: spelling dev_copy(heap, path, count)
+            while: i < count
+                if: spelling[i] = '/'
+                    spelling[i] := (cast: (char) 92)
+                i := i + 1U
+            ---
+            return: spelling
+        end: dev_path_spelling
+    default:
+        fn: dev_env_key (c.DevHeap@: heap; char@: key) char@
+            return: key
+        end: dev_env_key
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: dev_path_spelling (c.DevHeap@: heap; char@: path) char@
+            return: path
+        end: dev_path_spelling
+end: os
+
+fn: dev_put_point (char@: bytes; unsigned: point) size_t
+    if: point < 128U
+        bytes[0] := (cast: (char) point)
+        return: 1U
+    if: point < 2048U
+        bytes[0] := (cast: (char) (192U | (point >> 6)))
+        bytes[1] := (cast: (char) (128U | (point & 63U)))
+        return: 2U
+    if: point < 65536U
+        bytes[0] := (cast: (char) (224U | (point >> 12)))
+        bytes[1] := (cast: (char) (128U | ((point >> 6) & 63U)))
+        bytes[2] := (cast: (char) (128U | (point & 63U)))
+        return: 3U
+    ---
+    bytes[0] := (cast: (char) (240U | (point >> 18)))
+    bytes[1] := (cast: (char) (128U | ((point >> 12) & 63U)))
+    bytes[2] := (cast: (char) (128U | ((point >> 6) & 63U)))
+    bytes[3] := (cast: (char) (128U | (point & 63U)))
+    return: 4U
+end: dev_put_point
+
+fn: dev_chars (char@: text; size_t: count) size_t
+    size_t: i 0U
+    size_t: chars 0U
+    while: i < count
+        unsigned: lead (cast: (unsigned) text[i]) & 255U
+        if: (lead & 192U) != 128U
+            chars := chars + 1U
+        i := i + 1U
+    ---
+    return: chars
+end: dev_chars
+
+fn: dev_case_map (c.DevHeap@: heap; char@: text; size_t: count; char@: records_text; int: uppercase) char@
+    size_t: i 0U
+    size_t: written 0U
+    unsigned: point 0U
+    size_t: records c.strlen(records_text) / 24U
+    char@: result dev_alloc(heap, count * 3U + 1U)
+    while: i < count
+        size_t: width dt_point(text, count, i, @ point)
+        size_t: lo 0U
+        size_t: hi records
+        i := i + width
+        if: point < 128U
+            if: uppercase && point >= 97U && point <= 122U
+                point := point - 32U
+            if: uppercase = 0 && point >= 65U && point <= 90U
+                point := point + 32U
+            result[written] := (cast: (char) point)
+            written := written + 1U
+            continue
+        ---
+        while: lo < hi
+            size_t: middle lo + (hi - lo) / 2U
+            if: uc_hex6(records_text, middle * 24U) < point
+                lo := middle + 1U
+            else:
+                hi := middle
+            ---
+        ---
+        if: lo = records || uc_hex6(records_text, lo * 24U) != point
+            c.memcpy(result + written, text + i - width, width)
+            written := written + width
+            continue
+        ---
+        size_t: part 1U
+        while: part <= 3U
+            unsigned: mapped uc_hex6(records_text, lo * 24U + part * 6U)
+            if: mapped = 0U
+                break
+            written := written + dev_put_point(result + written, mapped)
+            part := part + 1U
+        ---
+    ---
+    return: result
+end: dev_case_map
+
+fn: dev_fold (c.DevHeap@: heap; char@: text; size_t: count) char@
+    return: dev_case_map(heap, text, count, dev_fold_table(), 0)
+end: dev_fold
+
+fn: dev_word (unsigned: point) int
+    char@: records_text dev_word_table()
+    return: uc_in_ranges(point, records_text, c.strlen(records_text) / 12U)
+end: dev_word
+
+fn: dev_slug (c.DevHeap@: heap; char@: title) char@
+    size_t: count c.strlen(title)
+    char@: stripped dev_alloc(heap, count + 1U)
+    size_t: i 0U
+    size_t: written 0U
+    while: i < count
+        if: title[i] = '<'
+            char@: closing c.strchr(title + i + 1U, 62)
+            if: closing != 0
+                i := (cast: (size_t) (closing - title)) + 1U
+                continue
+            ---
+        stripped[written] := title[i]
+        written := written + 1U
+        i := i + 1U
+    ---
+    size_t: first 0U
+    size_t: after 0U
+    if: dt_trim(stripped, written, 1, 1, @ first, @ after) != 0
+        return: ""
+    stripped := stripped + first
+    count := after - first
+    char@: result dev_alloc(heap, count * 3U + 1U)
+    unsigned: pending 0U
+    unsigned: point 0U
+    i := 0U
+    written := 0U
+    while: uc_lower_next(stripped, count, @ i, @ pending, @ point) = 1
+        if: point = 32U
+            point := 45U
+        if: point = 45U || dev_word(point)
+            written := written + dev_put_point(result + written, point)
+    ---
+    return: result
+end: dev_slug
+
+fn: dev_section (c.DevHeap@: heap; c.DevIndex@: idx; char@: file; char@: anchor; char@: title; char@: role; size_t: line) c.DevSection@
+    c.DevSection@: item dev_alloc(heap, c.sizeof(c.DevSection))
+    item\key := dev_cat(heap, dev_cat(heap, file, "#"), anchor)
+    item\id := (cast: (char@) item\key)
+    item\title := title
+    item\file := file
+    item\anchor := anchor
+    item\role := role
+    item\first_line := line
+    if: (cast: (c.DevSection@) idx\last) = 0
+        idx\first := item
+    else:
+        c.DevSection@: tail (cast: (c.DevSection@) idx\last)
+        tail\next := item
+    ---
+    idx\last := item
+    return: item
+end: dev_section
+
+fn: dev_find_section (c.DevIndex@: idx; char@: key; int: by_id) c.DevSection@
+    c.DevSection@: item (cast: (c.DevSection@) idx\first)
+    while: item != 0
+        if: txt_eq(key, (cast: (char@) item\key)) || (by_id && txt_eq(key, (cast: (char@) item\id)))
+            return: item
+        item := (cast: (c.DevSection@) item\next)
+    ---
+    return: 0
+end: dev_find_section
+
+fn: dev_line_end (char@: text; size_t: count; size_t: start; size_t@: content_end) size_t
+    size_t: pos start
+    unsigned: point 0U
+    while: pos < count
+        size_t: width dt_point(text, count, pos, @ point)
+        if: dt_linebreak(point)
+            content_end[0] := pos
+            pos := pos + width
+            if: point = 13U && pos < count && text[pos] = '\n'
+                pos := pos + 1U
+            return: pos
+        ---
+        pos := pos + width
+    ---
+    content_end[0] := count
+    return: count
+end: dev_line_end
+
+fn: dev_anchor (c.DevHeap@: heap; char@: text; size_t: count) char@
+    if: count < 13U
+        return: 0
+    size_t: first 7U
+    if: c.memcmp(text, "<a name=", 8U) = 0
+        first := 9U
+    else:
+        if: c.memcmp(text, "<a id=", 6U) != 0
+            return: 0
+    ---
+    if: text[first - 1U] != '"'
+        return: 0
+    size_t: end_anchor first
+    while: end_anchor < count && text[end_anchor] != '"'
+        end_anchor := end_anchor + 1U
+    ---
+    if: end_anchor = first || end_anchor + 6U != count || c.memcmp(text + end_anchor, "\"></a>", 6U) != 0
+        return: 0
+    return: dev_copy(heap, text + first, end_anchor - first)
+end: dev_anchor
+
+fn: dev_has_word (char@: text; char@: term) int
+    char@: hit c.strstr(text, term)
+    size_t: term_count c.strlen(term)
+    while: hit != 0
+        char@: tail hit + term_count
+        char@: left hit
+        unsigned: point 0U
+        int: okay 1
+        if: hit > text
+            left := left - 1U
+            while: left > text && (((cast: (unsigned) left[0]) & 192U) = 128U)
+                left := left - 1U
+            ---
+            dt_point(left, (cast: (size_t) (hit - left)), 0U, @ point)
+            if: dev_word(point)
+                okay := 0
+        ---
+        if: dt_point(tail, c.strlen(tail), 0U, @ point) != 0U && dev_word(point)
+            okay := 0
+        if: okay
+            return: 1
+        hit := c.strstr(hit + 1U, term)
+    ---
+    return: 0
+end: dev_has_word
+
+sub: dev_close_section (c.DevHeap@: heap; c.DevSection@: item; char@: raw; size_t: first; size_t: after; size_t: last_line)
+    if: item != 0
+        item\last_line := last_line
+        item\body := dev_copy(heap, raw + first, after - first)
+        item\body_count := after - first
+    ---
+end: dev_close_section
+
+sub: dev_sections (c.DevHeap@: heap; c.DevIndex@: idx; char@: file; char@: role; char@: raw; size_t: count)
+    size_t: pos 0U
+    size_t: line 0U
+    size_t: first 0U
+    size_t: fence 0U
+    int: fence_char 0
+    size_t: current_level 0U
+    char@@: roles dev_alloc(heap, 7U * sizeof(char@))
+    c.DevSection@: current 0
+    int: pending 0
+    c.DevJson@: slugs dev_new(heap, 2)
+    roles[0] := role
+    if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
+        pos := 3U
+    while: pos < count
+        size_t: start pos
+        size_t: content_end 0U
+        size_t: trimmed_from 0U
+        size_t: trimmed_to 0U
+        size_t: h 0U
+        size_t: at 0U
+        unsigned: point 0U
+        line := line + 1U
+        pos := dev_line_end(raw, count, start, @ content_end)
+        while: at < 3U
+            size_t: width dt_point(raw, content_end, start + at, @ point)
+            if: width = 0U || dt_space(point) = 0
+                break
+            at := at + width
+        ---
+        if: start + at < content_end && (raw[start + at] = '\x60' || raw[start + at] = '~')
+            int: mark (cast: (int) raw[start + at])
+            size_t: run 0U
+            while: start + at + run < content_end && raw[start + at + run] = mark
+                run := run + 1U
+            ---
+            if: run >= 3U
+                if: fence = 0U
+                    fence := run
+                    fence_char := mark
+                else:
+                    if: mark = fence_char && run >= fence
+                        fence := 0U
+                ---
+                continue
+            ---
+        ---
+        if: fence != 0U
+            continue
+        dt_trim(raw + start, content_end - start, 1, 1, @ trimmed_from, @ trimmed_to)
+        char@: anchor dev_anchor(heap, raw + start + trimmed_from, trimmed_to - trimmed_from)
+        if: anchor != 0
+            dev_close_section(heap, current, raw, first, start, line - 1U)
+            current := dev_section(heap, idx, file, anchor, anchor, roles[current_level], line)
+            first := start
+            pending := 1
+            continue
+        ---
+        while: start + h < content_end && raw[start + h] = '#'
+            h := h + 1U
+        ---
+        if: h = 0U || h > 6U || dt_point(raw, content_end, start + h, @ point) = 0U || dt_space(point) = 0
+            if: trimmed_from < trimmed_to
+                pending := 0
+            continue
+        ---
+        dt_trim(raw + start + h, content_end - start - h, 1, 1, @ trimmed_from, @ trimmed_to)
+        if: trimmed_to <= trimmed_from
+            pending := 0
+            continue
+        ---
+        size_t: trim_hashes trimmed_to
+        while: trim_hashes > trimmed_from + 1U && raw[start + h + trim_hashes - 1U] = '#'
+            trim_hashes := trim_hashes - 1U
+        ---
+        size_t: title_first 0U
+        size_t: title_end 0U
+        dt_trim(raw + start + h + trimmed_from, trim_hashes - trimmed_from, 0, 1, @ title_first, @ title_end)
+        char@: title dev_copy(heap, raw + start + h + trimmed_from, title_end)
+        role := roles[0]
+        size_t: level 1U
+        while: level <= 6U
+            if: level >= h
+                roles[level] := 0
+            else:
+                if: roles[level] != 0
+                    role := roles[level]
+                ---
+            ---
+            level := level + 1U
+        ---
+        char@: folded dev_fold(heap, title, c.strlen(title))
+        if: dev_has_word(folded, "historical") || c.strstr(folded, "история") != 0 || c.strstr(folded, "историч") != 0
+            role := "historical"
+        else:
+            if: c.strstr(folded, "open question") != 0 || c.strstr(folded, "открытые вопросы") != 0
+                role := "open_question"
+        ---
+        roles[h] := role
+        current_level := h
+        if: pending
+            current\title := title
+            current\role := role
+        else:
+            anchor := dev_slug(heap, title)
+            c.DevJson@: previous dev_get(slugs, anchor)
+            size_t: occurrence 0U
+            if: previous != 0
+                occurrence := (cast: (size_t) c.strtoul((cast: (char@) previous\bytes), 0, 10))
+            dev_add(heap, slugs, anchor, dev_int(heap, occurrence + 1U))
+            if: occurrence != 0U
+                c.DevJson@: suffix dev_int(heap, occurrence)
+                anchor := dev_cat(heap, dev_cat(heap, anchor, "-"), (cast: (char@) suffix\bytes))
+            dev_close_section(heap, current, raw, first, start, line - 1U)
+            current := dev_section(heap, idx, file, anchor, title, role, line)
+            first := start
+        ---
+        pending := 0
+    ---
+    dev_close_section(heap, current, raw, first, count, line)
+end: dev_sections
+
+sub: dev_index (c.DevHeap@: heap; char@: repo; c.DevIndex@: idx)
+    char@: catalogue dev_cat(heap, repo, "/tools/lmx_dev/catalogue.json")
+    size_t: count 0U
+    char@: raw dev_file(heap, catalogue, @ count)
+    c.DevJson@: config dev_json(heap, raw, count)
+    c.DevJson@: documents dev_get(config, "documents")
+    if: dev_kind(documents) != 2 || dev_kind(dev_get(config, "rules")) != 3
+        idx\error := "Cannot read the specification catalogue."
+        return
+    ---
+    c.FILE@: hash_data os_file_temporary()
+    if: hash_data = 0
+        idx\error := "Cannot allocate the specification revision stream."
+        return
+    ---
+    c.fwrite(raw, 1U, count, hash_data)
+    c.DevMember@: doc (cast: (c.DevMember@) documents\first)
+    while: doc != 0
+        char@: relative (cast: (char@) doc\key)
+        char@: path dev_cat(heap, dev_cat(heap, repo, "/"), relative)
+        raw := dev_file(heap, path, @ count)
+        if: raw = 0 || dj_utf8(raw, count) != 0
+            idx\error := dev_cat(heap, "Cannot read specification document: ", path)
+            break
+        ---
+        char@: native dev_path_spelling(heap, relative)
+        c.fwrite(native, 1U, c.strlen(native), hash_data)
+        c.fputc(0, hash_data)
+        c.fwrite(raw, 1U, count, hash_data)
+        dev_sections(heap, idx, relative, dev_string((cast: (c.DevJson@) doc\item), ""), raw, count)
+        doc := (cast: (c.DevMember@) doc\next)
+    ---
+    if: (cast: (char@) idx\error) = 0
+        c.rewind(hash_data)
+        idx\revision := (cast: (char@) dev_alloc(heap, 65U))
+        if: sha256_stream(hash_data, 65536U, (cast: (char@) idx\revision)) != 0
+            idx\error := "Cannot hash the specification revision."
+    ---
+    c.fclose(hash_data)
+    if: (cast: (char@) idx\error) != 0
+        return
+    ---
+    idx\rules := dev_get(config, "rules")
+    c.DevJson@: unique dev_new(heap, 2)
+    c.DevSection@: section (cast: (c.DevSection@) idx\first)
+    while: section != 0
+        if: dev_member(unique, (cast: (char@) section\key)) != 0
+            idx\error := dev_cat(heap, "Duplicate section anchor: ", (cast: (char@) section\key))
+            return
+        ---
+        dev_add(heap, unique, (cast: (char@) section\key), 0)
+        section := (cast: (c.DevSection@) section\next)
+    ---
+    c.DevJson@: rules (cast: (c.DevJson@) idx\rules)
+    c.DevMember@: rule (cast: (c.DevMember@) rules\first)
+    while: rule != 0
+        char@: target dev_prop((cast: (c.DevJson@) rule\item), "source", "")
+        char@: id dev_prop((cast: (c.DevJson@) rule\item), "id", "")
+        section := dev_find_section(idx, target, 1)
+        if: section = 0
+            idx\error := dev_cat(heap, dev_cat(heap, dev_cat(heap, "Missing source anchor for ", id), ": "), target)
+            return
+        ---
+        section\id := id
+        section\related := dev_get((cast: (c.DevJson@) rule\item), "related")
+        rule := (cast: (c.DevMember@) rule\next)
+    ---
+    section := (cast: (c.DevSection@) idx\first)
+    while: section != 0
+        c.DevJson@: related (cast: (c.DevJson@) section\related)
+        if: related != 0
+            c.DevMember@: relation (cast: (c.DevMember@) related\first)
+            while: relation != 0
+                char@: label dev_string((cast: (c.DevJson@) relation\item), "")
+                if: dev_find_section(idx, label, 1) = 0
+                    idx\error := dev_cat(heap, "Missing related rule: ", label)
+                    return
+                ---
+                relation := (cast: (c.DevMember@) relation\next)
+            ---
+        section := (cast: (c.DevSection@) section\next)
+    ---
+end: dev_index
+
+sub: dev_summary (c.DevHeap@: heap; c.DevJson@: obj; c.DevSection@: section; int: full)
+    c.DevJson@: source dev_new(heap, 2)
+    dev_pair(heap, obj, "ruleId", (cast: (char@) section\id))
+    dev_pair(heap, obj, "title", (cast: (char@) section\title))
+    dev_pair(heap, obj, "authority", (cast: (char@) section\role))
+    dev_pair(heap, source, "file", (cast: (char@) section\file))
+    dev_pair(heap, source, "anchor", (cast: (char@) section\anchor))
+    dev_add(heap, source, "lineStart", dev_int(heap, (cast: (size_t) section\first_line)))
+    dev_add(heap, source, "lineEnd", dev_int(heap, (cast: (size_t) section\last_line)))
+    dev_add(heap, obj, "source", source)
+    if: full
+        dev_add(heap, obj, "text", dev_text_n(heap, (cast: (char@) section\body), (cast: (size_t) section\body_count)))
+    dev_pair(heap, obj, "sectionHash", dev_hash(heap, (cast: (char@) section\body), (cast: (size_t) section\body_count)))
+end: dev_summary
+
+fn: dev_visible (c.DevSection@: section; int: history) int
+    return: (cast: (int) (history || (txt_eq((cast: (char@) section\role), "historical") = 0 && txt_eq((cast: (char@) section\role), "open_question") = 0)))
+end: dev_visible
+
+fn: dev_terms (c.DevHeap@: heap; char@: query) c.DevJson@
+    c.DevJson@: terms dev_new(heap, 3)
+    size_t: count c.strlen(query)
+    size_t: i 0U
+    size_t: first 0U
+    unsigned: point 0U
+    while: i < count
+        size_t: width dt_point(query, count, i, @ point)
+        if: dt_space(point)
+            if: i > first
+                dev_add(heap, terms, 0, dev_text_n(heap, dev_copy(heap, query + first, i - first), i - first))
+            first := i + width
+        ---
+        i := i + width
+    ---
+    if: i > first
+        dev_add(heap, terms, 0, dev_text_n(heap, dev_copy(heap, query + first, i - first), i - first))
+    return: terms
+end: dev_terms
+
+fn: dev_score (c.DevHeap@: heap; c.DevSection@: section; char@: query; c.DevJson@: terms) int
+    char@: title dev_fold(heap, (cast: (char@) section\title), c.strlen((cast: (char@) section\title)))
+    if: txt_eq(title, query)
+        return: 100
+    if: c.strstr(title, query) != 0
+        return: 50
+    char@: body dev_fold(heap, (cast: (char@) section\body), (cast: (size_t) section\body_count))
+    if: c.strstr(body, query) != 0
+        return: 10
+    if: (cast: (size_t) terms\count) < 2U
+        return: 0
+    ---
+    c.DevMember@: term (cast: (c.DevMember@) terms\first)
+    while: term != 0
+        if: c.strstr(body, dev_string((cast: (c.DevJson@) term\item), "")) = 0
+            return: 0
+        term := (cast: (c.DevMember@) term\next)
+    ---
+    return: 3
+end: dev_score
+
+fn: dev_alias (c.DevHeap@: heap; c.DevJson@: rule; char@: query) int
+    char@: id dev_prop(rule, "id", "")
+    if: txt_eq(query, dev_fold(heap, id, c.strlen(id)))
+        return: 1
+    c.DevJson@: aliases dev_get(rule, "aliases")
+    if: aliases = 0
+        return: 0
+    c.DevMember@: alias (cast: (c.DevMember@) aliases\first)
+    while: alias != 0
+        char@: label dev_string((cast: (c.DevJson@) alias\item), "")
+        if: txt_eq(query, dev_fold(heap, label, c.strlen(label)))
+            return: 1
+        alias := (cast: (c.DevMember@) alias\next)
+    ---
+    return: 0
+end: dev_alias
+
+sub: dev_rank (c.DevSection@@: matches; c.DevSection@: section; size_t: count)
+    size_t: i 0U
+    c.DevSection@: previous 0
+    while: i < count && i < 6U
+        previous := matches[i]
+        if: c.strcmp((cast: (char@) section\id), (cast: (char@) previous\id)) < 0
+            break
+        i := i + 1U
+    ---
+    if: i < 6U
+        size_t: last count
+        if: last > 5U
+            last := 5U
+        while: last > i
+            matches[last] := matches[last - 1U]
+            last := last - 1U
+        ---
+        matches[i] := section
+    ---
+end: dev_rank
+
+fn: dev_search (c.DevHeap@: heap; char@: repo; c.DevJson@: topic; long: limit; int: history) c.DevJson@
+    c.DevJson@: result dev_new(heap, 2)
+    size_t: first 0U
+    size_t: after 0U
+    char@: original (cast: (char@) topic\bytes)
+    if: dt_trim(original, (cast: (size_t) topic\count), 1, 1, @ first, @ after) != 0 || after <= first || dev_chars(original, (cast: (size_t) topic\count)) > 300U || limit < 500 || limit > 80000
+        dev_pair(heap, result, "status", "invalidRequest")
+        dev_pair(heap, result, "message", "topic: 1..300 characters; max_chars: 500..80000")
+        return: result
+    ---
+    c.DevIndex@: idx dev_alloc(heap, c.sizeof(c.DevIndex))
+    dev_index(heap, repo, idx)
+    if: (cast: (char@) idx\error) != 0
+        dev_pair(heap, result, "status", "indexError")
+        dev_pair(heap, result, "message", (cast: (char@) idx\error))
+        return: result
+    ---
+    dev_pair(heap, result, "specRevision", (cast: (char@) idx\revision))
+    dev_pair(heap, result, "revisionScope", "catalogue and indexed working-tree Markdown")
+    c.DevSection@@: matches dev_alloc(heap, 6U * sizeof(c.DevSection@))
+    size_t: found 0U
+    c.DevSection@: section 0
+    if: c.memchr(original, 0, (cast: (size_t) topic\count)) = 0
+        char@: query dev_fold(heap, original + first, after - first)
+        section := dev_find_section(idx, original, 1)
+        if: section != 0
+            if: dev_visible(section, history)
+                matches[0] := section
+                found := 1U
+            ---
+        else:
+            c.DevJson@: rules (cast: (c.DevJson@) idx\rules)
+            c.DevMember@: rule (cast: (c.DevMember@) rules\first)
+            c.DevJson@: seen dev_new(heap, 2)
+            while: rule != 0
+                if: dev_alias(heap, (cast: (c.DevJson@) rule\item), query)
+                    section := dev_find_section(idx, dev_prop((cast: (c.DevJson@) rule\item), "id", ""), 1)
+                    if: section != 0 && dev_visible(section, history) && dev_member(seen, (cast: (char@) section\id)) = 0
+                        dev_add(heap, seen, (cast: (char@) section\id), 0)
+                        if: found < 6U
+                            matches[found] := section
+                        found := found + 1U
+                    ---
+                rule := (cast: (c.DevMember@) rule\next)
+            ---
+        ---
+        if: found = 0U
+            c.DevJson@: terms dev_terms(heap, query)
+            int: best 0
+            section := (cast: (c.DevSection@) idx\first)
+            while: section != 0
+                if: dev_visible(section, history)
+                    int: score dev_score(heap, section, query, terms)
+                    if: score > best
+                        found := 0U
+                        best := score
+                    if: score != 0 && score = best
+                        dev_rank(matches, section, found)
+                        found := found + 1U
+                    ---
+                section := (cast: (c.DevSection@) section\next)
+            ---
+        ---
+    ---
+    if: found = 0U
+        dev_pair(heap, result, "status", "notFound")
+        dev_add(heap, result, "topic", topic)
+        return: result
+    if: found > 1U
+        c.DevJson@: candidates dev_new(heap, 3)
+        size_t: i 0U
+        while: i < found && i < 6U
+            c.DevJson@: summary dev_new(heap, 2)
+            dev_summary(heap, summary, matches[i], 0)
+            dev_add(heap, candidates, 0, summary)
+            i := i + 1U
+        ---
+        dev_pair(heap, result, "status", "ambiguous")
+        dev_add(heap, result, "candidates", candidates)
+        dev_add(heap, result, "candidateCount", dev_int(heap, found))
+        return: result
+    ---
+    section := matches[0]
+    size_t: chars dev_chars((cast: (char@) section\body), (cast: (size_t) section\body_count))
+    dev_summary(heap, result, section, chars <= (cast: (size_t) limit))
+    if: chars > (cast: (size_t) limit)
+        dev_pair(heap, result, "status", "sectionTooLarge")
+        dev_add(heap, result, "characters", dev_int(heap, chars))
+        dev_pair(heap, result, "message", "Repeat with this ruleId and a larger max_chars to read the complete section.")
+    else:
+        c.DevJson@: related (cast: (c.DevJson@) section\related)
+        if: related = 0
+            related := dev_new(heap, 3)
+        dev_add(heap, result, "related", related)
+        dev_pair(heap, result, "status", "found")
+    ---
+    dev_add(heap, result, "truncated", dev_bool(heap, 0))
+    return: result
+end: dev_search

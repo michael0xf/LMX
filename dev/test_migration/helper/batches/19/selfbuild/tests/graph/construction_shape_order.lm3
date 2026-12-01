@@ -1,0 +1,23 @@
+# Счётчик эффектов — через Observed (правило 25). Порядок фактических сохранён: value := touch(); 2.
+@: Observed (
+    int: effects 0
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 1
+    )
+)
+@: TakeArea (
+    int: value
+    int: other 2
+    return: int
+    take(
+        return: value + other
+    )
+)
+
+if: 0
+    TakeArea\take(value := TouchArea\touch(); 2)
+int: done 1

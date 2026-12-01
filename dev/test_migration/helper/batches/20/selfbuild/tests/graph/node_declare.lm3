@@ -1,0 +1,13 @@
+# Witness: node is a word of the language and no form binds it; int: node 5 is refused -- answer 2.
+# Перевод: написание сохранено в области. Негативный; контроль — имя node5.
+@: main_case (
+    int: node 5
+    main:
+        int: k 0
+        Observed\seen := 1
+    end: main
+)
+@: Observed (
+    int: seen 0
+)
+main_case\main()

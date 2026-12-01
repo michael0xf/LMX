@@ -1,0 +1,23 @@
+# Witness: L2: запись; node\hits := 6 внутри неё (пин: hits 6, r 6).
+# Перевод (правило 48): запись L2: сохранена; node в областной форме непереносим (установлено) — попытка.
+@: Observed (
+    int: hits 0
+    int: r 0
+)
+@: FArea (
+    return: int
+    f(
+        L2:
+            node\hits := 6
+        return: node\hits
+    )
+)
+@: main_case (
+    int: hits 4
+    main:
+        int: k 0
+        Observed\r := FArea\f()
+        Observed\hits := hits
+    end: main
+)
+main_case\main()

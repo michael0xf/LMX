@@ -1,0 +1,133 @@
+# Slice 260 (design 4.5 B2b-2c): a free (runtime-typed) value received by a place WITH a receiving model is admitted at run
+# time, in both executors -- received as the graph reference by the kernel's one receive (a number is the implicit `convert`),
+# then admitted against the model by the admission the typed program's places use (a graph without the model's fields is the
+# implicit `satisfies`).  take receives the free `quote` into a modelled own (`@: m Point quote`); pass hands it to the
+# modelled formal of bump, whose own reception admits it at the entry.  outer binds `quote` to the unit's Shape (y, x: a
+# Point) through its formal: take reads 2, pass reads 2; outer_slim binds it to Slim (pad only): take and pass are the
+# implicit `satisfies`, caught; outer_num binds a number: take is the implicit `convert`, caught; outer_ptr binds `quote` to
+# a pointer to its own graph reference and through dereferences it into a modelled own (`@: m Point, \quote`).
+@: Point (
+    int: y 0
+    int: x 0
+)
+@: Shape (
+    int: y 2
+    int: x 1
+)
+@: Slim (
+    int: pad 5
+)
+@: Thin (
+    int: pad 0
+)
+@: TakeArea (
+    return: int
+    take(
+        @: m Point quote
+        return: m\y
+    )
+)
+@: BumpArea (
+    Point: p
+    return: int
+    bump(
+        return: p\y
+    )
+)
+@: PassArea (
+    return: int
+    pass(
+        return: BumpArea\bump(quote)
+    )
+)
+@: OuterArea (
+    Point: p
+    return: int
+    outer(
+        @: quote Point p
+        if: TakeArea\take() != 2
+            return: 81
+        if: PassArea\pass() != 2
+            return: 82
+        return: 0
+    )
+)
+@: OuterSlimArea (
+    Thin: t
+    return: int
+    outer_slim(
+        @: quote Thin t
+        int: got 0
+        ---
+            got := TakeArea\take()
+            catch: satisfies ()
+                got := 90
+        ---
+        if: got != 90
+            return: 83
+        ---
+            got := PassArea\pass()
+            catch: satisfies ()
+                got := 91
+        ---
+        if: got != 91
+            return: 84
+        return: 0
+    )
+)
+@: ThroughArea (
+    return: int
+    through(
+        @: m Point, \quote
+        return: m\y
+    )
+)
+@: OuterPtrArea (
+    Point: p
+    return: int
+    outer_ptr(
+        @: inst Point p
+        @@: quote Point 0
+        quote := @ inst
+        if: ThroughArea\through() != 2
+            return: 86
+        return: 0
+    )
+)
+@: OuterNumArea (
+    return: int
+    outer_num(
+        int: quote 5
+        int: got 0
+        ---
+            got := TakeArea\take()
+            catch: convert ()
+                got := 92
+        ---
+        if: got != 92
+            return: 85
+        return: 0
+    )
+)
+@: MArea (
+    return: int
+    m(
+        int: r OuterArea\outer(Shape)
+        if: r != 0
+            return: r
+        r := OuterSlimArea\outer_slim(Slim)
+        if: r != 0
+            return: r
+        r := OuterNumArea\outer_num()
+        if: r != 0
+            return: r
+        r := OuterPtrArea\outer_ptr(Shape)
+        if: r != 0
+            return: r
+        return: 7
+    )
+)
+
+int: quote 11
+send: exit(exit_code: MArea\m(); stdout: ""; stderr: "")
+return

@@ -1,0 +1,164 @@
+# Slice 255 (design 4.5 B2a; Codex's B2 directive after B1): a free name is runtime-typed -- its type is the type of the value
+# the nearest binding holds, read where the value is used (the chain of activation records of slice 254 finds the binding).
+# One callee is reached from bindings of different types: leaf_cond compares the value with a literal (contextual: it takes
+# the value's type) from outer3 (int) and outer4 (size_t); leaf writes through the name from both (quote: quote + quote --
+# the kernel's one operation and the activation's own place: a bare write changes the activation's input value only, Q52).
+# leaf_twice / leaf_twice_size write through the name and return the written value into an int / a size_t place (the
+# latter reached through the forwarder mid2, which binds nothing); leaf_int returns the value into an int place, leaf_local
+# writes it into a typed local, leaf_arg hands it to a typed formal -- every receiving place admits the value by the kernel's
+# one admission; a mismatch (outer5: a size_t value at leaf_int's int return) is the implicit `convert` throw, caught by the
+# caller.  Entry 7; 81.. name the failing check.
+@: LeafArea (
+    leaf(
+        quote := quote + quote
+    )
+)
+@: LeafTwiceArea (
+    return: int
+    leaf_twice(
+        quote := quote + quote
+        return: quote
+    )
+)
+@: LeafTwiceSizeArea (
+    return: size_t
+    leaf_twice_size(
+        quote := quote + quote
+        return: quote
+    )
+)
+@: LeafIntArea (
+    return: int
+    leaf_int(
+        return: quote
+    )
+)
+@: LeafLocalArea (
+    return: int
+    leaf_local(
+        int: twice quote + quote
+        return: twice
+    )
+)
+@: ShowArea (
+    int: v
+    return: int
+    show(
+        return: v + 1
+    )
+)
+@: LeafArgArea (
+    return: int
+    leaf_arg(
+        return: ShowArea\show(quote)
+    )
+)
+@: LeafSizeArea (
+    return: size_t
+    leaf_size(
+        return: quote
+    )
+)
+@: LeafCondArea (
+    return: int
+    leaf_cond(
+        if: quote < 100
+            return: 1
+        return: 2
+    )
+)
+@: Mid2Area (
+    return: size_t
+    mid2(
+        return: LeafTwiceSizeArea\leaf_twice_size()
+    )
+)
+@: OuterArea (
+    return: int
+    outer(
+        int: quote
+        quote := 3
+        LeafArea\leaf()
+        if: quote != 3
+            return: 80
+        return: LeafTwiceArea\leaf_twice()
+    )
+)
+@: Outer2Area (
+    return: int
+    outer2(
+        size_t: quote
+        quote := 65U
+        LeafArea\leaf()
+        if: quote != 65U
+            return: 0
+        if: Mid2Area\mid2() != 130U
+            return: 0
+        return: 1
+    )
+)
+@: Outer3Area (
+    return: int
+    outer3(
+        int: quote
+        quote := 3
+        if: LeafIntArea\leaf_int() != 3
+            return: 83
+        if: LeafLocalArea\leaf_local() != 6
+            return: 84
+        if: LeafArgArea\leaf_arg() != 4
+            return: 85
+        if: LeafCondArea\leaf_cond() != 1
+            return: 86
+        return: 0
+    )
+)
+@: Outer4Area (
+    return: int
+    outer4(
+        size_t: quote
+        quote := 65U
+        if: LeafSizeArea\leaf_size() != 65U
+            return: 87
+        if: LeafCondArea\leaf_cond() != 1
+            return: 88
+        return: 0
+    )
+)
+@: Outer5Area (
+    return: int
+    outer5(
+        size_t: quote
+        quote := 65U
+        int: got 0
+        ---
+            got := LeafIntArea\leaf_int()
+            catch: convert ()
+                got := 89
+        ---
+        return: got
+    )
+)
+@: MArea (
+    return: int
+    m(
+        int: r 0
+        if: OuterArea\outer() != 6
+            return: 81
+        if: Outer2Area\outer2() != 1
+            return: 82
+        r := Outer3Area\outer3()
+        if: r != 0
+            return: r
+        r := Outer4Area\outer4()
+        if: r != 0
+            return: r
+        if: Outer5Area\outer5() != 89
+            return: 90
+        return: 7
+    )
+)
+
+int: quote 11
+send: exit(exit_code: MArea\m(); stdout: ""; stderr: "")
+return

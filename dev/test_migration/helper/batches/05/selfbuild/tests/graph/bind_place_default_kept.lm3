@@ -1,0 +1,23 @@
+# An own ready default is not replaced by the caller's local (book #binding-autofill); an explicit actual replaces it.
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: x 7
+    return: int
+    callee(
+        return: x
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        return: CalleeArea\callee() * 100 + CalleeArea\callee(3)
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

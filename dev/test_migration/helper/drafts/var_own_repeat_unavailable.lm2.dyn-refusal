@@ -1,0 +1,76 @@
+# Slice 299 (NUMERIC-RECEPTION-MISSING-CONVERTER-PHASE): this program defines no char -> int receiver, so a repeat
+# `char: z 6` at the int place z gives its candidate by an unavailable route -- the reached repeat is the implicit
+# `convert` and z keeps 5; the repeat in a branch that does not run raises nothing.  A single-field repeat `char: z`
+# checks the place's compatibility where it is reached -- no converter runs and z keeps 5.  Entry 7.
+@: MArea (
+    int: c
+    return: int
+    m(
+        int: r 0
+        if: c = 1
+            int: z 5
+            r := z
+        else:
+            char: z 6
+            r := 2
+        ---
+        return: r
+    )
+)
+@: RepReachedArea (
+    return: int
+    rep_reached(
+        int: z 5
+        ---
+            char: z 6
+            return: 1
+            catch: convert ()
+                return: z
+        ---
+    )
+)
+@: RepSingleArea (
+    return: int
+    rep_single(
+        int: z 5
+        ---
+            char: z
+            return: 1
+            catch: convert ()
+                return: z
+        ---
+    )
+)
+@: RepSingleSkippedArea (
+    int: k
+    return: int
+    rep_single_skipped(
+        int: z 5
+        if: k = 1
+            char: z
+        ---
+        return: z
+    )
+)
+@: RunArea (
+    return: int
+    run(
+        if: MArea\m(1) != 5
+            return: 81
+        ---
+        if: RepReachedArea\rep_reached() != 5
+            return: 82
+        ---
+        if: RepSingleArea\rep_single() != 5
+            return: 83
+        ---
+        if: RepSingleSkippedArea\rep_single_skipped(0) != 5
+            return: 84
+        ---
+        return: 7
+    )
+)
+
+int: code RunArea\run()
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

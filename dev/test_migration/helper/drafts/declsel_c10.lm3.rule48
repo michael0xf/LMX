@@ -1,0 +1,30 @@
+# Witness: call(C) over the data of main, where C holds two subs foo and bar: C runs over itself, its records find their own places, nothing is called, so seen stays 0; the attempt to open C is refused without running anything
+# Step 21.7 K2, S3: `call(C)` executes C over its actual parent, parent(C) = the data of main, where the subs foo
+# and bar are declared: its records call them and Observed\seen takes 11.
+# Перевод (правило 48): записи C — вызовы по видимым именам; форма call(C) сохранена (пин: seen 11).
+@: Observed (
+    int: seen 0
+)
+@: FooArea (
+    return: int
+    foo(
+        Observed\seen := Observed\seen + 1
+    )
+)
+@: BarArea (
+    return: int
+    bar(
+        Observed\seen := Observed\seen + 10
+    )
+)
+@: C (
+    FooArea\foo()
+    BarArea\bar()
+)
+@: MainArea (
+    main(
+        int: k 0
+        call(C)
+    )
+)
+MainArea\main()

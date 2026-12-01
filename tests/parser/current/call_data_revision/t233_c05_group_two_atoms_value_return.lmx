@@ -1,0 +1,6 @@
+Owner:
+    return: int
+    run:
+        @(A B):
+            x 1
+        return: 1

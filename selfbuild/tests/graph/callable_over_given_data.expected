@@ -1,0 +1,9 @@
+Observed:
+    int: seen 6
+end: Observed
+D:
+    int: x 5
+    int: y 6
+    f: (:= (data \ y) (x + 1))
+end: D
+Main: D\f() (:= (Observed \ seen) (D \ y))

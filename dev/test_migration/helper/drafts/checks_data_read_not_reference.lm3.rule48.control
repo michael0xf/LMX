@@ -1,0 +1,15 @@
+# CONTROL for checks_data_read_not_reference: прямое чтение pc (без \) — проходит: seen 5.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    char: c 5
+    @: pc char @c
+    int: k 0
+    main:
+        int: kk 0
+        k := pc
+        Observed\seen := k
+    end: main
+)
+main_case\main()

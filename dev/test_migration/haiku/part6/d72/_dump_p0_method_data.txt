@@ -1,0 +1,25 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d72/p0_method_data.v72.lm3 
+Observed:
+    int: result 6
+    int: stored 6
+end: Observed
+main_case:
+    Outer:
+        Inner:
+            int: x 4
+        end: Inner
+    end: Outer
+    int: y 2
+    int: result 6
+    return: int
+    main:
+        :=: (main_case \ result) ((((main_case \ Outer) \ Inner) \ x) + (main_case \ y))
+        return: (main_case \ result)
+    end: main
+end: main_case
+int: result main_case\main()
+int: stored (main_case \ result)
+:=: (Observed \ result) result
+:=: (Observed \ stored) stored
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3062

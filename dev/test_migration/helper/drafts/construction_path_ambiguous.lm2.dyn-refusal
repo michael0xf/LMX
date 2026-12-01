@@ -1,0 +1,22 @@
+# Две пары f в одной S (неоднозначность пути S\f — предмет; база 5); формы сохранены как написаны.
+@: D (
+    @: S (
+        return: int
+        f(
+            return: 11
+        )
+        f(
+            return: 12
+        )
+    )
+    @: p S\f
+)
+@: C (
+    @: p S\f
+)
+
+int: before 0
+int: after 0
+before := 1
+call(D C)
+after := 1

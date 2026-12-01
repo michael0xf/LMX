@@ -1,0 +1,32 @@
+set pagination off
+set confirm off
+set print address on
+break driver.c:58753
+break driver.c:58767
+break driver.c:58828
+break driver.c:58837
+run
+echo \n=== the failing return of lmx_qualify_spans_complete\n
+info line
+print l2_q80_pool
+print *l2_q80_pool
+print l2_q81_chunk
+print l2_q87_covered
+print l2_q88_used
+print l2_p32_2_spans->size
+print l2_p32_2_spans->capacity
+echo \n=== the collected spans (pool, chunk, first, count)\n
+set $i = 0
+while $i < l2_p32_2_spans->size
+  printf "%3d pool %p chunk %p first %lu count %lu\n", $i, l2_p32_2_spans->data[$i].pool, l2_p32_2_spans->data[$i].chunk, l2_p32_2_spans->data[$i].first, l2_p32_2_spans->data[$i].count
+  set $i = $i + 1
+end
+echo \n=== chunks of the failing pool\n
+set $c = l2_q80_pool->head
+set $j = 0
+while $c != 0 && $j < 8
+  printf "chunk %p data %p cells %lu room %lu next %p\n", $c, $c->data, lmx_chunk_cells($c, l2_q80_pool->stride), lmx_chunk_room($c, l2_q80_pool->stride), $c->next
+  set $c = $c->next
+  set $j = $j + 1
+end
+kill

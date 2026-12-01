@@ -1,0 +1,13 @@
+TypedInput:
+    dynamic: int: x
+    return: int
+    write:
+        x := 9
+        return: x
+
+RunTypedOwn:
+    return: int
+    run:
+        int: x 5
+        int: received TypedInput\write()
+        return: received * 10 + x

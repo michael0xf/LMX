@@ -1,0 +1,3 @@
+@: O (size_t: x 1U; size_t: r 1U; int: k 0)
+if: O\x < 2U
+    O\k := 1

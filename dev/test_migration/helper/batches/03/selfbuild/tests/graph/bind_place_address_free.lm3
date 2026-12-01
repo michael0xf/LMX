@@ -1,0 +1,26 @@
+# @x addresses the selected place (#binding-caller-place, B05): for the transparent place it is the caller's cell -- the read
+# through it gives 9 and the caller has 9.
+@: Observed (int: seen 0)
+@: FreeArea (
+    return: int
+    free(
+        @: p int @x
+        x := 9
+        return: \p
+    )
+)
+@: CallerArea (
+    return: int
+    caller(
+        int: x 5
+        int: r FreeArea\free()
+        return: x * 100 + r
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := CallerArea\caller()
+    )
+)
+MainArea\main()

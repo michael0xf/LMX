@@ -1,0 +1,20 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/trailer_return_fn_body.inbody.lm3 
+Observed:
+    int: seen 9
+end: Observed
+add_local_case:
+    int: a
+    int: b
+    return: int
+    add_local:
+        int: s (a + b)
+        return: s
+    end: add_local
+end: add_local_case
+int: seen add_local_case\add_local(4; 5)
+main_case:
+    main: (:= (Observed \ seen) seen)
+end: main_case
+main_case\main()
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-1329

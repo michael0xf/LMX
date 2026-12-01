@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Exercise real canonical metadata/plan readers and exact source export."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+from build_catalog_db import build,module
+from catalog_store import active_snapshot,connect,names,read_adapter_plan
+from inspect_catalog_db import inspect
+
+def main():
+    catalog=Path(__file__).resolve().parents[2]
+    component='genann:genann'
+    paths=['tools/build_c_catalog.py','tools/build_adapter_drafts.py','tools/extract_inventory.py',
+           'types/c_abi_types.py','catalog/schema.lmx','catalog/genann_genann.lmx',
+           'adapter_plans/genann_genann.lmx','bindings/genann_genann.lm3']
+    assertions=0
+    def check(condition,description):
+        nonlocal assertions
+        assertions+=1
+        if not condition: raise AssertionError(description)
+    with tempfile.TemporaryDirectory(prefix='lmx-catalog-import-') as directory:
+        workspace=Path(directory);root=workspace/'catalog';root.mkdir()
+        for relative in paths:
+            destination=root/relative;destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(catalog/relative,destination)
+        # This unparsed code file checks that byte retention is not text decoding.
+        extra=root/'raw.lm3';extra.write_bytes(b'# raw preserved bytes\r\n\x00\xff\xf0\x9f\x99\x82')
+        output=workspace/'catalog.sqlite'
+        first=build(root,output,'fixture',only=component)
+        check(first['status']=='HOST_SQLITE_CATALOG_PASS','first import')
+        check(first['counts']['components']==1,'component filter')
+        check(first['counts']['symbols']==first['counts']['adapter_plans'],'plan exact coverage')
+        check(first['counts']['abi_descriptors']<first['counts']['adapter_parameters'],'ABI pooling')
+        result=inspect(output,'fixture','genann',100,workspace/'export',root)
+        check(result['source_roundtrip']['files_verified']==len(paths)-4+1,'source file count')
+        check((workspace/'export/raw.lm3').read_bytes()==extra.read_bytes(),'NUL/invalidUTF8 raw source')
+        db=connect(output);tables=names('fixture')
+        reader=module(root/'tools/build_c_catalog.py','import_fixture_reader')
+        components,_=reader.read_catalog(root,component_filter=component)
+        for eid,row in components[0].entries.items():
+            expected,_=components[0].decode_entry(eid,row)
+            actual=json.loads(db.execute(f'SELECT entry_json FROM {tables["symbols"]} WHERE snapshot_id=? AND entry_id=?',
+                                        (first['snapshot_id'],eid)).fetchone()[0])
+            check(actual==expected,'all canonical entry fields')
+        plans=module(root/'tools/build_adapter_drafts.py','import_fixture_plans')
+        for plan in plans.iterate_adapter_plans(root):
+            check(read_adapter_plan(db,'fixture',first['snapshot_id'],plan['id'])==plan,'all plan fields')
+        first_blob_count=db.execute(f'SELECT count(*) FROM {tables["blobs"]}').fetchone()[0]
+        second=build(root,output,'fixture',only=component)
+        check(second['snapshot_id']!=first['snapshot_id'],'new snapshot key')
+        check(second['source_digest']==first['source_digest'],'stable source digest')
+        check(active_snapshot(db,'fixture')==second['snapshot_id'],'active switched')
+        check(db.execute(f'SELECT count(*) FROM {tables["blobs"]}').fetchone()[0]==first_blob_count,'blob dedup across snapshots')
+        try:
+            build(root,output,'fixture',only=component,fail_after=1)
+        except RuntimeError as error:
+            check(str(error)=='injected import failure','injection returned')
+        else: raise AssertionError('injected failure missing')
+        check(active_snapshot(db,'fixture')==second['snapshot_id'],'failed import did not publish')
+        check(db.execute(f'SELECT count(*) FROM {tables["snapshot"]}').fetchone()[0]==2,'failed snapshot rolled back')
+        check(db.execute('PRAGMA foreign_key_check').fetchall()==[],'foreign keys')
+        check(db.execute('PRAGMA integrity_check').fetchall()==[('ok',)],'integrity')
+        db.close()
+        report={'status':'HOST_SQLITE_IMPORT_PASS','assertions':assertions,'component':component,
+                'counts':first['counts'],'exact_source_export':'PASS','all_entry_fields':'PASS',
+                'all_plan_fields':'PASS','lmx_execution':'NOT_RUN',
+                'schema_sha256':hashlib.sha256((catalog/'sqlite_catalog/schema.sql').read_bytes()).hexdigest()}
+        Path(__file__).with_name('host_import_report.json').write_text(json.dumps(report,indent=2)+'\n')
+        print(json.dumps(report,indent=2))
+
+if __name__=='__main__': main()

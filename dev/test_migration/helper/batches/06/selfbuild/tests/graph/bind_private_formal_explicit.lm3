@@ -1,0 +1,24 @@
+# Формал явно получает 20 — явный фактический действует по обычному контракту: seen 20.
+# Норма: книга, лексическая привязка и явное чтение (наблюдение B14); снятая обёртка private удалена
+# (правила 13 и 20), имя и комментарий приведены к лексической привязке и явному чтению (правило 20).
+@: Observed (int: seen 0)
+@: CalleeArea (
+    int: x
+    return: int
+    callee(
+        return: x
+    )
+)
+@: FArea (
+    return: int
+    f(
+        return: CalleeArea\callee(20)
+    )
+)
+
+@: MainArea (
+    main(
+        Observed\seen := FArea\f()
+    )
+)
+MainArea\main()

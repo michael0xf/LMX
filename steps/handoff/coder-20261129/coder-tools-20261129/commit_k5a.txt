@@ -1,0 +1,68 @@
+[coder] Look up the pools of the arena in an ordered subsequence of its hot kinds
+
+Component K5a (plan 29.2). The cost of a structural call grew with the number
+of calls made before it: every Structure made at run time brings an array of
+slots of its own into the list of the arena's arrays (the author's design of N
+arrays), and the lookup of a pool walked the whole list, from the newest array
+to the oldest, at every taking of a cell. A call with a tail `return: 7 9` cost
+70 to 560 us per call over 20 000 calls, and a body without `return` cost
+227 to 250 us after them (30 us from a clean arena).
+
+The decision of Astra relayed by Sol (SOL-ASTRA-V3-CALL-COST-20261125-01):
+arena.arrays stays the owner of the arrays; for the hot kinds PRIMITIVE and
+STRUCT an ordered subsequence of the list is kept (one more head in the arena
+record, one link in the pool record), which the four lookups of these kinds
+walk and by which they answer the same first matching array; the other kinds
+keep the whole list; the arrays of slots stay one per Structure. The
+subsequence equals the filtering of the list: an array joins it as it joins
+the list, leaves it as it leaves the list before its storage goes (a sweep, a
+revert, a release), it is emptied as the list is emptied, and at an attach the
+donor's subsequence is prepended as its list is. The fields a lookup compares
+are read from the array at every lookup.
+
+- selfbuild/tools/build.lm2: LmxPool gets hot_next, LmxArena gets hot_arrays
+  (a new tool is built first);
+- selfbuild/src/l2src/lmx_arena.lm2: lmx_arena_hot_kind, lmx_arena_kind_list
+  and lmx_arena_hot_unlink; the open check; the join, the leave, the drop of a
+  block, the attach and the release keep the invariant; the four lookups start
+  from lmx_arena_kind_list;
+- selfbuild/src/l2src/lmx_root.lm2: the arena of R0 is cleared field by field
+  and clears the new head;
+- the kernel self-test dyn/arena_hot_subsequence.lm2 and its row of the suite.
+
+Verification (steps/witnesses/arena-hot-subsequence-20261125/notes.md):
+- the self-test (the invariant on mixed joins, the address check with a sealed
+  pool, a leave by hand, a revert, an attach with the donor's order reversed,
+  a release) answers 7 in native and forced;
+- six mutants, each on its own runtime: five are caught by the self-test (no
+  join, reversed order, no leave, no attach, no release); the sixth, the lookup
+  on the whole list again, is correct and is caught by the measure only: the
+  growth of the cost returns with it;
+- the fifteen kernel self-tests: as on the accepted runtime (the same four
+  known refusals of graph_call_frames);
+- the regression of 138 rows: 113 green on both sets, 25 red on both with the
+  same answers, 0 different;
+- the measure, two runs of each set alternating: a call with a tail costs 55
+  to 85 us over the whole interval (70 to 560 before); a body without `return`
+  after 20 000 such calls costs 23 to 39 us (227 to 250); the counters of the
+  instrumented build: 4 467 121 nodes visited by the lookup against 3 421 186
+  981, every other counter the same;
+- P0 of the accepted parser through lmx-dev for the three sources and the
+  self-test; the component chain built from the final sources, the runtime of
+  the second build byte-equal to the first.
+
+What remains, by decision (plan 29.2): the index of ranges grows by pools of
+one cell per chunk (K5b is deferred: D-67), the name table grows by a row per
+explicit path write, and lmx_graph_copy_metadata scans it per copy (a separate
+slice). One wide check G1/G2 follows this slice.
+
+The plan also records the decisions of Sol for two small defects of the red
+rows (29.3) and the project of K2 as answered by Astra (29.4).
+
+The docs check (run 281) passes every phase but one: line endings report 281
+findings, all in third_party/lmx_c99_bundle, which the commits f2acd36bc and
+5bff1ac2f of the author added to main; the eleven paths of this commit are LF
+(git ls-files --eol). The question of how the bundle is exempted is sent to
+Sol with this commit.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

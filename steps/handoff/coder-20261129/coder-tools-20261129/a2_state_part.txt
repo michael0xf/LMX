@@ -1,0 +1,38 @@
+    # 3. The record of the state: its two scan records, the phase and the place of the last `need more`.
+    text = once(
+        text,
+        "    size_t: last_physical_level\n    state := (cast: (c.LmP0StreamState@) c.lm_own_new_zero(c.sizeof(state[0])))\n",
+        "    size_t: last_physical_level\n    c.LmP0LayoutScan@: layout 0\n    c.LmP0FenceScan@: fence 0\n"
+        "    state := (cast: (c.LmP0StreamState@) c.lm_own_new_zero(c.sizeof(state[0])))\n",
+        "the creation of the state: the head")
+    # The three failures of the creation that follow free the two records with the state.
+    plain = "        c.lm_own_delete(state, 0)\n        return: 0\n"
+    if text.count(plain) != 3:
+        raise SystemExit("the creation of the state: %d plain failures" % text.count(plain))
+    text = text.replace(plain, "        c.lm_own_delete(fence, 0)\n        c.lm_own_delete(layout, 0)\n" + plain)
+    text = once(
+        text,
+        "        lm_p0_set_diagnostic(document, 1, 0U, 0U, \"out of memory while creating the stream state\")\n        return: 0\n    ---\n",
+        "        lm_p0_set_diagnostic(document, 1, 0U, 0U, \"out of memory while creating the stream state\")\n        return: 0\n    ---\n"
+        "    # The two scan records of the state (the slice P0/MIX A2): the layout line and a fence block are scanned through\n"
+        "    # them; the record of a disabled block is made when the first one is met.\n"
+        "    layout := (cast: (c.LmP0LayoutScan@) c.lm_own_new_zero(c.sizeof(c.LmP0LayoutScan)))\n"
+        "    fence := (cast: (c.LmP0FenceScan@) c.lm_own_new_zero(c.sizeof(c.LmP0FenceScan)))\n"
+        "    if: (layout = 0) || (fence = 0)\n"
+        "        lm_p0_set_diagnostic(document, 1, 0U, 0U, \"out of memory while creating the scan records of the stream state\")\n"
+        "        c.lm_own_delete(fence, 0)\n"
+        "        c.lm_own_delete(layout, 0)\n"
+        "        c.lm_own_delete(state, 0)\n"
+        "        return: 0\n"
+        "    ---\n",
+        "the creation of the state: the records")
+    text = once(
+        text,
+        "    state" + BS + "last_physical_level := last_physical_level\n    return: state\nend: lm_p0_stream_state_new\n",
+        "    state" + BS + "last_physical_level := last_physical_level\n"
+        "    state" + BS + "phase := c.LM_P0_STREAM_PHASE_TOP\n"
+        "    state" + BS + "need_offset := 0U\n"
+        "    state" + BS + "layout := layout\n"
+        "    state" + BS + "fence := fence\n"
+        "    return: state\nend: lm_p0_stream_state_new\n",
+        "the creation of the state: the end")

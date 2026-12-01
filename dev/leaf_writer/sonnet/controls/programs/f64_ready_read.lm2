@@ -1,0 +1,10 @@
+# f64_ready_read: a path reads the value of a ready declaration (f64).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    f64: x 1.5
+)
+int: a 41
+if: S\x = 1.5
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,46 @@
+set pagination off
+set confirm off
+python
+import gdb
+
+
+def w(text):
+    gdb.write(text + "\n")
+
+
+class Ret(gdb.FinishBreakpoint):
+    def __init__(self, frame, name):
+        super(Ret, self).__init__(frame, internal=True)
+        self.name = name
+        self.silent = True
+
+    def stop(self):
+        value = self.return_value
+        try:
+            shown = int(value)
+        except Exception:
+            shown = str(value)
+        w("RETURN %s -> %s" % (self.name, shown))
+        return False
+
+    def out_of_scope(self):
+        w("RETURN %s -> (out of scope)" % self.name)
+
+
+class Entry(gdb.Breakpoint):
+    def __init__(self, name):
+        super(Entry, self).__init__(name)
+        self.name = name
+        self.silent = True
+
+    def stop(self):
+        w("ENTER %s" % self.name)
+        Ret(gdb.newest_frame(), self.name)
+        return False
+
+
+for name in ("lmx_graph_read_formal_value", "lmx_graph_admit_value", "lmx_graph_admit_field", "lmx_graph_admit_paths", "lmx_graph_formal_model"):
+    Entry(name)
+end
+run
+quit

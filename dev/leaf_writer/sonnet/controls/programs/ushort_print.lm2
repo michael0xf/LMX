@@ -1,0 +1,9 @@
+# ushort_print: the declarations are printed from type, value and name (ushort).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ushort: x 3U
+    ushort: y
+)
+int: a 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

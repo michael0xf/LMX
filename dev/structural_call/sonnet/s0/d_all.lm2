@@ -1,0 +1,17 @@
+# s0 all: Counter steps is 12 by the norm.
+Counter:
+    int: steps 0
+end: Counter
+Step:
+    int: x 5
+    add:
+        Counter\steps := Counter\steps + x
+    end: add
+end: Step
+Args:
+    int: x 2
+end: Args
+Main:
+    Step\add()
+    call(Step\add)
+    call(Args Step\add)

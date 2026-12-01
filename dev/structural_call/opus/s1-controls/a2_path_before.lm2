@@ -1,0 +1,24 @@
+# a2: Before, above const:, reaches the later field by a direct transition from the available base: the input base
+# holds D, passed by R0; the path is base, the record const by its own word, SumContext, sum. Expected 5. Built as a1;
+# only the access to SumContext differs.
+@: D (
+    @: base 0
+    return: int
+    Before(
+        return: base\const\SumContext\sum(first := 2; second := 3)
+    )
+    const:
+        SumContext:
+            int: first 0
+            int: second 0
+            return: int
+            sum:
+                return: first + second
+            end: sum
+        end: SumContext
+    end: const
+)
+int: a 0
+a := D\Before(base := D)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

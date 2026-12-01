@@ -1,0 +1,19 @@
+@: Observed (
+    int: seen 0
+    int: kept 0
+)
+@: main_case (
+    int: hits 4
+    D(
+        int: hits 100
+    )
+    Bump(
+        main_case\hits := hits + 1
+    )
+    main(
+        call(D; Bump)
+        Observed\seen := main_case\hits
+        Observed\kept := main_case\D\hits
+    )
+)
+main_case\main()

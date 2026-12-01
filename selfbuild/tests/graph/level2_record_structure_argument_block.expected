@@ -1,0 +1,7 @@
+---
+    Observed:
+        int: seen 5
+        int: after 6
+    end: Observed
+---
+L2: ((:= ((shared \ Observed) \ seen) 5) (:= ((shared \ Observed) \ after) 6))

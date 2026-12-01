@@ -1,0 +1,28 @@
+FxKeyIndex:
+    @: source
+    @: key
+    @: same 0
+    int: stride 1
+    int: field -1
+    required: source key
+    return: int
+    find:
+        throws: copy(FxThrows\predicate) FxShape
+        int: size FxKeyShape\count(source; stride)
+        int: i 0
+        while: i < size
+            @: candidate FxSeqRead\read(source; i)
+            int: usable 1
+            if: field >= 0
+                FxSeqInfo\get(candidate)
+                if: length(candidate) = 0
+                    usable := 0
+                else:
+                    candidate := FxSeqRead\read(candidate; field)
+            ---
+            if: usable != 0
+                if: FxValueSame\test(key; candidate; same) != 0
+                    return: i
+            ---
+            i += stride
+        return: -1

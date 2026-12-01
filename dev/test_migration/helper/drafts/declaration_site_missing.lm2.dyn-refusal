@@ -1,0 +1,36 @@
+# A formal cannot satisfy a missing DATA receiver requirement; no body or RHS runs.
+# Запись запуска call(args := Args; code := D\Code) сохранена; правило 48: одна Observed, вызов из корня.
+@: Observed (
+    int: before 0
+    int: after 0
+    int: calls 0
+)
+@: Args (
+    int: x 7
+)
+@: D (
+    int: seen 0
+    return: int
+    Code(
+        seen := 1
+        int: x side()
+    )
+)
+@: SideArea (
+    return: int
+    side(
+        Observed\calls := Observed\calls + 1
+        return: 2
+    )
+)
+@: MainArea (
+    main(
+        Observed\before := 1
+        call(args := Args; code := D\Code)
+        Observed\after := 1
+        Observed\calls := Observed\calls
+    )
+)
+
+Observed\calls := 0
+MainArea\main()

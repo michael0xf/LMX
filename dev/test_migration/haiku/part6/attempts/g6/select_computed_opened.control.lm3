@@ -1,0 +1,22 @@
+# A sole actual obtained by execution that may be a Structure is computed once and weighed by W and E
+# (fable Р130; the book, #declaration-selection, step 4): f(merge(A; B)) opens the merged Structure, a = 1, b = 2.
+@: Observed (
+    int: seen 0
+)
+@: f_case (
+    int: a
+    int: b
+    return: int
+    f:
+        return: a * 10 + b
+    end: f
+)
+@: main_case (
+    A(int: a 1)
+    B(int: b 2)
+    main:
+        Observed\seen := f_case\f(1; 2)
+    end: main
+)
+main_case\main()
+

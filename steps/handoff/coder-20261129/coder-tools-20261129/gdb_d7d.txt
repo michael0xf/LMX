@@ -1,0 +1,28 @@
+set pagination off
+set confirm off
+set print address on
+break lmx_qualify_tree_preflight_full
+commands
+silent
+echo \nPREFLIGHT_FULL\n
+finish
+end
+break lmx_qualify_tree_preflight
+commands
+silent
+echo PREFLIGHT ->
+finish
+end
+break lmx_qualify_profile_coverage
+commands
+silent
+echo COVERAGE ->
+finish
+end
+break lmx_call_note_walk_fail
+commands
+silent
+echo NOTE_WALK_FAIL\n
+kill
+end
+run

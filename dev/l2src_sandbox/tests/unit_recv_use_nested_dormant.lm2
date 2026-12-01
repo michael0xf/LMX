@@ -1,0 +1,43 @@
+# FACTORY (the author, 2026-10-05): `@: h f(a)` receives a factory's result; this row wrote `h: f a` until then.
+# A definition inside the method that is not consumed asks for nothing. read is
+# defined in make and reads value through b, but make returns plain: nothing
+# calls read and nothing forms it into a value, so it never runs, and what it
+# reads is no requirement of the Consumer that runs. b is compared by identity
+# alone and the Other, which has no value, is received. The neighbours whose
+# reading definition is consumed are unit_recv_use_nested_called_refused (the
+# method calls it) and unit_recv_use_nested_reader_refused (the method returns
+# it). Entry 7.
+Model:
+    size_t: value 1U
+end: Model
+
+Other:
+    int: p 1
+    int: q 2
+end: Other
+
+int: made 0
+
+fn: count () int
+    return: node\made
+end: count
+
+fn: make () fn: () size_t
+    o: merge: Other
+    @: Model b o
+    if: b = o
+        node\made: node\made + 1
+    fn: read () size_t
+        return: b\value
+    fn: plain () size_t
+        return: 7U
+    return: plain
+end: make
+
+@: r make()
+size_t: got r()
+int: result 81
+if: got = 7U && count() = 1
+    result: 7
+sendMessage: exit(exit_code: result; stdout: ""; stderr: "")
+return

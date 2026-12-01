@@ -1,0 +1,14 @@
+# two_places_named (Fable, section 20.5): as two_places, and the call names its actual v := 5. The named actual goes to
+# the input the name v selects -- the last place of the name (B11): 5.
+@: D (
+    return: int
+    int: v 1
+    int: v 2
+    Run(
+        return: v
+    )
+)
+int: a 0
+a := D\Run(v := 5)
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

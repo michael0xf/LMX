@@ -1,0 +1,22 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g8/struct_launch_args.lm3 l2_eternal_driver: exit 5, expected 0 | graph: run answered 5
+main_case:
+    Bump: (:= n (n + 1))
+    A:
+        int: n 0
+    end: A
+    int: seen 0
+    main:
+        f_case:
+            return: int
+            f:
+                Bump: (:= args A)
+                return: (A \ n)
+            end: f
+        end: f_case
+        :=: seen f_case\f()
+    end: main
+end: main_case
+main_case\main()
+int: seen ((main \ data) \ seen)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2143

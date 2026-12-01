@@ -1,0 +1,18 @@
+[coder] Reach the members of a record through its address in the L2 to L1 generator
+
+The dotted member is no form of the grammar (the author, 2026-11-27). The
+generator now reads a member of a record held by value as `(@ (record))\member`
+and writes it through one typed pointer: `@: TYPE name (@ (record))` and
+`name\member: ...`. In the data of a unit the pointer takes a name from its own
+cell (`l2_wp...`), because the body starts its temporary counter after the own
+cells. The common P0 and the grammar are not changed by this commit.
+
+Checks on the candidate coder-gen05, built from the accepted set: the component
+chain passes with the runtime by the new frontend, whose objects equal the
+objects of the old emission byte for byte; the full list holds the 48 red rows
+of the accepted state and no other; the kernel self-tests pass 17 of 17; two
+generations built from the candidate set are a fixed point; lmx-dev
+check:syntax passed for the seven changed files. The witness:
+steps/witnesses/p0-generator-member-address-20261127/notes.md.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

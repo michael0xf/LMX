@@ -1,0 +1,3 @@
+# The hand-off package keeps the bytes of its files: prints with CRLF, patches and sources whose SHA-256 the
+# hand-over names (the same reason as `tests/parser/current/** -text`).
+* -text

@@ -1,0 +1,16 @@
+# Лишняя часть extra: () в паре fn — предмет отказа (база build 5). Формы сохранены как написаны.
+@: Scope (
+    return: int
+    bad(
+        args: ()
+        return: int
+        code: (return: 7)
+        extra: ()
+    )
+)
+
+int: before 0
+int: after 0
+before := 1
+int: result Scope\bad()
+after := 2

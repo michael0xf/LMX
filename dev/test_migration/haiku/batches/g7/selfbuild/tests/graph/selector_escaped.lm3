@@ -1,0 +1,18 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: result 0
+)
+@: S_case (
+    int: x
+    return: int
+    `a``b\c[0]+d`(
+        return: x + 3
+    )
+)
+int: result S_case\`a``b\c[0]+d`(4)
+@: main_case (
+    main(
+        Observed\result := result
+    )
+)
+main_case\main()

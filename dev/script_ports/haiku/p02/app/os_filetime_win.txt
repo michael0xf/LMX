@@ -1,0 +1,15 @@
+        fn: os_filetime () size_t
+            char@: raw c.malloc(16U)
+            if: raw = 0
+                return: 0U
+            ---
+            c.GetSystemTimeAsFileTime((cast: (@) raw))
+            size_t: v 0U
+            size_t: k 8U
+            while: k > 0U
+                k := k - 1U
+                v := v * 256U + (cast: (size_t) byte_at(raw, k))
+            ---
+            c.free(raw)
+            return: v
+        end: os_filetime

@@ -1,0 +1,17 @@
+# Slice C1 (пин: отказ 7) — запись за концом.
+# Перевод (правило 48). Негативный; контроль — S[1] := S.
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: S (
+        int: a 1
+        int: b 2
+    )
+    main:
+        int: kk 0
+        S[2] := S
+        Observed\seen := 1
+    end: main
+)
+main_case\main()

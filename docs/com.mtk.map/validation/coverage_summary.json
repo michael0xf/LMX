@@ -1,0 +1,21 @@
+{
+  "status": "EXACT_AST_COVERAGE_PASS",
+  "inventory": "java_method_inventory.json",
+  "total_declarations": 1323,
+  "storage_declarations": 591,
+  "upper_declarations": 732,
+  "overlap": 0,
+  "missing": 0,
+  "status_counts": {
+    "REPLACED_BY_COMMON_LMX": 1307,
+    "IMPLEMENTED_DRAFT": 8,
+    "SOURCE_TODO": 4,
+    "EXTERNAL_DEPENDENCY": 4
+  },
+  "input_sha256": {
+    "java_method_inventory.json": "137000d10f2033cd5a0dc3498377c2f4ebd0c29e98939d16638f0540a2da017c",
+    "coverage_storage.json": "91f1e469241d34578477527e6cf517dfb1b09e285ccac384d3666ca1239d993a",
+    "coverage_tags.json": "ae1b9ed5b37645ea2fd60abe6777f442d34a7b4b130d7734145f81f4ff3ebc77"
+  },
+  "scope": "Source-to-draft mapping completeness; not LMX compilation or runtime acceptance"
+}

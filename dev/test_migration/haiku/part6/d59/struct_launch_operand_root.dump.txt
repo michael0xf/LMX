@@ -1,0 +1,16 @@
+exit 1 FAIL C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/attempts/g9/struct_launch_operand_root.lm3 l2_eternal_driver: exit 3, expected 0 | graph: run answered 3
+main_case:
+    S:
+        int: k 1
+    end: S
+    @S: s
+    int: r 0
+    main:
+        int: unused 0
+        :=: r (s)
+    end: main
+end: main_case
+main_case\main()
+int: after (((main \ data) \ S) \ k)
+
+passed 0 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2164

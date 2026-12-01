@@ -1,0 +1,14 @@
+batch 03 receipt v2 - helper - 20 files bind_*/admission_* family (sonnet -25 fixes applied)
+
+CHECKER: parsed 20 of 20 (check-41/42). RUN (run_texts.py): PASS x18 - 15 exit 0 (incl. bind_place_autofill_entry GRAPH-AFTER Observed ticks 1 / seen 1 = .expected, run-210) + 3 refusal files PASS with --exit 5 (bind_inline_new_local, bind_place_autofill_absent, bind_place_autofill_kind_read; answered 5 as their headers prescribe, seen 0 = .expected). Not run (class B): 2 private files (rules 13/20).
+ - 3 refusal files PASS with --exit 5 (values seen 0 = .expected): bind_inline_new_local, bind_place_autofill_absent, bind_place_autofill_kind_read - class A;
+ - 2 private files -> class B per rules 13/20 (private receiver removed; run 5 = the removed-receiver refusal):
+   bind_place_autofill_private (seen 0), bind_place_autofill_receiver_private (seen 0);
+ - bind_place_autofill_entry FIXED (sonnet -25: untranslated fn: caller found + Observed separator;): now @: CallerArea (int: x TickArea\tick(); return: int; caller(return: CalleeArea\callee())) - exit 0, ticks 1, seen 1. Class A; the rule-36 question is withdrawn.
+
+Observed values of the 14 exit-0 PASS files vs .expected: bind_before_own_decl=507 | bind_inner_loop=205 | bind_inner_other_type=5 | bind_inner_over_data=95 | bind_inner_read=95 | bind_inner_same_type=5 | bind_place_address_fallback=509 | bind_place_address_free=909 | bind_place_address_own=509 | bind_place_autofill_kind=1 | bind_place_autofill_own=559 | bind_place_autofill_read=5 | bind_place_chain_alias=90909 | bind_place_chain_copy=50909
+(full per-file dump comparison at acceptance; the runner PASS = exit 0 and parse; value pins above from .expected files)
+
+CLASSES batch 03: A 18 / B 2. Generator fixes: fn-regex takes paren-containing formals (greedy to the last close), Observed fields joined with ;, comment preserved. Cards updated next revision; receipt hash below.
+ROOT-CAUSE fixed this batch: the doubled MainArea\MainArea\main() (already-qualified requalification) - generator now forces the single qualified root call as the last line.
+

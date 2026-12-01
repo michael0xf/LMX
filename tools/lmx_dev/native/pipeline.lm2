@@ -1,0 +1,230 @@
+fn: dev_window (c.DevHeap@: heap; c.DevJson@: settings; char@: config_path; char@: config_hash; c.DevJson@@: out_permit) char@
+    char@: permit_path dev_prop(settings, "permit", 0)
+    out_permit[0] := 0
+    if: permit_path = 0 || permit_path[0] = '\0'
+        return: "'permit'"
+    char@: raw 0
+    size_t: count 0U
+    c.DevJson@: permit_json dev_load_json(heap, permit_path, @ raw, @ count)
+    if: raw = 0
+        return: "Compiler window is closed. The lead must grant a permit from CLI after freeing the pipeline."
+    if: dev_kind(permit_json) != 2
+        return: "Cannot read the compiler permit JSON."
+    out_permit[0] := permit_json
+    char@: key "configHash"
+    if: dev_truth(dev_get(permit_json, "closures"))
+        key := "scopedConfigHash"
+    char@: actual dev_file_digest(heap, config_path)
+    if: actual = 0 || txt_eq(dev_prop(permit_json, key, ""), config_hash) = 0 || txt_eq(actual, config_hash) = 0 || dev_number(dev_get(permit_json, "expires"), (cast: (double) 0)) <= c.devp_epoch()
+        return: "Compiler permit expired or belongs to a different producer configuration."
+    return: 0
+end: dev_window
+
+fn: dev_markers_busy (c.DevJson@: settings) int
+    c.DevJson@: markers dev_get(settings, "busy_markers")
+    if: dev_kind(markers) != 3
+        return: 0
+    c.DevMember@: cell (cast: (c.DevMember@) markers\first)
+    while: cell != 0
+        if: os_path_kind(dev_string((cast: (c.DevJson@) cell\item), "")) > 0
+            return: 1
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: 0
+end: dev_markers_busy
+
+fn: dev_record_owner (c.DevHeap@: heap; char@: owner) int
+    c.DevJson@: owner_info dev_new(heap, 2)
+    dev_add(heap, owner_info, "pid", dev_signed(heap, c.devp_pid()))
+    char@: epoch dev_alloc(heap, 64U)
+    c.snprintf(epoch, 64U, "%.6f", c.devp_epoch())
+    dev_add(heap, owner_info, "created", dev_constant(heap, epoch))
+    return: dev_save(heap, owner, owner_info)
+end: dev_record_owner
+
+fn: dev_pipeline_unlock (c.DevHeap@: heap; char@: lock) char@
+    int: removed c.devp_unlink(dev_join_path(heap, lock, "lmx-dev-owner.json"))
+    int: released c.devp_rmdir(lock)
+    if: removed != 0 || released != 0
+        return: "Cannot release the shared lock. Inspect its owner before attempting a repair."
+    return: 0
+end: dev_pipeline_unlock
+
+# 0 owns the lock, 1 is busy, 2 is an infrastructure failure.
+fn: dev_pipeline_lock (c.DevHeap@: heap; c.DevJson@: settings; char@: lock; char@@: why) int
+    if: dev_markers_busy(settings)
+        why[0] := "The existing docs/timing pipeline marker is present."
+        return: 1
+    ---
+    char@: parent dev_parent_path(heap, lock)
+    if: lock[0] = '\0' || (parent[0] != '\0' && c.devp_makedirs(parent) != 0)
+        why[0] := "Cannot prepare the shared lock directory."
+        return: 2
+    int: locked c.devp_mkdir(lock)
+    if: locked = 1
+        why[0] := dev_cat(heap, "Pipeline busy: ", lock)
+        return: 1
+    if: locked != 0
+        why[0] := dev_cat(heap, "Cannot acquire the shared lock: ", lock)
+        return: 2
+    ---
+    char@: owner dev_join_path(heap, lock, "lmx-dev-owner.json")
+    if: dev_record_owner(heap, owner) != 0
+        why[0] := "Cannot record ownership of the shared lock."
+        if: c.devp_rmdir(lock) != 0
+            why[0] := "Cannot release the shared lock. Inspect its owner before attempting a repair."
+        return: 2
+    ---
+    if: dev_markers_busy(settings)
+        why[0] := dev_pipeline_unlock(heap, lock)
+        if: why[0] != 0
+            return: 2
+        why[0] := "Another pipeline marker appeared; no command was started."
+        return: 1
+    ---
+    return: 0
+end: dev_pipeline_lock
+
+fn: dev_publish_permit (c.DevHeap@: heap; c.DevJson@: config; char@: config_path; char@: digest; char@: target; char@: lock; c.DevJson@: permit_json) char@
+    char@: issue 0
+    int: locked dev_pipeline_lock(heap, config, lock, @ issue)
+    if: locked = 1
+        return: "The shared pipeline is busy"
+    if: locked != 0
+        return: issue
+    ---
+    char@: current dev_file_digest(heap, config_path)
+    if: current = 0 || txt_eq(current, digest) = 0
+        issue := "The producer configuration changed while granting the permit."
+    else:
+        char@: parent dev_parent_path(heap, target)
+        if: (parent[0] != '\0' && c.devp_makedirs(parent) != 0) || dev_save(heap, target, permit_json) != 0
+            issue := dev_cat(heap, "Cannot write the compiler permit: ", target)
+        ---
+    ---
+    char@: release_issue dev_pipeline_unlock(heap, lock)
+    if: release_issue != 0
+        return: release_issue
+    return: issue
+end: dev_publish_permit
+
+fn: dev_edit_window (c.DevHeap@: heap; char@: config_path; long: seconds; char@: reason; c.DevJson@: requested; c.DevJson@@: answer) char@
+    char@: raw 0
+    size_t: bytes 0U
+    c.DevJson@: config dev_load_json(heap, config_path, @ raw, @ bytes)
+    if: raw = 0
+        return: dev_cat(heap, "Configure accepted producers first: ", config_path)
+    if: dev_kind(config) != 2
+        return: "Cannot read the service configuration JSON."
+    char@: issue dev_validate_config(heap, config)
+    if: issue != 0
+        return: issue
+    char@: target dev_prop(config, "permit", "")
+    if: target[0] = '\0'
+        return: "'permit'"
+    if: requested = 0
+        if: c.devp_unlink(target) != 0
+            return: dev_cat(heap, "Cannot remove the compiler permit: ", target)
+        answer[0] := dev_constant(heap, "{\"compilerWindow\":\"closed\",\"note\":\"Running jobs keep their lock until completion/cancellation.\"}")
+        return: 0
+    ---
+    char@: lock dev_path_spelling(heap, dev_prop(config, "lock", ""))
+    if: lock[0] = '\0'
+        return: "'lock'"
+    if: os_path_kind(lock) > 0 || dev_markers_busy(config)
+        return: "The shared pipeline is busy"
+    ---
+    c.DevJson@: admitted dev_new(heap, 3)
+    c.DevJson@: hashes dev_new(heap, 2)
+    c.DevMember@: cell (cast: (c.DevMember@) requested\first)
+    while: cell != 0
+        char@: label dev_string((cast: (c.DevJson@) cell\item), "")
+        if: dev_contains(admitted, label) = 0
+            c.DevEffective: effective
+            issue := dev_select_closure(heap, config, label, @ effective)
+            if: issue != 0
+                return: issue
+            dev_add(heap, admitted, 0, dev_text(heap, label))
+            if: txt_eq(label, "accepted") = 0
+                dev_pair(heap, hashes, label, (cast: (char@) effective\digest))
+            ---
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    c.DevJson@: permit_json dev_new(heap, 2)
+    char@: expires dev_alloc(heap, 64U)
+    c.snprintf(expires, 64U, "%.6f", c.devp_epoch() + (cast: (double) seconds))
+    dev_add(heap, permit_json, "expires", dev_constant(heap, expires))
+    dev_pair(heap, permit_json, "reason", reason)
+    char@: digest dev_hash(heap, raw, bytes)
+    if: dev_truth(admitted)
+        dev_pair(heap, permit_json, "scopedConfigHash", digest)
+        dev_add(heap, permit_json, "closures", admitted)
+        dev_add(heap, permit_json, "effectiveHashes", hashes)
+    else:
+        dev_pair(heap, permit_json, "configHash", digest)
+    ---
+    issue := dev_publish_permit(heap, config, config_path, digest, target, lock, permit_json)
+    if: issue = 0
+        answer[0] := permit_json
+    return: issue
+end: dev_edit_window
+
+fn: dev_window_cli (c.DevHeap@: heap; char@: command; char@: config; int: argc; char@@: argv; int: first; c.DevJson@@: answer) int
+    c.DevJson@: requested 0
+    long: seconds 0
+    char@: reason 0
+    char@: issue 0
+    int: i first
+    if: txt_eq(command, "permit")
+        requested := dev_new(heap, 3)
+        char@: duration 0
+        while: i < argc
+            char@: option argv[i]
+            char@: value 0
+            char@: equal_at c.strchr(option, 61)
+            if: equal_at != 0
+                value := equal_at + 1U
+                option := dev_copy(heap, option, (cast: (size_t) (equal_at - option)))
+            else:
+                i := i + 1
+                if: i >= argc || txt_starts(argv[i], "--")
+                    return: 2
+                value := argv[i]
+            ---
+            if: txt_eq(option, "--seconds")
+                duration := value
+            else:
+                if: txt_eq(option, "--reason")
+                    reason := value
+                else:
+                    if: txt_eq(option, "--closure") = 0
+                        return: 2
+                    dev_add(heap, requested, 0, dev_text(heap, value))
+                ---
+            ---
+            i := i + 1
+        ---
+        if: duration = 0 || reason = 0
+            return: 2
+        char@: tail 0
+        seconds := c.strtol(duration, @ tail, 10)
+        if: tail = duration || tail[0] != '\0'
+            return: 2
+        size_t: low 0U
+        size_t: high 0U
+        if: seconds < 1 || seconds > 86400 || dt_trim(reason, c.strlen(reason), 1, 1, @ low, @ high) != 0 || low = high
+            issue := "Permit requires a reason and 1..86400 seconds"
+        ---
+    else:
+        if: i != argc
+            return: 2
+        ---
+    if: issue = 0
+        issue := dev_edit_window(heap, config, seconds, reason, requested, answer)
+    if: issue = 0
+        return: 0
+    c.DevJson@: result dev_new(heap, 2)
+    dev_failed(heap, result, issue, 1)
+    answer[0] := result
+    return: 1
+end: dev_window_cli

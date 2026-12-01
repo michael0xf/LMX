@@ -1,0 +1,249 @@
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
+
+fn: manifest_matches (char@: root; char@: name; char@: wanted) int
+    char@: path os_path_join(root, name)
+    if: path = 0
+        return: 0
+    c.FILE@: input 0
+    if: os_path_kind(path) = 1
+        input := os_file_open(path, "rb")
+    c.free(path)
+    if: input = 0
+        return: 0
+    char@: digest c.malloc(65U)
+    int: same 0
+    if: digest != 0 && sha256_stream(input, 65536U, digest) = 0
+        same := txt_eq(digest, wanted)
+    c.free(digest)
+    c.fclose(input)
+    return: same
+end: manifest_matches
+
+fn: manifest_note (c.FILE@: out; size_t@: mismatches; char@: prefix; char@: name) int
+    char@: display txt_cat(prefix, name)
+    if: display = 0
+        return: 1
+    if: mismatches[0] != 0U
+        c.fputs(", ", out)
+    int: rc dj_write_string(out, display, c.strlen(display))
+    c.free(display)
+    mismatches[0] := mismatches[0] + 1U
+    return: rc
+end: manifest_note
+
+fn: manifest_package_rows (char@: root; char@: data; size_t: bytes; c.FILE@: out; size_t@: rows; size_t@: errors) int
+    if: dt_lines(data, bytes, 0, 0, 0, 0U, rows) != 0
+        return: 1
+    if: rows[0] = 0U
+        return: 0
+    size_t@: starts c.calloc(rows[0], c.sizeof(c.size_t))
+    size_t@: widths c.calloc(rows[0], c.sizeof(c.size_t))
+    int: rc 1
+    if: starts != 0 && widths != 0 && dt_lines(data, bytes, 0, starts, widths, rows[0], rows) = 0
+        rc := 0
+        size_t: i 0U
+        while: i < rows[0] && rc = 0
+            char@: row data + starts[i]
+            size_t: sep dt_find(row, widths[i], 0U, "  ", 2U)
+            if: sep = (cast: (size_t) -1)
+                rc := 1
+                break
+            ---
+            char@: wanted txt_ndup(row, sep)
+            char@: name txt_ndup(row + sep + 2U, widths[i] - sep - 2U)
+            if: wanted = 0 || name = 0
+                rc := 1
+            else:
+                if: manifest_matches(root, name, wanted) = 0
+                    rc := manifest_note(out, errors, "", name)
+                ---
+            ---
+            c.free(wanted)
+            c.free(name)
+            i := i + 1U
+        ---
+    ---
+    c.free(starts)
+    c.free(widths)
+    return: rc
+end: manifest_package_rows
+
+fn: manifest_json_text (char@: data; size_t: bytes; size_t: row; char@: key) char@
+    size_t: begin 0U
+    size_t: end_at 0U
+    size_t: decoded_bytes 0U
+    char@: value 0
+    if: dj_property(data, bytes, row, key, @ begin, @ end_at) != 1 || dj_string(data, bytes, begin, @ value, @ decoded_bytes, @ end_at) != 0
+        return: 0
+    if: c.strlen(value) != decoded_bytes
+        c.free(value)
+        return: 0
+    return: value
+end: manifest_json_text
+
+fn: manifest_spec_rows (char@: root; char@: data; size_t: bytes; c.FILE@: out; size_t@: errors) int
+    size_t: object_at 0U
+    size_t: end_at 0U
+    size_t: files_at 0U
+    size_t: files_after 0U
+    if: dj_document(data, bytes, @ object_at, @ end_at) != 2 || dj_property(data, bytes, object_at, "files", @ files_at, @ files_after) != 1 || data[files_at] != '['
+        return: 1
+    ---
+    size_t: row dj_ws(data, files_after, files_at + 1U)
+    while: row < files_after && data[row] != ']'
+        if: dj_span(data, files_after, row, @ end_at) != 2
+            return: 1
+        char@: name manifest_json_text(data, files_after, row, "path_relative_to_spec")
+        char@: wanted manifest_json_text(data, files_after, row, "sha256")
+        int: rc 0
+        if: name = 0 || wanted = 0
+            rc := 1
+        else:
+            if: manifest_matches(root, name, wanted) = 0
+                rc := manifest_note(out, errors, "spec/", name)
+            ---
+        ---
+        c.free(name)
+        c.free(wanted)
+        if: rc != 0 || dj_array_next(data, files_after, end_at, @ row) != 0
+            return: 1
+        ---
+    return: 0
+end: manifest_spec_rows
+
+fn: manifest_verify (char@: root; char@: spec) int
+    c.FILE@: mismatches os_file_temporary()
+    if: mismatches = 0
+        c.fputs("Cannot open a temporary report.\n", c.stderr)
+        return: 2
+    ---
+    size_t: bytes 0U
+    size_t: rows 0U
+    size_t: errors 0U
+    char@: input_name "MANIFEST.sha256"
+    char@: path os_path_join(root, input_name)
+    char@: data file_read(path, @ bytes)
+    c.free(path)
+    int: invalid manifest_package_rows(root, data, bytes, mismatches, @ rows, @ errors)
+    c.free(data)
+    if: invalid = 0 && spec != 0
+        input_name := "BASE_REFERENCES.json"
+        path := os_path_join(root, input_name)
+        data := file_read(path, @ bytes)
+        c.free(path)
+        invalid := manifest_spec_rows(spec, data, bytes, mismatches, @ errors)
+        c.free(data)
+    ---
+    if: invalid != 0 || c.fflush(mismatches) != 0
+        c.fprintf(c.stderr, "Cannot verify %s.\n", input_name)
+        c.fclose(mismatches)
+        return: 2
+    ---
+    char@: status "PASS"
+    if: errors != 0U
+        status := "FAIL"
+    c.printf("{\"status\": \"%s\", \"package_files\": %zu, \"mismatches\": [", status, rows)
+    c.rewind(mismatches)
+    int: byte c.fgetc(mismatches)
+    while: byte >= 0
+        c.fputc(byte, c.stdout)
+        byte := c.fgetc(mismatches)
+    ---
+    c.fclose(mismatches)
+    c.fputs("]}\n", c.stdout)
+    return: (cast: (int) (errors != 0U))
+end: manifest_verify
+
+fn: manifest_cli (int: argc; char@@: argv) int
+    char@: spec 0
+    int: i 1
+    char@: usage "usage: verify_manifest [-h] [--spec-root SPEC_ROOT]\n"
+    while: i < argc
+        if: txt_eq(argv[i], "-h") || txt_eq(argv[i], "--help")
+            c.fputs(usage, c.stdout)
+            c.fputs("\noptions:\n  -h, --help            show this help message and exit\n  --spec-root SPEC_ROOT\n", c.stdout)
+            return: 0
+        if: txt_starts(argv[i], "--spec-root=")
+            spec := argv[i] + 12U
+        else:
+            if: txt_eq(argv[i], "--spec-root") = 0 || i + 1 >= argc || txt_starts(argv[i + 1], "--")
+                c.fputs(usage, c.stderr)
+                return: 2
+            i := i + 1
+            spec := argv[i]
+        ---
+        i := i + 1
+    ---
+    char@: full 0
+    size_t: full_bytes 0U
+    if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+        c.fputs("Cannot resolve the executable path.\n", c.stderr)
+        return: 2
+    ---
+    char@: bin_dir os_path_dirname(full)
+    char@: root os_path_dirname(bin_dir)
+    int: rc manifest_verify(root, spec)
+    c.free(root)
+    c.free(bin_dir)
+    c.free(full)
+    return: rc
+end: manifest_cli
+
+os:
+    win:
+        include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
+        fn: os_from_native (c.void@: pointer) char@
+            c.WCHAR@: wide (cast: (c.WCHAR@) pointer)
+            char@: text 0
+            if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                return: 0
+            return: text
+        end: os_from_native
+        fn: os_cwd () char@
+            unsigned: count c.GetCurrentDirectoryW(0U, 0)
+            if: count = 0U
+                return: 0
+            c.WCHAR@: wide c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+            if: wide = 0
+                return: 0
+            unsigned: got c.GetCurrentDirectoryW(count, wide)
+            char@: text 0
+            if: got != 0U && got < count
+                text := os_from_native((cast: (@) wide))
+            c.free(wide)
+            return: text
+        end: os_cwd
+        fn: main (int: ansi_count; char@@: ansi_args) int
+            int: argc 0
+            c.WCHAR@@: wide c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+            if: wide = 0 || argc < 1
+                return: 2
+            char@@: argv c.calloc((cast: (size_t) argc), sizeof(char@))
+            if: argv = 0
+                c.LocalFree(wide)
+                return: 2
+            int: i 0
+            while: i < argc
+                if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
+                    break
+                i := i + 1
+            ---
+            int: rc 2
+            if: i = argc
+                rc := manifest_cli(argc, argv)
+            while: i > 0
+                i := i - 1
+                c.free(argv[i])
+            ---
+            c.free(argv)
+            c.LocalFree(wide)
+            return: rc
+        end: main
+    default:
+        fn: os_cwd () char@
+            return: fp_posix_cwd()
+        end: os_cwd
+        fn: main (int: argc; char@@: argv) int
+            return: manifest_cli(argc, argv)
+        end: main
+end: os

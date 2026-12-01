@@ -1,0 +1,12 @@
+Model:
+    int: v 1
+end: Model
+D:
+    @: p Model
+    Attempt: (p (:= v (data \ other)))
+end: D
+Observed:
+    int: before 1
+    int: prepared_p 1
+end: Observed
+Main: (:= (Observed \ before) 1) (:= (Observed \ prepared_p) ((D \ p) \ v)) D\Attempt()

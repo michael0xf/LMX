@@ -1,0 +1,23 @@
+RxLiteral:
+    @: value
+    required: value
+    return: @
+    literal:
+        return: RxPrimitiveMake\make(RxLiteralProbe\probe; value)
+
+RxLiteralProbe:
+    @: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
+    return: int
+    probe:
+        throws: copy(FxThrows\predicate) SequenceSize PatternArgument PatternEncoding
+        @: prepare source\domain\literalUnits
+        @: part prepare(value := payload; profile := source\profile)
+        int: count length(part)
+        if: count > length(source\units) - position
+            return: -1
+        if: FxSequenceDifference\find(source\units; part; 0; position; count) >= 0
+            return: -1
+        return: position + count

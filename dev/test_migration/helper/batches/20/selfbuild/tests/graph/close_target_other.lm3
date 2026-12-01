@@ -1,0 +1,15 @@
+# Witness: блока Other нет; end: Other не закрывает Point — отказ 2.
+# Перевод: область формой слова. Негативный.
+@: Observed (
+    int: after 0
+)
+@: main_case (
+    Point:
+        int: x 4
+    end: Other
+    main:
+        int: k 0
+        Observed\after := 1
+    end: main
+)
+main_case\main()

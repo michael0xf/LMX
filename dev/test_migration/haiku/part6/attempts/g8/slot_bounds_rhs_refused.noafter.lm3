@@ -1,0 +1,14 @@
+@: Observed (
+    int: calls 0
+)
+int: after 0
+@: Holder (A(); Choices((int: value 7)); Slots(A))
+@: rhs_case (
+    return: int
+    rhs:
+        Observed\calls := Observed\calls + 1
+        return: 0
+    end: rhs
+)
+Holder\Slots[1] := merge(Holder\Choices[rhs_case\rhs()])
+

@@ -1,0 +1,21 @@
+# base:sparse_grid_hw
+
+[Первичный LMX-каталог](../catalog/base_sparse_grid_hw.lmx) · [Тела LMX](../bindings/base_sparse_grid_hw.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Версия: `upstream-snapshot-2026-11-25`.
+Записей: **118**; кандидатов вызова: **59**; scalar prototypes: **17**.
+
+Пакеты: `math\integrate`.
+CMake: `LMX::sparse_grid_hw`, `LMX::quadrature`.
+
+| Категория | Записи |
+|---|---:|
+| function | 118 |
+
+Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.
+
+Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`).
+
+## Типизированные черновики 2026-11-29
+
+[Планы параметров и результата](../adapter_plans/base_sparse_grid_hw.lmx) описывают все **118** записи этого компонента. Для **59** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

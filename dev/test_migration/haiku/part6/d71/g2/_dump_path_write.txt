@@ -1,0 +1,39 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/g2/path_write.v71.lm3 
+Observed:
+    int: v1 7
+    int: t 42
+    int: h 16
+    int: v2 42
+end: Observed
+main_case:
+    Box:
+        int: hits 16
+        Inner:
+            int: v 42
+        end: Inner
+    end: Box
+    int: t 42
+    bump_case:
+        int: d 1
+        bump: (:= ((main_case \ Box) \ hits) (((main_case \ Box) \ hits) + d))
+    end: bump_case
+    twice_case:
+        int: x
+        return: int
+        twice:
+            :=: (((main_case \ Box) \ Inner) \ v) (x * 2)
+            return: (((main_case \ Box) \ Inner) \ v)
+        end: twice
+    end: twice_case
+    main: bump_case\bump(10) bump_case\bump() (:= (main_case \ t) twice_case\twice(21))
+end: main_case
+:=: ((main_case \ Box) \ hits) 5
+:=: (((main_case \ Box) \ Inner) \ v) (((main_case \ Box) \ hits) + 2)
+int: v1 (((main_case \ Box) \ Inner) \ v)
+main_case\main()
+:=: (Observed \ v1) v1
+:=: (Observed \ t) (main_case \ t)
+:=: (Observed \ h) ((main_case \ Box) \ hits)
+:=: (Observed \ v2) (((main_case \ Box) \ Inner) \ v)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-3014

@@ -1,0 +1,5 @@
+Owner:
+    @int: p
+    return: size_t
+    run:
+        return: sizeof(@) + (cast: (size_t) (cast: (const: @) p))

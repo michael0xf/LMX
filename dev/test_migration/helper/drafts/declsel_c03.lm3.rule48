@@ -1,0 +1,22 @@
+# Witness: call(code := P): a named argument is not a single Structure, it is not opened; P itself runs, and the call writes seen after it (fable, R80)
+# Перевод (правило 48): D, C, P — области; P держит @: data D и @: code C; форма call(code := P) сохранена (пин: seen 9).
+@: Observed (
+    int: seen 0
+)
+@: main_case (
+    @: D (
+        int: x 5
+    )
+    @: C (
+        Observed\seen := D\x
+    )
+    @: P (
+        @: data D
+        @: code C
+    )
+    main:
+        int: k 0
+        call(code := P)
+    end: main
+)
+main_case\main()

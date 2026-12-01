@@ -1,0 +1,397 @@
+--- a/selfbuild/tools/build.lm2
++++ b/selfbuild/tools/build.lm2
+@@ -2371,8 +2371,8 @@
+     char@@: walk_value_names c.calloc(200U, sizeof(char@))
+     char@@: checks_names c.calloc(6U, sizeof(char@))
+     char@@: language_names c.calloc(3U, sizeof(char@))
+-    char@@: graph_names c.calloc(116U, sizeof(char@))
+-    char@@: graph_run_names c.calloc(98U, sizeof(char@))
++    char@@: graph_names c.calloc(115U, sizeof(char@))
++    char@@: graph_run_names c.calloc(95U, sizeof(char@))
+     char@: src txt_path(stage, "src")
+     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
+         return: 1
+@@ -2496,20 +2496,19 @@
+     graph_names[99] := "lmx_expr_make_int"
+     graph_names[100] := "lmx_expr_truth"
+     graph_names[101] := "lmx_graph_slot_store"
+-    graph_names[102] := "lmx_graph_index_store"
+-    graph_names[103] := "lmx_graph_reference_target"
+-    graph_names[104] := "lmx_graph_reference_holding"
+-    graph_names[105] := "lmx_graph_scalar_integer_source"
+-    graph_names[106] := "lmx_graph_reference_index"
+-    graph_names[107] := "lmx_graph_reference_index_store"
+-    graph_names[108] := "lmx_graph_index_parts"
+-    graph_names[109] := "lmx_graph_index_write_parts"
+-    graph_names[110] := "lmx_graph_native_descriptor"
+-    graph_names[111] := "lmx_native_install"
+-    graph_names[112] := "lmx_graph_number_in"
+-    graph_names[113] := "lmx_graph_scalar_typed_text"
+-    graph_names[114] := "lmx_graph_type_form"
+-    graph_names[115] := "lmx_graph_char_read"
++    graph_names[102] := "lmx_graph_reference_target"
++    graph_names[103] := "lmx_graph_reference_holding"
++    graph_names[104] := "lmx_graph_scalar_integer_source"
++    graph_names[105] := "lmx_graph_reference_index"
++    graph_names[106] := "lmx_graph_reference_index_store"
++    graph_names[107] := "lmx_graph_index_parts"
++    graph_names[108] := "lmx_graph_index_write_parts"
++    graph_names[109] := "lmx_graph_native_descriptor"
++    graph_names[110] := "lmx_native_install"
++    graph_names[111] := "lmx_graph_number_in"
++    graph_names[112] := "lmx_graph_scalar_typed_text"
++    graph_names[113] := "lmx_graph_type_form"
++    graph_names[114] := "lmx_graph_char_read"
+     # The module of checks and the types of L3 (plan #one-graph-plan, P1), below lmx_graph: the graph's operations and the
+     # interpreter call it.
+     checks_names[0] := "lmx_l3_type"
+@@ -2600,22 +2599,19 @@
+     graph_run_names[79] := "lmx_graph_eval_explicit_call"
+     graph_run_names[80] := "lmx_graph_required_names"
+     graph_run_names[81] := "lmx_graph_block_required"
+-    graph_run_names[82] := "lmx_graph_store_path_int"
+-    graph_run_names[83] := "lmx_graph_store_path_reference"
+-    graph_run_names[84] := "lmx_graph_own_kind"
+-    graph_run_names[85] := "lmx_graph_path_int_store"
+-    graph_run_names[86] := "lmx_graph_path_reference_store"
+-    graph_run_names[87] := "lmx_graph_store_path_scalar"
+-    graph_run_names[88] := "lmx_graph_space_declarations"
+-    graph_run_names[89] := "lmx_graph_formal_width"
+-    graph_run_names[90] := "lmx_graph_input_next"
+-    graph_run_names[91] := "lmx_graph_eval_structural"
+-    graph_run_names[92] := "lmx_graph_method_run_value"
+-    graph_run_names[93] := "lmx_graph_call_diagnosis"
+-    graph_run_names[94] := "lmx_graph_structural_diagnosis"
+-    graph_run_names[95] := "lmx_graph_normalize_array_type"
+-    graph_run_names[96] := "lmx_graph_reach_array_place"
+-    graph_run_names[97] := "lmx_graph_array_literal"
++    graph_run_names[82] := "lmx_graph_own_kind"
++    graph_run_names[83] := "lmx_graph_space_declarations"
++    graph_run_names[84] := "lmx_graph_formal_width"
++    graph_run_names[85] := "lmx_graph_input_next"
++    graph_run_names[86] := "lmx_graph_eval_structural"
++    graph_run_names[87] := "lmx_graph_method_run_value"
++    graph_run_names[88] := "lmx_graph_call_diagnosis"
++    graph_run_names[89] := "lmx_graph_structural_diagnosis"
++    graph_run_names[90] := "lmx_graph_normalize_array_type"
++    graph_run_names[91] := "lmx_graph_reach_array_place"
++    graph_run_names[92] := "lmx_graph_array_literal"
++    graph_run_names[93] := "lmx_graph_path_write_value"
++    graph_run_names[94] := "lmx_graph_path_store_value"
+     clock_names[0] := "lmx_clock_now"
+     clock_names[1] := "lmx_clock_ticks"
+     clock_names[2] := "lmx_clock_since"
+@@ -3471,9 +3467,9 @@
+     language_names[2] := "lmx_language_call_word"
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_language_words", language_names, 3, 1) != 0
+         return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 116, 1) != 0
+-        return: 1
+-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 98, 1) != 0
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 115, 1) != 0
++        return: 1
++    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 95, 1) != 0
+         return: 1
+     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
+         return: 1
+--- a/selfbuild/tests/dyn/graph_fn_data_typed.lm2
++++ b/selfbuild/tests/dyn/graph_fn_data_typed.lm2
+@@ -344,6 +344,9 @@
+     @: read_value void 0
+     c.LmxWalkValue: prior
+     @: code_array c.LmxArray 0
++    @: written void 0
++    @: written_pool c.LmxPool 0
++    @: scalar_pool c.LmxPool 0
+     int: number 0
+     if: holder = 0 || target = 0 || array = 0 || numeric = 0 || protected_node = 0 || scalar = 0 || pointer = 0 || giving_uninit = 0 || immutable_service = 0 || explicit_reference = 0 || opaque = 0 || c.lmx_arena_refs_open_owned(arena, protected_node, 1U) != 0 || c.lmx_graph_put_in(g, protected_node, 0U, scalar) != 0
+         return: 160
+@@ -365,7 +368,13 @@
+     c.free(opaque)
+     if: c.lmx_native_install(arena, protected_node, (cast: (c.LmxPrimitiveEntry) c.fd_callback), 0, 0, 0, 0, 0) != 0
+         return: 1
+-    if: c.lmx_graph_index_write(g, (cast: (@: void) protected_node), 0, (cast: (@: void) target)) = 0 || c.lmx_graph_get_in(g, protected_node, 0U) != scalar || (cast: (c.LmxEntry) c.lmx_native_entry(arena, protected_node)) != (cast: (c.LmxEntry) c.fd_callback)
++    # An index write is a physical write (the book, #correspondence-stability; the plan v3, §21.18): a node of the
++    # immutable type takes it too. Element 0 becomes the address of target, and the native entry stays.
++    if: c.lmx_graph_index_write(g, (cast: (@: void) protected_node), 0, (cast: (@: void) target)) != 0
++        return: 166
++    if: c.lmx_graph_get_in(g, protected_node, 0U) != (cast: (@: void) target)
++        return: 166
++    if: (cast: (c.LmxEntry) c.lmx_native_entry(arena, protected_node)) != (cast: (c.LmxEntry) c.fd_callback)
+         return: 166
+     # An index write takes effect on its element and keeps the native entry of the written Structure or Array
+     # (kernel-implementation §6.5: graph writes do not invalidate native); the entry stays the one that was set.
+@@ -377,8 +386,32 @@
+         return: 1
+     if: fd_index_value(g, (cast: (@: c.Lmx) array), (cast: (@: void) target), (cast: (@: void) target)) != 0 || (cast: (c.LmxEntry) c.lmx_native_entry(arena, array)) != (cast: (c.LmxEntry) c.fd_callback)
+         return: 168
+-    if: c.lmx_graph_index_write(g, (cast: (@: void) holder), 0, scalar) = 0 || c.lmx_graph_get_in(g, holder, 0U) != (cast: (@: void) target)
++    # The bound of an index write is one line for both holders (lmx_graph_index_write_parts compares with the count of
++    # the node): a write at the length answers 7, for the Array<@> and for the Structure of one element.
++    if: c.lmx_graph_index_write(g, (cast: (@: void) array), 1, (cast: (@: void) target)) != 7
++        return: 180
++    if: c.lmx_graph_index_write(g, (cast: (@: void) holder), 1, (cast: (@: void) target)) != 7
++        return: 181
++    # A profile scalar by index gives a new cell of the mutable FOREIGN type with the ABI and the profile of the
++    # scalar's pool, a copy of its bytes (table 3.1, rule c); the scalar stays.
++    if: c.lmx_graph_index_write(g, (cast: (@: void) holder), 0, scalar) != 0
+         return: 169
++    written := c.lmx_graph_get_in(g, holder, 0U)
++    written_pool := c.lmx_range_cell_pool(arena, written)
++    scalar_pool := c.lmx_range_cell_pool(arena, scalar)
++    if: written = scalar || written = (cast: (@: void) target) || written_pool = 0 || scalar_pool = 0
++        return: 182
++    if: written_pool\type != c.LMX_TYPE_FOREIGN || written_pool\scalar_abi != scalar_pool\scalar_abi
++        return: 182
++    if: written_pool\profile != scalar_pool\profile
++        return: 182
++    if: c.memcmp(written, @ precise, abi\size) != 0 || c.memcmp(scalar, @ precise, abi\size) != 0
++        return: 182
++    # target goes back into the holder: the lines below read it there.
++    if: c.lmx_graph_index_write(g, (cast: (@: void) holder), 0, (cast: (@: void) target)) != 0
++        return: 183
++    if: c.lmx_graph_get_in(g, holder, 0U) != (cast: (@: void) target)
++        return: 183
+     cell := c.lmx_graph_cell_in(arena, (cast: (@: c.Lmx) numeric), 0U)
+     if: c.lmx_int_store_known(cell, 23) != 0 || c.lmx_graph_index_write(g, (cast: (@: void) numeric), 0, pointer) = 0 || c.lmx_graph_value_int(g, cell, @ number) != 0 || number != 23
+         return: 170
+--- a/selfbuild/tests/dyn/graph_mutation.lm2
++++ b/selfbuild/tests/dyn/graph_mutation.lm2
+@@ -349,8 +349,9 @@
+ 
+ # A path write replaces the fragment of the field and leaves another holder of the former fragment as it was (the
+ # book, #frame-and-graph-assignment: «Replacing one cell's fragment does not implicitly replace the other cell's
+-# fragment»): the int and the reference route, through the kernel's two path entries; Source and Holder hold the
+-# same int cell x and the same reference cell p; Source's third field is an int place without a value.
++# fragment»): int, reference and scalar values through the kernel's two path entries, the checked one and that of
++# native L2; Source and Holder hold the same int cell x and the same reference cell p; Source's third field is an
++# int place without a value.
+ fn: gm_path_replace () int
+     c.LmxArena@: arena (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
+     c.LmxGraph@: g 0
+@@ -367,6 +368,13 @@
+     @: four void 0
+     unsigned@: pu 0
+     unsigned@: pv 0
++    double@: pd 0
++    @: ratio void 0
++    @: step_x void 0
++    @: step_p void 0
++    @: step_u void 0
++    @: step_r void 0
++    int: ok 0
+     int: n 0
+     c.Lmx@: view 0
+     int: value 0
+@@ -393,39 +401,88 @@
+         return: 1
+     if: c.lmx_graph_put_in(g, holder, 0U, x) != 0 || c.lmx_graph_put_in(g, holder, 1U, p) != 0
+         return: 1
+-    status := c.lmx_graph_store_path_int(g, source, 0U, 9)
++    # A step is a word: the name of the element a path write makes.
++    step_x := c.lmx_graph_word(g, "x", 1U)
++    step_p := c.lmx_graph_word(g, "p", 1U)
++    step_u := c.lmx_graph_word(g, "u", 1U)
++    step_r := c.lmx_graph_word(g, "r", 1U)
++    if: step_x = 0 || step_p = 0 || step_u = 0 || step_r = 0
++        return: 1
++    status := c.lmx_graph_path_write_value(g, source, 0U, step_x, c.lmx_graph_int(g, 9))
+     now := c.lmx_graph_get_in(g, source, 0U)
+     value := 0
+-    fails := fails + gm_report("int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != x && c.lmx_graph_value_int(g, now, @ value) = 0 && value = 9 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x))))
+-    fails := fails + gm_report("int-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 0U) = x && c.lmx_graph_value_int(g, x, @ value) = 0 && value = 1)))
+-    status := c.lmx_graph_store_path_reference(g, source, 1U, (cast: (@) second))
++    ok := (cast: (int) (status = 0 && now != x && c.lmx_graph_value_int(g, now, @ value) = 0 && value = 9))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x)))
++    fails := fails + gm_report("int-path-write-replaces-the-fragment", ok)
++    ok := (cast: (int) (c.lmx_graph_get_in(g, holder, 0U) = x && c.lmx_graph_value_int(g, x, @ value) = 0 && value = 1))
++    fails := fails + gm_report("int-path-write-keeps-the-other-holder", ok)
++    status := c.lmx_graph_path_write_value(g, source, 1U, step_p, (cast: (@) second))
+     now := c.lmx_graph_get_in(g, source, 1U)
+-    fails := fails + gm_report("reference-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != p && c.lmx_graph_target(g, now) = (cast: (@) second) && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
+-    fails := fails + gm_report("reference-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 1U) = p && c.lmx_graph_target(g, p) = (cast: (@) first))))
+-    status := c.lmx_graph_store_path_int(g, source, 2U, 4)
++    ok := (cast: (int) (status = 0 && now != p && c.lmx_graph_target(g, now) = (cast: (@) second)))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p)))
++    fails := fails + gm_report("reference-path-write-replaces-the-fragment", ok)
++    ok := (cast: (int) (c.lmx_graph_get_in(g, holder, 1U) = p && c.lmx_graph_target(g, p) = (cast: (@) first)))
++    fails := fails + gm_report("reference-path-write-keeps-the-other-holder", ok)
++    status := c.lmx_graph_path_write_value(g, source, 2U, step_u, c.lmx_graph_int(g, 4))
+     now := c.lmx_graph_get_in(g, source, 2U)
+-    fails := fails + gm_report("place-without-value-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != u && c.lmx_graph_kind(g, now) = 1 && c.lmx_graph_value_int(g, now, @ value) = 0 && value = 4 && c.lmx_graph_name_of(g, now) = c.lmx_graph_intern("u", 1U))))
+-    # A field whose element is a profile-scalar value cell (the named cells of a merge result): a fresh cell of the
+-    # old cell's pool replaces the fragment; the other holder keeps the old cell and its value 3.
++    ok := (cast: (int) (status = 0 && now != u && c.lmx_graph_kind(g, now) = 1))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_value_int(g, now, @ value) = 0 && value = 4))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_intern("u", 1U)))
++    fails := fails + gm_report("place-without-value-path-write-replaces-the-fragment", ok)
++    # A field whose element is a profile-scalar value cell (the named cells of a merge result): a new cell of the
++    # value's scalar type replaces the fragment (table 3.1, rule c); the other holder keeps the old cell and its
++    # value 3.
+     if: c.lmx_graph_number(g, "3U", 2U, @ sc, @ n) != 2 || c.lmx_graph_number(g, "4U", 2U, @ four, @ n) != 2
+         return: 1
+     if: c.lmx_graph_name(g, sc, "r", 1U) != 0 || c.lmx_graph_put_in(g, source, 3U, sc) != 0 || c.lmx_graph_put_in(g, holder, 2U, sc) != 0
+         return: 1
+-    status := c.lmx_graph_store_path_scalar(g, source, 3U, four)
++    status := c.lmx_graph_path_write_value(g, source, 3U, step_r, four)
+     now := c.lmx_graph_get_in(g, source, 3U)
+     pu := (cast: (unsigned@) now)
+     pv := (cast: (unsigned@) sc)
+-    fails := fails + gm_report("profile-scalar-path-write-replaces-the-fragment", (cast: (int) (status = 0 && now != sc && now != four && now != 0 && \pu = 4U && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, sc))))
+-    fails := fails + gm_report("profile-scalar-path-write-keeps-the-other-holder", (cast: (int) (c.lmx_graph_get_in(g, holder, 2U) = sc && \pv = 3U)))
+-    # The unchecked named path writes of native L2 take the receiving context the translator prepared: the int field
+-    # takes a new int cell; the reference field (kind 6) written 0 takes the typed null reference of that kind. The
+-    # other holder keeps x.
+-    status := c.lmx_graph_path_int_store(g, source, 0U, 11)
++    ok := (cast: (int) (status = 0 && now != sc && now != four && now != 0 && \pu = 4U))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, sc)))
++    fails := fails + gm_report("profile-scalar-path-write-replaces-the-fragment", ok)
++    ok := (cast: (int) (c.lmx_graph_get_in(g, holder, 2U) = sc && \pv = 3U))
++    fails := fails + gm_report("profile-scalar-path-write-keeps-the-other-holder", ok)
++    # A value of another type than the former cell of the field: the new cell has the type of the value -- the pool of
++    # the double, not the pool of the former unsigned cell (table 3.1, rule c; Fable 9.9).
++    if: c.lmx_graph_number(g, "5.5", 3U, @ ratio, @ n) != 2
++        return: 1
++    status := c.lmx_graph_path_write_value(g, source, 3U, step_r, ratio)
++    now := c.lmx_graph_get_in(g, source, 3U)
++    pd := (cast: (double@) now)
++    ok := (cast: (int) (status = 0 && now != 0 && now != ratio && \pd = (cast: (double) 5.5)))
++    ok := (cast: (int) (ok != 0 && c.lmx_range_cell_pool(arena, now) = c.lmx_range_cell_pool(arena, ratio)))
++    ok := (cast: (int) (ok != 0 && c.lmx_range_cell_pool(arena, now) != c.lmx_range_cell_pool(arena, sc)))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, sc)))
++    fails := fails + gm_report("scalar-path-write-takes-the-type-of-the-value", ok)
++    # The unchecked entry of native L2 (lmx_graph_path_store_value) makes the same elements: an int gives a new int
++    # cell, the number 0 gives {int 0}, a null reference gives a pointer record of its kind that holds zero (table 3.1,
++    # rules b and d; Fable 9.9). The other holder keeps x and p.
++    status := c.lmx_graph_path_store_value(g, source, 0U, step_x, c.lmx_graph_int(g, 11))
+     now := c.lmx_graph_get_in(g, source, 0U)
+-    fails := fails + gm_report("unchecked-int-path-write-replaces-the-fragment", (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 1 && c.lmx_graph_value_int(g, now, @ value) = 0 && value = 11 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x) && c.lmx_graph_get_in(g, holder, 0U) = x)))
+-    status := c.lmx_graph_path_reference_store(g, source, 1U, 6, c.lmx_graph_int(g, 0))
++    ok := (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 1 && c.lmx_graph_value_int(g, now, @ value) = 0))
++    ok := (cast: (int) (ok != 0 && value = 11 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, x)))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_get_in(g, holder, 0U) = x))
++    fails := fails + gm_report("unchecked-int-path-write-replaces-the-fragment", ok)
++    status := c.lmx_graph_path_store_value(g, source, 1U, step_p, c.lmx_graph_int(g, 0))
+     now := c.lmx_graph_get_in(g, source, 1U)
+-    fails := fails + gm_report("unchecked-reference-path-write-takes-the-typed-null", (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 6 && c.lmx_arena_pointer_void_read(now) = 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p))))
++    value := 1
++    ok := (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 1 && c.lmx_graph_value_int(g, now, @ value) = 0))
++    ok := (cast: (int) (ok != 0 && value = 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p)))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_get_in(g, holder, 1U) = p))
++    fails := fails + gm_report("unchecked-path-write-of-zero-gives-an-int", ok)
++    status := c.lmx_graph_path_store_value(g, source, 1U, step_p, c.lmx_graph_reference_holding(g, 6, 0))
++    now := c.lmx_graph_get_in(g, source, 1U)
++    ok := (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 6 && c.lmx_arena_pointer_void_read(now) = 0))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p)))
++    fails := fails + gm_report("unchecked-path-write-keeps-the-kind-of-a-null-structure-reference", ok)
++    status := c.lmx_graph_path_store_value(g, source, 1U, step_p, c.lmx_graph_reference_holding(g, 5, 0))
++    now := c.lmx_graph_get_in(g, source, 1U)
++    ok := (cast: (int) (status = 0 && c.lmx_graph_kind(g, now) = 5 && c.lmx_arena_pointer_void_read(now) = 0))
++    ok := (cast: (int) (ok != 0 && c.lmx_graph_name_of(g, now) = c.lmx_graph_name_of(g, p)))
++    fails := fails + gm_report("unchecked-path-write-keeps-the-kind-of-a-null-int-reference", ok)
+     # `S[n]` is the void* slot write: no former-slot, address or foreign test, and a signed index. A view whose data
+     # is the second slot of holder's real backing writes the first at -1; the checked index write refuses -1.
+     status := c.lmx_graph_slot_store(g, holder, 1U, (cast: (@) (@ value)))
+@@ -438,7 +495,7 @@
+     c.VoidArray@: view_fields @ view\array
+     view_fields\data := (cast: (@) ((cast: (@@) holder_fields\data) + 1))
+     view_fields\size := 1
+-    status := c.lmx_graph_index_store(g, (cast: (@) view), 0 - 1, (cast: (@) second))
++    status := c.lmx_graph_reference_index_store(g, view, (cast: (ullong) 1), 1, (cast: (@) second))
+     fails := fails + gm_report("unchecked-index-write-takes-a-negative-offset", (cast: (int) (status = 0 && c.lmx_arena_ref_value(holder, 0U) = (cast: (@) second))))
+     status := c.lmx_graph_index_write(g, (cast: (@) view), 0 - 1, (cast: (@) first))
+     fails := fails + gm_report("checked-index-write-refuses-a-negative-index", (cast: (int) (status != 0 && c.lmx_arena_ref_value(holder, 0U) = (cast: (@) second))))
+--- a/selfbuild/tests/dyn/graph_scalar_working.lm2
++++ b/selfbuild/tests/dyn/graph_scalar_working.lm2
+@@ -391,6 +391,16 @@
+     @: context c.LmxWalkValue 0
+     c.LmxWalkValue: before
+     c.LmxWalkValue: absent
++    c.LmxWalkValue: boxed_y
++    c.LmxWalkValue: expected
++    @: expected_p c.LmxWalkValue @ expected
++    @: ctx_y c.LmxWalkValue 0
++    @: ctx_new c.LmxWalkValue 0
++    @: written void 0
++    @: written_pool c.LmxPool 0
++    @: immutable_y void 0
++    @: unfilled void 0
++    int: captured 0
+     int: status 0
+     int: opened 0
+     if: g = 0 || file = 0 || abi = 0 || alias_abi != abi || alias_source = source || narrow_abi = 0 || physical = 0 || profile_a = 0 || profile_b = 0 || model_a = 0 || model_b = 0 || data = 0 || x = 0 || y = 0 || z = 0 || saved = 0 || empty = 0
+@@ -434,8 +444,72 @@
+     c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
+     if: gs_immutable_entry(g, copy_code, immutable_data, immutable_x, @ zero, 1) != 0 || c.lmx_graph_launch_value(g, 0, immutable_data, c.lmx_graph_intern("double", 6U), copy_code, @ returned) != 0 || returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\type != c.LMX_TYPE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0
+         return: 131
+-    if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 4 || c.memcmp(immutable_x, @ zero, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_data, 0U) != immutable_x || gs_expect(@ arena, y, abi, alias_source, model_a, physical, @ precise) != 0 || gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0
+-        return: 132
++    # `data\x := data\y` over data whose x is immutable (the book, #qualification; the plan v3, §21.18; Fable
++    # 9.7): a path write is physical, so the launch answers 0. immutable_x keeps its bytes and its context. Element 0
++    # takes a new cell of y's pool with y's bytes, the context of y's cell (its ref on the new cell) and the name x;
++    # y and saved stay.
++    if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 0
++        return: 132
++    if: c.memcmp(immutable_x, @ zero, abi\size) != 0
++        return: 132
++    if: c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
++        return: 132
++    written := c.lmx_graph_get(immutable_data, 0U)
++    if: written = immutable_x || written = y
++        return: 132
++    if: gs_expect(@ arena, written, abi, alias_source, model_a, physical, @ precise) != 0
++        return: 132
++    if: c.lmx_range_cell_pool(@ arena, written) != c.lmx_range_cell_pool(@ arena, y)
++        return: 132
++    if: c.lmx_graph_name_of(g, written) != c.lmx_graph_intern("x", 1U)
++        return: 132
++    ctx_y := c.lmx_value_cell_context(@ arena, y)
++    ctx_new := c.lmx_value_cell_context(@ arena, written)
++    c.memcpy((cast: (@: void) expected_p), (cast: (const: @: void) ctx_y), c.sizeof(c.LmxWalkValue))
++    expected_p\ref := written
++    if: c.memcmp((cast: (const: @: void) ctx_new), (cast: (const: @: void) expected_p), c.sizeof(c.LmxWalkValue)) != 0
++        return: 132
++    if: gs_expect(@ arena, y, abi, alias_source, model_a, physical, @ precise) != 0
++        return: 132
++    if: gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0
++        return: 132
++    # A path write whose source is an immutable scalar (Fable 9.9): the field takes a new cell of the mutable type with
++    # the same bytes and the field's name; the source keeps its bytes and its context.
++    captured := c.lmx_walk_value_foreign_capture(@ arena, y, 0 - c.LMX_TYPE_FOREIGN, abi, physical, ctx_y, @ boxed_y)
++    if: captured != c.LMX_WALK_OK
++        return: 136
++    immutable_y := boxed_y\ref
++    ctx_new := c.lmx_value_cell_context(@ arena, immutable_y)
++    if: immutable_y = 0 || ctx_new = 0 || c.lmx_range_type_of(@ arena, immutable_y) != 0 - c.LMX_TYPE_FOREIGN
++        return: 136
++    c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) ctx_new), c.sizeof(c.LmxWalkValue))
++    if: c.lmx_graph_path_write_value(g, immutable_data, 0U, c.lmx_graph_word(g, "x", 1U), immutable_y) != 0
++        return: 136
++    written := c.lmx_graph_get(immutable_data, 0U)
++    written_pool := c.lmx_range_cell_pool(@ arena, written)
++    if: written = immutable_y || written_pool = 0 || written_pool\type != c.LMX_TYPE_FOREIGN
++        return: 136
++    if: written_pool\scalar_abi != abi || written_pool\profile != physical
++        return: 136
++    if: c.memcmp(written, @ precise, abi\size) != 0
++        return: 136
++    if: c.lmx_graph_name_of(g, written) != c.lmx_graph_intern("x", 1U)
++        return: 136
++    if: c.memcmp(immutable_y, @ precise, abi\size) != 0
++        return: 136
++    if: c.memcmp((cast: (const: @: void) ctx_new), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
++        return: 136
++    # A profile-scalar cell that holds no value (its context has present 0) has no element, as the other places without
++    # a value: the path write answers 4, and the element of the holder stays (table 3.1, rule c; Fable,
++    # OPUS-FABLE-PW-CODE-20261130-03, F2).
++    unfilled := gs_cell(g, "unfilled", abi, source, model_b, physical, 0)
++    ctx_new := c.lmx_value_cell_context(@ arena, unfilled)
++    if: unfilled = 0 || ctx_new = 0 || ctx_new\present != 0
++        return: 137
++    if: c.lmx_graph_path_write_value(g, immutable_data, 0U, c.lmx_graph_word(g, "x", 1U), unfilled) != 4
++        return: 137
++    if: c.lmx_graph_get(immutable_data, 0U) != written
++        return: 137
+     rejected := c.lmx_graph_lmx(g, 0, 4U)
+     wrong := gs_cell(g, "y", narrow_abi, float_source, 0, physical, @ narrow)
+     context := c.lmx_value_cell_context(@ arena, x)

@@ -1,0 +1,288 @@
+--- a/selfbuild/src/l2src/l2_graph_tool.lm2
++++ b/selfbuild/src/l2src/l2_graph_tool.lm2
+@@ -4415,6 +4415,233 @@
+         return: lm_graph_p0_parts_file(args[2], parts_each, parts_how, parts_list, lowered, mode, deep, waits)
+     return: lm_graph_p0_file(args[2], lowered, mode)
+ 
++# ---- `check FILE parts [each:]lines|bytes|offsets:k1,k2,...|chunk`: the graph of a full parse and of a resumed one --------
++# The slice P0/MIX A4, 3.5 (DESIGN-P0MIX-A4.md; Sol, SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128). The file is built
++# twice in arenas of their own: whole and in parts. Whole: the document is parsed as the ordinary loader parses a
++# file (lm_p0_parse_file), built by lm_graph_build_root with the kind of the source of that loader (a file ending in
++# .lm2 is the code of L2: the record L2 wraps it), the document released as soon as the build has answered, and the
++# graph printed after that -- lm_graph_build_file does the same, so the print shows that the graph stands without the
++# document of the P0. In parts: the document is read by the reader of A2 (lm_graph_p0_parts_read: the real parser, the
++# cuts, the answers `need more` counted, a repeated continue after each) and goes through the SAME build and release.
++# Three answers, never one. The parse: the status and the diagnostic (code, line, column, text) of a reading in parts
++# against the reading whole (lm_graph_p0_same_reading). The build: the answer of the builder on both sides; with the
++# answer 0 the two prints of the graph are compared word for word; with another answer the number alone is compared
++# (the kernel prints its refusal on stderr). A failure of the file, of the cuts, of the reader or of the print of the
++# graph is neither: no reading is counted after it and the last line is not written.
++# The print of the graph of the reading whole goes to stdout (what plain `check` prints as BEFORE; nothing when the
++# parse or the build of the reading whole refused); the last line is
++# `GRAPH-PARTS parts N need-more M readings R equal E`. The exit: 0 when every reading equals the reading whole,
++# accepted or refused alike; 2 when one differs, on a failure, or when the words are not understood. Without the word
++# `parts` the command `check` is what it is.
++
++# The print of the graph of root (lmx_graph_dump_marked) as text: the kernel prints into a FILE, so the print goes to
++# a temporary file of the C library (tmpfile: a file of its own for every call, removed at its closing -- two tools
++# that run at the same time never write into one file) and is read back from it. 0 when the file cannot be written or
++# read. The caller frees the text.
++fn: lm_graph_dump_text (c.LmxGraph@: g; c.Lmx@: root) char@
++    c.FILE@: file 0
++    char@: text 0
++    size_t: size 0U
++    size_t: got 0U
++    file := (cast: (c.FILE@) c.tmpfile())
++    if: file = 0
++        return: 0
++    if: c.lmx_graph_dump_marked(g, root, file, "BEFORE") != 0
++        c.fclose(file)
++        return: 0
++    if: c.fseek(file, 0, c.SEEK_END) != 0
++        c.fclose(file)
++        return: 0
++    size := (cast: (size_t) c.ftell(file))
++    if: c.fseek(file, 0, c.SEEK_SET) != 0
++        c.fclose(file)
++        return: 0
++    text := (cast: (char@) c.malloc(size + 1U))
++    if: text = 0
++        c.fclose(file)
++        return: 0
++    got := c.fread(text, 1U, size, file)
++    c.fclose(file)
++    if: got != size
++        c.free((cast: (@) text))
++        return: 0
++    text[size] := (cast: (char) 0)
++    return: text
++end: lm_graph_dump_text
++
++# The graph of one document in an arena of its own: built by lm_graph_build_root, the document released as soon as the
++# build has answered, the graph printed after that, the arena released. The answer of the builder goes to answer; the
++# print to text (0 when the build answered other than 0, and 0 when the print could not be taken: the caller tells
++# the two apart by answer). The document is gone when this returns.
++sub: lm_graph_check_parts_build (c.LmP0Document@: doc; int: level2; int@: answer; char@@: text)
++    c.LmxArena@: arena (cast: (c.LmxArena@) c.calloc(1U, c.sizeof(c.LmxArena)))
++    c.LmxGraph@: g 0
++    c.Lmx@: root 0
++    answer[0] := 1
++    text[0] := 0
++    if: arena = 0
++        c.lm_p0_document_destroy(doc)
++        return
++    if: c.lmx_arena_open(arena) != 0
++        c.free((cast: (@) arena))
++        c.lm_p0_document_destroy(doc)
++        return
++    g := c.lmx_graph_open(arena)
++    if: g = 0
++        c.lmx_arena_release(arena)
++        c.free((cast: (@) arena))
++        c.lm_p0_document_destroy(doc)
++        return
++    answer[0] := lm_graph_build_root(g, doc, level2, @ root)
++    c.lm_p0_document_destroy(doc)
++    if: answer[0] = 0 && root != 0
++        text[0] := lm_graph_dump_text(g, root)
++    c.lmx_graph_close(g)
++    c.lmx_arena_release(arena)
++    c.free((cast: (@) arena))
++    return
++
++fn: lm_graph_check_parts_file (const: (char@: path); int: each; const: (char@: how); const: (char@: list)) int
++    char@: text 0
++    size_t: size 0U
++    size_t@: cuts 0
++    size_t: count 0U
++    c.LmP0Document@: whole 0
++    c.LmP0Document@: built 0
++    c.LmP0Document@: doc 0
++    c.LmP0Diagnostic@: diag 0
++    int: whole_status 0
++    int: status 0
++    int: level2 0
++    size_t: path_size 0U
++    int: build_whole 2
++    int: build_parts 2
++    int: parts 0
++    int: need_more 0
++    int: moves 0
++    int: same 0
++    int: ok 0
++    int: failed 0
++    size_t: readings 0U
++    size_t: equal 0U
++    size_t: i 0U
++    size_t: from 0U
++    size_t: to 0U
++    int: last 0
++    char@: dump_whole 0
++    char@: dump_parts 0
++    text := lm_graph_groups_read(path, @ size)
++    if: text = 0
++        c.fprintf(c.stderr, "graph: %s: cannot read\n", path)
++        return: 2
++    cuts := lm_graph_p0_parts_cuts(how, list, text, size, @ count)
++    if: cuts = 0
++        c.free(text)
++        c.fputs("graph_trans: check parts: the offsets must grow and lie inside the file\n", c.stderr)
++        return: 2
++    path_size := c.strlen(path)
++    if: path_size >= 4U && c.strcmp(path + (path_size - 4U), ".lm2") = 0
++        level2 := 1
++    # The reading whole: a document kept for the comparisons of the parse, and a document of its own for the build.
++    whole_status := c.lm_p0_parse_file_observed(path, 0, @ whole)
++    if: whole = 0
++        c.fprintf(c.stderr, "graph: %s: cannot read or parse\n", path)
++        failed := 1
++    if: whole_status != 0
++        diag := (cast: (c.LmP0Diagnostic@) c.lm_p0_document_diagnostic(whole))
++        if: diag != 0
++            c.fprintf(c.stderr, "graph: %s:%zu:%zu: %s\n", path, (cast: (size_t) (diag\line)), (cast: (size_t) (diag\column)), (cast: (char@) (diag\message)))
++        build_whole := 2
++    if: failed = 0 && whole_status = 0
++        if: c.lm_p0_parse_file(path, @ built) != 0 || built = 0
++            failed := 1
++        else:
++            lm_graph_check_parts_build(built, level2, @ build_whole, @ dump_whole)
++            if: build_whole = 0 && dump_whole = 0
++                failed := 1
++            if: build_whole != 0
++                c.fprintf(c.stderr, "graph: build answered %d\n", build_whole)
++            ---
++        ---
++    i := 0U
++    while: failed = 0
++        from := 0U
++        to := count
++        last := 1
++        if: each != 0 && count > 0U
++            from := i
++            to := i + 1U
++            last := 0
++            if: (i + 1U) >= count
++                last := 1
++            ---
++        status := lm_graph_p0_parts_read(text, size, cuts, from, to, each, 0, @ doc, @ parts, @ need_more, @ moves, 0, 0)
++        if: status < 0
++            failed := 1
++        else:
++            same := lm_graph_p0_same_reading(whole, whole_status, doc, status, 0, 0, 0)
++            ok := 0
++            if: status != 0
++                # The parse refused in parts: equal when the reading whole refused with the same answer and diagnostic.
++                if: same != 0
++                    ok := 1
++                ---
++            else:
++                # The document is accepted: built, released, printed.
++                lm_graph_check_parts_build(doc, level2, @ build_parts, @ dump_parts)
++                doc := 0
++                if: build_parts = 0 && dump_parts = 0
++                    failed := 1
++                else:
++                    if: build_parts != 0
++                        c.fprintf(c.stderr, "graph: build answered %d\n", build_parts)
++                    if: same != 0 && build_whole = build_parts
++                        if: build_parts != 0
++                            ok := 1
++                        else:
++                            if: c.strcmp((cast: (const: char@) dump_whole), (cast: (const: char@) dump_parts)) = 0
++                                ok := 1
++                            ---
++                        ---
++                    ---
++                ---
++                if: dump_parts != 0
++                    c.free((cast: (@) dump_parts))
++                    dump_parts := 0
++                ---
++            ---
++            readings := readings + 1U
++            if: ok != 0
++                equal := equal + 1U
++            ---
++        ---
++        if: doc != 0
++            c.lm_p0_document_destroy(doc)
++            doc := 0
++        if: last != 0
++            break
++        i := i + 1U
++    ---
++    if: failed != 0
++        c.fputs("graph_trans: CHECK-PARTS: a failure of the file, of the reader or of the print of the graph: no reading is counted\n", c.stderr)
++    else:
++        if: dump_whole != 0
++            c.fputs((cast: (const: char@) dump_whole), c.stdout)
++        c.printf("GRAPH-PARTS parts %d need-more %d readings %zu equal %zu\n", parts, need_more, readings, equal)
++        if: readings > 0U && equal = readings
++            ok := 1
++        ---
++    if: dump_whole != 0
++        c.free((cast: (@) dump_whole))
++    if: dump_parts != 0
++        c.free((cast: (@) dump_parts))
++    c.lm_p0_document_destroy(whole)
++    c.free(cuts)
++    c.free(text)
++    if: ok != 0
++        return: 0
++    return: 2
++end: lm_graph_check_parts_file
+ # M8 observes a written sole anonymous group without changing its boundary or
+ # guessing its head's semantic role. Mix payload is counted separately.
+ fn: lm_graph_groups_sole (c.LmP0Structure@: body) int
+@@ -4663,11 +4890,21 @@
+     int: check_root 0
+     int: runs 1
+     char@: entry 0
++    int: parts_each 0
++    char@: parts_how 0
++    char@: parts_list 0
+     if: n >= 2 && c.strcmp(args[1], "intern") = 0
+         return: lm_graph_intern_check()
+     # Build/preflight only, through the same loader and dumps; no activation or executor is entered.
+     if: n = 3 && c.strcmp(args[1], "check") = 0
+         return: lm_graph_run_file(args[2], 0, 0)
++    # `check FILE parts HOW` (the slice P0/MIX A4): the graph of the file built from the document read whole and from
++    # the document read in parts, compared (lm_graph_check_parts_file); the words of the cuts are those of `p0 ... parts`.
++    if: n = 5 && c.strcmp(args[1], "check") = 0
++        if: c.strcmp(args[3], "parts") != 0 || lm_graph_p0_parts_words(args[4], @ parts_each, @ parts_how, @ parts_list) = 0
++            c.fputs("graph_trans: check takes FILE, or FILE parts [each:]lines|bytes|offsets:k1,k2,...|chunk\n", c.stderr)
++            return: 2
++        return: lm_graph_check_parts_file(args[2], parts_each, parts_how, parts_list)
+     if: n >= 3 && c.strcmp(args[1], "run") = 0
+         if: n >= 4
+             if: lm_graph_is_count(args[3]) != 0
+--- a/selfbuild/tools/suite.lm2
++++ b/selfbuild/tools/suite.lm2
+@@ -1855,6 +1855,27 @@
+                     word_count := (word_count + 1 + part_count)
+                 ---
+             ---
++        # The graph of the file built from the document read whole and from the document read in parts (`check FILE parts
++        # HOW`, lm_graph_check_parts_file of the Graph tool; the slice P0/MIX A4): the property `graph` names the way of
++        # cutting in the words of the property `parts`; the print is the graph of the reading whole and the last line of
++        # the comparison. A case holds `parts` or `graph`, not both.
++        if: dj_property(json, count, row, "graph", @ first, @ after) = 1
++            if: dc_string(json, count, row, "graph", @ parts_words, @ parts_count) != 0
++                parts_bad := 1
++            else:
++                if: (parser_split_words(parts_words, part_words, 3, @ part_count) = 0) || part_count = 0
++                    parts_bad := 1
++                else:
++                    words[0] := "check"
++                    word_count := 2
++                    words[word_count] := "parts"
++                    w := 0
++                    while: w < part_count
++                        words[(word_count + 1 + w)] := part_words[w]
++                        w := (w + 1)
++                    word_count := (word_count + 1 + part_count)
++                ---
++            ---
+         ok := (cast: (int) (run_self(graph, words, word_count, dir, stdout_path, stderr_path, 15000U, detail) = 0))
+         if: parts_bad != 0
+             ok := 0

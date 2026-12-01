@@ -1,0 +1,353 @@
+# Per-request ownership and JSON values. The existing L2 JSON reader does
+# string decoding, UTF-8 validation and scalar token recognition.
+
+fn: dev_alloc (c.DevHeap@: heap; size_t: bytes) c.void@
+    c.DevMemory@: link c.calloc(1U, c.sizeof(c.DevMemory))
+    c.void@: p c.calloc(1U, bytes)
+    if: link = 0 || p = 0
+        c.fputs("lmx-dev: out of memory\n", c.stderr)
+        c.exit(1)
+    link\item := p
+    link\next := (cast: (c.DevMemory@) heap\first)
+    heap\first := link
+    return: p
+end: dev_alloc
+
+sub: dev_release (c.DevHeap@: heap)
+    c.DevMemory@: link (cast: (c.DevMemory@) heap\first)
+    while: link != 0
+        c.DevMemory@: next_link (cast: (c.DevMemory@) link\next)
+        c.free((cast: (void@) link\item))
+        c.free(link)
+        link := next_link
+    ---
+end: dev_release
+
+fn: dev_copy (c.DevHeap@: heap; char@: text; size_t: count) char@
+    char@: copy_text dev_alloc(heap, count + 1U)
+    c.memcpy(copy_text, text, count)
+    return: copy_text
+end: dev_copy
+
+fn: dev_cat (c.DevHeap@: heap; char@: left; char@: right) char@
+    size_t: n c.strlen(left)
+    size_t: m c.strlen(right)
+    char@: joined dev_alloc(heap, n + m + 1U)
+    c.memcpy(joined, left, n)
+    c.memcpy(joined + n, right, m)
+    return: joined
+end: dev_cat
+
+fn: dev_file (c.DevHeap@: heap; char@: path; size_t@: count) char@
+    char@: raw file_read(path, count)
+    if: raw = 0
+        return: 0
+    char@: kept dev_copy(heap, raw, count[0])
+    c.free(raw)
+    return: kept
+end: dev_file
+
+fn: dev_new (c.DevHeap@: heap; int: kind) c.DevJson@
+    c.DevJson@: item dev_alloc(heap, c.sizeof(c.DevJson))
+    item\kind := kind
+    return: item
+end: dev_new
+
+fn: dev_text_n (c.DevHeap@: heap; char@: text; size_t: count) c.DevJson@
+    c.DevJson@: item dev_new(heap, 1)
+    item\bytes := text
+    item\count := count
+    return: item
+end: dev_text_n
+
+fn: dev_text (c.DevHeap@: heap; char@: text) c.DevJson@
+    return: dev_text_n(heap, text, c.strlen(text))
+end: dev_text
+
+fn: dev_int (c.DevHeap@: heap; size_t: number) c.DevJson@
+    c.DevJson@: item dev_new(heap, 4)
+    char@: digits dev_alloc(heap, 32U)
+    c.snprintf(digits, 32U, "%zu", number)
+    item\bytes := digits
+    item\count := c.strlen(digits)
+    return: item
+end: dev_int
+
+fn: dev_bool (c.DevHeap@: heap; int: yes) c.DevJson@
+    if: yes
+        return: dev_new(heap, 5)
+    return: dev_new(heap, 6)
+end: dev_bool
+
+fn: dev_member (c.DevJson@: obj; char@: key) c.DevMember@
+    if: obj = 0 || (cast: (int) obj\kind) != 2
+        return: 0
+    c.DevMember@: cell (cast: (c.DevMember@) obj\first)
+    while: cell != 0
+        if: txt_eq((cast: (char@) cell\key), key)
+            return: cell
+        cell := (cast: (c.DevMember@) cell\next)
+    ---
+    return: 0
+end: dev_member
+
+fn: dev_get (c.DevJson@: obj; char@: key) c.DevJson@
+    c.DevMember@: cell dev_member(obj, key)
+    if: cell = 0
+        return: 0
+    return: (cast: (c.DevJson@) cell\item)
+end: dev_get
+
+fn: dev_kind (c.DevJson@: item) int
+    if: item = 0
+        return: 7
+    return: (cast: (int) item\kind)
+end: dev_kind
+
+fn: dev_string (c.DevJson@: item; char@: fallback) char@
+    if: dev_kind(item) = 1
+        return: (cast: (char@) item\bytes)
+    return: fallback
+end: dev_string
+
+fn: dev_prop (c.DevJson@: obj; char@: key; char@: fallback) char@
+    return: dev_string(dev_get(obj, key), fallback)
+end: dev_prop
+
+fn: dev_truth (c.DevJson@: item) int
+    int: kind dev_kind(item)
+    if: kind = 7 || kind = 6
+        return: 0
+    if: kind = 1
+        return: (cast: (int) ((cast: (size_t) item\count) != 0U))
+    if: kind = 2 || kind = 3
+        return: (cast: (int) ((cast: (c.DevMember@) item\first) != 0))
+    if: kind = 4
+        return: (cast: (int) (c.strtod((cast: (char@) item\bytes), 0) != (cast: (double) 0)))
+    return: 1
+end: dev_truth
+
+sub: dev_add (c.DevHeap@: heap; c.DevJson@: obj; char@: key; c.DevJson@: item)
+    c.DevMember@: cell 0
+    if: key != 0
+        cell := dev_member(obj, key)
+    if: cell = 0
+        cell := dev_alloc(heap, c.sizeof(c.DevMember))
+        cell\key := key
+        if: (cast: (c.DevMember@) obj\last) = 0
+            obj\first := cell
+        else:
+            c.DevMember@: tail (cast: (c.DevMember@) obj\last)
+            tail\next := cell
+        ---
+        obj\last := cell
+        obj\count := (cast: (size_t) obj\count) + 1U
+    ---
+    cell\item := item
+end: dev_add
+
+sub: dev_pair (c.DevHeap@: heap; c.DevJson@: obj; char@: key; char@: text)
+    dev_add(heap, obj, key, dev_text(heap, text))
+end: dev_pair
+
+fn: dev_parse (c.DevHeap@: heap; char@: raw; size_t: count; size_t@: cursor; int: depth) c.DevJson@
+    size_t: pos dj_ws(raw, count, cursor[0])
+    size_t: start pos
+    size_t: chars 0U
+    char@: decoded 0
+    char@: key 0
+    int: kind 0
+    c.DevJson@: item 0
+    c.DevJson@: child 0
+    int: closing 0
+    if: depth > 128 || pos >= count
+        return: 0
+    if: raw[pos] = '{' || raw[pos] = '['
+        kind := 3
+        closing := 93
+        if: raw[pos] = '{'
+            kind := 2
+            closing := 125
+        ---
+        item := dev_new(heap, kind)
+        pos := dj_ws(raw, count, pos + 1U)
+        if: pos < count && raw[pos] = closing
+            cursor[0] := pos + 1U
+            return: item
+        ---
+        while: pos < count
+            if: kind = 2
+                if: dj_string(raw, count, pos, @ decoded, @ chars, @ pos) != 0
+                    return: 0
+                if: c.memchr(decoded, 0, chars) != 0
+                    c.free(decoded)
+                    return: 0
+                ---
+                key := dev_copy(heap, decoded, chars)
+                c.free(decoded)
+                pos := dj_ws(raw, count, pos)
+                if: pos >= count || raw[pos] != ':'
+                    return: 0
+                pos := pos + 1U
+            ---
+            child := dev_parse(heap, raw, count, @ pos, depth + 1)
+            if: child = 0
+                return: 0
+            dev_add(heap, item, key, child)
+            pos := dj_ws(raw, count, pos)
+            if: pos >= count
+                return: 0
+            if: raw[pos] = closing
+                cursor[0] := pos + 1U
+                return: item
+            if: raw[pos] != ','
+                return: 0
+            pos := dj_ws(raw, count, pos + 1U)
+        ---
+        return: 0
+    ---
+    if: raw[pos] = '"'
+        if: dj_string(raw, count, pos, @ decoded, @ chars, @ pos) != 0
+            return: 0
+        item := dev_text_n(heap, dev_copy(heap, decoded, chars), chars)
+        c.free(decoded)
+    else:
+        kind := dj_span(raw, count, pos, @ pos)
+        if: kind < 4 || kind > 7
+            return: 0
+        item := dev_new(heap, kind)
+        if: kind = 4
+            item\count := pos - start
+            item\bytes := dev_copy(heap, raw + start, pos - start)
+        ---
+    ---
+    cursor[0] := pos
+    return: item
+end: dev_parse
+
+fn: dev_json (c.DevHeap@: heap; char@: raw; size_t: count) c.DevJson@
+    size_t: pos 0U
+    if: raw = 0 || dj_utf8(raw, count) != 0
+        return: 0
+    if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
+        pos := 3U
+    c.DevJson@: item dev_parse(heap, raw, count, @ pos, 0)
+    if: dj_ws(raw, count, pos) != count
+        return: 0
+    return: item
+end: dev_json
+
+# Canonical JSON mirrors the Python serializer used for effectiveHash:
+# sorted object keys, compact separators and ASCII escapes.
+sub: dev_write_string (c.FILE@: out; char@: text; size_t: count; int: ascii)
+    if: ascii = 0
+        dj_write_string(out, text, count)
+        return
+    ---
+    size_t: i 0U
+    unsigned: point 0U
+    c.fputc(34, out)
+    while: i < count
+        size_t: width dt_point(text, count, i, @ point)
+        i := i + width
+        if: point = 34U || point = 92U
+            c.fputc(92, out)
+            c.fputc((cast: (int) point), out)
+            continue
+        if: point >= 32U && point < 127U
+            c.fputc((cast: (int) point), out)
+            continue
+        if: point = 8U || point = 9U || point = 10U || point = 12U || point = 13U
+            char@: escapes "btn fr"
+            c.fputc(92, out)
+            c.fputc((cast: (int) escapes[(cast: (size_t) (point - 8U))]), out)
+            continue
+        if: point <= 65535U
+            c.fprintf(out, "\\u%04x", point)
+            continue
+        point := point - 65536U
+        c.fprintf(out, "\\u%04x\\u%04x", 55296U + (point >> 10), 56320U + (point & 1023U))
+    ---
+    c.fputc(34, out)
+end: dev_write_string
+
+sub: dev_write (c.FILE@: out; c.DevJson@: item; int: canonical)
+    int: kind dev_kind(item)
+    if: kind = 1
+        dev_write_string(out, (cast: (char@) item\bytes), (cast: (size_t) item\count), canonical)
+        return
+    if: kind = 4
+        c.fwrite((cast: (char@) item\bytes), 1U, (cast: (size_t) item\count), out)
+        return
+    if: kind = 5
+        c.fputs("true", out)
+        return
+    if: kind = 6
+        c.fputs("false", out)
+        return
+    if: kind = 7
+        c.fputs("null", out)
+        return
+    ---
+    c.DevMember@: cell (cast: (c.DevMember@) item\first)
+    c.DevMember@: next_cell 0
+    char@: previous 0
+    size_t: written 0U
+    if: kind = 2
+        c.fputc(123, out)
+    else:
+        c.fputc(91, out)
+    ---
+    while: written < (cast: (size_t) item\count)
+        if: canonical && kind = 2
+            cell := (cast: (c.DevMember@) item\first)
+            next_cell := 0
+            while: cell != 0
+                if: (previous = 0 || c.strcmp((cast: (char@) cell\key), previous) > 0) && (next_cell = 0 || c.strcmp((cast: (char@) cell\key), (cast: (char@) next_cell\key)) < 0)
+                    next_cell := cell
+                cell := (cast: (c.DevMember@) cell\next)
+            ---
+            cell := next_cell
+        ---
+        if: written != 0U
+            c.fputc(44, out)
+        if: kind = 2
+            previous := (cast: (char@) cell\key)
+            dev_write_string(out, previous, c.strlen(previous), canonical)
+            c.fputc(58, out)
+        ---
+        dev_write(out, (cast: (c.DevJson@) cell\item), canonical)
+        cell := (cast: (c.DevMember@) cell\next)
+        written := written + 1U
+    ---
+    if: kind = 2
+        c.fputc(125, out)
+    else:
+        c.fputc(93, out)
+    ---
+end: dev_write
+
+fn: dev_serialize (c.DevHeap@: heap; c.DevJson@: item; int: canonical; size_t@: count) char@
+    c.FILE@: stream os_file_temporary()
+    char@: text 0
+    long: end_pos 0
+    count[0] := 0U
+    if: stream = 0
+        return: 0
+    dev_write(stream, item, canonical)
+    end_pos := c.ftell(stream)
+    if: end_pos >= 0 && c.fseek(stream, 0, c.SEEK_SET) = 0
+        count[0] := (cast: (size_t) end_pos)
+        text := dev_alloc(heap, count[0] + 1U)
+        if: c.fread(text, 1U, count[0], stream) != count[0]
+            text := 0
+        ---
+    c.fclose(stream)
+    return: text
+end: dev_serialize
+
+fn: dev_hash (c.DevHeap@: heap; char@: text; size_t: bytes) char@
+    char@: hash dev_alloc(heap, 65U)
+    sha256_bytes(text, bytes, hash)
+    return: hash
+end: dev_hash

@@ -1,0 +1,14 @@
+# h15_fn_control: Observed\seen is 5 by the norm.
+Observed:
+    int: seen 0
+end: Observed
+fn: add (int: a; int: b) int
+    return: a + b
+end: add
+Observed\seen := add(2 3)
+int: code 7
+if: Observed\seen != 5
+    code := 1
+---
+send: exit(exit_code: code; stdout: ""; stderr: "")
+return

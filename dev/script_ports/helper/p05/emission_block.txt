@@ -1,0 +1,23 @@
+        if: have_sha = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"sha256\": \"") != 0 || rs_buf_str(@ rbuf, @ rlen, @ rcap, hexs) != 0
+                return: 1
+            ---
+        if: have_md = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"markdown\": \"spec/examples/operator_depth/README.md\"") != 0
+                return: 1
+            ---
+        if: have_block = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"block\": ") != 0 || rs_buf_str(@ rbuf, @ rlen, @ rcap, fnum) != 0
+                return: 1
+            ---
+        if: have_line = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"line\": ") != 0 || rs_buf_str(@ rbuf, @ rlen, @ rcap, flnum) != 0
+                return: 1
+            ---
+        if: have_sms = 0
+            if: rs_buf_str(@ rbuf, @ rlen, @ rcap, ",\n      \"source_markdown_sync\": \"PASS\"") != 0
+                return: 1
+            ---
+        if: rs_buf_str(@ rbuf, @ rlen, @ rcap, "\n    }") != 0
+            return: 1
+        ---

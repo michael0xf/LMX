@@ -1,0 +1,21 @@
+set pagination off
+set confirm off
+set print address on
+set print elements 40
+break lmx_call_note_walk_fail
+run
+up
+echo \n=== LOCALS OF m AT THE FAILURE\n
+printf "mresult %p mqhold %p mqprofile %p mqcopy %p mops0 %p program_arena %p call_arena %p\n", l2_mresult, l2_mqhold, l2_mqprofile, l2_mqcopy, l2_mops[0], l2_program_arena, l2_call_arena
+printf "mqleaves[0] %p  mqpending: %d\n", l2_mqleaves[0], 0
+echo \n=== POOLS OF THE ARENA (arrays): kind type profile sealed role stride\n
+set $p = l2_program_arena->arrays
+set $n = 0
+while $p != 0
+  printf "%3d pool %p kind %d type %d profile %p sealed %d role %d stride %d\n", $n, $p, $p->kind, $p->type, $p->profile, $p->sealed, $p->role, $p->stride
+  set $p = $p->next
+  set $n = $n + 1
+end
+echo \n=== THE MERGE RESULT AND ITS FIELDS\n
+p *l2_mresult
+kill

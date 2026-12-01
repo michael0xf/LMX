@@ -1,0 +1,38 @@
+# Witness c6_no_effect_ambiguous -- f(tick()) with two admitted signatures: refusal 3, seen 0
+# Norm: fable R102 (выбор ничего не исполняет; автор 2026-11-07 «Имена и форму вызова проверять до вычисления
+# аргументов»; книга #named-actuals «Вызываемое выбирается один раз, до аргументов»)
+# Правило 45 (пересмотр -37): видима последняя пара (int; int, правило 29). Вход без required на выборе
+# допустим: фактический tick() вычисляется один раз (seen 1), затем чтение отсутствующего b в теле
+# отказывает 5. Новое ожидание (не из прежнего эталона): ответ 5 при seen 1, r 0.
+@: Observed (int: seen 0; int: r 0)
+@: TickArea (
+    return: int
+    tick(
+        Observed\seen := Observed\seen + 1
+        return: 3
+    )
+)
+@: FArea (
+    int: a
+    return: int
+    f(
+        Observed\r := a
+        return: a
+    )
+)
+@: FArea (
+    int: a
+    int: b
+    return: int
+    f(
+        Observed\r := a * 10 + b
+        return: a
+    )
+)
+
+@: MainArea (
+    main(
+        FArea\f(TickArea\tick())
+    )
+)
+MainArea\main()

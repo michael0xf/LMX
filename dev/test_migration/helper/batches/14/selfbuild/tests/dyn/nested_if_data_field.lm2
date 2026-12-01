@@ -1,0 +1,24 @@
+# A field of the own written DATA of the method, read only inside a nested if body.
+# Entry preparation must not make the field unreachable: native and forced give k + 2 = 7. Claimed regression against 30b4564e.
+# Norm: docs/LMX_semantics.ru.md#method-parts -- the written data of a callable is its input description, available to its code.
+@: OnlyNestedArea (
+    int: k 5
+    return: int
+    only_nested(
+        if: 1
+            return: k + 2
+        return: 0
+    )
+)
+@: ProbeD3Area (
+    return: int
+    probe_d3(
+        int: got OnlyNestedArea\only_nested()
+        if: got != 7
+            return: 83
+        return: 7
+    )
+)
+
+send: exit(exit_code: ProbeD3Area\probe_d3(); stdout: ""; stderr: "")
+return

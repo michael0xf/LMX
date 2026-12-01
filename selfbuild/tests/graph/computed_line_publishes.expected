@@ -1,0 +1,27 @@
+---
+    Observed:
+        int: seen 6
+        int: published 5
+    end: Observed
+---
+fn: five () int
+    return: 5
+end: five
+sub: build () (
+    Computed:
+        int: x (five)
+        int: y
+        :=: (data \ y) (x + 1)
+    end: Computed
+)
+    call: Computed
+end: build
+build:
+int: seen (((build \ data) \ Computed) \ y)
+int: published (((build \ data) \ Computed) \ x)
+sub: main ()
+    @: sink (node [] 0)
+    :=: ((sink \ Observed) \ seen) (node \ seen)
+    :=: ((sink \ Observed) \ published) (node \ published)
+end: main
+main:

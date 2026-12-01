@@ -1,0 +1,30 @@
+# book #selection-examples: W fits one declaration, E another: ambiguity without priority (the book, #declaration-selection).
+@: Observed (
+    int: seen 0
+)
+@: Model (int: a 0; int: b 0)
+@: f_case (
+    @Model: s
+    return: int
+    f:
+        Observed\seen := 1
+        return: 1
+    end: f
+)
+@: f2_case (
+    int: a
+    int: b
+    return: int
+    f:
+        Observed\seen := 2
+        return: 2
+    end: f
+)
+@: main_case (
+    S(int: a 1; int: b 2)
+    main:
+        f_case\f(S)
+    end: main
+)
+main_case\main()
+

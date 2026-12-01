@@ -1,0 +1,10 @@
+# ullong_ready_read: a path reads the value of a ready declaration (ullong).
+# FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
+@: S (
+    ullong: x 3ULL
+)
+int: a 41
+if: S\x = 3ULL
+    a := 42
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

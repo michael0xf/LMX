@@ -1,0 +1,22 @@
+@: Observed (
+    int: result 0
+)
+# CONTROL for level2_record_hidden: the read of inner happens INSIDE the record (on its level); the same record passes: result 40.
+# Отличается ровно названной причиной: место чтения имени ветви (внутри записи, а не после неё).
+@: OuterArea (
+    int: total 0
+    return: int
+    outer(
+        L2:
+            int: inner 40
+            total := inner
+        return: total
+    )
+)
+@: main_case (
+    main:
+        int: k 0
+        Observed\result := OuterArea\outer()
+    end: main
+)
+main_case\main()

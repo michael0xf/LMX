@@ -1,0 +1,41 @@
+set pagination off
+set confirm off
+set print address on
+break driver.c:58838
+run
+echo \n=== the failing pool and chunk\n
+print *l2_q80_pool
+print *l2_q81_chunk
+print lmx_chunk_data(l2_q81_chunk)
+print lmx_chunk_cells(l2_q81_chunk, l2_q80_pool->stride)
+echo \n=== the six cells (child pointers)\n
+set $d = (void **) lmx_chunk_data(l2_q81_chunk)
+set $i = 0
+while $i < 6
+  printf "cell %d at %p -> %p\n", $i, ($d + $i), $d[$i]
+  set $i = $i + 1
+end
+echo \n=== headers (kind 6 pools) whose array.data is this chunk\n
+set $p = l2_p32_0_arena->arrays
+set $n = 0
+while $p != 0
+  if $p->kind == 6
+    set $c = $p->head
+    while $c != 0
+      set $k = 0
+      set $u = lmx_chunk_cells($c, $p->stride)
+      set $h = (Lmx *) lmx_chunk_data($c)
+      while $k < $u
+        if $h[$k].array.data == (void *) $d
+          printf "HEADER %p (pool %p profile %p) parent %p size %lu\n", &$h[$k], $p, $p->profile, $h[$k].parent, $h[$k].array.size
+        end
+        set $k = $k + 1
+      end
+      set $c = $c->next
+    end
+  end
+  set $p = $p->next
+  set $n = $n + 1
+end
+echo \n=== done\n
+kill

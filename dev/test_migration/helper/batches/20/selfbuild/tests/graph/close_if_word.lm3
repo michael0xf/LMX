@@ -1,0 +1,19 @@
+# Witness: внешний end: if закрывает через открытый внутренний if — hits 5.
+# Перевод. Позитив.
+@: Observed (
+    int: hits 0
+    int: after 0
+)
+@: main_case (
+    int: hits 0
+    main:
+        int: k 0
+        if: 1
+            if: 1
+                hits := 5
+        end: if
+        Observed\hits := hits
+        Observed\after := 1
+    end: main
+)
+main_case\main()

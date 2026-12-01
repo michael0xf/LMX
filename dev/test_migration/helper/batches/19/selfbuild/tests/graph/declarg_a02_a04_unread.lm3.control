@@ -1,0 +1,23 @@
+# CONTROL for declarg_a02: the named actual bound to its formal (b := producer()); the call passes:
+# b 7, a 1 (default), seen 1 (the body returns a), calls 1.
+@: Observed (
+    int: seen 0
+    int: calls 0
+)
+@: ProducerArea (
+    return: int
+    producer(
+        Observed\calls := Observed\calls + 1
+        return: 7
+    )
+)
+@: HArea (
+    int: a 1
+    int: b 2
+    return: int
+    g(
+        return: a
+    )
+)
+
+Observed\seen := HArea\g(b := ProducerArea\producer())

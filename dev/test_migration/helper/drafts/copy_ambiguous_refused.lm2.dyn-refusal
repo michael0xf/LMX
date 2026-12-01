@@ -1,0 +1,19 @@
+# Две пары pick в одной Scope: прежний мир отказывал неоднозначностью (база 3); правило 29 — вторая пара
+# затеняет первую. Попытка документирует, что даёт мир областей.
+@: Scope (
+    return: int
+    pick(
+        data: ()
+        return: int
+        code: (return: 7)
+    )
+    pick(
+        return: 8
+    )
+)
+
+int: before 0
+int: after 0
+before := 1
+int: result Scope\pick()
+after := 2

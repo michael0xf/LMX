@@ -1,0 +1,23 @@
+[coder] Name the reason when the hosted path meets the token `:=` in the place of a value
+
+The hosted path (P0 -> lm_p0_lower_types -> L1) refused the group form `(a b c) := f()`
+with the general «unsupported body» of the frontend core. The lowering of the hosted path
+now refuses the raw two-byte atom `:=` at its coordinate, beside its refusal of `?`, with
+the words of the graph builder: "bare := requires its Expression projection". This covers
+the bare token too. It is a located reason instead of a general one, not a new rule of
+execution.
+
+- p0_parser.lm2: one condition in lm_p0_lower_types_node. The clean P0 does not change;
+  the ASSIGN Frame of an ordinary write (`a := b`) and of a named actual (`f(x := y)`), an
+  exact name and a string are not this atom and are read as before.
+- Addressed checks on one pinned hosted bundle (convert.lm2 and primitive.lm2): the
+  control of Sol gives L1; the group form is refused at 9:13 with the located message and
+  gives no L1; the lowering of the graph tool refuses the atom at its coordinate; the
+  trees are those of the base.
+
+Set coder-assign02 (tool 99e77e46, frontend 92fc063f, Graph 8561bf68), built from coder-depthline03: parser-suite 603/0, the corpus, the own sources and docs without one changed answer. The wide checks of this set follow in a separate commit.
+
+Agreed with Sol before the code (SOL-CODER-V3-RESUME-20261129, 08:26 SP).
+Witness: steps/witnesses/p0-hosted-assign-20261128/notes.md
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

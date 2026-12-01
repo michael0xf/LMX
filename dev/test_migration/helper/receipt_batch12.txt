@@ -1,0 +1,15 @@
+batch 12 receipt - helper - 20 файлов dyn: frame_description_gc, free_* (17), graph_call_explicit_roots,
+graph_context_ownership
+
+Партия целиком карточки без текстов (класс B): все 20 строк — машинный вход 7 (правило 22) либо machine-режим
+с самопроверкой ядра (frame_description_gc/wd_description_gc_check, graph_call_explicit_roots/cer_roots_check,
+graph_context_ownership/wc_graph_context_check). Семейство free_* (срезы 254-272) — свободные (типизированные
+в работе) значения: цепочка активаций, приём с моделью, потребители, deref/@, C-двери (правило 33), Array/INDEX,
+перезапись слота PUT_REF, машинные битовые операции — маршруты ждут решения о машинном входе и приёмки
+соответствующих механизмов.
+
+Прогонов нет (текстов нет). Самопроверка: новых текстов нет, CR/TAB — 0.
+
+CLASSES batch 12: A 0 / B 20.
+Хэши (по буквам, после последней записи): cards.tsv, receipt_batch12.txt — в письме.
+receipt_batch01..11 — без изменений (11: 7ec4d6f2…).

@@ -1,0 +1,54 @@
+{
+  "nativeProfile": "Linux host, GCC, strict C99, real extensions/media CMake target, Release",
+  "checks": [
+    {
+      "name": "cmake_native_midi",
+      "command": [
+        "${WORK}/tooling/cmake/data/bin/ctest",
+        "--test-dir",
+        "${AUDIT_WORK}/native_coverage/media-cmake-build",
+        "--output-on-failure",
+        "-R",
+        "^media.midi_load_and_release$"
+      ],
+      "returncode": 0,
+      "stdout": "Test project ${AUDIT_WORK}/native_coverage/media-cmake-build\n    Start 1: media.midi_load_and_release\n1/1 Test #1: media.midi_load_and_release ......   Passed    0.00 sec\n\n100% tests passed out of 1\n\nTotal Test time (real) =   0.00 sec\n",
+      "stderr": ""
+    },
+    {
+      "name": "asan_ubsan_float_cast_midi",
+      "command": [
+        "${AUDIT_WORK}/native_coverage/midi_check_sanitized",
+        "${AUDIT_WORK}/native_coverage/validation_san.mid"
+      ],
+      "returncode": 0,
+      "stdout": "TinyMidiLoader: memory, file, callbacks, tempo, payload, malformed input and release passed\n",
+      "stderr": ""
+    },
+    {
+      "name": "allocation_failure_lifetime",
+      "command": [
+        "${AUDIT_WORK}/native_coverage/midi_lifetime_probe",
+        "${AUDIT_WORK}/native_coverage/validation_lifetime.mid"
+      ],
+      "returncode": 0,
+      "stdout": "TinyMidiLoader: memory, file, callbacks, tempo, payload, malformed input and release passed\nMIDI lifetime probe: all observed allocations balanced across success, invalid input, timing rejection and 24 injected failure positions\n",
+      "stderr": ""
+    }
+  ],
+  "symbols": [
+    "tml_free",
+    "tml_get_info",
+    "tml_get_tempo_value",
+    "tml_load",
+    "tml_load_filename",
+    "tml_load_memory",
+    "tml_load_tsf_stream"
+  ],
+  "archiveSha256": "8446063abcded9481003f9169897305c46551f7d4b2f98bb5fb7c71b988a8f65",
+  "upstreamTmlSha256": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+  "sanitizers": "AddressSanitizer + UndefinedBehaviorSanitizer + float-cast-overflow; passed",
+  "leakSanitizer": "NOT_RUN: process tracing in this environment prevents LeakSanitizer; tracked malloc/realloc/free failure-injection probe passed separately",
+  "lmxRuntime": "NOT_RUN",
+  "crossPlatformRuntime": "NOT_RUN"
+}

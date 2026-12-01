@@ -1,0 +1,54 @@
+# наблюдение явной записью: локалы не публикуются. Правила 47/48 (-52): кейс scope_case, пути от видимых имён.
+@: Observed (
+    int: first 0
+    int: second 0
+    int: third 0
+    int: copied 0
+    int: copied_again 0
+    int: copy_count 0
+    int: copy_sub 0
+    int: copy_marks 0
+    int: source 0
+    int: source_marks 0
+)
+@: scope_case (
+    @: Scope (
+        int: marks 0
+        return: int
+        main(
+            return: LeafArea\leaf()
+        )
+    )
+    @: BumpArea (
+        bump(
+            int: n 0
+            data\n := data\n + 1
+        )
+    )
+    @: LeafArea (
+        return: int
+        leaf(
+            int: count 0
+            data\count := data\count + 1
+            return: data\count
+        )
+    )
+    main(
+        call(Scope)
+        Observed\first := Scope\leaf()
+        Observed\second := Scope\leaf()
+        Observed\third := Scope\leaf()
+        @: duplicate merge(Scope)
+        Observed\copied := duplicate\main()
+        Observed\copied_again := duplicate\main()
+        duplicate\bump()
+        duplicate\bump()
+        Observed\copy_count := duplicate\leaf\data\count
+        Observed\copy_sub := duplicate\bump\data\n
+        Observed\copy_marks := duplicate\marks
+        Observed\source := Scope\leaf\data\count
+        Observed\source_marks := Scope\marks
+    )
+)
+
+scope_case\main()

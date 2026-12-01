@@ -1,0 +1,143 @@
+# nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
+
+[Первичный LMX-каталог](../catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
+[LMX-тела](../bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) ·
+[Типизированные планы](../adapter_plans/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
+[Модели данных](../types/nnabla_models.lmx)
+
+Закреплён release tag **v1.38.0**, commit
+[`8ca090d0ca3e1bf36beec897bde83872ff8f438d`](https://github.com/sony/nnabla-c-runtime/tree/8ca090d0ca3e1bf36beec897bde83872ff8f438d).
+Номер C runtime — **1.2.0.dev1_c1**; его нельзя подменять номером release tag.
+Есть upstream-расхождение: `VERSION.txt` сообщает NNabla **1.38.0.dev1** и API
+level **45**, а включённые в тот же commit generated headers определяют
+`NN_NNABLA_VERSION` **1.34.0.dev1** и `NN_API_LEVEL` **44**. Коллекция собирает
+именно эти сохранённые generated outputs; фактически скомпилированный профиль —
+**API level 44**, **NNB версии 2–3**. Номер в заголовке не повышается без
+регенерации и проверки соответствующего native API. Лицензия — Apache-2.0;
+upstream LICENSE и NOTICE сохранены рядом с исходниками.
+
+CMake-target **`LMX::nnabla_c_runtime`**, смысловой пакет **`ml\nnabla`**.
+Публичные заголовки — `nnablart/runtime.h`, `nnablart/functions.h`,
+`nnablart/network.h`, `nnablart/config.h` и `lmx_nnabla_nnb.h`.
+Исходные заголовки сохраняют upstream-декларации; generated build view
+подключает явный namespace `lmx_nnabla_*` для внешних символов.
+Типы `nn_*` и `rt_*` сохраняют собственный ABI компонента.
+
+## Что входит в опись
+
+Исходный публичный API содержит **706 объявлений функций** и **6 callback-контрактов**.
+Из функций **211 имеют реализацию**, а **495 являются явными upstream-заглушками**,
+возвращающими `RT_FUNCTION_ERROR_UNIMPLEMENTED`. Наличие такой функции в `.a`
+не превращает её в поддерживаемую операцию.
+
+Разбивка реальных функций — **25 функций runtime + 62 семейства × 3 операции
+жизненного цикла**. Заглушки — **165 семейств × 3 операции**, а не 495 отдельных
+операторов. У каждого семейства учитываются `allocate_*_local_context`,
+`free_*_local_context` и `exec_*`.
+
+Дополнение коллекции содержит две функции: `lmx_nnabla_validate_nnb` и
+`lmx_nnabla_initialize_nnb`. Итого каталог описывает **714 записей**,
+а конкретные LMX `c.*` черновики создаются для **213 функций**.
+Все 495 заглушек остаются доступными для поиска как метаданные с исходной
+сигнатурой, без вызываемого LMX-тела. Callback-поля тоже не считаются
+самостоятельными callable entry. Точный список исходных реализаций и заглушек:
+[api_profile.json](../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/api_profile.json).
+
+Эти числа считают функции C, а не число нейросетевых операторов:
+одному оператору обычно соответствуют отдельные allocate/free/exec entry.
+Выбранная библиотека выполняет inference; обучение и чтение ONNX здесь
+не заявляются. Модель для runtime должна быть экспортирована в его NNB-формат.
+
+## LMX-адаптеры и границы проверки
+
+Для каждого допущенного API сохраняется одна точная C-сигнатура, все аргументы,
+возвращаемый тип, исходная позиция и выбранное ABI-имя. Сложные вызовы получают
+один `C99Calls_nnabla_c_runtime_nnabla_c_runtime\<id>` с конкретным `c.*`
+и `C99Typed_<id>\invoke`, который формирует точный позиционный запрос и
+переиспользует это тело. Единственный scalar-only entry `rt_nnb_version`
+использует прямой `c.lmx_nnabla_rt_nnb_version`.
+
+`BridgeLower\open/finish/release` остаются явной задачей интеграции L3/L2.
+Черновики не объявляют эту инфраструктуру реализованной. Формальные аргументы
+находятся в DATA-родителе CODE, передаются явно и подчиняются обычному правилу
+повторного использования активного DATA. Нативный ресурс не копируется вместе
+с кадром и не становится общим изменяемым singleton.
+
+[Квитанция импорта](../validation/nnabla_catalog_20261130.json) фиксирует
+lossless roundtrip каталога и typed plans, ограниченную статическую проверку
+LMX и сохранность прежних компонентных файлов. [Проверка C-прототипов](../validation/nnabla_native_gates_20261130.json)
+компилирует типизированные адреса всех допущенных функций и линкует их с
+выбранным native-архивом. Она не запускает каждый оператор.
+**Production LMX runtime: `NOT_RUN`.**
+
+Нативные функциональные проверки и исправления build view описаны отдельно в
+[документации расширения](../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/README.ru.md).
+Историческая проверка общей композиции 180 компонентов не распространяется
+автоматически на коллекцию из 181 компонента. Старую БД каталога новая опись
+не обновляет: её прежний snapshot остаётся отдельным историческим результатом.
+
+## Владение, данные и ошибки
+
+- **Context.** `rt_context_pointer` — owner-bound native-ресурс. Объявление
+  `typedef void*` не разрешает превращать произвольный LMX-адрес в context.
+  `rt_allocate_context` и `rt_free_context` образуют жизненный цикл ресурса;
+  освобождение инвалидирует все связанные заимствованные views.
+- **NNB.** Context удерживает ссылки в исходный образ модели. Весь writable
+  image должен оставаться выровненным, живым и неизменным до освобождения
+  context. NNB использует native layout, bitfield/float ABI и ограничения
+  выбранной версии; обычная LMX Structure не является `nn_network_t`.
+- **Входы и выходы.** Dtype, shape, размер буфера и fixed-point position берутся
+  из конкретного native descriptor. `void*` не означает, что любые данные
+  разрешено трактовать как `float[]`. Индексы и произведения размеров проверяются
+  до входа в native API; возвращённые buffer/variable pointers заимствованы.
+- **Операторы.** Low-level allocate/free/exec-функции требуют согласованного
+  `rt_function_t`, точного параметрического record и проверенных tensor
+  descriptors. Проверки контейнера не доказывают правильность всех shapes и
+  параметров каждого реализованного оператора.
+- **Callbacks.** Allocator и callback локального function context исполняются
+  синхронно и возвращают значение по своей C-сигнатуре. Асинхронный `Message`
+  не может подставляться вместо этого результата. Код callback и связанный
+  контекст живут весь срок возможных вызовов.
+- **Allocator hooks.** `rt_set_malloc/free` и variable-варианты меняют
+  process-global состояние. Согласованная пара устанавливается до создания
+  context и сохраняется до освобождения всех её allocations. Прикладной LMX
+  owner-сервис должен поддерживать это правило; namespace символов его не заменяет.
+- **Ошибки.** Native status и успешность самого bridge различаются. Отказ
+  initialization не означает готовый context: вызывающий по-прежнему владеет
+  уже выделенным context и обязан завершить его жизненный цикл.
+
+`lmx_nnabla_validate_nnb` проверяет границы NNB-контейнера, records, storage,
+индексы и поддержку реализаций. `lmx_nnabla_initialize_nnb` выполняет эти
+проверки до native initialization. Это ограниченная проверка контейнера;
+она не обещает изоляцию исполнения произвольной недоверенной модели.
+Операторные shapes и параметры остаются обязанностью производителя модели
+и конкретного адаптера. Договор находится в самом
+[lmx_nnabla_nnb.h](../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h).
+
+Общие `Buffer`, `Tensor`, `Resource` и `Callback` используются повторно.
+[NNablaData](../types/nnabla_models.lmx) добавляет только составные модели.
+Новых примитивных типов LMX для этого API не требуется; native enum,
+параметры fixed-point и C typedef остаются в типизированных планах.
+
+## Воспроизведение
+
+Из корня LMX, после сборки выбранного native-профиля:
+
+```sh
+python3 docs/core_catalog/tools/add_nnabla_catalog.py --project . \
+  --symbols docs/core_catalog/validation/nnabla_selected_symbols_20261130.json
+python3 docs/core_catalog/tools/check_adapter_drafts.py \
+  --catalog-root docs/core_catalog \
+  --report docs/core_catalog/validation/adapter_consistency_nnabla_20261130.json
+python3 docs/core_catalog/tools/check_nnabla_native.py --project . \
+  --archive /path/to/build/liblmx_nnabla_c_runtime.a \
+  --include /path/to/build/c99_view/include \
+  --include third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include \
+  --work /tmp/lmx-nnabla-catalog-check \
+  --report docs/core_catalog/validation/nnabla_native_gates_20261130.json
+```
+
+Пути к native `.a` и generated include берутся из фактической CMake-сборки.
+Импорт сохраняет 180 прежних каталогов, 180 binding-файлов и 180 typed plans
+побайтно. Общие индексы и статистика пересчитываются; поиск по заглушкам
+продолжает работать, но неподдерживаемые entry не публикуются как вызовы.

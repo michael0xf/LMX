@@ -1,0 +1,8 @@
+# An assignment is not a declaration. The first field stays 1; nLast becomes 6.
+Holder:
+    int: nFirst 1
+    int: nLast 2
+end: Holder
+Holder\nLast: 6
+sendMessage: exit(exit_code: (Holder\nFirst) * 10 + Holder\nLast; stdout: ""; stderr: "")
+return

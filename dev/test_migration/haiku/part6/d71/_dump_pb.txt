@@ -1,0 +1,47 @@
+exit 0 PASS C:/Nyasha_Planet/LMX/dev/test_migration/haiku/part6/d71/private_binding.v71.lm3 
+Library_case:
+    int: x 10
+    return: int
+    read:
+        return: x
+    end: read
+end: Library_case
+Observed:
+    int: private_result 2110
+    int: public_result 2110
+    int: library_source 10
+    int: header_result 2010
+end: Observed
+code_private_case:
+    return: int
+    CodePrivate:
+        int: x 20
+        :=: x 21
+        return: ((x * 100) + Library_case\read())
+    end: CodePrivate
+end: code_private_case
+code_public_case:
+    return: int
+    CodePublic:
+        int: x 20
+        :=: x 21
+        return: ((x * 100) + Library_case\read())
+    end: CodePublic
+end: code_public_case
+data_private_case:
+    int: x 20
+    return: int
+    DataPrivate:
+        return: ((x * 100) + Library_case\read())
+    end: DataPrivate
+end: data_private_case
+main_case:
+    main: (:= (Observed \ private_result) code_private_case\CodePrivate()) (:= (Observed \ public_result) code_public_case\CodePublic()) (:= (Observed \ library_source) (Library_case \ x)) (:= (Observed \ header_result) data_private_case\DataPrivate())
+end: main_case
+main_case\main()
+int: private_result (Observed \ private_result)
+int: public_result (Observed \ public_result)
+int: library_source (Observed \ library_source)
+int: header_result (Observed \ header_result)
+
+passed 1 of 1; logs C:/Nyasha_Planet/LMX/build2/test_migration/run-2945

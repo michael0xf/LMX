@@ -1,0 +1,17 @@
+# book #selection-examples: W and E both fit one declaration: two candidates, ambiguity (the book, #declaration-selection); nothing runs.
+(
+    Observed:
+        int: seen 0
+)
+@: Model ()
+fn: f (@: s Model; @: t Model) int
+    @: shared node[0]
+    shared\Observed\seen := 1
+    return: 1
+sub: main () (
+    A(int: x 1)
+    B(int: y 2)
+    S(@: s A; @: t B)
+)
+    f(S)
+main()

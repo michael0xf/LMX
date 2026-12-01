@@ -1,0 +1,11 @@
+# An ordinary Structure has no numeric result. Its reference is prepared in
+# own data; consuming s() as a value refuses5 before the root's later readout.
+sub: main () (
+    S(int: k 1)
+    @: s S
+    int: r 0
+)
+    int: unused 0
+    r := s()
+main()
+int: after main\data\S\k

@@ -1,0 +1,368 @@
+# Usage error: argparse prints the usage and "prog: error: message" to stderr and exits with 2.
+fn: p10_usage_error (char@: prog; char@: msg) int
+    c.fprintf(c.stderr, "usage: %s [-h] [--write] [--check] [--markdown] [--report REPORT] [--relative-to RELATIVE_TO] paths [paths ...]\n%s: error: %s\n", prog, prog, msg)
+    return: 2
+end: p10_usage_error
+
+# Help text of the command (argparse layout); the caller exits with 0.
+fn: p10_help (char@: prog) int
+    c.fprintf(c.stdout, "usage: %s [-h] [--write] [--check] [--markdown] [--report REPORT] [--relative-to RELATIVE_TO] paths [paths ...]\n\npositional arguments:\n  paths\n\noptions:\n  -h, --help            show this help message and exit\n  --write               apply safe edits; default is a dry run\n  --check               exit 1 when redundant closers remain\n  --markdown            include LMX fences in Markdown\n  --report REPORT\n  --relative-to RELATIVE_TO\n", prog)
+    return: 0
+end: p10_help
+
+# Writes the bytes of a sink to a file in binary mode; returns 0 on success.
+fn: p10_write_file (char@: path; char@: data; size_t: n) int
+    c.FILE@: f os_file_open(path, "wb")
+    if: f = 0
+        return: 1
+    ---
+    size_t: w c.fwrite(data, 1U, n, f)
+    if: c.fclose(f) != 0 || w != n
+        return: 1
+    ---
+    return: 0
+end: p10_write_file
+
+# The display of a file relative to the given folder (the path must lie under it, case-insensitively).
+fn: p10_relative_display (char@: full; char@: rel) char@
+    char@: base p4_normalize(rel)
+    size_t: bl c.strlen(base)
+    size_t: fl c.strlen(full)
+    if: fl <= bl
+        return: full
+    ---
+    if: c.strncmp(full, base, bl) != 0
+        return: full
+    ---
+    size_t: off bl
+    if: off < fl && (full[off] = 92 || full[off] = 47)
+        off := off + 1U
+    ---
+    return: full + off
+end: p10_relative_display
+
+# The whole command: options, paths, the files in sorted order, the report, the stdout line and the exit status.
+fn: p10_run (int: argc; char@@: argv) int
+    char@: prog p4_basename(argv[0])
+    int: wr 0
+    int: ck 0
+    int: md 0
+    char@: report 0
+    char@: rel 0
+    char@@: paths 0
+    size_t: np 0U
+    size_t: cp 0U
+    int: dd 0
+    int: done 0
+    int: run 0
+    char@@: extras 0
+    size_t: nx 0U
+    size_t: cx 0U
+    int: i 1
+    while: i < argc
+        char@: tok argv[i]
+        if: dd = 0 && c.strcmp(tok, "--") = 0
+            dd := 1
+            i := i + 1
+            continue
+        ---
+        int: optid 0
+        char@: ex 0
+        char@: em 0
+        int: act 0
+        if: dd = 0
+            act := p10_option_action(tok, @ optid, @ ex, @ em)
+        ---
+        if: act = 0
+            if: done = 0
+                vpush_char(@ paths, @ np, @ cp, tok)
+                run := 1
+            else:
+                vpush_char(@ extras, @ nx, @ cx, tok)
+            ---
+            i := i + 1
+            continue
+        ---
+        if: run != 0
+            done := 1
+            run := 0
+        ---
+        if: act = 1
+            return: p10_help(prog)
+        ---
+        if: act = 5
+            return: p10_usage_error(prog, em)
+        ---
+        if: act = 2
+            if: optid = 2
+                wr := 1
+            ---
+            if: optid = 3
+                ck := 1
+            ---
+            if: optid = 4
+                md := 1
+            ---
+        ---
+        if: act = 3
+            char@: value 0
+            if: ex != 0
+                value := ex
+            else:
+                int: nid 0
+                char@: nv 0
+                char@: nm 0
+                if: i + 1 < argc && p10_option_action(argv[i + 1], @ nid, @ nv, @ nm) = 0
+                    value := argv[i + 1]
+                    i := i + 1
+                else:
+                    return: p10_usage_error(prog, txt_cat(txt_cat("argument ", p10_id_name(optid)), ": expected one argument"))
+                ---
+            ---
+            if: optid = 5
+                report := value
+            ---
+            if: optid = 6
+                rel := value
+            ---
+        ---
+        if: act = 4
+            vpush_char(@ extras, @ nx, @ cx, tok)
+        ---
+        i := i + 1
+    ---
+    if: np = 0U
+        return: p10_usage_error(prog, "the following arguments are required: paths")
+    ---
+    if: nx > 0U
+        char@: jm 0
+        size_t: jl 0U
+        size_t: jc 0U
+        p4_puts(@ jm, @ jl, @ jc, "unrecognized arguments: ")
+        size_t: ex2 0U
+        while: ex2 < nx
+            if: ex2 > 0U
+                p4_puts(@ jm, @ jl, @ jc, " ")
+            ---
+            p4_puts(@ jm, @ jl, @ jc, extras[ex2])
+            ex2 := ex2 + 1U
+        ---
+        return: p10_usage_error(prog, jm)
+    ---
+    # the files: directories are walked, source files are kept as given; sorted and de-duplicated
+    char@@: disp 0
+    size_t: nd 0U
+    size_t: cd 0U
+    char@@: keys 0
+    size_t: nk 0U
+    size_t: ckk 0U
+    size_t: a 0U
+    while: a < np
+        char@: pd p4_normalize(paths[a])
+        if: p4_kind(pd) = 2
+            p10_walk(pd, @ disp, @ nd, @ cd, @ keys, @ nk, @ ckk, md)
+        else:
+            if: p10_source_name(p4_basename(pd), md) != 0
+                vpush_char(@ disp, @ nd, @ cd, pd)
+                vpush_char(@ keys, @ nk, @ ckk, p4_key(pd))
+            ---
+        ---
+        a := a + 1U
+    ---
+    p10_sort_unique(@ disp, @ nd, @ keys, @ nk)
+    # the counts (insertion order), the files list and the report
+    char@@: ckn c.calloc(16U, c.sizeof(c.size_t))
+    size_t@: cvn c.calloc(16U, c.sizeof(c.size_t))
+    size_t: nkeys 0U
+    char@: fb 0
+    size_t: fl 0U
+    size_t: fc 0U
+    size_t: f 0U
+    while: f < nd
+        char@: full disp[f]
+        p10_count_add(ckn, cvn, @ nkeys, "files_scanned", 1U)
+        char@: display full
+        if: rel != 0
+            display := p10_relative_display(full, rel)
+        ---
+        char@: kindk "fixture"
+        if: p10_protected(full, @ kindk) != 0
+            p10_count_add(ckn, cvn, @ nkeys, txt_cat(kindk, "_files_preserved"), 1U)
+            p10_put_protected(@ fb, @ fl, @ fc, display, txt_cat(kindk, "_preserved"))
+            f := f + 1U
+            continue
+        ---
+        size_t: nbuf 0U
+        size_t: stg 0U
+        size_t: rcode 0U
+        char@: umsg 0
+        char@: buf p4_read_text(full, @ nbuf, @ stg, @ rcode, @ umsg)
+        if: buf = 0
+            if: stg = 1U
+                c.fprintf(c.stderr, "FileNotFoundError: %s\n", p4_oserror(full, rcode))
+            else:
+                if: umsg != 0
+                    c.fprintf(c.stderr, "UnicodeDecodeError: %s\n", umsg)
+                else:
+                    c.fprintf(c.stderr, "%s\n", p4_readerror(rcode))
+                ---
+            ---
+            return: 1
+        ---
+        int: is_md 0
+        char@: base p4_basename(full)
+        size_t: fsx p4_suffix_at(base)
+        if: fsx < c.strlen(base) && c.strcmp(base + fsx, ".md") = 0
+            is_md := 1
+        ---
+        char@: outbuf 0
+        size_t: outn 0U
+        size_t: outc 0U
+        char@: ub 0
+        size_t: ubl 0U
+        size_t: ubc 0U
+        char@: tr 0
+        size_t: trl 0U
+        size_t: trc 0U
+        char@: tp 0
+        size_t: tpl 0U
+        size_t: tpc 0U
+        int: early 0
+        int: proj 1
+        size_t: count 0U
+        size_t: nwarn 0U
+        if: is_md != 0
+            int: pa 1
+            size_t: nra 0U
+            size_t: nwa 0U
+            p10_markdown(buf, nbuf, @ outbuf, @ outn, @ outc, @ ub, @ ubl, @ ubc, @ tr, @ trl, @ trc, @ tp, @ tpl, @ tpc, @ pa, @ nra, @ nwa)
+            proj := pa
+            count := nra
+            nwarn := nwa
+        else:
+            size_t: capr nbuf + 2U
+            size_t@: rl0 c.calloc(capr, c.sizeof(c.size_t))
+            char@@: rc0 c.calloc(capr, c.sizeof(c.size_t))
+            int@: rr0 c.calloc(capr, 4U)
+            char@@: wl0 0
+            size_t: nwl0 0U
+            size_t: cwl0 0U
+            size_t: nrec0 0U
+            int: st p10_norm_text(buf, nbuf, 0U, @ outbuf, @ outn, rl0, rc0, rr0, @ nrec0, @ wl0, @ nwl0, @ cwl0, @ early, @ proj)
+            if: st = 2
+                c.fprintf(c.stderr, "ValueError: retained source/layout projection changed\n")
+                return: 1
+            ---
+            p10_put_records(@ tr, @ trl, @ trc, 8U, rl0, rc0, rr0, nrec0)
+            p10_put_strs(@ tp, @ tpl, @ tpc, 8U, wl0, nwl0)
+            c.free(rl0)
+            c.free(rc0)
+            c.free(rr0)
+            c.free(wl0)
+            count := nrec0
+            nwarn := nwl0
+        ---
+        int: changed 0
+        if: outn != nbuf
+            changed := 1
+        else:
+            if: nbuf > 0U && c.memcmp(buf, outbuf, nbuf) != 0
+                changed := 1
+            ---
+        ---
+        char@: sha_b ""
+        char@: sha_a ""
+        if: changed != 0
+            sha_b := p10_sha256(buf, nbuf)
+            sha_a := p10_sha256(outbuf, outn)
+            if: wr != 0
+                if: p10_write_file(full, outbuf, outn) != 0
+                    c.fprintf(c.stderr, "PermissionError: cannot write %s\n", full)
+                    return: 1
+                ---
+            ---
+        ---
+        char@: kc "removable_closers"
+        char@: kf "changeable_files"
+        if: wr != 0
+            kc := "closers_removed"
+            kf := "changed_files"
+        ---
+        p10_count_add(ckn, cvn, @ nkeys, kc, count)
+        p10_count_add(ckn, cvn, @ nkeys, kf, (cast: (size_t) changed))
+        size_t: cu 0U
+        if: nwarn > 0U
+            cu := 1U
+        ---
+        p10_count_add(ckn, cvn, @ nkeys, "code_units_preserved", cu)
+        if: count > 0U || nwarn > 0U
+            p10_put_entry(@ fb, @ fl, @ fc, display, is_md, ub, ubl, tr, trl, tp, tpl, early, proj, changed, sha_b, sha_a)
+        ---
+        c.free(tr)
+        c.free(tp)
+        c.free(ub)
+        if: outbuf != buf
+            c.free(outbuf)
+        ---
+        c.free(buf)
+        if: changed != 0
+            c.free(sha_b)
+            c.free(sha_a)
+        ---
+        f := f + 1U
+    ---
+    return: p10_finish(ckn, cvn, nkeys, fb, fl, nd, wr, report, ck, "")
+end: p10_run
+
+fn: p10_cli (int: argc; char@@: argv) int
+    return: p10_run(argc, argv)
+end: p10_cli
+
+# The report, the stdout line and the exit status of the run; separated from p10_run to keep each function small.
+fn: p10_finish (char@@: ck_names; size_t@: ck_vals; size_t: nkeys; char@: fb; size_t: fl; size_t: nd; int: wr; char@: report; int: ck; char@: fbl) int
+    char@: rep 0
+    size_t: rl 0U
+    size_t: rcc 0U
+    p10_report_text(@ rep, @ rl, @ rcc, wr, ck_names, ck_vals, nkeys, fb, fl, nd)
+    if: report != 0
+        char@: rpath p4_normalize(report)
+        if: p4_mkdirs(p4_parent(rpath)) != 0
+            c.fprintf(c.stderr, "OSError: cannot create the report folder\n")
+            return: 1
+        ---
+        c.FILE@: rf os_file_open(rpath, "w")
+        if: rf = 0
+            c.fprintf(c.stderr, "OSError: cannot write the report file\n")
+            return: 1
+        ---
+        size_t: wrote c.fwrite(rep, 1U, rl, rf)
+        if: c.fclose(rf) != 0 || wrote != rl
+            c.fprintf(c.stderr, "OSError: cannot write the report file\n")
+            return: 1
+        ---
+    ---
+    p10_print_counts(ck_names, ck_vals, nkeys)
+    if: ck != 0 && p10_count_get(ck_names, ck_vals, nkeys, "removable_closers") > 0U
+        return: 1
+    ---
+    return: 0
+end: p10_finish
+
+# Writes the one-line stdout object of the run (the counts) to standard output.
+fn: p10_print_counts (char@@: ck; size_t@: cv; size_t: nk) int
+    char@: sout p10_stdout_text(ck, cv, nk)
+    c.fprintf(c.stdout, "%s", sout)
+    return: 0
+end: p10_print_counts
+
+# The value of one counter of the run (0 when the key was never updated).
+fn: p10_count_get (char@@: ck; size_t@: cv; size_t: nk; char@: name) size_t
+    size_t: j 0U
+    while: j < nk
+        if: c.strcmp(ck[j], name) = 0
+            return: cv[j]
+        ---
+        j := j + 1U
+    ---
+    return: 0U
+end: p10_count_get

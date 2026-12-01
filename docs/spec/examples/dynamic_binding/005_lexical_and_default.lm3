@@ -1,0 +1,30 @@
+LexicalSource:
+    int: x 10
+    Reader:
+        return: int
+        read:
+            return: x
+
+WithDefault:
+    dynamic: int: x 7
+    return: int
+    read:
+        return: x
+
+RunLexical:
+    return: int
+    run:
+        int: x 21
+        return: LexicalSource\Reader\read()
+
+RunDefault:
+    return: int
+    run:
+        int: x 21
+        return: WithDefault\read()
+
+RunDefaultActual:
+    return: int
+    run:
+        int: x 21
+        return: WithDefault\read(20)

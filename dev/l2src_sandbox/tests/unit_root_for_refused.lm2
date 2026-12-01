@@ -1,0 +1,10 @@
+# A root for counter is the same typed hosted field as a method's counter.
+# Historical filename retained; the harness requires native/walker parity.
+int: s 0
+for: int(i, 1) (i <= 3) i++
+    s: s + i
+end: for
+if: s != 6
+    s: 0
+sendMessage: exit(exit_code: s; stdout: ""; stderr: "")
+return

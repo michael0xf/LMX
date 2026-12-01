@@ -1,0 +1,13 @@
+# plain_index_write: index write of a number over an int field without any modifier.
+# DESIGN-PHYSICAL-WRITE-2.md draft 1, Fable review 9.15: reach of 2.1, comparison.
+# The expected outcome: ../EXPECTED.tsv.
+@: D (
+    @: R (
+        int: x 1
+    )
+)
+D[0][0] := 7
+int: a 0
+a := 40 + D\R\x
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

@@ -1,0 +1,29 @@
+# DRAFT (перенос merge_held; норма #retained-data-frame):
+# merge выполняется в кадре вызова; фактические поставляет явный call(A area\name)
+# (правило 3 структурного вызова: структура A поставляет аргументы).
+# Ожидание: построение проходит; Observed\seen = 35 (pack: c 3, a 5; mytest: c*10+a).
+# (вывод из текста черновика)
+@: Observed (
+    int: seen 0
+)
+@: MyArea (
+    int: c 3
+    int: a
+    return: int
+    mytest:
+        return: c * 10 + a
+)
+@: CArea (
+    return: int
+    c:
+        @: pack merge(MyArea; (int: a 5))
+        Observed\seen := call(pack MyArea\mytest)
+        return: 1
+)
+@: main_case (
+    main:
+        int: k 0
+        CArea\c()
+    end: main
+)
+main_case\main()

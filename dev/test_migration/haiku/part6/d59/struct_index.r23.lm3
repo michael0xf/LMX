@@ -1,0 +1,82 @@
+# The index of a Structure (the book, structure-index): `S[i]` reads what slot i holds -- an untyped reference to the
+# cell of an int field, to the pointer of a field without a value, to a nested Structure --, `S[i] := p` gives the slot
+# another raw address, `length(S)` is the number of the fields.
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+@: Observed (
+    int: j 40
+    int: first 0
+    int: n 0
+    int: t_cell 0
+    int: t_uninit 0
+    int: t_nested 0
+    int: x_nested 0
+    int: n_nested 0
+    int: k 1
+    int: t_computed 0
+    int: t_method 0
+    int: t_filled 0
+    int: n_after 0
+    int: v_named 0
+    int: x_after 0
+)
+@: main_case (
+    S:
+        int: a 1
+        int: u
+        N(int: x 7)
+    @int: p S[0]
+    main:
+        Observed\first := \p
+        Observed\n := length(S)
+        Observed\t_cell := typeof(S[0])
+        Observed\t_uninit := typeof(S[1])
+        Observed\t_nested := typeof(S[2])
+        S\a := 5
+        Observed\x_nested := S[2]\x
+        Observed\n_nested := length(S[2])
+        Observed\t_computed := typeof(S[Observed\k + 1])
+        @: kind_of_case (
+            int: i
+            return: int
+            kind_of:
+                return: typeof(S[i])
+            end: kind_of
+        )
+        Observed\t_method := kind_of_case\kind_of(2)
+        S[0] := @Observed\j
+        @int: q S[0]
+        Observed\v_named := S\j
+        S[1] := S[0]
+        @int: r S[1]
+        Observed\t_filled := typeof(S[1])
+        Observed\n_after := length(S)
+        Observed\x_after := S[2]\x
+    # p binds before mutation; the body declares implicit typed own q/r after
+    # their slots change. Final references
+    # expose the saved addresses; they do not prepare the mutations.
+    end: main
+)
+main_case\main()
+int: v_first Observed\first
+int: j Observed\j
+int: n Observed\n
+int: t_cell Observed\t_cell
+int: t_uninit Observed\t_uninit
+int: t_nested Observed\t_nested
+int: v_same \main\data\p
+int: x_nested Observed\x_nested
+int: n_nested Observed\n_nested
+int: k Observed\k
+int: t_computed Observed\t_computed
+int: t_method Observed\t_method
+int: v_moved \main\data\q
+int: v_kept \main\data\p
+int: t_filled Observed\t_filled
+int: n_after Observed\n_after
+int: v_named Observed\v_named
+int: x_after Observed\x_after
+int: v_filled \main\data\r
+@int: observed_p main\data\p
+@int: observed_q main\data\q
+@int: observed_r main\data\r
+

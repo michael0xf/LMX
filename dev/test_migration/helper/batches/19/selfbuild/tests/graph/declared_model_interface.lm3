@@ -1,0 +1,29 @@
+# Construction checks the interface without running Model/default code.
+# Правило 48: счётчик — через Observed (правило 25). Формы FactModel/FactValue/@: held сохранены.
+@: Observed (
+    int: effects 0
+)
+@: TouchArea (
+    return: int
+    touch(
+        Observed\effects := Observed\effects + 1
+        return: 1
+    )
+)
+@: box (
+    @: FactModel (
+        char: y
+        int: x
+        return: int
+        test(
+            return: TouchArea\touch()
+        )
+    )
+    @: FactValue (
+        int: x 11
+        char: y 7
+    )
+    @: held FactModel FactValue
+)
+
+int: done 1

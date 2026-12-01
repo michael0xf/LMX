@@ -1,0 +1,11 @@
+# book #selection-examples: only f(required int b = 9): f() is admitted by the own default (the book #required-receiver).
+(
+    Observed:
+        int: seen 0
+)
+fn: f (required: int: b 9) int
+    return: b
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := f()
+main()

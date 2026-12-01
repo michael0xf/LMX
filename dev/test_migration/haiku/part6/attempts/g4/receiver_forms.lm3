@@ -1,0 +1,31 @@
+# M11.5e: Direct := and one whole descriptor DATA both return 12.
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+@: Observed (
+    int: direct_result 0
+    int: wrapped_result 0
+)
+@: direct_case (
+    int: x
+    int: bias 7
+    return: int
+    direct(
+        return: x + bias
+    )
+)
+@: wrapped_case (
+    int: x
+    int: bias 7
+    return: int
+    wrapped(
+        return: x + bias
+    )
+)
+int: direct_result direct_case\direct(5)
+int: wrapped_result wrapped_case\wrapped(5)
+@: main_case (
+    main(
+        Observed\direct_result := direct_result
+        Observed\wrapped_result := wrapped_result
+    )
+)
+main_case\main()

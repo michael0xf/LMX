@@ -1,0 +1,10 @@
+# Q55: L2 field-array access likewise has no bounds check.
+# Translation-only witness; the out-of-range element must never be read.
+Holder:
+    []: int buf 3
+end: Holder
+
+a: merge: Holder
+if: a\buf[3] != 0
+    return
+return

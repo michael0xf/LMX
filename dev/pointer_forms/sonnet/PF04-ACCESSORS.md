@@ -1,0 +1,39 @@
+# pf04 step 1: every declaration and TYPE read behind an accessor
+
+Sonnet, 1 December 2026 (Opus approved the plan and the gate: zero direct reads of a declaration or TYPE frame outside
+the accessors; pushed after pf06 is measured). Input: `dev/pointer_forms/haiku/DIRECT-TYPE-READS.tsv` (`67b8f64b7`),
+block `direct`; the P0 rows are the lowering itself and leave with it in the last step.
+
+## Accessors
+
+In `l2_frontend_helpers.lm2`, beside `lm_compiler_address_depth` and `lm_compiler_frame_head`; each answers from
+today's lowered Frame, exactly as the replaced text did; the last step changes only their insides. A node that is not
+a Frame answers 0 (as `lm_compiler_frame_head` does).
+
+| accessor | answers | replaces |
+|---|---|---|
+| `fn: lm_compiler_decl_type_is (const: (c.LmP0Node@: source_node); const: (char@: word)) int` | 1 when the declared TYPE is the one word `word` | `lm_compiler_frame_head(node, word)` where `word` is a primitive or TYPE word |
+| `fn: lm_compiler_decl_type_word (const: (c.LmP0Node@: source_node)) const: c.LmP0Text@` | the head text of the declaration, 0 for no Frame | a `frame\head` passed to `lm_compiler_head_word`, `lm_compiler_prim_type_word`, `lm_compiler_predef_receiver` in a declaration or TYPE read |
+| `fn: lm_compiler_decl_depth (const: (c.LmP0Node@: source_node)) int` | the pointer depth the head writes | `lm_compiler_address_depth(frame\head)` in a declaration, formal, result, field or TYPE read |
+| `fn: lm_compiler_decl_is_array (const: (c.LmP0Node@: source_node)) int` | 1 for an Array declaration | `lm_compiler_frame_head(node, "[]")` |
+| `fn: lm_compiler_decl_is_reference (const: (c.LmP0Node@: source_node)) int` | 1 for a declaration whose head is the one `@` | `lm_compiler_frame_head(node, "@")` in a declaration read |
+| `fn: lm_compiler_decl_name_field (const: (c.LmP0Node@: source_node)) @c.LmP0Field` | the field of the declared name | `frame\body\first_field` (next active) read as the name |
+| `fn: lm_compiler_const_operand (const: (c.LmP0Node@: source_node)) @c.LmP0Field` | the operand field of a `const`, `immutable` or `independent` group | `frame\body\first_field` of such a group |
+| `fn: lm_compiler_sig_result_field (const: (c.LmP0Node@: sig)) @c.LmP0Field` | the result field of a signature, the field after the args | `args\next` read as the result in `lm_compiler_t7_take_sig` |
+
+A site that takes the TYPE itself takes it from the answering function the table names
+(`DIRECT-TYPE-READS.tsv`, column `nearest_answering_function`) when that gives the same value for every input; where it
+would not, add no new meaning: report the site.
+
+Not in this step: operator reads of `@x` and receiver words that are no TYPE (`if`, `else`); they are no TYPE
+position.
+
+## Rules for the change
+
+- Behaviour is unchanged: each accessor holds the replaced expression; no condition is added, dropped or reordered
+  (evaluation order of side-effecting calls included).
+- Base: the effective file of each module (`pointer_forms/sonnet/src` where it holds one, else `leaf_writer/*/l1_3`,
+  else `selfbuild/src`), committed unedited first.
+- New exported functions go into the name table of `l2_frontend_helpers` in BOTH `tools/build.lm2`
+  (`pointer_forms/sonnet` and `pointer_forms/sonnet/s5`).
+- Acceptance: byte-identical L1 over the translator sources and the set (Opus's pf build against pf06's).

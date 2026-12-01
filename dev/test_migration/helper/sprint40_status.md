@@ -901,3 +901,14 @@ frame_leaf_value восстанавливает Value строки и бит п�
 первой записи и берёт свежий present-лист — адрес двигается один раз; унификация с establish
 требует перенос deferred-маркера с ячейки на бит строки (вопрос sonnet/opus).
 Проверки: dedent 0, l2_check ok (scratch с ядром 021668e09).
+
+L1.3 ОБНОВЛЕНИЕ НОМЕРА СТРОКИ ЗАКРЫТО: f2802608b (defined_call_body, k1_data_producer,
+bind_private_*/bind_place_chain_fallback — pin haiku+opus на lw13k). k резолвился через
+frame-row arm к верной kind-1 ячейке (5), named_int читал row\number = 0: work_load возвращал
+0 для загруженной kind-1 строки без обновления номера (pwc02 обновлял: kind = 1 →
+value_int(cell, @ row\number) — L1.3 потерял при листовом переписывании); work_snapshot_value
+ставил loaded без row\number. Фиксы: kind-1 refresh в work_load (класс E — атомы/значения
+выражений; кадры держат такие ячейки из копий); row\number := value\number для NUMBER в
+snapshot_value. Gdb-how-to haiku (stripped exe: objdump ret-таблица, base по main, probes по
+адресам, смещения из заголовков) — сохранён в scratспаде rows13. Проверки: dedent 0,
+l2_check ok.

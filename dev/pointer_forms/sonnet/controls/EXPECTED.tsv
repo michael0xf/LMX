@@ -101,13 +101,15 @@ E2_same_type	[](2)int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #e
 E3_same_type	[]([2 3])Model: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
 E4_same_type	[]([2 3])int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md
 E5_order	[]([2 3])int: a	order	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; LMX_blog/2026-12-01-type-prefix-forms.md (the sizes are the axes in written order)
-G1_admits	[][]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G1_keeps	[][]int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (the place keeps its type)
-G2_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G3_admits	[]Model: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G4_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G5_admits	b := u	admits	exit 0	int: seen 42	PENDING-AUTHOR (Opus, 1 December: against «наоборот не принимает»); TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G6_admits	[]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G7_refused	b := m	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G8_admits	p := @s	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
-G9_refused	q := @t	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission
+G1_admits	[][]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G1_keeps	[][]int: a	same type	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8) (the place keeps its type)
+G2_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G3_admits	[]Model: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G4_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G5_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G10_admits	u := b	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G11_refused	b := u	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G6_admits	[]int: a	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G7_refused	b := m	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G8_admits	p := @s	admits	exit 0	int: seen 42	TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
+G9_refused	q := @t	refusal	refusal		TYPE_DECLARATION_FORMS #extent-vector-prefix; ARRAY_STORAGE #array-admission (by type, 16eabaca8)
